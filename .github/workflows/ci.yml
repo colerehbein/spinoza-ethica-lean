@@ -16,7 +16,5 @@ jobs:
       # Citation audit hardens after Task 5 lands
       - name: Axiom audit
         run: scripts/axiom_audit.sh --check
-      # HARDEN after Tasks 4-5 land
       - name: Citation audit
         run: python3 scripts/gen_coverage.py --check
-        continue-on-error: true

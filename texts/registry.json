@@ -1,0 +1,1404 @@
+{
+  "items": [
+    {
+      "id": "1d1",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.causaSui",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per causam sui intelligo id cujus essentia involvit existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`causaSui` (single-clause); A11 bridges to Spinoza's *sive*-form."
+    },
+    {
+      "id": "1d2",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.finitumInSuoGenere",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ea res dicitur in suo genere finita quæ alia ejusdem naturæ terminari potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A thing is called finite after its kind, when it can be limited by another thing of the same nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-2"
+      ],
+      "notes": "`finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's \"ab **alia**\"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`."
+    },
+    {
+      "id": "1d3",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Substance",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per substantiam intelligo id quod in se est et per se concipitur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By substance, I mean that which is in itself, and is conceived through itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Substance`."
+    },
+    {
+      "id": "1d3b",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.sameNature",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-2"
+      ],
+      "notes": "`sameNature` is a derived Lean definition, not a Spinoza definition: `sameNature x y := ∃ a, Attribute a x ∧ Attribute a y` (Della Rocca reading; closes GAP-2). Latin/elwes null: no direct source anchor — Def. II's \"ejusdem naturæ\" is where Spinoza uses the concept tacitly."
+    },
+    {
+      "id": "1d4",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Attribute",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per attributum intelligo id quod intellectus de substantia percipit tanquam ejusdem essentiam constituens"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By attribute, I mean that which the intellect perceives as constituting the essence of substance"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Attribute`."
+    },
+    {
+      "id": "1d5",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Mode",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per modum intelligo substantiæ affectiones sive id quod in alio est"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By mode, I mean the modifications of substance, or that which exists in"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Mode`."
+    },
+    {
+      "id": "1d6",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.IsGod",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per Deum intelligo ens absolute infinitum hoc est substantiam constantem infinitis attributis"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By God, I mean a being absolutely infinite—that is, a substance consisting in infinite attributes"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-8a",
+        "GAP-8b"
+      ],
+      "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion)."
+    },
+    {
+      "id": "1d7",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Free",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ea res libera dicitur quæ ex sola suæ naturæ necessitate existit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "That thing is called free, which exists solely by the necessity of its own nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-9"
+      ],
+      "notes": "`Free`/`Constrained` thin aliases; second clause (\"ad agendum determinatur\") needs Pars II — GAP-9."
+    },
+    {
+      "id": "1d7b",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Constrained",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Necessaria autem vel potius coacta quæ ab alio determinatur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "On the other hand, that thing is necessary, or rather constrained, which is determined by something external to itself"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-9"
+      ],
+      "notes": "Contrast term of Def. VII; `Constrained` thin alias. See row 1d7 (GAP-9)."
+    },
+    {
+      "id": "1d8",
+      "kind": "definition",
+      "lean": "Ethica.Pars1.Eternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per æternitatem intelligo ipsam existentiam quatenus ex sola rei æternæ definitione necessario sequi concipitur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By eternity, I mean existence itself, in so far as it is conceived necessarily to follow solely from the definition of that which is eternal"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Eternal` (primitive at this layer; modal reconstruction planned)."
+    },
+    {
+      "id": "1a1",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax1_inItselfOrInAnother",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Omnia quæ sunt vel in se vel in alio sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Everything which exists, exists either in itself or in something else"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ax1_inItselfOrInAnother`."
+    },
+    {
+      "id": "aux1e",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax1_exclusive",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-1"
+      ],
+      "notes": "`ax1_exclusive` (auxiliary, GAP-1). Latin/elwes null: no direct source anchor — Spinoza's A1 states *vel… vel* without qualifying its mood; A1ₑ is the exclusive reading the Pars I demonstrations (P1, P4, P5) silently require (auxiliary_axioms.md §I)."
+    },
+    {
+      "id": "1a2",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax2_perSeOrThroughAnother",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Id quod per aliud non potest concipi, per se concipi debet"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "That which cannot be conceived through anything else must be conceived through itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ax2_perSeOrThroughAnother` (disjunctive form)."
+    },
+    {
+      "id": "1a3",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax3_causationDeterminate",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ex data causa determinata necessario sequitur effectus"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "From a given definite cause an effect necessarily follows"
+      },
+      "status": "blocked",
+      "gaps": [
+        "GAP-7"
+      ],
+      "notes": "`True : Prop` placeholder; ontological-necessitation form needs modal layer — GAP-7. Substantive two-clause form (`ax3_causeNecessitatesEffect`, `ax3_noCauseNoEffect`) lives in `ModalForm.lean` `ModalCausalAxioms`."
+    },
+    {
+      "id": "1a4",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax4_effectKnowledgeFromCause",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Effectus cognitio a cognitione causæ dependet et eandem involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The knowledge of an effect depends on and involves the knowledge of a cause"
+      },
+      "status": "partial",
+      "gaps": [],
+      "notes": "`True : Prop` in `Pars1Axioms`; substantive form `ax4_effectIntelligibleThroughCause` in `CausalAxioms`."
+    },
+    {
+      "id": "aux4s",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax4_effectIntelligibleThroughCause",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Effectus cognitio a cognitione causæ dependet et eandem involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The knowledge of an effect depends on and involves the knowledge of a cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "A4ₛ — substantive form of A4 in `CausalAxioms` (auxiliary_axioms.md §II). Used by `prop_3_noCommonNoCause`. A separate `ax3_causeGroundsIntelligibility` field would carry literally the same Lean signature, so it is omitted; A3's distinct ontological-necessitation content awaits the modal layer (GAP-7)."
+    },
+    {
+      "id": "1a5",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax5_nothingInCommonNoUnderstanding",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quæ nihil commune cum se invicem habent, etiam per se invicem intelligi non possunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things which have nothing in common cannot be understood, the one by means of the other"
+      },
+      "status": "partial",
+      "gaps": [],
+      "notes": "`True : Prop` in `Pars1Axioms`; substance-restricted substantive form in `CausalAxioms` (review §3.1 fix). General form awaits modal layer."
+    },
+    {
+      "id": "aux5s",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax5_noCommonNoIntelligibility",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quæ nihil commune cum se invicem habent, etiam per se invicem intelligi non possunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things which have nothing in common cannot be understood, the one by means of the other"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "A5ₛ — substantive, substance-restricted form of A5 in `CausalAxioms` (auxiliary_axioms.md §II; review §3.1 soundness fix — without the restriction, finite-mode causation in Pars II–V would collapse). Used by `prop_3_noCommonNoCause`. The fully general A5 will be reinstated at the modal layer, where `hasAttribute` gives `sameNature` proper coverage over modes."
+    },
+    {
+      "id": "1a6",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax6_trueIdeaAgreesWithIdeatum",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Idea vera debet cum suo ideato convenire"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A true idea must correspond with its ideate or object"
+      },
+      "status": "blocked",
+      "gaps": [],
+      "notes": "`True : Prop` placeholder; needs Pars II idea/ideatum machinery."
+    },
+    {
+      "id": "1a7",
+      "kind": "axiom",
+      "lean": "Ethica.Pars1.ax7_conceivableAsNonExistent",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid ut non existens potest concipi, ejus essentia non involvit existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "If a thing can be conceived as non-existing, its essence does not involve existence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ax7_conceivableAsNonExistent`."
+    },
+    {
+      "id": "aux8",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_inItself_iff_perSeConceived",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-4"
+      ],
+      "notes": "`ax_inItself_iff_perSeConceived` (auxiliary, GAP-4). PSR-flavoured. Latin/elwes null: no direct source anchor — Def. III pairs \"in se\" with \"per se concipitur\" but never asserts the coextension (auxiliary_axioms.md §I; Della Rocca/Curley adopt it, Bennett 1984 §16 declines)."
+    },
+    {
+      "id": "aux9",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_inAnother_iff_conceivedThroughAnother",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-4"
+      ],
+      "notes": "`ax_inAnother_iff_conceivedThroughAnother` (auxiliary, GAP-4). Mode-side counterpart of A8; same PSR caveat. Latin/elwes null: no direct source anchor — Def. V pairs the clauses without asserting coextension."
+    },
+    {
+      "id": "aux10",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_attribute_perSe",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-5"
+      ],
+      "notes": "`ax_attribute_perSe` (auxiliary, GAP-5; strengthened post-review §3.2). Latin/elwes null: no direct source anchor — the axiom makes explicit the leap Spinoza's Prop. X demonstration presupposes (conceiving substance under `a` is conceiving `a` itself; auxiliary_axioms.md §I)."
+    },
+    {
+      "id": "aux11",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_causaSui_iff",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ax_causaSui_iff` (auxiliary, review §2.4). Bridges the two *sive*-clauses of Def. I (*sive* read as *id est*, Curley 1985 p. 408). Latin/elwes null: no direct source anchor — Def. I already anchors rows 1d1/1p7c1/1p7c2; the iff is our explicit commitment that the two clauses are coextensive (auxiliary_axioms.md §I)."
+    },
+    {
+      "id": "aux12",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_substanceIdByAttribute",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-11"
+      ],
+      "notes": "`ax_substanceIdByAttribute` (auxiliary, **substantive metaphysical commitment** — see auxiliary_axioms.md Section III; GAP-11 tracks possible modal-layer demotion). Latin/elwes null: no direct source anchor — in essence Prop. V's content adopted as an axiom because Spinoza's *demonstratio* is widely judged to require extra commitment (Bennett 1984 §17; Garrett 1990; Della Rocca 2008 ch. 2)."
+    },
+    {
+      "id": "aux13",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_substance_involves_existence",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-12"
+      ],
+      "notes": "`ax_substance_involves_existence` (auxiliary, **substantive metaphysical commitment** — Section III; GAP-12 tracks possible modal-layer demotion). Latin/elwes null: no direct source anchor — in essence Prop. VII's content adopted as an axiom; the *demonstratio* chains an unstated PSR-flavoured commitment (auxiliary_axioms.md §III)."
+    },
+    {
+      "id": "aux14",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_substance_has_attribute",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-13"
+      ],
+      "notes": "`ax_substance_has_attribute` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-13). Latin/elwes null: no direct source anchor — Defs. III + IV suggest, but do not entail, that every substance has an attribute (auxiliary_axioms.md §III; A14 bench note: TwoSubstance satisfies A14)."
+    },
+    {
+      "id": "aux15",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_IsGod_has_attribute_of",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-8b"
+      ],
+      "notes": "`ax_IsGod_has_attribute_of` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-8b. Counter-witnessed by `Models/TwoSubstance.lean` — Bennett-line bench). Latin/elwes null: no direct source anchor — captures only the *universality over substance attributes* reading of Def. VI's *infinitis attributis* clause; cardinality (GAP-8a) remains separately tracked."
+    },
+    {
+      "id": "1p1",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_1_substanceDisjointFromModes",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Substantia prior est natura suis affectionibus"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Substance is by nature prior to its modifications"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-6"
+      ],
+      "notes": "`prop_1_substanceDisjointFromModes` (disjointness only; priority — GAP-6)."
+    },
+    {
+      "id": "1p2",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_2_distinctSubstancesShareNothing",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Duæ substantiæ diversa attributa habentes nihil inter se commune habent"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Two substances, whose attributes are different, have nothing in common"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Two readings, both mechanised: `prop_2_distinctSubstancesShareNothing` (Della-Rocca form, in `Propositions.lean`) and `prop_2_via_def3` (Spinoza-textual form via A5ₛ, in `Causation.lean`). `prop_2_forms_equivalent` records the bridge. Closes GAP-10."
+    },
+    {
+      "id": "1p3",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_3_noCommonNoCause",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quæ res nihil commune inter se habent, earum una alterius causa esse non potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things which have nothing in common cannot be one the cause of the other"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-3"
+      ],
+      "notes": "`prop_3_noCommonNoCause` in `Causation.lean` (substance-restricted — review §3.1)."
+    },
+    {
+      "id": "1p4",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_4_partition",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Duæ aut plures res distinctæ vel inter se distinguuntur ex diversitate attributorum"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Two or more distinct things are distinguished one from the other, either by the difference"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Two theorems: `prop_4_partition` and `prop_4_distinguishedByAttributesOrCategory`. The latter is **information-asymmetric**: the both-substances case carries no-shared-attribute (A12 contrapositive), but the both-modes case is *structurally captured* (`Mode x ∧ Mode y`) without internal mode-individuation content — Spinoza's \"ex diversitate earundem affectionum\" awaits Pars II. The two mixed-category cases (`Substance ∧ Mode`, `Mode ∧ Substance`) **exceed Spinoza's textual scope** but are required by Lean's exhaustiveness; this is a cost of mechanisation, not a textual divergence."
+    },
+    {
+      "id": "1p5",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_5_uniqueSubstancePerAttribute",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "In rerum natura non possunt dari duæ aut plures substantiæ ejusdem naturæ"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "There cannot exist in the universe two or more substances having the same nature or attribute"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_5_uniqueSubstancePerAttribute` — direct application of A12 (substantive metaphysical commitment, auxiliary_axioms.md §III)."
+    },
+    {
+      "id": "1p6",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_6_substanceNotProducedByAnother",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Una substantia non potest produci ab alia substantia"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "One substance cannot be produced by another substance"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_6_substanceNotProducedByAnother` (in `Causation.lean`-section of `Propositions.lean`) via Prop. III contrapositive + A12."
+    },
+    {
+      "id": "1p7",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_7_existenceBelongsToSubstance",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ad naturam substantiæ pertinet existere"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Existence belongs to the nature of substances"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_7_existenceBelongsToSubstance` — direct application of A13. Corollaries: `prop_7_natureRequiresExistence` (via A11, **first load-bearing use of A11**), `prop_7_substanceIsCausaSui`."
+    },
+    {
+      "id": "1p8",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_8_substanceIsNotFinite",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Omnis substantia est necessario infinita"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every substance is necessarily infinite"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-8a"
+      ],
+      "notes": "`prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The \"absolutely infinite\" reading (Def. VI) requires GAP-8a (cardinality)."
+    },
+    {
+      "id": "1p9",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quo plus realitatis aut esse unaquæque res habet eo plura attributa ipsi competunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The more reality or being a thing has, the greater the number of its attributes"
+      },
+      "status": "blocked",
+      "gaps": [],
+      "notes": "Needs reality-measure / counting framework."
+    },
+    {
+      "id": "1p10",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_10_attributePerSe",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Unumquodque unius substantiæ attributum per se concipi debet"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Each particular attribute of the one substance must be conceived through itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_10_attributePerSe`."
+    },
+    {
+      "id": "1p11",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus sive substantia constans infinitis attributis quorum unumquodque æternam et infinitam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God, or substance, consisting of infinite attributes, of which each expresses eternal and infinite essentiality, necessarily exists"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "The big payoff. **Critical path is longer than initially estimated.** Bennett 1984 §18 catalogues four reading paths through Spinoza's *demonstrationes* (causa-sui direct; reductio via PSR; power-based; *a posteriori* in the scholium); each requires at least one substantive Section III commitment **beyond** A12 + A13 + GAP-8a. Candidates: a \"consistent essence ⇒ instantiation\" axiom (Della Rocca / modal ontological-argument flavour), or its PSR-flavoured equivalent. Bennett line holds these commitments are not derivable within Spinoza's stated axioms. Closing **GAP-8a (cardinality)** alone is **not sufficient**; additional Section III commitment(s) are required for at least one of the four reading paths."
+    },
+    {
+      "id": "1p12",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Nullum substantiæ attributum potest vere concipi ex quo sequatur substantiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "No attribute of substance can be conceived from which it would follow that substance can be divided"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. X."
+    },
+    {
+      "id": "1p13",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Substantia absolute infinita est indivisibilis"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Substance absolutely infinite is indivisible"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XII."
+    },
+    {
+      "id": "1p14",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.prop_14_onlyGodIsSubstance",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Præter Deum nulla dari neque concipi potest substantia"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Besides God no substance can be granted or conceived"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_14_onlyGodIsSubstance` mechanised in short form via A12 + A14 + A15 (Section III commitments) — **closing GAP-8b + GAP-13** in the process. 3-line proof, `sorry`-free. The 📜 marker is retained because the proof rests on three Section III axioms (V, VI, X are still the only theorems mechanised in the substantive sense). `Models/TwoSubstance.lean` **falsifies A15** and is therefore a Bennett-line non-Spinoza bench — it cannot carry a `Pars1Axioms` instance, which is the correct migration outcome."
+    },
+    {
+      "id": "1p15",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid est, in Deo est et nihil sine Deo esse neque concipi potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Whatsoever is, is in God, and without God nothing can be, or be conceived"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XIV + Defs. III, V."
+    },
+    {
+      "id": "1p16",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ex necessitate divinæ naturæ infinita infinitis modis"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "From the necessity of the divine nature must follow an infinite number of things in infinite ways"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XI + Def. VI."
+    },
+    {
+      "id": "1p17",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus ex solis suæ naturæ legibus et a nemine coactus agit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God acts solely by the laws of his own nature, and is not constrained by anyone"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XI + Def. VII."
+    },
+    {
+      "id": "1p18",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus est omnium rerum causa immanens, non vero transiens"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God is the indwelling and not the transient cause of all things"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XV + Prop. XVI."
+    },
+    {
+      "id": "1p19",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus sive omnia Dei attributa sunt æterna"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God, and all the attributes of God, are eternal"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Def. VIII + Prop. XI."
+    },
+    {
+      "id": "1p20",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Dei existentia ejusque essentia unum et idem sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The existence of God and his essence are one and the same"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XIX + Def. VI."
+    },
+    {
+      "id": "1p21",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Omnia quæ ex absoluta natura alicujus attributi Dei sequuntur, semper et infinita"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "All things which follow from the absolute nature of any attribute of God must always exist and be infinite"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XI + XVI."
+    },
+    {
+      "id": "1p22",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid ex aliquo Dei attributo quatenus modificatum est tali modificatione"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Whatsoever follows from any attribute of God, in so far as it is modified by a modification"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXI."
+    },
+    {
+      "id": "1p23",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Omnis modus qui et necessario et infinitus existit, necessario sequi debuit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every mode, which exists both necessarily and as infinite, must necessarily follow"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXI + XXII."
+    },
+    {
+      "id": "1p24",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Rerum a Deo productarum essentia non involvit existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The essence of things produced by God does not involve existence"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Def. I + Prop. XV."
+    },
+    {
+      "id": "1p25",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus non tantum est causa efficiens rerum existentiæ sed etiam essentiæ"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God is the efficient cause not only of the existence of things, but also of their essence"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XV + XXIV."
+    },
+    {
+      "id": "1p26",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res quæ ad aliquid operandum determinata est, a Deo necessario sic fuit determinata"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A thing which is conditioned to act in a particular manner, has necessarily been thus conditioned by God"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXV."
+    },
+    {
+      "id": "1p27",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res quæ a Deo ad aliquid operandum determinata est, se ipsam indeterminatam reddere non potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A thing, which has been conditioned by God to act in a particular way, cannot render itself unconditioned"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXVI."
+    },
+    {
+      "id": "1p28",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quodcunque singulare sive quævis res quæ finita est et determinatam habet existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every individual thing, or everything which is finite and has a conditioned existence"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "**Crucial for finite mode causation; this is what review §3.1 protects.**"
+    },
+    {
+      "id": "1p29",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "In rerum natura nullum datur contingens sed omnia ex necessitate divinæ naturæ"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Nothing in the universe is contingent, but all things are conditioned to exist and operate"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXV–XXVIII."
+    },
+    {
+      "id": "1p30",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu finitus aut actu infinitus Dei attributa Deique affectiones"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Intellect, in function (actu) finite, or in function infinite, must comprehend the attributes of God"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on A6 + Pars II prerequisites."
+    },
+    {
+      "id": "1p31",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Pars II territory."
+    },
+    {
+      "id": "1p32",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Voluntas non potest vocari causa libera sed tantum necessaria"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Will cannot be called a free cause, but only a necessary cause"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Pars II territory."
+    },
+    {
+      "id": "1p33",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res nullo alio modo neque alio ordine a Deo produci potuerunt quam productæ sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things could not have been brought into being by God in any manner or in any order"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XVI + XXVI–XXIX."
+    },
+    {
+      "id": "1p34",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Dei potentia est ipsa ipsius essentia"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God's power is identical with his essence"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XI + XX."
+    },
+    {
+      "id": "1p35",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid concipimus in Dei potestate esse, id necessario est"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Whatsoever we conceive to be in the power of God, necessarily exists"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXXIV."
+    },
+    {
+      "id": "1p36",
+      "kind": "proposition",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Nihil existit ex cujus natura aliquis effectus non sequatur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "There is no cause from whose nature some effect does not follow"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Depends on Prop. XXIX + XXV."
+    },
+    {
+      "id": "1p2c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_2_via_def3",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Duæ substantiæ diversa attributa habentes nihil inter se commune habent"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Two substances, whose attributes are different, have nothing in common"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Alternative mechanisation of Prop. II (Spinoza-textual form via A5ₛ, in `Causation.lean`); anchored to Prop. II's statement. Registered under Prop. II for the coverage audit — not a separate Spinozistic corollary."
+    },
+    {
+      "id": "1p2c2",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_2_forms_equivalent",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Duæ substantiæ diversa attributa habentes nihil inter se commune habent"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Two substances, whose attributes are different, have nothing in common"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Documentation alias recording the bridge between Prop. II's two readings (`¬ sameNature` ↔ `¬ intelligibleThrough`); infrastructure, not a Spinozistic corollary."
+    },
+    {
+      "id": "1p2c3",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.sameNature_symm",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Helper lemma: symmetry of `sameNature` (Causation.lean); infrastructure for Prop. III, not a Spinozistic corollary. Latin/elwes null: no direct source anchor."
+    },
+    {
+      "id": "1p3c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_3_noCommonNoCause_symm",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quæ res nihil commune inter se habent, earum una alterius causa esse non potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things which have nothing in common cannot be one the cause of the other"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Symmetric corollary of Prop. III (Causation.lean); Spinoza states Prop. III without privileging a direction."
+    },
+    {
+      "id": "1p3c2",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.cause_implies_sameNature",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quæ res nihil commune inter se habent, earum una alterius causa esse non potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Things which have nothing in common cannot be one the cause of the other"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Contrapositive of Prop. III (both substances, `Cause x y` ⇒ `sameNature x y`); infrastructure lemma consumed by Prop. VI."
+    },
+    {
+      "id": "1p4c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Duæ aut plures res distinctæ vel inter se distinguuntur ex diversitate attributorum"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Two or more distinct things are distinguished one from the other, either by the difference"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Full distinguishability form of Prop. IV (four-case dichotomy); see row 1p4's note for the information-asymmetry and mixed-category qualifiers."
+    },
+    {
+      "id": "1p6c1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hinc sequitur substantiam ab alio produci non posse"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Hence it follows that a substance cannot be produced by anything external to itself"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. VI (source text only; not yet formalised — content partly present in Prop. VII's demonstration chain)."
+    },
+    {
+      "id": "1p7c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_7_natureRequiresExistence",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per causam sui intelligo id cujus essentia involvit existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Prop. VII corollary: the *natureRequiresExistence* form, recovered via A11 (**first load-bearing use of A11**). Anchored to Def. I, whose second clause is the corollary's content."
+    },
+    {
+      "id": "1p7c2",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_7_substanceIsCausaSui",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per causam sui intelligo id cujus essentia involvit existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Prop. VII corollary: every substance is *causa sui* (full Def. I form). Anchored to Def. I."
+    },
+    {
+      "id": "1p8c1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ex his sequitur nullam substantiam et consequenter nullam substantiam corpoream"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "It follows, that no substance, and consequently no extended substance, in so far as it is substance, is divisible"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. VIII (source text only; not yet formalised)."
+    },
+    {
+      "id": "1p14c1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hinc clarissime sequitur IÉ Deum esse unicum hoc est"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Clearly, therefore : 1. God is one, that is"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary I of Prop. XIV (source text only; not yet formalised — God's uniqueness)."
+    },
+    {
+      "id": "1p14c2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Sequitur IIÉ rem extensam et rem cogitantem vel Dei attributa esse"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "It follows : 2. That extension and thought are either attributes of God"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary II of Prop. XIV (source text only; not yet formalised)."
+    },
+    {
+      "id": "1p16c1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hinc sequitur Deum omnium rerum quæ sub intellectum infinitum cadere possunt, esse causam efficientem"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Hence it follows, that God is the efficient cause of all that can fall within the sphere of an infinite intellect"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Planned corollary I of Prop. XVI (not yet formalised)."
+    },
+    {
+      "id": "1p16c2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Sequitur IIÉ Deum causam esse per se, non vero per accidens"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "It also follows that God is a cause in himself, and not through an accident of his nature"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Planned corollary II of Prop. XVI (not yet formalised)."
+    },
+    {
+      "id": "1p16c3",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Sequitur IIIÉ Deum esse absolute causam primam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "It follows, thirdly, that God is the absolutely first cause"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Planned corollary III of Prop. XVI (not yet formalised)."
+    },
+    {
+      "id": "mprop_1_priority",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_1_priority",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-6"
+      ],
+      "notes": "Modal-layer Prop. I priority form: under A16/A17-candidate `ConceptualDepAxioms` (`ModalForm.lean`). Latin/elwes null: no direct source anchor — statement is the modal-layer reading (*prior natura* as asymmetric `conceptualDep`) of Prop. I. Anchor: 1p1."
+    },
+    {
+      "id": "msubstance_exists_at_every_world",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.substance_exists_at_every_world",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Modal A13: every substance exists at every world — A13 + A18 (`ax_involvesExistence_iff_necExists`). Latin/elwes null: no direct source anchor — modal-layer counterpart of A13. Anchor: 1p7."
+    },
+    {
+      "id": "mprop_5_demote_via_PSR_all_attributes",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Partial demote of A12 via A22 (`PSRSubstance`): substances sharing **all** attributes are identical; full A12 is NOT derivable (kernel-level witness `A12CounterModel`). Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: 1p5."
+    },
+    {
+      "id": "mprop_7_demote_via_PSR",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_7_demote_via_PSR",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Full demote of A13 via A23 (`PSRSelfCause`) + A18 + A3-first-clause — modal translation at equal strength, not a reduction. Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: 1p7."
+    },
+    {
+      "id": "mprop_A14_demote_via_PSR",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_A14_demote_via_PSR",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Full demote of A14 via A24 (`PSREssencePerception`) — trivial redescription at equal strength. Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: aux14."
+    },
+    {
+      "id": "mprop_A15_demote_via_decomposition",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_A15_demote_via_decomposition",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "A15 demote via A25 (plenitude) + A26 (god uniqueness) jointly — decomposition, not reduction; plenitude alone fails (`A15CounterModel`). Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: aux15."
+    },
+    {
+      "id": "model-singleSubstance",
+      "kind": "model",
+      "lean": null,
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Consistency witness; S5 modal collapse (`Ethica/Pars1/Models/SingleSubstance.lean`, `Unit` × `Unit`). Full `Pars1Axioms` + `CausalAxioms` + all six modal-layer instances. Bridges A18/A19/A20/A21 discharge trivially; A16/A17 hold vacuously. Prop. XIV applies. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "cmtwosubst_falsifies_A15",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.TwoSubstance.twosubst_falsifies_A15",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Two-substance Bennett-line bench (`Ethica/Pars1/Models/TwoSubstance.lean`, `EthicaWorld` only): A15 falsifier (post-promotion) via `twosubst_falsifies_A15`. Cannot carry a `Pars1Axioms` instance — the correct migration outcome. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "model-multiWorld",
+      "kind": "model",
+      "lean": null,
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Multi-world A18 bridge-bite witness (`Ethica/Pars1/Models/MultiWorld.lean`; `Thing := necessary | contingent`, `World := w0 | w1`). A18 fires non-vacuously on the `False ↔ False` branch. Does **not** exercise A19/A20/A21. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "cmA12_falsified",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.Counterexamples.A12CounterModel.A12_falsified",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "A12 counter-model (Bennett-line evidence #1, `Models/Counterexamples.lean` `A12CounterModel`): 4-element all-substance world; `StatedAxioms` + `PSRSubstance` satisfied, A12 falsified. Kernel-level hard fact that full A12 is not derivable from the stated register + PSR. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "cmg1_IsGod",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₁_IsGod",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Helper theorem of `A15CounterModel` (`Models/Counterexamples.lean`): `T.g₁` is a god. Latin/elwes null: model-internal lemma, no source anchor."
+    },
+    {
+      "id": "cmg2_IsGod",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₂_IsGod",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Helper theorem of `A15CounterModel` (`Models/Counterexamples.lean`): `T.g₂` is a god. Latin/elwes null: model-internal lemma, no source anchor."
+    },
+    {
+      "id": "cmplenitude_holds",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.Counterexamples.A15CounterModel.plenitude_holds",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "`A15CounterModel` satisfies plenitude (each god is its own attribute-bearer) while A15 fails — plenitude alone cannot deliver A15. Latin/elwes null: model-internal lemma, no source anchor."
+    },
+    {
+      "id": "cmA15_falsified",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.Counterexamples.A15CounterModel.A15_falsified",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "A15 counter-model (Bennett-line evidence #2, `Models/Counterexamples.lean` `A15CounterModel`): 3-element all-substance world; `StatedAxioms` + plenitude satisfied, A15 falsified. Kernel-level hard fact. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "model-multiAttribute",
+      "kind": "model",
+      "lean": null,
+      "latin": null,
+      "elwes": null,
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Planned future bench `Models/MultiAttribute.lean` (not started). Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "model-prop3BiteTest",
+      "kind": "model",
+      "lean": null,
+      "latin": null,
+      "elwes": null,
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Prop. III bite-test bench (not started): non-identity `Cause` exercising A4ₛ + A5ₛ contrapositively; current TwoSubstance uses identity-restricted `Cause` so doesn't exercise A4ₛ+A5ₛ. Latin/elwes null: model, no source anchor."
+    }
+  ],
+  "static": {
+    "tally": "**Tally** (the \"fully mechanised\" count excludes theorems that are\ndirect invocations of a Section III commitment axiom; it reflects\nthe post-GAP-10 closure and the Prop. IV expansion):\n\n- ✅ **4 mechanised in the substantive sense** (with one qualifier\n  on Prop. IV — see row note: both-modes case is structurally\n  captured but information-free internally; mixed-category cases\n  exceed Spinoza's textual scope) —\n  - **II** (`prop_2_distinctSubstancesShareNothing` Della-Rocca\n    form + `prop_2_via_def3` Spinoza-textual form, both 1–3 lines);\n  - **IV** (`prop_4_partition` + `prop_4_distinguishedByAttributesOrCategory`,\n    proves both the substance/mode partition and the four-case\n    distinguishability dichotomy — qualifier above);\n  - **VI** (`prop_6_substanceNotProducedByAnother`, 5-line proof\n    chaining Prop. III contrapositive + sameNature unfolding +\n    A12); and\n  - **X** (`prop_10_attributePerSe`, one-line invocation of A10, a\n    Section I *definitional bridge*).\n- 📜 **2 mechanised by direct invocation of a Section III\n  commitment axiom** —\n  - **V** (`prop_5_uniqueSubstancePerAttribute` = direct A12); and\n  - **VII** (`prop_7_existenceBelongsToSubstance` = direct A13).\n  Honest record: A12 *is* essentially Prop. V's content adopted as\n  an axiom, and A13 *is* essentially Prop. VII's content adopted\n  as an axiom (see `auxiliary_axioms.md` §III). The \"proofs\" are\n  one-liners by design.\n- 📜 **+ 1 mechanised by chaining three Section III commitment\n  axioms** — **XIV** (`prop_14_onlyGodIsSubstance` consumes\n  A12 + A14 + A15; structurally the most Section-III-heavy theorem\n  in Pars I, with three commitments threaded through a single\n  proof body). Sorry-free; A14 / A15 are now `Pars1Axioms` fields\n  (post-§F.α promotion) but remain Section III metaphysical\n  commitments per `auxiliary_axioms.md`.\n- 🟡 **3 partial** — I (disjointness only — GAP-6 / Prop. I\n  priority requires `conceptualDep` at modal layer), III\n  (substance-restricted — general form awaits modal layer's\n  `hasAttribute`), VIII (not-finite form only; absolutely-infinite\n  reading awaits GAP-8a / cardinality).\n- ⏳/🚫 **26 deferred or blocked**.\n\nProp. XI (announced first big payoff) needs more than GAP-8a\nclosure: see Prop. XI row note above.",
+    "section_iii_utilization": "### Section III axiom utilization\n\nHow load-bearing is each Section III commitment across the project?\n\n| Axiom | Used in (theorems / corollaries)                              | Cost-per-axiom note |\n|-------|---------------------------------------------------------------|---------------------|\n| A12   | `prop_4_distinguishedByAttributesOrCategory` (direct), `prop_5` (direct), `prop_6` (direct, combined with Prop. III contrapositive `cause_implies_sameNature`), `prop_8` (direct), `prop_14` (direct, combined with A14 + A15) | **Most load-bearing** — used directly in 5 propositions. |\n| A13   | `prop_7` + corollaries `prop_7_natureRequiresExistence`, `prop_7_substanceIsCausaSui` | Single proposition + 2 corollaries. |\n| A14   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A15   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n\nBennett-line reading note: A12 earns its keep across the project,\nbut A14 and A15 are committed for a single proposition each.\nBennett-leaning readers can drop A14 + A15 to recover the partial\nstate at the cost of losing Prop. XIV; A12 cannot be dropped\nwithout losing four propositions including Prop. V's\nmechanisation altogether.",
+    "cross_layer": "## Cross-layer formalisations\n\nThe methodological note in `Definitions.lean` advertises three\nformalisations of Pars I — base FOL, modal S5, categorical / topos.\n\n| Layer       | Status | File (planned)              |\n|-------------|--------|------------------------------|\n| Base FOL    | 🟡     | `Ethica/Pars1/*` (this work) |\n| Modal S5    | 🟡     | `Ethica/Pars1/ModalForm.lean` — fully connected scaffold with all four demote attempts executed. Bridges A18/A19/A20/A21, candidates A16/A17 (Prop. I priority), Section III commitments A22 (PSR-substance), A23 (PSR-self-cause), A24 (PSR-essence-perception), A25/A26 (PSR-plenitude + god-uniqueness). **A18 load-bearing**: `substance_exists_at_every_world` proves `Substance s → ∀ w, existsAt s w` via A13 + A18. **A12 demote (Della Rocca route)**: `prop_5_demote_via_PSR_all_attributes` proves *partial* A12 (all-shared-attributes → identity) from A22; the full any-shared-attribute reading is **NOT** derivable — witnessed at kernel level by `A12CounterModel` and the `A12_falsified` theorem in `Models/Counterexamples.lean`. **A13 demote (modal translation)**: `prop_7_demote_via_PSR` delivers full A13 via A23 + A18 + A3-first-clause; equal-strength translation, not reduction. **A14 demote (essence-perception)**: `prop_A14_demote_via_PSR` delivers full A14 via A24 — trivial redescription modulo `Attribute` unfolding. The genuine universality clause that resists PSR demote is A15, not A14. **A15 demote (decomposition)**: `prop_A15_demote_via_decomposition` delivers A15 via A25 + A26 jointly; plenitude alone fails — witnessed by `A15CounterModel` and the `A15_falsified` theorem. **Demote taxonomy**: A12 (partial-only, irreducible), A13 (modal translation, equal strength), A14 (trivial redescription, equal strength), A15 (decomposition required, irreducible). The engineering separation forced by Lean's diamond inheritance — a typeclass-mechanism layering that treats attribute as a \"basic and irreducible way of being\" (Bennett 1984 §16, p. 61) — contrasts with the unified PSR-driven structure Della Rocca's reading would require. |\n| Categorical | ⏳     | `Ethica/Pars1/CategoryForm.lean` (not started) |"
+  }
+}

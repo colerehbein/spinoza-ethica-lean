@@ -1,5 +1,9 @@
 # Coverage Map — Pars I
 
+> **GENERATED** by `scripts/gen_coverage.py` from `texts/registry.json`
+> — do not edit by hand. Regenerate with `python3 scripts/gen_coverage.py`.
+> Citation-audited with `python3 scripts/gen_coverage.py --check`.
+
 Status of every Pars I proposition, definition, and structural
 component in the Lean formalisation. Updated alongside any change
 that adds, removes, or shifts the status of an item.
@@ -11,89 +15,102 @@ Status legend:
 - ⏳ **deferred** — not yet attempted; blocking dependency is named.
 - 🚫 **blocked** — cannot proceed without a structural prerequisite
   (e.g. a counting framework, a modal layer).
+- ⚠️ **gapped** — mechanised but resting on an explicit GAP tracked in
+  `docs/gaps.md`.
 
 ---
 
-## Definitions (I–VIII)
+## Definitions (I–VIII, plus derived `sameNature`)
 
-| # | Subject                       | Status | Notes |
-|---|-------------------------------|--------|-------|
-| I   | *Causa sui*                 | ✅     | `causaSui` (single-clause); A11 bridges to Spinoza's *sive*-form. |
-| II  | *Finitum in suo genere*     | 🟡     | `finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's "ab **alia**"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`. |
-| III | *Substantia*                | ✅     | `Substance`. |
-| IV  | *Attributum*                | ✅     | `Attribute`. |
-| V   | *Modus*                     | ✅     | `Mode`. |
-| VI  | *Deus*                      | 🟡     | `IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). |
-| VII | *Liberum / Coactum*         | 🟡     | `Free`/`Constrained` thin aliases; second clause ("ad agendum determinatur") needs Pars II — GAP-9. |
-| VIII| *Aeternitas*                | ✅     | `Eternal` (primitive at this layer; modal reconstruction planned). |
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| 1d1 | definition | `Ethica.Pars1.causaSui` | ✅ mechanised |  | `causaSui` (single-clause); A11 bridges to Spinoza's *sive*-form. |
+| 1d2 | definition | `Ethica.Pars1.finitumInSuoGenere` | 🟡 partial | GAP-2 | `finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's "ab **alia**"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`. |
+| 1d3 | definition | `Ethica.Pars1.Substance` | ✅ mechanised |  | `Substance`. |
+| 1d3b | definition | `Ethica.Pars1.sameNature` | ✅ mechanised | GAP-2 | `sameNature` is a derived Lean definition, not a Spinoza definition: `sameNature x y := ∃ a, Attribute a x ∧ Attribute a y` (Della Rocca reading; closes GAP-2). Latin/elwes null: no direct source anchor — Def. II's "ejusdem naturæ" is where Spinoza uses the concept tacitly. |
+| 1d4 | definition | `Ethica.Pars1.Attribute` | ✅ mechanised |  | `Attribute`. |
+| 1d5 | definition | `Ethica.Pars1.Mode` | ✅ mechanised |  | `Mode`. |
+| 1d6 | definition | `Ethica.Pars1.IsGod` | 🟡 partial | GAP-8a, GAP-8b | `IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). |
+| 1d7 | definition | `Ethica.Pars1.Free` | 🟡 partial | GAP-9 | `Free`/`Constrained` thin aliases; second clause ("ad agendum determinatur") needs Pars II — GAP-9. |
+| 1d7b | definition | `Ethica.Pars1.Constrained` | 🟡 partial | GAP-9 | Contrast term of Def. VII; `Constrained` thin alias. See row 1d7 (GAP-9). |
+| 1d8 | definition | `Ethica.Pars1.Eternal` | ✅ mechanised |  | `Eternal` (primitive at this layer; modal reconstruction planned). |
 
 ---
 
-## Axioms (I–VII + auxiliaries)
+## Axioms (I–VII)
 
-| Axiom | Status | Notes |
-|-------|--------|-------|
-| A1    | ✅     | `ax1_inItselfOrInAnother`. |
-| A1ₑ   | ✅     | `ax1_exclusive` (auxiliary, GAP-1). |
-| A2    | ✅     | `ax2_perSeOrThroughAnother` (disjunctive form). |
-| A3    | 🚫     | `True : Prop` placeholder; ontological-necessitation form needs modal layer — GAP-7. |
-| A4    | 🟡     | `True : Prop` in `Pars1Axioms`; substantive form `ax4_effectIntelligibleThroughCause` in `CausalAxioms`. |
-| A5    | 🟡     | `True : Prop` in `Pars1Axioms`; substance-restricted substantive form in `CausalAxioms` (review §3.1 fix). General form awaits modal layer. |
-| A6    | 🚫     | `True : Prop` placeholder; needs Pars II idea/ideatum machinery. |
-| A7    | ✅     | `ax7_conceivableAsNonExistent`. |
-| A8    | ✅     | `ax_inItself_iff_perSeConceived` (auxiliary, GAP-4). PSR-flavoured. |
-| A9    | ✅     | `ax_inAnother_iff_conceivedThroughAnother` (auxiliary, GAP-4). |
-| A10   | ✅     | `ax_attribute_perSe` (auxiliary, GAP-5; strengthened post-review §3.2). |
-| A11   | ✅     | `ax_causaSui_iff` (auxiliary, review §2.4). |
-| A12   | ✅     | `ax_substanceIdByAttribute` (auxiliary, **substantive metaphysical commitment** — see auxiliary_axioms.md Section III; GAP-11 tracks possible modal-layer demotion). |
-| A13   | ✅     | `ax_substance_involves_existence` (auxiliary, **substantive metaphysical commitment** — Section III; GAP-12 tracks possible modal-layer demotion). |
-| A14   | ✅     | `ax_substance_has_attribute` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-13). |
-| A15   | ✅     | `ax_IsGod_has_attribute_of` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-8b. Counter-witnessed by `Models/TwoSubstance.lean` — Bennett-line bench). |
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| 1a1 | axiom | `Ethica.Pars1.ax1_inItselfOrInAnother` | ✅ mechanised |  | `ax1_inItselfOrInAnother`. |
+| 1a2 | axiom | `Ethica.Pars1.ax2_perSeOrThroughAnother` | ✅ mechanised |  | `ax2_perSeOrThroughAnother` (disjunctive form). |
+| 1a3 | axiom | `Ethica.Pars1.ax3_causationDeterminate` | 🚫 blocked | GAP-7 | `True : Prop` placeholder; ontological-necessitation form needs modal layer — GAP-7. Substantive two-clause form (`ax3_causeNecessitatesEffect`, `ax3_noCauseNoEffect`) lives in `ModalForm.lean` `ModalCausalAxioms`. |
+| 1a4 | axiom | `Ethica.Pars1.ax4_effectKnowledgeFromCause` | 🟡 partial |  | `True : Prop` in `Pars1Axioms`; substantive form `ax4_effectIntelligibleThroughCause` in `CausalAxioms`. |
+| 1a5 | axiom | `Ethica.Pars1.ax5_nothingInCommonNoUnderstanding` | 🟡 partial |  | `True : Prop` in `Pars1Axioms`; substance-restricted substantive form in `CausalAxioms` (review §3.1 fix). General form awaits modal layer. |
+| 1a6 | axiom | `Ethica.Pars1.ax6_trueIdeaAgreesWithIdeatum` | 🚫 blocked |  | `True : Prop` placeholder; needs Pars II idea/ideatum machinery. |
+| 1a7 | axiom | `Ethica.Pars1.ax7_conceivableAsNonExistent` | ✅ mechanised |  | `ax7_conceivableAsNonExistent`. |
+
+---
+
+## Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A15)
+
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| aux1e | auxiliary | `Ethica.Pars1.ax1_exclusive` | ✅ mechanised | GAP-1 | `ax1_exclusive` (auxiliary, GAP-1). Latin/elwes null: no direct source anchor — Spinoza's A1 states *vel… vel* without qualifying its mood; A1ₑ is the exclusive reading the Pars I demonstrations (P1, P4, P5) silently require (auxiliary_axioms.md §I). |
+| aux4s | auxiliary | `Ethica.Pars1.ax4_effectIntelligibleThroughCause` | ✅ mechanised |  | A4ₛ — substantive form of A4 in `CausalAxioms` (auxiliary_axioms.md §II). Used by `prop_3_noCommonNoCause`. A separate `ax3_causeGroundsIntelligibility` field would carry literally the same Lean signature, so it is omitted; A3's distinct ontological-necessitation content awaits the modal layer (GAP-7). |
+| aux5s | auxiliary | `Ethica.Pars1.ax5_noCommonNoIntelligibility` | ✅ mechanised |  | A5ₛ — substantive, substance-restricted form of A5 in `CausalAxioms` (auxiliary_axioms.md §II; review §3.1 soundness fix — without the restriction, finite-mode causation in Pars II–V would collapse). Used by `prop_3_noCommonNoCause`. The fully general A5 will be reinstated at the modal layer, where `hasAttribute` gives `sameNature` proper coverage over modes. |
+| aux8 | auxiliary | `Ethica.Pars1.ax_inItself_iff_perSeConceived` | ✅ mechanised | GAP-4 | `ax_inItself_iff_perSeConceived` (auxiliary, GAP-4). PSR-flavoured. Latin/elwes null: no direct source anchor — Def. III pairs "in se" with "per se concipitur" but never asserts the coextension (auxiliary_axioms.md §I; Della Rocca/Curley adopt it, Bennett 1984 §16 declines). |
+| aux9 | auxiliary | `Ethica.Pars1.ax_inAnother_iff_conceivedThroughAnother` | ✅ mechanised | GAP-4 | `ax_inAnother_iff_conceivedThroughAnother` (auxiliary, GAP-4). Mode-side counterpart of A8; same PSR caveat. Latin/elwes null: no direct source anchor — Def. V pairs the clauses without asserting coextension. |
+| aux10 | auxiliary | `Ethica.Pars1.ax_attribute_perSe` | ✅ mechanised | GAP-5 | `ax_attribute_perSe` (auxiliary, GAP-5; strengthened post-review §3.2). Latin/elwes null: no direct source anchor — the axiom makes explicit the leap Spinoza's Prop. X demonstration presupposes (conceiving substance under `a` is conceiving `a` itself; auxiliary_axioms.md §I). |
+| aux11 | auxiliary | `Ethica.Pars1.ax_causaSui_iff` | ✅ mechanised |  | `ax_causaSui_iff` (auxiliary, review §2.4). Bridges the two *sive*-clauses of Def. I (*sive* read as *id est*, Curley 1985 p. 408). Latin/elwes null: no direct source anchor — Def. I already anchors rows 1d1/1p7c1/1p7c2; the iff is our explicit commitment that the two clauses are coextensive (auxiliary_axioms.md §I). |
+| aux12 | auxiliary | `Ethica.Pars1.ax_substanceIdByAttribute` | ✅ mechanised | GAP-11 | `ax_substanceIdByAttribute` (auxiliary, **substantive metaphysical commitment** — see auxiliary_axioms.md Section III; GAP-11 tracks possible modal-layer demotion). Latin/elwes null: no direct source anchor — in essence Prop. V's content adopted as an axiom because Spinoza's *demonstratio* is widely judged to require extra commitment (Bennett 1984 §17; Garrett 1990; Della Rocca 2008 ch. 2). |
+| aux13 | auxiliary | `Ethica.Pars1.ax_substance_involves_existence` | ✅ mechanised | GAP-12 | `ax_substance_involves_existence` (auxiliary, **substantive metaphysical commitment** — Section III; GAP-12 tracks possible modal-layer demotion). Latin/elwes null: no direct source anchor — in essence Prop. VII's content adopted as an axiom; the *demonstratio* chains an unstated PSR-flavoured commitment (auxiliary_axioms.md §III). |
+| aux14 | auxiliary | `Ethica.Pars1.ax_substance_has_attribute` | ✅ mechanised | GAP-13 | `ax_substance_has_attribute` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-13). Latin/elwes null: no direct source anchor — Defs. III + IV suggest, but do not entail, that every substance has an attribute (auxiliary_axioms.md §III; A14 bench note: TwoSubstance satisfies A14). |
+| aux15 | auxiliary | `Ethica.Pars1.ax_IsGod_has_attribute_of` | ✅ mechanised | GAP-8b | `ax_IsGod_has_attribute_of` (auxiliary, **substantive metaphysical commitment** — Section III; closes GAP-8b. Counter-witnessed by `Models/TwoSubstance.lean` — Bennett-line bench). Latin/elwes null: no direct source anchor — captures only the *universality over substance attributes* reading of Def. VI's *infinitis attributis* clause; cardinality (GAP-8a) remains separately tracked. |
 
 ---
 
 ## Propositions (I–XXXVI)
 
-Pars I has 36 propositions. Status of each:
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| 1p1 | proposition | `Ethica.Pars1.prop_1_substanceDisjointFromModes` | 🟡 partial | GAP-6 | `prop_1_substanceDisjointFromModes` (disjointness only; priority — GAP-6). |
+| 1p2 | proposition | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | ✅ mechanised |  | Two readings, both mechanised: `prop_2_distinctSubstancesShareNothing` (Della-Rocca form, in `Propositions.lean`) and `prop_2_via_def3` (Spinoza-textual form via A5ₛ, in `Causation.lean`). `prop_2_forms_equivalent` records the bridge. Closes GAP-10. |
+| 1p3 | proposition | `Ethica.Pars1.prop_3_noCommonNoCause` | 🟡 partial | GAP-3 | `prop_3_noCommonNoCause` in `Causation.lean` (substance-restricted — review §3.1). |
+| 1p4 | proposition | `Ethica.Pars1.prop_4_partition` | ✅ mechanised |  | Two theorems: `prop_4_partition` and `prop_4_distinguishedByAttributesOrCategory`. The latter is **information-asymmetric**: the both-substances case carries no-shared-attribute (A12 contrapositive), but the both-modes case is *structurally captured* (`Mode x ∧ Mode y`) without internal mode-individuation content — Spinoza's "ex diversitate earundem affectionum" awaits Pars II. The two mixed-category cases (`Substance ∧ Mode`, `Mode ∧ Substance`) **exceed Spinoza's textual scope** but are required by Lean's exhaustiveness; this is a cost of mechanisation, not a textual divergence. |
+| 1p5 | proposition | `Ethica.Pars1.prop_5_uniqueSubstancePerAttribute` | ✅ mechanised |  | `prop_5_uniqueSubstancePerAttribute` — direct application of A12 (substantive metaphysical commitment, auxiliary_axioms.md §III). |
+| 1p6 | proposition | `Ethica.Pars1.prop_6_substanceNotProducedByAnother` | ✅ mechanised |  | `prop_6_substanceNotProducedByAnother` (in `Causation.lean`-section of `Propositions.lean`) via Prop. III contrapositive + A12. |
+| 1p7 | proposition | `Ethica.Pars1.prop_7_existenceBelongsToSubstance` | ✅ mechanised |  | `prop_7_existenceBelongsToSubstance` — direct application of A13. Corollaries: `prop_7_natureRequiresExistence` (via A11, **first load-bearing use of A11**), `prop_7_substanceIsCausaSui`. |
+| 1p8 | proposition | `Ethica.Pars1.prop_8_substanceIsNotFinite` | 🟡 partial | GAP-8a | `prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The "absolutely infinite" reading (Def. VI) requires GAP-8a (cardinality). |
+| 1p9 | proposition | `—` | 🚫 blocked |  | Needs reality-measure / counting framework. |
+| 1p10 | proposition | `Ethica.Pars1.prop_10_attributePerSe` | ✅ mechanised |  | `prop_10_attributePerSe`. |
+| 1p11 | proposition | `—` | ⏳ deferred |  | The big payoff. **Critical path is longer than initially estimated.** Bennett 1984 §18 catalogues four reading paths through Spinoza's *demonstrationes* (causa-sui direct; reductio via PSR; power-based; *a posteriori* in the scholium); each requires at least one substantive Section III commitment **beyond** A12 + A13 + GAP-8a. Candidates: a "consistent essence ⇒ instantiation" axiom (Della Rocca / modal ontological-argument flavour), or its PSR-flavoured equivalent. Bennett line holds these commitments are not derivable within Spinoza's stated axioms. Closing **GAP-8a (cardinality)** alone is **not sufficient**; additional Section III commitment(s) are required for at least one of the four reading paths. |
+| 1p12 | proposition | `—` | ⏳ deferred |  | Depends on Prop. X. |
+| 1p13 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XII. |
+| 1p14 | proposition | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | ✅ mechanised |  | `prop_14_onlyGodIsSubstance` mechanised in short form via A12 + A14 + A15 (Section III commitments) — **closing GAP-8b + GAP-13** in the process. 3-line proof, `sorry`-free. The 📜 marker is retained because the proof rests on three Section III axioms (V, VI, X are still the only theorems mechanised in the substantive sense). `Models/TwoSubstance.lean` **falsifies A15** and is therefore a Bennett-line non-Spinoza bench — it cannot carry a `Pars1Axioms` instance, which is the correct migration outcome. |
+| 1p15 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XIV + Defs. III, V. |
+| 1p16 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XI + Def. VI. |
+| 1p17 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XI + Def. VII. |
+| 1p18 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XV + Prop. XVI. |
+| 1p19 | proposition | `—` | ⏳ deferred |  | Depends on Def. VIII + Prop. XI. |
+| 1p20 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XIX + Def. VI. |
+| 1p21 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XI + XVI. |
+| 1p22 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXI. |
+| 1p23 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXI + XXII. |
+| 1p24 | proposition | `—` | ⏳ deferred |  | Depends on Def. I + Prop. XV. |
+| 1p25 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XV + XXIV. |
+| 1p26 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXV. |
+| 1p27 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXVI. |
+| 1p28 | proposition | `—` | ⏳ deferred |  | **Crucial for finite mode causation; this is what review §3.1 protects.** |
+| 1p29 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXV–XXVIII. |
+| 1p30 | proposition | `—` | ⏳ deferred |  | Depends on A6 + Pars II prerequisites. |
+| 1p31 | proposition | `—` | ⏳ deferred |  | Pars II territory. |
+| 1p32 | proposition | `—` | ⏳ deferred |  | Pars II territory. |
+| 1p33 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XVI + XXVI–XXIX. |
+| 1p34 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XI + XX. |
+| 1p35 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXXIV. |
+| 1p36 | proposition | `—` | ⏳ deferred |  | Depends on Prop. XXIX + XXV. |
 
-| Prop | Statement (abbrev.)                                             | Status | Lean name / location |
-|------|-----------------------------------------------------------------|--------|----------------------|
-| I    | Substance is by nature prior to its modifications.              | 🟡     | `prop_1_substanceDisjointFromModes` (disjointness only; priority — GAP-6). |
-| II   | Two substances of different attributes have nothing in common.  | ✅     | Two readings, both mechanised: `prop_2_distinctSubstancesShareNothing` (Della-Rocca form, in `Propositions.lean`) and `prop_2_via_def3` (Spinoza-textual form via A5ₛ, in `Causation.lean`). `prop_2_forms_equivalent` records the bridge. Closes GAP-10. |
-| III  | Things with nothing in common cannot be cause of each other.    | 🟡     | `prop_3_noCommonNoCause` in `Causation.lean` (substance-restricted — review §3.1). |
-| IV   | Distinct things differ by attributes or by affections.          | ✅ (with qualifier) | Two theorems: `prop_4_partition` and `prop_4_distinguishedByAttributesOrCategory`. The latter is **information-asymmetric**: the both-substances case carries no-shared-attribute (A12 contrapositive), but the both-modes case is *structurally captured* (`Mode x ∧ Mode y`) without internal mode-individuation content — Spinoza's "ex diversitate earundem affectionum" awaits Pars II. The two mixed-category cases (`Substance ∧ Mode`, `Mode ∧ Substance`) **exceed Spinoza's textual scope** but are required by Lean's exhaustiveness; this is a cost of mechanisation, not a textual divergence. |
-| V    | No two substances of same nature/attribute.                     | ✅     | `prop_5_uniqueSubstancePerAttribute` — direct application of A12 (substantive metaphysical commitment, auxiliary_axioms.md §III). |
-| VI   | One substance cannot be produced by another.                    | ✅     | `prop_6_substanceNotProducedByAnother` (in `Causation.lean`-section of `Propositions.lean`) via Prop. III contrapositive + A12. |
-| VII  | Existence belongs to the nature of substance.                   | ✅     | `prop_7_existenceBelongsToSubstance` — direct application of A13. Corollaries: `prop_7_natureRequiresExistence` (via A11, **first load-bearing use of A11**), `prop_7_substanceIsCausaSui`. |
-| VIII | Every substance is necessarily infinite.                        | 🟡     | `prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The "absolutely infinite" reading (Def. VI) requires GAP-8a (cardinality). |
-| IX   | More reality ⇒ more attributes.                                 | 🚫     | Needs reality-measure / counting framework. |
-| X    | Each attribute of a substance is per se conceived.              | ✅     | `prop_10_attributePerSe`. |
-| XI   | God necessarily exists.                                         | ⏳     | The big payoff. **Critical path is longer than initially estimated.** Bennett 1984 §18 catalogues four reading paths through Spinoza's *demonstrationes* (causa-sui direct; reductio via PSR; power-based; *a posteriori* in the scholium); each requires at least one substantive Section III commitment **beyond** A12 + A13 + GAP-8a. Candidates: a "consistent essence ⇒ instantiation" axiom (Della Rocca / modal ontological-argument flavour), or its PSR-flavoured equivalent. Bennett line holds these commitments are not derivable within Spinoza's stated axioms. Closing **GAP-8a (cardinality)** alone is **not sufficient**; additional Section III commitment(s) are required for at least one of the four reading paths. |
-| XII  | No attribute can be conceived such that substance is divisible. | ⏳     | Depends on Prop. X. |
-| XIII | Absolutely infinite substance is indivisible.                   | ⏳     | Depends on Prop. XII. |
-| XIV  | Besides God, no substance can be given or conceived.            | 📜     | `prop_14_onlyGodIsSubstance` mechanised in short form via A12 + A14 + A15 (Section III commitments) — **closing GAP-8b + GAP-13** in the process. 3-line proof, `sorry`-free. The 📜 marker is retained because the proof rests on three Section III axioms (V, VI, X are still the only theorems mechanised in the substantive sense). `Models/TwoSubstance.lean` **falsifies A15** and is therefore a Bennett-line non-Spinoza bench — it cannot carry a `Pars1Axioms` instance, which is the correct migration outcome. |
-| XV   | Whatever is, is in God; nothing without God can be conceived.   | ⏳     | Depends on Prop. XIV + Defs. III, V. |
-| XVI  | From divine nature, infinite things in infinite ways follow.    | ⏳     | Depends on Prop. XI + Def. VI. |
-| XVII | God acts from the laws of his own nature alone.                 | ⏳     | Depends on Prop. XI + Def. VII. |
-| XVIII| God is the immanent, not transitive, cause of all things.       | ⏳     | Depends on Prop. XV + Prop. XVI. |
-| XIX  | God / all attributes of God are eternal.                        | ⏳     | Depends on Def. VIII + Prop. XI. |
-| XX   | God's existence and essence are one and the same.               | ⏳     | Depends on Prop. XIX + Def. VI. |
-| XXI  | All that follows from absolute nature of any attribute is infinite & eternal. | ⏳ | Depends on Prop. XI + XVI. |
-| XXII | What follows from a modified attribute is also infinite & eternal. | ⏳ | Depends on Prop. XXI. |
-| XXIII| Every necessarily-existing infinite mode follows from God's attribute. | ⏳ | Depends on Prop. XXI + XXII. |
-| XXIV | Essence of things produced by God does not involve existence.   | ⏳     | Depends on Def. I + Prop. XV. |
-| XXV  | God is the efficient cause not only of existence but of essence of things. | ⏳ | Depends on Prop. XV + XXIV. |
-| XXVI | Things determined to act are determined by God.                 | ⏳     | Depends on Prop. XXV. |
-| XXVII| Things determined by God cannot render themselves undetermined. | ⏳     | Depends on Prop. XXVI. |
-| XXVIII| Every singular thing's existence and action is determined by another finite cause, ad infinitum. | ⏳ | **Crucial for finite mode causation; this is what review §3.1 protects.** |
-| XXIX | Nothing in nature is contingent; all is determined by divine necessity. | ⏳ | Depends on Prop. XXV–XXVIII. |
-| XXX  | An actually existing intellect comprehends God's attributes and his affections. | ⏳ | Depends on A6 + Pars II prerequisites. |
-| XXXI | The actually existing intellect is a mode of thinking.          | ⏳     | Pars II territory. |
-| XXXII| Will is not a free cause but a necessary one.                   | ⏳     | Pars II territory. |
-| XXXIII| Things could not have been produced in any other way or order. | ⏳     | Depends on Prop. XVI + XXVI–XXIX. |
-| XXXIV | God's power = God's essence.                                   | ⏳     | Depends on Prop. XI + XX. |
-| XXXV | What we conceive to be in God's power necessarily exists.       | ⏳     | Depends on Prop. XXXIV. |
-| XXXVI| Nothing exists from whose nature an effect does not follow.     | ⏳     | Depends on Prop. XXIX + XXV. |
+---
 
 **Tally** (the "fully mechanised" count excludes theorems that are
 direct invocations of a Section III commitment axiom; it reflects
@@ -158,17 +175,55 @@ mechanisation altogether.
 
 ---
 
-## Models
+## Corollaries (proved + planned)
 
-| Model | Role | Layer | Status |
-|-------|------|-------|--------|
-| Single-substance (`Unit`) | Consistency witness; S5 modal collapse | Base + modal | ✅ `Models/SingleSubstance.lean` — full `Pars1Axioms` + `CausalAxioms` + all six modal-layer instances on `Unit` × `Unit`. Bridges A18/A19/A20/A21 discharge trivially; A16/A17 hold vacuously. Prop. XIV applies. |
-| Two-substance Bennett-line bench | A15 falsifier (post-promotion) | Base | ✅ `Models/TwoSubstance.lean` — `EthicaWorld` only; **falsifies A15** via `twosubst_falsifies_A15`. |
-| Multi-world A18 bridge-bite | A18 non-trivial bite witness | Modal | ✅ `Models/MultiWorld.lean` — `Thing := necessary \| contingent`, `World := w0 \| w1`. A18 fires non-vacuously on the `False ↔ False` branch. Does **not** exercise A19/A20/A21. |
-| A12 counter-model | Irreducibility witness (Bennett #1) | StatedAxioms + PSR | ✅ `Models/Counterexamples.lean` `A12CounterModel` — 4-element all-substance world; `StatedAxioms` + `PSRSubstance` satisfied, A12 falsified. Kernel-level hard fact. |
-| A15 counter-model | Irreducibility witness (Bennett #2) | StatedAxioms + plenitude | ✅ `Models/Counterexamples.lean` `A15CounterModel` — 3-element all-substance world; `StatedAxioms` + plenitude satisfied, A15 falsified. Kernel-level hard fact. |
-| Multi-attribute substance | Planned future bench | Base | ⏳ `MultiAttribute.lean` (not started). |
-| Prop. III bite-test | Non-identity `Cause` exercising A4ₛ + A5ₛ contrapositively | Causal | ⏳ Not started; current TwoSubstance uses identity-restricted `Cause` so doesn't exercise A4ₛ+A5ₛ. |
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| 1p2c1 | corollary | `Ethica.Pars1.prop_2_via_def3` | ✅ mechanised |  | Alternative mechanisation of Prop. II (Spinoza-textual form via A5ₛ, in `Causation.lean`); anchored to Prop. II's statement. Registered under Prop. II for the coverage audit — not a separate Spinozistic corollary. |
+| 1p2c2 | corollary | `Ethica.Pars1.prop_2_forms_equivalent` | ✅ mechanised |  | Documentation alias recording the bridge between Prop. II's two readings (`¬ sameNature` ↔ `¬ intelligibleThrough`); infrastructure, not a Spinozistic corollary. |
+| 1p2c3 | corollary | `Ethica.Pars1.sameNature_symm` | ✅ mechanised |  | Helper lemma: symmetry of `sameNature` (Causation.lean); infrastructure for Prop. III, not a Spinozistic corollary. Latin/elwes null: no direct source anchor. |
+| 1p3c1 | corollary | `Ethica.Pars1.prop_3_noCommonNoCause_symm` | ✅ mechanised |  | Symmetric corollary of Prop. III (Causation.lean); Spinoza states Prop. III without privileging a direction. |
+| 1p3c2 | corollary | `Ethica.Pars1.cause_implies_sameNature` | ✅ mechanised |  | Contrapositive of Prop. III (both substances, `Cause x y` ⇒ `sameNature x y`); infrastructure lemma consumed by Prop. VI. |
+| 1p4c1 | corollary | `Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory` | ✅ mechanised |  | Full distinguishability form of Prop. IV (four-case dichotomy); see row 1p4's note for the information-asymmetry and mixed-category qualifiers. |
+| 1p6c1 | corollary | `—` | ⏳ deferred |  | Corollary of Prop. VI (source text only; not yet formalised — content partly present in Prop. VII's demonstration chain). |
+| 1p7c1 | corollary | `Ethica.Pars1.prop_7_natureRequiresExistence` | ✅ mechanised |  | Prop. VII corollary: the *natureRequiresExistence* form, recovered via A11 (**first load-bearing use of A11**). Anchored to Def. I, whose second clause is the corollary's content. |
+| 1p7c2 | corollary | `Ethica.Pars1.prop_7_substanceIsCausaSui` | ✅ mechanised |  | Prop. VII corollary: every substance is *causa sui* (full Def. I form). Anchored to Def. I. |
+| 1p8c1 | corollary | `—` | ⏳ deferred |  | Corollary of Prop. VIII (source text only; not yet formalised). |
+| 1p14c1 | corollary | `—` | ⏳ deferred |  | Corollary I of Prop. XIV (source text only; not yet formalised — God's uniqueness). |
+| 1p14c2 | corollary | `—` | ⏳ deferred |  | Corollary II of Prop. XIV (source text only; not yet formalised). |
+| 1p16c1 | corollary | `—` | ⏳ deferred |  | Planned corollary I of Prop. XVI (not yet formalised). |
+| 1p16c2 | corollary | `—` | ⏳ deferred |  | Planned corollary II of Prop. XVI (not yet formalised). |
+| 1p16c3 | corollary | `—` | ⏳ deferred |  | Planned corollary III of Prop. XVI (not yet formalised). |
+
+---
+
+## Modal layer (`Ethica/Pars1/ModalForm.lean`)
+
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| mprop_1_priority | modal | `Ethica.Pars1.Modal.prop_1_priority` | ✅ mechanised | GAP-6 | Modal-layer Prop. I priority form: under A16/A17-candidate `ConceptualDepAxioms` (`ModalForm.lean`). Latin/elwes null: no direct source anchor — statement is the modal-layer reading (*prior natura* as asymmetric `conceptualDep`) of Prop. I. Anchor: 1p1. |
+| msubstance_exists_at_every_world | modal | `Ethica.Pars1.Modal.substance_exists_at_every_world` | ✅ mechanised |  | Modal A13: every substance exists at every world — A13 + A18 (`ax_involvesExistence_iff_necExists`). Latin/elwes null: no direct source anchor — modal-layer counterpart of A13. Anchor: 1p7. |
+| mprop_5_demote_via_PSR_all_attributes | modal | `Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes` | ✅ mechanised |  | Partial demote of A12 via A22 (`PSRSubstance`): substances sharing **all** attributes are identical; full A12 is NOT derivable (kernel-level witness `A12CounterModel`). Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: 1p5. |
+| mprop_7_demote_via_PSR | modal | `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | ✅ mechanised |  | Full demote of A13 via A23 (`PSRSelfCause`) + A18 + A3-first-clause — modal translation at equal strength, not a reduction. Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: 1p7. |
+| mprop_A14_demote_via_PSR | modal | `Ethica.Pars1.Modal.prop_A14_demote_via_PSR` | ✅ mechanised |  | Full demote of A14 via A24 (`PSREssencePerception`) — trivial redescription at equal strength. Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: aux14. |
+| mprop_A15_demote_via_decomposition | modal | `Ethica.Pars1.Modal.prop_A15_demote_via_decomposition` | ✅ mechanised |  | A15 demote via A25 (plenitude) + A26 (god uniqueness) jointly — decomposition, not reduction; plenitude alone fails (`A15CounterModel`). Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: aux15. |
+
+---
+
+## Models (`Ethica/Pars1/Models/`)
+
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| model-singleSubstance | model | `—` | ✅ mechanised |  | Consistency witness; S5 modal collapse (`Ethica/Pars1/Models/SingleSubstance.lean`, `Unit` × `Unit`). Full `Pars1Axioms` + `CausalAxioms` + all six modal-layer instances. Bridges A18/A19/A20/A21 discharge trivially; A16/A17 hold vacuously. Prop. XIV applies. Latin/elwes null: model, no source anchor. |
+| cmtwosubst_falsifies_A15 | model | `Ethica.Pars1.Models.TwoSubstance.twosubst_falsifies_A15` | ✅ mechanised |  | Two-substance Bennett-line bench (`Ethica/Pars1/Models/TwoSubstance.lean`, `EthicaWorld` only): A15 falsifier (post-promotion) via `twosubst_falsifies_A15`. Cannot carry a `Pars1Axioms` instance — the correct migration outcome. Latin/elwes null: model, no source anchor. |
+| model-multiWorld | model | `—` | ✅ mechanised |  | Multi-world A18 bridge-bite witness (`Ethica/Pars1/Models/MultiWorld.lean`; `Thing := necessary \| contingent`, `World := w0 \| w1`). A18 fires non-vacuously on the `False ↔ False` branch. Does **not** exercise A19/A20/A21. Latin/elwes null: model, no source anchor. |
+| cmA12_falsified | model | `Ethica.Pars1.Models.Counterexamples.A12CounterModel.A12_falsified` | ✅ mechanised |  | A12 counter-model (Bennett-line evidence #1, `Models/Counterexamples.lean` `A12CounterModel`): 4-element all-substance world; `StatedAxioms` + `PSRSubstance` satisfied, A12 falsified. Kernel-level hard fact that full A12 is not derivable from the stated register + PSR. Latin/elwes null: model, no source anchor. |
+| cmg1_IsGod | model | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₁_IsGod` | ✅ mechanised |  | Helper theorem of `A15CounterModel` (`Models/Counterexamples.lean`): `T.g₁` is a god. Latin/elwes null: model-internal lemma, no source anchor. |
+| cmg2_IsGod | model | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₂_IsGod` | ✅ mechanised |  | Helper theorem of `A15CounterModel` (`Models/Counterexamples.lean`): `T.g₂` is a god. Latin/elwes null: model-internal lemma, no source anchor. |
+| cmplenitude_holds | model | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.plenitude_holds` | ✅ mechanised |  | `A15CounterModel` satisfies plenitude (each god is its own attribute-bearer) while A15 fails — plenitude alone cannot deliver A15. Latin/elwes null: model-internal lemma, no source anchor. |
+| cmA15_falsified | model | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.A15_falsified` | ✅ mechanised |  | A15 counter-model (Bennett-line evidence #2, `Models/Counterexamples.lean` `A15CounterModel`): 3-element all-substance world; `StatedAxioms` + plenitude satisfied, A15 falsified. Kernel-level hard fact. Latin/elwes null: model, no source anchor. |
+| model-multiAttribute | model | `—` | ⏳ deferred |  | Planned future bench `Models/MultiAttribute.lean` (not started). Latin/elwes null: model, no source anchor. |
+| model-prop3BiteTest | model | `—` | ⏳ deferred |  | Prop. III bite-test bench (not started): non-identity `Cause` exercising A4ₛ + A5ₛ contrapositively; current TwoSubstance uses identity-restricted `Cause` so doesn't exercise A4ₛ+A5ₛ. Latin/elwes null: model, no source anchor. |
 
 ---
 
@@ -182,3 +237,4 @@ formalisations of Pars I — base FOL, modal S5, categorical / topos.
 | Base FOL    | 🟡     | `Ethica/Pars1/*` (this work) |
 | Modal S5    | 🟡     | `Ethica/Pars1/ModalForm.lean` — fully connected scaffold with all four demote attempts executed. Bridges A18/A19/A20/A21, candidates A16/A17 (Prop. I priority), Section III commitments A22 (PSR-substance), A23 (PSR-self-cause), A24 (PSR-essence-perception), A25/A26 (PSR-plenitude + god-uniqueness). **A18 load-bearing**: `substance_exists_at_every_world` proves `Substance s → ∀ w, existsAt s w` via A13 + A18. **A12 demote (Della Rocca route)**: `prop_5_demote_via_PSR_all_attributes` proves *partial* A12 (all-shared-attributes → identity) from A22; the full any-shared-attribute reading is **NOT** derivable — witnessed at kernel level by `A12CounterModel` and the `A12_falsified` theorem in `Models/Counterexamples.lean`. **A13 demote (modal translation)**: `prop_7_demote_via_PSR` delivers full A13 via A23 + A18 + A3-first-clause; equal-strength translation, not reduction. **A14 demote (essence-perception)**: `prop_A14_demote_via_PSR` delivers full A14 via A24 — trivial redescription modulo `Attribute` unfolding. The genuine universality clause that resists PSR demote is A15, not A14. **A15 demote (decomposition)**: `prop_A15_demote_via_decomposition` delivers A15 via A25 + A26 jointly; plenitude alone fails — witnessed by `A15CounterModel` and the `A15_falsified` theorem. **Demote taxonomy**: A12 (partial-only, irreducible), A13 (modal translation, equal strength), A14 (trivial redescription, equal strength), A15 (decomposition required, irreducible). The engineering separation forced by Lean's diamond inheritance — a typeclass-mechanism layering that treats attribute as a "basic and irreducible way of being" (Bennett 1984 §16, p. 61) — contrasts with the unified PSR-driven structure Della Rocca's reading would require. |
 | Categorical | ⏳     | `Ethica/Pars1/CategoryForm.lean` (not started) |
+
