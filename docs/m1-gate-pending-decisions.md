@@ -2,7 +2,7 @@
 
 **Status of this file**: it is the human decision gate for the
 project owner at the M1 gate. Nothing recorded here is committed as
-an axiom. The P11–P13 reading paths (Bennett 1984 §18) are
+an axiom. The P11 reading paths (Bennett 1984 §18) are
 *documented, not formalised*; any adoption is a separate, explicitly
 approved promotion executed under the §6 promotion protocol
 (`docs/gaps.md`).
@@ -35,7 +35,7 @@ and when.
 | # | Decision | Options | Recommendation | Cost |
 |---|----------|---------|----------------|------|
 | D1 | P11 Path A — causa-sui / a priori direct (Def. I + P7 reading) | (a) adopt as final for M1 (conditional form only); (b) attempt a base-layer extension via A35 (`∀ x, causaSui x → inItself x`, GAP-29's existing candidate) | **(a) adopt.** The conditional form is fully mechanised (see above); the path cannot deliver the existential (a pure existential is not derivable from the register's universal commitments — that is Path B's territory) | Philosophical: Bennett 1984 §18 — the ontological-argument cost is already priced inside A13 ("essence involves existence" as an axiom is P11's conclusion restated as a definition); no additional cost. Mechanical: none |
-| D2 | P11 Path B — reductio via PSR (the plenitude route to the existential) | (a) promote A25 (plenitude) + A26 (god uniqueness) + NEW **A42-candidate** `ax_some_substance : ∃ s : Thing, Substance s` to `Pars1Axioms`, yielding the unconditional `∃ g, IsGod g` ∧ ∀ w existsAt g w (chain: A42 → A14 → A25, then mprop_19; P13 exclusivity via A26 + P14); (b) same three as §5 hypotheses; (c) defer to M2 | **(c) defer to M2.** A42 alone is cheap and benign (non-vacuity — an empty-substance model satisfies the whole register today), but A25 is the strong plenitude principle Bennett 1984 rejects; adopting it flips the project's interpretation profile from Bennett-line to Della-Rocca-line on modal plenitude. Keep the chain recorded here so M2 can execute the §6 protocol in one pass | Mechanical: §6(a)–(d) promotion churn (field + docstrings + auxiliary_axioms.md + model migration/flagging). Philosophical: A25 = "every realised substance attribute is instantiated in some god" — over-generous per Bennett; the reductio's PSR reading relocates rather than reduces |
+| D2 | P11 Path B — reductio via PSR (the plenitude route to the existential) | (a) promote A25 (plenitude) + A26 (god uniqueness) + NEW **A42-candidate** `ax_some_substance : ∃ s : Thing, Substance s` to `Pars1Axioms`, yielding the unconditional `∃ g, IsGod g` ∧ ∀ w existsAt g w (chain: A42 → A14 → A25, then mprop_19; P14's exclusivity via A26); (b) same three as §5 hypotheses; (c) defer to M2 | **(c) defer to M2.** A42 alone is cheap and benign (non-vacuity — an empty-substance model satisfies the whole register today), but A25 is the strong plenitude principle Bennett 1984 rejects; adopting it flips the project's interpretation profile from Bennett-line to Della-Rocca-line on modal plenitude. Keep the chain recorded here so M2 can execute the §6 protocol in one pass | Mechanical: §6(a)–(d) promotion churn (field + docstrings + auxiliary_axioms.md + model migration/flagging). Philosophical: A25 = "every realised substance attribute is instantiated in some god" — over-generous per Bennett; the reductio's PSR reading relocates rather than reduces |
 | D3 | P11 Path C — power-based (the scholium's "more attributes → more power → necessarily exists") | (a) commit GAP-8a cardinality first, then an A43-candidate "infinite attributes → necessary existence"; (b) reject as a separate path | **(b) reject.** Formally the path collapses onto Path A: `PotentiaDei`'s causa-sui half *is* `involvesExistence` (A11), and "infinite attributes → involvesExistence" is A13 on the `IsGod` instance — trivial. The path's distinctive content is exactly the cardinality clause, which is D5's decision, not a new one | Mechanical: none (avoided). Philosophical (of the path itself): Bennett treats "the most powerful being must exist" as the weakest scholium move — rejecting it costs nothing the formalisation needs |
 | D4 | P11 Path D — a posteriori in the scholium ("God cannot be conceived as not existing") | (a) commit **A44-candidate** `ax_necExist_notConceivableAbsent : ∀ x : Thing, involvesExistence x → ¬ conceivableWithout x` + the epistemic premise as a §5 hypothesis, once Pars II idea/ideatum machinery (GAP-34) defines `conceivableWithout`; (b) reject for M1 | **(b) reject for M1.** Blocked on GAP-34 machinery (no conceivability vocabulary exists at any layer); revisit with Pars II. Not 90% there — 0% formal: the path needs two fresh commitments (the conceivability vocabulary's bridge + the inference "not conceivable as absent → exists", itself a contested PSR-flavoured step Bennett 1984 §18 would resist) | Mechanical: Pars II idea/ideatum machinery + two A-candidates. Philosophical: conceivability claims do not entail existence claims without a further bridge — the relocation cost is high and the epistemic premise ("respectu defectus nostræ cognitionis") is Spinoza's own flagged weak point |
 | D5 | GAP-8a counting framework (1p9, GAP-18, GAP-26 family) | (a) add a Mathlib-free counting module now; (b) defer to M2 (vocabulary-only module, then per-proposition cardinality axioms); (c) wait for Mathlib | **(b) defer to M2.** Probe-verified: Lean 4.13 core has NO `Finite` / `Fintype` / `Set` / `Cardinal` (Mathlib-free); the vocabulary must be hand-rolled (`Injective` + `CountablyInfiniteWithin` over `Nat → Thing`). Vocabulary cost is low, but zero M1 rows are load-bearing on it, and each family member needs a fresh Section III cardinality axiom on top — the per-proposition philosophical commitment is the real price (Bennett 1984 §19 on P16) | Mechanical: low (~60–100 lines + registry rows). Philosophical: per-proposition cardinality axioms — committing them would over-claim exactly where Spinoza's text most exceeds his stated axioms |
@@ -45,7 +45,7 @@ and when.
 
 ---
 
-## P11–P13 reading-path details (Bennett 1984 §18)
+## P11 reading-path details (Bennett 1984 §18)
 
 For each path: (i) the exact Section III commitment needed, with
 signature; (ii) how far the existing machinery already carries it;
@@ -72,7 +72,7 @@ signature; (ii) how far the existing machinery already carries it;
   `ax_god_unique : ∀ g₁ g₂ : Thing, IsGod g₁ → IsGod g₂ → g₁ = g₂`
   (registered). With A14 (committed): A42 → A14 → A25 gives
   `∃ g, IsGod g`; `mprop_19_god_necExists` then gives necessary
-  existence at every world; P13's exclusivity via A26 + P14.
+  existence at every world; P14's exclusivity via A26.
 - (ii) ~90% there: all of the chain is committed or registered
   except A42. The formalisation cost of the existential is one
   field.
@@ -82,7 +82,13 @@ signature; (ii) how far the existing machinery already carries it;
   PSR reading of the reductio relocates rather than reduces the
   commitment. A42 itself is benign (non-vacuity), but note the
   honest oddity: the register today is satisfied by an empty
-  universe of substances.
+  universe of substances. **Future work (not built at M1)**: a
+  kernel-checked empty-universe countermodel in `Models/` — an
+  empty-substance model satisfying the whole register — would
+  carry this claim with the same standard as
+  `A15CounterModel` (a built model proving a non-derivation);
+  today it remains a paper-level observation until that model
+  exists.
 
 ### Path C — power-based
 

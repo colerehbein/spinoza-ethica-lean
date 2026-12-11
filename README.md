@@ -3,11 +3,16 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.02331-b31b1b.svg)](https://arxiv.org/abs/2605.02331)
 [![DOI](https://zenodo.org/badge/1227587615.svg)](https://doi.org/10.5281/zenodo.20111520)
 
-> Pars I (De Deo) is mechanised through the load-bearing
-> propositions of the substance / attribute / God arc
-> (Propositions II, IV, V, VI, VII, X, XIV) and re-derived in a
-> modal-S5 layer. Two kernel-level irreducibility results
-> establish that axioms A12 (Proposition V's
+> **M1 complete**: all 36 propositions of Pars I (De Deo) are
+> encoded — 97 theorems machine-checked, zero `sorry`, zero
+> `axiom` declarations, every theorem resting only on Lean's
+> three standard logical axioms plus explicit, priced
+> commitments. Spinoza's core arc (II, IV, V, VI, VII, X, XIV,
+> XV, XIX, XX) is proved outright; where a *demonstratio* leaps,
+> the leap is a named, priced gap — see the honest-gaps ledger in
+> `docs/gaps.md` and the human-readable gate document
+> `docs/m1-review-package.md`. Two kernel-level irreducibility
+> results establish that axioms A12 (Proposition V's
 > identity-from-shared-attribute clause) and A15 (Proposition
 > XIV's universality clause) cannot be derived from stated
 > axioms plus a Della-Rocca-flavoured PSR augmentation. Per-
@@ -25,6 +30,26 @@ Euclid's *Elements*, with definitions, axioms, propositions, and
 demonstrations. He intended his metaphysics to be checked the way
 a geometer checks a construction. This repository executes that
 intention against a modern dependent-type-theory kernel.
+
+## M1 status (gate)
+
+Milestone 1 — the whole of Pars I — is at its review gate:
+
+- **36 / 36 propositions encoded** (9 proved outright, 24
+  partial with priced gaps, 2 deferred to Pars II vocabulary,
+  1 blocked on a counting framework), **97 theorems**, **166
+  registry rows**, **0 sorries**.
+- All four CI gates green: `lake build`; the sorry-grep gate;
+  `bash scripts/axiom_audit.sh --check`;
+  `python3 scripts/gen_coverage.py --check`.
+- The one great open door is unconditional Proposition XI
+  (*Deus necessario existit*): the conditional is proved, the
+  existential is a documented interpretive choice — see the
+  decision table D1–D8 in `docs/m1-gate-pending-decisions.md`.
+- The human-readable gate package for the project owner:
+  **`docs/m1-review-package.md`** (executive summary, the
+  numbers, the gap ledger in plain language, the P11 story,
+  a walkthrough of Prop. XV's proof, M2 options).
 
 ## Texts
 
