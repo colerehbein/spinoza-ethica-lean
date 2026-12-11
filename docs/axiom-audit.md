@@ -32,6 +32,13 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_16_exNecessitateDivinae` | (none) |
 | `Ethica.Pars1.prop_16c1_efficientCause` | Classical.choice |
 | `Ethica.Pars1.prop_16c2_causePerSe` | Classical.choice |
+| `Ethica.Pars1.prop_17_deusAgit` | Classical.choice |
+| `Ethica.Pars1.prop_17_noExternalConstraint` | Classical.choice |
+| `Ethica.Pars1.prop_17c1_noIncitingCause` | Classical.choice |
+| `Ethica.Pars1.prop_17c2_godIsFree` | Classical.choice |
+| `Ethica.Pars1.prop_17c2_soleFreeCause` | Classical.choice |
+| `Ethica.Pars1.prop_18_causaImmanens` | Classical.choice |
+| `Ethica.Pars1.prop_18_noTransientEffect` | Classical.choice |
 | `Ethica.Pars1.prop_1_substanceDisjointFromModes` | (none) |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |

@@ -787,6 +787,15 @@ or `∀ w, ¬ existsWithoutAt x w`) tying to the GAP-7
 `ModalEthicaWorld` machinery; the P15 clause then reads
 `∀ x, ¬ conceivableWithout x`.
 
+**Intermediate reading (Task 8 review note)**: the *demonstratio*'s
+own "nec concipi" applies to *existents* — a mode without the
+substance it is in cannot even be conceived (Def. V ties a mode's
+conception to its substance) — so the demonstrable claim itself
+splits into an *esse* half and an existent-scoped conceivability
+half; the base-layer theorem (`prop_15_nihilSineDeo`) carries only
+the esse half. Both the existent-scoped conceivability half and the
+strong modal reading resolve at the modal layer.
+
 **Status**: ⏳ open; the base-layer (demonstrated) reading is
 proved; the strong modal reading is deferred to the modal layer.
 
@@ -875,7 +884,76 @@ relation), or a Section III A29-candidate ("nothing causes a
 `causaSui` thing"). Either is a substantive commitment; not
 attempted here.
 
-**Status**: ⏳ open; registry row 1p16c3 (deferred, GAP-22).
+**Status**: ⏳ open; registry row 1p16c3 (deferred, GAP-22). The same
+A29-candidate blocks P17 Corollary I's intrinsic half (row 1p17c1,
+proved under the explicit `hnoModeCause` hypothesis — see GAP-22's
+cross-reference there).
+
+---
+
+## GAP-23 — Def. VII's existence-clause bridge for `Free` (P17 Corollary II)
+
+**Location**: `Ethica/Pars1/Propositions2.lean`,
+`prop_17c2_godIsFree`, `prop_17c2_soleFreeCause`.
+
+**Issue**: Corollary II — *"solum Deum esse causam liberam"* — is the
+load-bearing free-cause claim, but the committed register cannot even
+deliver "God is free": `Free x := freelyExistent x` is a thin alias
+over an unconstrained `EthicaWorld` primitive (GAP-9), and no axiom
+links `freelyExistent` to `Substance` / `involvesExistence`. The
+Elwes *demonstratio*'s route ("God alone exists by the sole necessity
+of his nature, by Prop. xi. and Prop. xiv., Coroll. i.") needs two
+bridges:
+
+- `∀ s, Substance s → freelyExistent s` — D7's existence-clause for
+  substances (an A30-candidate: it reads A13 / P7's "substance
+  involves existence" in Def. VII's vocabulary, but the
+  identification is a fresh Section III commitment);
+- `∀ x, freelyExistent x → Substance x` — the converse: freedom is
+  substance-exclusive. This excludes freely-existent modes, which
+  P29's "omnia ex necessitate divinæ naturæ" would otherwise
+  threaten; without it, no uniqueness ("the *solum*") is derivable.
+
+Additionally, the *cause* half of "causa libera" (God as a free
+*cause*, not merely free) needs the GAP-21 bridge plus
+non-emptiness of `caditIntellectumInfinitum`, neither committed.
+
+**Resolution path**: promote the A30-candidate pair at the modal
+layer or commit it as `Pars1Axioms` fields (then P14 routes every
+free thing to the named god); the Pars II agency machinery (GAP-9's
+second clause) is the eventual home for the acting side of "free
+cause".
+
+**Status**: ⏳ open; both halves proved under the explicit §5
+hypotheses (registry rows 1p17c2 / 1p17c2b, partial, GAP-23).
+
+---
+
+## GAP-24 — InGod → caditIntellectumInfinitum coverage bridge (P18 "omnium rerum")
+
+**Location**: `Ethica/Pars1/Propositions2.lean`,
+`prop_18_causaImmanens` (explicit `hcover` hypothesis, §5 form).
+
+**Issue**: P18's *demonstratio* infers from P16 Corollary I that God
+is the cause of the things that are *in him* (*"adeoque (per
+corollarium I propositionis 16 hujus) Deus rerum quæ in ipso sunt,
+est causa"*). But P16c1's quantifier runs over
+`caditIntellectumInfinitum`, while "omnium rerum" (via P15) quantifies
+over everything in God. Connecting the two domains needs the coverage
+bridge `InGod hexists x → caditIntellectumInfinitum x` — "everything
+in God falls within the sphere of the infinite intellect" — a
+substantive commitment absent from the stated register (it is not a
+restatement of A27, which runs the other way: cadit → sequitur).
+
+**Resolution path**: commit an A31-candidate coverage bridge, or
+derive it at the modal layer (a world-relative reading of P16's
+gloss). Either is a fresh Section III commitment — a relocation, not
+an elimination.
+
+**Status**: ⏳ open; `prop_18_causaImmanens` runs under the explicit
+`hcover` hypothesis (registry row 1p18, partial, GAP-21 + GAP-24).
+The hypothesis-free 'non vero transiens' half
+(`prop_18_noTransientEffect`) is proved from P15 alone (row 1p18b).
 
 ---
 

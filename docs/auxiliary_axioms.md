@@ -595,6 +595,14 @@ the infinite-mode shells awaits `sequiturModificato`), GAP-18
 (cardinality clause), GAP-21 (the sequitur → efficient-Cause bridge
 for Corollary I).
 
+**Demote-path note (parity with A12/A13)**: no modal-translation
+route exists on causal-layer vocabulary — the modal layer translates
+`Cause` (`causeAt`, A21) but has no counterpart for
+`sequiturAbsolutaNatura`, so A27 has nothing to translate into; at
+most a PSR-flavoured candidate could be formulated, and that would
+relocate the commitment, not reduce it. Not attempted; recorded for
+parity with the A12/A13 demote entries.
+
 ---
 
 # Modal-layer auxiliary axioms
