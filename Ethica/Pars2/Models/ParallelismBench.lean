@@ -185,6 +185,16 @@ instance pars2HubB : Pars2CausalWorld Bool where
   cognitioPrimiGeneris _    := False
   cognitioSecundiGeneris _  := False
   cognitioTertiiGeneris _   := False
+  -- the 2p43–2p49 vocabulary (GAP-44): empty in this model — the
+  -- parallelism bench consumes none of it (the `commune*` precedent).
+  necessarioContemplatur _ _ := False
+  contingenterContemplatur _ _ := False
+  subSpecieAeternitatis _ _ := False
+  involvitEssentiamDei _    := False
+  cognitioEssentiaeDei _    := False
+  Affirmatio _              := False
+  Negatio _                 := False
+  involvitAffirmationem _ _ := False
 
 /-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents; 2a4 is witnessed by the

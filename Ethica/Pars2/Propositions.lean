@@ -50,9 +50,21 @@
     relation `sequiturExIdea` (2p40), and the kinds-classification
     (2p41) — the falsity/verity readings of 2p41 are disclosed, not
     faked (no falsity or verity predicate; GAP-34's territory).
+  - 2p43–2p49 (the closing arc): the idea-of-idea loop (2p43, composing
+    from 2p20's machinery), reason's necessity and the eternity-species
+    (2p44 + c1 + c2, new contemplation vocabulary), the involvement of
+    God's essence in every idea of an existing singular thing (2p45)
+    and the adequacy of that cognition (2p46–2p47), the denial of free
+    will with the P28 regress (2p48, consuming `prop_28_regress` through
+    the hub), and the affirmation-in-the-idea thesis with the
+    will/intellect corollary (2p49 + c, the new affirmation
+    vocabulary). All §5 pricings are GAP-44; the scholia are quoted
+    (rows 2p43n / 2p44n / 2p47n / 2p48n / 2p49n), with 2p43n's
+    *"veritas norma sui et falsi est"* anchored verbatim.
 -/
 import Ethica.Pars2.Composition
 import Ethica.Pars1.Propositions2
+import Ethica.Pars1.Propositions5
 import Ethica.Pars1.Propositions6
 
 namespace Ethica.Pars2
@@ -2110,5 +2122,856 @@ theorem prop_241_kindsFalsityVerity
   ⟨hkindsPrimi x, hkindsSecTert x⟩
 
 end prop_241
+
+/-! ### Propositio II.43 — who has a true idea knows that he has it -/
+
+section prop_243
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.43** — he who has a true idea simultaneously knows that
+    he has a true idea, and cannot doubt of the truth of the thing
+    perceived (registry row 2p43).
+
+    LA: *Qui veram habet ideam, simul scit se veram habere ideam nec
+    de rei veritate potest dubitare.*
+    EN (Elwes): "He, who has a true idea, simultaneously knows that he
+    has a true idea, and cannot doubt of the truth of the thing
+    perceived."
+
+    Demonstratio (quoted, opening): *Idea vera in nobis est illa quæ in
+    Deo quatenus per naturam mentis humanæ explicatur, est adæquata
+    (per corollarium propositionis 11 hujus). Ponamus itaque dari in
+    Deo quatenus per naturam mentis humanæ explicatur, ideam adæquatam
+    A. Hujus ideæ debet necessario dari etiam in Deo idea quæ ad Deum
+    eodem modo refertur ac idea A (per propositionem 20 hujus cujus
+    demonstratio universalis est).*
+
+    Mechanisation (the idea-of-idea LOOP): from an adequate idea `i`
+    pertaining to a human mind `m`, produce an idea `j` OF `i` that is
+    itself adequate and pertains to the same mind — the *"simul scit se
+    veram habere ideam"* half read at the idea-level (2p20's
+    machinery is `prop_220_ideaOfMindInGod`; 2p3's idea-forming route
+    is `hideaform`). Derived halves: `i` and `j` in God (P15). The bridge
+    `hideaIdeaAdequata` (GAP-44, over GAP-34's family) carries all
+    three of the idea-of-idea's conjuncts — its EXISTENCE, its
+    ADEQUACY, and its pertaining to the mind — because only the first
+    is derivable (2p3/`hideaform`, the same route `prop_220` uses); the
+    other two are the priced step.
+
+    Pricing options considered for the bridge (per the pricing
+    discipline):
+    (a) *Derive from 2p20's universal proof plus 2p11c* — the
+        demonstratio's own route; rejected: 2p20's machinery (via
+        2p3/`hideaform`) delivers the idea-of-idea's EXISTENCE and its
+        in-God reference, but the adequacy of that idea and its being
+        "in ipsa mente" need the idea/ideatum agreement (GAP-34) — a
+        priced bridge in hypothesis clothing (the 2p12 option-(a)
+        precedent). Splitting the derivable conjunct out would leave
+        the same adequacy bridge to pay and only add plumbing, so the
+        one hypothesis carries the whole shape.
+    (b) *The idea-of-idea adequacy bridge as one §5 hypothesis of the
+        needed shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test: the self-adequacy of ideas is per-idea
+        epistemic content, not structural causal machinery.
+
+    NOT faked (disclosed): *"nec de rei veritate potest dubitare"* —
+    there is no doubt predicate at this layer (`dubitatio` is 2p49n's
+    *"certitudo … non vero dubitationis privatio"* territory); the
+    statement's negative half is quoted in the scholium block below and
+    NOT encoded. The scholium's *"veritas norma sui et falsi est"* is
+    quoted-not-formalised (row 2p43n, the 1p19n pattern). -/
+theorem prop_243_trueIdeaKnowsItself
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaIdeaAdequata : ∀ m i : Thing, Mens m → IdeaAdequata i →
+      pertinetEssentiae i m →
+      ∃ j : Thing, Idea j ∧ ideaOf j i ∧ IdeaAdequata j ∧
+        pertinetEssentiae j m)
+    (m i : Thing) (_hm : Mens m) (_hAd : IdeaAdequata i)
+    (hper : pertinetEssentiae i m) :
+    ∃ j : Thing, Idea j ∧ ideaOf j i ∧ IdeaAdequata j ∧
+      pertinetEssentiae j m ∧ InGod hexists i ∧ InGod hexists j := by
+  obtain ⟨j, hIj, hofj, hAdj, hperj⟩ :=
+    hideaIdeaAdequata m i _hm _hAd hper
+  exact ⟨j, hIj, hofj, hAdj, hperj,
+    prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists j⟩
+
+/-! ## Propositio II.43, Scholium — quoted, not formalised (row 2p43n)
+
+  LA (opening): *In scholio propositionis 21 hujus partis explicui quid
+  sit idea ideæ sed notandum præcedentem propositionem per se satis
+  esse manifestam. Nam nemo qui veram habet ideam, ignorat veram ideam
+  summam certitudinem involvere …*
+  EN (Elwes): "I explained in the note to II. xxi. what is meant by the
+  idea of an idea ; but we may remark that the foregoing proposition is
+  in itself sufficiently plain.  No one, who has a true idea, is
+  ignorant that a true idea involves the highest certainty."
+
+  ANCHOR (verbatim, quoted-not-formalised): LA *Sane sicut lux seipsam
+  et tenebras manifestat, sic veritas norma sui et falsi est.* EN
+  (Elwes): "Even as light displays both itself and darkness, so is
+  truth a standard both of itself and of falsity." The 1p19n pattern:
+  the norm-of-truth thesis is the scholium's own image, not a theorem
+  of this development — the register has no falsity predicate (2p35 /
+  GAP-34) and no norm relation, so there is nothing for the sentence
+  to be *about* in Lean. The scholium's remaining questions (why men
+  have false ideas; how one can be sure one's ideas agree with their
+  objects) are answered by Spinoza through 2p19–2p35 and the 2p11c
+  *pars infiniti Dei intellectus* clause — all quoted, none encoded.
+  The "certitudo" vocabulary the scholium introduces is not added: no
+  theorem here consumes it (the 2p49n quoting below records the
+  connection Spinoza himself draws back to this scholium). -/
+
+end prop_243
+
+/-! ### Propositio II.44 — reason contemplates things as necessary -/
+
+section prop_244
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.44** — it is not in the nature of reason to regard
+    things as contingent, but as necessary (registry row 2p44).
+
+    LA: *De natura rationis non est res ut contingentes sed ut
+    necessarias contemplari.*
+    EN (Elwes): "It is not in the nature of reason to regard things as
+    contingent, but as necessary."
+
+    Demonstratio (quoted): *De natura rationis est res vere percipere
+    (per propositionem 41 hujus) nempe (per axioma 6 partis I) ut in se
+    sunt hoc est (per propositionem 29 partis I) non ut contingentes
+    sed ut necessarias.*
+
+    Mechanisation: for a reason-idea `r` (`cognitioSecundiGeneris r`,
+    the 2p40-scholium-II vocabulary) of a thing `x`, `r` regards `x` as
+    necessary and does NOT regard it as contingent — the two halves
+    priced SEPARATELY as `hrationeNecessario` / `hrationeNonContingens`
+    (the `hpersist`/`hpersistMed` precedent: a caller believing only
+    one need not pay for the other), with the in-God halves derived
+    (P15). This is a labelled *bridge packaging* (rule 8): the
+    demonstratio's chain (2p41 → A6 → P29) is entirely
+    idea/ideatum-and-modal territory the register lacks.
+
+    Pricing options considered (recorded per the pricing discipline):
+    (a) *Derive from 2p41 + Pars I A6 + 1p29* — the demonstratio's own
+        route; rejected: 2p41's mechanisation is itself the
+        classification packaging (GAP-43) and A6's agreement is
+        GAP-34's blocked territory; 1p29's determinism half is
+        mechanised but speaks of things, not of how an idea regards
+        them — the "ut … contemplari" operator is the missing piece.
+    (b) *The two contemplation bridges as separate §5 hypotheses* —
+        CHOSEN (GAP-44; the modal reading is GAP-33's family, whose
+        `Contingens` predicate lives on the Pars I MODAL layer and is
+        not available under the D10 hub — the hub carries no world
+        parameter).
+    (c) *Fetch the modal layer's `Contingens` into Pars II* — rejected
+        for now: it would require a `ModalPars2World` hub (world-indexed
+        Pars II vocabulary), a structural extension priced in GAP-33's
+        and GAP-37's families rather than a per-theorem bridge.
+
+    NOT carried (disclosed): *"contemplari"/"regard"* is carried by the
+    unary-object predicate `necessarioContemplatur r x` (new vocabulary,
+    Ontology.lean) — the regarding-act itself has no decomposition. -/
+theorem prop_244_reasonNecessity
+    (hexists : ∃ g : Thing, IsGod g)
+    (hrationeNecessario : ∀ r x : Thing, cognitioSecundiGeneris r →
+      ideaOf r x → necessarioContemplatur r x)
+    (hrationeNonContingens : ∀ r x : Thing, cognitioSecundiGeneris r →
+      Idea r → ideaOf r x → ¬ contingenterContemplatur r x)
+    (r x : Thing) (hsec : cognitioSecundiGeneris r) (hIdea : Idea r)
+    (hof : ideaOf r x) :
+    necessarioContemplatur r x ∧ ¬ contingenterContemplatur r x ∧
+      InGod hexists r ∧ InGod hexists x :=
+  ⟨hrationeNecessario r x hsec hof,
+   hrationeNonContingens r x hsec hIdea hof,
+   prop_15_omneInDeo hexists r, prop_15_omneInDeo hexists x⟩
+
+
+/-- **Prop. II.44, Corollary II** — it is in the nature of reason to
+    perceive things under a certain form of eternity (registry row
+    2p44c2).
+
+    LA: *De natura rationis est res sub quadam æternitatis specie
+    percipere.*
+    EN (Elwes): "It is in the nature of reason to perceive things
+    under a certain form of eternity (*sub quâdam æternitatis
+    specie*)."
+
+    Demonstratio (quoted, close): *… Sed (per propositionem 16 partis
+    I) hæc rerum necessitas est ipsa Dei æternæ naturæ necessitas; ergo
+    de natura rationis est res sub hac æternitatis specie contemplari.
+    Adde quod fundamenta rationis notiones sint (per propositionem 38
+    hujus) quæ illa explicant quæ omnibus communia sunt …*
+
+    Mechanisation: for a reason-idea `r` of `x`, `r` perceives `x`
+    under a form of eternity (`subSpecieAeternitatis`, new vocabulary,
+    Ontology.lean) — one §5 hypothesis `haeternitatisSpecies`, with the
+    in-God halves derived (P15).
+
+    Pricing — the honest reading (GAP-44; the "eternity species" phrase
+    is NEW §5 territory, not a mechanised Pars I notion):
+    (a) *Derive from 2p44 + 1p16 + 2p38* — the demonstratio's own chain;
+        rejected: 1p16's necessity-of-God is mechanised only as A27's
+        coverage shape (`prop_16_exNecessitateDivinae`), which says
+        nothing about a form of CONCEPTION; 2p38's common notions are
+        `communeOmnibusPartiToti` vocabulary with no time-relation
+        clause. The "species" is a mode of regarding — the same gap
+        that blocks 2p44's two halves.
+    (b) *The one §5 bridge* — CHOSEN.
+    (c) *Identify `subSpecieAeternitatis r x` with `necessarioContemplatur
+        r x` by definition* — REJECTED: the corollary draws a
+        consequence (P44 → c2) and its demonstratio works to connect
+        necessity with God's eternal nature; defining the two predicates
+        equal would make the corollary true by abbreviation, erasing the
+        very step Spinoza demonstrates (and pre-empting the
+        fifth-part use of the phrase, which the scholium flags).
+    (d) *A fresh Section III axiom on eternity-species* — rejected: the
+        A27-precedent test (per-regarding content), and the phrase is
+        Spinoza's own label for the intellectual love arc of Pars V,
+        where its home is. -/
+theorem prop_244c2_subSpecieAeternitatis
+    (hexists : ∃ g : Thing, IsGod g)
+    (haeternitatisSpecies : ∀ r x : Thing, cognitioSecundiGeneris r →
+      Idea r → ideaOf r x → subSpecieAeternitatis r x)
+    (r x : Thing) (hsec : cognitioSecundiGeneris r) (hIdea : Idea r)
+    (hof : ideaOf r x) :
+    subSpecieAeternitatis r x ∧ InGod hexists r ∧ InGod hexists x :=
+  ⟨haeternitatisSpecies r x hsec hIdea hof,
+   prop_15_omneInDeo hexists r, prop_15_omneInDeo hexists x⟩
+
+/-! ## Propositio II.44, Scholium — quoted, not formalised (row 2p44n)
+
+  LA (opening): *Qua autem ratione hoc fiat paucis explicabo. Ostendimus
+  supra (propositione 17 hujus cum ejus corollario) mentem, quamvis res
+  non existant, eas tamen semper ut sibi præsentes imaginari nisi causæ
+  occurrant quæ earum præsentem existentiam secludant.*
+  EN (Elwes): "How this way of looking at things arises, I will briefly
+  explain.  We have shown above (II. xvii. and Coroll.) that the mind
+  always regards things as present to itself, even though they be not
+  in existence, until some causes arise which exclude their existence
+  and presence."
+
+  The scholium is the imagination's contingency-via-time account and is
+  quoted whole, not formalised (the 1p19n pattern): its machinery is
+  2p17 (the mind imagines things as present) and 2p18 (the association
+  of simultaneous affections) — both unmechanised rows (2p17/2p18 are
+  not in this development) — plus an imagination-of-TIME the register
+  cannot express at all ("nemo dubitat quin etiam tempus imaginemur
+  nempe ex eo quod corpora alia aliis tardius vel celerius … moveri
+  imaginemur").
+
+  ANCHOR (verbatim, the child Peter/Paul/Simeon example): LA *Ponamus
+  itaque puerum qui heri prima vice hora matutina viderit Petrum,
+  meridiana autem Paulum et vespertina Simeonem atque hodie iterum
+  matutina hora Petrum.* EN (Elwes): "Thus, let us suppose that a child
+  yesterday saw Peter for the first time in the morning, Paul at noon,
+  and Simon in the evening ; then, that today he again sees Peter in
+  the morning." The example's conclusion — the wavering imagination
+  ("Fluctuabitur itaque ejus imaginatio … utrumque contingenter futurum
+  contemplabitur") — is the contingency-via-time phenomenon the
+  corollary denies of reason; the quotation, not a theorem, is what
+  this development can honestly carry. -/
+
+end prop_244
+
+/-! The 2p44 Corollary I theorem takes no axiom stack (its bridge is
+  vocabulary-only) — kept in its own section so `prop_244`'s
+  `CausalAxioms` variable is not silently carried. -/
+
+section prop_244c1
+variable {Thing : Type u} [Pars2World Thing]
+
+/-- **Prop. II.44, Corollary I** — hence it follows that it is only
+    through the imagination that we consider things, whether in respect
+    to the future or the past, as contingent (registry row 2p44c1).
+
+    LA: *Hinc sequitur a sola imaginatione pendere quod res tam
+    respectu præteriti quam futuri ut contingentes contemplemur.*
+    EN (Elwes): "Hence it follows, that it is only through our
+    imagination that we consider things, whether in respect to the
+    future or the past, as contingent."
+
+    Mechanisation: if `r` regards `x` as contingent, then `r` is an
+    idea and first-kind knowledge (`cognitioPrimiGeneris` — opinion or
+    imagination, the 2p40-scholium-II vocabulary), and NOT second-kind:
+    the *"a sola imaginatione"* exclusivity read as the two claims in
+    one §5 bridge `himagContingens` (GAP-44, over GAP-33's family —
+    contingency's epistemic home is the imagination, which is why the
+    modal layer's `Contingens` cannot supply it: the corollary is about
+    a *way of regarding*, not about existence-at-a-world).
+
+    Pricing options considered: (a) derive from 2p44 + the kinds
+    vocabulary — rejected: 2p44 gives reason's necessity, not the
+    converse implication toward imagination; the demonstratio's implied
+    "everything else is imagination" is the classification bridge
+    GAP-43's 2p41 already prices, instantiated here; (b) the one §5
+    bridge — CHOSEN; (c) Section III axiom — rejected on the
+    A27-precedent test (per-regarding content). -/
+theorem prop_244c1_imaginationContingency
+    (himagContingens : ∀ r x : Thing, contingenterContemplatur r x →
+      Idea r ∧ cognitioPrimiGeneris r ∧ ¬ cognitioSecundiGeneris r)
+    (r x : Thing) (hcont : contingenterContemplatur r x) :
+    Idea r ∧ cognitioPrimiGeneris r ∧ ¬ cognitioSecundiGeneris r :=
+  himagContingens r x hcont
+
+end prop_244c1
+
+/-! ### Propositio II.45 — every idea involves God's essence -/
+
+section prop_245
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.45** — every idea of every body, or of every particular
+    thing actually existing, necessarily involves the eternal and
+    infinite essence of God (registry row 2p45).
+
+    LA: *Unaquæque cujuscunque corporis vel rei singularis actu
+    existentis idea Dei æternam et infinitam essentiam necessario
+    involvit.*
+    EN (Elwes): "Every idea of every body, or of every particular thing
+    actually existing, necessarily involves the eternal and infinite
+    essence of God."
+
+    Demonstratio (quoted): *Idea rei singularis actu existentis ipsius
+    rei tam essentiam quam existentiam necessario involvit (per
+    corollarium propositionis 8 hujus). At res singulares (per
+    propositionem 15 partis I) non possunt sine Deo concipi sed quia
+    (per propositionem 6 hujus) Deum pro causa habent quatenus sub
+    attributo consideratur cujus res ipsæ modi sunt, debent necessario
+    earum ideæ (per axioma 4 partis I) ipsarum attributi conceptum hoc
+    est (per definitionem 6 partis I) Dei æternam et infinitam
+    essentiam involvere.*
+
+    Mechanisation: for an idea `i` of a particular thing `x`
+    (`ResSingularis x`), `i` involves God's essence
+    (`involvitEssentiamDei`, new vocabulary) — one §5 hypothesis
+    `hideaInvolvit`, with the in-God halves derived (P15).
+
+    Pricing (GAP-44 — over GAP-34's A6/involvement family; the
+    demonstratio's four cited steps are each downstream):
+    2p8c's essence-and-existence involvement is a quoted, deferred row
+    (2p8c); P15 and 2p6 are mechanised as coverage results but say
+    nothing about ideas; A4 of Pars I (`ax4_effectIntelligibleThrough
+    Cause`) is an epistemic-dependence axiom, not an involvement
+    calculus; and Def. VI of Pars I gives the attribute-essence identity
+    only for substances. The step "ideas must involve the conception of
+    the attribute" is exactly the comprehension bridge A6's family
+    prices — priced here as the one §5 hypothesis (options (a) derive,
+    rejected: it re-reads the involvement into the coverage results; (b)
+    one bridge, chosen; (c) Section III axiom on `CausalAxioms`,
+    rejected on the A27-precedent test — per-idea content).
+
+    NOT carried (disclosed): *"actu existentis"* — the layer's things
+    are all actual (no existence predicate to qualify), so
+    `ResSingularis x` is the kept textual qualifier (the 2p8
+    kept-but-unused precedent is the mirror case: there the non-existent
+    scope was unexpressible, here the actual one is vacuous); the 2p45
+    SCHOLIUM (*"Hic per existentiam non intelligo durationem …"*) is
+    quoted in the row's notes — D5's duration contrast is
+    `duratioIndefinita`'s territory, not encoded. -/
+theorem prop_245_ideaInvolvesDeiEssentia
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaInvolvit : ∀ i x : Thing, Idea i → ideaOf i x →
+      ResSingularis x → involvitEssentiamDei i)
+    (i x : Thing) (hIdea : Idea i) (hof : ideaOf i x)
+    (hres : ResSingularis x) :
+    involvitEssentiamDei i ∧ InGod hexists i ∧ InGod hexists x :=
+  ⟨hideaInvolvit i x hIdea hof hres,
+   prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists x⟩
+
+end prop_245
+
+/-! ### Propositio II.46 — that cognition is adequate -/
+
+section prop_246
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.46** — the knowledge of the eternal and infinite essence
+    of God which every idea involves is adequate and perfect (registry
+    row 2p46).
+
+    LA: *Cognitio æternæ et infinitæ essentiæ Dei quam unaquæque idea
+    involvit, est adæquata et perfecta.*
+    EN (Elwes): "The knowledge of the eternal and infinite essence of
+    God which every idea involves is adequate and perfect."
+
+    Demonstratio (quoted): *Demonstratio præcedentis propositionis
+    universalis est et sive res ut pars sive ut totum consideretur, ejus
+    idea sive totius sit sive partis (per propositionem præcedentem) Dei
+    æternam et infinitam essentiam involvet. Quare id quod cognitionem
+    æternæ et infinitæ essentiæ Dei dat, omnibus commune et æque in
+    parte ac in toto est adeoque (per propositionem 38 hujus) erit hæc
+    cognitio adæquata.*
+
+    Mechanisation: the demonstratio's own reduction is *"per
+    propositionem 38"* — so the theorem consumes 2p38's priced bridge
+    shape verbatim (`hcommAdequata`, the same §5 hypothesis
+    `prop_238_commonNotionsAdequate` takes → GAP-43) plus the
+    demonstratio's identification step *"id quod cognitionem dat …
+    omnibus commune et æque in parte ac in toto est"* as
+    `hcognitioDeiCommunis` (GAP-44). Given a cognition `c` of God's
+    essence (`cognitioEssentiaeDei`, new vocabulary) and a mind whose
+    idea of `c` pertains to it, the idea is adequate — the *"adecuata"*
+    half; the in-God halves are derived (P15).
+
+    NOT faked (disclosed): *"et perfecta"* — the register has
+    `Perfectio` (D6's reality-perfection) but no bridge from adequacy to
+    perfection, and D6's synonymy is reality/perfection, not
+    adequacy/perfection; the word is quoted and not encoded (the
+    2p41 falsity/verity precedent). Pricing options: (a) derive from
+    2p45 + 2p38 — rejected, 2p45's involvement is itself §5 and 2p38's
+    bridge is already the priced hypothesis consumed here (deriving
+    would restate it); (b) consume 2p38's bridge + the one
+    commonness bridge — CHOSEN; (c) Section III axiom — rejected
+    (per-cognition content). -/
+theorem prop_246_cognitionOfDeiEssentiaAdequate
+    (hexists : ∃ g : Thing, IsGod g)
+    (hcognitioDeiCommunis : ∀ c : Thing, cognitioEssentiaeDei c →
+      communeOmnibusPartiToti c)
+    (hcommAdequata : ∀ A m : Thing, communeOmnibusPartiToti A → Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) →
+      ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i)
+    (c m : Thing) (hc : cognitioEssentiaeDei c) (_hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    InGod hexists c ∧
+      ∃ i : Thing, Idea i ∧ ideaOf i c ∧ IdeaAdequata i ∧
+        InGod hexists i := by
+  obtain ⟨i, hIdea, hof, hAd⟩ :=
+    hcommAdequata c m (hcognitioDeiCommunis c hc) _hm hconst
+  exact ⟨prop_15_omneInDeo hexists c,
+    ⟨i, hIdea, hof, hAd, prop_15_omneInDeo hexists i⟩⟩
+
+end prop_246
+
+/-! ### Propositio II.47 — the human mind has that cognition -/
+
+section prop_247
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.47** — the human mind has an adequate knowledge of the
+    eternal and infinite essence of God (registry row 2p47).
+
+    LA: *Mens humana adæquatam habet cognitionem æternæ et infinitæ
+    essentiæ Dei.*
+    EN (Elwes): "The human mind has an adequate knowledge of the eternal
+    and infinite essence of God."
+
+    Demonstratio (quoted): *Mens humana ideas habet (per propositionem
+    22 hujus) ex quibus (per propositionem 23 hujus) se suumque corpus
+    (per propositionem 19 hujus) et (per corollarium I propositionis 16
+    et per propositionem 17 hujus) corpora externa ut actu existentia
+    percipit adeoque (per propositiones 45 et 46 hujus) cognitionem
+    æternæ et infinitæ essentiæ Dei habet adæquatam.*
+
+    Mechanisation — the arc's composition theorem (it CONSUMES 2p45's
+    involvement and 2p46's adequacy bridge, exactly as the demonstratio
+    cites "per propositiones 45 et 46 hujus"): from a mind `m` with an
+    idea `i` of a particular thing `x` (the 2p22/2p23 route, §5
+    `hmindideas` — GAP-42's arc), `i` involves God's essence (2p45's
+    `hideaInvolvit`, reused), the involved essence IS a cognition
+    (`hdeiCognitio`, the demonstratio-and-statement's *"quam unaquæque
+    idea involvit"* identification), that cognition is common to all
+    (2p46's `hcognitioDeiCommunis`) and its idea in the mind is adequate
+    (2p46/2p38's `hcommAdequata`). The remaining bridge — that the
+    cognition of God's essence is an idea OF THE MIND (`hconnect`, the
+    2p12 `hconst` shape) — is §5 (GAP-44). In-God halves derived (P15);
+    the mind's idea `k` of the cognition is derived from the bridge.
+
+    Pricing options for `hconnect`: (a) derive from 2p22/2p23's arc —
+    rejected: those rows' mechanisation (GAP-42) delivers perception
+    bridges, not idea-membership of a *derived* cognition; (b) the
+    §5 bridge of the `hconst` shape — CHOSEN; (c) Section III axiom —
+    rejected (per-mind content).
+
+    NOT carried (disclosed): the demonstratio's perceptual clauses
+    (*"se suumque corpus … et corpora externa ut actu existentia
+    percipit"*) are 2p19/2p22/2p23's rows' content, consumed only
+    through `hmindideas`; the scholium's error theory is quoted below
+    (row 2p47n). -/
+theorem prop_247_mindKnowsDeiEssentiam
+    (hexists : ∃ g : Thing, IsGod g)
+    (hmindideas : ∀ m : Thing, Mens m →
+      ∃ i x : Thing, Idea i ∧ ideaOf i x ∧ pertinetEssentiae i m ∧
+        ResSingularis x)
+    (hideaInvolvit : ∀ i x : Thing, Idea i → ideaOf i x →
+      ResSingularis x → involvitEssentiamDei i)
+    (hdeiCognitio : ∀ i : Thing, involvitEssentiamDei i →
+      ∃ c : Thing, cognitioEssentiaeDei c)
+    (hconnect : ∀ m i c : Thing, Mens m → Idea i → pertinetEssentiae i m →
+      cognitioEssentiaeDei c →
+      ∃ k : Thing, Idea k ∧ ideaOf k c ∧ pertinetEssentiae k m)
+    (hcognitioDeiCommunis : ∀ c : Thing, cognitioEssentiaeDei c →
+      communeOmnibusPartiToti c)
+    (hcommAdequata : ∀ A m : Thing, communeOmnibusPartiToti A → Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) →
+      ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i)
+    (m : Thing) (hm : Mens m) :
+    ∃ c k : Thing, cognitioEssentiaeDei c ∧ Idea k ∧ ideaOf k c ∧
+      IdeaAdequata k ∧ InGod hexists c ∧ InGod hexists k := by
+  obtain ⟨i, x, hIdea, hof, hper, hres⟩ := hmindideas m hm
+  have hinv : involvitEssentiamDei i := hideaInvolvit i x hIdea hof hres
+  obtain ⟨c, hc⟩ := hdeiCognitio i hinv
+  obtain ⟨k, hIk, hofk, hperk⟩ := hconnect m i c hm hIdea hper hc
+  obtain ⟨k', hIk', hofk', hAd⟩ :=
+    hcommAdequata c m (hcognitioDeiCommunis c hc) hm ⟨k, hIk, hofk, hperk⟩
+  exact ⟨c, k', hc, hIk', hofk', hAd,
+    prop_15_omneInDeo hexists c, prop_15_omneInDeo hexists k'⟩
+
+/-! ## Propositio II.47, Scholium — quoted, not formalised (row 2p47n)
+
+  LA (opening): *Hinc videmus Dei infinitam essentiam ejusque
+  æternitatem omnibus esse notam.*
+  EN (Elwes): "Hence we see, that the infinite essence and the eternity
+  of God are known to all."
+
+  ANCHOR (verbatim, the name-God-joined-to-images error theory): LA
+  *Quod autem homines non æque claram Dei ac notionum communium habeant
+  cognitionem, inde fit quod Deum imaginari nequeant ut corpora et quod
+  nomen "Deus" junxerunt imaginibus rerum quas videre solent.* EN
+  (Elwes): "Men have not so clear a knowledge of God as they have of
+  general notions, because they are unable to imagine God as they do
+  bodies, and also because they have associated the name God with
+  images of things that they are in the habit of seeing."
+
+  Quoted, not formalised (the 1p19n pattern): the scholium's diagnosis
+  turns on imagination (2p17/2p18, unmechanised) and on a
+  language/name→image relation the register does not have at all
+  ("plerique errores in hoc solo consistunt quod scilicet nomina rebus
+  non recte applicamus" — the circle-lines and calculation-on-paper
+  examples are quoted in the registry row's notes, not encoded). The
+  scholium's positive half — that from this knowledge "plurima posse
+  deducere quæ adæquate cognoscamus atque adeo tertium illud cognitionis
+  genus formare" — is 2p40c2's third-kind vocabulary plus the Pars V
+  promise ("in quinta parte erit nobis dicendi locus"), not a theorem
+  here. -/
+
+end prop_247
+
+/-! ### Propositio II.48 — no absolute or free will -/
+
+section prop_248
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.48** — in the mind there is no absolute or free will; but
+    the mind is determined to wish this or that by a cause which has
+    also been determined by another cause, and this last by another, and
+    so on to infinity (registry row 2p48).
+
+    LA: *In mente nulla est absoluta sive libera voluntas sed mens ad
+    hoc vel illud volendum determinatur a causa quæ etiam ab alia
+    determinata est et hæc iterum ab alia et sic in infinitum.*
+    EN (Elwes): "In the mind there is no absolute or free will ; but the
+    mind is determined to wish this or that by a cause, which has also
+    been determined by another cause, and this last by another cause,
+    and so on to infinity."
+
+    Demonstratio (quoted): *Mens certus et determinatus modus cogitandi
+    est (per propositionem 11 hujus) adeoque (per corollarium II
+    propositionis 17 partis I) suarum actionum non potest esse causa
+    libera sive absolutam facultatem volendi et nolendi habere non
+    potest sed ad hoc vel illud volendum (per propositionem 28 partis
+    I) determinari debet a causa quæ etiam ab alia determinata est et
+    hæc iterum ab alia etc.*
+
+    Mechanisation — the arc's cleanest chain, consuming Pars I through
+    the D10 hub:
+    - the FIRST half (*no free will*): the mind is a mode of thinking
+      (§5 `hmensmode` — 2p11's *"certus et determinatus modus
+      cogitandi"*, GAP-40's arc; `Mens` is otherwise unconstrained), so
+      it cannot be a substance (P1's disjointness,
+      `prop_1_substanceDisjointFromModes`), while P1p17c2's priced
+      converse (`hD7only` — what is free is a substance, GAP-23's
+      family) would make a free mind one: hence `¬ Free m`. The
+      *"absoluta facultas volendi"* wording is disclosed, not faked —
+      there are no faculty-objects in the universe (the 2p48 scholium's
+      own point, quoted below: faculties are *"entia metaphysica vel
+      universalia"*), so the statement is carried by `¬ Free` on the
+      mind.
+    - the SECOND half (the regress): for every volition `v`
+      (`Volitio`, the 2p49 sive-vocabulary) pertaining to the mind,
+      P28's mechanised regress (`prop_28_regress`, reused verbatim)
+      yields a `Nat`-indexed chain of finite causes starting at `v` —
+      Spinoza's *"et hæc iterum ab alia et sic in infinitum"* as the
+      chain form. P28's own §5 stack travels: `hfincover`/`hfinroute`
+      (GAP-32) plus `hvolitioFinita` (a volition is finite and
+      determinate — priced here, GAP-44; the volition-as-mode step).
+    - derived: everything above needs no in-God claim, so `hexists` is
+      not a parameter of this theorem.
+
+    Pricing options considered (for `hmensmode`/`hvolitioFinita`):
+    (a) derive the mind's modality from 2p11's mechanisation — rejected:
+      2p11's row encodes the constitution relation
+      (`pertinetEssentiae`), not `Mode m` (that derivation is GAP-40's
+      named open reading); (b) the two §5 hypotheses — CHOSEN;
+    (c) Section III axiom — rejected on the A27-precedent test
+      (per-mind and per-volition content). -/
+theorem prop_248_noFreeWill
+    (hD7only : ∀ x : Thing, freelyExistent x → Substance x)
+    (hmensmode : ∀ m : Thing, Mens m → Mode m)
+    (hvolitioFinita : ∀ v : Thing, Volitio v → finitaDeterminateExistens v)
+    (hfincover : ∀ x : Thing, finitaDeterminateExistens x →
+      ∃ y : Thing, finitaDeterminateExistens y ∧
+        sequiturModificationeFinita x y)
+    (hfinroute : ∀ x y : Thing, finitaDeterminateExistens x →
+      sequiturModificationeFinita x y → Cause y x)
+    (m : Thing) (hm : Mens m) :
+    ¬ Free m ∧ ∀ v : Thing, Volitio v → pertinetEssentiae v m →
+      ∃ f : Nat → Thing, f 0 = v ∧ ∀ n : Nat,
+        finitaDeterminateExistens (f n) ∧ Cause (f (n + 1)) (f n) := by
+  refine ⟨?_, ?_⟩
+  · intro hfree
+    exact prop_1_substanceDisjointFromModes m (hD7only m hfree)
+      (hmensmode m hm)
+  · intro v hv _
+    exact prop_28_regress hfincover hfinroute v (hvolitioFinita v hv)
+
+/-! ## Propositio II.48, Scholium — quoted, not formalised (row 2p48n)
+
+  LA (opening): *Eodem hoc modo demonstratur in mente nullam dari
+  facultatem absolutam intelligendi, cupiendi, amandi etc. Unde sequitur
+  has et similes facultates vel prorsus fictitias vel nihil esse præter
+  entia metaphysica vel universalia quæ ex particularibus formare
+  solemus.*
+  EN (Elwes): "In the same way it is proved, that there is in the mind
+  no absolute faculty of understanding, desiring, loving, &c.  Whence
+  it follows, that these and similar faculties are either entirely
+  fictitious, or are merely abstract and general terms, such as we are
+  accustomed to put together from particular things."
+
+  Quoted, not formalised (the 1p19n pattern): the scholium is the
+  faculty-critique — the lapidity-to-stone / man-to-Peter-and-Paul
+  analogy (LA: *Adeo ut intellectus et voluntas ad hanc et illam ideam
+  vel ad hanc et illam volitionem eodem modo sese habeant ac lapideitas
+  ad hunc et illum lapidem vel ut homo ad Petrum et Paulum.*) — and the
+  universals-as-confused-images machinery is 2p40n1's territory
+  (unmechanised); "vel prorsus fictitias vel nihil esse præter entia
+  metaphysica" is a denial of faculty-objects the universe cannot even
+  state (no faculty sort). The scholium's forward pointer to 2p49
+  (*"Inquirendum … est an in mente alia affirmatio et negatio detur
+  præter illam quam idea quatenus idea est, involvit, qua de re vide
+  sequentem propositionem"*) is the next theorem's subject and is
+  carried by it. -/
+
+end prop_248
+
+/-! ### Propositio II.49 — no volition beyond what the idea involves -/
+
+section prop_249
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.49** — in the mind there is no volition or affirmation and
+    negation, save that which an idea, inasmuch as it is an idea,
+    involves (registry row 2p49).
+
+    LA: *In mente nulla datur volitio sive affirmatio et negatio præter
+    illam quam idea quatenus idea est, involvit.*
+    EN (Elwes): "There is in the mind no volition or affirmation and
+    negation, save that which an idea, inasmuch as it is an idea,
+    involves."
+
+    Demonstratio (quoted, close): *… hæc affirmatio (per axioma 3
+    hujus) non potest etiam sine idea trianguli esse … Porro hæc
+    trianguli idea hanc eandem affirmationem involvere debet nempe quod
+    tres ejus anguli æquentur duobus rectis. Quare et vice versa hæc
+    trianguli idea sine hac affirmatione nec esse nec concipi potest
+    adeoque (per definitionem 2 hujus) hæc affirmatio ad essentiam ideæ
+    trianguli pertinet nec aliud præter ipsam est.*
+
+    Mechanisation: for a volition `v` of a mind `m` (`Volitio` unfolds
+    by definition into `Affirmatio v ∨ Negatio v`, the statement's own
+    sive), there is an idea `i` pertaining to the same mind that
+    involves that affirmation (`involvitAffirmationem i v`) — the
+    *"præter illam quam idea … involvit"* half as ONE §5 bridge
+    `haffirmatioInIdea` (GAP-44, over GAP-16's will/intellect
+    territory); AND `v` has a determining cause, DERIVED from 2p48's
+    regress (the demonstratio's own *"per propositionem præcedentem"*
+    first move — this theorem consumes `prop_248_noFreeWill` and reads
+    the chain's first link). In-God halves derived (P15).
+
+    Pricing options considered for the affirmation bridge (the NEW
+    vocabulary's load-bearing step; `Affirmatio`, `Negatio`,
+    `involvitAffirmationem`, `Volitio` are Ontology.lean rows):
+    (a) *Define "volition" as "the affirmation an idea involves"* —
+        rejected: it would make 2p49 true by abbreviation; the
+        demonstratio argues FROM the case (the triangle) TO the general
+        claim, and treats the affirmation's essence-belonging
+        (*"ad essentiam ideæ … pertinet"*) as a conclusion drawn by D2,
+        not as a definition — a definition would erase the argument.
+    (b) *Identity of the volition and the idea (`v = i`)* — rejected:
+        that is the strong reading (the 2p7c/2p21n identity family,
+        GAP-40's named reading; kernel fact, separate sentence: the
+        pointwise identity is not derivable — `pointwiseIdentityFails`,
+        `Models/ParallelismBench.lean`), and 2p49's demonstratio
+        concludes essence-belonging (`pertinetEssentiae`), which the
+        involvement bridge carries without identity.
+    (c) *The involvement bridge as one §5 hypothesis* — CHOSEN
+        (GAP-44; the `pertinetEssentiae` reading of the demonstratio's
+        conclusion is recorded as the alternative resolution path).
+    (d) *Section III axiom* — rejected on the A27-precedent test.
+
+    NOT faked (disclosed): the demonstratio's *"Idem enim est si dicam
+    quod A conceptum B debeat involvere ac quod A sine B non possit
+    concipi"* and its A3' invocation (*"hæc affirmatio … non potest
+    etiam sine idea trianguli esse"*) run on the conceptual-dependence
+    relation ("nec esse nec concipi") the register carries only as
+    unary predicates (`conceivedThroughAnother`, `inBeingThrough`), so
+    the biconditional *"et vice versa"* is not stated; the *"nulla
+    datur … præter"* exclusivity is carried by the bridge's shape (every
+    volition of the mind gets its idea), not by a negative universal
+    over a universe of volitions the layer cannot enumerate. -/
+theorem prop_249_volitioIsIdea
+    (hexists : ∃ g : Thing, IsGod g)
+    (hD7only : ∀ x : Thing, freelyExistent x → Substance x)
+    (hmensmode : ∀ m : Thing, Mens m → Mode m)
+    (hvolitioFinita : ∀ v : Thing, Volitio v → finitaDeterminateExistens v)
+    (hfincover : ∀ x : Thing, finitaDeterminateExistens x →
+      ∃ y : Thing, finitaDeterminateExistens y ∧
+        sequiturModificationeFinita x y)
+    (hfinroute : ∀ x y : Thing, finitaDeterminateExistens x →
+      sequiturModificationeFinita x y → Cause y x)
+    (haffirmatioInIdea : ∀ a m : Thing, (Affirmatio a ∨ Negatio a) →
+      Mens m → pertinetEssentiae a m →
+      ∃ i : Thing, Idea i ∧ pertinetEssentiae i m ∧
+        involvitAffirmationem i a)
+    (m : Thing) (hm : Mens m) :
+    ¬ Free m ∧ ∀ v : Thing, Volitio v → pertinetEssentiae v m →
+      (∃ i : Thing, Idea i ∧ pertinetEssentiae i m ∧
+        involvitAffirmationem i v ∧ InGod hexists i) ∧
+      (∃ c : Thing, Cause c v) ∧ InGod hexists v := by
+  have h248 := prop_248_noFreeWill hD7only hmensmode hvolitioFinita
+    hfincover hfinroute m hm
+  refine ⟨h248.1, ?_⟩
+  intro v hv hper
+  have hchain := h248.2 v hv hper
+  obtain ⟨f, hf0, hfall⟩ := hchain
+  have hcause : Cause (f (0 + 1)) v := by
+    simpa [hf0] using (hfall 0).2
+  obtain ⟨i, hIdea, hperi, hinv⟩ := haffirmatioInIdea v m hv hm hper
+  exact ⟨⟨i, hIdea, hperi, hinv, prop_15_omneInDeo hexists i⟩,
+    ⟨f (0 + 1), hcause⟩, prop_15_omneInDeo hexists v⟩
+
+/-- **Prop. II.49, Corollary** — will and understanding are one and the
+    same (registry row 2p49c).
+
+    LA: *Voluntas et intellectus unum et idem sunt.*
+    EN (Elwes): "Will and understanding are one and the same."
+
+    Demonstratio (quoted): *Voluntas et intellectus nihil præter ipsas
+    singulares volitiones et ideas sunt (per propositionem 48 hujus et
+    ejusdem scholium). At singularis volitio et idea (per propositionem
+    præcedentem) unum et idem sunt, ergo voluntas et intellectus unum
+    et idem sunt.*
+
+    Mechanisation — the corollary's own two-premise structure:
+    - the FIRST direction (volition → idea) is 2p49's theorem,
+      CONSUMED: `prop_249_volitioIsIdea`'s second conjunct, projected.
+      (Its `¬ Free m` half is not repeated — the corollary is about the
+      pairing, not the freedom denial.)
+    - the SECOND direction (idea → volition: every idea involves an
+      affirmation or negation — the demonstratio's *"singularis volitio
+      et idea … unum et idem"* read from the idea side) is the converse
+      bridge `hideaInvolvitAffirmationem`, §5 (GAP-44; the demonstratio
+      cites 2p49 for it, so mechanising the same bridge from the other
+      side is the honest split — the two directions are NOT made one
+      hypothesis, per the `hpersist`/`hpersistMed` precedent).
+
+    Labelled honestly: with both directions in place the corollary's
+    content is a *pairing packaging* — the substantive claim (*"unum et
+    idem"*) is that nothing in the will is beyond the intellect and
+    vice versa, which is exactly the two directions; the identity
+    wording itself is not encoded as thing-identity (`v = i`), for the
+    reason given in 2p49's option (b). Registry row 2p49c. -/
+theorem prop_249c_willIntellectSame
+    (hexists : ∃ g : Thing, IsGod g)
+    (hD7only : ∀ x : Thing, freelyExistent x → Substance x)
+    (hmensmode : ∀ m : Thing, Mens m → Mode m)
+    (hvolitioFinita : ∀ v : Thing, Volitio v → finitaDeterminateExistens v)
+    (hfincover : ∀ x : Thing, finitaDeterminateExistens x →
+      ∃ y : Thing, finitaDeterminateExistens y ∧
+        sequiturModificationeFinita x y)
+    (hfinroute : ∀ x y : Thing, finitaDeterminateExistens x →
+      sequiturModificationeFinita x y → Cause y x)
+    (haffirmatioInIdea : ∀ a m : Thing, (Affirmatio a ∨ Negatio a) →
+      Mens m → pertinetEssentiae a m →
+      ∃ i : Thing, Idea i ∧ pertinetEssentiae i m ∧
+        involvitAffirmationem i a)
+    (hideaInvolvitAffirmationem : ∀ i m : Thing, Idea i → Mens m →
+      pertinetEssentiae i m →
+      ∃ a : Thing, Volitio a ∧ pertinetEssentiae a m ∧
+        involvitAffirmationem i a)
+    (m : Thing) (hm : Mens m) :
+    (∀ v : Thing, Volitio v → pertinetEssentiae v m →
+      ∃ i : Thing, Idea i ∧ pertinetEssentiae i m ∧
+        involvitAffirmationem i v) ∧
+    (∀ i : Thing, Idea i → pertinetEssentiae i m →
+      ∃ a : Thing, Volitio a ∧ pertinetEssentiae a m ∧
+        involvitAffirmationem i a) := by
+  have h249 := prop_249_volitioIsIdea hexists hD7only hmensmode
+    hvolitioFinita hfincover hfinroute haffirmatioInIdea m hm
+  refine ⟨?_, ?_⟩
+  · intro v hv hper
+    obtain ⟨⟨i, hIdea, hperi, hinv, _⟩, _⟩ := h249.2 v hv hper
+    exact ⟨i, hIdea, hperi, hinv⟩
+  · intro i hIdea hper
+    exact hideaInvolvitAffirmationem i m hIdea hm hper
+
+/-! ## Propositio II.49, Scholium — quoted, not formalised (row 2p49n)
+
+  LA (opening): *His causam quæ communiter erroris esse statuatur,
+  sustulimus. Supra autem ostendimus falsitatem in sola privatione quam
+  ideæ mutilatæ et confusæ involvunt, consistere. Quare idea falsa
+  quatenus falsa est, certitudinem non involvit.*
+  EN (Elwes): "We have thus removed the cause which is commonly assigned
+  for error.  For we have shown above, that falsity consists solely in
+  the privation of knowledge involved in ideas which are fragmentary and
+  confused."
+
+  The scholium is the arc's longest and is quoted whole, not formalised
+  (the 1p19n pattern). Its parts, with their unmechanised machinery:
+  - the certainty/falsity contrast (LA: *Nam per certitudinem quid
+    positivum intelligimus (vide propositionem 43 hujus cum ejusdem
+    scholio) non vero dubitationis privationem. At per certitudinis
+    privationem falsitatem intelligimus.*) — no certainty or falsity
+    predicate exists (2p43's `dubitatio` note; GAP-34's family);
+  - the three-way distinction the scholium says its readers must draw
+    (*"ut accurate distinguant inter ideam sive mentis conceptum et
+    inter imagines rerum quas imaginamur. Deinde necesse est ut
+    distinguant inter ideas et verba"*) — image/word/idea is 2p17/2p18
+    plus a language layer the register lacks;
+  - the four OBJECTIONS and Spinoza's replies (will wider than
+    intellect; the freedom to suspend judgment; affirmation and
+    equality-of-reality; Buridan's ass) — LA ANCHOR (verbatim, the
+    Buridan passage): *Quarto objici potest si homo non operatur ex
+    libertate voluntatis, quid ergo fiet si in æquilibrio sit ut
+    Buridani asina? Famene et siti peribit?* EN (Elwes): "Fourthly, it
+    may be objected, if man does not act from free will, what will
+    happen if the incentives to action are equally balanced, as in the
+    case of Buridan's ass?  Will he die of hunger and thirst?" —
+    Spinoza's reply concedes the death and denies the objection's
+    force ("dico me omnino concedere quod homo in tali æquilibrio
+    positus … fame et siti peribit"); the reply's judgment-suspension
+    analysis ("Est igitur judicii suspensio revera perceptio et non
+    libera voluntas") is quoted, not encoded;
+  - the FOUR UTILITIES of the doctrine, which close Pars II — ANCHOR
+    (verbatim, I°): LA *Nempe I° quatenus docet nos ex solo Dei nutu
+    agere divinæque naturæ esse participes et eo magis quo perfectiores
+    actiones agimus et quo magis magisque Deum intelligimus.* EN
+    (Elwes): "First, in so far as it teaches us to act solely according
+    to the will of God, and to be partakers of the divine nature, and so
+    much the more, as we perform more perfect actions and more and more
+    understand God." ANCHOR (verbatim, III°): LA *III° Confert hæc
+    doctrina ad vitam socialem quatenus docet neminem odio habere,
+    contemnere, irridere, nemini irasci, invidere.* EN (Elwes):
+    "Thirdly, this doctrine contributes to social life, in so far as it
+    teaches us to hate no man, neither to despise, nor to mock, nor to
+    be angry with, nor to envy any one." The utilities' ethical content
+    is Pars III–V territory ("præcipuæ ex iis quæ in quinta parte
+    dicemus"), and "ex solo Dei nutu agere" / "cives … non ut serviant
+    sed ut libere ea quæ optima sunt, agant" need the freedom-and-action
+    machinery GAP-9/GAP-16 price — quoted on the record, nothing
+    encoded. The scholium's closing *"eo finem huic nostræ secundæ parti
+    impono"* marks the end of Pars II; the section closes it. -/
+
+end prop_249
 
 end Ethica.Pars2

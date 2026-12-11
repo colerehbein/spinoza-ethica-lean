@@ -129,6 +129,16 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | Classical.choice |
 | `Ethica.Pars2.prop_240_adequateFollowers` | Classical.choice |
 | `Ethica.Pars2.prop_241_kindsFalsityVerity` | (none) |
+| `Ethica.Pars2.prop_243_trueIdeaKnowsItself` | Classical.choice |
+| `Ethica.Pars2.prop_244_reasonNecessity` | Classical.choice |
+| `Ethica.Pars2.prop_244c1_imaginationContingency` | (none) |
+| `Ethica.Pars2.prop_244c2_subSpecieAeternitatis` | Classical.choice |
+| `Ethica.Pars2.prop_245_ideaInvolvesDeiEssentia` | Classical.choice |
+| `Ethica.Pars2.prop_246_cognitionOfDeiEssentiaAdequate` | Classical.choice |
+| `Ethica.Pars2.prop_247_mindKnowsDeiEssentiam` | Classical.choice |
+| `Ethica.Pars2.prop_248_noFreeWill` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_249_volitioIsIdea` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_249c_willIntellectSame` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_24_divineIdeaUnique` | Classical.choice |
 | `Ethica.Pars2.prop_25_formalBeingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_26_modesCausedByGod` | Classical.choice |

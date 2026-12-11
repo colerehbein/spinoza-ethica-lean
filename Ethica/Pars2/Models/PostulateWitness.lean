@@ -227,6 +227,17 @@ instance pars2HubW : Pars2CausalWorld Pw where
   cognitioPrimiGeneris _    := False
   cognitioSecundiGeneris _  := False
   cognitioTertiiGeneris _   := False
+  -- the 2p43–2p49 vocabulary (GAP-44): empty in this model — the
+  -- witness is body-side (Mens empty), so the closing arc's theorems
+  -- are vacuous here (the `commune*` precedent, disclosed).
+  necessarioContemplatur _ _ := False
+  contingenterContemplatur _ _ := False
+  subSpecieAeternitatis _ _ := False
+  involvitEssentiamDei _    := False
+  cognitioEssentiaeDei _    := False
+  Affirmatio _              := False
+  Negatio _                 := False
+  involvitAffirmationem _ _ := False
 
 /-- Pars II's five stated axioms hold on `Pw` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents — `Homo`/`Affectus`/

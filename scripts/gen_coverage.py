@@ -68,7 +68,7 @@ STATUS_EMOJI = {
 SECTION_BY_KIND = [
     ("definition", {
         1: "Definitions (I–VIII, plus derived `sameNature`)",
-        2: "Pars II definitions (D1–D7)"}),
+        2: "Pars II definitions (D1–D7) & derived defs"}),
     ("axiom", {
         1: "Axioms (I–VII)",
         2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)"}),
@@ -76,7 +76,7 @@ SECTION_BY_KIND = [
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
         1: "Propositions (I–XXXVI)",
-        2: "Pars II propositions (P2p1–P2p23)"}),
+        2: "Pars II propositions (P2p1–P2p49)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia"}),

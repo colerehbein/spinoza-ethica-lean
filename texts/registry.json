@@ -3944,6 +3944,187 @@
       "pars": 2
     },
     {
+      "id": "ont2-necessarioContemplatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.necessarioContemplatur",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "res ut contingentes sed ut necessarias contemplari"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "regard things as contingent, but as necessary"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-44"
+      ],
+      "notes": "`necessarioContemplatur r x` — 'r regards x as necessary' (new `Pars2World` field, Ontology.lean). **Vocabulary, not an axiom** — no constraint committed. Flattenings disclosed: (i) necessity rides the predicate's reading, not a modal operator (GAP-33's family is the modal home; no Pars II necessity/possibility operator — GAP-37's sibling case); (ii) the 'contemplari' regarding-act has no decomposition. Anchor: 2p44's statement; consumed by `prop_244_reasonNecessity` (§5 `hrationeNecessario`).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-contingenterContemplatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.contingenterContemplatur",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "a sola imaginatione pendere quod res tam respectu præteriti quam futuri ut contingentes contemplemur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "it is only through our imagination that we consider things"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-44"
+      ],
+      "notes": "`contingenterContemplatur r x` — 'r regards x as contingent' (new field). **Vocabulary, not an axiom**. Deliberately NOT the negation of `necessarioContemplatur`: the two are independent vocabulary (no modal semantics committed either way), so 2p44's halves price separately (the hpersist/hpersistMed precedent). Anchors: 2p44's statement, 2p44c1. Consumed by `prop_244_reasonNecessity` (§5 `hrationeNonContingens`) and `prop_244c1_imaginationContingency` (§5 `himagContingens`).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-subSpecieAeternitatis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.subSpecieAeternitatis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "De natura rationis est res sub quadam æternitatis specie percipere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "It is in the nature of reason to perceive things under a certain form of eternity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-44"
+      ],
+      "notes": "`subSpecieAeternitatis r x` — 'r perceives x under a certain form of eternity' (new field). **Vocabulary, not an axiom**. Primitive because 'species æternitatis' is a MODE OF CONCEPTION the register cannot build: `Eternal` (Pars I Def. VIII) is a property of things, not a form of regarding, and the time-relation vocabulary it contrasts with (2p44n's imagination-of-time) is 2p17/2p18 territory, unmechanised. Anchor: 2p44c2. Consumed by `prop_244c2_subSpecieAeternitatis` (§5 `haeternitatisSpecies`, GAP-44).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-involvitEssentiamDei",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.involvitEssentiamDei",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Unaquæque cujuscunque corporis vel rei singularis actu existentis idea Dei æternam et infinitam essentiam necessario involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "necessarily involves the eternal and infinite essence of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-44"
+      ],
+      "notes": "`involvitEssentiamDei i` — 'idea i involves God's eternal and infinite essence' (new field). **Vocabulary, not an axiom** — nothing is claimed about which ideas satisfy it. Primitive because the involvere relation is the comprehension/involvement machinery A6's family prices (GAP-34; Pars I's `involvesExistence` covers essence-involving for things, never idea-involving-essence). Anchor: 2p45. Consumed by `prop_245_ideaInvolvesDeiEssentia` and (via reuse) `prop_247_mindKnowsDeiEssentiam`.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-cognitioEssentiaeDei",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.cognitioEssentiaeDei",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cognitio æternæ et infinitæ essentiæ Dei quam unaquæque idea involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The knowledge of the eternal and infinite essence of God which every idea involves"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-43",
+        "GAP-44"
+      ],
+      "notes": "`cognitioEssentiaeDei c` — 'c is the cognition of God's eternal and infinite essence' (new field). **Vocabulary, not an axiom**. Held apart from `involvitEssentiamDei` because 2p46's 'quam unaquæque idea involvit' identifies the involved essence with a cognition — that identification is the priced bridge `hdeiCognitio` in `prop_247`, not a definition. Anchor: 2p46. Consumed by `prop_246_cognitionOfDeiEssentiaAdequate` and `prop_247_mindKnowsDeiEssentiam`.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Affirmatio",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Affirmatio",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "sive affirmatio et negatio præter illam quam idea quatenus idea est, involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "no volition or affirmation and negation, save that which an idea"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`Affirmatio x` — 'x is an affirmation' (the 2p49 vocabulary; new field). **Vocabulary, not an axiom**. Primitive: the act of affirming is a mode of thinking whose idea-involvement is exactly what 2p49 asserts, so it cannot be defined into the idea without begging the proposition. Anchor: 2p49's statement + demonstratio (the triangle example: 'modum cogitandi quo mens affirmat tres angulos trianguli æquales esse duobus rectis'). Consumed by `prop_249_volitioIsIdea` and `prop_249c_willIntellectSame`; `Volitio` (row ont2-Volitio) is defined over it.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Negatio",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Negatio",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "sive affirmatio et negatio præter illam quam idea quatenus idea est, involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "affirmation and negation, save that which an idea"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`Negatio x` — 'x is a negation' (new field). **Vocabulary, not an axiom**. Kept apart from `Affirmatio` (the text names both; the 2p48 scholium's 'facultatem affirmandi et negandi' is the paired faculty) — no relation between the two is committed. Anchor: 2p49's statement. Consumed through `Volitio` by `prop_249_volitioIsIdea`.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-involvitAffirmationem",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.involvitAffirmationem",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "quam idea quatenus idea est, involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "save that which an idea, inasmuch as it is an idea, involves"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`involvitAffirmationem i a` — 'idea i involves affirmation a' (new field). **Vocabulary, not an axiom**. Primitive: whether an idea involves an affirmation is precisely what 2p49 answers, so a definition (e.g. idea/affirmation identity) would fake the theorem; the demonstratio's essence-belonging conclusion ('hæc affirmatio ad essentiam ideæ trianguli pertinet') is `pertinetEssentiae`'s territory, kept separate. Anchor: 2p49's statement + demonstratio. Consumed by `prop_249_volitioIsIdea` (§5 `haffirmatioInIdea`) and `prop_249c_willIntellectSame` (both directions).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Volitio",
+      "kind": "definition",
+      "lean": "Ethica.Pars2.Volitio",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In mente nulla datur volitio sive affirmatio et negatio"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "There is in the mind no volition or affirmation and negation"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`Volitio x` := `Affirmatio x or Negatio x` **by definition** (Ontology.lean) — the 2p49 statement's own 'sive' (a volition, that is, an affirmation or a negation), encoded definitionally per the Pars I Def. I sive-read-as-id-est precedent (`causaSui`, `Realitas`). That the ONLY volitions are these is 2p49's content and is NOT encoded here: `prop_249_volitioIsIdea` prices the idea-involvement bridge (§5 `haffirmatioInIdea`, GAP-44). Consumed by `prop_248_noFreeWill` (the regress's subject) and `prop_249_volitioIsIdea`.",
+      "pars": 2
+    },
+    {
       "id": "model-pars2HubUnit",
       "kind": "model",
       "latin": null,
@@ -4171,6 +4352,211 @@
         "GAP-43"
       ],
       "notes": "`prop_241_kindsFalsityVerity` (Propositions.lean, on the D10 hub): the kinds-classification packaging — first-kind knowledge is an idea that is NOT adequate; knowledge of the second and third kinds is an adequate idea. NEAR-TRIVIAL PACKAGING (labelled as such, rule 8): the two classification bridges travel as §5 hypotheses hkindsPrimi / hkindsSecTert (GAP-43, pricing GAP-34; kept separate per the hpersist precedent) — the demonstratio's own definitional move from the 2p40-scholium-II source-definitions to adequacy statuses needs the idea/ideatum machinery (2p35's falsity = the inadequate idea; 2p34's truth = agreement, A6's territory). NOT faked (disclosed): 'unica falsitatis causa' and 'necessario vera' are NOT encoded — no falsity or verity predicate at this layer; the classification is what the demonstratio's own move licenses.",
+      "pars": 2
+    },
+    {
+      "id": "2p43",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_243_trueIdeaKnowsItself",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Qui veram habet ideam, simul scit se veram habere ideam nec de rei veritate potest dubitare"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "He, who has a true idea, simultaneously knows that he has a true idea, and cannot doubt of the truth of the thing perceived"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-44"
+      ],
+      "notes": "`prop_243_trueIdeaKnowsItself` (Propositions.lean, on the D10 hub): the idea-of-idea LOOP — from an adequate idea `i` pertaining to a mind, an idea `j` of `i` that is itself adequate and pertains to the same mind, packaged with the in-God halves (P15, derived). The §5 bridge is `hideaIdeaAdequata` (GAP-44, pricing GAP-34): 2p20's machinery (`prop_220_ideaOfMindInGod` for the mind; the `hideaform` idea-forming route one level up for general ideas) delivers the idea-of-idea's EXISTENCE and in-God reference, not its adequacy — that is the idea/ideatum agreement (GAP-34). Options priced: (a) derive from 2p20 + 2p11c (rejected — priced bridge in hypothesis clothing), (b) one §5 bridge (CHOSEN), (c) Section III axiom (rejected, A27-precedent test). NOT faked (disclosed): 'nec de rei veritate potest dubitare' — no doubt predicate at this layer. Scholium quoted (row 2p43n); the norm-of-truth line anchored verbatim there.",
+      "pars": 2
+    },
+    {
+      "id": "2p44",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_244_reasonNecessity",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "De natura rationis non est res ut contingentes sed ut necessarias contemplari"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "It is not in the nature of reason to regard things as contingent, but as necessary"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-34",
+        "GAP-44"
+      ],
+      "notes": "`prop_244_reasonNecessity` (Propositions.lean): a reason-idea (`cognitioSecundiGeneris`) of a thing regards it as necessary AND not as contingent — the two halves priced SEPARATELY (`hrationeNecessario` / `hrationeNonContingens`, the hpersist precedent; GAP-44 over GAP-33's family), with the in-God halves derived (P15). Labelled BRIDGE PACKAGING (rule 8): the demonstratio's chain (2p41 -> A6 of Pars I -> 1p29) is idea/ideatum-and-modal territory the register lacks — 2p41 is itself classification packaging (GAP-43), A6 is GAP-34, and 1p29's mechanised determinism half speaks of things, not of a way of regarding. New vocabulary: `necessarioContemplatur` / `contingenterContemplatur` (rows ont2-necessarioContemplatur / ont2-contingenterContemplatur). Options priced: derive (rejected), two §5 bridges (CHOSEN), fetch the Pars I modal `Contingens` into Pars II (rejected — would need a world-indexed ModalPars2 hub, a structural extension priced in GAP-33/GAP-37).",
+      "pars": 2
+    },
+    {
+      "id": "2p44c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_244c1_imaginationContingency",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur a sola imaginatione pendere quod res tam respectu præteriti quam futuri ut contingentes contemplemur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence it follows, that it is only through our imagination that we consider things, whether in respect to the future or the past, as contingent"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-44"
+      ],
+      "notes": "`prop_244c1_imaginationContingency` (Propositions.lean, own section — no axiom stack): if an idea regards a thing as contingent, it is an idea, first-kind knowledge (`cognitioPrimiGeneris`), and NOT second-kind — the 'a sola imaginatione' exclusivity as one §5 bridge `himagContingens` (GAP-44 over GAP-33's family). Options priced: (a) derive from 2p44 + kinds vocabulary (rejected — 2p44 gives reason's necessity, not the converse toward imagination), (b) one §5 bridge (CHOSEN), (c) Section III axiom (rejected). Scholium 2p44n quoted whole (child Peter/Paul/Simeon example anchored verbatim there).",
+      "pars": 2
+    },
+    {
+      "id": "2p44c2",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_244c2_subSpecieAeternitatis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "De natura rationis est res sub quadam æternitatis specie percipere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "It is in the nature of reason to perceive things under a certain form of eternity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-33",
+        "GAP-44"
+      ],
+      "notes": "`prop_244c2_subSpecieAeternitatis` (Propositions.lean): a reason-idea of a thing perceives it under a form of eternity — one §5 bridge `haeternitatisSpecies` (GAP-44; NEW §5 territory, not a mechanised Pars I notion), in-God halves derived (P15). New vocabulary `subSpecieAeternitatis` (row ont2-subSpecieAeternitatis). The eternity-species phrase is the honest GAP: options priced — (a) derive from 2p44 + 1p16 + 2p38 (rejected: A27's coverage shape says nothing about a form of CONCEPTION; 2p38's common notions carry no time-relation clause), (b) one §5 bridge (CHOSEN), (c) define it equal to `necessarioContemplatur` (REJECTED — would make the corollary true by abbreviation and erase the demonstrated step), (d) fresh Section III axiom (rejected; the phrase's home is Pars V, which the scholium itself flags).",
+      "pars": 2
+    },
+    {
+      "id": "2p45",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_245_ideaInvolvesDeiEssentia",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Unaquæque cujuscunque corporis vel rei singularis actu existentis idea Dei æternam et infinitam essentiam necessario involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Every idea of every body, or of every particular thing actually existing, necessarily involves the eternal and infinite essence of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-44"
+      ],
+      "notes": "`prop_245_ideaInvolvesDeiEssentia` (Propositions.lean): an idea of a particular thing involves God's eternal and infinite essence — one §5 bridge `hideaInvolvit` (GAP-44 over GAP-34's A6/involvement family), in-God halves derived (P15). New vocabulary `involvitEssentiamDei` (row ont2-involvitEssentiamDei). The demonstratio's four cited steps are each downstream: 2p8c (quoted, deferred), P15 and 2p6 (mechanised but about things, not ideas), A4 of Pars I (epistemic dependence, not an involvement calculus), Def. VI of Pars I (attribute-essence identity for substances only) — so 'ideas must involve the conception of the attribute' is the priced bridge. Disclosed: 'actu existentis' is vacuous here (all Things are actual); the 2p45 scholium ('per existentiam non intelligo durationem') is quoted in the theorem doc, D5's duration contrast not encoded.",
+      "pars": 2
+    },
+    {
+      "id": "2p46",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_246_cognitionOfDeiEssentiaAdequate",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cognitio æternæ et infinitæ essentiæ Dei quam unaquæque idea involvit, est adæquata et perfecta"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The knowledge of the eternal and infinite essence of God which every idea involves is adequate and perfect"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-43",
+        "GAP-44"
+      ],
+      "notes": "`prop_246_cognitionOfDeiEssentiaAdequate` (Propositions.lean): the cognition of God's essence is adequate — CONSUMING 2p38's priced bridge verbatim (`hcommAdequata`, shape-identical to prop_238's hypothesis -> GAP-43) plus the demonstratio's own identification step as `hcognitioDeiCommunis` (GAP-44). New vocabulary `cognitioEssentiaeDei` (row ont2-cognitioEssentiaeDei). 'et perfecta' NOT faked (disclosed): `Perfectio` exists (D6) but no adequacy-to-perfection bridge, and D6's synonymy is reality/perfection; the word is quoted (the 2p41 falsity/verity precedent). Options: derive (rejected — would restate 2p38's bridge), consume 2p38's bridge + one commonness bridge (CHOSEN), Section III axiom (rejected).",
+      "pars": 2
+    },
+    {
+      "id": "2p47",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_247_mindKnowsDeiEssentiam",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Mens humana adæquatam habet cognitionem æternæ et infinitæ essentiæ Dei"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human mind has an adequate knowledge of the eternal and infinite essence of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40",
+        "GAP-42",
+        "GAP-44"
+      ],
+      "notes": "`prop_247_mindKnowsDeiEssentiam` (Propositions.lean): the arc's COMPOSITION theorem — it consumes 2p45's involvement bridge and 2p46's adequacy bridge exactly as the demonstratio cites 'per propositiones 45 et 46 hujus'. §5 stack: `hmindideas` (the 2p22/2p23 route — the mind has an idea of a particular thing, GAP-42's arc), `hideaInvolvit` (2p45 reused), `hdeiCognitio` (the statement's own 'quam unaquæque idea involvit' identification — the involved essence IS a cognition), `hcognitioDeiCommunis` + `hcommAdequata` (2p46/2p38 reused), `hconnect` (the cognition is an idea OF THE MIND — the 2p12 `hconst` shape; GAP-44). In-God halves derived (P15). Options for `hconnect` priced: derive from 2p22/2p23 (rejected — those rows deliver perception bridges, not idea-membership of a derived cognition), §5 bridge (CHOSEN), Section III axiom (rejected). 2p47 scholium quoted, name-God-joined-to-images passage anchored verbatim (row 2p47n).",
+      "pars": 2
+    },
+    {
+      "id": "2p48",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_248_noFreeWill",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In mente nulla est absoluta sive libera voluntas sed mens ad hoc vel illud volendum determinatur a causa quæ etiam ab alia determinata est et hæc iterum ab alia et sic in infinitum"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "In the mind there is no absolute or free will ; but the mind is determined to wish this or that by a cause, which has also been determined by another cause, and this last by another cause, and so on to infinity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-23",
+        "GAP-32",
+        "GAP-40",
+        "GAP-44"
+      ],
+      "notes": "`prop_248_noFreeWill` (Propositions.lean): the arc's CLEANEST CHAIN, consuming Pars I through the D10 hub. First half (`not Free m`) DERIVED: the mind is a mode of thinking (§5 `hmensmode` — 2p11's 'certus et determinatus modus cogitandi', GAP-40's arc), so no substance (P1's disjointness, prop_1_substanceDisjointFromModes), while P1p17c2's priced converse `hD7only` (what is free is a substance, GAP-23's family) would make a free mind one. Second half (the regress): for every volition (`Volitio`, the 2p49 sive-vocabulary) pertaining to the mind, P28's mechanised regress (`prop_28_regress`, reused verbatim) yields a Nat-indexed chain of finite causes — 'et hæc iterum ab alia et sic in infinitum' as the chain form; P28's own §5 stack travels (`hfincover`/`hfinroute`, GAP-32) plus `hvolitioFinita` (GAP-44). Disclosed, not faked: 'absoluta facultas volendi' has no faculty-objects in the universe (the 2p48 scholium's own 'entia metaphysica' point, quoted row 2p48n) — carried by `not Free` on the mind.",
+      "pars": 2
+    },
+    {
+      "id": "2p49",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_249_volitioIsIdea",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In mente nulla datur volitio sive affirmatio et negatio præter illam quam idea quatenus idea est, involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "There is in the mind no volition or affirmation and negation, save that which an idea, inasmuch as it is an idea, involves"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`prop_249_volitioIsIdea` (Propositions.lean): for a volition `v` of a mind, there is an idea `i` pertaining to the same mind that involves that affirmation (`involvitAffirmationem i v`) — the 'præter illam quam idea ... involvit' half as ONE §5 bridge `haffirmatioInIdea` (GAP-44 over GAP-16's will/intellect territory) — AND `v` has a determining cause, DERIVED from 2p48's regress (the demonstratio's own first move 'per propositionem præcedentem'; the theorem CONSUMES prop_248_noFreeWill and reads the chain's first link). In-God halves derived (P15). NEW VOCABULARY (Ontology.lean, rows ont2-Affirmatio / ont2-Negatio / ont2-involvitAffirmationem / ont2-Volitio): `Volitio x` is `Affirmatio x or Negatio x` BY DEFINITION (the statement's own 'sive', the Def. I sive-read-as-id-est precedent). Options priced: (a) define 'volition' as 'the affirmation an idea involves' (REJECTED — 2p49 would be true by abbreviation; the demonstratio argues from the triangle case to the general claim), (b) identity `v = i` (REJECTED — the strong reading, not derivable: pointwiseIdentityFails, Models/ParallelismBench.lean; and the demonstratio concludes essence-belonging, which the involvement bridge carries without identity), (c) one §5 involvement bridge (CHOSEN), (d) Section III axiom (rejected). Disclosed: the demonstratio's 'nec esse nec concipi' biconditional is not stated (conceptual dependence is only unary in the register); the exclusivity rides the bridge's shape. 2p49 scholium quoted whole with Buridan and the utilities anchored verbatim (row 2p49n).",
+      "pars": 2
+    },
+    {
+      "id": "2p49c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_249c_willIntellectSame",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Voluntas et intellectus unum et idem sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Will and understanding are one and the same"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-44"
+      ],
+      "notes": "`prop_249c_willIntellectSame` (Propositions.lean): the corollary's own two-premise structure — the volition-to-idea direction is 2p49's theorem CONSUMED (prop_249_volitioIsIdea's second conjunct, projected: a genuine dependency, matching 'per propositionem præcedentem'); the idea-to-volition direction (every idea involves an affirmation or negation, read from the idea side) is the converse §5 bridge `hideaInvolvitAffirmationem` (GAP-44, over GAP-16). The two directions are kept SEPARATE hypotheses (the hpersist/hpersistMed precedent), not one biconditional. Labelled honestly: a PAIRING PACKAGING — the substantive claim ('unum et idem') is that nothing in the will is beyond the intellect and vice versa; the identity wording is not encoded as thing-identity `v = i` (reason: 2p49's option (b)).",
       "pars": 2
     },
     {

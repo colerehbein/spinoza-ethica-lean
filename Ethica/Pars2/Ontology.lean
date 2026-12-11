@@ -384,6 +384,116 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       Registry row ont2-cognitioTertiiGeneris. -/
   cognitioTertiiGeneris : Thing → Prop
 
+  /-- `necessarioContemplatur r x` : "r regards / contemplates x as
+      necessary" — 2p44's own predicate (*"De natura rationis non est
+      res ut contingentes sed ut necessarias contemplari"*; Elwes:
+      "It is not in the nature of reason to regard things as
+      contingent, but as necessary"). The first argument is the
+      regarding idea, the second its object (the `ideaOf` shape).
+      Held as a primitive with two disclosed flattenings: (i) the
+      *necessity* is carried by the predicate's reading, not by a
+      modal operator — GAP-33's family is the modal home, and the
+      Pars II layer has no necessity/possibility operator (the
+      GAP-37 possibility-halves are the sibling case); (ii) the
+      "contemplari" is a regarding-act no Pars II primitive
+      decomposes. Vocabulary, no constraint. Registry row
+      ont2-necessarioContemplatur. -/
+  necessarioContemplatur : Thing → Thing → Prop
+
+  /-- `contingenterContemplatur r x` : "r regards x as contingent" —
+      2p44's contrast term and 2p44 Corollary I's subject (*"a sola
+      imaginatione pendere quod res tam respectu præteriti quam
+      futuri ut contingentes contemplemur"*; Elwes: "it is only
+      through our imagination that we consider things, whether in
+      respect to the future or the past, as contingent"). Deliberately
+      NOT defined as the negation of `necessarioContemplatur`: the
+      two are independent vocabulary (no modal semantics is committed
+      either way — GAP-33's family prices the modal reading), so
+      2p44's two halves can be priced separately (the
+      `hpersist`/`hpersistMed` precedent). Vocabulary, no constraint.
+      Registry row ont2-contingenterContemplatur. -/
+  contingenterContemplatur : Thing → Thing → Prop
+
+  /-- `subSpecieAeternitatis r x` : "r perceives x under a certain
+      form of eternity" — 2p44 Corollary II's own phrase (*"De
+      natura rationis est res sub quadam æternitatis specie
+      percipere"*; Elwes: "It is in the nature of reason to perceive
+      things under a certain form of eternity"). Held as a primitive
+      because "species æternitatis" is a *mode of conception* the
+      register cannot build: `Eternal` (Pars I Def. VIII) is a
+      property of things, not a form of regarding, and the
+      time-relation vocabulary the phrase contrasts with (2p44n's
+      imagination-of-time) is 2p17/2p18 territory, unmechanised.
+      Vocabulary, no constraint — the corollary's content is
+      §5-priced (GAP-44, over GAP-33's family). Registry row
+      ont2-subSpecieAeternitatis. -/
+  subSpecieAeternitatis : Thing → Thing → Prop
+
+  /-- `involvitEssentiamDei i` : "idea i involves God's eternal and
+      infinite essence" — 2p45's own predicate (*"Unaquæque
+      cujuscunque corporis vel rei singularis actu existentis idea
+      Dei æternam et infinitam essentiam necessario involvit"*;
+      Elwes: "Every idea of every body, or of every particular thing
+      actually existing, necessarily involves the eternal and
+      infinite essence of God"). Held as a primitive: the
+      *involvere* relation is the comprehension/involvement
+      machinery A6's family prices (GAP-34 — Pars I's
+      `involvesExistence` covers essence-involving for things, never
+      idea-involving-essence), so no decomposition is committed and
+      nothing is claimed about which ideas satisfy it. Vocabulary, no
+      constraint. Registry row ont2-involvitEssentiamDei. -/
+  involvitEssentiamDei : Thing → Prop
+
+  /-- `cognitioEssentiaeDei c` : "c is the cognition of God's eternal
+      and infinite essence" — 2p46's subject term (*"Cognitio æternæ
+      et infinitæ essentiæ Dei quam unaquæque idea involvit, est
+      adæquata et perfecta"*; Elwes: "The knowledge of the eternal
+      and infinite essence of God which every idea involves is
+      adequate and perfect"). Held apart from
+      `involvitEssentiamDei` because 2p46's *"quam unaquæque idea
+      involvit"* identifies the involved essence with a cognition —
+      that identification is the priced bridge `hdeiCognitio` in
+      `prop_247` (GAP-44), not a definition. Vocabulary, no
+      constraint. Registry row ont2-cognitioEssentiaeDei. -/
+  cognitioEssentiaeDei : Thing → Prop
+
+  /-- `Affirmatio x` : "x is an affirmation" — the 2p49 vocabulary
+      (*"In mente nulla datur volitio sive affirmatio et negatio
+      præter illam quam idea quatenus idea est, involvit"*; Elwes:
+      "There is in the mind no volition or affirmation and negation,
+      save that which an idea, inasmuch as it is an idea, involves").
+      Anchor: 2p49's statement and demonstratio (the triangle
+      example: *"modum cogitandi quo mens affirmat tres angulos
+      trianguli æquales esse duobus rectis"*). Held as a primitive:
+      the act of affirming is a mode of thinking whose
+      idea-involvement is exactly what 2p49 asserts, so it cannot be
+      *defined* into the idea without begging the proposition.
+      Vocabulary, no constraint. Registry row ont2-Affirmatio. -/
+  Affirmatio : Thing → Prop
+
+  /-- `Negatio x` : "x is a negation" — 2p49's second term (*"sive
+      affirmatio et negatio"*); Elwes: "affirmation and negation".
+      Kept apart from `Affirmatio` (the text names both, and the
+      2p48 scholium's *"facultatem affirmandi et negandi"* is the
+      paired faculty) — no relation between the two is committed.
+      Vocabulary, no constraint. Registry row ont2-Negatio. -/
+  Negatio : Thing → Prop
+
+  /-- `involvitAffirmationem i a` : "idea i involves affirmation a" —
+      the relation 2p49 turns on (*"… præter illam quam idea
+      quatenus idea est, involvit"*; Elwes: "save that which an
+      idea, inasmuch as it is an idea, involves"; the
+      demonstratio's *"hæc trianguli idea hanc eandem affirmationem
+      involvere debet"*). Held as a primitive: whether an idea
+      involves an affirmation is precisely the question 2p49
+      answers, so encoding it as a definition (e.g. by identity of
+      the idea and the affirmation) would fake the theorem. The
+      *essence-belonging* reading of the demonstratio's conclusion
+      (*"hæc affirmatio ad essentiam ideæ trianguli pertinet"*) is
+      `pertinetEssentiae`'s territory, kept separate. Vocabulary, no
+      constraint. Registry row ont2-involvitAffirmationem. -/
+  involvitAffirmationem : Thing → Thing → Prop
+
 open Pars2World
 
 variable {Thing : Type u} [Pars2World Thing]
@@ -424,6 +534,19 @@ def Realitas (x : Thing) : Prop :=
     Pars II propositions (2p30–2p36, 2p41–2p43) run on. -/
 def IdeaAdequata (x : Thing) : Prop :=
   Idea x ∧ intrinsecasVeraeIdeae x
+
+/-- **The 2p49 vocabulary, statement-level: *volitio sive affirmatio et
+    negatio*.** `Volitio x` is *by definition* `Affirmatio x ∨ Negatio
+    x` — the statement's own "sive" (a volition, that is, an
+    affirmation or a negation), encoded definitionally per the Pars I
+    Def. I sive-read-as-id-est precedent (`causaSui`, `Realitas`).
+    That the *only* volitions are these is 2p49's own content and is
+    NOT encoded here: `prop_249_volitioIsIdea` prices the
+    idea-involvement bridge as a §5 hypothesis (GAP-44) and the
+    demonstratio's "præter ideam nihil sit" is exactly what that
+    bridge carries. Registry row ont2-Volitio. -/
+def Volitio (x : Thing) : Prop :=
+  Affirmatio x ∨ Negatio x
 
 /-! ## Pars II Axiomata (A1'–A5') — the stated axioms, as a class -/
 

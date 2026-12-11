@@ -2370,6 +2370,132 @@ deferred (quoted, the 1p19n pattern).
 
 ---
 
+## GAP-44 — the closing arc (2p43–2p49): idea-of-idea adequacy, contemplation vocabulary, involvement of God's essence, the will, and the affirmation
+
+**Location**: `Ethica/Pars2/Propositions.lean` — `prop_243_trueIdeaKnowsItself`,
+`prop_244_reasonNecessity`, `prop_244c1_imaginationContingency`,
+`prop_244c2_subSpecieAeternitatis`, `prop_245_ideaInvolvesDeiEssentia`,
+`prop_246_cognitionOfDeiEssentiaAdequate`, `prop_247_mindKnowsDeiEssentiam`,
+`prop_248_noFreeWill`, `prop_249_volitioIsIdea`,
+`prop_249c_willIntellectSame`; registry rows 2p43–2p49 (+ corollaries
+2p44c1 / 2p44c2 / 2p49c; scholia 2p43n / 2p44n / 2p47n / 2p48n / 2p49n,
+quoted-deferred). New Pars II vocabulary (all `Pars2World` fields in
+`Ethica/Pars2/Ontology.lean`, all vocabulary-not-axiom, rows
+ont2-necessarioContemplatur / ont2-contingenterContemplatur /
+ont2-subSpecieAeternitatis / ont2-involvitEssentiamDei /
+ont2-cognitioEssentiaeDei / ont2-Affirmatio / ont2-Negatio /
+ont2-involvitAffirmationem, plus the DEF `Volitio x := Affirmatio x ∨
+Negatio x`, row ont2-Volitio — the statement's own "sive", the Def. I
+sive-read-as-id-est precedent). Composition rides the D10 hub; 2p48's
+regress consumes Pars I's `prop_28_regress` verbatim.
+
+**Issue**: the closing arc's demonstratios leap where the committed
+register has no machinery. Six separate pricings:
+
+- **2p43 (the idea-of-idea LOOP)** — the demonstratio's route is
+  2p20's universal proof + 2p11c: the idea of an adequate idea exists
+  in God and is referred the same way. Our `hideaform` route (2p3's
+  idea-forming machinery, the same route `prop_220` uses for the
+  mind) derives the idea-of-idea's EXISTENCE and its in-God reference,
+  but not its ADEQUACY nor its belonging to the mind — that is the
+  idea/ideatum agreement (GAP-34). Priced: §5 `hideaIdeaAdequata`.
+  NOT faked: *"nec de rei veritate potest dubitare"* — no doubt
+  predicate at this layer (2p49n's certainty/falsity contrast is the
+  same territory). The scholium's *"veritas norma sui et falsi est"*
+  is quoted-not-formalised (row 2p43n) — no falsity predicate, no norm
+  relation.
+- **2p44 + Corollaries (contemplation vocabulary)** — the
+  demonstratio's chain (2p41 → Pars I A6 → 1p29) is
+  idea/ideatum-and-modal territory: 2p41 is itself classification
+  packaging (GAP-43), A6 is GAP-34, and 1p29's mechanised determinism
+  half speaks of things, not of a way of REGARDING. Priced: §5
+  `hrationeNecessario` / `hrationeNonContingens` (separate, the
+  `hpersist`/`hpersistMed` precedent), `himagContingens` (c1), and
+  `haeternitatisSpecies` (c2). The eternity-species phrase is NEW §5
+  territory, not a mechanised Pars I notion: `Eternal` (Def. VIII) is
+  a property of things, not a form of conception; the Pars I modal
+  layer's `Contingens` is world-indexed and unavailable under the D10
+  hub (no world parameter — a `ModalPars2World` hub is the structural
+  alternative, priced and NOT taken). Options considered for c2:
+  (a) derive (rejected — A27's coverage shape says nothing about
+  conception), (b) one §5 bridge (CHOSEN), (c) define
+  `subSpecieAeternitatis` equal to `necessarioContemplatur`
+  (REJECTED — would make the corollary true by abbreviation and erase
+  the demonstrated step), (d) fresh Section III axiom (rejected; the
+  phrase's home is Pars V, which the scholium itself flags).
+- **2p45–2p47 (involvement of God's essence; its adequacy)** — 2p45's
+  four cited steps are each downstream (2p8c quoted-deferred; P15 and
+  2p6 mechanised but about things; Pars I A4 epistemic, not an
+  involvement calculus; Def. VI of Pars I substance-only). Priced:
+  §5 `hideaInvolvit`. 2p46's demonstratio cites 2p38 directly, so the
+  theorem CONSUMES 2p38's priced bridge shape (`hcommAdequata`,
+  GAP-43) plus the one commonness bridge `hcognitioDeiCommunis`;
+  *"et perfecta"* NOT faked (no adequacy→perfection bridge; D6's
+  synonymy is reality/perfection). 2p47 is the arc's composition
+  theorem: it consumes 2p45's and 2p46's bridges exactly as the
+  demonstratio cites "per propositiones 45 et 46 hujus", with
+  `hmindideas` (2p22/2p23's route, GAP-42), `hdeiCognitio` (the
+  statement's own "quam unaquæque idea involvit" identification), and
+  `hconnect` (§5; the 2p12 `hconst` shape).
+- **2p48 (no free will + the regress)** — the CLEANEST chain of the
+  arc and the least priced: the first half (`¬ Free m`) is DERIVED
+  (mind-as-mode `hmensmode` → P1's disjointness + P1p17c2's converse
+  `hD7only`, GAP-23's family); the second half reuses `prop_28_regress`
+  verbatim, so only P28's own §5 stack (`hfincover`/`hfinroute`,
+  GAP-32) plus `hvolitioFinita` (a volition is finite and determinate,
+  GAP-44) travels. *"absoluta facultas volendi"* is carried by `¬ Free`
+  on the mind, because faculties have no objects in the universe (the
+  scholium's own *"entia metaphysica vel universalia"*, quoted row
+  2p48n). `hmensmode` is the 2p11 *"modus cogitandi"* step — GAP-40's
+  named open reading.
+- **2p49 + Corollary (the affirmation vocabulary)** — the NEW
+  vocabulary's load-bearing step. Priced: §5 `haffirmatioInIdea` (every
+  volition of the mind is involved by an idea of the mind) and, for the
+  corollary, the converse §5 `hideaInvolvitAffirmationem` (kept
+  separate, the two directions NOT made one biconditional). Options
+  considered: (a) define "volition" as "the affirmation an idea
+  involves" — REJECTED (2p49 would be true by abbreviation; the
+  demonstratio argues from the triangle case to the general claim, and
+  treats the affirmation's essence-belonging as a D2 conclusion);
+  (b) identify volition and idea (`v = i`) — REJECTED (the strong
+  reading; kernel fact, separate sentence: not derivable —
+  `pointwiseIdentityFails`, `Models/ParallelismBench.lean`; GAP-40's
+  named reading); (c) one §5 involvement bridge — CHOSEN; (d) Section
+  III axiom — rejected on the A27-precedent test. `Volitio` itself is
+  a DEF (the statement's "sive"), so the definitional half costs
+  nothing and the substantive half is the bridge. NOT faked: the
+  demonstratio's "nec esse nec concipi" biconditional (conceptual
+  dependence is only unary in the register); the "nulla datur …
+  præter" exclusivity rides the bridge's shape. The long scholium
+  (certainty/falsity, image/word/idea, the four objections incl.
+  Buridan, the four utilities) is quoted with anchors verbatim (row
+  2p49n), nothing encoded.
+
+**Model migration (§6(d)-style flag, per D14's precedent)**: the three
+`Pars2World` instances (`Models/HubUnit.lean`, `Models/ParallelismBench.lean`,
+`Models/PostulateWitness.lean`) gained the eight new fields, set to
+`False` (the `commune*` precedent): no model theorem consumes the
+closing arc's vocabulary, and the witness's mind-side is empty, so the
+arc's theorems are vacuous there. Re-run the witnesses after any future
+constraint on these fields.
+
+**Resolution path**: GAP-34 (idea/ideatum + involvement machinery)
+closes 2p43's adequacy bridge, 2p45's involvement, 2p47's `hconnect`,
+and 2p49's affirmation bridge (the involvement relation is the same
+comprehension family); GAP-33's modal layer closes 2p44's two halves
+and c2's eternity-species once a world-indexed Pars II hub exists;
+GAP-16's thought-attribute decomposition closes the will/intellect
+pairing; GAP-23 closes `hD7only`; GAP-32 closes 2p48's regress stack
+(the regress itself is already mechanised). Each is a relocation, not an
+elimination.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-44). Registry rows 2p43–2p49
+(partial; per-row GAP lists carry the families), 2p44c1 / 2p44c2 /
+2p49c (partial), 2p43n / 2p44n / 2p47n / 2p48n / 2p49n (deferred,
+quoted — the 1p19n pattern).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

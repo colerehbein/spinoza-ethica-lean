@@ -79,6 +79,16 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   cognitioPrimiGeneris _ := False
   cognitioSecundiGeneris _ := False
   cognitioTertiiGeneris _ := False
+  -- the 2p43–2p49 vocabulary (GAP-44): empty in this model — no
+  -- theorem of `HubUnit` consumes it (the `commune*` precedent).
+  necessarioContemplatur _ _ := False
+  contingenterContemplatur _ _ := False
+  subSpecieAeternitatis _ _ := False
+  involvitEssentiamDei _ := False
+  cognitioEssentiaeDei _ := False
+  Affirmatio _ := False
+  Negatio _ := False
+  involvitAffirmationem _ _ := False
 
 /-- The hub's two parent projections share the one `EthicaWorld`:
     definitional, kernel-checked. -/
