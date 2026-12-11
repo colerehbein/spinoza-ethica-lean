@@ -1046,8 +1046,12 @@ hypotheses (registry rows 1p17c2 / 1p17c2b, partial, GAP-23).
 
 ## GAP-24 — InGod → caditIntellectumInfinitum coverage bridge (P18 "omnium rerum")
 
-**Location**: `Ethica/Pars1/Propositions2.lean`,
-`prop_18_causaImmanens` (explicit `hcover` hypothesis, §5 form).
+**Location** (historical): `Ethica/Pars1/Propositions2.lean`,
+`prop_18_causaImmanens` — at the time this gap was opened the coverage
+travelled as the explicit `hcover` hypothesis (§5 form); it was
+promoted to the `CausalAxioms` field `ax_inGod_under_infinite_intellect`
+at M2 start (Status below; DECISIONS D9), so no `hcover` hypothesis
+remains anywhere.
 
 **Issue**: P18's *demonstratio* infers from P16 Corollary I that God
 is the cause of the things that are *in him* (*"adeoque (per
@@ -1780,6 +1784,109 @@ perceiver halves wait for the idea/ideatum machinery (GAP-34) and the
 encodings). Registry rows 2a1–2a5 (partial, GAP-37). Pars II
 propositions are NOT yet mechanised; this GAP prices the encoding
 shortfalls of the ontology module itself.
+
+---
+
+## M2 composition note — the Pars II / Pars I hub (DECISIONS D10)
+
+Pars II propositions compose with Pars I machinery through a single
+hub class, `Pars2CausalWorld (Thing) extends CausalWorld Thing,
+Pars2World Thing` (`Ethica/Pars2/Composition.lean`). Why: theorems
+like 2p10 and 2p7 need both worlds, and two *ambient* instances would
+give two non-defeq `EthicaWorld` paths — the diamond class
+`ModalForm.lean` documents (which is why the modal layer had to
+re-elaborate consumed theorems inside its callers). The hub makes the
+sharing structural: Lean 4.13's structure flattening dedupes the
+common `EthicaWorld` ancestor, so the hub keeps ONE `EthicaWorld` path
+(through the `CausalWorld` parent) and the two parent projections are
+defeq — kernel-witnessed by `rfl` in `Composition.lean` and in the
+construction model `Ethica/Pars2/Models/HubUnit.lean` (built over the
+`SingleSubstance` world). The documented fallback (instance-quantified
+`Pars2Axioms` halves per the A31 precedent) was priced and NOT needed.
+
+Defeq discipline at consumers: theorems written at bare
+`[CausalWorld Thing]` strength (e.g. `prop_29_allDeterminedByDivineNature`)
+apply under the hub with their instance paths unified at the call site
+— 2p5/2p6 (`Propositions.lean`) are the first load-bearing users. A
+drift-guard pair at the bottom of `Composition.lean` (the MIN-1
+guard) pins `InGod` to its raw unfolding (`Iff.rfl`) and to the A31
+field's antecedent, so any `InGod`/world reshape breaks the build
+instead of silently decoupling the A31 field.
+
+---
+
+## GAP-38 — Pars II P2p1–P2p6 demonstratio leaps (§5 pricings)
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_21_thoughtAttribute`, `prop_22_extensionAttribute`,
+`prop_23_ideasOfFollowers`, `prop_24_divineIdeaUnique`,
+`prop_25_formalBeingCausedByGod`, `prop_26_modesCausedByGod`; registry
+rows 2p1–2p6 (scholia/corollary rows 2p1n / 2p3n / 2p6c are
+quoted-not-formalised). Composition rides the D10 hub.
+
+**Issue**: the demonstratios of Pars II's first six propositions leap
+where the committed register has no machinery:
+
+- **2p1 / 2p2** — *"Competit ergo Deo (per definitionem 5 partis I)
+  attributum cujus conceptum singulares omnes cogitationes
+  involvunt"*: the demonstratio lifts "singular thoughts express the
+  divine nature in a certain and determinate way" (the P25c route) to
+  an *attribute* of God. The lift needs the attribute-of-modes
+  `hasAttribute` machinery (GAP-16's machinery note) plus the
+  commitment that the attribute is perceived by the intellect as
+  constituting the essence (Def. IV of Pars I). Priced as the §5
+  hypotheses `hexpr` / `hext` (`∃ a, Cogitatio/Extensio a ∧
+  intellectPerceivesAsEssence (god hexists) a`); the `Substance`
+  half of `Attribute` is derived from `IsGod.1`, so the theorems pair
+  the priced half with a derivable one — not restatements. NOT
+  carried: the D6-of-Pars-I half (*"quod Dei æternam et infinitam
+  essentiam exprimit"* — the `expressesEternalEssence` tie), same
+  GAP-16 territory.
+- **2p3** — the demonstratio's *"formare potest"* possibility step and
+  its P35 possibility→actuality bridge (*"omne id quod in Dei
+  potestate est, necessario est"*) are compressed into the §5
+  idea-forming bridge `hideaform` (`∀ x, caditIntellectumInfinitum x →
+  ∃ i, Idea i ∧ ideaOf i x`), whose antecedent is *provable* (P15 +
+  the A31 field), so the theorem delivers ideas of every thing in God
+  (`prop_15_omneInDeo` for the "non nisi in Deo" half). The
+  possibility operator itself is GAP-37's family; the essence half
+  (*"tam ejus essentiæ"*) is not statable — essences are not Things
+  (GAP-30's machinery note). The "omnium quæ … sequuntur" scoping is
+  dead under P15 + A31 and absorbed per the P27/P30 precedent
+  (disclosed in the theorem's doc comment).
+- **2p4** — the uniqueness content (*"unica tantum esse potest"*)
+  rides the §5 individuation bridge `hideaObj` (ideas are individuated
+  by their ideata — A6 territory, GAP-34's family). The
+  demonstratio's own cited steps are mechanised (row 1p30's
+  classification; 1p14c1 via `prop_14_onlyGodIsSubstance`), but
+  neither distinguishes *ideas*, so the bridge must travel as a
+  hypothesis; the in-God halves are provable (P15) and stated
+  alongside. Honest labelling: the theorem is the packaging of
+  `hideaObj` plus the provable halves.
+- **2p5 / 2p6** — the *"quatenus"* causal attribution (*"Deum quatenus
+  tantum ut res cogitans … pro causa agnoscit"* / *"quatenus tantum
+  sub illo attributo … pro causa habent"*) needs attribute-indexed
+  causation: GAP-18's resolution path (b) (a parameterised
+  consequence/attribution relation) plus the hasAttribute machinery
+  (GAP-16). Mechanised: the *caused-by-God* half, delivered by
+  consuming the P29 machinery (`prop_29_allDeterminedByDivineNature`)
+  **through the composition hub** — the composition's first
+  load-bearing defeq test. The ideatum-cause half of 2p5 (*"non ipsa
+  ideata … pro causa efficiente agnoscunt"*) awaits the idea/ideatum
+  machinery (GAP-34); the *second* demonstratio's genus tie
+  (*"esse formale idearum modus est cogitandi (ut per se notum)"*) is
+  deliberately not axiomatised (the `Idea` field doc's disclosure).
+
+**Resolution path**: the hasAttribute machinery (GAP-16's) closes the
+2p1/2p2 expressibility pricing and the 2p5/2p6 attribution halves; the
+idea/ideatum machinery (GAP-34) closes 2p3's formability and 2p4's
+individuation; the parameterised causal attribution (GAP-18(b)) closes
+the quatenus halves. Each is a relocation into named machinery, not an
+elimination.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-38). Registry rows 2p1–2p6
+(partial, GAP-38; 2p4 additionally GAP-34; 2p3 additionally GAP-30);
+rows 2p1n / 2p3n / 2p6c deferred (quoted, the 1p19n pattern).
 
 ---
 

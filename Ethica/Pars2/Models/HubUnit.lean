@@ -1,0 +1,83 @@
+/-
+  Spinoza, *Ethica* Pars II — construction witness for the composition
+  hub.
+
+  The task's composition decision (DECISIONS D10) routes Pars II / Pars
+  I composition through the single hub class `Pars2CausalWorld`
+  (`Ethica/Pars2/Composition.lean`), with one shared `EthicaWorld`
+  behind both parents. This model proves three things about that
+  decision on a concrete world:
+
+  1. the hub is **constructible**: `pars2HubUnit` builds a
+     `Pars2CausalWorld Unit` over the existing `SingleSubstance`
+     instances (the model reuses `ethicaWorld` / `causalWorld` — the
+     shared `EthicaWorld` is not duplicated but *referenced*);
+  2. the two parent projections are **defeq** — the `rfl` example
+     below compares `pars2HubUnit.toPars2World.toEthicaWorld` with
+     `pars2HubUnit.toCausalWorld.toEthicaWorld` at the kernel level;
+  3. cross-layer consumption works: the P29 determinism core
+     (`prop_29_allDeterminedByDivineNature`, written at bare
+     `[CausalWorld Thing]` strength in `Propositions6.lean`) applies
+     under the hub against `Pars2World`'s `Idea` predicate — the same
+     composition the 2p5 mechanisation (`prop_25_formalBeingCausedByGod`,
+     `Propositions.lean`) performs. This is where a diamond — two
+     non-defeq `EthicaWorld` paths — would surface as a call-site
+     type error.
+
+  Caveat (inherited from `SingleSubstance.lean`): `Unit` is the
+  trivial-case witness — every Pars II vocabulary predicate is a
+  constant here, so the model checks *constructibility and defeq*,
+  not Spinozistic content. `Homo ()` is `False`, which is exactly
+  what keeps `hub_substanceHomoContrast` consistent on this world
+  (no element is both a substance and a man).
+-/
+import Ethica.Pars2.Composition
+import Ethica.Pars1.Models.SingleSubstance
+
+namespace Ethica.Pars2.Models.HubUnit
+
+open Ethica.Pars1 Ethica.Pars1.Models.SingleSubstance
+open Pars2World Ethica.Pars1.CausalWorld
+
+/-- The composition hub over `Unit`: the `CausalWorld` parent is the
+    existing `SingleSubstance` `causalWorld` instance (so the shared
+    `EthicaWorld` is that model's `ethicaWorld`, referenced not
+    copied), and the `Pars2World` fields are trivial constants. -/
+instance pars2HubUnit : Pars2CausalWorld Unit where
+  toCausalWorld := causalWorld
+  Cogitatio _ := False
+  Extensio _ := False
+  Corpus _ := False
+  pertinetEssentiae _ _ := False
+  Idea _ := False
+  ideaOf _ _ := False
+  intrinsecasVeraeIdeae _ := False
+  duratioIndefinita _ := False
+  Perfectio _ := True
+  ResSingularis _ := False
+  Homo _ := False
+  ModusCogitandi _ := False
+  Affectus _ := False
+  inEodemIndividuo _ _ := False
+  afficitur _ _ := False
+  percipitur _ := False
+
+/-- The hub's two parent projections share the one `EthicaWorld`:
+    definitional, kernel-checked. -/
+example : (pars2HubUnit.toPars2World).toEthicaWorld
+    = (pars2HubUnit.toCausalWorld).toEthicaWorld := rfl
+
+/-- Instance resolution through the hub synthesises the base layer. -/
+example : EthicaWorld Unit := inferInstance
+example : Pars2World Unit := inferInstance
+example : CausalWorld Unit := inferInstance
+
+/-- Cross-layer consumption under the hub: the P29 machinery (Pars I,
+    `[CausalWorld Thing]` strength) applies against the hub's
+    `Pars2World` `Idea` predicate — the 2p5 composition. -/
+example (hexists : ∃ g : Unit, IsGod g)
+    (hbridge : ∀ x : Unit, sequiturAbsolutaNatura x → Cause (god hexists) x)
+    (x : Unit) (_hx : Idea x) : Cause (god hexists) x :=
+  (prop_29_allDeterminedByDivineNature hexists hbridge x).2
+
+end Ethica.Pars2.Models.HubUnit

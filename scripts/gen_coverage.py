@@ -75,16 +75,19 @@ SECTION_BY_KIND = [
     ("auxiliary", {
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
-        1: "Propositions (I–XXXVI)"}),
+        1: "Propositions (I–XXXVI)",
+        2: "Pars II propositions (P2p1–P2p6)"}),
     ("corollary", {
-        1: "Corollaries (proved + planned)"}),
+        1: "Corollaries (proved + planned)",
+        2: "Pars II corollaries & scholia"}),
     ("vocabulary", {
         1: "Ontology extensions (P15–P36 arc)",
         2: "Pars II ontology extensions"}),
     ("modal", {
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
-        1: "Models (`Ethica/Pars1/Models/`)"}),
+        1: "Models (`Ethica/Pars1/Models/`)",
+        2: "Pars II composition models"}),
 ]
 
 # Axiom-class field scan paths per pars (check (d)): every `ax<Name> :`
@@ -208,8 +211,8 @@ def render(registry):
     ap("> Citation-audited with `python3 scripts/gen_coverage.py --check`.")
     ap("")
     ap("Status of every mechanised proposition, definition, and structural")
-    ap("component in the Lean formalisation (Pars I; plus the Pars II")
-    ap("ontology module). Updated alongside any change")
+    ap("component in the Lean formalisation (Pars I and Pars II, including")
+    ap("the Pars II composition hub). Updated alongside any change")
     ap("that adds, removes, or shifts the status of an item.")
     ap("")
     ap("Status legend:")

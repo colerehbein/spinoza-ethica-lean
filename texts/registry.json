@@ -1918,7 +1918,7 @@
       "gaps": [
         "GAP-22"
       ],
-      "notes": "Mechanical-finding audit row (Task 16): under the P29 §5 hypothesis set, `Cause (god hexists) (god hexists)` is PROVED — refuting the naive `¬ ∃ c, Cause c (god hexists)` encoding of 'absolutely first cause' (GAP-22). Correct reading: God is causa sui — he causes himself (modal A23 `PSRSelfCause` independently commits substance self-causation at every world). The repaired encoding `¬ ∃ c, c ≠ god hexists ∧ Cause c (god hexists)` stays underivable. Registered for the coverage audit, not a Spinozistic corollary. Anchor: 1p16c3."
+      "notes": "Mechanical-finding audit row (Task 16): under the standard §5 hypothesis set (`hexists` + the GAP-21 `hbridge`; the coverage no longer travels as a hypothesis — it rides the A31 field `ax_inGod_under_infinite_intellect`, promoted at M2 start per DECISIONS D9), `Cause (god hexists) (god hexists)` is PROVED — refuting the naive `¬ ∃ c, Cause c (god hexists)` encoding of 'absolutely first cause' (GAP-22). Correct reading: God is causa sui — he causes himself (modal A23 `PSRSelfCause` independently commits substance self-causation at every world). The repaired encoding `¬ ∃ c, c ≠ god hexists ∧ Cause c (god hexists)` stays underivable. Registered for the coverage audit, not a Spinozistic corollary. Anchor: 1p16c3."
     },
     {
       "id": "1p24c",
@@ -2934,6 +2934,252 @@
       "status": "proved",
       "gaps": [],
       "notes": "`intrinsecasVeraeIdeae` (`Pars2World` field): 'x has all the intrinsic properties / denominations of a true idea' — D4's intrinsic clause, the second conjunct of `IdeaAdequata` (row 2d4). Held primitive because the true-idea property machinery is exactly the A6 / idea-ideatum territory (GAP-34; Pars I row 1a6 is the blocked placeholder). D4's EXPLICATIO excludes the extrinsic agreement-with-ideatum — the field deliberately carries the intrinsic half only. Anchor: 2d4.",
+      "pars": 2
+    },
+    {
+      "id": "comp2-hub_class",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Pars2CausalWorld",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "The Pars II / Pars I composition hub class (`Ethica/Pars2/Composition.lean`): `class Pars2CausalWorld (Thing) extends CausalWorld Thing, Pars2World Thing` (multi-extends). **Vocabulary/typing surface, not an axiom** — no substantive constraint. DECISIONS D10: the hub keeps ONE shared `EthicaWorld` (Lean 4.13 structure flattening dedupes the common ancestor; both parent projections defeq — `rfl`-witnessed in `Composition.lean` and in `Models/HubUnit.lean`). The documented fallback (instance-quantified `Pars2Axioms` halves per the A31 precedent) was priced and NOT needed. Drift-guard pair (MIN-1) pins `InGod` to its raw unfolding and to the A31 field's antecedent.",
+      "pars": 2
+    },
+    {
+      "id": "comp2-hub_contrast",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.hub_substanceHomoContrast",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Composition bridge (the IMP-1 test theorem, `Composition.lean`): under the hub, Pars I's A13 (`ax_substance_involves_existence` via the `CausalAxioms` → `Pars1Axioms` parent) and Pars II's 2a1 (`ax21_hominisEssentiaNonInvolvitExistentiam`) are both available against the SAME `involvesExistence` — the substance/man contrast 2p10's demonstratio runs on ('Esse enim substantiæ involvit necessariam existentiam … quod (per axioma 1 hujus) est absurdum'). A diamond — two non-defeq `EthicaWorld` paths — would break this theorem's elaboration.",
+      "pars": 2
+    },
+    {
+      "id": "2p1",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_21_thoughtAttribute",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cogitatio attributum Dei est sive Deus est res cogitans"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Thought is an attribute of God, or God is a thinking thing"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38"
+      ],
+      "notes": "`prop_21_thoughtAttribute` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): `ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — the thought attribute paired with God via Pars I Def. IV. §5 hypothesis `hexpr` prices the demonstratio's leap ('Competit ergo Deo (per definitionem 5 partis I) attributum cujus conceptum singulares omnes cogitationes involvunt'): the intellect-perception half; the `Substance (god hexists)` half is derived from `IsGod.1`, so the theorem is not a restatement. The P25c expressibility route is GAP-16's hasAttribute territory. NOT carried: the D6-I half ('quod Dei æternam et infinitam essentiam exprimit' — the expressesEternalEssence tie). Scholium quoted-not-formalised (row 2p1n).",
+      "pars": 2
+    },
+    {
+      "id": "2p2",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_22_extensionAttribute",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Extensio attributum Dei est sive Deus est res extensa"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Extension is an attribute of God, or God is an extended thing"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38"
+      ],
+      "notes": "`prop_22_extensionAttribute` (`Propositions.lean`, on the D10 hub): `ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)`. Demonstratio: 'Hujus eodem modo procedit ac demonstratio præcedentis propositionis' — the 2p1 route read over extension; the §5 hypothesis `hext` prices the same intellect-perception half as `hexpr` (GAP-38; GAP-16 territory), the Substance half derived from `IsGod.1`.",
+      "pars": 2
+    },
+    {
+      "id": "2p3",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_23_ideasOfFollowers",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In Deo datur necessario idea tam ejus essentiæ quam omnium"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "In God there is necessarily the idea not only of his essence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-30"
+      ],
+      "notes": "`prop_23_ideasOfFollowers` (`Propositions.lean`, on the D10 hub): for every thing `x`, `∃ i, Idea i ∧ ideaOf i x ∧ InGod hexists i`. §5 hypothesis `hideaform` prices the demonstratio's 'formare potest' possibility step and its P35 possibility→actuality bridge ('omne id quod in Dei potestate est, necessario est') as the idea-forming bridge `∀ x, caditIntellectumInfinitum x → ∃ i, Idea i ∧ ideaOf i x` — whose antecedent is PROVABLE (P15 + the A31 field), so the theorem delivers ideas of every thing; the in-God half is P15. The 'omnium quæ … sequuntur' scoping is dead under P15 + A31 and absorbed (P27/P30 precedent, disclosed). NOT carried: the essence half ('tam ejus essentiæ') — essences are not Things (GAP-30's machinery note); the possibility operator itself is GAP-37's family. Scholium quoted-not-formalised (row 2p3n).",
+      "pars": 2
+    },
+    {
+      "id": "2p4",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_24_divineIdeaUnique",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Idea Dei ex qua infinita infinitis modis sequuntur, unica tantum esse potest"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The idea of God, from which an infinite number of things follow in infinite ways, can only be one"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-34"
+      ],
+      "notes": "`prop_24_divineIdeaUnique` (`Propositions.lean`, on the D10 hub): two ideas whose object is God (`ideaOf i (god hexists)`) coincide, plus the in-God halves (P15, provable). §5 hypothesis `hideaObj` prices the individuation bridge — ideas are individuated by their ideata (A6 territory, GAP-34's family; row 1a6 is the blocked placeholder). The demonstratio's cited steps ARE mechanised (1p30's classification, row 1p30; 1p14c1) but neither distinguishes ideas. Honest labelling: the uniqueness content rides `hideaObj`; the theorem is its packaging plus the provable halves. The 'infinita infinitis modis' cardinality clause is GAP-18's family, not encoded.",
+      "pars": 2
+    },
+    {
+      "id": "2p5",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_25_formalBeingCausedByGod",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Esse formale idearum Deum quatenus tantum ut res cogitans"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The actual being of ideas owns God as its cause, only in so far as he is considered as a thinking thing"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38"
+      ],
+      "notes": "`prop_25_formalBeingCausedByGod` (`Propositions.lean`): every idea is caused by God — `Cause (god hexists) x` — delivered by consuming the P29 machinery (`prop_29_allDeterminedByDivineNature`) THROUGH the D10 composition hub: the consumed theorem's `CausalWorld`-parent instance paths unify with the hub's at the call site, the composition's first load-bearing defeq test. The 'quatenus' attribution half (God as cause under the thought attribute alone) needs attribute-indexed causation — GAP-18(b) family + GAP-16 — disclosed, not faked. The ideatum-cause half ('non ipsa ideata … pro causa efficiente agnoscunt') awaits GAP-34. The 'Idea x' hypothesis is kept for textual fidelity (the kept-but-unused precedent).",
+      "pars": 2
+    },
+    {
+      "id": "2p6",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_26_modesCausedByGod",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cujuscunque attributi modi Deum quatenus tantum sub illo"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The modes of any given attribute are caused by God, in so far as he is considered through the attribute of which they are modes"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38"
+      ],
+      "notes": "`prop_26_modesCausedByGod` (`Propositions.lean`): every mode is caused by God — same P29-machinery-through-the-hub shape as 2p5. Stated over Pars I's attribute-neutral `Mode x` (the demonstratio's own 'cujuscunque attributi modi' generality). The 'quatenus sub illo attributo … non sub ullo alio' attribution half needs attribute-indexed causation (GAP-18(b) + GAP-16) — disclosed; the demonstratio's premise that modes involve their own attribute's concept is the hasAttribute machinery (GAP-16). Corollary quoted-not-formalised (row 2p6c).",
+      "pars": 2
+    },
+    {
+      "id": "2p1n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Patet etiam hæc propositio ex hoc quod nos possumus"
+      },
+      "elwes": null,
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.1 — quoted structurally (`Propositions.lean`), not formalised (the 1p19n pattern). Content: the perfection-greater-implies-real argument ('quo plura ens cogitans potest cogitare, eo plus realitatis sive perfectionis') is reality-measure territory (row 1p9 / decision D5 family) plus the cardinality clause (GAP-18). Elwes omits this scholium (his Prop. I runs directly to Prop. II), so the row carries the Latin anchor only.",
+      "pars": 2
+    },
+    {
+      "id": "2p3n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Vulgus per Dei potentiam intelligit Dei liberam voluntatem"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The multitude understand by the power of God the free"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.3 — quoted structurally (`Propositions.lean`), not formalised (the 1p19n pattern). Content: replays the Pars I P32c/P16/P34 arc (the refutation of the free-will reading of divine power) — all mechanised at its Pars I rows (1p32c1/c2, 1p16, 1p34); no new content.",
+      "pars": 2
+    },
+    {
+      "id": "2p6c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur quod esse formale rerum quæ modi non sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence the actual being of things, which are not"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. II.6 — quoted structurally (`Propositions.lean`), not formalised (the 1p19n pattern). Content: the order-of-nature vs order-of-knowing contrast — the parallelism content 2p7 states as its proposition. Both halves need attribute-indexed machinery (attribute-relative follows-from: GAP-18(b); idea/ideatum: GAP-34). The mechanisable fragment is 2p6's caused-by-God half (row 2p6).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-ideaOf",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.ideaOf",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In Deo datur necessario idea tam ejus essentiæ quam omnium"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "In God there is necessarily the idea not only of his essence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34"
+      ],
+      "notes": "`ideaOf i x` — 'i is the idea of x' (the ideatum relation; new `Pars2World` field, `Ethica/Pars2/Ontology.lean`). **Vocabulary, not an axiom** — no constraint committed. Two disclosed boundaries: the *agreement* of idea with ideatum is A6's territory (row 1a6, GAP-34) and is deliberately NOT encoded; the relation is unconstrained — two ideas of one object are not forced to coincide, which is exactly 2p4's §5 pricing (`hideaObj`, GAP-34's family). Anchor: 2p3/2p4 ('idea Dei'); 2p8 onward ('idea rei singularis').",
+      "pars": 2
+    },
+    {
+      "id": "ont2-ResCogitans",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.ResCogitans",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cogitatio attributum Dei est sive Deus est res cogitans"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Thought is an attribute of God, or God is a thinking thing"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — 2p1's sive-half as a definition (`Ethica/Pars2/Propositions.lean`): the res-cogitans reading IS the attribute-pairing (the sive-read-as-id-est precedent, Pars I Def. I). Vocabulary, not an axiom.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-ResExtensa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.ResExtensa",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Extensio attributum Dei est sive Deus est res extensa"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Extension is an attribute of God, or God is an extended thing"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)` — 2p2's sive-half as a definition (`Propositions.lean`); same shape as `ResCogitans`. Vocabulary, not an axiom.",
+      "pars": 2
+    },
+    {
+      "id": "model-pars2HubUnit",
+      "kind": "model",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Construction witness for the D10 composition hub (`Ethica/Pars2/Models/HubUnit.lean`): a `Pars2CausalWorld Unit` built over the existing `SingleSubstance` instances (the shared `EthicaWorld` referenced, not copied). Proves: (i) the hub is constructible; (ii) the two parent projections are defeq (`rfl`); (iii) cross-layer consumption — the P29 machinery applies under the hub against `Pars2World`'s `Idea` predicate (the 2p5 composition). Trivial-case witness (Unit): checks constructibility and defeq, not Spinozistic content.",
       "pars": 2
     }
   ],

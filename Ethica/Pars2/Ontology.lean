@@ -109,6 +109,19 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       and in the registry notes; no axiom carries it. -/
   Idea : Thing → Prop
 
+  /-- `ideaOf i x` : "i is the idea of x" — the ideatum relation the
+      Pars II idea-propositions run on ("idea Dei", 2p3–2p4; "idea rei
+      singularis", 2p8 onward; D3's own concept/object tie). Held as a
+      `Pars2World` field: **vocabulary, not an axiom** — no constraint
+      is committed on it. Two disclosed boundaries: (i) the *agreement*
+      of the idea with its ideatum is A6's territory (Pars I row 1a6,
+      GAP-34) and is deliberately NOT encoded here — `ideaOf` carries
+      only the of-relation; (ii) the relation is *unconstrained*: two
+      ideas of the same object are not forced to coincide — that
+      individuation step is exactly the §5 pricing of 2p4
+      (`prop_24_divineIdeaUnique`'s `hideaObj`, GAP-34's family). -/
+  ideaOf : Thing → Thing → Prop
+
   /-- `intrinsecasVeraeIdeae x` : "x has all the intrinsic
       properties / denominations of a true idea" — D4's *"omnes
       veræ ideæ proprietates sive denominationes intrinsecas

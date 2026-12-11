@@ -56,6 +56,14 @@ file, which is kept unchanged as the decision record.
 
 ---
 
+## Seed block 4 — the M2 composition decision (D10, 2026-12-10)
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| D10 | 2026-12-10 | engine-team | Pars II / Pars I composition routes through a single hub class `Pars2CausalWorld (Thing) extends CausalWorld Thing, Pars2World Thing` (multi-extends); the hub's one shared `EthicaWorld` makes the two parent projection paths defeq; the documented fallback (instance-quantified `Pars2Axioms` halves per the A31 precedent) was priced but **not needed** — Lean 4.13's structure flattening dedupes the shared ancestor | executed | theorems like 2p10/2p7 need both worlds; two ambient instances would give two non-defeq `EthicaWorld` paths (the `ModalForm`/A31 diamond class, which forced the modal layer to re-elaborate consumed theorems inside callers); the hub also lets Pars I machinery be consumed under Pars II vocabulary with the defeq checked at the call site, and a drift-guard pair (`Composition.lean`) turns any `InGod`/world reshape into a build failure | `Ethica/Pars2/Composition.lean`; `Ethica/Pars2/Models/HubUnit.lean`; `docs/gaps.md` (M2 composition note); `Ethica/Pars2/Propositions.lean` (2p5/2p6 consume the P29 machinery through the hub) |
+
+---
+
 ## How to add an entry
 
 1. Take the next free `D-NNN` id (owner rulings and technical
