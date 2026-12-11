@@ -102,6 +102,32 @@ theorem prop_1_substanceDisjointFromModes
   have hother : inAnother x := hmode.1
   exact Pars1Axioms.ax1_exclusive x ⟨hself, hother⟩
 
+/-- Prop. I — the base-layer priority form in Def. V's unary
+    vocabulary (Task 16, GAP-6 assessment): every mode is conceived
+    through another (definitional — Def. V's right conjunct), and no
+    substance is conceived through another (A1ₑ + A9: a substance is
+    in itself, A9 makes conceived-through-another coextensive with
+    in-another, and the halves are exclusive).
+
+    **Honest scoping (why this does not close GAP-6)**: this is the
+    *unary* form — it says modes depend on something other than
+    themselves and substances depend on nothing other than
+    themselves; it is thin, since via A9 it largely re-encodes the
+    disjointness already proved. The *relational* priority claim the
+    commentary literature reads into P1 (Curley 1988 ch. 1; Bennett
+    1984 §16) — every mode is conceived through *the substance it is
+    in* — needs a mode→substance dependence relation the base layer
+    lacks; that form stays at the modal layer under
+    `ConceptualDepAxioms` (A16/A17, row mprop_1_priority). -/
+theorem prop_1_priority_base (x : Thing) :
+    (Mode x → conceivedThroughAnother x) ∧
+    (Substance x → ¬ conceivedThroughAnother x) :=
+  ⟨fun hm => hm.2,
+   fun hs hc =>
+     Pars1Axioms.ax1_exclusive x ⟨hs.1,
+       (Pars1Axioms.ax_inAnother_iff_conceivedThroughAnother x).mpr
+         hc⟩⟩
+
 /-! ## Propositio III
 
   See `Ethica/Pars1/Causation.lean` for the substantive proof of

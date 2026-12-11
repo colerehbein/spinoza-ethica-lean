@@ -120,6 +120,30 @@ one another").
 
 Catalogued as A4ₛ + A5ₛ in `auxiliary_axioms.md`.
 
+**Task 16 assessment — is the general (mode-cause) form closable now
+that P26–P28's mode-causation hypotheses (A37–A40) exist?** No, and
+the A37–A40 pricing is not the blocker. The general form
+`∀ x y, (nothing-in-common x y) → ¬ Cause x y ∧ ¬ Cause y x` fails
+on vocabulary, not on causal routing: (i) "nothing in common" is not
+statable for modes — `sameNature` is derived from `Attribute`
+(GAP-2's substance-only reading), so any mode-side "shared nature"
+needs the `hasAttribute` machinery (GAP-2's forward note; GAP-16) —
+an antecedent-priced general A5 would fire vacuously on every
+mode-pair (the GAP-26 information-free result), and a substantive
+one would need the missing relation first; (ii) even granting
+`hasAttribute` tomorrow, the general A5 ("no shared nature → no
+intelligibility → no causation") would be a fresh Section III
+commitment of at least A5ₛ's strength, and it would sit in direct
+tension with the *priced* mode-causation of P28 (A39/A40: finite
+modes DO cause one another) — Spinoza's own resolution is that
+modes of the same attribute DO share a kind, so the general form's
+content collapses to "cross-attribute pairs don't interact", which
+is where the hasAttribute machinery is needed again. A37–A40 price
+*causal coverage and routing* (what determines what, and through
+which sphere), not *attribute sharing*; they cannot close a gap
+whose missing premise is a shared-nature relation. GAP-3's general
+form therefore stays blocked on GAP-16's machinery, unchanged.
+
 ---
 
 ## GAP-4 — Ontological–conceptual parallelism
@@ -207,8 +231,11 @@ substance and mode, and prove
 ```
 as `prop_1_priority`.
 
-**Status**: 🟡 partially closed via the modal layer.
-`Ethica/Pars1/ModalForm.lean` introduces:
+**Status**: 🟢 **resolved at the modal layer; base-layer relational
+form structurally blocked — final status recorded** (Task 16
+assessment).
+
+*Modal layer (complete).* `Ethica/Pars1/ModalForm.lean` introduces:
 
 - `ConceptualStructure` (world-invariant `conceptualDep`);
 - `ConceptualBridges` (Section I definitional bridges A19, A20:
@@ -218,11 +245,30 @@ as `prop_1_priority`.
   the asymmetry of Prop. I priority).
 
 `prop_1_priority` is proved as a 2-line theorem under
-`ConceptualDepAxioms`. **The asymmetry itself remains Section III
-candidate commitment**, not yet derived from base + PSR; full
-closure depends on the Della Rocca demote attempt (deferred).
-Bennett-honest scoping: if the demote fails, A16/A17 stay as
-modal-layer Section III permanently.
+`ConceptualDepAxioms` (row mprop_1_priority). The asymmetry itself
+remains a Section III candidate commitment; the Della Rocca demote
+attempt (deriving A16/A17 from PSR + base) was assessed and is not
+cheap: A16's "every mode depends on some *substance*" has no
+base-layer derivation route (see below), so demoting would relocate,
+not reduce.
+
+*Base layer (Task 16 attempt-analysis).* The unary Def. V form IS
+closable and is now proved: `prop_1_priority_base` (row 1p1b) —
+`Mode x → conceivedThroughAnother x` (definitional) and
+`Substance x → ¬ conceivedThroughAnother x` (A1ₑ + A9). Honest
+scoping: this unary form is thin — via A9 it largely re-encodes the
+disjointness already mechanised — and it is NOT the priority claim
+the commentary literature reads into P1 (Curley 1988 ch. 1; Bennett
+1984 §16). The *relational* form — every mode is conceived through
+*the substance it is in* — has no base-layer route: the base layer
+has no binary dependence relation, and the identification "the thing
+a mode is conceived through is the substance it is in" is exactly
+A16-candidate's content; adding it would be a fresh Section III
+commitment of the same strength as the modal-layer axiom. Hence the
+base-layer relational form is **structurally blocked** (blocked on
+vocabulary, not on proof effort), and GAP-6's final status is:
+resolved at the modal layer under A16/A17; base layer delivers only
+the thin unary form.
 
 ---
 
@@ -323,7 +369,11 @@ some readings of Prop. XI.
 either (a) Mathlib's `Set.Infinite` over the attributes of `g`, or
 (b) a dedicated cardinality predicate.
 
-**Status**: ⏳ deferred.
+**Status**: ⏳ deferred. See the consolidated counting-framework
+assessment below (Task 16) — note the project is Mathlib-free, so
+path (a) as literally stated is unavailable; path (b) is assessed
+there. Recommendation recorded as decision row D5 in
+`docs/m1-gate-pending-decisions.md`.
 
 ### GAP-8b — Universality of God's attributes over other substances
 
@@ -779,7 +829,9 @@ Prop`) whose distinct indices give the "infinite ways" dimension.
 
 **Status**: ⏳ open. The content claim is mechanised (`prop_16`
 via A27); the cardinality clause is explicitly NOT part of A27
-(see the A27 docstring) and is tracked here.
+(see the A27 docstring) and is tracked here. Task 16: see the
+consolidated counting-framework assessment below (GAP-8a/GAP-18/
+GAP-26/1p9 family; decision row D5).
 
 ---
 
@@ -924,6 +976,26 @@ attempted here.
 A29-candidate blocks P17 Corollary I's intrinsic half (row 1p17c1,
 proved under the explicit `hnoModeCause` hypothesis — see GAP-22's
 cross-reference there).
+
+**Task 16 mechanical finding (machine-checked)**: the naive encoding
+`¬ ∃ c, Cause c (god hexists)` is not merely underivable — it is
+**refuted** by the P29 machinery. `prop_16c3_selfCause`
+(`Propositions2.lean`, row 1p16c3b) proves `Cause (god hexists)
+(god hexists)` under the standard §5 hypothesis set (P15 + the GAP-24
+coverage + A27 + the GAP-21 `hbridge`): God is in God
+(`god_isInGod`), so the coverage delivers
+`sequiturAbsolutaNatura (god hexists)`, and the bridge delivers his
+self-causation. This is *correct*, not an artefact: God is *causa
+sui*, and the modal layer independently commits the same content
+(A23 `PSRSelfCause`: every substance self-causes at every world).
+The lesson for the resolution path: "absolutely first cause" must be
+encoded with the self-cause carved out —
+`¬ ∃ c, c ≠ god hexists ∧ Cause c (god hexists)` ("nothing *other*
+than God causes God") — and that repaired form is still underivable
+(mode→substance causation remains unconstrained by design, review
+§3.1), so the A29-candidate should be *re-formulated* in the
+other-than form if ever promoted. The opportunistic proof is
+committed (row 1p16c3b); the corollary itself stays deferred.
 
 ---
 
@@ -1078,7 +1150,8 @@ persistence-style commitments (cf. GAP-27) or a cardinality axiom.
 
 **Status**: ⏳ open. The infinite halves are GAP'd, not faked;
 registry rows 1p21 / 1p22 / 1p23 (partial, GAP-26 + GAP-27/28 as
-applicable). Cross-references: GAP-8a, GAP-18.
+applicable). Cross-references: GAP-8a, GAP-18. Task 16: see the
+consolidated counting-framework assessment below (decision row D5).
 
 ---
 
@@ -1483,8 +1556,24 @@ and derive the modal reading of the determinism claim — a fresh
 modal-layer commitment or a relocation of the GAP-7 machinery's
 use, not an elimination.
 
-**Status**: ⏳ open. Registry row 1p29 (partial, GAP-21 + GAP-24 +
-GAP-33); the determinism half is mechanised.
+**Status**: 🟡 **partially closed via the modal layer** (Task 16).
+The modal layer now HAS the contingency vocabulary the gap asked
+for: `Contingens x := (∃ w, existsAt x w) ∧ (∃ w, ¬ existsAt x w)`
+(`ModalForm.lean`, row ont-Contingens — the P33 Scholium I
+world-quantifying reading of "contingens"), and the no-contingency
+fragment falls out of the P29 §5 pricing: `prop_29_noContingent`
+(`ModalForm.lean`, row mprop_29_noContingent) proves `¬ Contingens x`
+for every thing, via `prop_35_modal` (everything exists at every
+world). This is modal collapse — and it is Spinoza's own
+necessitarianism ("omnia ex necessitate divinæ naturæ"). Still open
+within GAP-33: (a) the scholium's finer two-mode distinction —
+necessary *ratione suæ essentiæ* vs *ratione causæ* — is not encoded
+(the single `Contingens` predicate does not carry the
+per-essence/per-cause split); (b) the scholium's epistemic reading
+of "contingens" ("respectu defectus nostræ cognitionis") awaits the
+idea/ideatum machinery — GAP-34's family. Registry row 1p29 (partial,
+GAP-21 + GAP-24 + GAP-33); the determinism half plus the modal
+no-contingency fragment are mechanised.
 
 ---
 
@@ -1615,6 +1704,102 @@ mechanically attempted.
 
 **Status**: ⏳ open (§5 hypothesis; A41-candidate). Registry row
 1p36 (partial, GAP-36 + GAP-24).
+
+---
+
+## The counting-framework family — consolidated assessment
+### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
+
+Four open items share one missing prerequisite — machinery in which
+"infinitely many" can be *stated*: GAP-8a (Def. VI's *infinitis
+attributis*), GAP-18 (P16's *infinita infinitis modis*, both
+dimensions), GAP-26 (P21–P23's *infinitus in suo genere* for modes),
+and row 1p9 (P9's reality-measure). Task 16 assessed what that
+machinery would require and whether it is worth adding now.
+
+**What Lean 4.13 core offers without Mathlib (probe-verified)**:
+**nothing usable**. `Finite`, `Fintype`, `Infinite`, `Set`,
+`Set.Infinite`, `Cardinal`, `Ordinal` and even `Function.Injective`
+are all absent from the toolchain as pinned (the project forbids
+third-party dependencies). Any counting framework must be
+hand-rolled, e.g.:
+
+```lean
+def Injective (f : Nat → Thing) : Prop := ∀ i j, f i = f j → i = j
+def CountablyInfiniteWithin (P : Thing → Prop) : Prop :=
+  ∃ f : Nat → Thing, (∀ n, P (f n)) ∧ Injective f
+```
+
+plus, optionally, finiteness encodings (enumerable-by-`Fin n` /
+Dedekind-finite). That is the *vocabulary* layer only.
+
+**Why vocabulary alone closes nothing**: each family member needs,
+on top of the counting predicate, a fresh **Section III cardinality
+axiom** — the register (A27 included) derives *universal* claims
+("everything fathomable follows from the divine nature"), never
+*existential-unbounded* ones ("infinitely many things follow").
+Concretely:
+
+- **GAP-8a** would need an A-candidate such as
+  `ax_god_infinitely_many_attributes : ∀ g, IsGod g →
+  CountablyInfiniteWithin (fun a => Attribute a g)` — a strong
+  commitment Bennett 1984 §18 flags as independent of the rest of
+  Def. VI's work;
+- **GAP-18** would need the *infinita* half as a cardinality axiom
+  over `{x | sequiturAbsolutaNatura x}` (plus a parameterised
+  consequence relation for the *infinitis modis* "ways" dimension —
+  GAP-18's (b) path, unaffected by counting machinery);
+- **GAP-26** would need a mode-appropriate infinity-in-its-kind
+  predicate relativised through the (not yet existing)
+  `hasAttribute` machinery (GAP-16) — counting is the *second*
+  prerequisite here;
+- **1p9** needs a reality-*measure* (an ordered comparison over
+  things/essences), which is strictly more than counting.
+
+**Recommendation** (decision row D5,
+`docs/m1-gate-pending-decisions.md`): **defer to M2**. The
+vocabulary module is cheap (~60–100 lines, no Mathlib), but zero M1
+rows are load-bearing on it, and each proposition it would serve
+needs its own Section III cardinality axiom — the real cost is
+per-proposition philosophical commitment, which is a decision for
+the project owner (Bennett 1984 §19: P16's cardinality clause is
+exactly where Spinoza's claim most exceeds his stated axioms;
+committing it as an axiom would over-claim).
+
+---
+
+## Task 16 sweep outcomes (opportunistic attempts)
+
+Sweep over the remaining open gaps for resolutions newly cheap given
+the P15–P36 machinery:
+
+- **GAP-20 (omnipresence)** — attempted, **not cheap**: unchanged.
+  The monist reading is P15 itself (restatement, not a corollary);
+  the locative reading needs place vocabulary that no layer has.
+  No proof added; status unchanged (row 1p15c1).
+- **GAP-22 (first cause)** — attempted, **machine-checked finding
+  landed**: the naive encoding is *refuted* by the P29 machinery
+  (`prop_16c3_selfCause`, row 1p16c3b); see GAP-22's updated
+  assessment above. The repaired other-than encoding stays
+  underivable — corollary still deferred.
+- **GAP-33 (contingency)** — attempted, **partially closed via the
+  modal layer**: `Contingens` vocabulary + `prop_29_noContingent`
+  (rows ont-Contingens / mprop_29_noContingent); see GAP-33's
+  updated status above.
+- **GAP-6 (priority)** — attempted, **base-layer unary form closed**
+  (`prop_1_priority_base`, row 1p1b); relational form stays
+  modal-layer. See GAP-6's updated status above.
+- **GAP-23 (freedom bridges)** — not attempted: needs the A30
+  candidate pair (both directions), a fresh Section III commitment
+  of the same strength as the existing §5 hypotheses; no trigger
+  fired.
+- **GAP-25 (immutability)** — not attempted: needs a
+  mutation-in-respect-to relation (Pars II duration territory); the
+  cheap modal route proves what P19/P20 already proved.
+- **GAP-30 / GAP-34 / GAP-35 / GAP-36** — not attempted: all block
+  on essence-object / idea-ideatum / counterfactual / productivity
+  machinery (Pars II territory or fresh §5-shaped commitments); no
+  trigger fired.
 
 ---
 

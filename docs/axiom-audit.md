@@ -12,7 +12,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Modal.prop_19_god_necExists` | (none) |
 | `Ethica.Pars1.Modal.prop_1_priority` | (none) |
 | `Ethica.Pars1.Modal.prop_20_existenceEssenceUnity` | (none) |
+| `Ethica.Pars1.Modal.prop_29_noContingent` | Classical.choice |
+| `Ethica.Pars1.Modal.prop_33_modal` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_33_productionAtEveryWorld` | (none) |
+| `Ethica.Pars1.Modal.prop_35_modal` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_35_necessaryExistence` | (none) |
 | `Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | (none) |
@@ -31,12 +34,14 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.god_unique` | Classical.choice |
 | `Ethica.Pars1.inGod_of_substance` | Classical.choice |
 | `Ethica.Pars1.prop_10_attributePerSe` | (none) |
+| `Ethica.Pars1.prop_11_conditional` | Classical.choice |
 | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | (none) |
 | `Ethica.Pars1.prop_15_nihilSineDeo` | Classical.choice |
 | `Ethica.Pars1.prop_15_omneInDeo` | Classical.choice |
 | `Ethica.Pars1.prop_16_exNecessitateDivinae` | (none) |
 | `Ethica.Pars1.prop_16c1_efficientCause` | Classical.choice |
 | `Ethica.Pars1.prop_16c2_causePerSe` | Classical.choice |
+| `Ethica.Pars1.prop_16c3_selfCause` | Classical.choice |
 | `Ethica.Pars1.prop_17_deusAgit` | Classical.choice |
 | `Ethica.Pars1.prop_17_noExternalConstraint` | Classical.choice |
 | `Ethica.Pars1.prop_17c1_noIncitingCause` | Classical.choice |
@@ -47,6 +52,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_19_attributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godAndAttributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godEternal` | Classical.choice |
+| `Ethica.Pars1.prop_1_priority_base` | (none) |
 | `Ethica.Pars1.prop_1_substanceDisjointFromModes` | (none) |
 | `Ethica.Pars1.prop_20_existenceEssence` | Classical.choice |
 | `Ethica.Pars1.prop_20_godIsCausaSui` | Classical.choice |

@@ -57,6 +57,44 @@ namespace Ethica.Pars1
 
 universe u
 
+/-! ### Propositio XI — conditional mechanisation (Task 16)
+
+  The full statement — *Deus, sive substantia constans infinitis
+  attributis, necessario existit* — is the deferred big payoff
+  (registry row 1p11; the four Bennett-1984-§18 reading paths and
+  their Section III pricing are documented for the human decision
+  gate in `docs/m1-gate-pending-decisions.md`, NOT committed here).
+  What the register already delivers without any fresh commitment is
+  the conditional form: given that a God exists (the `hexists`
+  instantiation hypothesis, the same §5-shaped premise every
+  post-P14 theorem carries), his essence involves existence (A13
+  applied to `IsGod.1`) and he is eternal (A32). The *unconditional*
+  existential and the cardinality clause (*infinitis attributis*,
+  GAP-8a) remain the open content. -/
+
+section prop_11_conditional
+variable {Thing : Type u} [EthicaWorld Thing] [Pars1Axioms Thing]
+open EthicaWorld
+
+/-- Prop. XI — conditional form: the named God's essence involves
+    existence and he is eternal. Proof: `IsGod g` carries
+    `Substance g`; A13 gives `involvesExistence` (this *is* P7
+    instantiated on God — the causa-sui direct reading path's
+    conclusion); A32 (Def. VIII bridge) makes him eternal. No fresh
+    commitment beyond A13 + A32; the existence premise `hexists` is
+    exactly what the reading paths in
+    `docs/m1-gate-pending-decisions.md` are meant to license. -/
+theorem prop_11_conditional (hexists : ∃ g : Thing, IsGod g) :
+    involvesExistence (god hexists) ∧ Eternal (god hexists) := by
+  have hinvolves : involvesExistence (god hexists) :=
+    Pars1Axioms.ax_substance_involves_existence (god hexists)
+      (god_isGod hexists).1
+  exact ⟨hinvolves,
+    (Pars1Axioms.ax_eternal_iff_involvesExistence (god hexists)).mpr
+      hinvolves⟩
+
+end prop_11_conditional
+
 /-! ### Propositio XV -/
 
 section prop_15
@@ -225,6 +263,30 @@ theorem prop_16c2_causePerSe (hexists : ∃ g : Thing, IsGod g) :
   causation is left unconstrained by design, and `Cause` is not
   assumed acyclic. Resolution path and reasons: GAP-22 in
   `docs/gaps.md`; registry row 1p16c3. -/
+
+/-- **Mechanical finding on GAP-22's naive encoding** (Task 16, the
+    1p16c3 audit): under the P29 machinery, the candidate encoding
+    `¬ ∃ c, Cause c (god hexists)` is not merely underivable — it is
+    **refuted**: the P29 chain (P15 + the GAP-24 coverage + A27 +
+    the GAP-21 `hbridge`) delivers `Cause (god hexists) (god hexists)`
+    itself, since God is in God (`god_isInGod`) and so falls under
+    the coverage. This is *correct*, not a bug: God is *causa sui* —
+    the modal layer's A23 (`PSRSelfCause`) independently commits
+    substance self-causation at every world. The lesson: "absolutely
+    first cause" must be encoded with the self-cause carved out —
+    `¬ ∃ c, c ≠ god hexists ∧ Cause c (god hexists)` ("nothing
+    *other* than God causes God") — and THAT form is still
+    underivable (mode→substance causation is unconstrained by
+    design). See GAP-22's updated assessment in `docs/gaps.md`. -/
+theorem prop_16c3_selfCause (hexists : ∃ g : Thing, IsGod g)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (hcover : ∀ x : Thing, InGod hexists x →
+      caditIntellectumInfinitum x) :
+    Cause (god hexists) (god hexists) :=
+  hbridge (god hexists)
+    (CausalAxioms.ax_exNecessitateDivinae (god hexists)
+      (hcover (god hexists) (god_isInGod hexists)))
 
 end prop_16
 

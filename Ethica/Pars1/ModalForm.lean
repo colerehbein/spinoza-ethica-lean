@@ -103,6 +103,9 @@
 import Ethica.Pars1.Definitions
 import Ethica.Pars1.Axioms
 import Ethica.Pars1.Causation
+import Ethica.Pars1.Ontology2
+import Ethica.Pars1.Propositions2
+import Ethica.Pars1.Propositions6
 
 namespace Ethica.Pars1.Modal
 
@@ -879,6 +882,138 @@ theorem prop_35_necessaryExistence
       ((ModalCausalAxioms.ax_cause_iff_necCauseAt g x).mp (hdiv x) w)
 
 end modal_prop_33_35
+
+/-! ## God-instantiated witnesses + the modal contingency reading
+
+  Caller-side instantiations of the diamond-free fragments above at
+  `g := god hexists`, composing the base layer's P29 machinery
+  (`prop_29_allDeterminedByDivineNature`: P15 + the GAP-24 coverage
+  `hcover` + A27 + the GAP-21 `hbridge`). The Task 15 review demanded
+  exactly this: that the "caller composes with P29 machinery" claim
+  recorded in rows mprop_33 / mprop_35 be *machine-checked*, not
+  paper-checked.
+
+  Import-isolation note: the diamond-free fragments above stay
+  self-contained (no `IsGod` / `god` mention, no base-proposition
+  imports); these witnesses deliberately break the modal layer's
+  import isolation (Ontology2 for the named witness, Propositions2/6
+  for the P29 machinery) because their content *is* the
+  base-to-modal composition. The variable stack lists `CausalWorld`
+  before `ModalCausalWorld` so that the `EthicaWorld` instances
+  needed by `god` / `InGod` / `prop_29_allDeterminedByDivineNature`
+  resolve consistently (the file-level diamond discipline). The
+  composition inside the witnesses re-elaborates the P29 machinery's
+  own proof chain (P15 + `hcover` + A27 + `hbridge` — exactly
+  `prop_29_allDeterminedByDivineNature`'s body) rather than calling
+  `prop_29_allDeterminedByDivineNature` itself: calling it would
+  unify its declared `EthicaWorld`-dependent hypothesis types
+  (pinned to the CausalWorld path at declaration) against the
+  caller-context instances, and the two paths are not defeq at the
+  class-generic level. Proving the same chain here keeps every
+  instance assignment inside the caller's context. -/
+
+section modal_god_witnesses
+variable {Thing : Type u} {World : Type v}
+  [CausalWorld Thing] [CausalAxioms Thing]
+  [ModalCausalWorld Thing World]
+  [ModalCausalAxioms Thing World]
+  [Pars1Axioms Thing]
+open EthicaWorld ModalEthicaWorld ModalCausalWorld CausalWorld
+
+/-- God-instantiated production witness for the modal P33 fragment:
+    under the P29 machinery (`hexists` + the GAP-21 `hbridge` + the
+    GAP-24 coverage `hcover`), the named God causes at every world —
+    `∀ x, ∀ w, causeAt (god hexists) x w`. This is
+    `prop_33_productionAtEveryWorld` with `g := god hexists` and the
+    `hdiv` supplied by `prop_29_allDeterminedByDivineNature` (P15 +
+    `hcover` + A27 + `hbridge`), so the caller-side composition is
+    kernel-checked. Same §5 hypothesis set as row 1p29. -/
+theorem prop_33_modal (hexists : ∃ g : Thing, IsGod g)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (hcover : ∀ x : Thing, InGod hexists x →
+      caditIntellectumInfinitum x)
+    (x : Thing) : ∀ w : World, causeAt (god hexists) x w :=
+  prop_33_productionAtEveryWorld (god hexists)
+    (fun x => hbridge x
+      (CausalAxioms.ax_exNecessitateDivinae x
+        (hcover x (prop_15_omneInDeo hexists x)))) x
+
+/-- God-instantiated existence witness for the modal P35 fragment:
+    under the same P29 machinery, every thing exists at every world —
+    `∀ x, ∀ w, existsAt x w`. This is
+    `prop_35_necessaryExistence` with `g := god hexists` and the
+    `hdiv` supplied by `prop_29_allDeterminedByDivineNature`; the
+    caller-side composition is kernel-checked. -/
+theorem prop_35_modal (hexists : ∃ g : Thing, IsGod g)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (hcover : ∀ x : Thing, InGod hexists x →
+      caditIntellectumInfinitum x)
+    (x : Thing) : ∀ w : World, existsAt x w :=
+  prop_35_necessaryExistence (god hexists)
+    (fun x => hbridge x
+      (CausalAxioms.ax_exNecessitateDivinae x
+        (hcover x (prop_15_omneInDeo hexists x)))) x
+
+end modal_god_witnesses
+
+/-! ## Contingency vocabulary (GAP-33, modal reading) + the
+  no-contingency fragment
+
+  P33's scholium and P29's first half ("in rerum natura nullum datur
+  contingens") need a contingency predicate the base layer cannot
+  state (GAP-33). The modal layer can: `Contingens x` — `x` exists at
+  some world but fails at another — is the scholium's world-reading
+  of contingency (necessity = existence at every world). The
+  no-contingency fragment then falls out of the P29 §5 pricing:
+  `prop_35_modal` makes every thing exist at every world, so nothing
+  is contingent. Note this *is* modal collapse — and it is exactly
+  Spinoza's own claim ("omnia ex necessitate divinæ naturæ"); the
+  scholium's finer per-essence / per-cause distinction and its
+  epistemic reading of "contingens" ("respectu defectus nostræ
+  cognitionis") remain open (GAP-33 / GAP-34's family). -/
+
+/-- `Contingens x` (modal reading): `x` exists at some world but
+    fails to exist at another. Vocabulary, not an axiom — no
+    substantive constraint is committed on the predicate; it is the
+    scholium's world-quantifying reading of "contingens"
+    (P33 Scholium I's "res aliqua nulla alia de causa contingens
+    dicitur" in its possible-world form). -/
+def Contingens {Thing : Type u} (World : Type v)
+    [ModalEthicaWorld Thing World] (x : Thing) : Prop :=
+  (∃ w : World, ModalEthicaWorld.existsAt x w) ∧
+  (∃ w : World, ¬ ModalEthicaWorld.existsAt x w)
+
+section modal_no_contingent
+variable {Thing : Type u} {World : Type v}
+  [CausalWorld Thing] [CausalAxioms Thing]
+  [ModalCausalWorld Thing World]
+  [ModalCausalAxioms Thing World]
+  [Pars1Axioms Thing]
+open EthicaWorld ModalEthicaWorld ModalCausalWorld CausalWorld
+
+/-- Modal P29/P33, the "nullum datur contingens" fragment: under the
+    P29 §5 pricing (`hexists` + the GAP-21 `hbridge` + the GAP-24
+    coverage `hcover`), nothing is contingent — every thing exists at
+    every world (`prop_35_modal`), so `Contingens` is empty. This is
+    the S5 restoration of P29's first half, which the base layer
+    deliberately did not fake (GAP-33); modal collapse is the
+    mechanism, and it is Spinoza's own necessitarianism. NOT carried:
+    the scholium's per-essence / per-cause contingency distinction
+    and its epistemic reading (GAP-33's refinement notes; GAP-34's
+    family for the epistemic half). -/
+theorem prop_29_noContingent (hexists : ∃ g : Thing, IsGod g)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (hcover : ∀ x : Thing, InGod hexists x →
+      caditIntellectumInfinitum x)
+    (x : Thing) : ¬ Contingens World x := by
+    intro hc
+    obtain ⟨_, w, hmiss⟩ := hc
+    exact hmiss (prop_35_modal hexists hbridge hcover x w)
+
+end modal_no_contingent
 
 /-! ## Deferred and future work
 
