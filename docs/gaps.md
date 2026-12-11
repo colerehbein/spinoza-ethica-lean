@@ -707,9 +707,175 @@ consequence relation parameterised by attribute nature) in
 `ImmediateInfiniteMode x := Mode x ∧ sequiturAbsolutaNatura x` and
 `MediateInfiniteMode x := Mode x ∧ sequiturModificato x`.
 
-**Status**: ⏳ deferred. The shell is honest about being incomplete
-via the doc comments and the registry rows
-ont-ImmediateInfiniteMode / ont-MediateInfiniteMode (status partial).
+**Status**: 🟡 **first step landed; refinement deferred**. The
+follows-from primitive `sequiturAbsolutaNatura : Thing → Prop` now
+exists as a `CausalWorld` field (`Causation.lean`, P16 vocabulary —
+vocabulary, not an axiom; the one constraint on it is A27, Prop.
+XVI's content, in `CausalAxioms`). The infinite-mode shells in
+`Ontology2.lean` are deliberately left unchanged: the mediate-side
+counterpart `sequiturModificato` is not yet introduced, and refining
+only `ImmediateInfiniteMode` would leave the pair asymmetric
+(`ImmediateInfiniteMode ⊆ MediateInfiniteMode` extensionally —
+wrong). Refinement (per the original resolution path) waits for
+`sequiturModificato`; the registry rows
+ont-ImmediateInfiniteMode / ont-MediateInfiniteMode stay partial,
+and the NaturaNaturata doc comment records that the scholium's
+dropped *follows-from* clause is GAP-17-adjacent.
+
+---
+
+## GAP-18 — P16's cardinality clause ("infinita infinitis modis")
+
+**Location**: `Ethica/Pars1/Propositions2.lean`,
+`prop_16_exNecessitateDivinae`; `Ethica/Pars1/Causation.lean`, A27
+(`ax_exNecessitateDivinae`).
+
+**Issue**: Prop. XVI asserts that from the necessity of the divine
+nature "infinita infinitis modis" — *infinitely many things in
+infinitely many ways* — must follow. The mechanised content claim
+(A27: everything fathomable by the infinite intellect follows from
+the absolute divine nature) carries the ∀-over-things direction only.
+Both cardinality dimensions are unencoded: the *number* of things
+that follow (no counting framework — cf. GAP-8a and 1p9, which need
+the same machinery), and the *number of ways* (a diversity claim
+over the modes of following — e.g. per-attribute or per-modification
+relatisations of `sequiturAbsolutaNatura` — which the unary
+primitive cannot express).
+
+**Reading**: Bennett 1984 §19 finds P16's *demonstratio* to be
+little more than a gestured appeal to Def. VI; the "infinite number
+in infinite ways" clause is the point where Spinoza's claim most
+exceeds what his stated axioms deliver, and committing it as
+cardinality *axioms* would be over-claiming. Hence the honest split:
+content claim committed (A27, Section III), cardinality GAP'd.
+
+**Resolution path**: at a categorical/cardinality layer, (a)
+`Set.Infinite`-style infinity of `{x | sequiturAbsolutaNatura x}`
+over the modes of the named god, and (b) a parameterised
+consequence relation (e.g. `sequiturPerAttr : Attribute → Thing →
+Prop`) whose distinct indices give the "infinite ways" dimension.
+
+**Status**: ⏳ open. The content claim is mechanised (`prop_16`
+via A27); the cardinality clause is explicitly NOT part of A27
+(see the A27 docstring) and is tracked here.
+
+---
+
+## GAP-19 — P15's second conjunct: the modal conceivability reading
+
+**Location**: `Ethica/Pars1/Propositions2.lean`,
+`prop_15_nihilSineDeo`.
+
+**Issue**: "nihil sine Deo esse neque concipi potest" — *without God
+nothing can be, or be conceived* — has two readings. The
+**demonstrated** reading: Spinoza's *demonstratio* concludes it from
+the A1 partition over everything that *is* (substances + modes
+exhaust existence, and both are in God), i.e. a universal over
+existents. The **strong modal** reading: nothing even *could* exist
+or be conceived without God — a counterfactual/conceivability claim
+quantifying over conceivable non-existents, which the base layer
+cannot express (no conceivability-counterfactual machinery; the
+modal layer of GAP-7 is the natural home).
+
+**Encoding choice**: mechanised as the contrapositive of
+`prop_15_omneInDeo` — `¬ ∃ x, ¬ InGod hexists x` — the
+demonstrated reading, with no fake encoding of the modal reading.
+
+**Resolution path**: at the modal layer, a world-relative `InGod`
+plus a conceivability predicate (`conceivableWithout : Thing → Prop`
+or `∀ w, ¬ existsWithoutAt x w`) tying to the GAP-7
+`ModalEthicaWorld` machinery; the P15 clause then reads
+`∀ x, ¬ conceivableWithout x`.
+
+**Status**: ⏳ open; the base-layer (demonstrated) reading is
+proved; the strong modal reading is deferred to the modal layer.
+
+---
+
+## GAP-20 — P15 scholium: the omnipresence corollary ("Deus est omnipraesens")
+
+**Location**: registry row 1p15c1 (`docs/coverage.md`);
+`Ethica/Pars1/Ontology2.lean` `InGod`.
+
+**Issue**: the traditional gloss of P15's scholium — God is
+omnipresent — is not separately mechanised. Textual note: the phrase
+"Deus est omnipraesens" (and "omnipresent") occurs in **neither**
+`texts/ethica1_la.txt` nor `texts/en_part1_elwes.txt`; the scholium
+as printed in the project's sources states *"materia ubique eadem
+est"* and *"Omnia inquam in Deo sunt"* (Elwes: "All things, I
+repeat, are in God"). Two things block a cheap proof: (a) the cheap
+monist reading — "omnipresent = everything is in God" — is exactly
+P15 itself (`prop_15_omneInDeo`) and would be a restatement, not a
+corollary; (b) the *locative* reading — God is present at every
+place/location — has no place/location vocabulary in `EthicaWorld`
+at all.
+
+**Resolution path**: if a locative layer is ever introduced (Pars II
+extended-thing territory), define `Omnipraesens g := ∀ l, At g l`
+and derive it from P15's monism; otherwise the corollary should be
+recorded as discharged-by-P15 under the monist reading rather than
+proved separately.
+
+**Status**: ⏳ deferred by design; registered as row 1p15c1
+(deferred, GAP-20) so the interpretive decision is visible.
+
+---
+
+## GAP-21 — `sequiturAbsolutaNatura` → efficient-`Cause` bridge (P16 Corollary I)
+
+**Location**: `Ethica/Pars1/Propositions2.lean`,
+`prop_16c1_efficientCause` (explicit-hypothesis form per the
+hypothesis-premise discipline, §5 below).
+
+**Issue**: Corollary I moves from "x *follows from* the divine
+nature" (order of reasons) to "God is the *efficient cause* of x"
+(order of causes) — the Spinozistic identification Curley and Della
+Rocca take as central and Bennett 1984 §19 flags as a substantive
+step. No committed axiom links `sequiturAbsolutaNatura x` to
+`Cause (god hexists) x`; A27 carries only the
+`caditIntellectumInfinitum → sequiturAbsolutaNatura` direction, so
+the encoding cannot carry the corollary on its own.
+
+**Resolution path**: commit an A28-candidate
+```
+∀ x : Thing, sequiturAbsolutaNatura x → ∃ g, IsGod g ∧ Cause g x
+```
+(then `god_unique` rewrites the existentially-witnessed cause to the
+named god), or derive it at the modal layer via `causeAt` + A3's
+first clause. Either route is a fresh Section III commitment — the
+bridge is a relocation, not an elimination.
+
+**Status**: ⏳ open; `prop_16c1_efficientCause` is proved under the
+explicit `hbridge` hypothesis, which blocks on exactly the missing
+commitment (registry row 1p16c1, partial, GAP-21).
+
+---
+
+## GAP-22 — Causal precedence / "absolutely first cause" (P16 Corollary III)
+
+**Location**: registry row 1p16c3 (`docs/coverage.md`).
+
+**Issue**: "Deum esse absolute causam primam" — God is the
+*absolutely first cause* — requires causal-order machinery the
+encoding lacks: a precedence/priority notion over causes (nothing
+causes God; nothing precedes him in the causal order). The
+candidate encoding `¬ ∃ c, Cause c (god hexists)` is **not
+derivable** at this layer: A4ₛ / A5ₛ are substance-restricted (the
+review §3.1 soundness fix), so mode→substance causation is left
+unconstrained by design (protecting finite-mode causation for Pars
+II–V, cf. row 1p28), and `Cause` is not assumed acyclic —
+`Cause c (god hexists)` for a mode `c` is not blocked by anything
+committed. Relatedly, Corollary II's "non vero per accidens"
+contrast needs the mediate-side relation (`sequiturModificato`,
+GAP-17) to say what a *per accidens* causation would even be.
+
+**Resolution path**: causal-order machinery at the modal layer
+(irreflexive/acyclic `Cause`, or a dedicated causal-priority
+relation), or a Section III A29-candidate ("nothing causes a
+`causaSui` thing"). Either is a substantive commitment; not
+attempted here.
+
+**Status**: ⏳ open; registry row 1p16c3 (deferred, GAP-22).
 
 ---
 

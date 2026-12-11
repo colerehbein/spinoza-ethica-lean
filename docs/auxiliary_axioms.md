@@ -237,7 +237,7 @@ substances so that finite-mode causation survives).
 # Section III — Substantive metaphysical commitments
 
 The Section III register has grown across the project's lifetime
-to ~11 commitments. Sub-categorisation by role:
+to ~12 commitments. Sub-categorisation by role:
 
 - **§III.A** — Base `Pars1Axioms` Section III commitments (A12,
   A13, A14, A15). The four substantive metaphysical claims that
@@ -252,6 +252,9 @@ to ~11 commitments. Sub-categorisation by role:
   the demote outcome documents whether the derivation is a
   reduction (Della Rocca line) or a relocation / partial-fail
   (Bennett line).
+- **§III.D** — Causal-layer commitment (A27). Prop. XVI's content
+  claim as a `CausalAxioms` field, on the follows-from vocabulary
+  introduced per GAP-17's resolution path.
 
 A note on the structural adjacency of A14 and A15:
 
@@ -536,6 +539,61 @@ provides a Bennett-style multi-substance world where A15 is
 cannot carry a `Pars1Axioms` instance — the failure lives at the
 type level. The falsification theorem `twosubst_falsifies_A15`
 documents the concrete content of A15's commitment.
+
+---
+
+## §III.D — Causal-layer commitments (`CausalAxioms`)
+
+---
+
+## A27 — Everything fathomable by the infinite intellect follows from the divine nature
+
+**Status**: ✅ committed. A `CausalAxioms` field
+(`ax_exNecessitateDivinae`, `Ethica/Pars1/Causation.lean`). Section
+III because it is a substantive metaphysical commitment, not a
+definitional bridge or a placeholder promotion — it is the content
+of Prop. XVI adopted at the axiom layer, the same pattern as A12
+(Prop. V) and A13 (Prop. VII).
+
+**Lean signature** (in `CausalAxioms`):
+```lean
+ax_exNecessitateDivinae :
+  ∀ x : Thing, caditIntellectumInfinitum x → sequiturAbsolutaNatura x
+```
+
+**Why we add it**: Prop. XVI's *demonstratio* rests on a general
+definitional-consequence principle — "ex data cujuscunque rei
+definitione plures proprietates intellectus concludit, quæ revera ex
+eadem (hoc est ipsa rei essentia) necessario sequuntur" — which the
+stated register (A1–A7 + Section I bridges) does not derive. The
+follows-from vocabulary (`sequiturAbsolutaNatura`, the infinite
+intellect's sphere `caditIntellectumInfinitum`) was introduced as
+`CausalWorld` fields (vocabulary, not axioms) per GAP-17's
+resolution path; the one substantive constraint on them is A27.
+Without it, both primitives float free and Prop. XVI proves
+nothing.
+
+**What is deliberately NOT committed**: the cardinality clause
+"infinita infinitis modis" (infinitely many things in infinitely
+many ways) exceeds the project's counting machinery (cf. GAP-8a /
+1p9) and would additionally need a parameterised consequence
+relation for the "ways" dimension. Tracked as GAP-18; not part of
+A27.
+
+**Commentary**: Bennett 1984 §19 finds P16's *demonstratio* a
+gestured appeal to Def. VI; committing the content claim while
+honestly GAP-ing the cardinality is the project's standard
+split (cf. A12/A13's pattern: commit what the demonstration
+consumes, track what exceeds it).
+
+**Used by**: `prop_16_exNecessitateDivinae` (direct),
+`prop_16c2_causePerSe` (direct), `prop_16c1_efficientCause`
+(transitively, combined with the GAP-21 explicit hypothesis).
+
+**Related GAPs**: GAP-17 (the follows-from vocabulary; refinement of
+the infinite-mode shells awaits `sequiturModificato`), GAP-18
+(cardinality clause), GAP-21 (the sequitur → efficient-Cause bridge
+for Corollary I).
 
 ---
 

@@ -27,6 +27,11 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.inGod_of_substance` | Classical.choice |
 | `Ethica.Pars1.prop_10_attributePerSe` | (none) |
 | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | (none) |
+| `Ethica.Pars1.prop_15_nihilSineDeo` | Classical.choice |
+| `Ethica.Pars1.prop_15_omneInDeo` | Classical.choice |
+| `Ethica.Pars1.prop_16_exNecessitateDivinae` | (none) |
+| `Ethica.Pars1.prop_16c1_efficientCause` | Classical.choice |
+| `Ethica.Pars1.prop_16c2_causePerSe` | Classical.choice |
 | `Ethica.Pars1.prop_1_substanceDisjointFromModes` | (none) |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |

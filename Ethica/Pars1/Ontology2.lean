@@ -100,7 +100,17 @@ variable {Thing : Type u} [EthicaWorld Thing]
     carries God's own case, since Spinoza's P15 demonstration
     includes God himself, who is *in se* per Def. III. Definitional —
     it costs no axiom and needs none registered in
-    docs/auxiliary_axioms.md. -/
+    docs/auxiliary_axioms.md.
+
+    Reviewer's edge (Task 7 review): `InGod` is defined at
+    `EthicaWorld` strength; the post-P14 reading
+    `inAnother ⇒ in God` is licensed only under `Pars1Axioms` — a
+    model with an `IsGod` witness AND a genuine second-substance
+    `inAnother` relation would over-include. Downstream proofs (P15,
+    in `Propositions2.lean`) run under `[Pars1Axioms Thing]`, which
+    is where the licensing lives; the bare-[EthicaWorld] definition
+    stays syntactically available but carries no monistic
+    commitment. -/
 def InGod (hexists : ∃ g : Thing, IsGod g) (x : Thing) : Prop :=
   inAnother x ∨ x = god hexists
 
@@ -140,7 +150,18 @@ def NaturaNaturans (x : Thing) : Prop :=
     "in so far as they are considered as things which are in God, and
     which without God cannot exist or be conceived" — `Mode x`
     supplies the without-God clause, `InGod hexists x` the in-God
-    clause. God himself is excluded: God is substance, not mode. -/
+    clause. God himself is excluded: God is substance, not mode.
+
+    Note the scholium's defining phrase — "id omne quod ex necessitate
+    Dei naturæ sive uniuscujusque Dei attributorum **sequitur**" —
+    contains a *follows-from* clause that this encoding drops in
+    favour of the extensional `Mode ∧ InGod` reading: the
+    follows-from relation had no primitive when this definition was
+    written. That dropped clause is GAP-17-adjacent — the primitive
+    `sequiturAbsolutaNatura` now exists (`CausalWorld`, first step of
+    GAP-17's resolution path), and a future refinement could add
+    `sequiturAbsolutaNatura x ∨ sequiturModificato x` here once the
+    mediate-side counterpart lands. -/
 def NaturaNaturata (hexists : ∃ g : Thing, IsGod g) (x : Thing) :
     Prop :=
   Mode x ∧ InGod hexists x

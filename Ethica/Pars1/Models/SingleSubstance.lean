@@ -115,6 +115,11 @@ instance causalWorld : CausalWorld Unit where
   toEthicaWorld := ethicaWorld
   Cause _ _               := True
   intelligibleThrough _ _ := True
+  -- P16 vocabulary (GAP-17 resolution, first step): both primitives
+  -- hold universally on `Unit`; the single constraint A27 below is
+  -- trivially satisfied.
+  sequiturAbsolutaNatura _  := True
+  caditIntellectumInfinitum _ := True
 
 /-- All causal axioms hold on `Unit`. The substance-restricted A5
     fires vacuously: `sameNature () ()` holds (witnessed by `()`
@@ -123,6 +128,9 @@ instance causalWorld : CausalWorld Unit where
 instance causalAxioms : CausalAxioms Unit where
   toPars1Axioms := pars1Axioms
   ax4_effectIntelligibleThroughCause _ _ _ := trivial
+  -- A27 (Prop. XVI content claim): vacuous on `Unit` — everything is
+  -- `True` under both P16 primitives.
+  ax_exNecessitateDivinae _ _ := trivial
   ax5_noCommonNoIntelligibility := by
     intro x y _ _ hno _
     -- `sameNature () ()` is True (witnessed by `()` itself, which is

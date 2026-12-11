@@ -11,6 +11,19 @@
   modal form ("∀ world, cause exists → effect exists") awaits the
   modal layer.
 
+  -- P16 vocabulary (first step of GAP-17's resolution path) ---------
+  Two further primitives live here, NOT in `Ontology2.lean`:
+  `sequiturAbsolutaNatura x` ("x follows from the absolute nature of
+  God / of an attribute" — P16, P21, the P28 scholium) and
+  `caditIntellectumInfinitum x` ("x can fall within the sphere of an
+  infinite intellect" — P16's gloss). Both are class fields of
+  `CausalWorld`, i.e. *vocabulary, not axioms*; the one substantive
+  constraint (A27, Prop. XVI's content) is a `CausalAxioms` field
+  catalogued in `docs/auxiliary_axioms.md` §III. GAP-17's full
+  resolution (refining `ImmediateInfiniteMode` / `MediateInfiniteMode`
+  in `Ontology2.lean`) awaits the mediate-side counterpart
+  `sequiturModificato`, so the infinite-mode shells stay untouched.
+
   A5 (substantive form) is restricted to *substances* below. Without
   this restriction, the Della Rocca closure of GAP-2 (which makes
   `sameNature` derived from `Attribute`, hence substance-only) would
@@ -51,6 +64,27 @@ class CausalWorld (Thing : Type u) extends EthicaWorld Thing where
       through `y`. The Latin "per … intelligi" / "conceptus … involvit"
       cluster. A4 and A5 both turn on this relation. -/
   intelligibleThrough : Thing → Thing → Prop
+  /-- `sequiturAbsolutaNatura x` : "x follows from the absolute
+      nature of God / of an attribute of God" — the *ex absoluta
+      natura sequitur* relation of Prop. XVI, P21 and the P28
+      scholium ("ea quæ ex absoluta ejus natura necessario sequuntur").
+      A primitive field of `CausalWorld` per GAP-17's resolution path:
+      vocabulary, not an axiom. The single substantive constraint on
+      it is A27 (`ax_exNecessitateDivinae` in `CausalAxioms`, the
+      content of Prop. XVI); the mediate-mode counterpart
+      `sequiturModificato` is not yet introduced, so GAP-17's
+      refinement of the infinite-mode shells in `Ontology2.lean` is
+      deferred. -/
+  sequiturAbsolutaNatura : Thing → Prop
+  /-- `caditIntellectumInfinitum x` : "x can fall within the sphere
+      of an infinite intellect" — Prop. XVI's own gloss
+      ("omnia quæ sub intellectum infinitum cadere possunt").
+      Separated from `sequiturAbsolutaNatura` because Spinoza's
+      statement asserts an implication between the two, not an
+      identity: the content of Prop. XVI is exactly A27's
+      `caditIntellectumInfinitum x → sequiturAbsolutaNatura x`.
+      Collapsing the two primitives would make Prop. XVI empty. -/
+  caditIntellectumInfinitum : Thing → Prop
 
 variable {Thing : Type u} [CausalWorld Thing]
 open EthicaWorld CausalWorld
@@ -92,6 +126,28 @@ class CausalAxioms (Thing : Type u) [CausalWorld Thing]
   ax5_noCommonNoIntelligibility :
     ∀ x y : Thing, Substance x → Substance y →
       ¬ sameNature x y → ¬ intelligibleThrough x y
+
+  /-- A27 (Prop. XVI, content claim): everything that can fall within
+      the sphere of an infinite intellect follows from the absolute
+      nature of the divine nature
+      (`caditIntellectumInfinitum x → sequiturAbsolutaNatura x`).
+
+      Spinoza's *demonstratio* appeals to a general definitional-
+      consequence principle ("ex data cujuscunque rei definitione
+      plures proprietates intellectus concludit, quæ revera ex eadem
+      necessario sequuntur") and then to Def. VI's absolutely infinite
+      attributes. The general principle is not derivable from the
+      stated register, so Prop. XVI's content is committed visibly as
+      a Section III axiom — the same pattern as A12 (Prop. V) and A13
+      (Prop. VII). See `docs/auxiliary_axioms.md` §III.D.
+
+      **What is NOT committed here**: the cardinality clause
+      ("infinita infinitis modis" — infinitely many things in
+      infinitely many ways) exceeds the project's counting machinery
+      (cf. GAP-8a / 1p9); it is tracked as GAP-18 and is NOT part of
+      A27. -/
+  ax_exNecessitateDivinae :
+    ∀ x : Thing, caditIntellectumInfinitum x → sequiturAbsolutaNatura x
 
 /-! ## A small helper: symmetry of `sameNature`. -/
 
