@@ -13,7 +13,6 @@ jobs:
           [ -d Ethica/ ] || { echo 'Ethica/ missing'; exit 1; }
           violations=$(grep -rnE '\bsorry(Ax)?\b' Ethica/ | grep -v 'GAP-' || true)
           if [ -n "$violations" ]; then echo "$violations"; exit 1; fi
-      # Citation audit hardens after Task 5 lands
       - name: Axiom audit
         run: scripts/axiom_audit.sh --check
       - name: Citation audit
