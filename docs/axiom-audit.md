@@ -107,6 +107,9 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
 | `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | Classical.choice |
 | `Ethica.Pars2.Models.ParallelismBench.pointwiseIdentityFails` | (none) |
+| `Ethica.Pars2.Models.PostulateWitness.postulateWitness_holds` | (none) |
+| `Ethica.Pars2.Models.PostulateWitness.postulateWitness_threeElements` | (none) |
+| `Ethica.Pars2.Models.PostulateWitness.witness_fullStack` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.hub_substanceHomoContrast` | Classical.choice |
 | `Ethica.Pars2.prop_210_substanceNotEssenceOfMan` | Classical.choice |
 | `Ethica.Pars2.prop_210c_homoIsModeInGod` | Classical.choice |
@@ -114,7 +117,12 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect` | Classical.choice |
 | `Ethica.Pars2.prop_212_objectPerceived` | Classical.choice |
 | `Ethica.Pars2.prop_213_mindObjectIsBody` | Classical.choice |
+| `Ethica.Pars2.prop_219_mindKnowsBodyOnlyThroughAffections` | Classical.choice |
 | `Ethica.Pars2.prop_21_thoughtAttribute` | Classical.choice |
+| `Ethica.Pars2.prop_220_ideaOfMindInGod` | Classical.choice |
+| `Ethica.Pars2.prop_221_ideaOfMindUnitedToMind` | Classical.choice |
+| `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | Classical.choice |
+| `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | Classical.choice |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | Classical.choice |
 | `Ethica.Pars2.prop_24_divineIdeaUnique` | Classical.choice |

@@ -76,7 +76,7 @@ SECTION_BY_KIND = [
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
         1: "Propositions (I–XXXVI)",
-        2: "Pars II propositions (P2p1–P2p13)"}),
+        2: "Pars II propositions (P2p1–P2p23)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia"}),

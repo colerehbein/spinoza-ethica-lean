@@ -45,13 +45,23 @@
     family); "plurimis modis … plurimisque modis" → two distinct
     external bodies moved AND arranged.
 
-  **No model instantiates `Pars2Postulata` yet** — honest disclosure:
-  a satisfiability witness needs a world with at least three
-  elements (post. 1's body + two distinct parts) and the six
-  vocabulary fields read non-trivially; the `Pars2Axioms` bench
-  pattern (`Models/ParallelismBench.lean`) is the template. The
-  fields are unconstrained vocabulary consumers, so nothing in the
-  existing build depends on them.
+  **Satisfiability witness (M2 Task 5, GAP-41's constructibility note
+  discharged)**: `Models/PostulateWitness.lean` builds a SEVEN-element
+  world (`god`; the human `body`; the three post. 2 kinds
+  `fluid`/`soft`/`hard`; two distinct external bodies `ext1`/`ext2`)
+  over which ALL SIX postulate fields are discharged NON-VACUOUSLY
+  (every "plurimis" gets distinct witnesses, the 2a4 two-witness
+  precedent), over the FULL committed register (`Pars1Axioms` +
+  `CausalAxioms` + `Pars2Axioms` on the D10 hub — the
+  `ParallelismBench` pattern; kernel-checked rows
+  `model-pars2PostulateWitness` / `cm2post_*`).
+  **Airtight caveat (disclosed)**: the set is satisfiable TODAY; a
+  future constraint on the still-unconstrained vocabulary could still
+  make it jointly inconsistent — rerun this witness after any such
+  change. The witness satisfies the ENCODED postulate fields, not the
+  text's full content (motion/rest mechanics, recursive composition,
+  surface-change machinery — GAP-41's flattening disclosures are
+  unaffected).
 
   Sources: `texts/ethica2_la.txt` (POSTULATA marker, after the 2p13
   scholium) and `texts/en_part2_elwes.txt` (the `<div id="post

@@ -750,7 +750,14 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     The `ResSingularis x` hypothesis is kept for textual fidelity to
     the statement's subject ("rerum singularium sive modorum") though
     the derivation holds of every thing — the kept-but-unused
-    hypothesis precedent (`prop_19`'s `_hg`, 2p7c's `_hx`). -/
+    hypothesis precedent (`prop_19`'s `_hg`, 2p7c's `_hx`).
+
+    **Density note (Task-4 review fold-in)**: this theorem is the
+    densest kept/derived hypothesis mix in the file — the
+    kept-but-unused `ResSingularis` hypothesis rides alongside two
+    derived containment halves with DIFFERENT sources (`hideaform`'s
+    §5 pricing vs the P15 derivation); read the halves apart before
+    any re-pricing. -/
 theorem prop_28_ideasOfSingularThings (hexists : ∃ g : Thing, IsGod g)
     (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
       ∃ i : Thing, Idea i ∧ ideaOf i x)
@@ -1348,5 +1355,458 @@ theorem prop_213_mindObjectIsBody (hexists : ∃ g : Thing, IsGod g)
   postulates' (GAP-41); deferred (the 1p19n pattern). -/
 
 end prop_213
+
+/-! ### Propositio II.19 — the mind knows the body only through
+           the ideas of the body's affections -/
+
+section prop_219
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.19** — the human mind does not know the human body, and
+    does not know it to exist, except through the ideas of the
+    modifications whereby the body is affected (registry row 2p19).
+
+    LA: *Mens humana ipsum humanum corpus non cognoscit nec ipsum
+    existere scit nisi per ideas affectionum quibus corpus afficitur.*
+    EN (Elwes): "The human mind has no knowledge of the body, and does
+    not know it to exist, save through the ideas of the modifications
+    whereby the body is affected."
+
+    Demonstratio (quoted, opening and close): *Mens enim humana est
+    ipsa idea sive cognitio corporis humani (per propositionem 13
+    hujus) quæ (per propositionem 9 hujus) in Deo quidem est quatenus
+    alia rei singularis idea affectus consideratur … At ideæ
+    affectionum corporis in Deo sunt quatenus humanæ mentis naturam
+    constituit sive mens humana easdem affectiones percipit (per
+    propositionem 12 hujus) et consequenter (per propositionem 16
+    hujus) ipsum corpus humanum idque (per propositionem 17 hujus) ut
+    actu existens; percipit ergo eatenus tantum mens humana ipsum
+    humanum corpus.*
+
+    TEXTUAL FACT, then KERNEL FACT, in separate sentences (the P2p7
+    lesson): (i) this demonstratio is the first marker downstream of
+    the 2p8–2p13 arc carrying the identity phrasing verbatim — *mens
+    humana est ipsa idea sive cognitio corporis humani* (Elwes: "the
+    human mind is the very idea or knowledge of the human body"),
+    attributed to 2p13; GAP-40's textual survey covered only 2p8–2p13,
+    where the phrasing is indeed absent. (ii) The identity is NOT
+    derivable from the register — kernel-witnessed by
+    `pointwiseIdentityFails` (`Models/ParallelismBench.lean`); it
+    travels as GAP-40's named open reading (GAP-34's family the
+    prerequisite), NOT as an encoding, and the mechanisation below
+    consumes only the perception machinery.
+
+    Mechanisation: the mind's perceptual access to its object body is
+    EXACTLY the affection route — the two directions of "nisi per
+    ideas affectionum":
+    - the perception half (DERIVED): every affection of the object
+      body is perceived — 2p12's machinery (`hmindpercipit`, GAP-40's
+      pricing reused), with the in-God and idea-in-God halves (P15 +
+      2p3's machinery through the hub);
+    - the only-through half (§5 `hmediata`, GAP-42): the mind's
+      perception of the body itself routes through a perceived
+      affection — the demonstratio's "percipit ergo eatenus tantum"
+      boundary, read as the biconditional
+      `percipitur c ↔ ∃ f, afficitur c f ∧ percipitur f`; the
+      biconditional's instance in the conclusion is the priced half,
+      packaged with the derived halves (the 2p11 packaging precedent).
+
+    Flattening (disclosed): "mens … corpus cognoscit" (the mind KNOWS
+    the body) is read in the `percipitur` vocabulary — `percipitur c`,
+    the body's being perceived: the register has no binary
+    knows-predicate, and the A4'/A5' perceiver scope ("we perceive",
+    2a4/2a5) IS the human mind's perceiving on the 2p12–2p19 reading —
+    the same felt-perception primitive 2a4/2a5 disclose. The
+    ONE-affection existential flattens "per ideas affectionum" (through
+    the affection-IDEAS, collectively — the idea-indexed collective
+    route is GAP-42's resolution path). "Nec ipsum existere scit" (nor
+    does it know it to exist) is unstatable — no existence predicate
+    (2p8's precedent, disclosed).
+
+    §5 hypothesis `hmediata` (GAP-42, pricing options):
+    (a) *Derive from 2p7's bridges + 2p9* — the demonstratio's own
+        route; rejected: it needs the idea/ideatum agreement (GAP-34)
+        to read the idea-side order between the body-idea and the
+        affection-ideas, so the "derivation" would be a priced bridge
+        in hypothesis clothing (the 2p12 option-(a) precedent).
+    (b) *The mediation biconditional as one §5 hypothesis of the
+        demonstratio's own "eatenus tantum" shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test (per-mind, not structural; would commit
+        every causal world unconditionally).
+
+    NOT carried (disclosed): the demonstratio's 2p9 quatenus-chain and
+    its postulate-4 citation enter only through the priced bridge;
+    2p16/2p17 (the affection-idea's involving the body's nature as
+    actually existing) are downstream rows, not consumed here. -/
+theorem prop_219_mindKnowsBodyOnlyThroughAffections
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hmindpercipit : ∀ c f m : Thing, Mens m → afficitur c f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur f)
+    (hmediata : ∀ c m : Thing, Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      (percipitur c ↔ ∃ f : Thing, afficitur c f ∧ percipitur f))
+    (c f m : Thing) (_hcorpus : Corpus c) (haff : afficitur c f)
+    (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    percipitur f ∧ InGod hexists f ∧
+    (∃ k : Thing, Idea k ∧ ideaOf k f ∧ InGod hexists k) ∧
+    (percipitur c ↔ ∃ f' : Thing, afficitur c f' ∧ percipitur f') :=
+  ⟨hmindpercipit c f m hm haff hconst,
+   prop_15_omneInDeo hexists f,
+   prop_23_ideasOfFollowers hexists hideaform f,
+   hmediata c m hm hconst⟩
+
+end prop_219
+
+/-! ### Propositio II.20 — the idea of the mind is in God -/
+
+section prop_220
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.20** — the idea or knowledge of the human mind is also
+    in God, following and referred to God in the same manner as the
+    idea or knowledge of the human body (registry row 2p20).
+
+    LA: *Mentis humanæ datur etiam in Deo idea sive cognitio quæ in Deo
+    eodem modo sequitur et ad Deum eodem modo refertur ac idea sive
+    cognitio corporis humani.*
+    EN (Elwes): "The idea or knowledge of the human mind is also in
+    God, following in God in the same manner, and being referred to
+    God in the same manner, as the idea or knowledge of the human
+    body."
+
+    Demonstratio (quoted, opening): *Cogitatio attributum Dei est (per
+    propositionem 1 hujus) adeoque (per propositionem 3 hujus) tam ejus
+    quam omnium ejus affectionum et consequenter (per propositionem 11
+    hujus) mentis etiam humanæ debet necessario in Deo dari idea.*
+
+    Mechanisation: for every mind `m` there is in God an idea whose
+    object is `m` — the IDEA-IDEÆ machinery (2p21n's "idea ideæ"
+    territory) — packaged with the mind itself in God and BOTH the
+    mind-idea and the mind caused by God.
+
+    DERIVED, not priced: the idea-of-the-mind is 2p3's machinery
+    applied to the mind itself — the mind is a Thing, in God (P15) and
+    within the infinite intellect's sphere (the A31 field), so
+    `hideaform` yields its idea (the dead-antecedent absorption
+    precedent: the demonstratio's "consequenter (per propositionem 11
+    hujus)" routes through the mind's being a mode of thought, which
+    the coverage subsumes). The caused halves are the P29 machinery
+    (2p9's own theorem shape).
+
+    NOT carried (disclosed): the "eodem modo … sequitur et refertur"
+    clause as a relation BETWEEN the two ideas' modes of reference —
+    the attribute/idea-indexed causal attribution is GAP-18(b)'s plus
+    GAP-34's machinery; the shared-cause half (both caused by God) is
+    what the register delivers. -/
+theorem prop_220_ideaOfMindInGod
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (m : Thing) (_hm : Mens m) :
+    InGod hexists m ∧
+    ∃ i : Thing, Idea i ∧ ideaOf i m ∧ InGod hexists i ∧
+      Cause (god hexists) i ∧ Cause (god hexists) m := by
+  obtain ⟨i, hIdea, hof, hInG⟩ := prop_23_ideasOfFollowers hexists hideaform m
+  exact ⟨prop_15_omneInDeo hexists m,
+    ⟨i, hIdea, hof, hInG,
+      (prop_29_allDeterminedByDivineNature hexists hbridge i).2,
+      (prop_29_allDeterminedByDivineNature hexists hbridge m).2⟩⟩
+
+end prop_220
+
+/-! ### Propositio II.21 — the idea of the mind united to the mind -/
+
+section prop_221
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.21** — the idea of the mind is united to the mind in the
+    same way as the mind is united to the body (registry row 2p21).
+
+    LA: *Hæc mentis idea eodem modo unita est menti ac ipsa mens unita
+    est corpori.*
+    EN (Elwes): "This idea of the mind is united to the mind in the
+    same way as the mind is united to the body."
+
+    Demonstratio (quoted): *Mentem unitam esse corpori ex eo ostendimus
+    quod scilicet corpus mentis sit objectum (vide propositiones 12 et
+    13 hujus) adeoque per eandem illam rationem idea mentis cum suo
+    objecto hoc est cum ipsa mente eodem modo unita esse debet ac ipsa
+    mens unita est corpori.*
+
+    Mechanisation: the UNION relation IS the object-relation — the
+    demonstratio's own identification ("mentem unitam esse corpori ex
+    eo … quod corpus mentis sit objectum"). The theorem juxtaposes the
+    two unions: the mind's constituting idea pertains to `m` with the
+    body as its object (2p11's `hconstituiturIdea` + 2p13's
+    `hmindobject` pricings, GAP-40, reused), and the idea OF the mind
+    has the mind as its object (DERIVED — 2p20's machinery applied to
+    `m`, the idea-ideæ level). The "eodem modo" is carried by the
+    shared relation shape, not by a new commitment.
+
+    NOT carried (disclosed): the "eodem modo" as a relation BETWEEN the
+    two unions (whatever further identity the two unions might share)
+    is not mechanisable beyond the object-tie reading — the union is
+    the object tie itself; the scholium's identity claim (*mentis idea
+    et ipsa mens una eademque est res*) is quoted-not-formalised (row
+    2p21n) — kernel fact, separate sentence: the identity is not
+    derivable from the register (`pointwiseIdentityFails`,
+    `Models/ParallelismBench.lean`); the scholium's regress ("simulac
+    enim quis aliquid scit … et sic in infinitum") is the idea-ideæ
+    regress, derivable level-by-level from 2p20's machinery and not
+    stated here. -/
+theorem prop_221_ideaOfMindUnitedToMind
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hconstituiturIdea : ∀ m : Thing, Mens m →
+      ∃ i x : Thing, Idea i ∧ ideaOf i x ∧ ResSingularis x ∧
+        pertinetEssentiae i m)
+    (hmindobject : ∀ m : Thing, Mens m →
+      ∃ b : Thing, Corpus b ∧ ResSingularis b ∧
+        ∀ i : Thing, Idea i → pertinetEssentiae i m → ideaOf i b)
+    (m : Thing) (hm : Mens m) :
+    ∃ i j b : Thing, Idea i ∧ Idea j ∧ pertinetEssentiae i m ∧
+      ideaOf i b ∧ ideaOf j m ∧
+      Corpus b ∧ ResSingularis b ∧
+      InGod hexists i ∧ InGod hexists j ∧ InGod hexists b := by
+  obtain ⟨i, _x, hIdea, _hofx, _hresx, hper⟩ := hconstituiturIdea m hm
+  obtain ⟨b, hcorp, hres, huniv⟩ := hmindobject m hm
+  obtain ⟨j, hIdeaJ, hofJ, hInGJ⟩ := prop_23_ideasOfFollowers hexists hideaform m
+  exact ⟨i, j, b, hIdea, hIdeaJ, hper, huniv i hIdea hper, hofJ,
+    hcorp, hres, prop_15_omneInDeo hexists i, hInGJ,
+    prop_15_omneInDeo hexists b⟩
+
+/-! ## Propositio II.21, Scholium — quoted, not formalised (row 2p21n)
+
+  LA (opening): *Hæc propositio longe clarius intelligitur ex dictis in
+  scholio propositionis 7 hujus; ibi enim ostendimus corporis ideam et
+  corpus hoc est (per propositionem 13 hujus) mentem et corpus unum et
+  idem esse individuum quod jam sub cogitationis jam sub extensionis
+  attributo concipitur; quare mentis idea et ipsa mens una eademque
+  est res quæ sub uno eodemque attributo nempe cogitationis
+  concipitur.*
+  EN (Elwes): "This proposition is comprehended much more clearly from
+  what we have said in the note to II. vii. We there showed that the
+  idea of body and body, that is, mind and body, are one and the same
+  individual conceived now under the attribute of thought, now under
+  the attribute of extension; wherefore the idea of the mind and the
+  mind itself are one and the same thing, which is conceived under one
+  and the same attribute, namely, thought."
+
+  Structure (the 1p19n pattern — quoted, not formalised): the
+  scholium's identity claim — the idea of the mind and the mind itself
+  are one and the same thing — is the pointwise identity reading at
+  the idea-ideæ level. Kernel fact, separate sentence: not derivable
+  from the register (`pointwiseIdentityFails`,
+  `Models/ParallelismBench.lean` — a full-register world where a thing
+  and its idea are distinct); the identity is GAP-40's named open
+  reading, GAP-34's family the named prerequisite. The scholium's
+  regress ("et sic in infinitum") is the idea-ideæ regress — derivable
+  level-by-level from 2p20's machinery, not stated; "Sed de his
+  postea" marks the deferral Spinoza himself makes. -/
+
+end prop_221
+
+/-! ### Propositio II.22 — the mind perceives the ideas of
+           the modifications -/
+
+section prop_222
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.22** — the human mind perceives not only the
+    modifications of the body, but also the ideas of such
+    modifications (registry row 2p22).
+
+    LA: *Mens humana non tantum corporis affectiones sed etiam harum
+    affectionum ideas percipit.*
+    EN (Elwes): "The human mind perceives not only the modifications
+    of the body, but also the ideas of such modifications."
+
+    Demonstratio (quoted, opening): *Affectionum idearum ideæ in Deo
+    eodem modo sequuntur et ad Deum eodem modo referuntur ac ipsæ
+    affectionum ideæ; quod eodem modo demonstratur ac propositio 20
+    hujus. At ideæ affectionum corporis in mente humana sunt (per
+    propositionem 12 hujus) hoc est (per corollarium propositionis 11
+    hujus) in Deo quatenus humanæ mentis essentiam constituit; ergo
+    harum idearum ideæ in Deo erunt quatenus humanæ mentis cognitionem
+    sive ideam habet hoc est (per propositionem 21 hujus) in ipsa
+    mente humana …*
+
+    Mechanisation: for every affection `f` of the object body `c`, the
+    mind perceives `f` (DERIVED — 2p12's machinery, GAP-40's pricing
+    reused) AND perceives the IDEA of `f` (§5 `hmindpercipitIdeas`):
+    there is an idea `k'` of `f` (derived — 2p3's machinery applied to
+    the affection) and an idea-of-idea `k''` of `k'` (derived — the
+    same machinery one level up, 2p21n's "idea ideæ" regress
+    territory; the regress is derivable level-by-level, two levels
+    stated), both in God, and `k'` is perceived.
+
+    §5 hypothesis `hmindpercipitIdeas` (GAP-42, pricing options):
+    (a) *Derive from 2p21's union + 2p20's same-manner clause* — the
+        demonstratio's own route; rejected: it needs the idea/ideatum
+        agreement (GAP-34) to read "the ideas of these ideas in God
+        quatenus he has the idea of the human mind" as "in the mind
+        itself, perceived" — a priced bridge in hypothesis clothing
+        (the 2p12 option-(a) precedent).
+    (b) *The idea-ideæ perceiver bridge as one §5 hypothesis of the
+        needed shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test (per-mind, not structural).
+
+    Flattening (disclosed): "in ipsa mente" (in the mind itself) is
+    read as the mind PERCEIVING the idea (`percipitur k'`) — the
+    proposition's own verb ("percipit"); the `pertinetEssentiae`
+    reading of idea-membership is GAP-42's resolution-path
+    alternative. -/
+theorem prop_222_mindPerceivesAffectionIdeas
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hmindpercipit : ∀ c f m : Thing, Mens m → afficitur c f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur f)
+    (hmindpercipitIdeas : ∀ c f k m : Thing, Mens m → afficitur c f →
+      Idea k → ideaOf k f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur k)
+    (c f m : Thing) (_hcorpus : Corpus c) (haff : afficitur c f)
+    (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    percipitur f ∧ InGod hexists f ∧
+    ∃ k' k'' : Thing, Idea k' ∧ Idea k'' ∧ ideaOf k' f ∧ ideaOf k'' k' ∧
+      InGod hexists k' ∧ InGod hexists k'' ∧ percipitur k' := by
+  have hpercF : percipitur f := hmindpercipit c f m hm haff hconst
+  have hcaditF : caditIntellectumInfinitum f :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists f
+      (prop_15_omneInDeo hexists f)
+  obtain ⟨k', hIk', hof'⟩ := hideaform f hcaditF
+  have hcaditK' : caditIntellectumInfinitum k' :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists k'
+      (prop_15_omneInDeo hexists k')
+  obtain ⟨k'', hIk'', hof''⟩ := hideaform k' hcaditK'
+  exact ⟨hpercF, prop_15_omneInDeo hexists f,
+    ⟨k', k'', hIk', hIk'', hof', hof'',
+      prop_15_omneInDeo hexists k', prop_15_omneInDeo hexists k'',
+      hmindpercipitIdeas c f k' m hm haff hIk' hof' hconst⟩⟩
+
+end prop_222
+
+/-! ### Propositio II.23 — the mind knows itself only through
+           the ideas of the modifications -/
+
+section prop_223
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.23** — the mind does not know itself, except in so far
+    as it perceives the ideas of the modifications of the body
+    (registry row 2p23).
+
+    LA: *Mens se ipsam non cognoscit nisi quatenus corporis affectionum
+    ideas percipit.*
+    EN (Elwes): "The mind does not know itself, except in so far as it
+    perceives the ideas of the modifications of the body."
+
+    Demonstratio (quoted, close): *Deinde affectionum quibus corpus
+    afficitur ideæ naturam ipsius corporis humani involvunt (per
+    propositionem 16 hujus) hoc est (per propositionem 13 hujus) cum
+    natura mentis conveniunt; quare harum idearum cognitio cognitionem
+    mentis necessario involvet; at (per propositionem præcedentem)
+    harum idearum cognitio in ipsa humana mente est; ergo mens humana
+    eatenus tantum se ipsam novit.*
+
+    Mechanisation: the mind's self-perception is EXACTLY the
+    affection-idea perception — the two directions of "nisi":
+    - the positive half: from a perceived affection-idea of the object
+      body the mind perceives ITSELF — and the perceived witness `k'`
+      is DERIVED (2p22's machinery: `hideaform` yields the idea of the
+      affection; the idea-ideæ perceiver bridge yields its being
+      perceived), not merely assumed;
+    - the only-through half: the mind's self-perception routes through
+      a perceived affection-idea — the priced bridge's forward
+      direction, packaged with the derived halves (the 2p11 packaging
+      precedent).
+    Derived halves throughout: the mind in God (P15); the idea of the
+    mind in God (2p20's machinery — the idea-ideæ level) and caused by
+    God (the P29 route).
+
+    §5 hypothesis `hselfpercipit` (GAP-42, pricing options):
+    (a) *Derive from 2p20's same-manner clause + 2p19's mediation* —
+        the demonstratio's own route; rejected: it needs the
+        idea-of-mind / idea-of-body parallelism read as agreement
+        (GAP-34's machinery) and 2p16's nature-involving step (a
+        downstream row, not mechanised) — a priced bridge in
+        hypothesis clothing (the 2p12 option-(a) precedent).
+    (b) *The self-perception biconditional as one §5 hypothesis* —
+        CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test (per-mind, not structural).
+
+    The `hmindpercipit` hypothesis (2p12's perceiver bridge) is kept
+    underscored for textual fidelity to the demonstratio's route (2p12
+    feeds 2p22's machinery, which this theorem consumes) though the
+    proof uses only the idea-ideæ bridge — the kept-but-unused
+    hypothesis precedent.
+
+    Flattening (disclosed): "mens se ipsam cognoscit" (the mind knows
+    ITSELF) is read as `percipitur m` — the same felt-perception
+    flattening as 2p19's, one level up. The demonstratio's negative
+    half (the mind's own knowledge NOT referred to God quatenus
+    constituting the mind's essence) is the unstatable quatenus
+    attribution (GAP-18(b)), carried only through the bridge's shape.
+
+    NOT carried (disclosed): 2p16's "affectionum ideæ naturam corporis
+    involvunt" (the ideas of the affections involve the body's nature —
+    the agreement-with-the-mind's-nature step via 2p13) is downstream
+    territory, consumed only through the priced bridge; 2p21n's
+    identity claim is quoted-not-formalised (row 2p21n) with the
+    kernel fact (`pointwiseIdentityFails`) — GAP-40's named open
+    reading. -/
+theorem prop_223_mindKnowsItselfThroughAffectionIdeas
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (_hmindpercipit : ∀ c f m : Thing, Mens m → afficitur c f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur f)
+    (hmindpercipitIdeas : ∀ c f k m : Thing, Mens m → afficitur c f →
+      Idea k → ideaOf k f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur k)
+    (hselfpercipit : ∀ c m : Thing, Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      (percipitur m ↔ ∃ f k' : Thing, afficitur c f ∧ Idea k' ∧
+        ideaOf k' f ∧ percipitur k'))
+    (c f m : Thing) (_hcorpus : Corpus c) (haff : afficitur c f)
+    (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    percipitur m ∧ InGod hexists m ∧
+    ∃ j : Thing, Idea j ∧ ideaOf j m ∧ InGod hexists j ∧
+      Cause (god hexists) j ∧
+      (percipitur m → ∃ f' k'' : Thing, afficitur c f' ∧ Idea k'' ∧
+        ideaOf k'' f' ∧ percipitur k'') := by
+  have hcaditF : caditIntellectumInfinitum f :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists f
+      (prop_15_omneInDeo hexists f)
+  obtain ⟨k', hIk', hof'⟩ := hideaform f hcaditF
+  have hpercK' : percipitur k' :=
+    hmindpercipitIdeas c f k' m hm haff hIk' hof' hconst
+  have hpercM : percipitur m :=
+    (hselfpercipit c m hm hconst).mpr ⟨f, k', haff, hIk', hof', hpercK'⟩
+  obtain ⟨j, hIdeaJ, hofJ, hInGJ⟩ := prop_23_ideasOfFollowers hexists hideaform m
+  exact ⟨hpercM, prop_15_omneInDeo hexists m,
+    ⟨j, hIdeaJ, hofJ, hInGJ,
+      (prop_29_allDeterminedByDivineNature hexists hbridge j).2,
+      fun _ => (hselfpercipit c m hm hconst).mp hpercM⟩⟩
+
+end prop_223
 
 end Ethica.Pars2

@@ -3883,6 +3883,160 @@
       "gaps": [],
       "notes": "Kernel-checked finding (ParallelismBench.lean): the scholium's pointwise identity claim — 'modus extensionis et idea illius modi una eademque est res' (2p7n) — FAILS on a world that satisfies the full register AND both 2p7 bridges: the mode of extension is false, its idea is true (God's one idea), and true ≠ false. Pointwise idea-body identity is NOT derivable from the register (neither commitment strictly implies the other across the register); the identity reading is the stronger ontological reading of the scholium — interpretive, not kernel-checked — the missing machinery is ideaOf's unconstrained individuation, GAP-34's family (row 1a6, A6 territory). Latin/elwes null: model, no source anchor.",
       "pars": 2
+    },
+    {
+      "id": "2p19",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_219_mindKnowsBodyOnlyThroughAffections",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Mens humana ipsum humanum corpus non cognoscit nec ipsum existere scit nisi per ideas affectionum quibus corpus afficitur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human mind has no knowledge of the body, and does not know it to exist, save through the ideas of the modifications"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-40",
+        "GAP-42"
+      ],
+      "notes": "`prop_219_mindKnowsBodyOnlyThroughAffections` (Propositions.lean, on the D10 hub): the mind's perceptual access to its object body is EXACTLY the affection route — the perception half DERIVED (2p12's hmindpercipit machinery reused, GAP-40; the affection in God, P15; its idea in God, 2p3's machinery) and the only-through half priced: §5 hmediata (GAP-42) — the demonstratio's 'percipit ergo eatenus tantum' boundary, read as the biconditional percipitur c ↔ ∃ f, afficitur c f ∧ percipitur f. TEXTUAL FACT then KERNEL FACT (separate sentences): the demonstratio opens with the identity premise ('mens humana est ipsa idea sive cognitio corporis humani', per 2p13) — the first marker downstream of the 2p8–2p13 arc carrying the identity phrasing verbatim (GAP-40's survey covered only 2p8–2p13, where it is absent); the identity is NOT derivable (pointwiseIdentityFails, kernel-witnessed) and is NOT encoded (GAP-40's named open reading, GAP-34's family the prerequisite). Flattening (disclosed): 'mens … corpus cognoscit' read in the percipitur vocabulary (no binary knows-predicate; the A4'/A5' perceiver scope IS the mind's perceiving); the one-affection existential flattens 'per ideas affectionum'; 'nec ipsum existere scit' unstatable (no existence predicate — 2p8's precedent). Pricing options: (a) derive from 2p7's bridges + 2p9 — rejected (needs idea/ideatum agreement; a priced bridge in hypothesis clothing); (b) the mediation biconditional as one §5 hypothesis — CHOSEN; (c) Section III axiom — rejected (A27-precedent test). No scholium at this marker.",
+      "pars": 2
+    },
+    {
+      "id": "2p20",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_220_ideaOfMindInGod",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Mentis humanæ datur etiam in Deo idea sive cognitio quæ in Deo eodem modo sequitur et ad Deum eodem modo refertur ac idea sive cognitio corporis humani"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The idea or knowledge of the human mind is also in God, following in God in the same manner, and being referred to God in the same manner, as the idea or knowledge of the human body"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-21"
+      ],
+      "notes": "`prop_220_ideaOfMindInGod` (Propositions.lean, on the D10 hub): DERIVED, not priced — for every mind m, the idea OF the mind in God (2p3's machinery applied to m: P15 + the A31 field; the dead-antecedent absorption precedent), the mind itself in God (P15), and BOTH the mind-idea and the mind caused by God (the P29 machinery via hbridge, GAP-21). The 'eodem modo sequitur et refertur' clause is flattened to the shared-cause half; the attribute/idea-indexed mode of reference is GAP-18(b) + GAP-34's machinery, disclosed. First delivery of the idea-ideæ machinery (2p21n's 'idea ideæ' territory). No scholium at this marker.",
+      "pars": 2
+    },
+    {
+      "id": "2p21",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_221_ideaOfMindUnitedToMind",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hæc mentis idea eodem modo unita est menti ac ipsa mens unita est corpori"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "This idea of the mind is united to the mind in the same way as the mind is united to the body"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-40"
+      ],
+      "notes": "`prop_221_ideaOfMindUnitedToMind` (Propositions.lean, on the D10 hub): the UNION relation IS the object-relation (the demonstratio's own identification — the mind is united to the body because the body is the mind's object). The two unions juxtaposed: the mind's constituting idea pertains to m with object b (2p11's hconstituiturIdea + 2p13's hmindobject pricings, GAP-40, reused) and the idea OF the mind has object m (DERIVED, 2p20's machinery — the idea-ideæ level). The 'eodem modo' as a relation BETWEEN the two unions is not further mechanisable (the union is the object tie itself — disclosed). Scholium quoted-not-formalised (row 2p21n).",
+      "pars": 2
+    },
+    {
+      "id": "2p22",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Mens humana non tantum corporis affectiones sed etiam harum affectionum ideas percipit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human mind perceives not only the modifications of the body, but also the ideas of such modifications"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-40",
+        "GAP-42"
+      ],
+      "notes": "`prop_222_mindPerceivesAffectionIdeas` (Propositions.lean, on the D10 hub): for every affection f of the object body c, the mind perceives f (DERIVED, 2p12's machinery, GAP-40) AND perceives the IDEA of f (§5 hmindpercipitIdeas, GAP-42 — the idea-ideæ perceiver bridge): the idea k' of f (derived, 2p3's machinery applied to the affection) and the idea-of-idea k'' of k' (derived, the same machinery one level up; the regress derivable level-by-level, two levels stated), both in God, k' perceived. Flattening (disclosed): 'in ipsa mente' read as the mind PERCEIVING the idea (the proposition's own verb); the pertinetEssentiae reading of idea-membership is the resolution-path alternative. Pricing options: (a) derive from 2p21's union + 2p20's same-manner clause — rejected (needs idea/ideatum agreement, GAP-34; a priced bridge in hypothesis clothing); (b) the idea-ideæ perceiver bridge as one §5 hypothesis — CHOSEN; (c) Section III axiom — rejected (A27-precedent test). No scholium at this marker.",
+      "pars": 2
+    },
+    {
+      "id": "2p23",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Mens se ipsam non cognoscit nisi quatenus corporis affectionum ideas percipit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The mind does not know itself, except in so far as it perceives the ideas of the modifications of the body"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-38",
+        "GAP-40",
+        "GAP-42",
+        "GAP-21"
+      ],
+      "notes": "`prop_223_mindKnowsItselfThroughAffectionIdeas` (Propositions.lean, on the D10 hub): the mind's self-perception is EXACTLY the affection-idea perception — the positive half from a perceived affection-idea to percipitur m (the perceived witness k' DERIVED via 2p22's machinery, not assumed), the only-through half as the priced bridge's forward direction, packaged with the derived halves (the mind in God, P15; the idea of the mind in God and caused by God — 2p20's machinery + the P29 route). §5 hselfpercipit (GAP-42): the self-perception biconditional percipitur m ↔ ∃ f k', afficitur c f ∧ Idea k' ∧ ideaOf k' f ∧ percipitur k'. Pricing options: (a) derive from 2p20's same-manner clause + 2p19's mediation — rejected (needs the idea-of-mind/idea-of-body parallelism read as agreement, GAP-34, and 2p16's nature-involving step, a downstream row); (b) the self-perception biconditional as one §5 hypothesis — CHOSEN; (c) Section III axiom — rejected (A27-precedent test). Flattening (disclosed): 'mens se ipsam cognoscit' read as percipitur m (the felt-perception flattening, one level up); the demonstratio's negative half (the mind's knowledge not referred to God quatenus constituting the mind) is the unstatable quatenus attribution (GAP-18(b)); the kept-but-unused _hmindpercipit hypothesis travels for textual fidelity to the demonstratio's route. No scholium at this marker.",
+      "pars": 2
+    },
+    {
+      "id": "2p21n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hæc propositio longe clarius intelligitur ex dictis in scholio propositionis 7 hujus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "This proposition is comprehended much more clearly from what we have said"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.21 — quoted structurally (Propositions.lean), not formalised (the 1p19n pattern). Content: the identity claim 'mentis idea et ipsa mens una eademque est res' (the idea of the mind and the mind itself are one and the same thing, under the single attribute of thought). Kernel fact: not derivable from the register (pointwiseIdentityFails, kernel-witnessed; GAP-40's named open reading, GAP-34's family the named prerequisite). The 'sic in infinitum' regress ('simulac quis aliquid scit, eo ipso scit se id scire …') is the idea-ideæ regress, derivable level-by-level from 2p20's machinery and not stated; 'Sed de his postea' marks Spinoza's own deferral.",
+      "pars": 2
+    },
+    {
+      "id": "model-pars2PostulateWitness",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.PostulateWitness.postulateWitness_holds",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Satisfiability witness for the POSTULATA (Ethica/Pars2/Models/PostulateWitness.lean; GAP-41's constructibility note discharged): a SEVEN-element world (Pw: god; the human body; fluid/soft/hard — the three post. 2 kinds; ext1/ext2 — two distinct external bodies) on which ALL SIX Pars2Postulata fields are discharged NON-VACUOUSLY (every 'plurimis' gets distinct witnesses, the 2a4 two-witness precedent: post. 1's two distinct parts fluid ≠ soft; post. 2's three distinct kinds; posts. 3/4/6's two distinct external bodies ext1 ≠ ext2; post. 5's impingit fluid soft inhabited) over the FULL committed register (Pars1Axioms + CausalAxioms + Pars2Axioms on the D10 hub — the ParallelismBench pattern; Cause total, intelligibleThrough universal — the bench caveats carry over; mind-side vocabulary empty: Homo/Mens/Affectus/percipitur empty, disclosed — so 2a1/2a2/2a3/2a5 fire vacuously and 2a4 is witnessed non-vacuously). Airtight caveat (disclosed): the set is satisfiable TODAY; a future constraint on the still-unconstrained vocabulary could still make it jointly inconsistent — rerun this witness after any such change. Latin/elwes null: model, no source anchor.",
+      "pars": 2
+    },
+    {
+      "id": "cm2post_witnessFullStack",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.PostulateWitness.witness_fullStack",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "The witness carries the FULL committed register AND all six postulate fields — joint satisfiability of the stated postulates with the register, kernel-checked (Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms ∧ Pars2Postulata on the seven-element Pw world; Ethica/Pars2/Models/PostulateWitness.lean). Airtight caveat: satisfiable TODAY; rerun the witness after any future constraint on the still-unconstrained vocabulary.",
+      "pars": 2
+    },
+    {
+      "id": "cm2post_witnessThreeElements",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.PostulateWitness.postulateWitness_threeElements",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "The ≥3-element requirement of GAP-41's constructibility note, kernel-checked: ∃ x y z : Pw, x ≠ y ∧ y ≠ z ∧ x ≠ z (god, body, fluid — constructor-injection distinctness; Ethica/Pars2/Models/PostulateWitness.lean).",
+      "pars": 2
     }
   ],
   "static": {

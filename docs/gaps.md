@@ -2156,15 +2156,145 @@ the field-level shortfalls; the possibility reading of post. 6's
 family). Each is a relocation into named machinery, not an
 elimination.
 
-**Constructibility note (disclosed)**: no model instantiates
-`Pars2Postulata` yet — a satisfiability witness needs a world with
-at least three elements (post. 1's body + two distinct parts) and
-the postulate vocabulary read non-trivially; the
-`Models/ParallelismBench.lean` bench pattern is the template.
+**Constructibility note (M2 Task 5 — witness landed)**:
+`Ethica/Pars2/Models/PostulateWitness.lean` is the satisfiability
+witness: a SEVEN-element world (`god`; the human `body`; the three
+post. 2 kinds `fluid`/`soft`/`hard`; two distinct external bodies
+`ext1`/`ext2`) on which all six postulate fields are discharged
+NON-VACUOUSLY (every "plurimis" gets distinct witnesses, the 2a4
+two-witness precedent; post. 2's three kinds are three DISTINCT
+parts) over the FULL committed register (`Pars1Axioms` +
+`CausalAxioms` + `Pars2Axioms` on the D10 hub — the
+`ParallelismBench` pattern; the ≥3-element requirement itself
+kernel-checked by `postulateWitness_threeElements`). Kernel-checked
+rows: `model-pars2PostulateWitness` / `cm2post_witnessFullStack` /
+`cm2post_witnessThreeElements` (the fullStack theorem is named
+`witness_fullStack` in Lean — short enough that the axiom audit's
+`#print axioms` line does not wrap).
+**Airtight caveat (disclosed)**: the set is satisfiable TODAY; a
+future constraint on the still-unconstrained vocabulary could still
+make it jointly inconsistent — rerun this witness after any such
+change. The witness satisfies the ENCODED postulate fields, not the
+text's full content (motion/rest mechanics, recursive composition,
+surface-change machinery — the flattening disclosures above are
+unaffected).
 
 **Status**: ⏳ open (stated-postulate flattening disclosures;
-GAP-41). Registry rows 2post1–2post6 (partial, GAP-41); vocabulary
-rows ont2-* as listed above.
+GAP-41). Registry rows 2post1–2post6 (partial, GAP-41); model rows
+`model-pars2PostulateWitness` / `cm2post_*` (kernel-checked
+witness); vocabulary rows ont2-* as listed above.
+
+---
+
+## GAP-42 — the mind's self-knowledge arc (2p19–2p23): the affection/idea-of-idea pricings
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_219_mindKnowsBodyOnlyThroughAffections`,
+`prop_220_ideaOfMindInGod`, `prop_221_ideaOfMindUnitedToMind`,
+`prop_222_mindPerceivesAffectionIdeas`,
+`prop_223_mindKnowsItselfThroughAffectionIdeas`; registry rows
+2p19–2p23 (+ scholium row 2p21n). Composition rides the D10 hub;
+the `afficitur`/`percipitur` machinery (the A4''/A5' vocabulary,
+GAP-37's disclosure register) is load-bearing here for the first
+time.
+
+**Issue**: the 'mind knows the body through affections' cluster's
+demonstratios leap where the committed register has no machinery:
+
+- **2p19** — the demonstratio opens with the IDENTITY premise (*mens
+  humana est ipsa idea sive cognitio corporis humani (per
+  propositionem 13 hujus)*). Textual fact, then kernel fact, in
+  separate sentences: (i) this is the FIRST marker downstream of the
+  2p8–2p13 arc carrying the identity phrasing verbatim (Elwes: "the
+  human mind is the very idea or knowledge of the human body"),
+  attributed to 2p13 — GAP-40's textual survey covered only 2p8–2p13,
+  where the phrasing is indeed absent; (ii) the identity is not
+  derivable from the register — kernel-witnessed by
+  `pointwiseIdentityFails` (`Models/ParallelismBench.lean`). The
+  identity travels as GAP-40's named open reading (GAP-34's family
+  the prerequisite), NOT as an encoding. Priced: §5 `hmediata` — the
+  mind's perception of its object body routes exactly through a
+  perceived affection (the demonstratio's "percipit ergo eatenus
+  tantum" boundary, read as the biconditional `percipitur c ↔ ∃ f,
+  afficitur c f ∧ percipitur f`); the perception half is DERIVED
+  (2p12's machinery reused). Flattening: "mens … corpus cognoscit"
+  read in the `percipitur` vocabulary (no binary knows-predicate; the
+  A4'/A5' perceiver scope IS the mind's perceiving); the one-affection
+  existential flattens "per ideas affectionum" (collective,
+  idea-indexed); "nec ipsum existere scit" unstatable (no existence
+  predicate — 2p8's precedent).
+- **2p20** — DERIVED, not priced: the idea of the mind in God is 2p3's
+  machinery applied to the mind itself (the mind is a Thing; P15 +
+  the A31 field put it in the sphere — the dead-antecedent absorption
+  precedent). The "eodem modo sequitur et refertur" clause is
+  flattened to the shared-cause half (both the mind's idea and the
+  mind caused by God — the P29 machinery); the attribute/idea-indexed
+  mode of reference is GAP-18(b) + GAP-34's machinery, disclosed.
+  This is the first delivery of the idea-ideæ machinery (2p21n's
+  "idea ideæ" territory).
+- **2p21** — the union relation IS the object-relation (the
+  demonstratio's own identification: the mind is united to the body
+  because the body is the mind's object). Mechanised: the two unions
+  juxtaposed — the mind's constituting idea pertains to `m` with
+  object `b` (2p11's `hconstituiturIdea` + 2p13's `hmindobject`
+  pricings, GAP-40, reused), and the idea OF the mind has object `m`
+  (derived, 2p20's machinery). The "eodem modo" as a relation BETWEEN
+  the two unions is not further mechanisable (the union is the object
+  tie itself — disclosed); the scholium's identity claim (*mentis
+  idea et ipsa mens una eademque est res*) is quoted-not-formalised
+  (row 2p21n) with the kernel fact (`pointwiseIdentityFails`) and the
+  regress note ("sic in infinitum" — derivable level-by-level from
+  2p20's machinery, not stated).
+- **2p22** — the idea-ideæ perceiver bridge priced: §5
+  `hmindpercipitIdeas` — the mind perceives the IDEA of each
+  affection it perceives. Derived alongside: the idea `k'` of the
+  affection (2p3's machinery applied to the affection) and the
+  idea-of-idea `k''` of `k'` (the same machinery one level up; the
+  regress is derivable level-by-level, two levels stated), both in
+  God. Flattening: "in ipsa mente" read as the mind PERCEIVING the
+  idea (the proposition's own verb); the `pertinetEssentiae` reading
+  of idea-membership is the resolution-path alternative.
+- **2p23** — the self-knowledge mediation priced: §5 `hselfpercipit` —
+  the mind's self-perception routes exactly through the perceived
+  affection-ideas (biconditional; the demonstratio's "eatenus tantum
+  se ipsam novit"). The theorem DERIVES the perceived witness (via
+  2p22's machinery), not merely assumes it, and packages the derived
+  halves (the mind in God, P15; the idea of the mind in God and
+  caused by God — 2p20's machinery + the P29 route). The
+  demonstratio's negative half (the mind's own knowledge NOT referred
+  to God quatenus constituting the mind's essence) is the unstatable
+  quatenus attribution (GAP-18(b)), carried only through the bridge's
+  shape; 2p16's nature-involving step (a downstream row, not
+  mechanised) is consumed only through the bridge.
+
+**Pricing discipline** (options recorded in the theorem docs): the
+demonstratios' own routes (2p7's bridges + 2p9 + 2p20's same-manner
+clause) were priced and REJECTED as derivations — each needs the
+idea/ideatum agreement (GAP-34) or 2p16 (a downstream row), so the
+"derivation" would be a priced bridge in hypothesis clothing (the
+2p12 option-(a) precedent); the Section III axiom option was rejected
+on the A27-precedent test (per-mind, not structural). The §5
+hypotheses travel per-theorem, kept separate (the
+`hpersist`/`hpersistMed` precedent).
+
+**Resolution path**: the idea/ideatum agreement + individuation
+machinery (GAP-34) closes `hmediata`/`hmindpercipitIdeas`/
+`hselfpercipit`; the attribute-indexed causal attribution (GAP-18(b))
+closes the eodem-modo clauses; 2p16/2p17's mechanisation (the next
+Pars II arc) replaces the 2p23 bridge's downstream half. Each is a
+relocation into named machinery, not an elimination.
+
+**Demote-path note (parity with the A27 precedent)**: no
+modal-translation route exists on Pars II vocabulary (no Pars II
+possibility layer — GAP-37's family); a PSR-flavoured candidate would
+relocate, not reduce. Attempt-analysis recorded, not mechanically
+attempted.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-42). Registry rows 2p19–2p23
+(partial, GAP-42; 2p19/2p22/2p23 additionally ride GAP-38's
+`hideaform` and GAP-40's `hmindpercipit` pricing; 2p20/2p23
+additionally GAP-21's `hbridge` route); row 2p21n deferred (quoted,
+the 1p19n pattern).
 
 ---
 

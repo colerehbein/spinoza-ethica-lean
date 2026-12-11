@@ -30,6 +30,7 @@ import Ethica.Pars2.Propositions
 import Ethica.Pars2.Postulata
 import Ethica.Pars2.Models.HubUnit
 import Ethica.Pars2.Models.ParallelismBench
+import Ethica.Pars2.Models.PostulateWitness
 
 -- Future Pars (stubs):
 -- import Ethica.Pars3.Definitions   -- De origine et natura affectuum
