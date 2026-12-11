@@ -230,6 +230,14 @@ theorem prop_25_essenceCause (hexists : ∃ g : Thing, IsGod g)
   fun x => Classical.byContradiction fun hnc =>
     hA4ess x hnc (hconc x)
 
+end prop_25
+
+/-! ### Propositio XXV, Corollary -/
+
+section prop_25c
+variable {Thing : Type u} [EthicaWorld Thing] [Pars1Axioms Thing]
+open EthicaWorld
+
 /-- Corollary of Prop. XXV — particular things are nothing but
     modifications of the attributes of God.
 
@@ -255,7 +263,14 @@ theorem prop_25_essenceCause (hexists : ∃ g : Thing, IsGod g)
     (`hasAttribute`), Pars II / modal-layer territory (GAP-16's
     machinery note; cf. GAP-2's forward note on the mode-restricted
     reading). The corollary's classification half ("nothing but
-    modes") is complete as mechanised. -/
+    modes") is complete as mechanised.
+
+    **Signature note (Task 12 review fold-in)**: the corollary
+    consumes only the base layer (`EthicaWorld` + `Pars1Axioms`) —
+    A1's partition and P14 — so it now lives in its own section
+    carrying exactly those instances, rather than inheriting the
+    unused `[CausalWorld Thing]` / `[CausalAxioms Thing]` section
+    binders of the P25 block. -/
 theorem prop_25c (hexists : ∃ g : Thing, IsGod g)
     (x : Thing) (hnotgod : ¬ x = god hexists) : Mode x := by
   rcases prop_4_partition x with hsub | hmod
@@ -285,6 +300,6 @@ theorem prop_25c (hexists : ∃ g : Thing, IsGod g)
   GAP-30. Quotation, not mechanisation. Registry row 1p25s (the
   1p19n pattern). -/
 
-end prop_25
+end prop_25c
 
 end Ethica.Pars1

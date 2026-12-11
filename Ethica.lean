@@ -14,6 +14,7 @@ import Ethica.Pars1.Ontology2
 import Ethica.Pars1.Propositions2
 import Ethica.Pars1.Propositions3
 import Ethica.Pars1.Propositions4
+import Ethica.Pars1.Propositions5
 import Ethica.Pars1.Models.SingleSubstance
 import Ethica.Pars1.Models.TwoSubstance
 import Ethica.Pars1.ModalForm

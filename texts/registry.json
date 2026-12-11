@@ -1147,7 +1147,7 @@
     {
       "id": "1p26",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_26_determinedByGod",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Res quæ ad aliquid operandum determinata est, a Deo necessario sic fuit determinata"
@@ -1156,14 +1156,36 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "A thing which is conditioned to act in a particular manner, has necessarily been thus conditioned by God"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on Prop. XXV."
+      "status": "partial",
+      "gaps": [
+        "GAP-21",
+        "GAP-31"
+      ],
+      "notes": "`prop_26_determinedByGod` (`Propositions5.lean`) — first half: whatever is determined (to act) was necessarily so determined by God. Encoding: 'x is determined' as `∃ c, Cause c x` (the Def. VII 'ab alio determinatur' cluster via `Cause`; the action-specificity 'ad aliquid operandum' is agency territory — GAP-9). Route: the P16 Corollary I machinery (A27 + the GAP-21 explicit `hbridge`, reused from `prop_16c1_efficientCause`) entered through the determination-coverage bridge `hdetcover` (`∃ c, Cause c x → caditIntellectumInfinitum x`) — GAP-31, A37-candidate: the GAP-24 `hcover` pattern priced from the antecedent, so P29's stronger unconditional claim is not preempted. The demonstratio's own route runs through P25 + P16 (the determiner is positive; God is the efficient cause of its essence and existence). Second half registered as row 1p26b."
+    },
+    {
+      "id": "1p26b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_26_notSelfDetermining",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res quæ ad aliquid operandum determinata est, a Deo necessario sic fuit determinata"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A thing which is conditioned to act in a particular manner, has necessarily been thus conditioned by God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-21",
+        "GAP-31"
+      ],
+      "notes": "Audit half (the 1p15b pattern): the self-determination half of Prop. XXVI — what is not determined by God cannot determine itself. `prop_26_notSelfDetermining` (`Propositions5.lean`): `¬ Cause (god hexists) x → ¬ Cause x x`, derived from the first half by instantiating the determination witness with `x` itself (`hdet := ⟨x, hself⟩`) — the demonstratio's own reductio ('si res quæ a Deo determinata non est, se ipsam determinare posset, prima pars hujus falsa esset'). Flattening caveat: self-determination is encoded as `Cause x x` over the same thing-pair; nothing forces `Cause` irreflexive — P28's 'alia causa' otherness clause is the GAP-22 family. Registered separately for the coverage audit, not a Spinozistic corollary."
     },
     {
       "id": "1p27",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_27_noUndeterminedEffect",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Res quæ a Deo ad aliquid operandum determinata est, se ipsam indeterminatam reddere non potest"
@@ -1172,14 +1194,18 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "A thing, which has been conditioned by God to act in a particular way, cannot render itself unconditioned"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on Prop. XXVI."
+      "status": "partial",
+      "gaps": [
+        "GAP-21",
+        "GAP-25",
+        "GAP-31"
+      ],
+      "notes": "`prop_27_noUndeterminedEffect` (`Propositions5.lean`). The demonstratio is one line — 'patet ex axiomate tertio' — but the base-layer A3 is a `True` placeholder (row 1a3), so the mechanised content is the A3-second-clause side ('si nulla detur determinata causa, impossibile est ut effectus sequatur'): no effect of a determined thing escapes the divine determination — `∀ x y, Cause x y → Cause (god hexists) y`, under the same hypothesis set as P26 (`hbridge` — GAP-21; `hdetcover` — GAP-31, A37-candidate). The statement is the strongest form the hypotheses deliver: since P26's machinery makes every caused thing God-determined, the literal antecedent is absorbed — no weaker conditional with a dead antecedent is faked. NOT carried: the literal 'se ipsam indeterminatam reddere' — self-modification of one's determination status needs state/duration machinery the base layer lacks (the GAP-25 family); the necessitation reading of the A3 citation is the modal-layer substantive A3 (GAP-7). Under P18's immanence reading an effect of a determined thing is a state of it, so 'renders itself undetermined' would have to produce exactly an un-divinely-determined effect — the case ruled out."
     },
     {
       "id": "1p28",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_28_onestep",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Quodcunque singulare sive quævis res quæ finita est et determinatam habet existentiam"
@@ -1188,9 +1214,131 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "Every individual thing, or everything which is finite and has a conditioned existence"
       },
+      "status": "partial",
+      "gaps": [
+        "GAP-32"
+      ],
+      "notes": "`prop_28_onestep` (`Propositions5.lean`) — **the review §3.1-protected row**: the finite-mode causal chain. One-step form: every finite thing is caused by a finite thing — `∀ x, finitaDeterminateExistens x → ∃ y, finitaDeterminateExistens y ∧ Cause y x`, under two separate §5 hypotheses (GAP-32, the `hpersist`/`hpersistMed` pattern — a caller believing only one need not pay for the other): `hfincover` (A39-candidate — every finite thing follows from an attribute of God through some finite modification; the finite-side sibling of GAP-28's `hextcover` and GAP-24's `hcover`) and `hfinroute` (A40-candidate — the finite-side order-of-reasons→causes bridge, the demonstratio's own identification 'hæc causa sive hic modus'; the GAP-21 `hbridge` shape one level down). Antecedent vocabulary: `finitaDeterminateExistens` (row ont-finitaDeterminateExistens; Def. II's `finitumInSuoGenere` is substance-only under GAP-2 — vacuously true of every mode — so the antecedent gets its own unconstrained field, the GAP-26 family). What the register delivers on its own: the mode-classification step (row 1p28a) and the exclusion step (row 1p28b). NOT carried: the otherness clause ('ab alia causa') — `Cause` is not assumed irreflexive, GAP-22 family. Full regress: rows 1p28c (infinite-descent chain) / 1p28d (non-well-foundedness, Lean CORE `Init.WF`) — no new commitment beyond the one-step."
+    },
+    {
+      "id": "1p28a",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_28_finiteIsMode",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "præter enim substantiam et modos nil datur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "for substance and modes make up the sum total of existence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-32"
+      ],
+      "notes": "Mode-classification step of the demonstratio ('præter enim substantiam et modos nil datur (per axioma 1 et definitionibus 3 et 5) et modi (per corollarium propositionis 25) nihil sunt nisi Dei attributorum affectiones'): a finite thing is a mode — the A1 partition (P4) + P14, same proof shape as `prop_25c`, under the §5 hypothesis `hfinnotgod` (A38-candidate: finiteness excludes God — Def. VI's absolute infinity; the unconstrained `finitaDeterminateExistens` field makes the exclusion a fresh commitment — GAP-32). Audit row (the 1p19a pattern), not a Spinozistic corollary."
+    },
+    {
+      "id": "1p28b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_28_excludes",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "id quod finitum est et determinatam habet existentiam, ab absoluta natura alicujus Dei attributi produci non potuit"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "that which is finite, and has a conditioned existence, cannot be produced by the absolute nature of any attribute of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-27",
+        "GAP-29",
+        "GAP-32"
+      ],
+      "notes": "The demonstratio's exclusion step, derivable from the register on its own: a mode follows neither from an attribute's absolute nature (P21's contrapositive) nor from an attribute as modified in P22's sense (P22's contrapositive) — `¬ sequiturAbsolutaNatura x ∧ ¬ sequiturModificato x` for every mode, via P24 (`¬ involvesExistence`, GAP-29's `hD1inSe`) composed with the GAP-27 persistence hypotheses `hpersist`/`hpersistMed` (A33-candidate) — both conclude in `involvesExistence` directly, no A32 detour. This is why P28's finite side gets its own follows-from primitive (`sequiturModificationeFinita`, row ont-sequiturModificationeFinita) rather than reusing `sequiturModificato`: the P22 primitive's modification is infinite-and-eternal by intended reading — sharing it would block P28's finite modes with P21/P22's own machinery; the `sequiturModificato` field doc's 'must also serve P28's finite side, where the condition differs' caveat is resolved by *not* serving it from the same primitive. Audit row (the 1p19a pattern), not a Spinozistic corollary."
+    },
+    {
+      "id": "1p28c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_28_regress",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quodcunque singulare sive quævis res quæ finita est et determinatam habet existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every individual thing, or everything which is finite and has a conditioned existence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-32"
+      ],
+      "notes": "The infinite-descent packaging ('et sic in infinitum' — 'and so on to infinity'): `∃ f : Nat → Thing, f 0 = x ∧ ∀ n, finitaDeterminateExistens (f n) ∧ Cause (f (n+1)) (f n)` — a corollary of the one-step (row 1p28) by `Nat.rec` + `Classical.indefiniteDescription` (via `wf_descent_chain`, row 1p28e); every link is the one-step commitment applied again (the demonstratio's 'per eandem rationem'), so the regress adds **no new commitment** — the §5 pricing is exactly P28's own (GAP-32). Audit row, not a Spinozistic corollary."
+    },
+    {
+      "id": "1p28d",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_28_notWellFounded",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quodcunque singulare sive quævis res quæ finita est et determinatam habet existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every individual thing, or everything which is finite and has a conditioned existence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-32"
+      ],
+      "notes": "The non-well-foundedness form (Task 13's option (a), explored and landed in Lean CORE's `Init.WF` — no Mathlib): `¬ WellFounded (fun a b : Thing => finitaDeterminateExistens a ∧ Cause a b)` — the relation's descending chains move from a thing to its finite cause, so WellFounded would demand the causal descent terminate, which the regress (row 1p28c) denies. Mechanical finding (attempt-analysis in GAP-32): the refutation needs the *chain*, not mere predecessor-existence — Lean CORE's `Acc` is refutation-resistant (`∀ a, ∃ b, Rc b a` alone never contradicts `Acc`); the chain refutes it through `Acc`'s own induction principle (`wf_chain_refutes_acc`, row 1p28f). Hence the chain form (row 1p28c) is the load-bearing intermediate and the non-well-foundedness is proved, not asserted. Same §5 pricing as P28's own (GAP-32); no new commitment. Audit row, not a Spinozistic corollary."
+    },
+    {
+      "id": "1p28e",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.wf_descent_chain",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Infrastructure (Init.WF descent machinery): generic one-step → infinite-descent construction — a `Nat.rec` sequence with a `Classical.indefiniteDescription` successor selector (defaulted outside the class), properties by induction on `n`; axiom-set-clean (propext, Classical.choice, Quot.sound). Latin/elwes null: no direct source anchor — generic core machinery. Not a Spinozistic corollary; consumed by rows 1p28c / 1p28d."
+    },
+    {
+      "id": "1p28f",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.wf_chain_refutes_acc",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Infrastructure (Init.WF descent machinery): an infinite chain refutes `Acc` at its origin through `Acc`'s own induction principle — at the chain's origin, the induction hypothesis applied to the successor yields the negation of the chain's own existence. Note: predecessor-existence alone (`∀ a, ∃ b, Rc b a`) would NOT suffice — `Acc` is refutation-resistant without the chain (GAP-32's attempt-analysis). Latin/elwes null: no direct source anchor — generic core machinery. Not a Spinozistic corollary; consumed by row 1p28d (via `wf_notwf_of_chain`, row 1p28g)."
+    },
+    {
+      "id": "1p28g",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.wf_notwf_of_chain",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Infrastructure (Init.WF descent machinery): an infinite chain makes the relation not well-founded — `WellFounded Rc` would make the chain's origin accessible, which `wf_chain_refutes_acc` (row 1p28f) denies. Latin/elwes null: no direct source anchor — generic core machinery. Not a Spinozistic corollary; consumed by row 1p28d."
+    },
+    {
+      "id": "1p28s",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Cum quædam a Deo immediate produci debuerunt videlicet ea quæ ex absoluta ejus natura necessario sequuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "As certain things must be produced immediately by God, namely those things which necessarily follow from his absolute nature"
+      },
       "status": "deferred",
       "gaps": [],
-      "notes": "**Crucial for finite mode causation; this is what review §3.1 protects.**"
+      "notes": "Scholium of Prop. XXVIII — quoted structurally (`Propositions5.lean`), not formalised (the 1p19n pattern). Content: things produced immediately by God (what follows from his absolute nature — P21) vs mediately ('alia mediantibus his primis' — P22); God is the immediate products' 'causa absolute proxima, non vero in suo genere', and the 'causa remota' contrast is dismissed because all things in God depend on him so that without him they cannot be or be conceived (P15 + P24c). The immediate/mediate distinction is mechanised vocabulary (rows ont-ImmediateInfiniteMode / ont-MediateInfiniteMode, the GAP-17 shells); the 'causa absolute proxima' / 'in suo genere' / 'causa remota' contrasts need causal-proximity machinery the base layer lacks — the GAP-22 family. Latin/elwes: scholium anchor, no corollary idiom in the source (P28 has a scholium after the demonstratio)."
     },
     {
       "id": "1p29",
@@ -2069,6 +2217,43 @@
         "GAP-30"
       ],
       "notes": "`causeOfEssence c x` — 'c is the cause of the essence of x' (P25's essentiæ half). Third `CausalWorld` vocabulary field per GAP-30's resolution path (alongside the sequitur pair): **vocabulary, not an axiom** — no substantive constraint is committed on it (P25's essence content is §5-hypothesised). Flattening caveats (field doc, Causation.lean): (i) no essence-objects — essences are not Things in the universe, so the predicate carries the *mode-of-causation* reading over the same thing-pair (`c` causes `x`'s essence, as distinct from `c` causing `x`'s existence, `Cause c x`); deliberately NOT defined as `Cause c x` — collapsing the two readings would erase the distinction P24/P25 turn on; (ii) the efficient-cause flavour is intended reading, not type-enforced. Discharged trivially in the single model (`SingleSubstance`). Anchor: 1p25."
+    },
+    {
+      "id": "ont-finitaDeterminateExistens",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.finitaDeterminateExistens",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quodcunque singulare sive quævis res quæ finita est et determinatam habet existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Every individual thing, or everything which is finite and has a conditioned existence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-32"
+      ],
+      "notes": "`finitaDeterminateExistens x` — 'x is finite and has a determinate existence' (P28's antecedent cluster). Fourth `CausalWorld` vocabulary field: **vocabulary, not an axiom** — no substantive constraint is committed on it (P28's content is §5-hypothesised, GAP-32). Flattening caveats (field doc, Causation.lean): (i) unrelativised finiteness — Def. II's `finitumInSuoGenere` is substance-only under the GAP-2 closure (`sameNature` derived from `Attribute`), so its negation is vacuously true of every mode (GAP-26): P28's antecedent gets its own unconstrained field rather than a vacuous reading — the `hasAttribute`-relativised finiteness is the GAP-26 family's resolution path; (ii) 'determinatam habet existentiam' carries an existence-status flavour the base layer cannot express (duration is Pars II territory, the GAP-25 family). Discharged as `False` on `Unit` in the single model (`SingleSubstance` — no finite things, the single substance is God, absolutely infinite). Anchor: 1p28."
+    },
+    {
+      "id": "ont-sequiturModificationeFinita",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.sequiturModificationeFinita",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "modificatione quæ finita est et determinatam habet existentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "modified by some modification which is finite, and has a conditioned existence"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-32"
+      ],
+      "notes": "`sequiturModificationeFinita x y` — 'x follows from an attribute of God as modified by the finite modification y' (P28's 'a Deo vel aliquo ejus attributo quatenus modificatum est modificatione quæ finita est'). Fifth `CausalWorld` field — the finite-modification side of the follows-from family; **vocabulary, not an axiom** (P28's route is §5-hypothesised, GAP-32). Deliberately separate from `sequiturModificato` (that primitive is the P22 reading — its modification's necessary-and-infinite existence is intended reading, and under GAP-27's `hpersistMed` it implies `involvesExistence`, which P24 denies of every mode — row 1p28b), resolving the `sequiturModificato` field doc's 'must also serve P28's finite side, where the condition differs' caveat by *not* serving it from the same primitive. Flattening caveats (field doc, Causation.lean): the modified attribute is an implicit existential; y's finiteness is intended reading, not type-enforced — the demonstratio's 'hæc causa sive hic modus' identification is priced as the §5 route hypothesis `hfinroute` (GAP-32, A40-candidate). Discharged as `False` on `Unit` in the single model. Anchor: 1p28."
     }
   ],
   "static": {

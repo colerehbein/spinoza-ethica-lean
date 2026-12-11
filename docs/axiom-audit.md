@@ -59,6 +59,14 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_25` | Classical.choice |
 | `Ethica.Pars1.prop_25_essenceCause` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_25c` | Classical.choice |
+| `Ethica.Pars1.prop_26_determinedByGod` | Classical.choice |
+| `Ethica.Pars1.prop_26_notSelfDetermining` | Classical.choice |
+| `Ethica.Pars1.prop_27_noUndeterminedEffect` | Classical.choice |
+| `Ethica.Pars1.prop_28_excludes` | (none) |
+| `Ethica.Pars1.prop_28_finiteIsMode` | Classical.choice |
+| `Ethica.Pars1.prop_28_notWellFounded` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_28_onestep` | (none) |
+| `Ethica.Pars1.prop_28_regress` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |
 | `Ethica.Pars1.prop_2_via_def3` | (none) |
@@ -73,3 +81,6 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_7_substanceIsCausaSui` | (none) |
 | `Ethica.Pars1.prop_8_substanceIsNotFinite` | (none) |
 | `Ethica.Pars1.sameNature_symm` | (none) |
+| `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
+| `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.wf_notwf_of_chain` | (none) |

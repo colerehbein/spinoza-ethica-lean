@@ -136,6 +136,57 @@ class CausalWorld (Thing : Type u) extends EthicaWorld Thing where
       in the same sense as the existence-side is precisely the
       interpretive commitment GAP-30 prices. -/
   causeOfEssence : Thing → Thing → Prop
+  /-- `finitaDeterminateExistens x` : "x is finite and has a
+      determinate existence" — P28's antecedent cluster ("quæ finita
+      est et determinatam habet existentiam"). A fourth
+      `CausalWorld`-layer vocabulary field (alongside the sequitur
+      pair and `causeOfEssence`): **vocabulary, not an axiom** — no
+      substantive constraint is committed on it; P28's content is
+      §5-hypothesised (GAP-32).
+
+      Two flattening caveats, both belonging to existing gap
+      families:
+      (i) *finiteness-in-its-kind is unrelativised* — Def. II's
+      `finitumInSuoGenere` is substance-only under the GAP-2 closure
+      (`sameNature` derived from `Attribute`), so its negation is
+      vacuously true of every mode (GAP-26): P28's antecedent
+      therefore gets its own unconstrained field rather than a
+      vacuous reading. The `hasAttribute`-relativised finiteness
+      reading is the GAP-26 family's resolution path.
+      (ii) *determinate existence vs duration* — "determinatam habet
+      existentiam" carries an existence-status flavour the base
+      layer cannot express (duration is Pars II territory, the
+      GAP-25 family). -/
+  finitaDeterminateExistens : Thing → Prop
+  /-- `sequiturModificationeFinita x y` : "x follows from an
+      attribute of God as modified by the finite modification y" —
+      P28's "a Deo vel aliquo ejus attributo quatenus modificatum est
+      modificatione quæ finita est et determinatam habet
+      existentiam". A fifth `CausalWorld` field, the
+      *finite*-modification side of the follows-from family:
+      **vocabulary, not an axiom** (P28's route is §5-hypothesised,
+      GAP-32).
+
+      Why a separate field rather than `sequiturModificato`: that
+      primitive is the P22 reading — its modifying modification's
+      necessary-and-infinite existence is part of the intended
+      reading (see `sequiturModificato`'s field doc), and under the
+      §5 persistence hypothesis `hpersistMed` (GAP-27) it implies
+      `involvesExistence`, which P24 denies of every mode
+      (`prop_28_excludes`, `Propositions5.lean`). Sharing the
+      primitive would block P28's finite modes with P21/P22's own
+      machinery. This resolves the `sequiturModificato` field doc's
+      "must also serve P28's *finite*-modification side later, where
+      the condition differs" caveat by *not* serving it from the same
+      primitive. Two flattening caveats, same family as
+      `sequiturModificato`:
+      (i) *the modified attribute is an implicit existential*;
+      (ii) *y's finiteness is intended reading, not type-enforced* —
+      the demonstratio's own identification "hæc causa sive hic
+      modus" (the finite modification IS the finite cause-mode) is
+      priced as the §5 route hypothesis `hfinroute` in
+      `Propositions5.lean` (GAP-32, A40-candidate). -/
+  sequiturModificationeFinita : Thing → Thing → Prop
 
 variable {Thing : Type u} [CausalWorld Thing]
 open EthicaWorld CausalWorld

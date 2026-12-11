@@ -806,6 +806,20 @@ half; the base-layer theorem (`prop_15_nihilSineDeo`) carries only
 the esse half. Both the existent-scoped conceivability half and the
 strong modal reading resolve at the modal layer.
 
+**Third reading (Task 12 review fold-in, hconc)**: the conceivability
+half has a *third*, weaker mechanisation — read in the causal layer's
+intelligibility vocabulary rather than the modal conceivability
+machinery: `hconc : ∀ x, intelligibleThrough x (god hexists)`
+(everything is conceived *through* God — A4's "per … intelligi"
+cluster). This is what `prop_25_essenceCause`'s reductio consumes
+(row 1p25b, `Propositions4.lean`): ¬cause-of-essence → (A4) the
+essence not-conceived-through-God → contradiction with `hconc`. It is
+strictly weaker than the modal reading (intelligibility-through-God
+is a base-layer relation; conceivable-without is world-relative), but
+it is mechanised *now* under the §5 hypothesis pricing, so the
+reading is recoverable from row 1p25b / GAP-30 without waiting for
+the modal layer.
+
 **Status**: ⏳ open; the base-layer (demonstrated) reading is
 proved; the strong modal reading is deferred to the modal layer.
 
@@ -1083,6 +1097,12 @@ God, immediately or as modified, involves existence"), following
 the §6 promotion protocol. Until then it stays an explicit
 hypothesis.
 
+**Task 13 note**: P28's exclusion step (`prop_28_excludes`, row
+1p28b) is the first load-bearing consumer of *both* persistence
+hypotheses — they are threaded through as explicit hypotheses, not
+promoted; the caller pays per-use, and the promotion trigger
+(unconditional need) has not fired.
+
 **Demote-path note (parity with A27's precedent)**: no
 modal-translation route exists on causal-layer vocabulary — the
 modal layer translates `Cause` (A21) but has no counterpart for
@@ -1214,7 +1234,12 @@ committed axiom constrains it. Two routes are priced separately:
   (A4) the essence can be conceived without God → (P15) absurd. The
   A4-flavoured essence bridge (`hA4ess`) is uncommitted, and the
   reductio's P15 step needs the conceivability half of P15 — GAP-19
-  (the base layer mechanised only the esse half, row 1p15b).
+  (the base layer mechanised only the esse half, row 1p15b). The
+  `hconc` hypothesis prices that half in the *intelligibility*
+  vocabulary (`∀ x, intelligibleThrough x (god hexists)`) — a third
+  reading of P15's conceivability half recorded in GAP-19 (Task 12
+  review fold-in), beyond GAP-19's modal `conceivableWithout`
+  resolution path.
 
 **Resolution path**: essence-objects or a parameterised cause
 relation at a dedicated essence layer (Pars II
@@ -1235,6 +1260,149 @@ recorded, not mechanically attempted.
 **Status**: ⏳ open (§5 hypotheses; A36-candidate). Registry rows
 1p25 (partial) / 1p25b (partial) / 1p24c (partial, shared with
 GAP-29).
+
+---
+
+## GAP-31 — Determination-coverage bridge for P26/P27 (A37-candidate)
+
+**Location**: `Ethica/Pars1/Propositions5.lean`, `prop_26_determinedByGod`
+and `prop_27_noUndeterminedEffect` (explicit `hdetcover` hypothesis,
+§5 form); registry rows 1p26 / 1p26b / 1p27.
+
+**Issue**: P26's first half — whatever is determined (to act) was
+necessarily so determined by God — routes God's universal efficient
+causation (P16 Corollary I machinery: A27 + the GAP-21 `hbridge`)
+onto the determined thing. But P16c1's quantifier runs over
+`caditIntellectumInfinitum`, while "x is determined" is read in the
+`Cause` vocabulary (`∃ c, Cause c x`). Connecting the two domains
+needs the coverage bridge `hdetcover : ∀ x, (∃ c, Cause c x) →
+caditIntellectumInfinitum x` — "whatever is causally determined
+falls within the sphere of the infinite intellect". Same shape as
+GAP-24's `hcover` (`InGod hexists x → caditIntellectumInfinitum x`),
+but priced **from the antecedent**: priced from `InGod` + P15 it
+would make the coverage unconditional (P15 holds of every thing),
+collapsing P26's first half into P29's stronger claim
+("omnia ex necessitate divinæ naturæ determinata") before its own
+row is mechanised.
+
+**Reading**: the coverage leap — a thing's causal determination is
+the kind of fact the infinite intellect's sphere captures — is
+P16's own gloss read over the determination vocabulary; the
+commentary (Bennett 1984 §19 on P16; Curley's glosses) treats
+exactly this quantifier-routing as the interpretive commitment.
+
+**Resolution path**: commit the A37-candidate as a `CausalAxioms`
+field, or derive it at the modal layer (a world-relative reading of
+P16's gloss over `causeAt`). Either is a fresh Section III
+commitment — a relocation, not an elimination.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists for the determination-coverage bridge
+(the modal layer translates `Cause` via A21 but has no
+determination-coverage counterpart); a PSR candidate would
+relocate, not reduce. Attempt-analysis recorded, not mechanically
+attempted.
+
+**Status**: ⏳ open (§5 hypothesis; A37-candidate). Registry rows
+1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21).
+
+---
+
+## GAP-32 — P28's finite-mode route: coverage, identification, and the Init.WF regress machinery
+
+**Location**: `Ethica/Pars1/Propositions5.lean` — `prop_28_finiteIsMode`
+(explicit `hfinnotgod`), `prop_28_onestep` / `prop_28_regress` /
+`prop_28_notWellFounded` (explicit `hfincover` + `hfinroute`);
+registry rows 1p28 / 1p28a / 1p28b / 1p28c / 1p28d; vocabulary rows
+ont-finitaDeterminateExistens / ont-sequiturModificationeFinita.
+
+**Issue**: P28 is the finite-mode causal chain — the row the review
+§3.1 soundness fix protects (A4ₛ / A5ₛ substance-restricted so that
+mode-causation stays unconstrained; P28 is where that unconstrained
+space is priced). What the register delivers on its own:
+
+- the *mode-classification* step and the *exclusion* step are
+  derivable (rows 1p28a / 1p28b): a finite thing is a mode (P4 +
+  P14, under `hfinnotgod`), and a mode follows neither from an
+  attribute's absolute nature (P21's contrapositive) nor from an
+  attribute as modified in P22's sense (P22's contrapositive) — P24
+  (`¬ involvesExistence`, GAP-29's `hD1inSe`) composed with the
+  GAP-27 persistence hypotheses `hpersist` / `hpersistMed` (A33-candidate).
+  This is why the finite side gets its own follows-from primitive
+  (`sequiturModificationeFinita`) rather than reusing
+  `sequiturModificato` — that primitive's modification is
+  infinite-and-eternal by intended reading, and sharing it would
+  block P28's finite modes with P21/P22's own machinery;
+- the residual commitments are **three** fresh §5 hypotheses, kept
+  separate per the `hpersist`/`hpersistMed` pattern:
+  * `hfinnotgod` — finiteness excludes God (Def. VI's "absolute
+    infinity" applied to the new unconstrained
+    `finitaDeterminateExistens` field) — A38-candidate;
+  * `hfincover` — the finite-mode coverage: every finite thing
+    follows from an attribute of God through some finite
+    modification — the finite-side sibling of GAP-28's `hextcover`
+    (A34-candidate) and GAP-24's `hcover` (A31-candidate) —
+    A39-candidate;
+  * `hfinroute` — the finite-side order-of-reasons → causes bridge:
+    a finite-modification follower is *caused* by the finite
+    modification (`sequiturModificationeFinita x y → Cause y x`) —
+    the GAP-21 `hbridge` shape (A28-candidate) one level down, the
+    demonstratio's own identification "hæc causa sive hic modus" —
+    A40-candidate.
+
+**Attempt-analysis (the regress machinery, Task 13)**: the one-step
+form is the load-bearing §5 pricing; everything beyond it is
+*proved*, in Lean CORE's `Init.WF` (no Mathlib):
+
+- the *infinite-descent chain* (`prop_28_regress`,
+  `∃ f : Nat → Thing, f 0 = x ∧ ∀ n, finitaDeterminateExistens (f n)
+  ∧ Cause (f (n+1)) (f n)`) is a corollary of the one-step by
+  `Nat.rec` + `Classical.indefiniteDescription`
+  (`wf_descent_chain`, row 1p28e) — every link is the one-step
+  commitment applied again (the demonstratio's "per eandem
+  rationem"), so the regress adds **no new commitment**;
+- the *non-well-foundedness* form (`prop_28_notWellFounded`,
+  `¬ WellFounded (fun a b => finitaDeterminateExistens a ∧ Cause a b)`)
+  follows from the chain through `Acc`'s own induction principle
+  (`wf_chain_refutes_acc`, row 1p28f). Mechanical finding: the
+  chain, not mere predecessor-existence, is what refutes
+  accessibility — `∀ a, ∃ b, Rc b a` alone does NOT contradict
+  `Acc` (accessibility is inductively defined and is
+  refutation-resistant without a ¬`Acc` seed: from `h : Acc R a` and
+  `R b a` one derives `Acc R b`, never `False`). The chain refutes
+  it because the chain *is* the object over which `Acc`'s induction
+  is discharged: at the chain's origin the induction hypothesis
+  applied to the successor yields the negation of the chain's own
+  existence. Hence option (a)'s `¬ WellFounded` encoding is *proved*,
+  not asserted, with the chain form (row 1p28c) as the load-bearing
+  intermediate;
+- a counter-model is NOT required at this stage (the task prices
+  the one-step as a §5 hypothesis, and the chain/WellFounded forms
+  consume exactly the same hypotheses).
+
+**Reading**: Spinoza's own demonstratio prices the finite-side
+coverage and the causa/identification silently; Bennett 1984 §19 and
+Curley both flag the "quatenus modificatum est modificatione quæ
+finita est" step as where P28 exceeds what the stated register
+delivers. The otherness clause ("ab *alia* causa") is additionally
+flattened: `Cause` is not assumed irreflexive, so `y ≠ x` is not
+derivable (the GAP-22 family).
+
+**Resolution path**: promote `hfinnotgod` / `hfincover` / `hfinroute`
+to `CausalAxioms` fields as A38/A39/A40 following the §6 promotion
+protocol, or derive them at the modal layer / a
+`hasAttribute`-relativised finiteness layer (the GAP-26 family's
+resolution path). Either is a relocation, not an elimination.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists for the finite-side follows-from
+primitive (same verdict as GAP-27/28); a PSR candidate would
+relocate, not reduce. Attempt-analysis recorded (above), not
+mechanically attempted for the §5 hypotheses themselves.
+
+**Status**: ⏳ open (§5 hypotheses; A38/A39/A40-candidates). Registry
+rows 1p28 / 1p28a / 1p28b / 1p28c / 1p28d (partial, GAP-32;
+1p28b additionally GAP-27 + GAP-29).
 
 ---
 

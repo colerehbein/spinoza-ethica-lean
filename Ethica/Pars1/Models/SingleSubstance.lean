@@ -131,6 +131,14 @@ instance causalWorld : CausalWorld Unit where
   -- `Unit`; unconstrained (no committed axiom touches it — P25's
   -- essence content is §5-hypothesised).
   causeOfEssence _ _        := True
+  -- P28 vocabulary (finite-mode determination chain, GAP-31/32):
+  -- no finite things on `Unit` — the single substance is God,
+  -- absolutely infinite (Def. VI) — so the antecedent predicate is
+  -- empty and the binary finite-modification relation is vacuous.
+  -- Unconstrained vocabulary (no committed axiom touches either
+  -- field — P28's content is §5-hypothesised).
+  finitaDeterminateExistens _     := False
+  sequiturModificationeFinita _ _ := False
 
 /-- All causal axioms hold on `Unit`. The substance-restricted A5
     fires vacuously: `sameNature () ()` holds (witnessed by `()`
