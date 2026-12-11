@@ -1961,8 +1961,10 @@ Attempt-analysis recorded, not mechanically attempted.
 *"modus extensionis et idea illius modi una eademque est res"* (a
 mode of extension and the idea of that mode are one and the same
 thing; note the canonical "idea corporis et corpus" phrasing is NOT
-in the source files) — is strictly stronger than the order-parallelism
-and is NOT derivable from the register: kernel-witnessed by
+in the source files) — is NOT derivable from the register
+(kernel-witnessed by `pointwiseIdentityFails`; the identity reading is
+the stronger ontological reading of the scholium — interpretive, not
+kernel-checked): witnessed by
 `ParallelismBench.lean`, a two-element world satisfying the full
 register (Pars1Axioms + CausalAxioms + Pars2Axioms on the hub) AND
 both bridge hypotheses, on which the parallelism theorem applies

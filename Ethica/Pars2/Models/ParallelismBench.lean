@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica* Pars II — counter-model bench for the parallelism
-  theorem: pointwise idea-body identity is STRONGER than order
-  parallelism.
+  theorem: pointwise idea-body identity is NOT derivable from
+  order-parallelism (kernel-witnessed).
 
   The finding (kernel-checked): 2p7 as encoded (`prop_27_parallelism`,
   under the GAP-39 bridge hypotheses) does NOT deliver the scholium's
@@ -36,7 +36,10 @@
   pair) — the cheapest reading consistent with A4 once
   `intelligibleThrough` is universal. The thing-order is therefore
   degenerate here; the finding is about the identity claim, not about
-  order structure (a richer order-model is future work). The world
+  order structure (a richer order-model is future work). The attribute
+  vocabulary is likewise UNCONSTRAINED on this bench (`Extensio _ :=
+  True`, `Cogitatio _ := True` — both elements are extension AND
+  thought; no axiom is violated). The world
   also carries God's ONE idea for everything (`ideaOf i x := i =
   true`), which is exactly the individuation freedom GAP-34 prices —
   the 2p4-style uniqueness bridge is even SATISFIED on this world
@@ -227,7 +230,18 @@ theorem parallelismInstance :
     extension is `false`, its idea is `true` (God's one idea), and
     `true ≠ false`. Kernel-checked: order-parallelism does NOT deliver
     the identity "modus extensionis et idea illius modi una eademque
-    est res" — the identity is strictly stronger (GAP-34 territory). -/
+    est res" — the identity is not derivable from the register
+    (and within the register the converse direction would not be
+    delivered either: the identity collapses `ideaOf i x` to `i = x`,
+    while A4ₛ's converse is uncommitted), so neither commitment
+    strictly implies the other; the identity reading is the stronger
+    ontological reading of the scholium — interpretive, not
+    kernel-checked (GAP-34 territory).
+
+    Note (quantifier scope): the theorem quantifies over `Corpus x`
+    rather than all extension-modes — harmless in this model, where
+    `false` is the only extension mode and `Corpus false` witnesses
+    the scholium's mode-of-extension case. -/
 theorem pointwiseIdentityFails :
     ¬ ∀ (x i : Bool), Corpus x → ideaOf i x → i = x := by
   intro h

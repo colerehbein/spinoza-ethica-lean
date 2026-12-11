@@ -561,12 +561,14 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     NOT carried (disclosed): the scholium's identity claim — the mode
     of extension and the idea of that mode are ONE AND THE SAME THING
     (*"modus extensionis et idea illius modi una eademque est res sed
-    duobus modis expressa"*) — is strictly stronger than the
-    order-parallelism and is NOT delivered by this theorem:
-    kernel-witnessed by the two-element counter-model
+    duobus modis expressa"*) — is NOT delivered by this theorem and
+    NOT derivable from the register, kernel-witnessed by
+    `pointwiseIdentityFails` in the two-element counter-model
     `Ethica/Pars2/Models/ParallelismBench.lean` (the world satisfies
     the full register AND both bridge hypotheses, yet the mode of
-    extension and its idea are distinct things). The missing machinery
+    extension and its idea are distinct things); the identity reading
+    is the stronger ontological reading of the scholium —
+    interpretive, not kernel-checked. The missing machinery
     is exactly `ideaOf`'s unconstrained individuation — GAP-34's
     family (row 1a6, A6 territory). Registry row 2p7n carries the
     scholium (quoted). -/
@@ -684,11 +686,12 @@ theorem prop_27c_objectiveSequence (hexists : ∃ g : Thing, IsGod g)
   2p7 under the GAP-39 bridges; its IDENTITY half — substance
   thinking = substance extended (2p10's content, downstream), and the
   mode of extension = the idea of that mode — is the pointwise
-  identity claim, strictly stronger than order-parallelism and NOT
-  derivable from the register: kernel-witnessed by
-  `Ethica/Pars2/Models/ParallelismBench.lean` (a full-register,
-  both-bridges world where the mode of extension and its idea are
-  distinct things). The missing machinery is exactly `ideaOf`'s
+  identity claim, NOT derivable from the register — kernel-witnessed
+  by `pointwiseIdentityFails` in `Ethica/Pars2/Models/ParallelismBench.lean`
+  (a full-register, both-bridges world where the mode of extension and
+  its idea are distinct things); the identity reading is the stronger
+  ontological reading of the scholium — interpretive, not
+  kernel-checked. The missing machinery is exactly `ideaOf`'s
   individuation — GAP-34's family (row 1a6, A6 territory); the
   idea/ideatum agreement (A6) is where "una eademque est res" would
   have to be earned. The scholium's closing passage (why God is the
