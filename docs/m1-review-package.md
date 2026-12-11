@@ -16,37 +16,32 @@ traced back to them.
 Spinoza wrote the *Ethica* "more geometrico", so that his
 metaphysics could be checked the way a geometer checks a
 construction. This project executes that intention: the whole of
-Pars I (De Deo) — all thirty-six propositions, from "substance is
-prior by nature to its modes" to "whatever exists expresses God's
-power in a determinate way" — is now encoded and checked by a
-machine that cannot be rhetorically persuaded.
+Pars I — all thirty-six propositions, from "substance is prior by
+nature to its modes" to "whatever exists expresses God's power in
+a determinate way" — is encoded and checked by a machine that
+cannot be rhetorically persuaded.
 
-What the machine has verified is substantial. Spinoza's core
-arc — that there is exactly one substance, that it is God, that
-whatever exists exists in God, that God acts from the necessity
-of his own nature — is proved outright. Where Spinoza's own
-demonstrations leap, the leap is not hidden: it is written down
-as an explicit, numbered gap with a price attached, so that a
-reader can see exactly where the formalisation exceeds — or falls
-short of — what the text's stated definitions and axioms deliver.
+What the machine verified is substantial. Spinoza's core arc —
+one substance, which is God; everything that exists is in God;
+God acts from the necessity of his own nature — is proved
+outright. Where his demonstrations leap, the leap is written
+down as an explicit, numbered gap with a price attached.
 
 What the machine honestly refuses to prove is equally important.
-It will not pretend that God's existence has been demonstrated
-(unconditional): that is the one great open door of Pars I, and
-four rival reading paths of Proposition XI are laid out for your
+It will not pretend God's existence is demonstrated
+unconditionally: that is the one great open door of Pars I, with
+four rival reading paths of Proposition XI laid out for your
 decision. It will not pretend Spinoza's infinity claims are
 proved: "infinitely many things in infinitely many ways" is
 encoded in content but not in number. And it will not convert
-Spinoza's causal-talk into modern modal-talk without telling you
-so.
+his causal-talk into modal-talk without saying so.
 
-The result is not "Spinoza proved by computer". It is something
-quieter and, for a scholar, perhaps more useful: a complete,
-machined map of where Spinoza's demonstrations are airtight, where
-they are genuinely suppressed-argument, and where they are — by
-his own materials — underivable. Every one of those judgements is
-now backed by a proof, or by a counter-model the proof-checker
-itself constructs.
+The result is not "Spinoza proved by computer". It is a
+complete, machined map of where the demonstrations are airtight,
+where they are genuinely suppressed-argument, and where they
+are — by Spinoza's own materials — underivable; every judgement
+backed by a proof or a counter-model the checker itself
+constructs.
 
 ---
 
@@ -68,11 +63,10 @@ Two reading notes on the numbers.
 
 **"Partial" is not a weasel word.** A partial theorem is proved in
 exactly the form Spinoza's *demonstratio* delivers, and the
-divergence — the suppressed premise the demonstration uses
-silently — is an explicit named hypothesis in the theorem's
-statement. Anyone calling the theorem must hand over that premise
-by name; nothing is trusted implicitly. The register prices each
-such premise with a GAP number.
+divergence — the suppressed premise — is an explicit named
+hypothesis in the theorem's statement. Anyone calling it must
+hand over that premise by name; nothing is trusted implicitly,
+and the register prices each such premise with a GAP number.
 
 **Every theorem rests only on three things.** The axiom audit
 checks, theorem by theorem, that each of the 97 depends only on
@@ -80,9 +74,7 @@ Lean's three standard logical axioms (`propext`,
 `Classical.choice`, `Quot.sound` — features of any classical
 logic, not Spinozistic commitments) plus the explicit hypotheses
 already visible in its statement. No hidden metaphysics is
-kernel-trusted anywhere. The audit itself is a CI gate: it
-regenerates `docs/axiom-audit.md` on every run and fails the
-build if any theorem leans on anything unlisted.
+kernel-trusted anywhere; the audit is itself a CI gate.
 
 **The four gates** (all green at M1, all re-run automatically):
 
