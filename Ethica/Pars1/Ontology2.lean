@@ -251,6 +251,34 @@ def MediateInfiniteMode (x : Thing) : Prop :=
   Mode x ∧ sequiturModificato x
 end ont_infinite_modes
 
+/-! ## Divine power (P34) -/
+
+section ont_power
+variable {Thing : Type u} [CausalWorld Thing]
+open EthicaWorld CausalWorld
+
+/-- [ont-PotentiaDei] LA: "Dei potentia est ipsa ipsius essentia" /
+    EN: "God's power is identical with his essence"
+
+    The divine power (P34): the demonstratio's own reading — "ex
+    sola enim necessitate Dei essentiæ sequitur Deum esse causam
+    sui … et omnium rerum. Ergo potentia Dei qua ipse et omnia sunt
+    et agunt, est ipsa ipsius essentia" — the power *qua which* God
+    himself and all things are and act. Definitional packaging
+    (vocabulary, not an axiom) over the `Cause` vocabulary: God's
+    self-sustenance (`causaSui`, Def. I — A13 / P7) plus universal
+    causation (the P16 Corollary I machinery). No substantive
+    constraint is committed on the predicate itself — P34's content
+    claim is mechanised as `prop_34_potentiaEssentia`
+    (`Propositions7.lean`) under the §5 hypothesis set (GAP-21 +
+    GAP-24). The identity claim flattens: essences are not Things
+    (the GAP-30 machinery note), so "power = essence" is mechanised
+    as the derivational direction (essence → power) in this
+    packaged vocabulary. -/
+def PotentiaDei (hexists : ∃ g : Thing, IsGod g) : Prop :=
+  causaSui (god hexists) ∧ ∀ x : Thing, Cause (god hexists) x
+end ont_power
+
 /-! ## Bridges -/
 
 section ont_bridges

@@ -119,6 +119,9 @@ open EthicaWorld CausalWorld
     unconditional coverage is precisely P29's determinism-content,
     which is why P26/P27's `hdetcover` was priced *from the
     antecedent* (GAP-31) — to leave P29's stronger claim unclaimed.
+    (Fold-in, Task 14 review: promotion of the A31-candidate to a
+    `CausalAxioms` field is DEFERRED until the §6(a)–(d) protocol
+    executes — `hcover` remains an explicit §5 hypothesis here.)
 
     Hypothesis set:
     - `hcover` — the GAP-24 coverage bridge, unconditional

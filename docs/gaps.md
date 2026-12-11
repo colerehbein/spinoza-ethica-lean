@@ -991,6 +991,17 @@ an elimination.
 The hypothesis-free 'non vero transiens' half
 (`prop_18_noTransientEffect`) is proved from P15 alone (row 1p18b).
 
+**Task 14 note (fold-in)**: the A31-candidate's **promotion trigger
+has fired** — a downstream theorem (P29's determinism content, row
+1p29) needs the coverage *unconditionally*; see GAP-31's Task 14
+note and the §6 promotion protocol. GAP-31's pricing decision above
+("priced *from the antecedent* so as not to preempt P29") therefore
+cross-references a fired trigger, not a pending one: P29 now pays
+for the coverage where its own statement requires it. The promotion
+itself (a `CausalAxioms` field per §6(a)–(d)) is **deferred** —
+`hcover` remains an explicit §5 hypothesis in every theorem that
+consumes it.
+
 ---
 
 ## GAP-25 — Unchangeability of God and his attributes (P20 Corollary II)
@@ -1320,13 +1331,28 @@ determinism-content (`prop_29_allDeterminedByDivineNature`, row 1p29)
 is exactly what the *unconditional* coverage would have delivered —
 so the GAP-24 `hcover` bridge (InGod → caditIntellectumInfinitum,
 A31-candidate) is priced **unconditionally** at row 1p29, composed
-with P15 + A27 and the GAP-21 `hbridge`. This confirms the pricing
+with P15 + A27 and the GAP-21 `hbridge` — with the fold-in
+clarification that promotion of the A31-candidate to a
+`CausalAxioms` field is **deferred** until the §6(a)–(d) protocol
+executes (`hcover` remains an explicit §5 hypothesis). This confirms the pricing
 decision above: had `hdetcover` been unconditional, it would have
 preempted P29 before its own row was mechanised; instead P29 now pays
 for the coverage where its own statement requires it. The
 A31-candidate's promotion trigger has fired (a downstream theorem
 needs the coverage unconditionally) — see GAP-24 and the §6
 promotion protocol.
+
+**Post-P29 derivability note (Task 14 fold-in)**: with the GAP-24
+`hcover` priced unconditionally at row 1p29, the A37-candidate
+(`hdetcover`) is now **derivable**: under P15's monism every thing
+is in God, so the antecedent `∃ c, Cause c x` is dead — P15 + the
+unconditional `hcover` + A27 + the GAP-21 `hbridge` deliver
+`Cause (god hexists) x` for every `x` (exactly row 1p29's second
+conjunct), which subsumes `hdetcover`'s conditional content. The
+derivability is recorded, NOT executed: rows 1p26 / 1p26b / 1p27
+keep their antecedent-priced form (a follow-up may re-price them;
+doing so now would churn the §5 discipline for no mechanisation
+gain).
 
 **Status**: ⏳ open (§5 hypothesis; A37-candidate). Registry rows
 1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21).
@@ -1489,6 +1515,106 @@ the adjacent prerequisite. The GAP-16 family and row 1a6 carry the
 same territory.
 
 **Status**: ⏳ open. Registry row 1p30 (partial, GAP-16 + GAP-34).
+
+---
+
+## GAP-35 — P33's counterfactual ("could not have been produced otherwise")
+
+**Location**: `Ethica/Pars1/Propositions7.lean`, `prop_33_noSecondGod`
+(doc comment); `Ethica/Pars1/ModalForm.lean`
+`prop_33_productionAtEveryWorld`; registry rows 1p33 / mprop_33.
+
+**Issue**: P33's statement — *res nullo alio modo neque alio ordine
+a Deo produci potuerunt quam productæ sunt* — is genuinely
+counterfactual: the demonstratio reasons "si res alterius naturæ
+potuissent esse vel alio modo ad operandum determinari ut naturæ
+ordo alius esset, ergo Dei etiam natura alia posset esse quam jam
+est" and terminates in the P14c1 uniqueness reductio. The
+conditional itself ("things could have been otherwise") exceeds
+both layers: the base layer has no counterfactual connective and no
+production-order relation, and the modal layer (S5 with
+`existsAt` / `causeAt` and world-invariant classification
+predicates) has no "divine nature otherwise" object to quantify
+over — the divine nature is not world-relative at this layer, so
+"God's nature different at another world" is not even statable.
+The *order*-clause ("neque alio ordine") additionally needs a
+production-order vocabulary (the GAP-22 family's territory).
+
+**What is mechanised instead** (disclosed, not faked):
+- the demonstratio's *terminal* step — no second god: any `IsGod`
+  coincides with the named God (P14 Corollary I via the named
+  witness; `prop_33_noSecondGod`, row 1p33);
+- the *necessity* premises — rows 1p16 / 1p29 (the follows-from and
+  divine-causation machinery);
+- the S5 *fragment* — production by a world-universal cause holds
+  at every world (`prop_33_productionAtEveryWorld`, row mprop_33,
+  via A21) — so no world realizes an alternative production *by a
+  world-universal cause*.
+
+**Resolution path**: modal-layer counterfactual machinery — either
+(a) a counterfactual conditional operator over `ModalEthicaWorld`
+accessibility (with the divine nature made world-relative as an
+object, which requires re-relativising predicates the layer
+deliberately keeps world-invariant — a Della-Rocca-line cost), or
+(b) an S5 quantification over *alternative divine productions*
+(`∃ w, ∃ x, existsAt x w ∧ ¬ ∃ c, causeAt c x w` is refutable via
+A21 + a world-universal cause, but "same x, different order" needs
+a production-order relation). Either is a fresh commitment — a
+relocation, not an elimination.
+
+**Status**: ⏳ open. Registry row 1p33 (partial, GAP-35) and row
+mprop_33 (partial, GAP-35); scholia quoted-not-formalised (rows
+1p33s1 / 1p33s2).
+
+---
+
+## GAP-36 — P36's essence→effect productivity bridge (A41-candidate)
+
+**Location**: `Ethica/Pars1/Propositions7.lean`,
+`prop_36_effectFollows` (explicit `hproductivity` hypothesis, §5
+form); registry row 1p36.
+
+**Issue**: P36's demonstratio — *quicquid existit, Dei naturam
+sive essentiam certo et determinato modo exprimit (per
+corollarium propositionis 25) hoc est (per propositionem 34)
+quicquid existit, Dei potentiam quæ omnium rerum causa est, certo
+et determinato modo exprimit adeoque (per propositionem 16) ex eo
+aliquis effectus sequi debet* — needs the step from "x is a
+determinate expression of the divine nature/power" to "some effect
+follows from x". This is the general definitional-consequence
+principle (the GAP-17 crunch behind A27) applied *one level down*:
+not from the divine nature to what follows from it (A27's
+committed form), but from a thing's own determinate expression to
+what follows from *it*. The base layer cannot deliver it: the
+sequitur-family primitives run from God's nature/attributes to x,
+never from x onward, and no axiom makes every existing thing
+productive. The "expression" half itself ("certo et determinato
+modo exprimuntur", P25c's refinement) awaits the hasAttribute
+machinery — GAP-16.
+
+**Mechanised form**: `hproductivity : ∀ x, sequiturAbsolutaNatura
+x → ∃ y, Cause x y` — the follows-from fact (delivered
+unconditionally by the P29 machinery: P15 + the GAP-24 `hcover` +
+A27) upgraded to x's own effectivity, read in the `Cause`
+vocabulary ("x causes some y"). The "existit" antecedent is
+absorbed per the P27/P30 precedent (under P15's monism every thing
+is in scope), with disclosure.
+
+**Resolution path**: commit the A41-candidate as a `CausalAxioms`
+field, or derive it at the modal layer (a world-relative reading
+of "from x, effects necessarily follow" — via A21: `∀ w, ∃ y,
+causeAt x y w` from a world-universal production reading of x's
+expression). Either is a fresh Section III commitment — a
+relocation, not an elimination.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists for the productivity bridge (the
+modal layer has no "expression of" relation); a PSR candidate
+would relocate, not reduce. Attempt-analysis recorded, not
+mechanically attempted.
+
+**Status**: ⏳ open (§5 hypothesis; A41-candidate). Registry row
+1p36 (partial, GAP-36 + GAP-24).
 
 ---
 

@@ -802,6 +802,84 @@ theorem prop_20_existenceEssenceUnity (g : Thing) (_hg : IsGod g) :
 
 end modal_prop_19_20
 
+/-! ## Modal Props. XXXIII & XXXV — the production-necessitation fragment
+
+  The P33/P35 modal fragments. The counterfactual proper ("things
+  could not have been produced otherwise", P33) exceeds the modal
+  layer's vocabulary — no counterfactual connective, no
+  "divine-nature-otherwise" object (GAP-35) — but a *fragment* is
+  genuinely S5-strength: production by God is world-invariant. A21
+  makes the base layer's `Cause g x` exactly world-universal
+  causation; A3's first clause turns each world's causation into
+  existence at that world.
+
+  The theorems are stated over an arbitrary cause `g` with
+  world-universal causation `hdiv : ∀ x, Cause g x` — diamond-free
+  (no `IsGod` / `god` mention, so no double-`EthicaWorld`-instance
+  ambiguity against the base layer). The caller instantiates `g :=
+  god hexists` with `hdiv` from the base layer's P29 machinery
+  (rows 1p29 / 1p34: P15 + the GAP-24 coverage `hcover` + A27 +
+  the GAP-21 `hbridge`); for P35's antecedent-priced form the same
+  composition runs through `hcadit` alone. -/
+
+section modal_prop_33_35
+-- CausalAxioms is listed even though the proofs do not consume it:
+-- ModalCausalAxioms requires it as a separate class argument (the
+-- diamond discipline; cf. a13_demote below).
+variable {Thing : Type u} {World : Type v}
+  [ModalCausalWorld Thing World]
+  [CausalWorld Thing] [CausalAxioms Thing]
+  [ModalCausalAxioms Thing World]
+open ModalEthicaWorld ModalCausalWorld CausalWorld
+
+/-- Modal Prop. XXXIII — the production-necessitation fragment:
+    a world-universal cause causes at every world (registry row
+    mprop_33).
+
+    The S5 reading of P33's *necessity* half: production by God is
+    not a contingent fact about our world — A21 makes the base
+    layer's `Cause g x` exactly world-universal causation, so no
+    world realizes an alternative production. Proof chain: A21
+    (`ax_cause_iff_necCauseAt`) upgrades the world-uniform `Cause`
+    to `∀ w, causeAt`. No fresh commitment beyond the modal-layer
+    Section I bridges (A21; A3).
+
+    **What is NOT carried**: the counterfactual conditional ("si
+    res alterius naturæ potuissent esse …") and the *order*-clause
+    ("neque alio ordine") — no counterfactual connective and no
+    production-order relation exist at this layer (GAP-35). The
+    base-layer terminal step of the demonstratio (no second god)
+    is `prop_33_noSecondGod` (`Propositions7.lean`, row 1p33). -/
+theorem prop_33_productionAtEveryWorld
+    (g : Thing) (hdiv : ∀ x : Thing, Cause g x) (x : Thing) :
+    ∀ w : World, causeAt g x w :=
+  (ModalCausalAxioms.ax_cause_iff_necCauseAt g x).mp (hdiv x)
+
+/-- Modal Prop. XXXV — the *necessitation* fragment: everything
+    caused by a world-universal cause exists at every world
+    (registry row mprop_35).
+
+    The S5 restoration of P35's "id necessario est": the base layer
+    delivers only the flattened essential-existence reading
+    (`Eternal`, A32; `prop_35_conceivedNecessary`); here the
+    necessitation is world-universal existence. Proof chain: A21
+    upgrades the world-uniform `Cause g x` to `∀ w, causeAt g x w`;
+    A3's first clause turns each world's causation into existence
+    at that world.
+
+    The conception half ("concipimus") is antecedent-priced at the
+    caller (the P16 gloss `caditIntellectumInfinitum` composed with
+    A27 and the GAP-21 `hbridge` yields `hdiv`); the idea/ideatum
+    machinery is GAP-34. -/
+theorem prop_35_necessaryExistence
+    (g : Thing) (hdiv : ∀ x : Thing, Cause g x) (x : Thing) :
+    ∀ w : World, existsAt x w :=
+  fun w =>
+    ModalCausalAxioms.ax3_causeNecessitatesEffect g x w
+      ((ModalCausalAxioms.ax_cause_iff_necCauseAt g x).mp (hdiv x) w)
+
+end modal_prop_33_35
+
 /-! ## Deferred and future work
 
   - **A4ₛ-from-A3-substantive demote**. With
