@@ -61,6 +61,18 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   inEodemIndividuo _ _ := False
   afficitur _ _ := False
   percipitur _ := False
+  Mens _ := False
+  CorpusHumanum _ := False
+  parsCorporis _ _ := False
+  Fluidum _ := False
+  Molle _ := False
+  Durum _ := False
+  afficiturExterno _ _ := False
+  indigetAdConservandum _ _ := False
+  ExternumAd _ _ := False
+  impingit _ _ := False
+  movetPotest _ _ := False
+  disponitPotest _ _ := False
 
 /-- The hub's two parent projections share the one `EthicaWorld`:
     definitional, kernel-checked. -/

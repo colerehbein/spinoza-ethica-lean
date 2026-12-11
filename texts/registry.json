@@ -3175,6 +3175,620 @@
       "pars": 2
     },
     {
+      "id": "2p8",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_28_ideasOfSingularThings",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Ideæ rerum singularium sive modorum non existentium ita debent comprehendi in Dei infinita idea"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The ideas of particular things, or of modes, that do not exist, must be comprehended in the infinite idea of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_28_ideasOfSingularThings` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): for every particular thing x, an idea of x in God AND x in God — the two containment halves in parallel ('comprehendi in Dei infinita idea' as ∃ i, Idea i ∧ ideaOf i x ∧ InGod hexists i; 'essentiæ formales in Dei attributis continentur' as InGod hexists x, P15's coverage — the attribute-indexed containment is GAP-18(b)/GAP-16 territory, disclosed). Both halves DERIVED: the idea half consumes 2p3's idea-forming machinery (prop_23 through the hub; hideaform travels as its §5 hypothesis, GAP-38's pricing reused), the thing half is P15. The demonstratio is one line ('Hæc propositio patet ex præcedenti sed intelligitur clarius ex præcedenti scholio'). NOT carried (GAP-40): the 'non existentium' scoping — no existence predicate over Things at this layer; the scope is NOT a dead antecedent (nothing absorbs it), it is unstatable and disclosed. The ResSingularis hypothesis is kept-but-unused (textual fidelity, the prop_19/_hg precedent).",
+      "pars": 2
+    },
+    {
+      "id": "2p8c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur quod quamdiu res singulares non existunt nisi quatenus in Dei attributis comprehenduntur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence, so long as particular things do not exist, except in so far as they are comprehended in the attributes of God"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. II.8 — quoted structurally (Propositions.lean), not formalised (the 1p19n pattern). Turns on existence-in-duration ('quatenus … durare dicuntur', 'earum ideæ etiam existentiam … involvent') — D5's duration territory; no existence predicate at this layer; deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p8n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Si quis ad uberiorem hujus rei explicationem exemplum desideret"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "If anyone desires an example to throw more light on this question"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.8 — quoted structurally, not formalised. The circle-and-rectangles illustration (infinitely many equal rectangles contained in a circle, none existing except in so far as the circle exists); the illustration's own caveat ('nullum … adæquate explicet') marks it analogical; geometric containment machinery absent; deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p9",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_29_ideaExistingCausedByGod",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Idea rei singularis actu existentis Deum pro causa habet non quatenus infinitus est"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The idea of an individual thing actually existing is caused by God, not in so far as he is infinite"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_29_ideaExistingCausedByGod` (Propositions.lean, on the D10 hub): every idea — in particular the idea of an actually existing singular thing — is caused by God (Cause (god hexists) i). Mechanised half = the caused-by-God conclusion the demonstratio's first step licenses (via 2p6); the proof consumes the P29 machinery through the hub (the 2p5/2p6 pattern). **Demonstratio-route note**: the mechanised route is NOT the demonstratio's own quatenus-chain — the 'quatenus' attribution (not quatenus infinite but quatenus affected by another idea, and so on to infinity) needs attribute/idea-indexed causal attribution (GAP-18(b)) plus the idea/ideatum machinery (GAP-34); disclosed, not faked. The 'et sic in infinitum' regress needs the 1p28 chain lifted to ideas (row 2p9 territory, left open). The Idea/ideaOf/ResSingularis hypotheses are kept-but-unused (textual fidelity).",
+      "pars": 2
+    },
+    {
+      "id": "2p9c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_29c_objectCognition",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Quicquid in singulari cujuscunque ideæ objecto contingit, ejus datur in Deo cognitio"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Whatsoever takes place in the individual object of any idea, the knowledge thereof is in God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_29c_objectCognition` (Propositions.lean): for every thing x, an idea (cognition) of x in God — 'cognitio in Deo' read as the idea God has of the object (knowledge-as-idea is 2p42's territory, downstream). DERIVED: hideaform (2p3's §5 hypothesis) + the A31 field + P15, the same hub route as prop_28. **Dead-antecedent absorption (the P27/P30 precedent, disclosed)**: the 'cujuscunque ideæ objecto' scoping is dead under P15 + A31 — every thing whatsoever has its idea in God; the object-scoping travels as the kept-but-unused _hobj hypothesis. NOT carried: the 'quatenus tantum ejusdem objecti ideam habet' attribution (GAP-18(b) + GAP-34).",
+      "pars": 2
+    },
+    {
+      "id": "2p10",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_210_substanceNotEssenceOfMan",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Ad essentiam hominis non pertinet esse substantiæ sive substantia formam hominis non constituit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The being of substance does not appertain to the essence of man—in other words, substance does not constitute the actual being"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_210_substanceNotEssenceOfMan` (Propositions.lean, on the D10 hub, over Pars2Axioms): ∀ x, Homo x → ¬ Substance x — the demonstratio's own reductio delivered from the two committed fields (A13: Substance s → involvesExistence s; 2a1: Homo x → ¬ involvesExistence x; the pairing hub_substanceHomoContrast documents — this theorem is its consequence, proved from the fields directly). **Flattening (disclosed)**: 'esse substantiæ non pertinet ad essentiam hominis' is an essence-pertinence statement, but 'esse substantiæ' is not a Thing (GAP-30's machinery note) and pertinetEssentiae is a relation over thing-pairs — the mechanisable content is exactly the demonstratio's own consequence. NOT carried: the D2-biconditional route ('data ergo substantia, daretur necessario homo (per definitionem 2 hujus)') — priced at row 2d2, not mechanised. Scholia quoted-not-formalised (rows 2p10n / 2p10cn).",
+      "pars": 2
+    },
+    {
+      "id": "2p10c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_210c_homoIsModeInGod",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur essentiam hominis constitui a certis Dei attributorum modificationibus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence it follows, that the essence of man is constituted by certain modifications of the attributes of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_210c_homoIsModeInGod` (Propositions.lean, on the D10 hub): every human individual is a Mode (Def. V) and in God — both halves DERIVED: in-God is P15; the mode half is P15's disjunct elimination plus 2a1 (if the human were the substance God, A13 would give necessary existence, contradicting 2a1 — prop_210's pairing) plus A9 (the committed in/conceived-through coextension). NOT carried (disclosed): the 'constitui a certis … modificationibus' constitution phrasing — needs the D2 essence-pertinence applied to the constituent (2p11's hconstituiturIdea machinery, GAP-40); 'certis' additionally needs modification-identity machinery. Second scholium quoted-not-formalised (row 2p10cn).",
+      "pars": 2
+    },
+    {
+      "id": "2p10n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Demonstratur etiam hæc propositio ex propositione 5 partis I"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "This proposition may also be proved from I.v., in which it is shown that there cannot be two substances of the same nature"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.10 — quoted structurally, not formalised. The alternate P5 route is mechanised at its Pars I row (1p5); the scholium adds no new content; deferred (the 1p19n pattern).",
+      "pars": 2
+    },
+    {
+      "id": "2p10cn",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Omnes sane concedere debent nihil sine Deo esse neque concipi posse"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Everyone must surely admit, that nothing can be or be conceived without God."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Second scholium of Prop. II.10 — quoted structurally, not formalised. The D2-reading clarification ('I considered as belonging to the essence of a thing that, which being given, the thing is necessarily given also …', II. Def. ii.); the mechanised P15 half is row 1p15b; the essence-belonging clarification is 2d2's priced territory; deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p11",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_211_humanMindConstitutedByIdea",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Primum quod actuale mentis humanæ esse constituit, nihil aliud est quam idea rei alicujus singularis actu existentis"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The first element, which constitutes the actual being of the human mind, is the idea of some particular thing actually existing"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_211_humanMindConstitutedByIdea` (Propositions.lean, on the D10 hub): for every human mind m, an idea i of a singular thing x with pertinetEssentiae i m (D2's pertinence as 'primum quod … esse constituit'), packaged with the DERIVED in-God halves (P15). §5 hypothesis hconstituiturIdea (GAP-40): the demonstratio's leap (A2' modes of thinking → A3' idea-priority → the idea of a singular existing thing constituting the mind's being) needs the idea/ideatum machinery (GAP-34's family) plus the D2 constitution tie; the two exclusion steps ride 2p8c's duration machinery and the infinite-mode machinery (GAP-40). **Identity-vs-representation, named (GAP-40; kernel facts and interpretive readings in separate sentences)**: (i) kernel fact — the identity reading (the mind IS the idea of the body) is not derivable from the register, kernel-witnessed by pointwiseIdentityFails in Models/ParallelismBench.lean; (ii) textual fact — the phrasing 'mens humana idea corporis humani est' does NOT occur in texts/ethica2_la.txt at 2p8–2p13 (verified); the nearest identity anchors are 2p7s ('una eademque est res') and the downstream 2p21–2p23 arc; (iii) encoded reading — the constitution/representation reading the demonstratio itself supports (pertinetEssentiae i m); the identity reading is NOT encoded (GAP-40's named open reading). Pricing options (a) identity encoding, (b) constitution encoding via D2 — CHOSEN, (c) object-only encoding — recorded in the theorem doc. Scholium quoted-not-formalised (row 2p11n).",
+      "pars": 2
+    },
+    {
+      "id": "2p11c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur mentem humanam partem esse infiniti intellectus Dei"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence it follows, that the human mind is part of the infinite intellect of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_211c_mindWithinInfiniteIntellect` (Propositions.lean, on the D10 hub): every human mind falls within the infinite intellect's coverage (caditIntellectumInfinitum m) — DERIVED: P15 + the A31 coverage field, the same two-step hub route as prop_23. The 'pars infiniti intellectus' reading is flattened to the coverage predicate (A31's field is the register's only infinite-intellect machinery, GAP-24; no part-whole relation over intellects exists — disclosed). NOT carried: the adequate/inadequate perception halves (D4/GAP-34's family; quatenus attribution GAP-18(b)). Scholium quoted-not-formalised (row 2p11n).",
+      "pars": 2
+    },
+    {
+      "id": "2p11n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hic sine dubio lectores hærebunt multaque comminiscentur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Here, I doubt not, readers will come to a stand, and will call to mind many things which will cause them to hesitate"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.11 — quoted structurally, not formalised. The reader-patience note ('ut lento gradu mecum pergant nec de his judicium ferant donec omnia perlegerint') — nothing to formalise (the 1p19n pattern).",
+      "pars": 2
+    },
+    {
+      "id": "2p12",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_212_objectPerceived",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Quicquid in objecto ideæ humanam mentem constituentis contingit, id ab humana mente debet percipi"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Whatsoever comes to pass in the object of the idea, which constitutes the human mind, must be perceived by the human mind"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_212_objectPerceived` (Propositions.lean, on the D10 hub): for every human mind m, every affection f of a body c whose idea pertains to the essence of m is perceived (percipitur f), packaged with the DERIVED halves (the affection in God, P15; its idea in God, 2p3's machinery through the hub). §5 hypothesis hmindpercipit (GAP-40): the demonstratio's final step — from 'God's cognition quatenus constituting the mind' to 'the mind perceives' — is the perceiver bridge, exactly the idea/ideatum + perception-as-idea machinery GAP-34's family prices (the A4'' disclosure already named it 2p12–2p19 territory). Pricing options: (a) derive from 2p7's bridges + 2p9c (the demonstratio's own route — rejected: needs idea/ideatum agreement, absent; would be a priced bridge in hypothesis clothing); (b) the perceiver bridge as one §5 hypothesis — CHOSEN; (c) Section III axiom on CausalAxioms — rejected (A27-precedent test). The Corpus c hypothesis is kept-but-unused (textual fidelity to the conditional). Scholium quoted-not-formalised (row 2p12n).",
+      "pars": 2
+    },
+    {
+      "id": "2p12n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hæc propositio patet etiam et clarius intelligitur ex scholio propositionis 7 hujus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "This proposition is also evident, and is more clearly to be understood from II. vii., which see."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.12 — quoted structurally, not formalised. A cross-reference only ('ex scholio propositionis 7 hujus, quod vide' — row 2p7n); deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p13",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_213_mindObjectIsBody",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Objectum ideæ humanam mentem constituentis est corpus sive certus extensionis modus actu existens et nihil aliud"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The object of the idea constituting the human mind is the body, in other words a certain mode of extension which actually exists, and nothing else"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40"
+      ],
+      "notes": "`prop_213_mindObjectIsBody` (Propositions.lean, on the D10 hub): for every human mind m there is a body b — a singular thing (D7's 'determinatam habent existentiam' carries the 'actu existens' reading, the D7 flattening disclosed at its row) — in God (DERIVED, P15) such that EVERY idea pertaining to the essence of m has that body as its object (the 'nihil aliud' half as uniqueness of the constituting object). §5 hypothesis hmindobject (GAP-40, pricing GAP-34's family): both demonstratio steps exceed the register — (i) the positive half needs the idea/ideatum machinery to fix WHICH body is the mind's object (the A4' datum fixes it textually, nothing derives the tie); (ii) the 'nihil aliud' half needs the P36-route + A5' chain lifted into the idea layer. **Identity-vs-representation continued (GAP-40, named)**: kernel fact — the identity reading is not derivable (kernel-witnessed: pointwiseIdentityFails); textual fact — 2p13 states the OBJECT relation ('objectum … est corpus'), not an identity; encoded reading — the representation/constitution reading; the identity reading is NOT encoded. Corollary quoted-not-formalised (row 2p13c, Elwes omits it — Latin anchor only, the 2p1n precedent); scholium quoted-not-formalised (row 2p13n).",
+      "pars": 2
+    },
+    {
+      "id": "2p13c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur hominem mente et corpore constare et corpus humanum prout ipsum sentimus existere"
+      },
+      "elwes": null,
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. II.13 — quoted structurally, not formalised. 'Hominem mente et corpore constare' needs the composite-individuum machinery (D7's aggregate clause, deliberately unanalysed) plus the mind-body co-individuation (inEodemIndividuo over the pair); 'prout ipsum sentimus existere' is A4''s territory. Elwes OMITS this corollary (his text runs from the Prop. XIII proof to the Note) — the row carries the Latin anchor only (the 2p1n precedent).",
+      "pars": 2
+    },
+    {
+      "id": "2p13n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Ex his non tantum intelligimus mentem humanam unitam esse corpori"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "We thus comprehend, not only that the human mind is united to the body, but also the nature of the union between mind and body"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.13 — quoted structurally, not formalised. The union explanation ('Verum ipsam adæquate sive distincte intelligere nemo poterit nisi prius nostri corporis naturam adæquate cognoscat'), the animation gradation ('omnia quamvis diversis gradibus animata tamen sunt'), and the aptitude comparisons ('quo corpus aliquod reliquis aptius est ad plura simul agendum vel patiendum, eo ejus mens reliquis aptior est ad plura simul percipiendum …') — the comparisons are reality-measure territory (row 1p9 / decision D5's family), the body-nature machinery is the postulates' (GAP-41); deferred (the 1p19n pattern).",
+      "pars": 2
+    },
+    {
+      "id": "2post1",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post1_compositumExIndividuis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum componitur ex plurimis (diversæ naturæ) individuis quorum unumquodque valde compositum est"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body is composed of a number of individual parts, of diverse nature, each one of which is in itself extremely complex"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 1 — `Pars2Postulata.ax2post1_compositumExIndividuis` (`Ethica/Pars2/Postulata.lean`): there is a human body, itself a particular thing (D7), with at least two DISTINCT component individuals (parsCorporis), each itself a particular thing. Stated postulate of Pars II (POSTULATA marker after P2p13 — the text's own pointer 'Postulata vide post 13 propositionem'), NOT a Section III commitment; no auxiliary_axioms.md entry (the 2a1–2a5 status). Interpretive debt: the physical-basis commitment of the mind = idea-of-its-body reading. Flattening (GAP-41): 'plurimis' → two distinct witnesses (the 2a4 two-witness precedent); 'diversæ naturæ' → distinctness (nature-comparison over modes absent — sameNature is substance-only, GAP-2's scope); 'unumquodque valde compositum est' unencoded (no recursive composition operator).",
+      "pars": 2
+    },
+    {
+      "id": "2post2",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post2_quaedamFluidaQuaedamMolliaDura",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Individuorum ex quibus corpus humanum componitur quædam fluida, quædam mollia et quædam denique dura sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Of the individual parts composing the human body some are fluid, some soft, some hard"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 2 — `Pars2Postulata.ax2post2_quaedamFluidaQuaedamMolliaDura`: the three kinds witnessed — a fluid, a soft and a hard part of the same human body (the quædam … quædam … quædam existential structure). Stated postulate; status as 2post1. Flattening (GAP-41): the motion/rest mechanics behind fluidity/softness/hardness (Lemma 3's territory: the slowest-moving parts determine hardness) absent; the kinds travel as the Fluidum/Molle/Durum primitives.",
+      "pars": 2
+    },
+    {
+      "id": "2post3",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post3_afficiturABExternis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Individua corpus humanum componentia et consequenter ipsum humanum corpus a corporibus externis plurimis modis afficitur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The individual parts composing the human body, and consequently the human body itself, are affected in a variety of ways by external bodies"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 3 — `Pars2Postulata.ax2post3_afficiturABExternis`: a human body with a component part, affected by two DISTINCT external bodies — one at the part level (afficiturExterno p e₁), one at the body level (afficiturExterno c e₂). Stated postulate; status as 2post1. Flattening (GAP-41): 'plurimis modis' → two distinct affector witnesses (the 2a4 precedent); the 'et consequenter' parts-to-whole derivation is NOT mechanised — the body-level affection is stated alongside, not derived.",
+      "pars": 2
+    },
+    {
+      "id": "2post4",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post4_indigetMultisCorporibus",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum indiget ut conservetur plurimis aliis corporibus a quibus continuo quasi regeneratur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body stands in need for its preservation of a number of other bodies, by which it is continually, so to speak, regenerated"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 4 — `Pars2Postulata.ax2post4_indigetMultisCorporibus`: a human body needing two DISTINCT other bodies for its preservation (indigetAdConservandum). Stated postulate; status as 2post1. Flattening (GAP-41): 'plurimis aliis corporibus' → two distinct witnesses; the 'continuo quasi regeneratur' (continual regeneration) half unencoded — preservation-over-time is duration territory (D5's family).",
+      "pars": 2
+    },
+    {
+      "id": "2post5",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post5_parsFluidaImpingitInMollem",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Cum corporis humani pars fluida a corpore externo determinatur ut in aliam mollem sæpe impingat"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "When the fluid part of the human body is determined by an external body to impinge often on another soft part, it changes the surface of the latter, and, as it were, leaves the impression thereupon of the external body which impels it"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 5 — `Pars2Postulata.ax2post5_parsFluidaImpingitInMollem`: the impinging relational core — a human body with a fluid part, a soft part, an external body (ExternumAd y c), and impingit p q. Stated postulate; status as 2post1. Flattening (GAP-41): the surface-change and imprint machinery ('ejus planum mutat et veluti … vestigia imprimit' — the mechanical imagery 2p17c runs on) unencoded; 'sæpe' (often) unencoded (iteration/frequency machinery absent). This is the postulate whose physical-individuation content most exceeds the layer.",
+      "pars": 2
+    },
+    {
+      "id": "2post6",
+      "kind": "axiom",
+      "lean": "Ethica.Pars2.ax2post6_potestMovereEtDisponere",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum potest corpora externa plurimis modis movere plurimisque modis disponere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body can move external bodies, and arrange them in a variety of ways"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-41"
+      ],
+      "notes": "Post. 6 — `Pars2Postulata.ax2post6_potestMovereEtDisponere`: a human body that can move and can arrange two DISTINCT external bodies (both verbs witnessed on both; movetPotest/disponitPotest). Stated postulate; status as 2post1. Flattening (GAP-41): 'potest' → the capability reading carried by the relation names; the modal reading waits for a Pars II possibility layer (GAP-37's family); 'plurimis modis … plurimisque modis' → two distinct witnesses (the 2a4 precedent).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Mens",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Mens",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Primum quod actuale mentis humanæ esse constituit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The first element, which constitutes the actual being of the human mind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Mens` (`Ethica/Pars2/Ontology.lean`, `Pars2World` field): 'x is a (human) mind' (mens humana) — 2p11's own subject term. No definition stated in Pars II; held as a primitive with its 2p11 anchor (the Homo precedent: a text-given universal without a stated definition). Vocabulary, no constraint. Used through the human-mind arc (2p11–2p13).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-CorpusHumanum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.CorpusHumanum",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum componitur ex plurimis (diversæ naturæ) individuis"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body is composed of a number of individual parts, of diverse nature"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`CorpusHumanum` (`Pars2World` field): 'x is the human body' — the POSTULATA's own subject term ('Corpus humanum componitur …', post. 1). Held primitive: the tie to the mind's object (2p13's reading) is downstream territory (hmindobject, GAP-40), NOT type-enforced. Vocabulary, no constraint. Anchor: post. 1.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-parsCorporis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.parsCorporis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum componitur ex plurimis (diversæ naturæ) individuis"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body is composed of a number of individual parts, of diverse nature"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`parsCorporis p c` (`Pars2World` field): 'p is one of the individuals composing body c' — post. 1's 'ex plurimis individuis componitur'. Held primitive: D7's aggregate clause is deliberately unanalysed at this layer (the ResSingularis field note) and the composition relation the postulates run on is exactly that machinery — vocabulary, with the individuation commitments priced at GAP-41. Anchor: post. 1.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Fluidum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Fluidum",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "quædam fluida, quædam mollia et quædam denique dura sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "some are fluid, some soft, some hard"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Fluidum` (`Pars2World` field): 'x is a fluid (part)' — post. 2's fluida. Vocabulary, no constraint; the motion/rest mechanics behind fluidity are GAP-41's territory. Anchor: post. 2.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Molle",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Molle",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "quædam fluida, quædam mollia et quædam denique dura sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "some are fluid, some soft, some hard"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Molle` (`Pars2World` field): 'x is a soft (part)' — post. 2's mollia. Vocabulary, no constraint. Anchor: post. 2.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Durum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Durum",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "quædam fluida, quædam mollia et quædam denique dura sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "some are fluid, some soft, some hard"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Durum` (`Pars2World` field): 'x is a hard (part)' — post. 2's dura. Vocabulary, no constraint. Anchor: post. 2.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-afficiturExterno",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.afficiturExterno",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "a corporibus externis plurimis modis afficitur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "are affected in a variety of ways by external bodies"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`afficiturExterno c y` (`Pars2World` field): 'body c is affected by the external body y' — post. 3's 'a corporibus externis … afficitur'. Kept apart from A4'''s afficitur c f (whose second argument is a modification): the postulate's affector is an external body, so the relation is body-to-body. Vocabulary, no constraint. Anchor: post. 3.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-indigetAdConservandum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.indigetAdConservandum",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum indiget ut conservetur plurimis aliis corporibus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body stands in need for its preservation of a number of other bodies"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`indigetAdConservandum c y` (`Pars2World` field): 'body c needs y for its preservation' — post. 4's 'indiget ut conservetur plurimis aliis corporibus'. The 'continuo quasi regeneratur' half exceeds the layer (no preservation-over-time machinery — D5's duration territory). Vocabulary, no constraint. Anchor: post. 4.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-ExternumAd",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.ExternumAd",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "a corpore externo determinatur ut in aliam mollem sæpe impingat"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "determined by an external body to impinge often on another soft part"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ExternumAd y c` (`Pars2World` field): 'y is external to c' — post. 5's corpore externo and post. 6's corpora externa. Held relational: bare 'external' is context-relative and the text's use is always relative to the human body. Vocabulary, no constraint. Anchor: post. 5.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-impingit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.impingit",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "a corpore externo determinatur ut in aliam mollem sæpe impingat"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "determined by an external body to impinge often on another soft part"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`impingit p q` (`Pars2World` field): 'part p impinges on part q' — post. 5's 'in aliam mollem sæpe impingat'. The surface-change and imprint machinery ('ejus planum mutat et veluti … vestigia imprimit') exceeds the layer — GAP-41. Vocabulary, no constraint. Anchor: post. 5.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-movetPotest",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.movetPotest",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum potest corpora externa plurimis modis movere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body can move external bodies"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`movetPotest c y` (`Pars2World` field): 'c can move y' — post. 6's 'potest corpora externa … movere'. Flattening (disclosed): the potest is carried by the relation's name — the capability reading; the modal reading waits for a Pars II possibility layer (GAP-37's family), priced at GAP-41. Vocabulary, no constraint. Anchor: post. 6.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-disponitPotest",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.disponitPotest",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Corpus humanum potest corpora externa plurimis modis movere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The human body can move external bodies"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`disponitPotest c y` (`Pars2World` field): 'c can arrange y' — post. 6's 'plurimisque modis disponere'. Same status and disclosure as movetPotest. Vocabulary, no constraint. Anchor: post. 6.",
+      "pars": 2
+    },
+    {
       "id": "ont2-ideaOf",
       "kind": "vocabulary",
       "lean": "Ethica.Pars2.ideaOf",

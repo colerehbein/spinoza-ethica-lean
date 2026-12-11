@@ -72,6 +72,17 @@ file, which is kept unchanged as the decision record.
 
 ---
 
+---
+
+## Seed block 6 — the M2 human-mind arc and the physical postulates (D12–D13, 2026-12-11)
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| D12 | 2026-12-11 | engine-team | P2p11/P2p13's human-mind arc encoded on the **constitution/representation reading** — `pertinetEssentiae i m` (D2) at 2p11, object-uniqueness at 2p13 — NOT the identity reading; the identity reading is GAP-40's named open reading | executed | kernel fact: the identity is not derivable (pointwiseIdentityFails, kernel-witnessed); textual fact: the identity phrasing does not occur at the 2p8–2p13 markers (verified in `texts/ethica2_la.txt` — the brief's "mens humana idea corporis humani est" is absent); what the demonstratios themselves support is the constitution/object relation | `Ethica/Pars2/Propositions.lean` (2p11/2p13 theorem docs carry the three-part reading note); `docs/gaps.md` (GAP-40) |
+| D13 | 2026-12-11 | engine-team | The six POSTULATA (stated after P2p13) registered as a separate class `Pars2Postulata` over `Pars2World` (fields `ax2post1`–`ax2post6`), kind `axiom`, rows 2post1–2post6 — stated postulates, NOT Section III commitments, no `auxiliary_axioms.md` entry; every flattening priced at GAP-41 | executed | the postulates follow the 2p13 scholium's own promise (the text's pointer: "Postulata vide post 13 propositionem") and carry physical-basis vocabulary the axiom block lacks — a separate Prop class (the `Pars2Axioms` pattern) keeps the stated register honest while the motion/rest / individuation / ratios machinery is priced (GAP-41, the GAP-37 precedent); no model instantiates the class yet (disclosed) | `Ethica/Pars2/Postulata.lean`; `Ethica/Pars2/Ontology.lean` (the postulate vocabulary fields); `docs/gaps.md` (GAP-41) |
+
+---
+
 ## How to add an entry
 
 1. Take the next free `D-NNN` id (owner rulings and technical

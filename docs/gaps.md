@@ -1993,6 +1993,181 @@ cm2p7_pointwiseIdentityFails (kernel-checked).
 
 ---
 
+## GAP-40 — the human-mind arc (2p8–2p13): demonstratio leaps, the identity-vs-representation reading, and the non-existence scope
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_28_ideasOfSingularThings`, `prop_29_ideaExistingCausedByGod`,
+`prop_29c_objectCognition`, `prop_210_substanceNotEssenceOfMan`,
+`prop_210c_homoIsModeInGod`, `prop_211_humanMindConstitutedByIdea`,
+`prop_211c_mindWithinInfiniteIntellect`,
+`prop_212_objectPerceived`, `prop_213_mindObjectIsBody`; registry
+rows 2p8–2p13 (+ corollaries/scholia rows 2p8c / 2p8n / 2p9c /
+2p10n / 2p10cn / 2p11n / 2p12n / 2p13c / 2p13n). Composition rides
+the D10 hub; new vocabulary `Mens` (row ont2-Mens).
+
+**Issue**: the human-mind arc's demonstratios leap where the committed
+register has no machinery:
+
+- **2p8** — the distinguishing subject, ideas of things that DO NOT
+  EXIST (*"non existentium"*), has no existence predicate to negate:
+  all Things are; the corollary's duration-existence machinery
+  (*"earum ideæ etiam existentiam … involvent"*) is D5's territory.
+  The scope is NOT a dead antecedent (nothing absorbs it) — it is
+  unstatable and disclosed. What IS encoded is derived: both
+  containment halves (the idea half via 2p3's `hideaform` machinery
+  through the hub; the formal-essence half via P15).
+- **2p9** — the *"quatenus"* chain ("not quatenus infinite but
+  quatenus affected by another idea … and so on to infinity") needs
+  idea-indexed causal attribution (GAP-18(b)) plus the idea/ideatum
+  machinery (GAP-34); mechanised: the caused-by-God half (the P29
+  route through the hub, the 2p5/2p6 pattern). The infinite regress
+  clause additionally needs the 1p28 chain lifted to ideas.
+- **2p10** — "esse substantiæ" is not a Thing (GAP-30's machinery
+  note); the mechanisable content is exactly the demonstratio's own
+  reductio consequence, delivered from the two committed fields
+  (A13 + 2a1): `∀ x, Homo x → ¬ Substance x`. The corollary's mode
+  half is derived (P15 disjunct elimination + 2a1 + A9); the
+  constitution phrasing (*"constitui a certis … modificationibus"*)
+  is quoted.
+- **2p11 / 2p13 — the identity-vs-representation reading, named**.
+  Kernel fact and textual fact first, in separate sentences:
+  (i) KERNEL FACT: the identity reading — the human mind IS the idea
+  of its body — is not derivable from the register; kernel-witnessed
+  by `pointwiseIdentityFails` in `Models/ParallelismBench.lean` (a
+  full-register world where a thing and its idea are distinct).
+  (ii) TEXTUAL FACT: the identity phrasing does not occur in the
+  source files at 2p8–2p13 (the string *"mens humana idea corporis
+  humani est"* is absent from `texts/ethica2_la.txt` at these
+  markers — verified); 2p13 states the OBJECT relation
+  (*"objectum … est corpus … et nihil aliud"*), 2p11 the constitution
+  (*"primum quod actuale mentis humanæ esse constituit"*); the
+  nearest textual anchors of the identity claim are 2p7s'
+  *"una eademque est res"* and the downstream 2p21–2p23 idea-ideæ
+  arc. (iii) ENCODED READING: what these demonstratios support is
+  the constitution/representation reading — encoded via D2's
+  `pertinetEssentiae i m` (2p11) and the object-uniqueness clause
+  (2p13). The identity reading is NOT encoded; it is this gap's
+  named open reading, and the missing machinery is exactly the
+  `ideaOf` individuation — GAP-34's family (row 1a6, A6 territory).
+  Pricing options for 2p11's bridge (recorded in the theorem doc):
+  (a) identity encoding — rejected (not supported by the
+  demonstratio; statable only as a hypothesis with the identity read
+  into it); (b) constitution encoding via D2 — CHOSEN; (c) object-only
+  encoding — rejected (under-delivers *"esse constituit"*).
+- **2p11 (§5 hypothesis `hconstituiturIdea`)** — the demonstratio's
+  leap (A2' modes of thinking → A3' idea-priority → the idea of a
+  singular existing thing constituting the mind's being) needs the
+  idea/ideatum machinery plus the D2 constitution tie; the two
+  exclusion steps ride 2p8c's duration machinery and the
+  infinite-mode machinery.
+- **2p12 (§5 hypothesis `hmindpercipit`)** — the perceiver bridge
+  (from "God's cognition quatenus constituting the mind" to "the mind
+  perceives") is exactly the idea/ideatum + perception-as-idea
+  machinery GAP-34's family prices (the A4'' disclosure already
+  named it 2p12–2p19 territory). Options: (a) derive from 2p7's
+  bridges + 2p9c — rejected (needs the idea/ideatum agreement;
+  absent; would be a priced bridge in hypothesis clothing);
+  (b) the perceiver bridge as one §5 hypothesis — CHOSEN; (c) a
+  Section III axiom on `CausalAxioms` — rejected on the A27-precedent
+  test (not structural; would over-commit every causal world).
+- **2p13 (§5 hypothesis `hmindobject`)** — both demonstratio steps
+  exceed the register: the positive half needs the idea/ideatum
+  machinery to fix WHICH body is the mind's object; the *"nihil
+  aliud"* half needs the P36-route + A5' chain lifted into the idea
+  layer.
+
+**Resolution path**: the idea/ideatum + individuation machinery
+(GAP-34) closes 2p11's constitution pricing, 2p12's perceiver bridge
+and 2p13's object-fixing; the existence-in-duration machinery (D5's
+duration family) closes 2p8's non-existence scope; the
+attribute/idea-indexed causal attribution (GAP-18(b)) closes 2p9's
+quatenus chain. The identity reading, once GAP-34's machinery
+exists, would still need its own pricing — it is not implied by
+order-parallelism (kernel-witnessed) and not stated at these markers
+(textually verified).
+
+**Status**: ⏳ open (§5 hypotheses; GAP-40). Registry rows 2p8–2p13
+(partial, GAP-40; 2p8's idea half additionally rides GAP-38's
+`hideaform` pricing); rows 2p8c / 2p8n / 2p10n / 2p10cn / 2p11n /
+2p12n / 2p13c / 2p13n deferred (quoted, the 1p19n pattern; 2p13c
+Latin anchor only — Elwes omits the corollary).
+
+---
+
+## GAP-41 — the physical postulates' machinery (motion/rest, individuation, ratios; the POSTULATA encodings)
+
+**Location**: `Ethica/Pars2/Postulata.lean` — the `Pars2Postulata`
+class (fields `ax2post1`–`ax2post6`); registry rows 2post1–2post6;
+vocabulary rows ont2-CorpusHumanum / ont2-parsCorporis /
+ont2-Fluidum / ont2-Molle / ont2-Durum / ont2-afficiturExterno /
+ont2-indigetAdConservandum / ont2-ExternumAd / ont2-impingit /
+ont2-movetPotest / ont2-disponitPotest.
+
+**Issue**: the six POSTULATA (stated after P2p13 — the text's own
+pointer *"Postulata vide post 13 propositionem"*; registered as
+stated postulates, kind `axiom`, rows 2post1–2post6 — NOT Section III
+commitments, no `auxiliary_axioms.md` entry) are the physical-basis
+commitments of the mind = idea-of-its-body reading, and their
+encoding choices flatten the text everywhere the base layer lacks
+mechanics:
+
+- **post. 1** — *"plurimis (diversæ naturæ) individuis quorum
+  unumquodque valde compositum est"*: "very many" → two distinct
+  witnesses (the 2a4 two-witness precedent); "diverse nature" →
+  distinctness (a nature-comparison over modes is absent —
+  `sameNature` is substance-only, GAP-2's scope); "each one
+  extremely complex" → unencoded (no recursive composition
+  operator). The composition relation `parsCorporis` travels as
+  vocabulary: D7's aggregate clause is deliberately unanalysed at
+  this layer, and individuating an aggregate (what makes the parts
+  ONE body) is exactly the missing machinery — D7's own second
+  sentence is the resolution path.
+- **post. 2** — the three kinds (fluid / soft / hard) travel as
+  primitives; the motion/rest mechanics behind them (Lemma 3's
+  territory: the parts whose motion-to-rest ratio is smallest are
+  the hard ones) are absent — no motion/rest, speed/ratio
+  vocabulary exists at this layer.
+- **post. 3** — *"plurimis modis"* → two distinct affector
+  witnesses; the *"et consequenter"* parts-to-whole derivation is
+  not mechanised (the body-level affection is stated alongside the
+  part-level one, not derived).
+- **post. 4** — *"plurimis aliis corporibus"* → two distinct
+  witnesses; *"continuo quasi regeneratur"* (continual
+  regeneration) → unencoded (preservation-over-time is duration
+  territory, D5's family).
+- **post. 5** — the impinging relational core is carried
+  (`impingit`); the surface-change and imprint machinery (*"ejus
+  planum mutat et veluti … vestigia imprimit"* — the mechanical
+  imagery the downstream 2p17c corollary runs on) is unencoded;
+  *"sæpe"* (often) is unencoded (iteration/frequency machinery
+  absent). This is the postulate whose physical-individuation
+  content most exceeds the layer.
+- **post. 6** — *"potest"* (can) → the capability reading (the
+  modal reading waits for a Pars II possibility layer — GAP-37's
+  family); *"plurimis modis … plurimisque modis"* → two distinct
+  witnesses.
+
+**Resolution path**: a Pars II physical layer — motion/rest and
+speed primitives (post. 2/5/6's mechanics), a composition /
+aggregate-individuation operator (D7's aggregate clause, post. 1),
+and iteration/frequency machinery (post. 5's *sæpe*) — would close
+the field-level shortfalls; the possibility reading of post. 6's
+*potest* waits for the Pars II modal/possibility layer (GAP-37's
+family). Each is a relocation into named machinery, not an
+elimination.
+
+**Constructibility note (disclosed)**: no model instantiates
+`Pars2Postulata` yet — a satisfiability witness needs a world with
+at least three elements (post. 1's body + two distinct parts) and
+the postulate vocabulary read non-trivially; the
+`Models/ParallelismBench.lean` bench pattern is the template.
+
+**Status**: ⏳ open (stated-postulate flattening disclosures;
+GAP-41). Registry rows 2post1–2post6 (partial, GAP-41); vocabulary
+rows ont2-* as listed above.
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

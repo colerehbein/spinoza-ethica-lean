@@ -167,6 +167,18 @@ instance pars2HubB : Pars2CausalWorld Bool where
   inEodemIndividuo _ _    := False
   afficitur _ _           := True
   percipitur _            := False
+  Mens _                  := False
+  CorpusHumanum _         := False
+  parsCorporis _ _        := False
+  Fluidum _               := False
+  Molle _                 := False
+  Durum _                 := False
+  afficiturExterno _ _    := False
+  indigetAdConservandum _ _ := False
+  ExternumAd _ _          := False
+  impingit _ _            := False
+  movetPotest _ _         := False
+  disponitPotest _ _      := False
 
 /-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents; 2a4 is witnessed by the

@@ -215,6 +215,94 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       territory (and GAP-34's family). -/
   percipitur : Thing → Prop
 
+  /-- `Mens x` : "x is a (human) mind" (*mens humana*) — 2p11's own
+      subject term (*"Primum quod actuale mentis humanæ esse
+      constituit"*). No definition is stated in Pars II; the term
+      enters through 2p11 and is used through the human-mind arc
+      (2p11–2p13, the 2p11c corollary's *pars infiniti intellectus*).
+      Held as a primitive with its 2p11 anchor (the `Homo` precedent:
+      a text-given universal without a stated definition). Registry
+      row ont2-Mens. -/
+  Mens : Thing → Prop
+
+  /-- `CorpusHumanum x` : "x is the human body" — the POSTULATA's own
+      subject term (*"Corpus humanum componitur …"*, post. 1). Held
+      as a primitive: the tie "the body whose idea constitutes a
+      human mind" (2p13's object reading) is downstream territory
+      (the hmindobject pricing, GAP-40) and is NOT type-enforced
+      here — no constraint is committed. Registry row
+      ont2-CorpusHumanum. -/
+  CorpusHumanum : Thing → Prop
+
+  /-- `parsCorporis p c` : "p is one of the individuals composing
+      body c" — post. 1's *"ex plurimis (diversæ naturæ) individuis
+      componitur"*. Held as a primitive: D7's aggregate clause (several
+      individuals concurring in one action count as one particular
+      thing) is deliberately unanalysed at this layer (the ResSingularis
+      field note), and the composition relation the postulates run on
+      is exactly that machinery — so it travels as vocabulary, with
+      the individuation commitments priced at GAP-41. Registry row
+      ont2-parsCorporis. -/
+  parsCorporis : Thing → Thing → Prop
+
+  /-- `Fluidum x` : "x is a fluid (part)" — post. 2's *fluida*.
+      Vocabulary, no constraint; the motion/rest mechanics behind
+      fluidity are GAP-41's territory. Registry row ont2-Fluidum. -/
+  Fluidum : Thing → Prop
+
+  /-- `Molle x` : "x is a soft (part)" — post. 2's *mollia*.
+      Vocabulary, no constraint. Registry row ont2-Molle. -/
+  Molle : Thing → Prop
+
+  /-- `Durum x` : "x is a hard (part)" — post. 2's *dura*.
+      Vocabulary, no constraint. Registry row ont2-Durum. -/
+  Durum : Thing → Prop
+
+  /-- `afficiturExterno c y` : "body c is affected by the external
+      body y" — post. 3's *"a corporibus externis plurimis modis
+      afficitur"*. Kept apart from A4'''s `afficitur c f` (whose
+      second argument is a *modification*): the postulate's
+      affector is an external body, so the relation is body-to-body.
+      Vocabulary, no constraint. Registry row ont2-afficiturExterno. -/
+  afficiturExterno : Thing → Thing → Prop
+
+  /-- `indigetAdConservandum c y` : "body c needs y for its
+      preservation" — post. 4's *"indiget ut conservetur plurimis
+      aliis corporibus"*. Vocabulary, no constraint; the
+      *"continuo quasi regeneratur"* (continual regeneration) half
+      exceeds the layer (no preservation-over-time machinery —
+      duration territory, D5's family). Registry row
+      ont2-indigetAdConservandum. -/
+  indigetAdConservandum : Thing → Thing → Prop
+
+  /-- `ExternumAd y c` : "y is external to c" — post. 5's *corpore
+      externo* and post. 6's *corpora externa*. Held relational (y
+      external *to c*): bare "external" is context-relative and the
+      text's use is always relative to the human body. Vocabulary,
+      no constraint. Registry row ont2-ExternumAd. -/
+  ExternumAd : Thing → Thing → Prop
+
+  /-- `impingit p q` : "part p impinges on part q" — post. 5's *"in
+      aliam mollem sæpe impingat"*. Vocabulary, no constraint; the
+      surface-change and imprint machinery (*"ejus planum mutat et
+      veluti … vestigia imprimit"*) exceeds the layer — priced at
+      GAP-41. Registry row ont2-impingit. -/
+  impingit : Thing → Thing → Prop
+
+  /-- `movetPotest c y` : "c can move y" — post. 6's *"potest corpora
+      externa … movere"*. Vocabulary, no constraint. Flattening
+      (disclosed): the *potest* is carried by the relation's own
+      name — the capability reading; the modal reading of the
+      possibility claim waits for a Pars II possibility layer
+      (GAP-37's family) and is priced at GAP-41. Registry row
+      ont2-movetPotest. -/
+  movetPotest : Thing → Thing → Prop
+
+  /-- `disponitPotest c y` : "c can arrange y" — post. 6's
+      *"plurimisque modis disponere"*. Same status and disclosure as
+      `movetPotest`. Registry row ont2-disponitPotest. -/
+  disponitPotest : Thing → Thing → Prop
+
 open Pars2World
 
 variable {Thing : Type u} [Pars2World Thing]

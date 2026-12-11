@@ -27,6 +27,7 @@ import Ethica.Pars1.Models.Counterexamples
 import Ethica.Pars2.Ontology
 import Ethica.Pars2.Composition
 import Ethica.Pars2.Propositions
+import Ethica.Pars2.Postulata
 import Ethica.Pars2.Models.HubUnit
 import Ethica.Pars2.Models.ParallelismBench
 

@@ -108,6 +108,12 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | Classical.choice |
 | `Ethica.Pars2.Models.ParallelismBench.pointwiseIdentityFails` | (none) |
 | `Ethica.Pars2.hub_substanceHomoContrast` | Classical.choice |
+| `Ethica.Pars2.prop_210_substanceNotEssenceOfMan` | Classical.choice |
+| `Ethica.Pars2.prop_210c_homoIsModeInGod` | Classical.choice |
+| `Ethica.Pars2.prop_211_humanMindConstitutedByIdea` | Classical.choice |
+| `Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect` | Classical.choice |
+| `Ethica.Pars2.prop_212_objectPerceived` | Classical.choice |
+| `Ethica.Pars2.prop_213_mindObjectIsBody` | Classical.choice |
 | `Ethica.Pars2.prop_21_thoughtAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | Classical.choice |
@@ -116,3 +122,6 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_26_modesCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_27_parallelism` | Classical.choice |
 | `Ethica.Pars2.prop_27c_objectiveSequence` | Classical.choice |
+| `Ethica.Pars2.prop_28_ideasOfSingularThings` | Classical.choice |
+| `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | Classical.choice |
+| `Ethica.Pars2.prop_29c_objectCognition` | Classical.choice |

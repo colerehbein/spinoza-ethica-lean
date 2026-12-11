@@ -701,4 +701,652 @@ theorem prop_27c_objectiveSequence (hexists : ∃ g : Thing, IsGod g)
 
 end prop_27
 
+/-! ### Propositio II.8 -/
+
+section prop_28
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.8** — the ideas of particular things, or of modes, that
+    do not exist must be comprehended in God's infinite idea in the
+    same way as their formal essences are contained in God's
+    attributes (registry row 2p8).
+
+    LA: *Ideæ rerum singularium sive modorum non existentium ita
+    debent comprehendi in Dei infinita idea ac rerum singularium sive
+    modorum essentiæ formales in Dei attributis continentur.*
+    EN (Elwes): "The ideas of particular things, or of modes, that do
+    not exist, must be comprehended in the infinite idea of God, in
+    the same way as the formal essences of particular things or modes
+    are contained in the attributes of God."
+
+    Demonstratio (quoted): *Hæc propositio patet ex præcedenti sed
+    intelligitur clarius ex præcedenti scholio.* — the demonstratio
+    is one line: the proposition "is evident from the preceding"
+    (2p7) and "understood more clearly from the preceding note" (2p7n).
+
+    Mechanisation: for every particular thing `x`, an idea of `x` in
+    God AND `x` in God — the two containment halves read in parallel:
+    "comprehendi in Dei infinita idea" (the idea-side) as `∃ i, Idea i
+    ∧ ideaOf i x ∧ InGod hexists i`, and "essentiæ formales in Dei
+    attributis continentur" (the thing-side) as `InGod hexists x`
+    (P15's *omne in Deo* machinery — the "contained in God's
+    attributes" reading flattened to the `InGod` coverage; the
+    attribute-indexed containment is GAP-18(b)/GAP-16 territory,
+    disclosed). The idea half is DERIVED, not priced: it consumes
+    2p3's idea-forming machinery (`prop_23_ideasOfFollowers` through
+    the D10 hub — P15 + the A31 field) with `hideaform` travelling as
+    its §5 hypothesis (GAP-38's pricing, reused).
+
+    NOT carried (disclosed, GAP-40): the proposition's distinguishing
+    subject — ideas of things that DO NOT EXIST (*"non existentium"*)
+    — has no existence predicate to negate at this layer (all Things
+    are; the non-existence scoping and its duration machinery are
+    2p8c's territory, quoted below); the corollary's duration
+    qualifier ("earum ideæ etiam existentiam … involvent") is quoted,
+    not formalised. The non-existence scoping is NOT a dead
+    antecedent (nothing absorbs it) — it is a scope the layer cannot
+    express, disclosed per the honest-labelling rule.
+
+    The `ResSingularis x` hypothesis is kept for textual fidelity to
+    the statement's subject ("rerum singularium sive modorum") though
+    the derivation holds of every thing — the kept-but-unused
+    hypothesis precedent (`prop_19`'s `_hg`, 2p7c's `_hx`). -/
+theorem prop_28_ideasOfSingularThings (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (x : Thing) (_hx : ResSingularis x) :
+    ∃ i : Thing, Idea i ∧ ideaOf i x ∧ InGod hexists i ∧ InGod hexists x := by
+  obtain ⟨i, hIdea, hof, hInG⟩ := prop_23_ideasOfFollowers hexists hideaform x
+  exact ⟨i, hIdea, hof, hInG, prop_15_omneInDeo hexists x⟩
+
+/-! ## Propositio II.8, Corollarium & Scholium — quoted, not formalised
+
+  Corollary (row 2p8c, deferred). LA (opening): *Hinc sequitur quod
+  quamdiu res singulares non existunt nisi quatenus in Dei attributis
+  comprehenduntur, earum esse objectivum sive ideæ non existunt nisi
+  quatenus infinita Dei idea existit …* EN (Elwes): "Hence, so long as
+  particular things do not exist, except in so far as they are
+  comprehended in the attributes of God, their representations in
+  thought or ideas do not exist, except in so far as the infinite idea
+  of God exists; and when particular things are said to exist … their
+  ideas will also involve existence, through which they are said to
+  continue." The corollary turns on existence-in-duration ("quatenus
+  … durare dicuntur") — D5's duration territory, no existence
+  predicate at this layer; deferred.
+
+  Scholium (row 2p8n, deferred). LA (opening): *Si quis ad uberiorem
+  hujus rei explicationem exemplum desideret, nullum sane dare potero
+  quod rem de qua hic loquor, utpote unicam adæquate explicet …*
+  EN (Elwes): "If anyone desires an example to throw more light on
+  this question, I shall, I fear, not be able to give him any, which
+  adequately explains the thing of which I here speak, inasmuch as it
+  is unique; …" — the circle-and-rectangles illustration (infinitely
+  many equal rectangles contained in a circle, none existing except in
+  so far as the circle exists). The illustration's own caveat ("nullum
+  … adæquate explicet") marks it as analogical; the rectangle-in-circle
+  structure needs geometric containment machinery the layer lacks;
+  deferred (the 1p19n pattern). -/
+
+end prop_28
+
+/-! ### Propositio II.9 -/
+
+section prop_29
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.9** — the idea of an individual thing actually existing
+    is caused by God, not quatenus infinite, but quatenus affected by
+    another idea of a thing actually existing, of which he is the
+    cause quatenus affected by a third, and so on to infinity
+    (registry row 2p9).
+
+    LA: *Idea rei singularis actu existentis Deum pro causa habet non
+    quatenus infinitus est sed quatenus alia rei singularis actu
+    existentis idea affectus consideratur cujus etiam Deus est causa
+    quatenus alia tertia affectus est et sic in infinitum.*
+    EN (Elwes): "The idea of an individual thing actually existing is
+    caused by God, not in so far as he is infinite, but in so far as
+    he is considered as affected by another idea of a thing actually
+    existing, of which he is the cause, in so far as he is affected by
+    a third idea, and so on to infinity."
+
+    Demonstratio (quoted, opening): *Idea rei singularis actu
+    existentis modus singularis cogitandi est et a reliquis distinctus
+    (per corollarium et scholium propositionis 8 hujus) adeoque (per
+    propositionem 6 hujus) Deum quatenus est tantum res cogitans, pro
+    causa habet.* — the mechanised half is exactly the caused-by-God
+    conclusion the demonstratio's first step licenses (via 2p6's
+    caused half): `Cause (god hexists) i`.
+
+    Mechanisation: every idea — in particular the idea of an actually
+    existing singular thing — is caused by God. The proof consumes the
+    P29 machinery through the D10 hub (the 2p5/2p6 pattern: the
+    caused-by-God route is P15 + the A31 field + A27 + the GAP-21
+    `hbridge`, all visible in `prop_29_allDeterminedByDivineNature`'s
+    body).
+
+    **Demonstratio-route note**: the mechanised route is NOT the
+    demonstratio's own quatenus-chain. The "quatenus" attribution —
+    caused not quatenus infinite but quatenus affected by another idea,
+    and so on to infinity — needs attribute-indexed/idea-indexed
+    causal attribution (GAP-18's resolution path (b)) plus the idea /
+    ideatum machinery (GAP-34); it is disclosed, not faked (the
+    2p5/2p6 honest-labelling precedent). The infinite regress clause
+    ("et sic in infinitum") additionally needs the 1p28 finite-mode
+    chain lifted to ideas — row 2p9's own route territory, left open.
+
+    The `Idea i`, `ideaOf i x` and `ResSingularis x` hypotheses are
+    kept for textual fidelity to the statement's subject ("Idea rei
+    singularis actu existentis") though the derivation holds of every
+    thing (the kept-but-unused-hypothesis precedent). -/
+theorem prop_29_ideaExistingCausedByGod (hexists : ∃ g : Thing, IsGod g)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (i x : Thing) (_hi : Idea i) (_hof : ideaOf i x)
+    (_hx : ResSingularis x) : Cause (god hexists) i :=
+  (prop_29_allDeterminedByDivineNature hexists hbridge i).2
+
+/-- **Prop. II.9, Corollary** — whatsoever takes place in the object of
+    any idea, the knowledge thereof is in God, in so far only as he
+    has the idea of the object (registry row 2p9c).
+
+    LA: *Quicquid in singulari cujuscunque ideæ objecto contingit, ejus
+    datur in Deo cognitio quatenus tantum ejusdem objecti ideam habet.*
+    EN (Elwes): "Whatsoever takes place in the individual object of any
+    idea, the knowledge thereof is in God, in so far only as he has the
+    idea of the object."
+
+    Mechanisation (the in-God cognition half): for every thing `x`,
+    there is in God an idea whose object is `x` — "cognitio in Deo"
+    read as the idea God has of the object (D3's concept/idea
+    vocabulary; the knowledge-as-idea identification is 2p42's
+    territory, downstream). Derived, not priced: `hideaform` (2p3's
+    §5 hypothesis) + the A31 field + P15 — the same hub-consumed route
+    as prop_28.
+
+    **Dead-antecedent absorption (disclosed, the P27/P30 precedent)**:
+    the corollary scopes to "cujuscunque ideæ objecto" (the object of
+    any idea) and its demonstratio runs through 2p9's quatenus chain;
+    under P15 + the A31 field the scope is dead — every thing
+    whatsoever has its idea in God. The theorem states the strongest
+    licensed form unconditionally, with the corollary's own
+    object-scoping carried as the kept-but-unused `_hobj` hypothesis
+    (textual fidelity).
+
+    NOT carried (disclosed): the "quatenus tantum ejusdem objecti
+    ideam habet" attribution — God's cognition scoped to HIS HAVING
+    the idea of THAT object — needs the quatenus attribution machinery
+    (GAP-18(b) family + GAP-34), same pricing as 2p9's. -/
+theorem prop_29c_objectCognition (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (x : Thing) (_hobj : ∃ i : Thing, Idea i ∧ ideaOf i x) :
+    ∃ k : Thing, Idea k ∧ ideaOf k x ∧ InGod hexists k :=
+  prop_23_ideasOfFollowers hexists hideaform x
+
+end prop_29
+
+/-! ### Propositio II.10 -/
+
+section prop_210
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Axioms Thing]
+
+/-- **Prop. II.10** — the being of substance does not appertain to the
+    essence of man; substance does not constitute the form of man
+    (registry row 2p10).
+
+    LA: *Ad essentiam hominis non pertinet esse substantiæ sive
+    substantia formam hominis non constituit.*
+    EN (Elwes): "The being of substance does not appertain to the
+    essence of man—in other words, substance does not constitute the
+    actual being of man."
+
+    Demonstratio (quoted): *Esse enim substantiæ involvit necessariam
+    existentiam (per propositionem 7 partis I). Si igitur ad hominis
+    essentiam pertineret esse substantiæ, data ergo substantia, daretur
+    necessario homo (per definitionem 2 hujus) et consequenter homo
+    necessario existeret, quod (per axioma 1 hujus) est absurdum.
+    Ergo etc.* — the demonstratio's own route IS the contradiction
+    chain mechanised here: substance-being involves necessary
+    existence (P7 = A13's committed field); if it pertained to man's
+    essence, man would exist necessarily — absurd by A1' (2a1, the
+    committed field).
+
+    Mechanisation: `∀ x, Homo x → ¬ Substance x` — the demonstratio's
+    reductio delivered as the contrapositive pairing of the two
+    committed fields (2a1 and A13; the same pairing
+    `hub_substanceHomoContrast` documents — this theorem is that
+    hub-bridge's consequence, proved here from the fields directly).
+
+    **Flattening (disclosed)**: "esse substantiæ non pertinet ad
+    essentiam hominis" is an essence-pertinence statement — but
+    "esse substantiæ" (being-of-substance) is not a Thing, and
+    `pertinetEssentiae` (D2) is a mode-of-constitution relation over
+    thing-pairs (GAP-30's machinery note: essences are not Things).
+    The mechanisable content is exactly the demonstratio's own
+    consequence — no human is a substance — which the demonstratio
+    itself derives; the essence-phrasing is quoted, not encoded.
+
+    NOT carried (disclosed): the D2-biconditional route the
+    demonstratio sketches ("data ergo substantia, daretur necessario
+    homo (per definitionem 2 hujus)") — the given/removal clauses of
+    D2 are priced at row 2d2 and not mechanised; the corollary
+    ("essentiam hominis constitui a certis Dei attributorum
+    modificationibus", row 2p10c below) carries the mechanisable
+    consequence half. -/
+theorem prop_210_substanceNotEssenceOfMan (x : Thing) (hx : Homo x) :
+    ¬ Substance x :=
+  fun hsub => Pars2Axioms.ax21_hominisEssentiaNonInvolvitExistentiam x hx
+    (Pars1Axioms.ax_substance_involves_existence x hsub)
+
+/-- **Prop. II.10, Corollary** — the essence of man is constituted by
+    certain modifications of the attributes of God (registry row
+    2p10c).
+
+    LA: *Hinc sequitur essentiam hominis constitui a certis Dei
+    attributorum modificationibus.*
+    EN (Elwes): "Hence it follows, that the essence of man is
+    constituted by certain modifications of the attributes of God."
+
+    Demonstratio (quoted): *Nam esse substantiæ (per propositionem
+    præcedentem) ad essentiam hominis non pertinet. Est ergo (per
+    propositionem 15 partis I) aliquid quod in Deo est et quod sine
+    Deo nec esse nec concipi potest sive (per corollarium
+    propositionis 25 partis I) affectio sive modus qui Dei naturam
+    certo et determinato modo exprimit.*
+
+    Mechanisation: every human individual is a Mode (Def. V) and in
+    God — both halves DERIVED: in-God is P15; the mode half is
+    P15's disjunct elimination plus 2a1: if the human were the
+    substance God himself, A13 would give him necessary existence,
+    contradicting 2a1 (prop_210's own pairing), so he is *in alio*,
+    and A9 (the committed in/conceived-through coextension) yields
+    the conceived-through-another half of `Mode`.
+
+    NOT carried (disclosed): the "constitui a certis … modificationibus"
+    constitution phrasing — the essence-constituting modification
+    being (textually) the man's own modes — needs the D2
+    essence-pertinence applied to the constituent (the hconstituiturIdea
+    machinery of 2p11, GAP-40); "certis" (certain/specific
+    modifications) additionally needs the modification-identity
+    machinery. Quoted, not encoded. -/
+theorem prop_210c_homoIsModeInGod (hexists : ∃ g : Thing, IsGod g)
+    (x : Thing) (hx : Homo x) : Mode x ∧ InGod hexists x := by
+  have hinG : InGod hexists x := prop_15_omneInDeo hexists x
+  rcases hinG with hother | heq
+  · exact ⟨⟨hother,
+      (Pars1Axioms.ax_inAnother_iff_conceivedThroughAnother x).mp hother⟩,
+      Or.inl hother⟩
+  · exact absurd
+      (Pars1Axioms.ax_substance_involves_existence x
+        (heq ▸ (god_isGod hexists).1))
+      (Pars2Axioms.ax21_hominisEssentiaNonInvolvitExistentiam x hx)
+
+/-! ## Propositio II.10, Scholia — quoted, not formalised
+
+  Scholium (row 2p10n, deferred). LA (opening): *Demonstratur etiam
+  hæc propositio ex propositione 5 partis I nempe quod duæ ejusdem
+  naturæ substantiæ non dentur …* EN (Elwes): "This proposition may
+  also be proved from I.v., in which it is shown that there cannot be
+  two substances of the same nature; for as there may be many men, the
+  being of substance is not that which constitutes the actual being of
+  man." — the alternate route (P5) is mechanised at its Pars I row;
+  the scholium adds no new content; deferred.
+
+  Second scholium (row 2p10cn, deferred). LA (opening): *Omnes sane
+  concedere debent nihil sine Deo esse neque concipi posse …* EN
+  (Elwes): "Everyone must surely admit, that nothing can be or be
+  conceived without God. …" — the D2-reading clarification ("I said
+  that I considered as belonging to the essence of a thing that,
+  which being given, the thing is necessarily given also …", II.
+  Def. ii.); the mechanised P15 half is row 1p15b; the
+  essence-belonging clarification is 2d2's priced territory;
+  deferred. -/
+
+end prop_210
+
+/-! ### Propositio II.11 — the human-mind arc opens -/
+
+section prop_211
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.11** — the first that constitutes the actual being of
+    the human mind is the idea of a singular thing actually existing
+    (registry row 2p11).
+
+    LA: *Primum quod actuale mentis humanæ esse constituit, nihil
+    aliud est quam idea rei alicujus singularis actu existentis.*
+    EN (Elwes): "The first element, which constitutes the actual being
+    of the human mind, is the idea of some particular thing actually
+    existing."
+
+    Demonstratio (quoted, opening): *Essentia hominis (per corollarium
+    præcedentis propositionis) a certis Dei attributorum modis
+    constituitur nempe (per axioma 2 hujus) a modis cogitandi quorum
+    omnium (per axioma 3 hujus) idea natura prior est et ea data
+    reliqui modi (quibus scilicet idea natura prior est) in eodem
+    debent esse individuo (per axioma 3 hujus). Atque adeo idea primum
+    est quod humanæ mentis esse constituit.* — then the two
+    exclusions: not the idea of a non-existent thing (2p8c: the idea
+    itself could not be said to exist), not of an infinite thing
+    (P21/P22 of Pars I would make it necessarily always exist —
+    absurd by A1').
+
+    Mechanisation: for every human mind `m` there is an idea `i` of a
+    singular thing `x` such that `i` pertains to the essence of `m`
+    (D2's pertinence — "primum quod … esse constituit" as the
+    constitution relation), with the in-God halves derived (P15).
+
+    §5 hypothesis `hconstituiturIdea` (GAP-40): the demonstratio's
+    leap — from "the essence of man is constituted by modes of
+    thinking (A2'), of which the idea is prior in nature (A3')" to
+    "the human mind's actual being is constituted BY an idea whose
+    object is a singular thing" — needs the idea/ideatum machinery
+    (GAP-34's family: the idea's object-directedness and the
+    idea-priority step) plus the D2 constitution tie the register
+    cannot derive (`pertinetEssentiae` is unconstrained vocabulary).
+    The two exclusion steps ride 2p8c's duration machinery and the
+    infinite-mode machinery respectively — also GAP-40's family.
+
+    **The identity-vs-representation question, named (GAP-40)** —
+    interpretive readings and kernel facts in separate sentences:
+    (i) KERNEL FACT: the identity reading — the human mind IS the
+    idea of the body — is not derivable from the register;
+    kernel-witnessed by `pointwiseIdentityFails`
+    (`Models/ParallelismBench.lean`: a full-register world where a
+    thing and its idea are distinct).
+    (ii) TEXTUAL FACT: the identity phrasing is NOT carried by the
+    source files at 2p8–2p13 (verified: the string *"mens humana idea
+    corporis humani est"* does not occur in `texts/ethica2_la.txt` at
+    these markers; the nearest textual anchors of the identity claim
+    are 2p7s' *"una eademque est res"* and the downstream 2p21–2p23
+    idea-ideæ arc).
+    (iii) ENCODED READING: what the demonstratio itself supports is
+    the constitution/representation reading — the mind's actual being
+    is constituted BY an idea of a singular existing thing, encoded
+    via `pertinetEssentiae i m` (D2). This is the reading mechanised
+    here; the identity reading is NOT encoded and travels as GAP-40's
+    named open reading, awaiting the ideaOf-individuation machinery
+    (GAP-34's family) that would be needed to state it as more than a
+    hypothesis.
+
+    Pricing options considered for the bridge (recorded per the
+    pricing discipline):
+    (a) *Identity encoding* (`∃ i x, m = i ∧ ideaOf i x ∧
+        ResSingularis x`) — rejected: not supported by the
+        demonstratio (the text concludes constitution, not identity)
+        and not statable as anything but a priced hypothesis with
+        the identity read into it.
+    (b) *Constitution encoding via D2* (`pertinetEssentiae i m`) —
+        CHOSEN: the demonstratio's own vocabulary ("esse constituit",
+        2p10c's "constitui").
+    (c) *Object-only encoding* (`ideaOf i x` without the pertinence
+        tie) — rejected: under-delivers "primum quod … esse
+        constituit" (the constitution half is the proposition's
+        content, not the mere object-directedness).
+
+    NOT carried (disclosed): "actu existentis" is carried by
+    `ResSingularis` via D7's own "determinatam habent existentiam"
+    clause (the D7 flattening disclosed at its row); the "nihil aliud
+    est quam" strength is carried by the constitution tie, not by an
+    identity. Scholium (row 2p11n) deferred: *"Hic sine dubio
+    lectores hærebunt multaque comminiscentur …"* (Elwes: "Here, I
+    doubt not, readers will come to a stand …") — the reader-patience
+    note, nothing to formalise. -/
+theorem prop_211_humanMindConstitutedByIdea (hexists : ∃ g : Thing, IsGod g)
+    (hconstituiturIdea : ∀ m : Thing, Mens m →
+      ∃ i x : Thing, Idea i ∧ ideaOf i x ∧ ResSingularis x ∧
+        pertinetEssentiae i m)
+    (m : Thing) (hm : Mens m) :
+    InGod hexists m ∧
+    ∃ i x : Thing, Idea i ∧ ideaOf i x ∧ ResSingularis x ∧
+      pertinetEssentiae i m ∧ InGod hexists i ∧ InGod hexists x := by
+  obtain ⟨i, x, hIdea, hof, hres, hper⟩ := hconstituiturIdea m hm
+  exact ⟨prop_15_omneInDeo hexists m,
+    ⟨i, x, hIdea, hof, hres, hper,
+      prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists x⟩⟩
+
+/-- **Prop. II.11, Corollary** — the human mind is part of the infinite
+    intellect of God (registry row 2p11c).
+
+    LA: *Hinc sequitur mentem humanam partem esse infiniti intellectus
+    Dei ac proinde cum dicimus mentem humanam hoc vel illud percipere,
+    nihil aliud dicimus quam quod Deus non quatenus infinitus est sed
+    quatenus per naturam humanæ mentis explicatur …*
+
+    EN (Elwes): "Hence it follows, that the human mind is part of the
+    infinite intellect of God; thus when we say, that the human mind
+    perceives this or that, we make the assertion, that God has this
+    or that idea, not in so far as he is infinite, but in so far as he
+    is displayed through the nature of the human mind …"
+
+    Mechanisation (the coverage half): every human mind falls within
+    the infinite intellect's coverage — `caditIntellectumInfinitum m`.
+    DERIVED: P15 (the mind is in God) + the A31 coverage field — the
+    same two-step hub route as prop_23. The "pars infiniti
+    intellectus" reading is flattened to the coverage predicate: A31's
+    field is the register's only infinite-intellect machinery (GAP-24),
+    and no part-whole relation over intellects exists at this layer
+    (disclosed).
+
+    NOT carried (disclosed): the adequate/inadequate perception halves
+    ("quatenus humanæ mentis essentiam constituit … inadæquate
+    percipere") — the adequacy machinery is D4/GAP-34's family; the
+    quatenus attribution is GAP-18(b)'s. Quoted, not encoded. -/
+theorem prop_211c_mindWithinInfiniteIntellect (hexists : ∃ g : Thing, IsGod g)
+    (m : Thing) (_hm : Mens m) : caditIntellectumInfinitum m :=
+  CausalAxioms.ax_inGod_under_infinite_intellect hexists m
+    (prop_15_omneInDeo hexists m)
+
+/-! ## Propositio II.11, Scholium — quoted, not formalised (row 2p11n)
+
+  LA: *Hic sine dubio lectores hærebunt multaque comminiscentur quæ
+  moram injiciant et hac de causa ipsos rogo ut lento gradu mecum
+  pergant nec de his judicium ferant donec omnia perlegerint.*
+  EN (Elwes): "Here, I doubt not, readers will come to a stand, and
+  will call to mind many things which will cause them to hesitate; I
+  therefore beg them to accompany me slowly, step by step, and not to
+  pronounce on my statements, till they have read to the end."
+  The reader-patience note — nothing to formalise (the 1p19n
+  pattern). -/
+
+end prop_211
+
+/-! ### Propositio II.12 -/
+
+section prop_212
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.12** — whatsoever comes to pass in the object of the
+    idea constituting the human mind must be perceived by the human
+    mind; if the object be a body, nothing can take place in that body
+    without being perceived by the mind (registry row 2p12).
+
+    LA: *Quicquid in objecto ideæ humanam mentem constituentis
+    contingit, id ab humana mente debet percipi sive ejus rei dabitur
+    in mente necessario idea hoc est si objectum ideæ humanam mentem
+    constituentis sit corpus, nihil in eo corpore poterit contingere
+    quod a mente non percipiatur.*
+    EN (Elwes): "Whatsoever comes to pass in the object of the idea,
+    which constitutes the human mind, must be perceived by the human
+    mind, or there will necessarily be an idea in the human mind of
+    the said occurrence.  That is, if the object of the idea
+    constituting the human mind be a body, nothing can take place in
+    that body without being perceived by the mind."
+
+    Demonstratio (quoted): *Quicquid enim in objecto cujuscunque ideæ
+    contingit, ejus rei datur necessario in Deo cognitio (per
+    corollarium propositionis 9 hujus) quatenus ejusdem objecti idea
+    affectus consideratur hoc est (per propositionem 11 hujus) quatenus
+    mentem alicujus rei constituit … ejus rei cognitio erit necessario
+    in mente sive mens id percipit.* — the demonstratio's route is
+    2p9c + 2p11 + 2p11c: God's cognition of what happens in the
+    object, scoped to HIS constituting the mind, IS the mind's
+    perception.
+
+    Mechanisation: for every human mind `m`, every affection `f` of a
+    body `c` whose idea pertains to the essence of `m` is perceived —
+    `percipitur f` — packaged with the derived halves: the affection
+    is in God (P15) and has its idea in God (2p3's machinery through
+    the hub).
+
+    §5 hypothesis `hmindpercipit` (GAP-40): the demonstratio's final
+    step — from "God's cognition quatenus constituting the mind" to
+    "the mind perceives" — is the perceiver bridge, the exact
+    idea/ideatum + perception-as-idea machinery GAP-34's family
+    prices (the A4'' disclosure already named it: "the perceiver
+    machinery … is 2p12–2p19 territory"). Priced here as the §5
+    hypothesis of exactly the needed shape.
+
+    Pricing options considered for the bridge (recorded per the
+    pricing discipline):
+    (a) *Derive from 2p7's bridges + 2p9c* — the demonstratio's own
+        route; rejected as the encoding: it would additionally need
+        the idea-side order lifted between ideas and affections and
+        the idea/ideatum agreement (GAP-34) — machinery absent, so
+        the "derivation" would be a priced bridge in hypothesis
+        clothing.
+    (b) *The perceiver bridge as one §5 hypothesis of the needed
+        shape* — CHOSEN: minimal surface, the shortfall named at the
+        typing point (the `hpersist`/`hideaObj` precedent).
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test: not structural (the demonstratio's route
+        is per-mind), and a class field would commit every causal
+        world to the perception claim unconditionally.
+
+    The `Corpus c` hypothesis is kept underscored for textual
+    fidelity to the conditional ("si objectum … sit corpus") though
+    the derivation does not use it (the kept-but-unused-hypothesis
+    precedent; `afficitur c f` already fixes `c`'s body role
+    contextually).
+
+    Scholium (row 2p12n, deferred): *Hæc propositio patet etiam et
+    clarius intelligitur ex scholio propositionis 7 hujus, quod vide.*
+    (Elwes: "This proposition is also evident, and is more clearly to
+    be understood from II. vii., which see.") — a cross-reference
+    only; deferred. -/
+theorem prop_212_objectPerceived (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hmindpercipit : ∀ c f m : Thing, Mens m → afficitur c f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur f)
+    (c f m : Thing) (_hcorpus : Corpus c) (haff : afficitur c f)
+    (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    percipitur f ∧ InGod hexists f ∧
+    ∃ k : Thing, Idea k ∧ ideaOf k f ∧ InGod hexists k :=
+  ⟨hmindpercipit c f m hm haff hconst,
+   prop_15_omneInDeo hexists f,
+   prop_23_ideasOfFollowers hexists hideaform f⟩
+
+end prop_212
+
+/-! ### Propositio II.13 -/
+
+section prop_213
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.13** — the object of the idea constituting the human
+    mind is the body, a certain mode of extension actually existing,
+    and nothing else (registry row 2p13).
+
+    LA: *Objectum ideæ humanam mentem constituentis est corpus sive
+    certus extensionis modus actu existens et nihil aliud.*
+    EN (Elwes): "The object of the idea constituting the human mind is
+    the body, in other words a certain mode of extension which
+    actually exists, and nothing else."
+
+    Demonstratio (quoted, opening): *Si enim corpus non esset humanæ
+    mentis objectum, ideæ affectionum corporis non essent in Deo (per
+    corollarium propositionis 9 hujus) quatenus mentem nostram sed
+    quatenus alterius rei mentem constitueret … atqui (per axioma 4
+    hujus) ideas affectionum corporis habemus. Ergo objectum ideæ
+    humanam mentem constituentis est corpus idque (per propositionem
+    11 hujus) actu existens.* — then the "nihil aliud" half: any other
+    object would yield ideas of its effects in the mind (P36 route +
+    2p12), but (A5') there is no such idea.
+
+    Mechanisation: for every human mind `m` there is a body `b` — a
+    singular thing (D7's "determinatam habent existentiam" carries the
+    "actu existens" reading, the D7 flattening disclosed at its row) —
+    such that the body is in God (derived, P15) and EVERY idea
+    pertaining to the essence of `m` has that body as its object (the
+    "nihil aliud" half as the uniqueness of the constituting object:
+    no constituting idea with a different object).
+
+    §5 hypothesis `hmindobject` (GAP-40, pricing GAP-34's family):
+    the demonstratio's two steps both exceed the register: (i) the
+    positive half ("the object is the body") needs the
+    idea/ideatum machinery to fix WHICH body is the mind's object
+    (the A4' datum "ideas affectionum corporis habemus" fixes it
+    textually, but nothing in the register derives the tie);
+    (ii) the negative half ("et nihil aliud") needs the P36-route +
+    A5' chain lifted into the idea layer (the A5' datum is stated
+    about our perceptions, not about the mind's constituting ideas).
+    Priced as the §5 hypothesis of the needed shape: a body that is
+    the object of every essence-pertaining idea of the mind.
+
+    **The identity-vs-representation question, continued (GAP-40,
+    named)** — interpretive readings and kernel facts in separate
+    sentences: (i) KERNEL FACT: the identity reading — the mind IS
+    the idea of this body — is not derivable from the register
+    (kernel-witnessed: `pointwiseIdentityFails`,
+    `Models/ParallelismBench.lean`). (ii) TEXTUAL FACT: 2p13 states
+    the OBJECT relation ("objectum … est corpus"), not an identity;
+    the demonstratio concludes object-hood both ways (positive and
+    "nihil aliud"). (iii) ENCODED READING: the representation/constitution
+    reading — the constituting idea's object is the body and nothing
+    else; the identity reading is NOT encoded (GAP-40's named open
+    reading, GAP-34's family the named prerequisite).
+
+    NOT carried (disclosed): the corollary ("hominem mente et corpore
+    constare", row 2p13c, deferred) — the composite-individuum
+    machinery (D7's aggregate clause, deliberately unanalysed; Elwes
+    omits this corollary, so the row carries the Latin anchor only);
+    the scholium (row 2p13n, deferred) — the union explanation, the
+    mind-superiority passage, and the transition into the physical
+    interlude ("Eam autem hic explicare nec possum … Hoc tamen in
+    genere dico quo corpus aliquod reliquis aptius est ad plura simul
+    agendum vel patiendum, eo ejus mens reliquis aptior est ad plura
+    simul percipiendum …") — the aptitude comparisons are
+    reality-measure territory (row 1p9 / decision D5's family) and
+    the body-nature machinery is the postulates' (GAP-41). -/
+theorem prop_213_mindObjectIsBody (hexists : ∃ g : Thing, IsGod g)
+    (hmindobject : ∀ m : Thing, Mens m →
+      ∃ b : Thing, Corpus b ∧ ResSingularis b ∧
+        ∀ i : Thing, Idea i → pertinetEssentiae i m → ideaOf i b)
+    (m : Thing) (hm : Mens m) :
+    ∃ b : Thing, Corpus b ∧ ResSingularis b ∧ InGod hexists b ∧
+      ∀ i : Thing, Idea i → pertinetEssentiae i m → ideaOf i b := by
+  obtain ⟨b, hcorp, hres, huniv⟩ := hmindobject m hm
+  exact ⟨b, hcorp, hres, prop_15_omneInDeo hexists b, huniv⟩
+
+/-! ## Propositio II.13, Corollarium & Scholium — quoted, not formalised
+
+  Corollary (row 2p13c, deferred). LA: *Hinc sequitur hominem mente et
+  corpore constare et corpus humanum prout ipsum sentimus existere.*
+  EN: Elwes OMITS this corollary (his text runs from the Prop. XIII
+  proof directly to the Note) — the row carries the Latin anchor only
+  (the 2p1n precedent). "Consists of mind and body" needs the
+  composite-individuum machinery (D7's aggregate clause, deliberately
+  unanalysed) plus the mind-body co-individuation (`inEodemIndividuo`
+  over the pair); deferred.
+
+  Scholium (row 2p13n, deferred). LA (opening): *Ex his non tantum
+  intelligimus mentem humanam unitam esse corpori sed etiam quid per
+  mentis et corporis unionem intelligendum sit …* EN (Elwes): "We thus
+  comprehend, not only that the human mind is united to the body, but
+  also the nature of the union between mind and body. …" — the
+  adequate-knowledge-of-the-body condition, the animation gradation
+  ("omnia quamvis diversis gradibus animata tamen sunt"), and the
+  aptitude comparisons (more fitted for acting/being affected ↔ more
+  fitted for perceiving; depending on itself alone ↔ distinct
+  comprehension) — the comparisons are reality-measure territory
+  (row 1p9 / decision D5's family), the body-nature machinery is the
+  postulates' (GAP-41); deferred (the 1p19n pattern). -/
+
+end prop_213
+
 end Ethica.Pars2
