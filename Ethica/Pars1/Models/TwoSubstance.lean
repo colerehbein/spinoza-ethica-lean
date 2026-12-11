@@ -25,7 +25,11 @@
     carries no `Pars1Axioms` instance; it sits at "Bennett-line
     non-Spinoza bench" status.
   - Not a `CausalAxioms`-instance carrier (since `CausalAxioms`
-    extends `Pars1Axioms`).
+    extends `Pars1Axioms`). Unchanged by the A31 promotion
+    (`ax_inGod_under_infinite_intellect`, gaps.md §6(a)–(d),
+    DECISIONS D9): this model already carried no `CausalAxioms`
+    instance, so the promotion requires no migration here — the
+    non-Spinoza "Bennett-line bench" classification stands.
   - Not a witness for Props. III / V / VI (those need `Pars1Axioms`
     or `CausalAxioms` instances). For witness-model checks of those
     propositions, see `Models/SingleSubstance.lean`.

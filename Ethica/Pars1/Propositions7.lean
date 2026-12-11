@@ -20,7 +20,7 @@
     needs the agency machinery — GAP-9, as in P17c2;
   - the *necessaria* half: Def. VII's right disjunct ("ab alio
     determinatur") read in the `Cause` vocabulary — the P29
-    machinery (the unconditional GAP-24 coverage `hcover` + the
+    machinery (the A31 coverage field + the
     GAP-21 `hbridge`) delivers God's determination for every
     thing, will included.
   Corollary I ("God does not act from freedom of the will") needs
@@ -157,24 +157,23 @@ open EthicaWorld CausalWorld
     Def. VII's right disjunct — *necessaria autem, vel potius
     coacta, quae ab alio determinatur ad existendum et operandum
     certa ac determinata ratione* — read in the `Cause` vocabulary:
-    the will is determined by another. The P29 machinery (the
-    unconditional GAP-24 coverage `hcover` composed with P15 +
+    the will is determined by another. The P29 machinery (the A31
+    coverage field — the promoted GAP-24 bridge — composed with P15 +
     A27, and the GAP-21 `hbridge`) delivers God's determination for
     every thing, will included — the demonstratio's own route
     ("Quocunque igitur modo sive finita sive infinita concipiatur,
     causam requirit a qua ad existendum et operandum determinetur").
 
-    Same hypothesis set as row 1p29 (`hcover` — GAP-24, A31-candidate;
-    `hbridge` — GAP-21, A28-candidate); one §5 hypothesis set per
+    Same hypothesis set as row 1p29 (`hbridge` — GAP-21; the coverage
+    no longer travels as a §5 hypothesis — it is the A31 field per
+    the §6 promotion, DECISIONS D9); one §5 hypothesis set per
     caller. -/
 theorem prop_32_willNecessary (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x)
     (x : Thing) (_hwill : Will hexists x) :
     Cause (god hexists) x :=
-  (prop_29_allDeterminedByDivineNature hexists hbridge hcover x).2
+  (prop_29_allDeterminedByDivineNature hexists hbridge x).2
 
 /-- Prop. XXXII, Corollary II — will and intellect relate to God's
     nature as all natural things do (audit row 1p32c2).
@@ -192,18 +191,18 @@ theorem prop_32_willNecessary (hexists : ∃ g : Thing, IsGod g)
     The "same relation" is the P29 machinery instantiated on the
     thought-mode aliases (P31's co-listing): for `x` that is
     intellect or will, `x` follows from the absolute nature and is
-    God-caused — exactly what P29 delivers for *everything*. The
+    God-caused — exactly what P29 delivers for *everything* (under
+    the same §5 set as row 1p29: `hbridge` — GAP-21; the coverage is
+    the A31 field). The
     motion-and-rest comparison itself is quotation (no motion
     vocabulary in the register). -/
 theorem prop_32c2_intellectWillLikeAllNature
     (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x)
     (x : Thing) (_h : Intellect hexists x ∨ Will hexists x) :
     sequiturAbsolutaNatura x ∧ Cause (god hexists) x :=
-  prop_29_allDeterminedByDivineNature hexists hbridge hcover x
+  prop_29_allDeterminedByDivineNature hexists hbridge x
 
 end prop_32b
 
@@ -310,7 +309,7 @@ open EthicaWorld CausalWorld
     causation (P16 Corollary I machinery). The theorem IS the
     demonstratio's derivation: from the divine essence's necessity
     to the two power-facts. Same hypothesis set as rows 1p29 /
-    1p32b (`hcover` — GAP-24; `hbridge` — GAP-21).
+    1p32b (`hbridge` — GAP-21; the coverage is the A31 field).
 
     **What is NOT carried**: the full identity claim ("potentia EST
     ipsa ipsius essentia") as an identification between two
@@ -321,16 +320,15 @@ open EthicaWorld CausalWorld
     "et agunt" (acting) clause is agency territory (GAP-9). -/
 theorem prop_34_potentiaEssentia (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
-      Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x) :
+      Cause (god hexists) x) :
     PotentiaDei hexists := by
   refine ⟨Pars1Axioms.ax_substance_involves_existence (god hexists)
     (god_isGod hexists).1, ?_⟩
   intro x
   exact hbridge x
     (CausalAxioms.ax_exNecessitateDivinae x
-      (hcover x (prop_15_omneInDeo hexists x)))
+      (CausalAxioms.ax_inGod_under_infinite_intellect hexists x
+        (prop_15_omneInDeo hexists x)))
 
 end prop_34
 
@@ -411,14 +409,13 @@ open EthicaWorld CausalWorld
     vocabulary (x causes some y), the sequitur-family refinement
     awaiting the parameterised machinery (GAP-18's family). -/
 theorem prop_36_effectFollows (hexists : ∃ g : Thing, IsGod g)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x)
     (hproductivity : ∀ x : Thing, sequiturAbsolutaNatura x →
       ∃ y : Thing, Cause x y)
     (x : Thing) : ∃ y : Thing, Cause x y :=
   hproductivity x
     (CausalAxioms.ax_exNecessitateDivinae x
-      (hcover x (prop_15_omneInDeo hexists x)))
+      (CausalAxioms.ax_inGod_under_infinite_intellect hexists x
+        (prop_15_omneInDeo hexists x)))
 
 end prop_36
 

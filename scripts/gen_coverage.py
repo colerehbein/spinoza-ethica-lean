@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generated-coverage pipeline — Spinoza's *Ethica* in Lean 4.
 
-Loads texts/registry.json (the source registry of every item of Pars I:
+Loads texts/registry.json (the source registry of every item: Pars I
 definitions, stated axioms, auxiliary axioms, propositions, corollaries,
-modal-layer theorems, model theorems), verifies its citations, and
-regenerates docs/coverage.md from it.
+modal-layer theorems, model theorems; plus the Pars II ontology —
+definitions D1–D7, stated axioms A1'–A5', vocabulary), verifies its
+citations, and regenerates docs/coverage.md from it.
 
 NOTE ON FORMAT: the registry is **JSON, not YAML** — deliberately. This
 script must run on the stdlib only (CI macOS `python3` has no PyYAML and
@@ -34,9 +35,10 @@ Checks performed (--check; any failure exits 1 with diagnostics on stderr):
       stack resolved, same discipline as scripts/axiom_audit.sh) has a
       registry row of kind proposition|corollary|modal|model|vocabulary;
   (d) every column-0 `def` declaration in Ethica/Pars1/Definitions.lean
-      has a definition row, and every axiom-class field (`ax* :` at field
-      indentation) in Ethica/Pars1/Axioms.lean and Ethica/Pars1/Causation.lean
-      has an axiom/auxiliary row.
+      and Ethica/Pars2/Ontology.lean has a definition row, and every
+      axiom-class field (`ax* :` at field indentation) in
+      Ethica/Pars1/Axioms.lean, Ethica/Pars1/Causation.lean and
+      Ethica/Pars2/Ontology.lean has an axiom/auxiliary row.
 
 docs/coverage.md is a GENERATED artifact: regenerate it with
 `python3 scripts/gen_coverage.py`; do not edit by hand.
@@ -60,15 +62,44 @@ STATUS_EMOJI = {
     "blocked": "🚫 blocked",
     "gapped": "⚠️ gapped",
 }
+# Section titles are per (kind, pars). Rows carry an optional `pars`
+# field (default 1, Pars I); Pars II rows set `"pars": 2`. Kinds with
+# no Pars II title simply render once (Pars I only).
 SECTION_BY_KIND = [
-    ("definition", "Definitions (I–VIII, plus derived `sameNature`)"),
-    ("axiom", "Axioms (I–VII)"),
-    ("auxiliary", "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A15)"),
-    ("proposition", "Propositions (I–XXXVI)"),
-    ("corollary", "Corollaries (proved + planned)"),
-    ("vocabulary", "Ontology extensions (P15–P36 arc)"),
-    ("modal", "Modal layer (`Ethica/Pars1/ModalForm.lean`)"),
-    ("model", "Models (`Ethica/Pars1/Models/`)"),
+    ("definition", {
+        1: "Definitions (I–VIII, plus derived `sameNature`)",
+        2: "Pars II definitions (D1–D7)"}),
+    ("axiom", {
+        1: "Axioms (I–VII)",
+        2: "Pars II axioms (A1'–A5')"}),
+    ("auxiliary", {
+        1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
+    ("proposition", {
+        1: "Propositions (I–XXXVI)"}),
+    ("corollary", {
+        1: "Corollaries (proved + planned)"}),
+    ("vocabulary", {
+        1: "Ontology extensions (P15–P36 arc)",
+        2: "Pars II ontology extensions"}),
+    ("modal", {
+        1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
+    ("model", {
+        1: "Models (`Ethica/Pars1/Models/`)"}),
+]
+
+# Axiom-class field scan paths per pars (check (d)): every `ax<Name> :`
+# field at field indentation must have an axiom/auxiliary row.
+AXIOM_FIELD_FILES = [
+    REPO / "Ethica" / "Pars1" / "Axioms.lean",
+    REPO / "Ethica" / "Pars1" / "Causation.lean",
+    REPO / "Ethica" / "Pars2" / "Ontology.lean",
+]
+
+# Definition scan paths per pars (check (d)): every column-0 `def` in
+# these files must have a definition row.
+DEFINITION_FILES = [
+    REPO / "Ethica" / "Pars1" / "Definitions.lean",
+    REPO / "Ethica" / "Pars2" / "Ontology.lean",
 ]
 
 
@@ -159,23 +190,26 @@ def enum_axiom_fields(paths):
 
 
 def rows_by_kind(registry):
-    buckets = {kind: [] for kind, _ in SECTION_BY_KIND}
+    """Bucket rows by (kind, pars); a row without `pars` is Pars I."""
+    buckets = {}
     for row in registry["items"]:
-        buckets.setdefault(row["kind"], []).append(row)
+        key = (row["kind"], row.get("pars", 1))
+        buckets.setdefault(key, []).append(row)
     return buckets
 
 
 def render(registry):
     lines = []
     ap = lines.append
-    ap("# Coverage Map — Pars I")
+    ap("# Coverage Map — Pars I & II")
     ap("")
     ap("> **GENERATED** by `scripts/gen_coverage.py` from `texts/registry.json`")
     ap("> — do not edit by hand. Regenerate with `python3 scripts/gen_coverage.py`.")
     ap("> Citation-audited with `python3 scripts/gen_coverage.py --check`.")
     ap("")
-    ap("Status of every Pars I proposition, definition, and structural")
-    ap("component in the Lean formalisation. Updated alongside any change")
+    ap("Status of every mechanised proposition, definition, and structural")
+    ap("component in the Lean formalisation (Pars I; plus the Pars II")
+    ap("ontology module). Updated alongside any change")
     ap("that adds, removes, or shifts the status of an item.")
     ap("")
     ap("Status legend:")
@@ -191,27 +225,32 @@ def render(registry):
     ap("---")
     ap("")
     buckets = rows_by_kind(registry)
-    for kind, title in SECTION_BY_KIND:
-        ap("## " + title)
-        ap("")
-        ap("| id | kind | lean ref | status | gaps | notes |")
-        ap("|----|------|----------|--------|------|-------|")
-        for row in buckets.get(kind, []):
-            status = STATUS_EMOJI.get(row["status"], row["status"])
-            gaps = ", ".join(row.get("gaps") or [])
-            ap("| %s | %s | `%s` | %s | %s | %s |" % (
-                cell(row["id"]), cell(row["kind"]), cell(row.get("lean") or "—"),
-                status, cell(gaps), cell(row.get("notes") or "")))
-        ap("")
-        ap("---")
-        ap("")
-        if kind == "proposition" and registry.get("static", {}).get("tally"):
-            ap(registry["static"]["tally"])
+    for kind, titles in SECTION_BY_KIND:
+        for pars in sorted(titles):
+            rows = buckets.get((kind, pars), [])
+            if not rows:
+                continue
+            ap("## " + titles[pars])
             ap("")
-            ap(registry["static"].get("section_iii_utilization", ""))
+            ap("| id | kind | lean ref | status | gaps | notes |")
+            ap("|----|------|----------|--------|------|-------|")
+            for row in rows:
+                status = STATUS_EMOJI.get(row["status"], row["status"])
+                gaps = ", ".join(row.get("gaps") or [])
+                ap("| %s | %s | `%s` | %s | %s | %s |" % (
+                    cell(row["id"]), cell(row["kind"]), cell(row.get("lean") or "—"),
+                    status, cell(gaps), cell(row.get("notes") or "")))
             ap("")
             ap("---")
             ap("")
+            if (kind == "proposition" and pars == 1
+                    and registry.get("static", {}).get("tally")):
+                ap(registry["static"]["tally"])
+                ap("")
+                ap(registry["static"].get("section_iii_utilization", ""))
+                ap("")
+                ap("---")
+                ap("")
     if registry.get("static", {}).get("cross_layer"):
         ap(registry["static"]["cross_layer"])
         ap("")
@@ -275,21 +314,26 @@ def run_check(registry):
             problems.append("(c) theorem '%s' has no registry row (kind proposition|corollary|modal|model|vocabulary)" % qualified)
 
     # --- (d) defs + axiom-class fields have rows ---
+    # Scans both pars: Pars1 (Definitions/Axioms/Causation) and Pars2
+    # (Ontology.lean — the Pars II vocabulary world + axiom class).
     def_rows = {lean_name(r["lean"]): r for r in registry["items"]
                 if r["kind"] == "definition" and r.get("lean")}
     n_defs = 0
-    for name in enum_defs(REPO / "Ethica" / "Pars1" / "Definitions.lean"):
-        n_defs += 1
-        if name not in def_rows:
-            problems.append("(d) def '%s' in Ethica/Pars1/Definitions.lean has no definition row" % name)
+    for path in DEFINITION_FILES:
+        rel = path.relative_to(REPO)
+        for name in enum_defs(path):
+            n_defs += 1
+            if name not in def_rows:
+                problems.append("(d) def '%s' in %s has no definition row"
+                                % (name, rel))
     ax_rows = {lean_name(r["lean"]): r for r in registry["items"]
                if r["kind"] in ("axiom", "auxiliary") and r.get("lean")}
     n_fields = 0
-    for name in enum_axiom_fields([REPO / "Ethica" / "Pars1" / "Axioms.lean",
-                                   REPO / "Ethica" / "Pars1" / "Causation.lean"]):
-        n_fields += 1
-        if name not in ax_rows:
-            problems.append("(d) axiom field '%s' has no axiom/auxiliary row" % name)
+    for path in AXIOM_FIELD_FILES:
+        for name in enum_axiom_fields([path]):
+            n_fields += 1
+            if name not in ax_rows:
+                problems.append("(d) axiom field '%s' has no axiom/auxiliary row" % name)
 
     for p in problems:
         print("gen_coverage: %s" % p, file=sys.stderr)

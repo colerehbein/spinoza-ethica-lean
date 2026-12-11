@@ -1,0 +1,376 @@
+/-
+  Spinoza, *Ethica* Pars II — De natura et origine mentis.
+
+  Ontology module: Pars II's own definitions (D1–D7), its five stated
+  axioms (A1'–A5'), and the attribute-instance / idea vocabulary the
+  Pars II propositions run on.
+
+  Design constraints (per docs/TRANSPARENCY.md and the M2 task):
+  - **No new commitments beyond the text**: the only axioms in this
+    module are Pars II's own five stated axioms, encoded as fields of
+    `Pars2Axioms` — the same pattern as `Pars1Axioms` for A1–A7.
+    Every other primitive here is *vocabulary* (a `Pars2World` field
+    or a def), carrying its exact source citation and — where the
+    encoding flattens the text — a disclosed flattening note.
+  - **Same universe as Pars I**: Pars II quantifies over the same
+    `Thing : Type u` (`res`) — P2's "modus extensionis et idea
+    illius modi una eademque est res" scholium is exactly this
+    sharing, and Pars II's propositions cite Pars I results
+    (per P25c etc.) as cross-references.
+  - **Layering**: `Pars2World` extends `EthicaWorld` only — NOT
+    `CausalWorld` / `CausalAxioms`. Pars II's stated axioms are
+    independent of the causal-layer commitments; theorems that
+    compose them with Pars I machinery will take both instances
+    explicitly.
+
+  Sources: `texts/ethica2_la.txt` (Latin, DEFINITIONES / AXIOMATA
+  markers) and `texts/en_part2_elwes.txt` (Elwes 1883). Citation
+  discipline as in Pars I: exact quotes from those files only; row
+  ids `2d1`–`2d7`, `2a1`–`2a5` in `texts/registry.json`.
+-/
+import Ethica.Pars1.Definitions
+import Ethica.Pars1.Axioms
+import Ethica.Pars1.Ontology2
+
+namespace Ethica.Pars2
+
+open Ethica.Pars1
+open EthicaWorld
+
+universe u
+
+/-! ## The Pars II vocabulary world -/
+
+/-- Vocabulary world for Pars II: the primitives the Pars II
+    definitions and axioms run on. **Every field is vocabulary, not
+    an axiom** — no substantive constraint is committed on any of
+    them by this class; the only substantive commitments are
+    `Pars2Axioms`' five fields (Spinoza's stated A1'–A5'), exactly
+    as `EthicaWorld` carries Def-vocabulary and `Pars1Axioms`
+    carries the stated Pars I axioms.
+
+    The Pars II text is given here in order:
+    D1 *corpus* (body), D2 *ad essentiam pertinere* (essence-
+    belonging), D3 *idea*, D4 *idea adæquata*, D5 *duratio*, D6
+    *realitas/perfectio*, D7 *res singulares*; axioms A1'–A5'.
+    Note the D-marker order differs from the A-marker order in one
+    respect: the base-layer predicates each definition consumes are
+    listed under their own source anchor below. -/
+class Pars2World (Thing : Type u) extends EthicaWorld Thing where
+  /-- The *attribute of thought*, as an attribute-instance: `Cogitatio a`
+      reads "a is the thought attribute — that whose concept every
+      singular thought involves". Source anchor: 2p1 (*"Cogitatio
+      attributum Dei est sive Deus est res cogitans"* — P1 uses
+      D5-of-Pars-I's attribute-form to derive it). Vocabulary: the
+      attribute-instance predicates carry no constraint here; the
+      substance-attribute tie is Def. IV of Pars I (`Attribute a s`). -/
+  Cogitatio : Thing → Prop
+
+  /-- The *attribute of extension*, as an attribute-instance.
+      Source anchor: 2p2 (*"Extensio attributum Dei est sive Deus
+      est res extensa"*). Same vocabulary status as `Cogitatio`. -/
+  Extensio : Thing → Prop
+
+  /-- `Corpus x` : "x is a body" — D1's *"modum qui Dei essentiam
+      quatenus ut res extensa consideratur, certo et determinato
+      modo exprimit"* (a mode which expresses God's essence, in so
+      far as He is considered as an extended thing, in a certain and
+      determinate manner). Held as a primitive because the *mode of
+      expression* ("certo et determinato modo exprimit") has no
+      composable primitive at this layer (the hasAttribute
+      machinery is GAP-16; cf. row 1p36's note). Intended reading,
+      not type-enforced: under P25c a body is `Mode x ∧ InGod
+      hexists x` with the expression under `Extensio`. -/
+  Corpus : Thing → Prop
+
+  /-- `pertinetEssentiae y x` : "y belongs to the essence of x" —
+      D2's *"Ad essentiam alicujus rei id pertinere dico quo dato
+      res necessario ponitur et quo sublato res necessario
+      tollitur"*. Directionality note (disclosed): D2 quantifies
+      over "that which belongs", not over essence-objects —
+      essences are not Things in the universe (the GAP-30 machinery
+      note, `causeOfEssence`'s caveat (i)), so the predicate is a
+      *mode-of-constitution* relation over the same thing-pair: the
+      first argument is the constituting thing, the second the
+      constituted thing. -/
+  pertinetEssentiae : Thing → Thing → Prop
+
+  /-- `Idea x` : "x is an idea" — D3's *"mentis conceptum quem mens
+      format propterea quod res est cogitans"* (the mental
+      conception formed by the mind as a thinking thing). Held as a
+      primitive: the mind's act of *conceiving* (vs. *perceiving* —
+      D3's own EXPLICATIO) is not decomposable at this layer. Genus
+      note: ideas are modes of thinking (2p5's *"esse formale
+      idearum modus est cogitandi (ut per se notum)"*), but the
+      `Idea x → ModusCogitandi x` genus tie is *not* encoded as an
+      axiom — it is textually "per se notum", not a stated axiom of
+      Pars II, and adding it would exceed the stated register. The
+      tie is priced as an unstated-but-textual step: disclosed here
+      and in the registry notes; no axiom carries it. -/
+  Idea : Thing → Prop
+
+  /-- `intrinsecasVeraeIdeae x` : "x has all the intrinsic
+      properties / denominations of a true idea" — D4's *"omnes
+      veræ ideæ proprietates sive denominationes intrinsecas
+      habet"*, held as a primitive because the true-idea property
+      machinery is exactly the A6 / idea-ideatum territory (GAP-34;
+      Pars I row 1a6 is the blocked placeholder). D4's own
+      EXPLICATIO (*"Dico intrinsecas ut illam secludam quæ
+      extrinseca est nempe convenientiam ideæ cum suo ideato"*)
+      excludes the extrinsic agreement-with-ideatum clause — so the
+      primitive deliberately carries the intrinsic half only; the
+      `Idea` conjunction in `IdeaAdequata` (below) plus this field
+      is the whole D4 content. -/
+  intrinsecasVeraeIdeae : Thing → Prop
+
+  /-- `duratioIndefinita x` : "x has duration" — D5's *"indefinita
+      existendi continuatio"* (the indefinite continuance of
+      existing). D5's EXPLICATIO (*"determinari nequaquam potest …
+      a causa efficiente quæ … rei existentiam necessario ponit,
+      non autem tollit"*) is why this is a *primitive* and not a
+      def over the causal layer: the indefinite-vs-determinate
+      contrast is duration territory the Pars I `CausalWorld`
+      cannot express (GAP-25's family — the same contrast the P45
+      scholium of Pars II turns on: *"per existentiam non intelligo
+      durationem"*). -/
+  duratioIndefinita : Thing → Prop
+
+  /-- `Perfectio x` : "x has perfection" — D6's second term.
+      D6 (*"Per realitatem et perfectionem idem intelligo"*) is the
+      *identity* claim: reality and perfection are synonymous. The
+      encoding honours the sive-identity by definition: `Realitas x`
+      (below) is *by definition* `Perfectio x` — the same
+      sive-read-as-id-est precedent as Pars I Def. I's two causa-sui
+      clauses (`causaSui` via the first clause, `Pars1Axioms`
+      A11 recovering the pairing). Held as a primitive rather than
+      a def over `expressesEternalEssence`: reality/perfection
+      applies to modes as well as attributes (2p5's
+      *"plus realitatis sive perfectionis"*), and no Pars I
+      primitive covers that scope. -/
+  Perfectio : Thing → Prop
+
+  /-- `ResSingularis x` : "x is a particular thing" — D7's *"res
+      quæ finitæ sunt et determinatam habet existentiam"* (things
+      finite and having a determinate existence). Held as a
+      primitive because D7's second sentence (the aggregate clause:
+      several individuals concurring in one action count as one
+      particular thing) is an individuation principle beyond this
+      layer. Adjacency note (disclosed): this is the Pars II
+      counterpart of Pars I's P28 antecedent vocabulary
+      `finitaDeterminateExistens` (row ont-finitaDeterminateExistens,
+      GAP-32); the two are kept apart — the P28 field is scoped to
+      the finite-mode determination chain, D7 is Pars II's own
+      universal-of-individuation — and no axiom ties them. -/
+  ResSingularis : Thing → Prop
+
+  /-- `Homo x` : "x is a (human) individual" — no definition is
+      stated in Pars II; the term enters through A1' (*"Hominis
+      essentia non involvit necessariam existentiam"*) and is used
+      of the composite individual (mind + body) from 2p7s on. Held
+      as a primitive with its 2a1 anchor; registry row
+      ont2-Homo. -/
+  Homo : Thing → Prop
+
+  /-- `ModusCogitandi x` : "x is a mode of thinking" — A3''s own
+      genus term (*"Modi cogitandi ut amor, cupiditas …"*). Held as
+      a primitive: the genus tie to `Idea` is disclosed above (and
+      not axiomatised). -/
+  ModusCogitandi : Thing → Prop
+
+  /-- `Affectus x` : "x is an affect" — A3''s examples (*"amor,
+      cupiditas vel quicunque nomine affectus animi
+      insigniuntur"*). Vocabulary, no constraint; the affect
+      theory proper is Pars III. -/
+  Affectus : Thing → Prop
+
+  /-- `inEodemIndividuo y m` : "y is in the same individual as m" —
+      A3''s locality clause (*"non dantur nisi in eodem individuo
+      detur idea rei amatæ"*). Vocabulary, no constraint; the
+      individual-part relation is D7 territory (the aggregate
+      clause) and stays unanalysed here. -/
+  inEodemIndividuo : Thing → Thing → Prop
+
+  /-- `afficitur c f` : "body c is affected by modification f" —
+      A4''s *"Nos corpus quoddam multis modis affici sentimus"*.
+      Vocabulary, no constraint; the affection taxonomy is the
+      2p13 postulates' territory. -/
+  afficitur : Thing → Thing → Prop
+
+  /-- `percipitur x` : "x is perceived / felt (by us)" — A4''s
+      *sentimus* and A5''s *"sentimus nec percipimus"*. Vocabulary,
+      no constraint; the perception-as-idea machinery is 2p12–2p19
+      territory (and GAP-34's family). -/
+  percipitur : Thing → Prop
+
+open Pars2World
+
+variable {Thing : Type u} [Pars2World Thing]
+
+/-! ## Pars II Definitiones (D1–D7) — defs over the vocabulary -/
+
+/-! **Pars II, Definition 2 — essence-belonging.** The relation
+    itself is the `pertinetEssentiae` field (see its doc comment for
+    the directionality note); this section anchor documents D2. The
+    two clauses of D2 (*"quo dato res necessario ponitur et quo
+    sublato res necessario tollitur; vel id sine quo res et vice
+    versa id quod sine re nec esse nec concipi potest"*) — the
+    given-removal biconditional and the mutual-inconceivability
+    reading — exceed this layer's vocabulary (no removal/tollitur
+    operator); the *pertinence* relation is the definitional core,
+    the clause content is priced in the row 2d2 note. -/
+
+/-- **Pars II, Definition 6 — reality and perfection are the same.**
+    `Realitas x` is *by definition* `Perfectio x`: the definition's
+    content (*"Per realitatem et perfectionem idem intelligo"*) is
+    the synonymy itself, encoded definitionally (the Pars I Def. I
+    sive-id-est precedent). The D6 row (2d6) anchors here. -/
+def Realitas (x : Thing) : Prop :=
+  Perfectio x
+
+/-- **Pars II, Definition 4 — adequate idea.** An adequate idea is
+    an idea which, considered in itself without relation to its
+    object, has all the intrinsic properties of a true idea:
+    `Idea x ∧ intrinsecasVeraeIdeae x`. The *without relation to
+    the object* clause (*"quatenus in se sine relatione ad objectum
+    consideratur"*) is honoured by the EXPLICATIO's own exclusion —
+    D4 says the intrinsic denominations are what remain when the
+    extrinsic agreement-with-ideatum (*"convenientiam ideæ cum suo
+    ideato"*) is set aside — so the def carries no ideatum clause
+    at all: the extrinsic agreement is the A6 bridge (Pars I row
+    1a6, blocked, GAP-34), deliberately NOT part of adequacy's
+    encoding. This is the adequate-idea machinery vocabulary the
+    Pars II propositions (2p30–2p36, 2p41–2p43) run on. -/
+def IdeaAdequata (x : Thing) : Prop :=
+  Idea x ∧ intrinsecasVeraeIdeae x
+
+/-! ## Pars II Axiomata (A1'–A5') — the stated axioms, as a class -/
+
+open EthicaWorld
+
+/-- Pars II's five stated axioms, as typeclass fields (the
+    `Pars1Axioms` pattern: a `Prop` class parameterised by the
+    vocabulary world, not extending it — a `Prop` cannot carry
+    `Type`-valued parent fields). These are Spinoza's own statements
+    at the AXIOMATA marker of Pars II — *stated axioms*, not Section
+    III commitments; they are registered as rows 2a1–2a5 and need
+    no `auxiliary_axioms.md` entry (that register is for commitments
+    made *on Spinoza's behalf* beyond the stated register).
+
+    Where an axiom-half exceeds this layer's vocabulary, the field
+    encodes the mechanisable half and the shortfall is disclosed in
+    the field's doc comment and in the registry row's notes (the
+    honest-labelling rule; the possibility-claims of A1' and A3'
+    second halves are the main cases). -/
+class Pars2Axioms (Thing : Type u) [Pars2World Thing] : Prop where
+  /-- A1' — man's essence does not involve necessary existence.
+
+      LA: *Hominis essentia non involvit necessariam existentiam
+      hoc est ex naturæ ordine tam fieri potest ut hic et ille homo
+      existat quam ut non existat.*
+      EN (Elwes): "The essence of man does not involve necessary
+      existence, that is, it may, in the order of nature, come to
+      pass that this or that man does or does not exist."
+
+      Encoding: the first half is mechanised — for every human
+      individual, the essence does NOT involve existence
+      (`involvesExistence` is the Pars I Def. I primitive, the very
+      predicate A1' negates). The second half (*"tam fieri potest
+      ut … existat quam ut non existat"*) is a *possibility claim*
+      about the order of nature — it needs a possibility operator
+      this layer lacks; it is quoted and disclosed rather than
+      faked (registry row 2a1, status partial). Note this axiom is
+      the *negative* image of Pars I's substance side: substances
+      involve existence (P7), men do not — the contrast 2p10's
+      demonstratio runs on. -/
+  ax21_hominisEssentiaNonInvolvitExistentiam :
+    ∀ x : Thing, Homo x → ¬ involvesExistence x
+
+  /-- A2' — man thinks.
+
+      LA: *Homo cogitat.*
+      EN (Elwes): "Man thinks."
+
+      Encoding: for every human individual there is a mode of
+      thinking that belongs to him — read here as `ModusCogitandi
+      x` on the individual itself (the composite, in so far as he
+      thinks, is a mode of thought; cf. 2p11's *mentis humanae
+      esse* analysis where the thinking constituent IS a mode of
+      thinking). Flattening (disclosed): the A2' statement does not
+      say the man *is* a mode of thinking; it says he thinks. The
+      mind/body decomposition (*"idea rei singularis"*, 2p11) is
+      what would split the thinking-half off the composite, and
+      that machinery is downstream (2p11–2p13). Registered row
+      2a2, status partial. -/
+  ax22_homoCogitat :
+    ∀ x : Thing, Homo x → ModusCogitandi x
+
+  /-- A3' — modes of thinking that are affects presuppose an idea
+      in the same individual (first half mechanised).
+
+      LA: *Modi cogitandi ut amor, cupiditas vel quicunque nomine
+      affectus animi insigniuntur, non dantur nisi in eodem
+      individuo detur idea rei amatæ, desideratæ etc. At idea dari
+      potest quamvis nullus alius detur cogitandi modus.*
+      EN (Elwes): "Modes of thinking, such as love, desire, or any
+      other of the passions, do not take place, unless there be in
+      the same individual an idea of the thing loved, desired,
+      &c.  But the idea can exist without the presence of any
+      other mode of thinking."
+
+      Encoding: the first half — every affective mode of thinking
+      requires an idea in the same individual. NOT carried: the
+      second half (*"At idea dari potest quamvis nullus alius
+      detur cogitandi modus"*) is a *possibility* claim — an idea
+      can exist though no other mode of thinking exists — which
+      needs a possibility operator this layer lacks (same family
+      as A1''s second half); it is quoted and disclosed rather
+      than faked (registry row 2a3, status partial). Also NOT
+      carried: the *intentionality* of the required idea ("idea
+      *rei amatæ*" — of the thing loved): the idea-of-object
+      relation is the idea/ideatum machinery (GAP-34), so the
+      mechanised content carries the locality clause
+      (`inEodemIndividuo`) without the object-directedness. -/
+  ax23_affectusIndigentIdea :
+    ∀ m : Thing, ModusCogitandi m → Affectus m →
+      ∃ i : Thing, Idea i ∧ inEodemIndividuo i m
+
+  /-- A4' — we feel that a certain body is affected in many ways.
+
+      LA: *Nos corpus quoddam multis modis affici sentimus.*
+      EN (Elwes): "We perceive that a certain body is affected in
+      many ways."
+
+      Encoding: there is a body affected by (at least two distinct)
+      modifications — the "multis modis" made explicit as a
+      two-witness existential with distinctness. Flattening
+      (disclosed): the *sentimus* half ("we feel/perceive") is
+      absorbed into the statement's evidential force — the axiom is
+      given as what we perceive to be the case; the perceiver
+      machinery (who "we" are, the idea of the affection) is 2p12–
+      2p19 and GAP-34's territory. Registry row 2a4. -/
+  ax24_corpusMultisModisAfficitur :
+    ∃ c f₁ f₂ : Thing, Corpus c ∧
+      afficitur c f₁ ∧ afficitur c f₂ ∧ f₁ ≠ f₂
+
+  /-- A5' — we feel and perceive no particular things besides
+      bodies and modes of thought.
+
+      LA: *Nullas res singulares præter corpora et cogitandi modos
+      sentimus nec percipimus.*
+      EN (Elwes): "We feel and perceive no particular things, save
+      bodies and modes of thought."
+
+      Encoding: for every particular thing that is perceived, it is
+      a body or a mode of thinking — the perceived-domain
+      restriction read as the universal over `percipitur` (the
+      axiom's scope is what we perceive; the negation rides the
+      antecedent, so the form is: perceived particular → body ∨
+      thinking-mode). The sentimus/percipimus pairing is carried by
+      the single `percipitur` primitive (the two verbs are read as
+      one felt-perception relation; disclosed flattening —
+      registry row 2a5). -/
+  ax25_nullaResSingularisPraeterCorporaEtCogitandiModos :
+    ∀ x : Thing, ResSingularis x → percipitur x →
+      Corpus x ∨ ModusCogitandi x
+
+end Ethica.Pars2

@@ -251,6 +251,59 @@ class CausalAxioms (Thing : Type u) [CausalWorld Thing]
   ax_exNecessitateDivinae :
     ∀ x : Thing, caditIntellectumInfinitum x → sequiturAbsolutaNatura x
 
+  /-- A31 (Section III, `CausalAxioms`): the GAP-24 coverage bridge —
+      everything in God falls within the sphere of the infinite
+      intellect, `InGod hexists x → caditIntellectumInfinitum x`.
+
+      Promotion history: introduced as the explicit §5 hypothesis
+      `hcover` (P18, GAP-24); its promotion trigger fired when P29's
+      determinism content (row 1p29) needed the coverage
+      *unconditionally* (Task 14 fold-in); the owner ruled the
+      §6(a)–(d) promotion at M1 close (DECISIONS D6) and it executes
+      here at M2 start (DECISIONS D9).
+
+      **Import-layering note (disclosure)**: this field is declared in
+      `Causation.lean`, which sits *below* `Ontology2.lean` in the
+      import graph (`InGod` / `god` live there), so the antecedent is
+      stated over the spelled-out `InGod` reading — `inAnother x ∨
+      x = Classical.choose hex` — rather than the `InGod` name.
+      `god hexists` is *by definition* `Classical.choose hexists`
+      (`Ontology2.lean`, [ont-god]), so the field is literally the
+      GAP-24 bridge `InGod hexists x → caditIntellectumInfinitum x`;
+      consumers pass `InGod`-typed hypotheses directly and Lean
+      unfolds the two defs. The antecedent quantifies over the
+      existence witness `hex : ∃ g, IsGod g` — the same standing
+      premise (`hexists`) the consuming theorems already carry — not
+      over a God-object the class cannot name.
+
+      **Instance-generality note (disclosure)**: the antecedent's
+      EthicaWorld instance is quantified *inside* the field
+      (`∀ [inst : EthicaWorld Thing] …`) rather than pinned to the
+      class's `CausalWorld` parent path. Reason: the modal layer's
+      god-instantiated witnesses (`ModalForm.lean`) carry their own
+      `EthicaWorld` instance path (`ModalCausalWorld →
+      ModalEthicaWorld`), and the two paths are not defeq at the
+      class-generic level (the same diamond the
+      `modal_god_witnesses` doc comment documents). Quantifying over
+      the reading-instance keeps the field literal — for every
+      reading of the Def.-vocabulary under which `x` is in God, `x`
+      falls within the infinite intellect's sphere — and makes the
+      base-to-modal composition elaborate on either path. At
+      single-world call sites the quantifier is discharged by the
+      ambient instance and the field reduces to the plain bridge.
+
+      **What is NOT committed**: no cardinality content and no
+      converse (the converse direction — cadit → in God — is A27's
+      sibling territory and stays unconstrained); see
+      `docs/auxiliary_axioms.md` §III.D (A31) and GAP-24 (closed by
+      this promotion). -/
+  ax_inGod_under_infinite_intellect :
+    ∀ [inst : EthicaWorld Thing]
+      (hex : ∃ g : Thing, @IsGod Thing inst g) (x : Thing),
+      (@inAnother Thing inst x ∨
+        x = @Classical.choose Thing (@IsGod Thing inst) hex) →
+      caditIntellectumInfinitum x
+
 /-! ## A small helper: symmetry of `sameNature`. -/
 
 set_option linter.unusedSectionVars false in

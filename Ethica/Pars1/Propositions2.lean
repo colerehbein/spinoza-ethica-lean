@@ -267,8 +267,9 @@ theorem prop_16c2_causePerSe (hexists : ∃ g : Thing, IsGod g) :
 /-- **Mechanical finding on GAP-22's naive encoding** (Task 16, the
     1p16c3 audit): under the P29 machinery, the candidate encoding
     `¬ ∃ c, Cause c (god hexists)` is not merely underivable — it is
-    **refuted**: the P29 chain (P15 + the GAP-24 coverage + A27 +
-    the GAP-21 `hbridge`) delivers `Cause (god hexists) (god hexists)`
+    **refuted**: the P29 chain (P15 + the A31 coverage — the promoted
+    GAP-24 bridge — + A27 + the GAP-21 `hbridge`) delivers
+    `Cause (god hexists) (god hexists)`
     itself, since God is in God (`god_isInGod`) and so falls under
     the coverage. This is *correct*, not a bug: God is *causa sui* —
     the modal layer's A23 (`PSRSelfCause`) independently commits
@@ -280,13 +281,12 @@ theorem prop_16c2_causePerSe (hexists : ∃ g : Thing, IsGod g) :
     design). See GAP-22's updated assessment in `docs/gaps.md`. -/
 theorem prop_16c3_selfCause (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
-      Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x) :
+      Cause (god hexists) x) :
     Cause (god hexists) (god hexists) :=
   hbridge (god hexists)
     (CausalAxioms.ax_exNecessitateDivinae (god hexists)
-      (hcover (god hexists) (god_isInGod hexists)))
+      (CausalAxioms.ax_inGod_under_infinite_intellect hexists
+        (god hexists) (god_isInGod hexists)))
 
 end prop_16
 
@@ -507,23 +507,29 @@ open EthicaWorld CausalWorld
     propositionis 16 hujus) Deus rerum quæ in ipso sunt, est
     causa"*).
 
-    Two explicit §5 hypotheses price the composition:
+    One explicit §5 hypothesis prices the composition:
     - `hbridge` — the GAP-21 sequitur → `Cause` identification (the
-      same bridge `prop_16c1_efficientCause` runs under);
-    - `hcover` — the P16c1 quantifier runs over
-      `caditIntellectumInfinitum`, while "omnium rerum" quantifies
-      over everything in God; the coverage bridge `InGod →
-      caditIntellectumInfinitum` ("everything in God falls within the
-      sphere of the infinite intellect") is uncommitted — GAP-24. -/
+      same bridge `prop_16c1_efficientCause` runs under).
+
+    The P16c1-quantifier routing ("omnium rerum" vs
+    `caditIntellectumInfinitum`) no longer travels as a §5
+    hypothesis: the coverage bridge `InGod hexists x →
+    caditIntellectumInfinitum x` ("everything in God falls within the
+    sphere of the infinite intellect") was promoted to the
+    `CausalAxioms` field `ax_inGod_under_infinite_intellect` (A31) per
+    the gaps.md §6(a)–(d) protocol — owner ruling D6, executed at M2
+    start (DECISIONS D9). GAP-24 is closed by that promotion; this
+    theorem's remaining premise is `hbridge` alone (registry row
+    1p18). -/
 theorem prop_18_causaImmanens (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
-      Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x) :
+      Cause (god hexists) x) :
     ∀ x : Thing, InGod hexists x →
       Cause (god hexists) x ∧ InGod hexists x :=
   fun x hin =>
-    ⟨prop_16c1_efficientCause hexists hbridge x (hcover x hin), hin⟩
+    ⟨prop_16c1_efficientCause hexists hbridge x
+      (CausalAxioms.ax_inGod_under_infinite_intellect hexists x hin),
+      hin⟩
 
 /-- Prop. XVIII, the 'non vero transiens' half (hypothesis-free core).
 

@@ -19,8 +19,10 @@
     determinism-content is exactly what the *unconditional* coverage
     would have delivered. The GAP-24 `hcover` bridge (InGod →
     caditIntellectumInfinitum), priced *from the antecedent* for
-    P26/P27 so as not to preempt P29 (GAP-31), is now priced
-    *unconditionally*: composed with P15 (everything is in God) and
+    P26/P27 so as not to preempt P29 (GAP-31), fired its A31
+    promotion trigger here and now rides the `CausalAxioms` field
+    `ax_inGod_under_infinite_intellect` (§6(a)–(d), DECISIONS D9):
+    composed with P15 (everything is in God) and
     A27, it delivers the follows-from half for every thing, and the
     GAP-21 `hbridge` converts it into divine causation — the
     determination content ("determinata sunt ad … operandum") in the
@@ -114,22 +116,21 @@ open EthicaWorld CausalWorld
     P21/P27); therefore all things are determined by the divine
     necessity. The quantifier-routing leap — from the monism to the
     P16 machinery — is exactly the GAP-24 coverage bridge
-    (`InGod hexists x → caditIntellectumInfinitum x`), priced here
-    **unconditionally**: the Task 13 review found that this
-    unconditional coverage is precisely P29's determinism-content,
-    which is why P26/P27's `hdetcover` was priced *from the
-    antecedent* (GAP-31) — to leave P29's stronger claim unclaimed.
-    (Fold-in, Task 14 review: promotion of the A31-candidate to a
-    `CausalAxioms` field is DEFERRED until the §6(a)–(d) protocol
-    executes — `hcover` remains an explicit §5 hypothesis here.)
+    (`InGod hexists x → caditIntellectumInfinitum x`), whose
+    unconditional need here (Task 13 review) fired the A31
+    promotion trigger, and which now rides the `CausalAxioms`
+    field `ax_inGod_under_infinite_intellect` — promoted per the
+    gaps.md §6(a)–(d) protocol at M2 start (owner ruling D6,
+    executed as DECISIONS D9). This also confirmed GAP-31's earlier
+    decision to price P26/P27's `hdetcover` *from the antecedent* —
+    to leave P29's stronger claim to its own pricing (D7 keeps
+    A37 in §5 form).
 
     Hypothesis set:
-    - `hcover` — the GAP-24 coverage bridge, unconditional
-      (an A31-candidate promotion trigger: a downstream theorem
-      finally needs it so);
     - `hbridge` — the GAP-21 order-of-reasons → causes bridge,
-      reused from `prop_16c1_efficientCause` (GAP-24's pricing
-      note applies: one §5 hypothesis per caller).
+      reused from `prop_16c1_efficientCause` (one §5 hypothesis
+      per caller). The coverage no longer travels as a hypothesis:
+      it is the A31 field.
 
     Conclusion: for every `x`, `sequiturAbsolutaNatura x` (the
     A27 route through the coverage) and `Cause (god hexists) x`
@@ -148,13 +149,12 @@ theorem prop_29_allDeterminedByDivineNature
     (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x)
     (x : Thing) :
     sequiturAbsolutaNatura x ∧ Cause (god hexists) x := by
   have hin : InGod hexists x := prop_15_omneInDeo hexists x
   have hseq : sequiturAbsolutaNatura x :=
-    CausalAxioms.ax_exNecessitateDivinae x (hcover x hin)
+    CausalAxioms.ax_exNecessitateDivinae x
+      (CausalAxioms.ax_inGod_under_infinite_intellect hexists x hin)
   exact ⟨hseq, hbridge x hseq⟩
 
 /-- Prop. XXIX — the scholium's definitional content, priced
@@ -173,16 +173,16 @@ theorem prop_29_allDeterminedByDivineNature
     clause had no primitive when the definition was written, and the
     refinement is deferred). Under P29's own coverage pricing the
     dropped clause is recoverable: every natura-naturata thing
-    follows from the divine nature. Same hypothesis set as row
-    1p29 (`hcover` — GAP-24; A27). Registered separately for the
+    follows from the divine nature. Same machinery as row
+    1p29 (the A31 coverage field + A27; GAP-24 closed by the
+    §6 promotion). Registered separately for the
     coverage audit (the 1p15b pattern). -/
 theorem prop_29_naturataSequitur
     (hexists : ∃ g : Thing, IsGod g)
-    (hcover : ∀ x : Thing, InGod hexists x →
-      caditIntellectumInfinitum x)
     (x : Thing) (hnn : NaturaNaturata hexists x) :
     sequiturAbsolutaNatura x :=
-  CausalAxioms.ax_exNecessitateDivinae x (hcover x hnn.2)
+  CausalAxioms.ax_exNecessitateDivinae x
+    (CausalAxioms.ax_inGod_under_infinite_intellect hexists x hnn.2)
 
 /-! ## Propositio XXIX, Scholium — quoted, not formalised
 

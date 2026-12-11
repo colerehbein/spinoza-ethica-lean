@@ -19,8 +19,9 @@
     Corollary I machinery (A27 + the GAP-21 `hbridge`), entered
     through the *determination-coverage bridge* `hdetcover` — GAP-31,
     A37-candidate — the GAP-24 `hcover` pattern priced from the
-    antecedent, so P29's stronger unconditional claim is not
-    preempted.
+    antecedent (per D7 the A37-candidate stays §5-priced, while the
+    A31 sibling was promoted at M2 start), so P29's stronger
+    unconditional claim is not preempted.
   - the *self-determination* half: what is not determined by God
     cannot determine itself. Derivable from the first half by
     instantiating the determination witness with `x` itself — audit
@@ -187,7 +188,9 @@ open EthicaWorld CausalWorld
     (`∃ c, Cause c x → caditIntellectumInfinitum x`): the GAP-24
     `hcover` pattern, priced *from the antecedent* so that P29's
     stronger unconditional claim ("omnia ex necessitate divinæ
-    naturæ determinata") is not preempted — GAP-31, A37-candidate.
+    naturæ determinata") is not preempted — GAP-31, A37-candidate
+    (D7: the antecedent-priced form is kept even though the A31
+    sibling of the pattern was promoted at M2 start).
 
     The *demonstratio*'s own route runs through P25 + P16 (the
     determiner is positive; God is the efficient cause of its

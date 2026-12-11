@@ -14,11 +14,11 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Modal.prop_20_existenceEssenceUnity` | (none) |
 | `Ethica.Pars1.Modal.prop_29_noContingent` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_33_modal` | Classical.choice |
-| `Ethica.Pars1.Modal.prop_33_productionAtEveryWorld` | (none) |
+| `Ethica.Pars1.Modal.prop_33_productionAtEveryWorld` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_35_modal` | Classical.choice |
-| `Ethica.Pars1.Modal.prop_35_necessaryExistence` | (none) |
+| `Ethica.Pars1.Modal.prop_35_necessaryExistence` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | (none) |
+| `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_A14_demote_via_PSR` | (none) |
 | `Ethica.Pars1.Modal.prop_A15_demote_via_decomposition` | (none) |
 | `Ethica.Pars1.Modal.substance_exists_at_every_world` | (none) |
@@ -38,7 +38,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | (none) |
 | `Ethica.Pars1.prop_15_nihilSineDeo` | Classical.choice |
 | `Ethica.Pars1.prop_15_omneInDeo` | Classical.choice |
-| `Ethica.Pars1.prop_16_exNecessitateDivinae` | (none) |
+| `Ethica.Pars1.prop_16_exNecessitateDivinae` | Classical.choice |
 | `Ethica.Pars1.prop_16c1_efficientCause` | Classical.choice |
 | `Ethica.Pars1.prop_16c2_causePerSe` | Classical.choice |
 | `Ethica.Pars1.prop_16c3_selfCause` | Classical.choice |
@@ -70,7 +70,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_26_determinedByGod` | Classical.choice |
 | `Ethica.Pars1.prop_26_notSelfDetermining` | Classical.choice |
 | `Ethica.Pars1.prop_27_noUndeterminedEffect` | Classical.choice |
-| `Ethica.Pars1.prop_28_excludes` | (none) |
+| `Ethica.Pars1.prop_28_excludes` | Classical.choice |
 | `Ethica.Pars1.prop_28_finiteIsMode` | Classical.choice |
 | `Ethica.Pars1.prop_28_notWellFounded` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_onestep` | (none) |
@@ -78,8 +78,8 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_29_allDeterminedByDivineNature` | Classical.choice |
 | `Ethica.Pars1.prop_29_naturataSequitur` | Classical.choice |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
-| `Ethica.Pars1.prop_2_forms_equivalent` | (none) |
-| `Ethica.Pars1.prop_2_via_def3` | (none) |
+| `Ethica.Pars1.prop_2_forms_equivalent` | Classical.choice |
+| `Ethica.Pars1.prop_2_via_def3` | Classical.choice |
 | `Ethica.Pars1.prop_30_nothingButGod` | Classical.choice |
 | `Ethica.Pars1.prop_31_intellectNaturata` | Classical.choice |
 | `Ethica.Pars1.prop_31_modeNaturata` | Classical.choice |
@@ -89,10 +89,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_32c2_intellectWillLikeAllNature` | Classical.choice |
 | `Ethica.Pars1.prop_33_noSecondGod` | Classical.choice |
 | `Ethica.Pars1.prop_34_potentiaEssentia` | Classical.choice |
-| `Ethica.Pars1.prop_35_conceivedNecessary` | (none) |
+| `Ethica.Pars1.prop_35_conceivedNecessary` | Classical.choice |
 | `Ethica.Pars1.prop_36_effectFollows` | Classical.choice |
-| `Ethica.Pars1.prop_3_noCommonNoCause` | (none) |
-| `Ethica.Pars1.prop_3_noCommonNoCause_symm` | (none) |
+| `Ethica.Pars1.prop_3_noCommonNoCause` | Classical.choice |
+| `Ethica.Pars1.prop_3_noCommonNoCause_symm` | Classical.choice |
 | `Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory` | (none) |
 | `Ethica.Pars1.prop_4_partition` | (none) |
 | `Ethica.Pars1.prop_5_uniqueSubstancePerAttribute` | (none) |

@@ -349,9 +349,10 @@ to ~12 commitments. Sub-categorisation by role:
   the demote outcome documents whether the derivation is a
   reduction (Della Rocca line) or a relocation / partial-fail
   (Bennett line).
-- **§III.D** — Causal-layer commitment (A27). Prop. XVI's content
-  claim as a `CausalAxioms` field, on the follows-from vocabulary
-  introduced per GAP-17's resolution path.
+- **§III.D** — Causal-layer commitments (A27, A31). Prop. XVI's
+  content claim and the P18 'omnium rerum' coverage bridge as
+  `CausalAxioms` fields, on the follows-from / in-God vocabulary
+  introduced per GAP-17's and GAP-24's resolution paths.
 
 A note on the structural adjacency of A14 and A15:
 
@@ -702,6 +703,93 @@ parity with the A12/A13 demote entries.
 
 ---
 
+## A31 — Everything in God falls within the sphere of the infinite intellect
+
+**Status**: ✅ committed (M2, 2026-12-10). A `CausalAxioms` field
+(`ax_inGod_under_infinite_intellect`,
+`Ethica/Pars1/Causation.lean`), promoted from the explicit §5
+hypothesis `hcover` per the `gaps.md` §6(a)–(d) protocol — owner
+ruling D6 (`docs/DECISIONS.md`, executed as D9). Section III because
+it is a substantive quantifier-routing commitment, not a definitional
+bridge: it is the unstated premise P18's *demonstratio* routes
+through (*"omnium rerum"* → P16c1's quantifier) and the unconditional
+premise P29's determinism content consumed (the fired promotion
+trigger).
+
+**Lean signature** (in `CausalAxioms`):
+```lean
+ax_inGod_under_infinite_intellect :
+  ∀ [inst : EthicaWorld Thing]
+    (hex : ∃ g : Thing, @IsGod Thing inst g) (x : Thing),
+    (@inAnother Thing inst x ∨
+      x = @Classical.choose Thing (@IsGod Thing inst) hex) →
+    caditIntellectumInfinitum x
+```
+
+**Why we add it**: P18's *demonstratio* infers from P16 Corollary I
+that God is the cause of the things that are in him, but P16c1's
+quantifier runs over `caditIntellectumInfinitum` while "omnium rerum"
+(via P15) quantifies over everything in God. Connecting the two
+domains needs exactly this coverage bridge — a substantive commitment
+absent from the stated register (it is NOT a restatement of A27,
+which runs the other way: cadit → sequitur). It first travelled as
+the §5 hypothesis `hcover` (GAP-24); the Task 13/14 reviews found
+P29's determinism content needs it unconditionally, which fired the
+promotion trigger; the owner scheduled the §6 promotion for M2 start
+(D6) and it executed there.
+
+**Two encoding disclosures** (both priced in the field doc comment):
+- *Import layering*: the field lives in `Causation.lean`, below
+  `Ontology2.lean`, so the antecedent is stated over the spelled-out
+  `InGod` reading (`inAnother x ∨ x = Classical.choose hex`) rather
+  than the `InGod` name; `god hexists` is by definition
+  `Classical.choose hexists` ([ont-god]), so the field is literally
+  the bridge. Consumers pass `InGod`-typed hypotheses directly.
+- *Instance generality*: the antecedent's `EthicaWorld` reading-
+  instance is quantified *inside* the field rather than pinned to the
+  class's `CausalWorld` parent path, because the modal layer's
+  god-instantiated witnesses carry their own instance path
+  (`ModalCausalWorld → ModalEthicaWorld`) and the two paths are not
+  defeq at the class-generic level (the same diamond
+  `ModalForm.lean`'s `modal_god_witnesses` note documents). At
+  single-world call sites the quantifier is discharged by the
+  ambient instance and the field reduces to the plain bridge.
+
+**What is NOT committed**: no cardinality content; no converse (the
+cadit → in-God direction stays unconstrained).
+
+**Commentary**: Bennett 1984 §19 would resist reading "omnium rerum"
+as routing through the infinite-intellect quantifier at all; the
+bridge is the visible price of the Della-Rocca-line composition the
+P29–P36 arc runs on. Same split standard as A12/A13/A27: commit what
+the demonstrations consume, keep the excess priced.
+
+**Used by**: `prop_16c3_selfCause` (transitively, via A27),
+`prop_18_causaImmanens`, `prop_29_allDeterminedByDivineNature`,
+`prop_29_naturataSequitur` (via A27),
+`prop_32_willNecessary`, `prop_32c2_intellectWillLikeAllNature`,
+`prop_34_potentiaEssentia`, `prop_36_effectFollows` (all transitively
+via the P29 machinery), `Modal.prop_33_modal`, `Modal.prop_35_modal`,
+`Modal.prop_29_noContingent` (transitively).
+
+**Closes**: GAP-24.
+
+**Related GAPs**: GAP-21 (the sequitur → efficient-`Cause` bridge
+that still travels as a §5 hypothesis — NOT promoted by this
+protocol run), GAP-31 (A37-candidate, antecedent-priced per D7; the
+`hcover`-pattern sibling stays §5).
+
+**Demote-path note (parity with A27)**: no modal-translation route
+exists — the modal layer has no counterpart for the `InGod` /
+in-God reading (its causation vocabulary is `causeAt`; its existence
+vocabulary is `existsAt`), so A31 has nothing to translate into; a
+PSR-flavoured candidate ("everything in God is intelligible to the
+infinite intellect because everything must be intelligible") would
+relocate the commitment, not reduce it. Not attempted; recorded for
+parity with the A27 demote entry.
+
+---
+
 # Modal-layer auxiliary axioms
 
 The following auxiliary axioms live in
@@ -859,6 +947,7 @@ the structural status of the §III.A axioms:
 | A14 | A24 (`PSREssencePerception`) | Full success | Trivial redescription, equal strength |
 | A15 | A25 + A26 (`PSRPlenitude`) | Decomposition only | Irreducible (Bennett-line evidence #2) |
 | A27 | — | Not attempted | No modal-translation route (see A27 demote-path note) |
+| A31 | — | Not attempted | No modal-translation route (see A31 demote-path note) |
 
 **Counter-models** (`Ethica/Pars1/Models/Counterexamples.lean`)
 provide the kernel-level hard facts for the two irreducibility
@@ -1034,6 +1123,7 @@ PSR-reducible and which are not.
 | A14 | Full success, trivially | Redescription at equal strength (Attribute ↔ essence-perception) |
 | A15 | Decomposition only via A25 + A26 — plenitude alone fails | Irreducible (Bennett-line evidence #2) |
 | A27 | Not attempted | No modal-translation route (see A27 demote-path note; a PSR candidate would relocate, not reduce) |
+| A31 | Not attempted | No modal-translation route (see A31 demote-path note; a PSR candidate would relocate, not reduce) |
 
 **Bennett-honest scoping**: A24 is PSR-flavoured. Same caveat as
 A22, A23 — the demote tells us about the *structure* of

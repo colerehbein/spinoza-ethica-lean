@@ -150,6 +150,13 @@ instance causalAxioms : CausalAxioms Unit where
   -- A27 (Prop. XVI content claim): vacuous on `Unit` — everything is
   -- `True` under both P16 primitives.
   ax_exNecessitateDivinae _ _ := trivial
+  -- A31 (the promoted GAP-24 coverage bridge, §6(a)–(d), DECISIONS
+  -- D9): vacuous on `Unit` — `caditIntellectumInfinitum` is `True`
+  -- under the `CausalWorld Unit` instance, so the field holds for
+  -- any antecedent. The model migrates with the promotion per
+  -- gaps.md §6(d); it is a Spinoza-line model and instantiates the
+  -- full axiom set.
+  ax_inGod_under_infinite_intellect _ _ _ := trivial
   ax5_noCommonNoIntelligibility := by
     intro x y _ _ hno _
     -- `sameNature () ()` is True (witnessed by `()` itself, which is

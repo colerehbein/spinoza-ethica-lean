@@ -1065,16 +1065,26 @@ derive it at the modal layer (a world-relative reading of P16's
 gloss). Either is a fresh Section III commitment — a relocation, not
 an elimination.
 
-**Status**: ⏳ open; `prop_18_causaImmanens` runs under the explicit
-`hcover` hypothesis (registry row 1p18, partial, GAP-21 + GAP-24).
-The hypothesis-free 'non vero transiens' half
+**Status**: ✅ **CLOSED by promotion (M2, 2026-12-10)** — the
+§6(a)–(d) protocol executed at M2 start per the owner ruling D6
+(executed as DECISIONS D9): the A31-candidate is now the
+`CausalAxioms` field `ax_inGod_under_infinite_intellect`
+(auxiliary_axioms.md §III.D, with its demote-path note per the A27
+precedent). Every consuming theorem lost its `hcover` parameter
+(rows 1p18 / 1p29 / 1p29b / 1p32b / 1p32c2 / 1p34 / 1p36 /
+mprop_33_godInstantiated / mprop_35_godInstantiated /
+mprop_29_noContingent; 1p16c3b unchanged in signature); the
+`SingleSubstance` model discharges the new field and `TwoSubstance`
+(never a `CausalAxioms` carrier) required no migration. The
+hypothesis-free 'non vero transiens' half
 (`prop_18_noTransientEffect`) is proved from P15 alone (row 1p18b).
 
 **M1 gate ruling (D6, 2026-12-10, owner)**: the fired trigger is
 confirmed — the §6(a)–(d) promotion of the A31-candidate is
 **scheduled for M2 start** (not executed at M1). Until then
 `hcover` remains the explicit §5 hypothesis everywhere it is
-consumed.
+consumed. *(Superseded by the M2 execution above; kept for the
+record — the ruling scheduled it, D9 executed it.)*
 
 **Task 14 note (fold-in)**: the A31-candidate's **promotion trigger
 has fired** — a downstream theorem (P29's determinism content, row
@@ -1085,7 +1095,8 @@ cross-references a fired trigger, not a pending one: P29 now pays
 for the coverage where its own statement requires it. The promotion
 itself (a `CausalAxioms` field per §6(a)–(d)) is **deferred** —
 `hcover` remains an explicit §5 hypothesis in every theorem that
-consumes it.
+consumes it. *(Historical: the deferral ended at M2 start with the
+D9 execution recorded above.)*
 
 ---
 
@@ -1446,7 +1457,11 @@ gain).
 1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21). **M1 gate ruling
 (D7, 2026-12-10, owner)**: **keep** the antecedent-priced form —
 the post-P29 derivability above stays recorded, no proof rewrites;
-revisit only if a downstream theorem blocks on this form.
+revisit only if a downstream theorem blocks on this form. **M2 note
+(2026-12-10)**: the A31 sibling of the `hcover` pattern *was*
+promoted at M2 start (DECISIONS D9 — its trigger had fired); the
+A37-candidate itself stays §5-priced per this ruling, which is
+unaffected by the promotion.
 
 ---
 
@@ -1721,7 +1736,50 @@ would relocate, not reduce. Attempt-analysis recorded, not
 mechanically attempted.
 
 **Status**: ⏳ open (§5 hypothesis; A41-candidate). Registry row
-1p36 (partial, GAP-36 + GAP-24).
+1p36 (partial, GAP-36; the GAP-24 coverage it composed with was
+promoted to the A31 field at M2 start — DECISIONS D9 — and is no
+longer a gap of the row).
+
+---
+
+## GAP-37 — Pars II stated-axiom encoding shortfalls (A1'/A2'/A3'/A4'/A5')
+
+**Location**: `Ethica/Pars2/Ontology.lean` — the `Pars2Axioms` class
+(fields `ax21`–`ax25`); registry rows 2a1–2a5.
+
+**Issue**: Pars II's five stated axioms are encoded as typeclass
+fields (stated axioms, not Section III commitments), but four halves
+exceed the base vocabulary and are quoted-and-disclosed rather than
+mechanised, following the honest-labelling rule:
+- **2a1** second half — *"ex naturæ ordine tam fieri potest ut hic et
+  ille homo existat quam ut non existat"*: a *possibility* claim
+  about the order of nature; no possibility operator at this layer
+  (the modal layer's world machinery is the natural resolution
+  path).
+- **2a2** — *"Homo cogitat"* is encoded as the composite individual
+  being a mode of thinking; the mind/body decomposition that would
+  split the thinking-half off the composite is downstream (2p11–2p13).
+- **2a3** second half — *"At idea dari potest quamvis nullus alius
+  detur cogitandi modus"*: same possibility-shape as 2a1's second
+  half. Also NOT carried: the intentionality of the required idea
+  (*"idea rei amatæ"* — of the thing loved), which is the idea/ideatum
+  machinery (GAP-34's family).
+- **2a4** — the *sentimus* half ("we feel/perceive") is absorbed into
+  the statement's evidential force; the perceiver machinery is
+  2p12–2p19 territory (and GAP-34's family).
+- **2a5** — *sentimus* and *percipimus* are carried by the single
+  `percipitur` primitive (two verbs read as one felt-perception
+  relation).
+
+**Resolution path**: the possibility-claims (2a1/2a3 second halves)
+wait for a Pars II modal/possibility layer; the intentionality and
+perceiver halves wait for the idea/ideatum machinery (GAP-34) and the
+2p11–2p13 mind/body arc. All are disclosures, not silent drops.
+
+**Status**: ⏳ open (disclosure register for the Pars II axiom
+encodings). Registry rows 2a1–2a5 (partial, GAP-37). Pars II
+propositions are NOT yet mechanised; this GAP prices the encoding
+shortfalls of the ontology module itself.
 
 ---
 
