@@ -67,9 +67,15 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_28_notWellFounded` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_onestep` | (none) |
 | `Ethica.Pars1.prop_28_regress` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_29_allDeterminedByDivineNature` | Classical.choice |
+| `Ethica.Pars1.prop_29_naturataSequitur` | Classical.choice |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |
 | `Ethica.Pars1.prop_2_via_def3` | (none) |
+| `Ethica.Pars1.prop_30_nothingButGod` | Classical.choice |
+| `Ethica.Pars1.prop_31_intellectNaturata` | Classical.choice |
+| `Ethica.Pars1.prop_31_modeNaturata` | Classical.choice |
+| `Ethica.Pars1.prop_31_willNaturata` | Classical.choice |
 | `Ethica.Pars1.prop_3_noCommonNoCause` | (none) |
 | `Ethica.Pars1.prop_3_noCommonNoCause_symm` | (none) |
 | `Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory` | (none) |

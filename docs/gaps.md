@@ -677,6 +677,18 @@ redefine as `Intellect x := NaturaNaturata x ∧ conceivedThroughThought x`
 new attribute-relation over modes (modal-layer `hasAttribute`
 territory).
 
+**Task 14 note**: the alias is now load-bearing for P31's
+classification: since `Intellect` / `Will` unfold to `NaturaNaturata`,
+the "is natura naturata" half of P31 is definitional, while the
+"non vero naturans" half is proved without the alias (P1 + A10 + A8 +
+A1ₑ — rows 1p31 / 1p31b / 1p31c). What the alias still cannot do:
+distinguish intellect (or will) from any other mode of God, nor a
+finitus from an infinitus intellect, nor deliver the demonstratio's
+premise that intellect is *certum tantum modus cogitandi* conceived
+through absolute thought. P30's comprehension half (row 1p30; the A6
+comprehension-reality bridge) is the adjacent thought-side blocker —
+GAP-34.
+
 **Status**: ⏳ deferred. The alias is honest about being incomplete
 via the doc comment and the registry rows ont-Intellect / ont-Will
 (status partial).
@@ -1303,6 +1315,19 @@ determination-coverage counterpart); a PSR candidate would
 relocate, not reduce. Attempt-analysis recorded, not mechanically
 attempted.
 
+**Task 14 note**: the review's finding is now realized. P29's
+determinism-content (`prop_29_allDeterminedByDivineNature`, row 1p29)
+is exactly what the *unconditional* coverage would have delivered —
+so the GAP-24 `hcover` bridge (InGod → caditIntellectumInfinitum,
+A31-candidate) is priced **unconditionally** at row 1p29, composed
+with P15 + A27 and the GAP-21 `hbridge`. This confirms the pricing
+decision above: had `hdetcover` been unconditional, it would have
+preempted P29 before its own row was mechanised; instead P29 now pays
+for the coverage where its own statement requires it. The
+A31-candidate's promotion trigger has fired (a downstream theorem
+needs the coverage unconditionally) — see GAP-24 and the §6
+promotion protocol.
+
 **Status**: ⏳ open (§5 hypothesis; A37-candidate). Registry rows
 1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21).
 
@@ -1403,6 +1428,67 @@ mechanically attempted for the §5 hypotheses themselves.
 **Status**: ⏳ open (§5 hypotheses; A38/A39/A40-candidates). Registry
 rows 1p28 / 1p28a / 1p28b / 1p28c / 1p28d (partial, GAP-32;
 1p28b additionally GAP-27 + GAP-29).
+
+---
+
+## GAP-33 — P29's contingency half ("nullum datur contingens")
+
+**Location**: `Ethica/Pars1/Propositions6.lean`, the header of
+`prop_29_allDeterminedByDivineNature`; registry row 1p29.
+
+**Issue**: P29's first half — "In rerum natura nullum datur
+contingens" — and the demonstratio's running modal contrast
+("impossibile, non vero contingens") need *contingency/necessity*
+modal vocabulary: a contingency predicate (or its necessitation
+dual) over things. The base layer has no such vocabulary: `Eternal`,
+`involvesExistence`, and the `Cause` cluster do not distinguish
+contingent from necessary existence-status; the modal layer of
+GAP-7 (`ModalEthicaWorld`, `existsAt`, the substantive A3) is the
+natural home. The demonstratio itself concludes the *equivalence* —
+"omnia ex necessitate divinæ naturæ determinata sunt … nullumque
+datur contingens" — so the determinism claim (mechanised, row 1p29)
+is the load-bearing content; the contingency half is deliberately
+NOT faked.
+
+**Resolution path**: at the modal layer, define the contingency
+status (e.g. `Contingens x := ∃ w, existsAt x w ∧ ∃ w', ¬ existsAt
+x w'`, or a necessitation predicate tied to A3's substantive form)
+and derive the modal reading of the determinism claim — a fresh
+modal-layer commitment or a relocation of the GAP-7 machinery's
+use, not an elimination.
+
+**Status**: ⏳ open. Registry row 1p29 (partial, GAP-21 + GAP-24 +
+GAP-33); the determinism half is mechanised.
+
+---
+
+## GAP-34 — P30's comprehension-reality bridge (A6; row 1a6)
+
+**Location**: `Ethica/Pars1/Propositions6.lean`, `prop_30_nothingButGod`
+(doc comment); registry row 1p30; placeholder row 1a6.
+
+**Issue**: P30's demonstratio opens with A6 — *idea vera debet
+convenire cum suo ideato … id quod in intellectu objective
+continetur, debet necessario in natura dari* — the
+comprehension-reality bridge: whatever is contained in the intellect
+(objectively) must be given in nature. The register has no
+comprehension predicate (no idea/ideatum relation, no "objectively
+contained in" relation), and row 1a6 is a `True` placeholder (Pars
+II idea/ideatum machinery). Under P15's monism the nature-side
+classification ("in natura non nisi una substantia datur nempe Deus
+nec ullæ aliæ affectiones quam quæ in Deo sunt") holds of
+*everything*, so the mechanisable content is the classification
+itself (`∀ x, x = god hexists ∨ Mode x`, stated unconditionally per
+the P27 dead-antecedent precedent); the comprehension half — and the
+finitus/infinitus intellect distinction — awaits the A6 machinery.
+
+**Resolution path**: Pars II idea/ideatum machinery (A6's
+substantive form) with an objective-content relation over the
+intellect's ideas; the intellect-as-mode classification (GAP-16) is
+the adjacent prerequisite. The GAP-16 family and row 1a6 carry the
+same territory.
+
+**Status**: ⏳ open. Registry row 1p30 (partial, GAP-16 + GAP-34).
 
 ---
 

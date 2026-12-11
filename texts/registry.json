@@ -1256,7 +1256,7 @@
         "GAP-29",
         "GAP-32"
       ],
-      "notes": "The demonstratio's exclusion step, derivable from the register on its own: a mode follows neither from an attribute's absolute nature (P21's contrapositive) nor from an attribute as modified in P22's sense (P22's contrapositive) — `¬ sequiturAbsolutaNatura x ∧ ¬ sequiturModificato x` for every mode, via P24 (`¬ involvesExistence`, GAP-29's `hD1inSe`) composed with the GAP-27 persistence hypotheses `hpersist`/`hpersistMed` (A33-candidate) — both conclude in `involvesExistence` directly, no A32 detour. This is why P28's finite side gets its own follows-from primitive (`sequiturModificationeFinita`, row ont-sequiturModificationeFinita) rather than reusing `sequiturModificato`: the P22 primitive's modification is infinite-and-eternal by intended reading — sharing it would block P28's finite modes with P21/P22's own machinery; the `sequiturModificato` field doc's 'must also serve P28's finite side, where the condition differs' caveat is resolved by *not* serving it from the same primitive. Audit row (the 1p19a pattern), not a Spinozistic corollary."
+      "notes": "The demonstratio's exclusion step, derivable without fresh P28 commitments (Task 13 fold-in: not hypothesis-free — it rides the §5 hypotheses P24 and P21/P22 already carry, GAP-29's `hD1inSe` and the GAP-27 persistence hypotheses `hpersist`/`hpersistMed`): a mode follows neither from an attribute's absolute nature (P21's contrapositive) nor from an attribute as modified in P22's sense (P22's contrapositive) — `¬ sequiturAbsolutaNatura x ∧ ¬ sequiturModificato x` for every mode, via P24 (`¬ involvesExistence`, GAP-29's `hD1inSe`) composed with the GAP-27 persistence hypotheses `hpersist`/`hpersistMed` (A33-candidate) — both conclude in `involvesExistence` directly, no A32 detour. This is why P28's finite side gets its own follows-from primitive (`sequiturModificationeFinita`, row ont-sequiturModificationeFinita) rather than reusing `sequiturModificato`: the P22 primitive's modification is infinite-and-eternal by intended reading — sharing it would block P28's finite modes with P21/P22's own machinery; the `sequiturModificato` field doc's 'must also serve P28's finite side, where the condition differs' caveat is resolved by *not* serving it from the same primitive. Audit row (the 1p19a pattern), not a Spinozistic corollary."
     },
     {
       "id": "1p28c",
@@ -1343,7 +1343,7 @@
     {
       "id": "1p29",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_29_allDeterminedByDivineNature",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "In rerum natura nullum datur contingens sed omnia ex necessitate divinæ naturæ"
@@ -1352,14 +1352,53 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "Nothing in the universe is contingent, but all things are conditioned to exist and operate"
       },
+      "status": "partial",
+      "gaps": [
+        "GAP-21",
+        "GAP-24",
+        "GAP-33"
+      ],
+      "notes": "`prop_29_allDeterminedByDivineNature` (`Propositions6.lean`) — the determinism half: every thing is determined by the necessity of the divine nature — `∀ x, sequiturAbsolutaNatura x ∧ Cause (god hexists) x`. Task 13 review's finding realized: the determinism-content is exactly what the *unconditional* coverage would have delivered, so the GAP-24 `hcover` bridge (InGod → caditIntellectumInfinitum — A31-candidate) is priced **unconditionally** here (composed with P15 + A27 for the follows-from half, and the GAP-21 `hbridge` for the Cause half), confirming GAP-31's earlier decision to price P26/P27's `hdetcover` from the antecedent so P29's stronger claim stayed unclaimed. NOT carried: the *contingency* half ('nullum datur contingens') — the demonstratio's own modal contrast ('impossibile, non vero contingens') needs contingency/necessity modal vocabulary the base layer lacks; modal layer (GAP-7 machinery) is the resolution path — GAP-33. No fake encoding: the determinism claim is the demonstratio's concluding equivalence. Scholium: row 1p29s; the scholium's definitional content priced as row 1p29b."
+    },
+    {
+      "id": "1p29b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_29_naturataSequitur",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per naturatam autem intelligo id omne quod ex necessitate Dei naturæ sive uniuscujusque Dei attributorum sequitur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By nature viewed as passive I understand all that which follows from the necessity of the nature of God, or of any of the attributes of God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-24",
+        "GAP-17"
+      ],
+      "notes": "Audit row (the 1p15b pattern): the P29 scholium's definitional content, priced — `prop_29_naturataSequitur` (`Propositions6.lean`): every natura-naturata thing follows from the divine nature — `NaturaNaturata hexists x → sequiturAbsolutaNatura x`, under the same unconditional coverage `hcover` (GAP-24, A31-candidate) + A27. This recovers the *follows-from clause the `NaturaNaturata` shell definition drops* (GAP-17's note: the clause had no primitive when the definition was written and the refinement is deferred) — under P29's coverage pricing rather than a definitional refinement, so the refinement itself stays deferred. Latin/elwes: scholium anchor."
+    },
+    {
+      "id": "1p29s",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Antequam ulterius pergam, hic quid nobis per Naturam naturantem et quid per Naturam naturatam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Before going any further, I wish here to explain, what we should understand by nature viewed as active"
+      },
       "status": "deferred",
       "gaps": [],
-      "notes": "Depends on Prop. XXV–XXVIII."
+      "notes": "Scholium of Prop. XXIX — quoted structurally (`Propositions6.lean`), not formalised (the 1p19n pattern). Content: the natura naturans / natura naturata definitions. The definitional content IS mechanised vocabulary (rows ont-NaturaNaturans / ont-NaturaNaturata, Ontology2.lean) and the scholium's dropped follows-from clause is recoverable under P29's coverage (row 1p29b); the remaining clause — 'Deus quatenus ut causa libera consideratur' — rides the Def. VII vocabulary whose bridge is GAP-23's `hD7bridge` (the free-cause reading of 1p14c1 + 1p17c2); quotation, not mechanisation. Latin/elwes: scholium anchor, no corollary idiom in the source (P29 has a scholium after the demonstratio)."
     },
     {
       "id": "1p30",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_30_nothingButGod",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Intellectus actu finitus aut actu infinitus Dei attributa Deique affectiones"
@@ -1368,14 +1407,17 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "Intellect, in function (''actu'') finite, or in function infinite, must comprehend the attributes of God"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on A6 + Pars II prerequisites."
+      "status": "partial",
+      "gaps": [
+        "GAP-16",
+        "GAP-34"
+      ],
+      "notes": "`prop_30_nothingButGod` (`Propositions6.lean`) — the demonstratio's nature-side classification, stated as the strongest licensed form: `∀ x, x = god hexists ∨ Mode x` (P4 + P14; hypothesis-free given `hexists`). The demonstratio routes A6 — 'idea vera debet convenire cum suo ideato … id quod in intellectu objective continetur, debet necessario in natura dari' — and then 1p14c1 + P15; the A6 comprehension-reality bridge is a placeholder (row 1a6, Pars II idea/ideatum machinery) and the register has no comprehension predicate, so under P15's monism a comprehension antecedent (e.g. via `caditIntellectumInfinitum`) would be dead — absorbed per the P27 precedent, with disclosure. NOT carried: the comprehension half (GAP-34) and the intellect-as-mode classification with its finitus/infinitus distinction (GAP-16). Flattening caveat: 'Dei attributa' as a class separate from the substance case is not distinguishable at this layer — attributes satisfy `Substance` via the A10 + A8 lift (the P19 route) and route to the named god under P14; the trichotomy collapses to `god ∨ Mode` (GAP-2's substance-only reading)."
     },
     {
       "id": "1p31",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_31_modeNaturata",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas"
@@ -1384,9 +1426,63 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
       },
+      "status": "partial",
+      "gaps": [
+        "GAP-16"
+      ],
+      "notes": "`prop_31_modeNaturata` (`Propositions6.lean`) — the classification for modes generally (the demonstratio's own extension 'ut etiam reliqui modi cogitandi'; the P29 scholium makes natura naturata extensional over all God's attributes' modes): `∀ x, Mode x → NaturaNaturata hexists x ∧ ¬ NaturaNaturans x` — hypothesis-free given the register's Section I commitments (A1ₑ, A8, A10) + P1 + P15. The `NaturaNaturata` half is `Mode x` + P15's monism (exactly the scholium's 'res quæ in Deo sunt'); the `¬ NaturaNaturans` half is load-bearing and proved: the substance disjunct dies by P1 (A1ₑ), the attribute disjunct by A10's per-se route (A10 → per-se-conceived → A8 in-itself → A1ₑ against the mode's in-another half). NOT carried: the demonstratio's premise that intellect is 'certum tantum modus cogitandi' — a determinate mode of *thought*, differing from the other modes and conceived through absolute thought — the thought-mode classification GAP-16 defers (Pars II idea/ideatum machinery). Intellect/will wrappers: rows 1p31b / 1p31c; scholium: row 1p31s."
+    },
+    {
+      "id": "1p31b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_31_intellectNaturata",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16"
+      ],
+      "notes": "Audit half (the 1p19a pattern): the proposition proper over the `Intellect` thin alias — `prop_31_intellectNaturata` (`Propositions6.lean`): `Intellect hexists x → ¬ NaturaNaturans x`. The 'is natura naturata' half is *definitional* (`Intellect` unfolds to `NaturaNaturata`; the alias is GAP-16's); the load-bearing content is the *non-naturans* half, proved as in row 1p31 (P1 + A10 + A8 + A1ₑ). Flattening: the alias does not distinguish intellect from any other mode of God, nor finitus from infinitus — GAP-16."
+    },
+    {
+      "id": "1p31c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_31_willNaturata",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16"
+      ],
+      "notes": "Audit half (the 1p19a pattern): the co-listed half over the `Will` thin alias — `prop_31_willNaturata` (`Propositions6.lean`): `Will hexists x → ¬ NaturaNaturans x`, same shape as row 1p31b. Cupiditas / amor need no separate rows — the same alias family co-listed in the statement ('ut et voluntas, cupiditas, amor etc.'). GAP-16 as in row 1p31b."
+    },
+    {
+      "id": "1p31s",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ratio cur hic loquar de intellectu actu non est quia concedo ullum dari intellectum potentia"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "I do not here, by speaking of intellect in function,"
+      },
       "status": "deferred",
       "gaps": [],
-      "notes": "Pars II territory."
+      "notes": "Scholium of Prop. XXXI — quoted structurally (`Propositions6.lean`), not formalised (the 1p19n pattern). Content: why the statement says *intellectus actu* — the actual/potential intellect distinction is a Pars II idea/ideatum matter (the act of understanding as the most clearly perceived thing); no potential-intellect vocabulary in the register and the distinction is not load-bearing for anything mechanised. Latin/elwes: scholium anchor, no corollary idiom in the source (P31 has a scholium after the demonstratio)."
     },
     {
       "id": "1p32",

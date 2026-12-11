@@ -42,8 +42,10 @@
   are substance-restricted so that mode-causation stays unconstrained,
   and P28 is where that unconstrained space is priced. The encoding
   prices it honestly, in three registers:
-  - the *exclusion* step is derivable from the register on its own
-    (row 1p28b): a mode follows neither immediately (P21's
+  - the *exclusion* step is derivable without fresh P28 commitments
+    (row 1p28b) — it rides P24's and P21/P22's own §5 hypotheses
+    (GAP-29's `hD1inSe`, the GAP-27 persistence hypotheses): a mode
+    follows neither immediately (P21's
     contrapositive, via the GAP-27 persistence hypothesis) nor
     mediately in P22's sense (P22's contrapositive, via `hpersistMed`)
     — this is why the finite side needs its own follows-from primitive
@@ -258,9 +260,10 @@ open EthicaWorld CausalWorld
 
     **Encoding choice (justified)**: the *demonstratio* is one line —
     *patet ex axiomate tertio* — but the base-layer A3 is a `True`
-    placeholder (row 1a3; GAP-7), so the mechanised content is the
-    A3-second-clause side: *si nulla detur determinata causa,
-    impossibile est ut effectus sequatur* — no effect exists without
+    placeholder (row 1a3; GAP-7) and the derivation never consumes
+    it, so the mechanised content is *read against* A3's second
+    clause: *si nulla detur determinata causa, impossibile est ut
+    effectus sequatur* — no effect exists without
     its determinate cause, hence no effect of a determined thing can
     be un-divinely-determined. The statement is the *strongest form*
     the hypotheses deliver: since P26's machinery makes every caused
@@ -338,7 +341,12 @@ theorem prop_28_finiteIsMode (hexists : ∃ g : Thing, IsGod g)
     in so far as the latter is modified by a modification infinite
     and eternal".
 
-    **Derivable from the register on its own**: P24 gives
+    **Derivable without fresh P28 commitments** — but not
+    hypothesis-free: it rides the §5 hypotheses that P24 and P21/P22
+    already carry (a skimming reader should not read "without fresh
+    commitments" as "without hypotheses") — P24's in-se bridge
+    `hD1inSe` (GAP-29, A35-candidate) and the GAP-27 persistence
+    hypotheses `hpersist`/`hpersistMed` (A33-candidate). P24 gives
     `¬ involvesExistence x` for every mode (under GAP-29's in-se
     bridge `hD1inSe`), and both persistence hypotheses (GAP-27,
     A33-candidate) run the other way — `hpersist` from the immediate
