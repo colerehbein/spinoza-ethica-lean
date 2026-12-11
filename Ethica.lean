@@ -10,6 +10,7 @@ import Ethica.Pars1.Definitions
 import Ethica.Pars1.Axioms
 import Ethica.Pars1.Causation
 import Ethica.Pars1.Propositions
+import Ethica.Pars1.Ontology2
 import Ethica.Pars1.Models.SingleSubstance
 import Ethica.Pars1.Models.TwoSubstance
 import Ethica.Pars1.ModalForm

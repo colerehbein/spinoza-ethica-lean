@@ -655,6 +655,64 @@ universality with a different one, not a reduction.
 
 ---
 
+## GAP-16 — Thought-attribute decomposition for `Intellect` / `Will`
+
+**Location**: `Ethica/Pars1/Ontology2.lean`, `Intellect`, `Will`.
+
+**Issue**: P31 ("Intellectus actu … ut et voluntas … ad Naturam
+naturatam, non vero ad naturantem referri debent") treats
+intellect-in-act and will as determinate *modes of thought* —
+Spinoza's demonstration analyses intellect as "certum tantum modus
+cogitandi", conceived through the attribute whose essence expresses
+eternal and infinite thought. The base `EthicaWorld` has no
+thought-attribute machinery (no idea/ideatum relation, no
+attribute-of-modes `hasAttribute`), so the predicates are thin
+aliases over `NaturaNaturata` — same shape as `Free` / `Constrained`
+under GAP-9 — and cannot distinguish intellect or will from any
+other mode of God.
+
+**Resolution path**: When Pars II idea/ideatum machinery lands,
+redefine as `Intellect x := NaturaNaturata x ∧ conceivedThroughThought x`
+(and analogously for `Will`), where `conceivedThroughThought` is a
+new attribute-relation over modes (modal-layer `hasAttribute`
+territory).
+
+**Status**: ⏳ deferred. The alias is honest about being incomplete
+via the doc comment and the registry rows ont-Intellect / ont-Will
+(status partial).
+
+---
+
+## GAP-17 — Follows-from-attribute-nature relation for infinite modes
+
+**Location**: `Ethica/Pars1/Ontology2.lean`,
+`ImmediateInfiniteMode`, `MediateInfiniteMode`.
+
+**Issue**: P21–P23 and the P28 scholium distinguish immediate
+infinite modes (what follows directly from the *absolute nature* of
+an attribute of God — "ea quæ ex absoluta ejus natura necessario
+sequuntur") from mediate infinite modes (what follows from an
+attribute *as modified* — "alia mediantibus his primis"). The base
+layer has no *following-from* relation between things and attribute
+natures, so both predicates currently share the identical
+extensional shell `Mode x ∧ eternal x` (justified extensionally by
+P23: every necessarily-and-infinitely existing mode is an infinite
+mode). The immediate/mediate distinction is relational and is not
+encoded.
+
+**Resolution path**: Introduce a follows-from relation
+(`sequiturAbsolutaNatura : Thing → Prop`, or a modal-layer
+consequence relation parameterised by attribute nature) in
+`Causation.lean` or the modal layer, then refine:
+`ImmediateInfiniteMode x := Mode x ∧ sequiturAbsolutaNatura x` and
+`MediateInfiniteMode x := Mode x ∧ sequiturModificato x`.
+
+**Status**: ⏳ deferred. The shell is honest about being incomplete
+via the doc comments and the registry rows
+ont-ImmediateInfiniteMode / ont-MediateInfiniteMode (status partial).
+
+---
+
 ## Closure protocol
 
 Each gap closure must:

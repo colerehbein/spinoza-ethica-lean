@@ -1394,6 +1394,182 @@
       "status": "deferred",
       "gaps": [],
       "notes": "Prop. III bite-test bench (not started): non-identity `Cause` exercising A4ₛ + A5ₛ contrapositively; current TwoSubstance uses identity-restricted `Cause` so doesn't exercise A4ₛ+A5ₛ. Latin/elwes null: model, no source anchor."
+    },
+    {
+      "id": "ont-god",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.god",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hinc clarissime sequitur IÉ Deum esse unicum hoc est"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Clearly, therefore : 1. God is one, that is"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`god hexists` — the unique substance of Pars I, named. Witness extracted from an explicit existence hypothesis `∃ g, IsGod g` via `Classical.choice` (Prop. XI's existence content is deferred — row 1p11; hypothesis-premise discipline per gaps.md §5, so **no new axiom**). Uniqueness is exactly `prop_14_onlyGodIsSubstance`'s content (anchor 1p14 / 1p14c1)."
+    },
+    {
+      "id": "ont-god_isGod",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.god_isGod",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Helper of [ont-god]: `IsGod (god hexists)` via `Classical.choose_spec`. Latin/elwes null: no direct source anchor. Anchor: ont-god."
+    },
+    {
+      "id": "ont-god_unique",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.god_unique",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Helper of [ont-god]: any `IsGod` coincides with the named witness — `prop_14_onlyGodIsSubstance` routed through `god`. Latin/elwes null: uniqueness content of Prop. XIV. Anchor: 1p14."
+    },
+    {
+      "id": "ont-InGod",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.InGod",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid est, in Deo est et nihil sine Deo esse neque concipi potest"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Whatsoever is, is in God, and without God nothing can be, or be conceived"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`InGod hexists x := inAnother x ∨ x = god hexists` — 'x is in God' (P15 statement). Self-inherence handled definitionally: the base `EthicaWorld` has no binary \"in\" (only unary `inItself`/`inAnother`), post-P14 monism reads `inAnother x` as \"x is in God\", and the identity disjunct carries God's own case (P15's demonstration includes God himself; Def. III: God is in se). Costs no axiom — nothing registered in auxiliary_axioms.md."
+    },
+    {
+      "id": "ont-god_isInGod",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.god_isInGod",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Self-inherence witness: God is in God, via the identity disjunct of `InGod`. Latin/elwes null: helper of [ont-InGod]. Anchor: 1p15."
+    },
+    {
+      "id": "ont-inGod_of_substance",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.inGod_of_substance",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Bridge: every substance is in God (substance case of P15) — `prop_14_onlyGodIsSubstance` routed through the named witness into `InGod`'s identity disjunct. Latin/elwes null: bridge lemma, no direct source anchor. Anchor: 1p14 / 1p15."
+    },
+    {
+      "id": "ont-NaturaNaturans",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.NaturaNaturans",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "per Naturam naturantem nobis intelligendum est id quod in se est et per se concipitur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "by nature viewed as active we should understand that which is in itself, and is conceived through itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Natura naturans (P29 scholium): substance and the attributes of substance expressing eternal and infinite essence; Elwes glosses \"in other words God … as a free cause\" (per 1p14c1 + 1p17c2), so read post-P14 as `Substance x ∨ ∃ s, Substance s ∧ Attribute x s ∧ expressesEternalEssence x`."
+    },
+    {
+      "id": "ont-NaturaNaturata",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.NaturaNaturata",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Per naturatam autem intelligo id omne quod ex necessitate Dei naturæ sive uniuscujusque Dei attributorum sequitur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "By nature viewed as passive I understand all that which follows from the necessity of the nature of God, or of any of the attributes of God"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Natura naturata (P29 scholium): the modes of God's attributes \"in so far as they are considered as things which are in God, and which without God cannot exist or be conceived\" — `NaturaNaturata hexists x := Mode x ∧ InGod hexists x`. God himself excluded (substance, not mode)."
+    },
+    {
+      "id": "ont-Intellect",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.Intellect",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas, cupiditas, amor etc. ad Naturam naturatam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16"
+      ],
+      "notes": "'x is intellect-in-act' (P31): Spinoza analyses intellect as \"certum tantum modus cogitandi\"; the thought-attribute decomposition awaits Pars II idea/ideatum machinery — GAP-16. Thin alias over `NaturaNaturata` (same shape as `Free`/`Constrained` under GAP-9)."
+    },
+    {
+      "id": "ont-Will",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.Will",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Intellectus actu sive is finitus sit sive infinitus, ut et voluntas, cupiditas, amor etc. ad Naturam naturatam"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The intellect in function, whether finite or infinite, as will, desire, love, &c., should be referred to passive nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-16"
+      ],
+      "notes": "'x is will' (P31): co-listed with intellect in P31's statement (\"ut et voluntas, cupiditas, amor etc.\"). Same GAP-16 caveat as [ont-Intellect]: thin alias over `NaturaNaturata` until the thought-attribute machinery distinguishes the modes of thought."
+    },
+    {
+      "id": "ont-ImmediateInfiniteMode",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.ImmediateInfiniteMode",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Cum quædam a Deo immediate produci debuerunt videlicet ea quæ ex absoluta ejus natura necessario sequuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "As certain things must be produced immediately by God, namely those things which necessarily follow from his absolute nature"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-17"
+      ],
+      "notes": "Immediate infinite mode (P21; P28 scholium): what follows directly from the absolute nature of an attribute of God. P23 gives the extensional side (every necessarily-and-infinitely existing mode is an infinite mode), so the shell is `Mode x ∧ eternal x`; the following-from relation (\"ex absoluta natura sequitur\") has no base-layer primitive — GAP-17 — and until then the shell cannot distinguish immediate from mediate."
+    },
+    {
+      "id": "ont-MediateInfiniteMode",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.MediateInfiniteMode",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "alia mediantibus his primis quæ tamen sine Deo nec esse nec concipi possunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "through the means of these primary attributes, which, nevertheless, can neither exist nor be conceived without God"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-17"
+      ],
+      "notes": "Mediate infinite mode (P22; P28 scholium's \"mediantibus his primis\"): what follows from an attribute of God *as modified*. Same GAP-17 caveat as [ont-ImmediateInfiniteMode] — identical definitional shell at this layer; the immediate/mediate distinction is relational and awaits the follows-from machinery."
     }
   ],
   "static": {

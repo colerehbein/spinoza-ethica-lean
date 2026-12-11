@@ -197,6 +197,25 @@ mechanisation altogether.
 
 ---
 
+## Ontology extensions (P15–P36 arc)
+
+| id | kind | lean ref | status | gaps | notes |
+|----|------|----------|--------|------|-------|
+| ont-god | vocabulary | `Ethica.Pars1.god` | ✅ mechanised |  | `god hexists` — the unique substance of Pars I, named. Witness extracted from an explicit existence hypothesis `∃ g, IsGod g` via `Classical.choice` (Prop. XI's existence content is deferred — row 1p11; hypothesis-premise discipline per gaps.md §5, so **no new axiom**). Uniqueness is exactly `prop_14_onlyGodIsSubstance`'s content (anchor 1p14 / 1p14c1). |
+| ont-god_isGod | vocabulary | `Ethica.Pars1.god_isGod` | ✅ mechanised |  | Helper of [ont-god]: `IsGod (god hexists)` via `Classical.choose_spec`. Latin/elwes null: no direct source anchor. Anchor: ont-god. |
+| ont-god_unique | vocabulary | `Ethica.Pars1.god_unique` | ✅ mechanised |  | Helper of [ont-god]: any `IsGod` coincides with the named witness — `prop_14_onlyGodIsSubstance` routed through `god`. Latin/elwes null: uniqueness content of Prop. XIV. Anchor: 1p14. |
+| ont-InGod | vocabulary | `Ethica.Pars1.InGod` | ✅ mechanised |  | `InGod hexists x := inAnother x ∨ x = god hexists` — 'x is in God' (P15 statement). Self-inherence handled definitionally: the base `EthicaWorld` has no binary "in" (only unary `inItself`/`inAnother`), post-P14 monism reads `inAnother x` as "x is in God", and the identity disjunct carries God's own case (P15's demonstration includes God himself; Def. III: God is in se). Costs no axiom — nothing registered in auxiliary_axioms.md. |
+| ont-god_isInGod | vocabulary | `Ethica.Pars1.god_isInGod` | ✅ mechanised |  | Self-inherence witness: God is in God, via the identity disjunct of `InGod`. Latin/elwes null: helper of [ont-InGod]. Anchor: 1p15. |
+| ont-inGod_of_substance | vocabulary | `Ethica.Pars1.inGod_of_substance` | ✅ mechanised |  | Bridge: every substance is in God (substance case of P15) — `prop_14_onlyGodIsSubstance` routed through the named witness into `InGod`'s identity disjunct. Latin/elwes null: bridge lemma, no direct source anchor. Anchor: 1p14 / 1p15. |
+| ont-NaturaNaturans | vocabulary | `Ethica.Pars1.NaturaNaturans` | ✅ mechanised |  | Natura naturans (P29 scholium): substance and the attributes of substance expressing eternal and infinite essence; Elwes glosses "in other words God … as a free cause" (per 1p14c1 + 1p17c2), so read post-P14 as `Substance x ∨ ∃ s, Substance s ∧ Attribute x s ∧ expressesEternalEssence x`. |
+| ont-NaturaNaturata | vocabulary | `Ethica.Pars1.NaturaNaturata` | ✅ mechanised |  | Natura naturata (P29 scholium): the modes of God's attributes "in so far as they are considered as things which are in God, and which without God cannot exist or be conceived" — `NaturaNaturata hexists x := Mode x ∧ InGod hexists x`. God himself excluded (substance, not mode). |
+| ont-Intellect | vocabulary | `Ethica.Pars1.Intellect` | 🟡 partial | GAP-16 | 'x is intellect-in-act' (P31): Spinoza analyses intellect as "certum tantum modus cogitandi"; the thought-attribute decomposition awaits Pars II idea/ideatum machinery — GAP-16. Thin alias over `NaturaNaturata` (same shape as `Free`/`Constrained` under GAP-9). |
+| ont-Will | vocabulary | `Ethica.Pars1.Will` | 🟡 partial | GAP-16 | 'x is will' (P31): co-listed with intellect in P31's statement ("ut et voluntas, cupiditas, amor etc."). Same GAP-16 caveat as [ont-Intellect]: thin alias over `NaturaNaturata` until the thought-attribute machinery distinguishes the modes of thought. |
+| ont-ImmediateInfiniteMode | vocabulary | `Ethica.Pars1.ImmediateInfiniteMode` | 🟡 partial | GAP-17 | Immediate infinite mode (P21; P28 scholium): what follows directly from the absolute nature of an attribute of God. P23 gives the extensional side (every necessarily-and-infinitely existing mode is an infinite mode), so the shell is `Mode x ∧ eternal x`; the following-from relation ("ex absoluta natura sequitur") has no base-layer primitive — GAP-17 — and until then the shell cannot distinguish immediate from mediate. |
+| ont-MediateInfiniteMode | vocabulary | `Ethica.Pars1.MediateInfiniteMode` | 🟡 partial | GAP-17 | Mediate infinite mode (P22; P28 scholium's "mediantibus his primis"): what follows from an attribute of God *as modified*. Same GAP-17 caveat as [ont-ImmediateInfiniteMode] — identical definitional shell at this layer; the immediate/mediate distinction is relational and awaits the follows-from machinery. |
+
+---
+
 ## Modal layer (`Ethica/Pars1/ModalForm.lean`)
 
 | id | kind | lean ref | status | gaps | notes |

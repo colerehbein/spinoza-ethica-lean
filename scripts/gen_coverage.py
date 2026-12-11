@@ -25,7 +25,7 @@ Checks performed (--check; any failure exits 1 with diagnostics on stderr):
       normalized text of its file (Wikisource/HTML markup stripped);
   (c) every column-0 `theorem` name enumerated from Ethica/ (namespace
       stack resolved, same discipline as scripts/axiom_audit.sh) has a
-      registry row of kind proposition|corollary|modal|model;
+      registry row of kind proposition|corollary|modal|model|vocabulary;
   (d) every column-0 `def` declaration in Ethica/Pars1/Definitions.lean
       has a definition row, and every axiom-class field (`ax* :` at field
       indentation) in Ethica/Pars1/Axioms.lean and Ethica/Pars1/Causation.lean
@@ -59,6 +59,7 @@ SECTION_BY_KIND = [
     ("auxiliary", "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A15)"),
     ("proposition", "Propositions (I–XXXVI)"),
     ("corollary", "Corollaries (proved + planned)"),
+    ("vocabulary", "Ontology extensions (P15–P36 arc)"),
     ("modal", "Modal layer (`Ethica/Pars1/ModalForm.lean`)"),
     ("model", "Models (`Ethica/Pars1/Models/`)"),
 ]
@@ -244,14 +245,15 @@ def run_check(registry):
     # --- (c) every column-0 theorem has a coverage row ---
     rows_for_theorems = {}
     for row in registry["items"]:
-        if row["kind"] in ("proposition", "corollary", "modal", "model") and row.get("lean"):
+        if row["kind"] in ("proposition", "corollary", "modal", "model",
+                           "vocabulary") and row.get("lean"):
             rows_for_theorems[lean_name(row["lean"])] = row
     n_theorems = 0
     for qualified in enum_theorems(ETHICA_DIR):
         n_theorems += 1
         bare = qualified.split(".")[-1]
         if bare not in rows_for_theorems:
-            problems.append("(c) theorem '%s' has no registry row (kind proposition|corollary|modal|model)" % qualified)
+            problems.append("(c) theorem '%s' has no registry row (kind proposition|corollary|modal|model|vocabulary)" % qualified)
 
     # --- (d) defs + axiom-class fields have rows ---
     def_rows = {lean_name(r["lean"]): r for r in registry["items"]
