@@ -1,0 +1,237 @@
+/-
+  Spinoza, *Ethica* Pars II — counter-model bench for the parallelism
+  theorem: pointwise idea-body identity is STRONGER than order
+  parallelism.
+
+  The finding (kernel-checked): 2p7 as encoded (`prop_27_parallelism`,
+  under the GAP-39 bridge hypotheses) does NOT deliver the scholium's
+  identity claim — *"modus extensionis et idea illius modi una
+  eademque est res"* (a mode of extension and the idea of that mode
+  are one and the same thing, 2p7n). This file builds a TWO-ELEMENT
+  world (`Bool`: `true` = the substance/God, `false` = a mode of
+  extension) that:
+
+  1. satisfies the FULL register — every `Pars1Axioms`, `CausalAxioms`
+     and `Pars2Axioms` field, on a single shared `EthicaWorld` (the D10
+     hub pattern, as `HubUnit.lean`);
+  2. carries BOTH §5 bridge hypotheses of 2p7 (`hideaord` forward and
+     `hideaordConv` converse — the model is a witness that the priced
+     bridges are satisfiable, not vacuous);
+  3. on which the parallelism theorem applies non-vacuously
+     (`parallelismInstance`);
+  4. in which the pointwise identity claim FAILS
+     (`pointwiseIdentityFails`): the mode of extension is `false`, its
+     idea is `true` (God's one idea — the `ideaOf` field is read as
+     God's idea of every thing, the 2p3 shape), and `true ≠ false`.
+
+  Why this matters: the register has no machinery forcing a mode and
+  its idea to be the same thing — `ideaOf` is unconstrained
+  vocabulary (GAP-34's family; row 1a6 is the blocked A6 placeholder),
+  and no axiom ties a thing to its idea. So "same order" (2p7, priced
+  and proved) and "same thing" (2p7n's identity half) are genuinely
+  different commitments, and the model exhibits the gap the scholium's
+  identity claim would have to be earned across.
+
+  Caveat (disclosed): in this bench `Cause` is TOTAL (true of every
+  pair) — the cheapest reading consistent with A4 once
+  `intelligibleThrough` is universal. The thing-order is therefore
+  degenerate here; the finding is about the identity claim, not about
+  order structure (a richer order-model is future work). The world
+  also carries God's ONE idea for everything (`ideaOf i x := i =
+  true`), which is exactly the individuation freedom GAP-34 prices —
+  the 2p4-style uniqueness bridge is even SATISFIED on this world
+  (all ideas coincide: there is only one).
+
+  Theorems registered (kind `model`, pars 2): `parallelismInstance`,
+  `pointwiseIdentityFails`. The plumbing (`isGodTrue`, the bridge
+  witnesses, `modeOfExtensionIsMode`) is `def`-level, consumed by the
+  two registered theorems.
+-/
+import Ethica.Pars2.Propositions
+
+namespace Ethica.Pars2.Models.ParallelismBench
+
+open Ethica.Pars1 Ethica.Pars2
+open EthicaWorld Pars2World Ethica.Pars1.CausalWorld
+
+/-! ## The two-element world -/
+
+/-- The one substance: `true` is God (Substance, absolutely infinite,
+    attribute-bearing). `false` is the mode of extension. -/
+instance ethicaWorldB : EthicaWorld Bool where
+  inItself x                    := x = true
+  perSeConceived x              := x = true
+  involvesExistence x           := x = true
+  natureRequiresExistence x     := x = true
+  inAnother x                   := x = false
+  conceivedThroughAnother x     := x = false
+  limitedBy _ _                 := False
+  intellectPerceivesAsEssence _ a := a = true
+  absolutelyInfinite x          := x = true
+  expressesEternalEssence _     := True
+  freelyExistent x              := x = true
+  constrained x                 := x = false
+  eternal x                     := x = true
+
+/-- All Pars I base axioms hold on `Bool`. Only `true` is a substance;
+    `false` is in alio (a mode). -/
+instance pars1AxiomsB : Pars1Axioms Bool where
+  ax1_inItselfOrInAnother := by
+    intro x; cases x
+    · exact Or.inr (rfl : false = false)
+    · exact Or.inl (rfl : true = true)
+  ax1_exclusive := by
+    intro x h; cases x
+    · exact Bool.noConfusion (h.1 : false = true)
+    · exact Bool.noConfusion (h.2 : true = false)
+  ax2_perSeOrThroughAnother := by
+    intro x; cases x
+    · exact Or.inr (rfl : false = false)
+    · exact Or.inl (rfl : true = true)
+  ax3_causationDeterminate          := trivial
+  ax4_effectKnowledgeFromCause      := trivial
+  ax5_nothingInCommonNoUnderstanding := trivial
+  ax6_trueIdeaAgreesWithIdeatum     := trivial
+  ax7_conceivableAsNonExistent      := fun _ h h' => h h'
+  ax_inItself_iff_perSeConceived    := fun _ => Iff.rfl
+  ax_inAnother_iff_conceivedThroughAnother := fun _ => Iff.rfl
+  ax_attribute_perSe                := fun _ _ h => h.2
+  ax_causaSui_iff                   := fun _ => Iff.rfl
+  ax_substanceIdByAttribute         :=
+    fun _ _ _ h₁ h₂ => h₁.1.1.trans h₂.1.1.symm
+  ax_substance_involves_existence   := fun _ h => h.1
+  ax_substance_has_attribute := by
+    intro s h
+    have hs : s = true := h.1
+    subst hs
+    exact ⟨true, ⟨⟨rfl, rfl⟩, rfl⟩⟩
+  ax_IsGod_has_attribute_of         := fun g _ _ hg _ h₃ => ⟨hg.1, h₃.2⟩
+  ax_eternal_iff_involvesExistence  := fun _ => Iff.rfl
+
+/-- The causal layer on `Bool`: `Cause` is total (see the header
+    caveat), `intelligibleThrough` universal (forced by A4 against a
+    total `Cause`), both follows-from primitives universal, the
+    finite-side vocabulary empty. -/
+instance causalWorldB : CausalWorld Bool where
+  toEthicaWorld                  := ethicaWorldB
+  Cause _ _                      := True
+  intelligibleThrough _ _        := True
+  sequiturAbsolutaNatura _       := True
+  caditIntellectumInfinitum _    := True
+  sequiturModificato _           := True
+  causeOfEssence _ _             := True
+  finitaDeterminateExistens _    := False
+  sequiturModificationeFinita _ _ := False
+
+/-- All causal axioms hold on `Bool`. A5ₛ fires vacuously (the only
+    substance is `true`, and `sameNature true true` holds); A27 and the
+    A31 coverage field are trivial against the universal primitives. -/
+instance causalAxiomsB : CausalAxioms Bool where
+  toPars1Axioms := pars1AxiomsB
+  ax4_effectIntelligibleThroughCause _ _ _ := trivial
+  ax_exNecessitateDivinae _ _              := trivial
+  ax_inGod_under_infinite_intellect _ _ _  := trivial
+  ax5_noCommonNoIntelligibility := by
+    intro x y hx hy hno _
+    have h₁ : x = true := hx.1
+    have h₂ : y = true := hy.1
+    subst h₁; subst h₂
+    exact hno ⟨true, ⟨⟨rfl, rfl⟩, rfl⟩, ⟨⟨rfl, rfl⟩, rfl⟩⟩
+
+/-- The D10 composition hub over `Bool`: one shared `EthicaWorld`
+    (the `ethicaWorldB` referenced by both parents), the Pars II
+    fields from the hub. Pars II vocabulary: `false` is the body /
+    mode of extension and the particular thing; `true` is the one
+    idea (God's), the object of which is everything (the 2p3 shape);
+    thinking-mode vocabulary universal (ideas ARE modes of thinking
+    here); the affect/perception vocabulary is empty where the stated
+    axioms need it empty. -/
+instance pars2HubB : Pars2CausalWorld Bool where
+  toCausalWorld := causalWorldB
+  Cogitatio _             := True
+  Extensio _              := True
+  Corpus x                := x = false
+  pertinetEssentiae _ _   := False
+  Idea _                  := True
+  ideaOf i _              := i = true
+  intrinsecasVeraeIdeae _ := True
+  duratioIndefinita _     := False
+  Perfectio _             := True
+  ResSingularis x         := x = false
+  Homo _                  := False
+  ModusCogitandi _        := True
+  Affectus _              := False
+  inEodemIndividuo _ _    := False
+  afficitur _ _           := True
+  percipitur _            := False
+
+/-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
+    vacuously through their empty antecedents; 2a4 is witnessed by the
+    body `false` affected by the two distinct modifications `true` and
+    `false`). -/
+instance pars2AxiomsB : Pars2Axioms Bool where
+  ax21_hominisEssentiaNonInvolvitExistentiam _ hx := hx.elim
+  ax22_homoCogitat _ hx                           := hx.elim
+  ax23_affectusIndigentIdea _ _ ha                := ha.elim
+  ax24_corpusMultisModisAfficitur :=
+    ⟨false, true, false, rfl, trivial, trivial, by decide⟩
+  ax25_nullaResSingularisPraeterCorporaEtCogitandiModos _ _ hp :=
+    hp.elim
+
+/-! ## The witnesses the §5 hypotheses need -/
+
+/-- `true` is God: a substance, absolutely infinite, with an attribute
+    (itself), all of whose attributes express eternal essence. -/
+def isGodTrue : IsGod true :=
+  ⟨⟨rfl, rfl⟩, rfl, ⟨true, ⟨⟨rfl, rfl⟩, rfl⟩⟩, fun _ _ => trivial⟩
+
+/-- God's existence witness for the model. -/
+def hexistsB : ∃ g : Bool, IsGod g := ⟨true, isGodTrue⟩
+
+/-- The §5 idea-forming bridge (GAP-38's `hideaform`): God's one idea
+    is the idea of every thing. -/
+def hideaformB : ∀ x : Bool, caditIntellectumInfinitum x →
+    ∃ i : Bool, Idea i ∧ ideaOf i x :=
+  fun _ _ => ⟨true, trivial, (rfl : true = true)⟩
+
+/-- The §5 forward bridge (GAP-39's `hideaord`): trivially satisfiable
+    here — the idea-side relation is universal. -/
+def hideaordB : ∀ c e i j : Bool, Cause c e → ideaOf i e →
+    ideaOf j c → intelligibleThrough i j :=
+  fun _ _ _ _ _ _ _ => trivial
+
+/-- The §5 converse bridge (GAP-39's `hideaordConv`): trivially
+    satisfiable here — `Cause` is total. -/
+def hideaordConvB : ∀ c e i j : Bool, Idea i → Idea j →
+    ideaOf i e → ideaOf j c → intelligibleThrough i j → Cause c e :=
+  fun _ _ _ _ _ _ _ _ _ => trivial
+
+/-- The mode of extension (`false`) is a Mode in Def. V's sense. -/
+def modeOfExtensionIsMode : Mode false := ⟨rfl, rfl⟩
+
+/-! ## The finding -/
+
+/-- The parallelism theorem applies NON-VACUOUSLY on this world: the
+    full register + both §5 bridges deliver, for the caused pair
+    (true, false), ideas of both things in God whose connection is
+    equivalent to the thing-connection. -/
+theorem parallelismInstance :
+    ∃ i j : Bool, Idea i ∧ Idea j ∧ ideaOf i false ∧ ideaOf j true ∧
+      InGod hexistsB i ∧ InGod hexistsB j ∧
+      (intelligibleThrough i j ↔ Cause true false) :=
+  prop_27_parallelism hexistsB hideaformB hideaordB hideaordConvB
+    true false trivial
+
+/-- The scholium's pointwise identity claim FAILS on this world even
+    though the full register AND both 2p7 bridges hold: the mode of
+    extension is `false`, its idea is `true` (God's one idea), and
+    `true ≠ false`. Kernel-checked: order-parallelism does NOT deliver
+    the identity "modus extensionis et idea illius modi una eademque
+    est res" — the identity is strictly stronger (GAP-34 territory). -/
+theorem pointwiseIdentityFails :
+    ¬ ∀ (x i : Bool), Corpus x → ideaOf i x → i = x := by
+  intro h
+  exact Bool.noConfusion
+    (h false true (rfl : false = false) (rfl : true = true))
+
+end Ethica.Pars2.Models.ParallelismBench

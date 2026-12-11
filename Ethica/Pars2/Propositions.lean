@@ -1,7 +1,7 @@
 /-
-  Spinoza, *Ethica* Pars II — Propositiones I–VI (P2p1–P2p6).
+  Spinoza, *Ethica* Pars II — Propositiones I–VII (P2p1–P2p7).
 
-  The first six propositions of Pars II, encoded over the composition
+  The first seven propositions of Pars II, encoded over the composition
   hub (`Ethica/Pars2/Composition.lean`, DECISIONS D10): every theorem
   takes `[Pars2CausalWorld Thing]` and consumes Pars II vocabulary
   (`Cogitatio`, `Extensio`, `Idea`, `ideaOf`) and — where the
@@ -10,11 +10,12 @@
 
   Gap discipline (docs/TRANSPARENCY.md): every leap the *demonstratio*
   makes beyond the committed register is priced as an explicit §5
-  hypothesis carrying its GAP id; the new gap is GAP-38
-  (`docs/gaps.md`). Scholia are quoted-not-formalised per the 1p19n
-  precedent (rows 2p1n / 2p3n). Exact Latin and Elwes citations are
-  verified by the citation audit in `scripts/gen_coverage.py` against
-  `texts/ethica2_la.txt` and `texts/en_part2_elwes.txt`.
+  hypothesis carrying its GAP id; the gaps are GAP-38 (P2p1–P2p6) and
+  GAP-39 (2p7's order-bridge, `docs/gaps.md`). Scholia are
+  quoted-not-formalised per the 1p19n precedent (rows 2p1n / 2p3n /
+  2p7n). Exact Latin and Elwes citations are verified by the citation
+  audit in `scripts/gen_coverage.py` against `texts/ethica2_la.txt` and
+  `texts/en_part2_elwes.txt`.
 
   Proposition-by-proposition shape:
   - 2p1 / 2p2: the attribute-pairing (∃ a, Cogitatio a ∧ Attribute a
@@ -354,6 +355,15 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     of the same demonstratio's route (via P15 + the A31 field + A27 +
     the GAP-21 `hbridge`, all visible in `prop_29`'s body).
 
+    **Demonstratio-route note (Task-2 review fold-in)**: the mechanised
+    caused-by-God route — the P29 machinery consumed through the hub —
+    is NOT either demonstratio's own stated route. 2p5's *second*
+    demonstratio runs the genus-expression chain (P25c → P10 → A4 of
+    Pars I); the register's P29 route (P15 + the A31 field + A27 + the
+    GAP-21 bridge) delivers the *same caused half* the demonstratio
+    concludes, by a different and disclosed path — the honest-labelling
+    rule makes the substitution visible rather than silent.
+
     The `Idea x` hypothesis is kept for textual fidelity to the
     statement's subject ("esse formale idearum") though the proof holds
     of every thing — the kept-but-unused-hypothesis precedent
@@ -414,7 +424,13 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
 
     The `Mode x` hypothesis is kept for textual fidelity though the
     proof holds of every thing (the kept-but-unused-hypothesis
-    precedent). -/
+    precedent).
+
+    **Demonstratio-route note (Task-2 review fold-in)**: as at 2p5 —
+    the mechanised caused-by-God route (the P29 machinery through the
+    hub) is NOT the demonstratio's own stated route (2p6's demonstratio
+    runs P10: attributes per se conceived → A4 of Pars I); the register
+    delivers the same caused half by the disclosed P29 path. -/
 theorem prop_26_modesCausedByGod (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
@@ -443,5 +459,243 @@ theorem prop_26_modesCausedByGod (hexists : ∃ g : Thing, IsGod g)
   fragment is 2p6's own caused-by-God half (row 2p6). -/
 
 end prop_26
+
+/-! ### Propositio II.7 — the parallelism theorem -/
+
+section prop_27
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.7** — the order and connection of ideas is the same as
+    the order and connection of things (registry row 2p7).
+
+    LA (verbatim at the PROPOSITIO VII marker, lower-case as printed):
+    *ordo et connexio idearum idem est ac ordo et connexio rerum.*
+    EN (Elwes): "The order and connection of ideas is the same as the
+    order and connection of things."
+
+    Demonstratio (quoted): *Patet ex axiomate 4 partis I. Nam
+    cujuscunque causati idea a cognitione causæ cujus est effectus,
+    dependet.* — verified against `texts/ethica2_la.txt`: the
+    demonstratio cites **Axiom 4 of Pars I** (*"Effectus cognitio a
+    cognitione causæ dependet et eandem involvit"*), not an axiom of
+    Pars II. The mechanised counterpart of that axiom is already
+    committed: A4ₛ (`CausalAxioms.ax4_effectIntelligibleThroughCause`:
+    `Cause c e → intelligibleThrough e c`). The demonstratio's step
+    lifts the effect's cognitive dependence from things to *the ideas
+    of the things*: the idea of every caused thing depends on the
+    cognition of the cause — and cognition of a thing is having its
+    idea (D3). So the idea-side order-and-connection relation is
+    `intelligibleThrough` applied between ideas (ideas are Things in
+    the universe — modes of thinking), and the thing-side is `Cause`.
+
+    Statement shape: for every thing-pair `c`, `e` with `Cause c e`,
+    the ideas of both EXIST (derived, not priced — see below) and
+    their connection is *equivalent* to the thing-connection —
+    "idem est" read as the coincidence of the two orders, with the
+    forward direction the demonstratio's own route and the converse
+    the scholium's strengthening (*"unum eundemque ordinem sive unam
+    eandemque causarum connexionem … easdem res invicem sequi
+    reperiemus"* — the same order and the same chain of causes under
+    either attribute).
+
+    §5 hypotheses (GAP-39 — the biggest pricing decision since A31;
+    options considered, per the pricing discipline):
+
+    (a) *Define the idea-order relation trivially* (`IdeaOrdo i j :=
+        ∃ c e, Cause c e ∧ ideaOf i e ∧ ideaOf j c`) — the theorem
+        would then be a tautology; REJECTED as information-free.
+    (b) *Forward bridge only* (`Cause c e → idea-connection`): exactly
+        what the demonstratio's A4-read licenses, but it under-delivers
+        the proposition's own "idem est" (the scholium states the
+        coincidence of the orders, not one preservation direction);
+        recorded as the fallback, not chosen.
+    (c) *Biconditional bridge, priced as TWO separate §5 hypotheses*
+        (`hideaord` forward — the demonstratio's route; `hideaordConv`
+        converse — the "idem" strength), kept separate per the
+        `hpersist`/`hpersistMed` precedent so a caller believing only
+        the demonstratio's direction need not pay for the converse.
+        **CHOSEN**: it encodes exactly the proposition's content, with
+        the converse's price visible at the typing surface.
+    (d) *New vocabulary field* (an `IdeaOrdo` relation in
+        `Pars2World`/`CausalWorld` plus a constraint): rejected — a
+        vocabulary-then-axiom two-step that adds typing surface
+        without reducing the commitment; `intelligibleThrough` is
+        already the register's conceptual-dependence relation and
+        ideas are Things, so the idea-side relation needs no new
+        primitive.
+    (e) *Section III axiom* on `CausalAxioms`: rejected — not
+        structural (the demonstratio itself consumes only the
+        A4-read forward half), and a class field would commit every
+        causal world to the parallelism unconditionally, over-claiming
+        beyond the text (the A27-precedent test fails on both legs).
+
+    Not a restatement (the 2p1–2p6 pattern): the idea-existence and
+    in-God halves of the conclusion are DERIVED —
+    `prop_23_ideasOfFollowers` consumed through the D10 hub (P15 + the
+    A31 field) — so the theorem packages the priced bridge with
+    provable content, exactly as 2p5/2p6 pair their pricing with the
+    P29 machinery.
+
+    **Modal disposition — stated non-modal, explicitly**: "idem est"
+    is an identity-of-order claim over the actual causal order, not a
+    modal operator, and the demonstratio derives it from A4's
+    epistemic-dependence content — no necessity/possibility operator
+    occurs. A modal re-derivation (ModalForm idiom) would need a Pars
+    II possibility layer (GAP-37's family — the 2a1/2a3 possibility
+    halves wait for it; no Pars II modal machinery exists), and the
+    Pars I modal layer's A21 already makes the thing-side
+    (`Cause ↔ ∀ w, causeAt`) world-invariant, so any modal reading of
+    the parallelism would be the necessitarian modal-collapse shape
+    (GAP-33's family) rather than new content. No ModalForm fragment
+    is added; this paragraph is the disclosure.
+
+    **Idea-level causal reading, deliberately not the encoding**: 2p9's
+    later restatement ("ordo et connexio idearum idem est ac ordo et
+    connexio causarum") reads the idea-side order as idea-*causation*
+    (each idea caused by another idea). That route needs the 1p28
+    finite-mode chain plus the 2p5/2p6 God-cause attribution — 2p9's
+    own route — and is left to row 2p9; 2p7's demonstratio itself
+    speaks of *dependence of cognition* (A4), which is
+    `intelligibleThrough`.
+
+    NOT carried (disclosed): the scholium's identity claim — the mode
+    of extension and the idea of that mode are ONE AND THE SAME THING
+    (*"modus extensionis et idea illius modi una eademque est res sed
+    duobus modis expressa"*) — is strictly stronger than the
+    order-parallelism and is NOT delivered by this theorem:
+    kernel-witnessed by the two-element counter-model
+    `Ethica/Pars2/Models/ParallelismBench.lean` (the world satisfies
+    the full register AND both bridge hypotheses, yet the mode of
+    extension and its idea are distinct things). The missing machinery
+    is exactly `ideaOf`'s unconstrained individuation — GAP-34's
+    family (row 1a6, A6 territory). Registry row 2p7n carries the
+    scholium (quoted). -/
+theorem prop_27_parallelism (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hideaord : ∀ c e i j : Thing, Cause c e → ideaOf i e →
+      ideaOf j c → intelligibleThrough i j)
+    (hideaordConv : ∀ c e i j : Thing, Idea i → Idea j →
+      ideaOf i e → ideaOf j c → intelligibleThrough i j → Cause c e)
+    (c e : Thing) (hcause : Cause c e) :
+    ∃ i j : Thing, Idea i ∧ Idea j ∧ ideaOf i e ∧ ideaOf j c ∧
+      InGod hexists i ∧ InGod hexists j ∧
+      (intelligibleThrough i j ↔ Cause c e) := by
+  obtain ⟨i, hIdea, hof, hInG⟩ :=
+    prop_23_ideasOfFollowers hexists hideaform e
+  obtain ⟨j, hIdea', hof', hInG'⟩ :=
+    prop_23_ideasOfFollowers hexists hideaform c
+  exact ⟨i, j, hIdea, hIdea', hof, hof', hInG, hInG',
+    ⟨fun h => hideaordConv c e i j hIdea hIdea' hof hof' h,
+     fun _ => hideaord c e i j hcause hof hof'⟩⟩
+
+/-- **Prop. II.7, Corollary** — God's power of thinking is equal to his
+    realized power of action; whatever follows from the infinite nature
+    of God *formaliter* follows, in the same order and connection,
+    *objectively* from the idea of God (registry row 2p7c).
+
+    LA: *Hinc sequitur quod Dei cogitandi potentia æqualis est ipsius
+    actuali agendi potentiæ. Hoc est quicquid ex infinita Dei natura
+    sequitur formaliter, id omne ex Dei idea eodem ordine eademque
+    connexione sequitur in Deo objective.*
+    EN (Elwes): "Hence God's power of thinking is equal to his realized
+    power of action—that is, whatsoever follows from the infinite
+    nature of God in the world of extension ('formaliter'), follows
+    without exception in the same order and connection from the idea
+    of God in the world of thought (objective)."
+
+    Mechanisation (the objective-sequence half): for any pair of things
+    in the formal sequence — what follows from the divine nature
+    (`sequiturAbsolutaNatura`) — connected by `Cause`, the ideas of
+    both exist in God (derived, `prop_23_ideasOfFollowers` through the
+    hub) and are connected on the idea side (`hideaord`, 2p7's forward
+    bridge). The formal-sequence hypotheses are DEAD — the derivation
+    holds of every thing whatsoever (P15 + the A31 field) — kept
+    underscored for textual fidelity to the corollary's own quantifier
+    ("quicquid ex infinita Dei natura sequitur formaliter"), the
+    kept-but-unused-hypothesis precedent (`prop_19`'s `_hg`).
+
+    NOT carried (disclosed): (i) the *potency-equality* phrasing
+    ("cogitandi potentia æqualis est … actuali agendi potentiæ") is a
+    reality-measure comparison — row 1p9 / decision-row D5's counting
+    family, not statable here; (ii) the "eodem ordine eademque
+    connexione" clause is exactly 2p7's priced bridge (GAP-39) — the
+    forward direction is what this corollary consumes, the converse
+    stays priced at 2p7. -/
+theorem prop_27c_objectiveSequence (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hideaord : ∀ c e i j : Thing, Cause c e → ideaOf i e →
+      ideaOf j c → intelligibleThrough i j)
+    (x y : Thing) (_hx : sequiturAbsolutaNatura x)
+    (_hy : sequiturAbsolutaNatura y) (hcause : Cause y x) :
+    ∃ i j : Thing, Idea i ∧ Idea j ∧ ideaOf i x ∧ ideaOf j y ∧
+      InGod hexists i ∧ InGod hexists j ∧ intelligibleThrough i j := by
+  obtain ⟨i, hIdea, hof, hInG⟩ :=
+    prop_23_ideasOfFollowers hexists hideaform x
+  obtain ⟨j, hIdea', hof', hInG'⟩ :=
+    prop_23_ideasOfFollowers hexists hideaform y
+  exact ⟨i, j, hIdea, hIdea', hof, hof', hInG, hInG',
+    hideaord y x i j hcause hof hof'⟩
+
+/-! ## Propositio II.7, Scholium — quoted, not formalised (row 2p7n)
+
+  LA (opening and the identity claims, verbatim): *Hic antequam
+  ulterius pergamus, revocandum nobis in memoriam est id quod supra
+  ostendimus nempe quod quicquid ab infinito intellectu percipi potest
+  tanquam substantiæ essentiam constituens, id omne ad unicam tantum
+  substantiam pertinet et consequenter quod substantia cogitans et
+  substantia extensa una eademque est substantia quæ jam sub hoc jam
+  sub illo attributo comprehenditur. Sic etiam modus extensionis et
+  idea illius modi una eademque est res sed duobus modis expressa …
+  Exempli gratia circulus in natura existens et idea circuli
+  existentis quæ etiam in Deo est, una eademque est res quæ per
+  diversa attributa explicatur et ideo sive naturam sub attributo
+  extensionis sive sub attributo cogitationis sive sub alio
+  quocunque concipiamus, unum eundemque ordinem sive unam eandemque
+  causarum connexionem hoc est easdem res invicem sequi reperiemus.*
+
+  EN (Elwes): "Before going any further, I wish to recall to mind what
+  has been pointed out above—namely, that whatsoever can be perceived
+  by the infinite intellect as constituting the essence of substance,
+  belongs altogether only to one substance: consequently, substance
+  thinking and substance extended are one and the same substance,
+  comprehended now through one attribute, now through the other.  So,
+  also, a mode of extension and the idea of that mode are one and the
+  same thing, though expressed in two ways. … For instance, a circle
+  existing in nature, and the idea of a circle existing, which is also
+  in God, are one and the same thing displayed through different
+  attributes.  Thus, whether we conceive nature under the attribute of
+  extension, or under the attribute of thought, or under any other
+  attribute, we shall find the same order, or one and the same chain
+  of causes—that is, the same things following in either case."
+
+  Textual verification note: the phrasing sometimes quoted canonically
+  as "idea corporis et corpus unum idemque est res" is NOT what this
+  source carries — the Latin says *"modus extensionis et idea illius
+  modi una eademque est res"* (a mode of extension and the idea of
+  that mode), and Elwes matches ("a mode of extension and the idea of
+  that mode are one and the same thing"). The circle explanation is
+  the scholium's own illustration.
+
+  Structure (the 1p19n pattern — quoted, not formalised): the
+  scholium's ORDER half ("unum eundemque ordinem sive unam eandemque
+  causarum connexionem") is the parallelism itself, mechanised at row
+  2p7 under the GAP-39 bridges; its IDENTITY half — substance
+  thinking = substance extended (2p10's content, downstream), and the
+  mode of extension = the idea of that mode — is the pointwise
+  identity claim, strictly stronger than order-parallelism and NOT
+  derivable from the register: kernel-witnessed by
+  `Ethica/Pars2/Models/ParallelismBench.lean` (a full-register,
+  both-bridges world where the mode of extension and its idea are
+  distinct things). The missing machinery is exactly `ideaOf`'s
+  individuation — GAP-34's family (row 1a6, A6 territory); the
+  idea/ideatum agreement (A6) is where "una eademque est res" would
+  have to be earned. The scholium's closing passage (why God is the
+  cause of the idea qua thinking thing and of the circle qua extended
+  thing — the infinite regress of proximate causes within each
+  attribute) is 2p9's route and is left there. -/
+
+end prop_27
 
 end Ethica.Pars2

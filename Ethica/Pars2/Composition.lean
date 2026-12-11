@@ -22,7 +22,10 @@
   shared `EthicaWorld` ancestor, so the hub's structure keeps ONE
   `EthicaWorld` path (through the `CausalWorld` parent) and both parent
   projections (`toCausalWorld`, `toPars2World`) are *defeq* —
-  kernel-witnessed by the `rfl` example below. Constructing the hub
+  kernel-witnessed by the class-generic `rfl` example directly below
+  (and at instance level, over the `SingleSubstance` world, by the
+  `rfl` example in `Ethica/Pars2/Models/HubUnit.lean`). Constructing
+  the hub
   therefore *is* constructing it with one shared `EthicaWorld` given to
   both parents; a divergent construction is not even expressible
   without bypassing the generated parent projections.
@@ -71,8 +74,28 @@ universe u
     parent projection *reconstructing* the parent over the one
     available `EthicaWorld` path (`toCausalWorld.toEthicaWorld`). There
     is therefore exactly one `EthicaWorld` path through the hub, and
-    the two parent projections agree definitionally (`rfl`, below). -/
+    the two parent projections agree definitionally (`rfl` — witnessed
+    class-generically by the example directly below, and at instance
+    level in `Models/HubUnit.lean`). -/
 class Pars2CausalWorld (Thing : Type u) extends CausalWorld Thing, Pars2World Thing
+
+/-! ## The hub's projection defeq — the class-generic witness
+
+  (Task-2 review fold-in: the docstrings above pointed at an `rfl`
+  example "below" that actually lived in `Models/HubUnit.lean`; the
+  witness now lives in BOTH places — this class-generic example here,
+  and the instance-level example over the `SingleSubstance` world in
+  `HubUnit.lean`. No substance change.) -/
+
+section hub_rfl
+variable {Thing : Type u} [Pars2CausalWorld Thing]
+
+/-- The two parent projections of the hub share the one `EthicaWorld`
+    path — definitionally, for every `Thing`, kernel-checked. -/
+example (h : Pars2CausalWorld Thing) :
+    (h.toPars2World).toEthicaWorld = h.toCausalWorld.toEthicaWorld := rfl
+
+end hub_rfl
 
 /-! ## The hub under the full axiom stack -/
 

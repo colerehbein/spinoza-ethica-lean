@@ -28,6 +28,7 @@ import Ethica.Pars2.Ontology
 import Ethica.Pars2.Composition
 import Ethica.Pars2.Propositions
 import Ethica.Pars2.Models.HubUnit
+import Ethica.Pars2.Models.ParallelismBench
 
 -- Future Pars (stubs):
 -- import Ethica.Pars3.Definitions   -- De origine et natura affectuum

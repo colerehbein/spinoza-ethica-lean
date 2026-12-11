@@ -105,6 +105,8 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
+| `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | Classical.choice |
+| `Ethica.Pars2.Models.ParallelismBench.pointwiseIdentityFails` | (none) |
 | `Ethica.Pars2.hub_substanceHomoContrast` | Classical.choice |
 | `Ethica.Pars2.prop_21_thoughtAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
@@ -112,3 +114,5 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_24_divineIdeaUnique` | Classical.choice |
 | `Ethica.Pars2.prop_25_formalBeingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_26_modesCausedByGod` | Classical.choice |
+| `Ethica.Pars2.prop_27_parallelism` | Classical.choice |
+| `Ethica.Pars2.prop_27c_objectiveSequence` | Classical.choice |

@@ -64,6 +64,14 @@ file, which is kept unchanged as the decision record.
 
 ---
 
+## Seed block 5 — the M2 parallelism pricing (D11, 2026-12-10)
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| D11 | 2026-12-10 | engine-team | P2p7 order-bridge priced as TWO §5 hypotheses (`hideaord` forward + `hideaordConv` converse), NOT a Section III axiom and NOT a new vocabulary field | executed | the demonstratio cites A4 of Pars I only, so only the forward half is textually licensed; the "idem est" coincidence is priced visibly at the typing surface (GAP-39), kept separate per the `hpersist`/`hpersistMed` precedent; the trivial-idea-order and Section III options were priced and rejected (options (a)–(e) in the theorem doc and GAP-39) | `Ethica/Pars2/Propositions.lean` (`prop_27_parallelism`); `docs/gaps.md` (GAP-39); `Ethica/Pars2/Models/ParallelismBench.lean` (kernel-checked: pointwise idea-body identity is strictly stronger than order-parallelism) |
+
+---
+
 ## How to add an entry
 
 1. Take the next free `D-NNN` id (owner rulings and technical

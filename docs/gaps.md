@@ -1807,7 +1807,10 @@ construction model `Ethica/Pars2/Models/HubUnit.lean` (built over the
 Defeq discipline at consumers: theorems written at bare
 `[CausalWorld Thing]` strength (e.g. `prop_29_allDeterminedByDivineNature`)
 apply under the hub with their instance paths unified at the call site
-— 2p5/2p6 (`Propositions.lean`) are the first load-bearing users. A
+— 2p5/2p6 (`Propositions.lean`) are the first load-bearing users; 2p7
+(`prop_27_parallelism`) is the third — its hub-consumed derivation
+(`prop_23_ideasOfFollowers`, P15 + the A31 field) sits inside the
+parallelism's packaged idea-existence halves. A
 drift-guard pair at the bottom of `Composition.lean` (the MIN-1
 guard) pins `InGod` to its raw unfolding (`Iff.rfl`) and to the A31
 field's antecedent, so any `InGod`/world reshape breaks the build
@@ -1887,6 +1890,104 @@ elimination.
 **Status**: ⏳ open (§5 hypotheses; GAP-38). Registry rows 2p1–2p6
 (partial, GAP-38; 2p4 additionally GAP-34; 2p3 additionally GAP-30);
 rows 2p1n / 2p3n / 2p6c deferred (quoted, the 1p19n pattern).
+
+---
+
+## GAP-39 — 2p7's order-bridge (the parallelism pricing)
+
+**Location**: `Ethica/Pars2/Propositions.lean`,
+`prop_27_parallelism`; registry rows 2p7 / 2p7c / 2p7n; counter-model
+bench `Ethica/Pars2/Models/ParallelismBench.lean`. Composition rides
+the D10 hub.
+
+**Issue**: 2p7 (*"ordo et connexio idearum idem est ac ordo et
+connexio rerum"*) is the parallelism theorem, and its *demonstratio*
+is one line: *"Patet ex axiomate 4 partis I. Nam cujuscunque causati
+idea a cognitione causæ cujus est effectus, dependet."* — verified at
+the PROPOSITIO VII marker of `texts/ethica2_la.txt`: the demonstratio
+cites **Axiom 4 of Pars I**, not an axiom of Pars II (A4ₛ is already
+committed: `Cause c e → intelligibleThrough e c`). The demonstratio's
+step lifts the effect's cognitive dependence from things to the
+*ideas* of the things; nothing in the committed register performs
+that lift, and the proposition's "idem est" additionally asserts the
+*coincidence* of the two orders (the scholium's *"unum eundemque
+ordinem sive unam eandemque causarum connexionem"*), not just one
+preservation direction. There is no idea-side order relation in the
+register beyond `intelligibleThrough` applied between ideas (ideas
+are Things — modes of thinking), so the bridge must be priced.
+
+**Pricing (options considered, recorded in the theorem's doc
+comment)**:
+
+(a) *Trivial definitional idea-order* (`IdeaOrdo i j := ∃ c e, Cause
+    c e ∧ ideaOf i e ∧ ideaOf j c`) — the theorem would be a
+    tautology; rejected as information-free.
+(b) *Forward bridge only* — exactly what the demonstratio's A4-read
+    licenses, but it under-delivers "idem est" (the scholium states
+    the coincidence); recorded as the fallback, not chosen.
+(c) *Biconditional bridge as TWO separate §5 hypotheses* —
+    `hideaord` (forward: `∀ c e i j, Cause c e → ideaOf i e → ideaOf
+    j c → intelligibleThrough i j`) and `hideaordConv` (converse:
+    `∀ c e i j, Idea i → Idea j → ideaOf i e → ideaOf j c →
+    intelligibleThrough i j → Cause c e`) — kept separate per the
+    `hpersist`/`hpersistMed` precedent, so a caller believing only the
+    demonstratio's direction need not pay for the converse.
+    **CHOSEN** — it encodes exactly the proposition's content with
+    the converse's price visible at the typing surface.
+(d) *New vocabulary field* (an `IdeaOrdo` relation plus constraint) —
+    rejected: a vocabulary-then-axiom two-step adding typing surface
+    without reducing the commitment; `intelligibleThrough` is already
+    the register's conceptual-dependence relation and ideas are
+    Things, so the idea-side relation needs no new primitive.
+(e) *Section III axiom* on `CausalAxioms` (the A27-precedent route) —
+    rejected on both legs of the A27 test: not structural (the
+    demonstratio itself consumes only the A4-read forward half), and
+    a class field would commit every causal world to the parallelism
+    unconditionally, over-claiming beyond the text.
+
+No promotion trigger has fired and none is anticipated inside the
+mechanised arc: the bridges travel as §5 hypotheses (GAP-39), per the
+hypothesis-premise discipline.
+
+**Demote-path note (parity with the A27 precedent)**: no
+modal-translation route exists on Pars II vocabulary — the Pars I
+modal layer translates `Cause` (A21) but has no Pars II idea-layer
+counterpart, and any Pars II possibility operator (the natural modal
+reading of a "same order" claim) is GAP-37's family. A PSR-flavoured
+candidate would relocate the commitment, not reduce it.
+Attempt-analysis recorded, not mechanically attempted.
+
+**Not carried (disclosed)**: the scholium's IDENTITY half —
+*"modus extensionis et idea illius modi una eademque est res"* (a
+mode of extension and the idea of that mode are one and the same
+thing; note the canonical "idea corporis et corpus" phrasing is NOT
+in the source files) — is strictly stronger than the order-parallelism
+and is NOT derivable from the register: kernel-witnessed by
+`ParallelismBench.lean`, a two-element world satisfying the full
+register (Pars1Axioms + CausalAxioms + Pars2Axioms on the hub) AND
+both bridge hypotheses, on which the parallelism theorem applies
+non-vacuously (`parallelismInstance`) while the pointwise identity
+fails (`pointwiseIdentityFails`: the mode `false` and its idea `true`
+are distinct things). The missing machinery is exactly `ideaOf`'s
+unconstrained individuation — GAP-34's family (row 1a6, A6
+territory). The idea-level *causal* reading of the order (each idea
+caused by another idea — 2p9's "ordo et connexio idearum idem est ac
+ordo et connexio causarum") is deliberately not the 2p7 encoding; it
+needs the 1p28 chain plus the 2p5/2p6 attribution machinery and is
+row 2p9's route.
+
+**Modal disposition**: stated non-modal, explicitly (theorem doc
+comment): "idem est" is an identity-of-order claim, the demonstratio
+derives it from A4's epistemic dependence, and no
+necessity/possibility operator occurs; the Pars I modal layer's A21
+already makes the thing-side world-invariant, so any modal reading
+would be the necessitarian collapse (GAP-33's family), not new
+content. No ModalForm fragment added.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-39). Registry rows 2p7 / 2p7c
+(partial, GAP-39); row 2p7n deferred (quoted, the 1p19n pattern);
+counter-model bench rows cm2p7_parallelismInstance /
+cm2p7_pointwiseIdentityFails (kernel-checked).
 
 ---
 
