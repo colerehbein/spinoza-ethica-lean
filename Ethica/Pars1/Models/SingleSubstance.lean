@@ -123,6 +123,10 @@ instance causalWorld : CausalWorld Unit where
   -- trivially satisfied.
   sequiturAbsolutaNatura _  := True
   caditIntellectumInfinitum _ := True
+  -- P22 vocabulary (GAP-17 shell refinement, landed with P21–P23):
+  -- holds universally on `Unit`; unconstrained (no committed axiom
+  -- touches it — P22's content is §5-hypothesised).
+  sequiturModificato _      := True
 
 /-- All causal axioms hold on `Unit`. The substance-restricted A5
     fires vacuously: `sameNature () ()` holds (witnessed by `()`

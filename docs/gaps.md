@@ -707,20 +707,29 @@ consequence relation parameterised by attribute nature) in
 `ImmediateInfiniteMode x := Mode x ∧ sequiturAbsolutaNatura x` and
 `MediateInfiniteMode x := Mode x ∧ sequiturModificato x`.
 
-**Status**: 🟡 **first step landed; refinement deferred**. The
-follows-from primitive `sequiturAbsolutaNatura : Thing → Prop` now
-exists as a `CausalWorld` field (`Causation.lean`, P16 vocabulary —
-vocabulary, not an axiom; the one constraint on it is A27, Prop.
-XVI's content, in `CausalAxioms`). The infinite-mode shells in
-`Ontology2.lean` are deliberately left unchanged: the mediate-side
-counterpart `sequiturModificato` is not yet introduced, and refining
-only `ImmediateInfiniteMode` would leave the pair asymmetric
-(`ImmediateInfiniteMode ⊆ MediateInfiniteMode` extensionally —
-wrong). Refinement (per the original resolution path) waits for
-`sequiturModificato`; the registry rows
-ont-ImmediateInfiniteMode / ont-MediateInfiniteMode stay partial,
-and the NaturaNaturata doc comment records that the scholium's
-dropped *follows-from* clause is GAP-17-adjacent.
+**Status**: 🟡 **shell refinement landed (P21–P23); constraints still
+partial**. The mediate-side counterpart `sequiturModificato : Thing
+→ Prop` joined the `CausalWorld` fields alongside P21–P23
+(`Causation.lean`; vocabulary, not an axiom — no substantive
+constraint is committed on it, since P22's content claim is
+§5-hypothesised, GAP-27/28), and both infinite-mode shells refined
+per the original resolution path:
+`ImmediateInfiniteMode x := Mode x ∧ sequiturAbsolutaNatura x` and
+`MediateInfiniteMode x := Mode x ∧ sequiturModificato x`
+(`Ontology2.lean`). The refinement was deliberately withheld until
+both primitives existed — refining only the immediate side would
+have made `ImmediateInfiniteMode ⊆ MediateInfiniteMode`
+extensionally, which is wrong. Still open within GAP-17: both
+follows-from primitives are unconstrained beyond A27 (nothing forces
+them non-vacuous, disjoint, or non-overlapping); `NaturaNaturata`'s
+dropped *follows-from* clause is still not encoded (the refinement
+of that definition is deferred — it would move it to `CausalWorld`
+strength and ripple through `Intellect` / `Will`); and P22's
+modification-condition flattening caveat (field doc,
+`Causation.lean`) awaits the parameterised refinement (GAP-18's
+resolution path). Registry rows ont-ImmediateInfiniteMode /
+ont-MediateInfiniteMode / ont-sequiturAbsolutaNatura /
+ont-sequiturModificato.
 
 ---
 
@@ -990,6 +999,149 @@ a relocation, not an elimination). Not attempted here.
 **Status**: ⏳ open; registry row 1p20c2 (deferred, GAP-25). The
 corollary's P20 dependency is mechanised (`prop_20_existenceEssence`),
 so the corollary is one primitive short of provable.
+
+---
+
+## GAP-26 — The 'infinita' half of P21–P23 (GAP-8a/18 family)
+
+**Location**: `Ethica/Pars1/Propositions3.lean`, `prop_21_immediateShell`,
+`prop_21_eternal`, `prop_22_mediateShell`, `prop_22_eternal`,
+`prop_23_extensional`; the GAP-26 citations on registry rows
+1p21 / 1p22 / 1p23.
+
+**Issue**: P21–P23 all predicate *infinitas* ("semper et infinita
+existere debuerunt"; "debet quoque et necessario et infinitum
+existere"; "modus qui et necessario et infinitus existit"). The
+project has no machinery in which "x is infinite" can be *stated*
+for a mode: `finitumInSuoGenere` (Def. II) is relativised through
+`sameNature`, which the GAP-2 closure derives from `Attribute` —
+hence substance-only — so `¬ finitumInSuoGenere x` is vacuously true
+for every mode (information-free, the Prop. IV both-modes case), and
+`absolutelyInfinite` (Def. VI) is God's predicate, not a mode's. The
+*eternal* halves are mechanised (under GAP-27's hypotheses); the
+*infinite* halves have **no encoding at all** — deliberately
+unencoded rather than encoded-vacuously.
+
+**Reading**: the missing machinery is the same counting /
+cardinality framework GAP-8a (Def. VI's *infinitis attributis*,
+1p9) and GAP-18 (P16's *infinita infinitis modis*) await; P21–P23's
+"infinita" is the third member of that family (a mode's infinitude
+in suo genere). Bennett 1984 §19 reads P21's infinitude clause as
+appeal to the attribute's infinity (P11), itself a cardinality
+commitment.
+
+**Resolution path**: at the categorical/cardinality layer
+(GAP-8a/GAP-18's shared prerequisite), a mode-appropriate
+infinity-in-its-kind predicate (e.g. a `hasAttribute`-relativised
+`finitumInSuoGenere` over the modal layer's attribute relation, or
+a `Set.Infinite`-style encoding of the mode's degree-of-kind), then
+prove `sequiturAbsolutaNatura x → InfiniteInKind x` under
+persistence-style commitments (cf. GAP-27) or a cardinality axiom.
+
+**Status**: ⏳ open. The infinite halves are GAP'd, not faked;
+registry rows 1p21 / 1p22 / 1p23 (partial, GAP-26 + GAP-27/28 as
+applicable). Cross-references: GAP-8a, GAP-18.
+
+---
+
+## GAP-27 — Eternity-of-consequences persistence bridge (P21/P22 eternal halves; A33-candidate)
+
+**Location**: `Ethica/Pars1/Propositions3.lean`, `prop_21_eternal`,
+`prop_22_eternal` (explicit `hpersist` / `hpersistMed` hypotheses);
+registry rows 1p21 / 1p22.
+
+**Issue**: P21's second *demonstratio* point and P22's
+"eodem modo" companion conclude eternity by reductio: the attribute
+exists necessarily and immutably (P11 + P20 Corollary II), so beyond
+the hypothesised duration-limits of its follower the attribute
+would exist *without* it — "atqui hoc est contra hypothesin;
+supponitur enim ex data cogitatione necessario sequi ideam Dei".
+The suppressed premise is the *persistence* step: what necessarily
+follows from an eternally-existing divine nature itself involves
+existence (`sequiturAbsolutaNatura x / sequiturModificato x →
+involvesExistence x`). Nothing in the committed register links
+either follows-from primitive to `involvesExistence` (A27 runs the
+other way, and for a different antecedent), so the eternal halves
+are proved under the explicit §5 hypotheses `hpersist` (immediate)
+and `hpersistMed` (mediate) — kept separate so a caller believing
+only one side need not pay for the other.
+
+**Reading**: the persistence step is the classical
+"what necessarily follows from the eternal cannot lapse"
+commitment — Spinoza's necessitarianism core, but assumption-like
+as a *premise*: the commentary literature (Bennett 1984 §19 on the
+P21 reductio; Curley's glosses on P21–P23) treats the step as
+suppressed, not derived. Hence §5 explicit hypotheses preferred
+over a Section III promotion, per the task discipline.
+
+**Promotion path**: if a downstream theorem (e.g. P28's
+finite-mode machinery, or the P29/P33 arc) needs the persistence
+commitment unconditionally, promote `hpersist`/`hpersistMed` to a
+`CausalAxioms` field as **A33** ("what follows from an attribute of
+God, immediately or as modified, involves existence"), following
+the §6 promotion protocol. Until then it stays an explicit
+hypothesis.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists on causal-layer vocabulary — the
+modal layer translates `Cause` (A21) but has no counterpart for
+`sequiturAbsolutaNatura` / `sequiturModificato` (same verdict as
+A27's demote-path note), so there is nothing for the persistence
+bridge to translate into; at most a PSR-flavoured candidate could
+be formulated, and that would relocate the commitment, not reduce
+it. Attempt-analysis recorded, not mechanically attempted; no
+counter-model required at this stage.
+
+**Status**: ⏳ open (§5 hypotheses; A33-candidate). Registry rows
+1p21 / 1p22 (partial, GAP-27 + GAP-26).
+
+---
+
+## GAP-28 — P23's extensional coverage (A34-candidate)
+
+**Location**: `Ethica/Pars1/Propositions3.lean`,
+`prop_23_extensional` (explicit `hextcover` hypothesis); registry
+row 1p23.
+
+**Issue**: P23's *demonstratio* routes Def. V (the mode is in
+another) → P15 (in God alone, conceived through God alone) → the
+Def. VIII identification ("in infinitatem et necessitatem
+existentiæ sive (quod per definitionem 8 idem est) æternitatem
+exprimere") → therefore the mode follows from an attribute's
+absolute nature, immediately (P21) or mediately (P22). The leap is
+from *conceived-through-God* (conceptual coverage — mechanised) to
+*follows-from-an-attribute* (ontological follows-from coverage) —
+nothing in the register licenses that transfer, so P23's content is
+the explicit `hextcover` hypothesis
+(`∀ x, Mode x → Eternal x → sequiturAbsolutaNatura x ∨
+sequiturModificato x`) per §5, and the theorem is the shell
+packaging of it (definitional, GAP-17 shells). Same shape as
+GAP-24's coverage bridge (InGod → caditIntellectumInfinitum), at
+one level down.
+
+**Reading**: the extensional coverage claim is structural to the
+infinite-mode shells' extensional reading (it is *why* the shells
+may be read extensionally), but as a *premise* it is
+assumption-like — the commentary (Bennett 1984 §19; Curley) reads
+P23's demonstratio as gesturing past exactly this step. Hence §5
+hypothesis preferred over a Section III promotion.
+
+**Promotion path**: if the P28 scholium or the P33 arc needs the
+coverage unconditionally, promote `hextcover` to a `CausalAxioms`
+field as **A34** ("every mode whose existence is eternal follows
+from an attribute of God, immediately or as modified"), following
+the §6 promotion protocol.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists (no modal counterpart of the
+follows-from primitives; same verdict as GAP-27 / A27); a PSR
+candidate would relocate, not reduce. Attempt-analysis recorded,
+not mechanically attempted.
+
+**Status**: ⏳ open (§5 hypothesis; A34-candidate). Registry row
+1p23 (partial, GAP-28 + GAP-26). The antecedent's *infinitus*
+conjunct is GAP-26; the *necessario existit* conjunct is mechanised
+via the Def. VIII identification as `Eternal x`.
 
 ---
 

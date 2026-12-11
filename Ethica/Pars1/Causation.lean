@@ -19,10 +19,13 @@
   infinite intellect" — P16's gloss). Both are class fields of
   `CausalWorld`, i.e. *vocabulary, not axioms*; the one substantive
   constraint (A27, Prop. XVI's content) is a `CausalAxioms` field
-  catalogued in `docs/auxiliary_axioms.md` §III. GAP-17's full
-  resolution (refining `ImmediateInfiniteMode` / `MediateInfiniteMode`
-  in `Ontology2.lean`) awaits the mediate-side counterpart
-  `sequiturModificato`, so the infinite-mode shells stay untouched.
+  catalogued in `docs/auxiliary_axioms.md` §III. GAP-17's shell
+  refinement landed alongside P21–P23: the mediate-side counterpart
+  `sequiturModificato` (P22's "quatenus modificatum est") joined the
+  `CausalWorld` fields, and both infinite-mode shells in
+  `Ontology2.lean` now refine per the resolution path
+  (`ImmediateInfiniteMode := Mode ∧ sequiturAbsolutaNatura`,
+  `MediateInfiniteMode := Mode ∧ sequiturModificato`).
 
   A5 (substantive form) is restricted to *substances* below. Without
   this restriction, the Della Rocca closure of GAP-2 (which makes
@@ -71,10 +74,10 @@ class CausalWorld (Thing : Type u) extends EthicaWorld Thing where
       A primitive field of `CausalWorld` per GAP-17's resolution path:
       vocabulary, not an axiom. The single substantive constraint on
       it is A27 (`ax_exNecessitateDivinae` in `CausalAxioms`, the
-      content of Prop. XVI); the mediate-mode counterpart
-      `sequiturModificato` is not yet introduced, so GAP-17's
-      refinement of the infinite-mode shells in `Ontology2.lean` is
-      deferred. -/
+      content of Prop. XVI). The mediate-mode counterpart
+      `sequiturModificato` (below) and the shell refinement
+      (`ImmediateInfiniteMode := Mode ∧ sequiturAbsolutaNatura`,
+      `Ontology2.lean`) landed alongside P21–P23. -/
   sequiturAbsolutaNatura : Thing → Prop
   /-- `caditIntellectumInfinitum x` : "x can fall within the sphere
       of an infinite intellect" — Prop. XVI's own gloss
@@ -85,6 +88,28 @@ class CausalWorld (Thing : Type u) extends EthicaWorld Thing where
       `caditIntellectumInfinitum x → sequiturAbsolutaNatura x`.
       Collapsing the two primitives would make Prop. XVI empty. -/
   caditIntellectumInfinitum : Thing → Prop
+  /-- `sequiturModificato x` : "x follows from an attribute of God
+      *as modified*" — Prop. XXII's "ex aliquo Dei attributo quatenus
+      modificatum est" and the P28 scholium's mediate side ("alia
+      mediantibus his primis"). The mediate-side counterpart of
+      `sequiturAbsolutaNatura`; second step of GAP-17's resolution
+      path, introduced alongside P21–P23 so both infinite-mode shells
+      in `Ontology2.lean` could refine.
+
+      Vocabulary, not an axiom — like `sequiturAbsolutaNatura`, no
+      substantive constraint is committed on it (P22's content claim
+      is §5-hypothesised in `Propositions3.lean`; see GAP-27/28).
+      Two flattening caveats, both belonging to the parameterised
+      refinement (GAP-18's resolution path):
+      (i) *unary over things* — the attribute the modification
+      modifies ("aliquo Dei attributo") is an implicit existential;
+      (ii) the modifying modification's own necessary-and-infinite
+      existence (P22's "tali modificatione quæ et necessario et
+      infinita per idem existit") is part of the primitive's intended
+      reading, not enforced by the type — the primitive abstracts
+      over which modification is at work (it must also serve P28's
+      *finite*-modification side later, where the condition differs). -/
+  sequiturModificato : Thing → Prop
 
 variable {Thing : Type u} [CausalWorld Thing]
 open EthicaWorld CausalWorld

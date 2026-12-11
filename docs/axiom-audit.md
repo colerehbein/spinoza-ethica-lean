@@ -49,6 +49,11 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_20_existenceEssence` | Classical.choice |
 | `Ethica.Pars1.prop_20_godIsCausaSui` | Classical.choice |
 | `Ethica.Pars1.prop_20c1_existenceEternal` | Classical.choice |
+| `Ethica.Pars1.prop_21_eternal` | (none) |
+| `Ethica.Pars1.prop_21_immediateShell` | (none) |
+| `Ethica.Pars1.prop_22_eternal` | (none) |
+| `Ethica.Pars1.prop_22_mediateShell` | (none) |
+| `Ethica.Pars1.prop_23_extensional` | (none) |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |
 | `Ethica.Pars1.prop_2_via_def3` | (none) |

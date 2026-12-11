@@ -1015,7 +1015,7 @@
     {
       "id": "1p21",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_21_immediateShell",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Omnia quæ ex absoluta natura alicujus attributi Dei sequuntur, semper et infinita"
@@ -1024,14 +1024,36 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "All things which follow from the absolute nature of any attribute of God must always exist and be infinite"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on Prop. XI + XVI."
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-27"
+      ],
+      "notes": "`prop_21_immediateShell` + `prop_21_eternal` (`Propositions3.lean`). Shell packaging: with the GAP-17 refinement `ImmediateInfiniteMode := Mode ∧ sequiturAbsolutaNatura`, a mode following from an attribute's absolute nature is definitionally an immediate infinite mode — the demonstratio's 'Nota hoc idem esse affirmandum de quacunque re quæ in aliquo Dei attributo ex Dei absoluta natura necessario sequitur' at vocabulary level. Eternal half: `prop_21_eternal` — the §5 persistence hypothesis `hpersist` (sequiturAbsolutaNatura → involvesExistence; the demonstratio's reductio 'ultra limites durationis ideæ Dei cogitatio sine idea Dei existere debebit … contra hypothesin' presupposes that a necessary consequence of an eternally-existing nature cannot lapse) composed with A32 (Def. VIII bridge, `.mpr` direction) — GAP-27, A33-candidate; delivers essential-existence-eternity (the A32 flattening caveat applies). Infinite half ('infinita'): no encoding — no cardinality machinery for modes (`finitumInSuoGenere` is substance-relativised via GAP-2's `sameNature`, so its negation is vacuously true of modes; `absolutelyInfinite` is Def. VI's, God's predicate) — GAP-26 (GAP-8a/18 family)."
+    },
+    {
+      "id": "1p21a",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_21_eternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "per idem attributum æterna et infinita sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "are eternal and infinite through the said attribute"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-27"
+      ],
+      "notes": "Audit half (the 1p19a pattern): the *eternal* half of Prop. XXI — `prop_21_eternal`: the §5 persistence hypothesis `hpersist` (`∀ x, sequiturAbsolutaNatura x → involvesExistence x`; the demonstratio's reductio presupposes that a necessary consequence of an eternally-existing nature cannot lapse) composed with A32 (Def. VIII bridge) — GAP-27, A33-candidate; delivers essential-existence-eternity (the A32 flattening caveat applies). The 'infinita' half has no encoding — GAP-26 (row 1p21)."
     },
     {
       "id": "1p22",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_22_mediateShell",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Quicquid ex aliquo Dei attributo quatenus modificatum est tali modificatione"
@@ -1040,14 +1062,36 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "Whatsoever follows from any attribute of God, in so far as it is modified by a modification"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on Prop. XXI."
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-27"
+      ],
+      "notes": "`prop_22_mediateShell` + `prop_22_eternal` (`Propositions3.lean`). Demonstratio: 'Hujus propositionis demonstratio procedit eodem modo ac demonstratio præcedentis' — the mediate companion, same shape as P21. Shell: `MediateInfiniteMode := Mode ∧ sequiturModificato` (GAP-17 refinement; `sequiturModificato` = P22's 'quatenus modificatum est', new `CausalWorld` field, row ont-sequiturModificato). Modification-condition caveat: 'tali modificatione quæ et necessario et infinita per idem existit' constrains the *modifying* modification — folded into `sequiturModificato`'s intended reading (field doc, Causation.lean; the primitive must also serve P28's finite side, where the condition differs). Eternal half: `prop_22_eternal` under its own §5 hypothesis `hpersistMed` (kept separate from `hpersist` — independent bridges) composed with A32 — GAP-27, A33-candidate sibling. Infinite half — GAP-26."
+    },
+    {
+      "id": "1p22a",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_22_eternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "debet quoque et necessario et infinitum existere"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "must also exist necessarily and as infinite"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-27"
+      ],
+      "notes": "Audit half (the 1p19a pattern): the *eternal/necessarily-exists* half of Prop. XXII — `prop_22_eternal`: 'eodem modo ac demonstratio præcedentis' — the §5 persistence hypothesis `hpersistMed` (mediate side; kept separate from `hpersist` — independent bridges) composed with A32 — GAP-27, A33-candidate sibling. The 'infinitum' half has no encoding — GAP-26 (row 1p22)."
     },
     {
       "id": "1p23",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_23_extensional",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Omnis modus qui et necessario et infinitus existit, necessario sequi debuit"
@@ -1056,9 +1100,12 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "Every mode, which exists both necessarily and as infinite, must necessarily follow"
       },
-      "status": "deferred",
-      "gaps": [],
-      "notes": "Depends on Prop. XXI + XXII."
+      "status": "partial",
+      "gaps": [
+        "GAP-26",
+        "GAP-28"
+      ],
+      "notes": "`prop_23_extensional` (`Propositions3.lean`) — the extensional converse that justifies the infinite-mode shells' extensional reading (the Ontology2.lean GAP-17 note): every mode whose existence is eternal lands in `ImmediateInfiniteMode x ∨ MediateInfiniteMode x`. Antecedent reading: 'necessarily exists and infinite' qua the demonstratio's own Def. VIII identification ('in infinitatem et necessitatem existentiæ sive (quod per definitionem 8 idem est) æternitatem exprimere') mechanises as `Mode x ∧ Eternal x`; the 'infinitus' conjunct itself is unencoded — GAP-26. The demonstratio's leap from conceived-through-God (P15, mechanised) to follows-from-an-attribute, immediately or mediately (P21/P22), is the explicit §5 hypothesis `hextcover` — GAP-28, A34-candidate; the theorem is the definitional shell packaging of its disjunction."
     },
     {
       "id": "1p24",
@@ -1856,7 +1903,7 @@
       "gaps": [
         "GAP-17"
       ],
-      "notes": "Immediate infinite mode (P21; P28 scholium): what follows directly from the absolute nature of an attribute of God. P23 gives the extensional side (every necessarily-and-infinitely existing mode is an infinite mode), so the shell is `Mode x ∧ eternal x`; the following-from relation (\"ex absoluta natura sequitur\") has no base-layer primitive — GAP-17 — and until then the shell cannot distinguish immediate from mediate."
+      "notes": "Immediate infinite mode (P21; P28 scholium): what follows directly from the absolute nature of an attribute of God. P23 gives the extensional side (every necessarily-and-infinitely existing mode is an infinite mode). **Refined per GAP-17's resolution path** (landed with P21–P23, once `sequiturModificato` made a two-sided refinement possible): shell is now `Mode x ∧ sequiturAbsolutaNatura x` — definitional, classification only (what an immediate infinite mode is), not that any exist or that they are infinite/eternal. Anchor theorem: `prop_21_immediateShell` (row 1p21); eternity: `prop_21_eternal` under GAP-27; infinitude: GAP-26. Still partial: the follows-from primitives are unconstrained beyond A27; `NaturaNaturata`'s dropped follows-from clause is deferred (GAP-17)."
     },
     {
       "id": "ont-MediateInfiniteMode",
@@ -1874,7 +1921,7 @@
       "gaps": [
         "GAP-17"
       ],
-      "notes": "Mediate infinite mode (P22; P28 scholium's \"mediantibus his primis\"): what follows from an attribute of God *as modified*. Same GAP-17 caveat as [ont-ImmediateInfiniteMode] — identical definitional shell at this layer; the immediate/mediate distinction is relational and awaits the follows-from machinery."
+      "notes": "Mediate infinite mode (P22; P28 scholium's 'mediantibus his primis'): what follows from an attribute of God *as modified*. **Refined per GAP-17's resolution path** (landed with P21–P23): shell is now `Mode x ∧ sequiturModificato x` — definitional, classification only; existence/eternity is `prop_22_eternal` under GAP-27, infinitude GAP-26. P22's modification-condition flattening caveat lives on the `sequiturModificato` field doc (row ont-sequiturModificato). Still partial: primitives unconstrained beyond A27; `NaturaNaturata` refinement deferred (GAP-17)."
     },
     {
       "id": "ont-sequiturAbsolutaNatura",
@@ -1892,7 +1939,7 @@
       "gaps": [
         "GAP-17"
       ],
-      "notes": "`sequiturAbsolutaNatura x` — 'x follows from the absolute nature of God / of an attribute' (P16, P21, P28 scholium). Introduced per GAP-17's resolution path as a `CausalWorld` field (`Causation.lean`): **vocabulary, not an axiom**; the single substantive constraint is A27 (`ax_exNecessitateDivinae`, row aux27). Partial: unconstrained except via A27, and the infinite-mode shells in `Ontology2.lean` are not yet refined — the mediate-side counterpart `sequiturModificato` is not yet introduced (asymmetric refinement would be wrong)."
+      "notes": "`sequiturAbsolutaNatura x` — 'x follows from the absolute nature of God / of an attribute' (P16, P21, P28 scholium). Introduced per GAP-17's resolution path as a `CausalWorld` field (`Causation.lean`): **vocabulary, not an axiom**; the single substantive constraint is A27 (`ax_exNecessitateDivinae`, row aux27). Partial: unconstrained except via A27. GAP-17's shell refinement landed with P21–P23 (`ImmediateInfiniteMode := Mode ∧ sequiturAbsolutaNatura`; the mediate counterpart `sequiturModificato`, row ont-sequiturModificato, makes the pair two-sided); what remains open in GAP-17 is constraint coverage on both primitives and the deferred `NaturaNaturata` refinement."
     },
     {
       "id": "ont-CaditIntellectumInfinitum",
@@ -1911,11 +1958,29 @@
         "GAP-18"
       ],
       "notes": "`caditIntellectumInfinitum x` — 'x can fall within the sphere of an infinite intellect' (P16's own gloss of 'infinita infinitis modis'). Introduced as a `CausalWorld` field (`Causation.lean`) deliberately *separate* from `sequiturAbsolutaNatura`: Spinoza asserts an implication between the two (A27 = Prop. XVI's content), not an identity — collapsing them would make Prop. XVI empty. Partial: primitive is unconstrained except via A27; the 'infinite ways' dimension (diversity of modes of following) is unexpressed — GAP-18."
+    },
+    {
+      "id": "ont-sequiturModificato",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.sequiturModificato",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Quicquid ex aliquo Dei attributo quatenus modificatum est"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Whatsoever follows from any attribute of God, in so far as it is modified by a modification"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-17"
+      ],
+      "notes": "`sequiturModificato x` — 'x follows from an attribute of God as modified' (P22's 'quatenus modificatum est'; P28 scholium's 'alia mediantibus his primis'). Mediate-side counterpart of `sequiturAbsolutaNatura`; second step of GAP-17's resolution path, introduced alongside P21–P23 so both infinite-mode shells could refine (`MediateInfiniteMode := Mode ∧ sequiturModificato`; the pair refinement was withheld until both primitives existed — one-sided refinement would be extensionally wrong). **Vocabulary, not an axiom** — no substantive constraint is committed on it (P22's content is §5-hypothesised: GAP-27/28). Flattening caveats (field doc, Causation.lean): unary over things — the modified attribute is an implicit existential; the modification's necessary-and-infinite existence is intended reading, not type-enforced (must also serve P28's finite side)."
     }
   ],
   "static": {
-    "tally": "**Tally** (the \"fully mechanised\" count excludes theorems that are\ndirect invocations of a Section III commitment axiom; it reflects\nthe post-GAP-10 closure and the Prop. IV expansion):\n\n- ✅ **4 mechanised in the substantive sense** (with one qualifier\n  on Prop. IV — see row note: both-modes case is structurally\n  captured but information-free internally; mixed-category cases\n  exceed Spinoza's textual scope) —\n  - **II** (`prop_2_distinctSubstancesShareNothing` Della-Rocca\n    form + `prop_2_via_def3` Spinoza-textual form, both 1–3 lines);\n  - **IV** (`prop_4_partition` + `prop_4_distinguishedByAttributesOrCategory`,\n    proves both the substance/mode partition and the four-case\n    distinguishability dichotomy — qualifier above);\n  - **VI** (`prop_6_substanceNotProducedByAnother`, 5-line proof\n    chaining Prop. III contrapositive + sameNature unfolding +\n    A12); and\n  - **X** (`prop_10_attributePerSe`, one-line invocation of A10, a\n    Section I *definitional bridge*).\n- 📜 **2 mechanised by direct invocation of a Section III\n  commitment axiom** —\n  - **V** (`prop_5_uniqueSubstancePerAttribute` = direct A12); and\n  - **VII** (`prop_7_existenceBelongsToSubstance` = direct A13).\n  Honest record: A12 *is* essentially Prop. V's content adopted as\n  an axiom, and A13 *is* essentially Prop. VII's content adopted\n  as an axiom (see `auxiliary_axioms.md` §III). The \"proofs\" are\n  one-liners by design.\n- 📜 **+ 1 mechanised by chaining three Section III commitment\n  axioms** — **XIV** (`prop_14_onlyGodIsSubstance` consumes\n  A12 + A14 + A15; structurally the most Section-III-heavy theorem\n  in Pars I, with three commitments threaded through a single\n  proof body). Sorry-free; A14 / A15 are now `Pars1Axioms` fields\n  (post-§F.α promotion) but remain Section III metaphysical\n  commitments per `auxiliary_axioms.md`.\n- 📜 **+ 1 mechanised as direct invocation of a causal-layer\n  Section III commitment** — **XVI** (`prop_16_exNecessitateDivinae`\n  = direct A27, `CausalAxioms.ax_exNecessitateDivinae`; content claim\n  only — the *infinita infinitis modis* cardinality clause is\n  GAP-18).\n- 📜 **+ 1 mechanised under an explicit §5 hypothesis composed with\n  A27** — **XVI Corollary I** (`prop_16c1_efficientCause`; the\n  sequitur → efficient-`Cause` bridge is uncommitted — GAP-21).\n- 📜 **+ 1 mechanised as a short chain of committed commitments —\n  the eternity pair** — **XIX** (`prop_19_godAndAttributesEternal`:\n  A13 (Section III) + A10/A8 (Section I) + A32 (`ax_eternal_iff_involvesExistence`,\n  the new Section I Def. VIII bridge; the attribute half rides the\n  attribute-as-essence route A10 + A8 + A13 + A32 — exactly the\n  *demonstratio*'s Def. IV → P10 → P7 → D8 chain) and **XX**\n  (`prop_20_existenceEssence` = A11 instantiated on the named God;\n  the existence–essence identity in Def. I's clause vocabulary; the\n  *causa sui* full form `prop_20_godIsCausaSui` is a direct A13).\n  Corollary I of XX (`prop_20c1_existenceEternal`) is proved; P19\n  has a Scholium, not corollaries (row 1p19n); XX Corollary II\n  (immutabilia) is GAP'd — GAP-25, row 1p20c2.\n- 🟡 **7 partial** — I (disjointness only — GAP-6 / Prop. I\n  priority requires `conceptualDep` at modal layer), III\n  (substance-restricted — general form awaits modal layer's\n  `hasAttribute`), VIII (not-finite form only; absolutely-infinite\n  reading awaits GAP-8a / cardinality), XV (both conjuncts proved in\n  the demonstrated base-layer reading; the strong modal conceivability\n  reading — GAP-19), XVI (content claim via A27; cardinality\n  clause — GAP-18), XVII (the 'a nemine coactus' half proved\n  hypothesis-free, row 1p17b; the acting half rides A27 + the GAP-21\n  bridge), and XVIII (the immanent half via P15 + P16c1 machinery\n  under the GAP-21 bridge + the GAP-24 coverage bridge; the 'non vero\n  transiens' half proved hypothesis-free, row 1p18b).\n- ⏳/🚫 **20 deferred or blocked** (P19 and P20 leave the deferred\n  pool; P20 Corollary II enters it as GAP-25).\n\nProp. XI (announced first big payoff) needs more than GAP-8a\nclosure: see Prop. XI row note above.",
-    "section_iii_utilization": "### Section III axiom utilization\n\nHow load-bearing is each Section III commitment across the project?\n\n| Axiom | Used in (theorems / corollaries)                              | Cost-per-axiom note |\n|-------|---------------------------------------------------------------|---------------------|\n| A12   | `prop_4_distinguishedByAttributesOrCategory` (direct), `prop_5` (direct), `prop_6` (direct, combined with Prop. III contrapositive `cause_implies_sameNature`), `prop_8` (direct), `prop_14` (direct, combined with A14 + A15) | **Most load-bearing** — used directly in 5 propositions. |\n| A13   | `prop_7` + corollaries `prop_7_natureRequiresExistence`, `prop_7_substanceIsCausaSui`; the eternity pair — `prop_19_godEternal` / `prop_19_attributesEternal` (via the attribute-as-substance lift), `prop_20_godIsCausaSui`, `prop_20c1_existenceEternal`, and the modal re-derivation `Modal.prop_19_god_necExists` | Single proposition + 2 corollaries + the P19/P20 eternity pair + 1 modal re-derivation. |\n| A14   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A15   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A27   | `prop_16` (direct), `prop_16c2` (direct), `prop_16c1` (transitive, combined with the GAP-21 explicit hypothesis), `prop_17_deusAgit` (transitive, via the prop_16c1 machinery), `prop_18_causaImmanens` (transitive, via the prop_16c1 machinery + the GAP-24 coverage bridge) | Single proposition + 2 corollaries + 2 downstream propositions; carries only the content claim — cardinality is GAP-18. |\n\nBennett-line reading note: A12 earns its keep across the project,\nbut A14 and A15 are committed for a single proposition each.\nBennett-leaning readers can drop A14 + A15 to recover the partial\nstate at the cost of losing Prop. XIV; A12 cannot be dropped\nwithout losing four propositions including Prop. V's\nmechanisation altogether.",
+    "tally": "**Tally** (the \"fully mechanised\" count excludes theorems that are\ndirect invocations of a Section III commitment axiom; it reflects\nthe post-GAP-10 closure and the Prop. IV expansion):\n\n- ✅ **4 mechanised in the substantive sense** (with one qualifier\n  on Prop. IV — see row note: both-modes case is structurally\n  captured but information-free internally; mixed-category cases\n  exceed Spinoza's textual scope) —\n  - **II** (`prop_2_distinctSubstancesShareNothing` Della-Rocca\n    form + `prop_2_via_def3` Spinoza-textual form, both 1–3 lines);\n  - **IV** (`prop_4_partition` + `prop_4_distinguishedByAttributesOrCategory`,\n    proves both the substance/mode partition and the four-case\n    distinguishability dichotomy — qualifier above);\n  - **VI** (`prop_6_substanceNotProducedByAnother`, 5-line proof\n    chaining Prop. III contrapositive + sameNature unfolding +\n    A12); and\n  - **X** (`prop_10_attributePerSe`, one-line invocation of A10, a\n    Section I *definitional bridge*).\n- 📜 **2 mechanised by direct invocation of a Section III\n  commitment axiom** —\n  - **V** (`prop_5_uniqueSubstancePerAttribute` = direct A12); and\n  - **VII** (`prop_7_existenceBelongsToSubstance` = direct A13).\n  Honest record: A12 *is* essentially Prop. V's content adopted as\n  an axiom, and A13 *is* essentially Prop. VII's content adopted\n  as an axiom (see `auxiliary_axioms.md` §III). The \"proofs\" are\n  one-liners by design.\n- 📜 **+ 1 mechanised by chaining three Section III commitment\n  axioms** — **XIV** (`prop_14_onlyGodIsSubstance` consumes\n  A12 + A14 + A15; structurally the most Section-III-heavy theorem\n  in Pars I, with three commitments threaded through a single\n  proof body). Sorry-free; A14 / A15 are now `Pars1Axioms` fields\n  (post-§F.α promotion) but remain Section III metaphysical\n  commitments per `auxiliary_axioms.md`.\n- 📜 **+ 1 mechanised as direct invocation of a causal-layer\n  Section III commitment** — **XVI** (`prop_16_exNecessitateDivinae`\n  = direct A27, `CausalAxioms.ax_exNecessitateDivinae`; content claim\n  only — the *infinita infinitis modis* cardinality clause is\n  GAP-18).\n- 📜 **+ 1 mechanised under an explicit §5 hypothesis composed with\n  A27** — **XVI Corollary I** (`prop_16c1_efficientCause`; the\n  sequitur → efficient-`Cause` bridge is uncommitted — GAP-21).\n- 📜 **+ 1 mechanised as a short chain of committed commitments —\n  the eternity pair** — **XIX** (`prop_19_godAndAttributesEternal`:\n  A13 (Section III) + A10/A8 (Section I) + A32 (`ax_eternal_iff_involvesExistence`,\n  the new Section I Def. VIII bridge; the attribute half rides the\n  attribute-as-essence route A10 + A8 + A13 + A32 — exactly the\n  *demonstratio*'s Def. IV → P10 → P7 → D8 chain) and **XX**\n  (`prop_20_existenceEssence` = A11 instantiated on the named God;\n  the existence–essence identity in Def. I's clause vocabulary; the\n  *causa sui* full form `prop_20_godIsCausaSui` is a direct A13).\n  Corollary I of XX (`prop_20c1_existenceEternal`) is proved; P19\n  has a Scholium, not corollaries (row 1p19n); XX Corollary II\n  (immutabilia) is GAP'd — GAP-25, row 1p20c2.\n- 📜 **+ 3 mechanised in the P21–P23 infinite-mode cluster (eternal halves under §5 hypotheses + definitional shell packaging)** — **XXI** (`prop_21_immediateShell` + `prop_21_eternal`: GAP-17 shell refinement, then the §5 persistence hypothesis (GAP-27, A33-candidate) + A32), **XXII** (`prop_22_mediateShell` + `prop_22_eternal`: 'eodem modo', mediate side, own `hpersistMed` + A32), and **XXIII** (`prop_23_extensional`: shell packaging of the §5 extensional-coverage hypothesis — GAP-28, A34-candidate). The 'infinita' halves have **no encoding** — GAP-26 (the GAP-8a/18 cardinality family). New vocabulary: `sequiturModificato` (GAP-17's mediate-side primitive; both infinite-mode shells refined per the resolution path).\n- 🟡 **7 partial** — I (disjointness only — GAP-6 / Prop. I\n  priority requires `conceptualDep` at modal layer), III\n  (substance-restricted — general form awaits modal layer's\n  `hasAttribute`), VIII (not-finite form only; absolutely-infinite\n  reading awaits GAP-8a / cardinality), XV (both conjuncts proved in\n  the demonstrated base-layer reading; the strong modal conceivability\n  reading — GAP-19), XVI (content claim via A27; cardinality\n  clause — GAP-18), XVII (the 'a nemine coactus' half proved\n  hypothesis-free, row 1p17b; the acting half rides A27 + the GAP-21\n  bridge), and XVIII (the immanent half via P15 + P16c1 machinery\n  under the GAP-21 bridge + the GAP-24 coverage bridge; the 'non vero\n  transiens' half proved hypothesis-free, row 1p18b) — plus, from the P21–P23 cluster: XXI (eternal half under `hpersist` — GAP-27; 'infinita' — GAP-26), XXII (eternal half under `hpersistMed` — GAP-27; 'infinitum' — GAP-26), and XXIII (shell packaging under `hextcover` — GAP-28; 'infinitus' — GAP-26).\n- ⏳/🚫 **17 deferred or blocked** (P19, P20 and P21–P23 leave the deferred pool; P20 Corollary II enters it as GAP-25).\n\nProp. XI (announced first big payoff) needs more than GAP-8a\nclosure: see Prop. XI row note above.",
+    "section_iii_utilization": "### Section III axiom utilization\n\nHow load-bearing is each Section III commitment across the project?\n\n| Axiom | Used in (theorems / corollaries)                              | Cost-per-axiom note |\n|-------|---------------------------------------------------------------|---------------------|\n| A12   | `prop_4_distinguishedByAttributesOrCategory` (direct), `prop_5` (direct), `prop_6` (direct, combined with Prop. III contrapositive `cause_implies_sameNature`), `prop_8` (direct), `prop_14` (direct, combined with A14 + A15) | **Most load-bearing** — used directly in 5 propositions. |\n| A13   | `prop_7` + corollaries `prop_7_natureRequiresExistence`, `prop_7_substanceIsCausaSui`; the eternity pair — `prop_19_godEternal` / `prop_19_attributesEternal` (via the attribute-as-substance lift), `prop_20_godIsCausaSui`, `prop_20c1_existenceEternal`, and the modal re-derivation `Modal.prop_19_god_necExists` | Single proposition + 2 corollaries + the P19/P20 eternity pair + 1 modal re-derivation. |\n| A14   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A15   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A27   | `prop_16` (direct), `prop_16c2` (direct), `prop_16c1` (transitive, combined with the GAP-21 explicit hypothesis), `prop_17_deusAgit` (transitive, via the prop_16c1 machinery), `prop_18_causaImmanens` (transitive, via the prop_16c1 machinery + the GAP-24 coverage bridge) | Single proposition + 2 corollaries + 2 downstream propositions; carries only the content claim — cardinality is GAP-18. |\n\nBennett-line reading note: A12 earns its keep across the project,\nbut A14 and A15 are committed for a single proposition each.\nBennett-leaning readers can drop A14 + A15 to recover the partial\nstate at the cost of losing Prop. XIV; A12 cannot be dropped\nwithout losing four propositions including Prop. V's\nmechanisation altogether.\n\nP21–P23 (rows 1p21–1p23) add **no new Section III commitments**: the P21/P22 persistence premises and the P23 coverage premise are §5 explicit hypotheses (`hpersist` / `hpersistMed` / `hextcover`; GAP-27 / GAP-28, A33- and A34-candidates), not typeclass fields — promoted only if downstream needs them unconditionally. The cluster consumes no existing Section III axiom either; its eternal halves ride A32 (Section I) over the §5 hypotheses.",
     "cross_layer": "## Cross-layer formalisations\n\nThe methodological note in `Definitions.lean` advertises three\nformalisations of Pars I — base FOL, modal S5, categorical / topos.\n\n| Layer       | Status | File (planned)              |\n|-------------|--------|------------------------------|\n| Base FOL    | 🟡     | `Ethica/Pars1/*` (this work) |\n| Modal S5    | 🟡     | `Ethica/Pars1/ModalForm.lean` — fully connected scaffold with all four demote attempts executed. Bridges A18/A19/A20/A21, candidates A16/A17 (Prop. I priority), Section III commitments A22 (PSR-substance), A23 (PSR-self-cause), A24 (PSR-essence-perception), A25/A26 (PSR-plenitude + god-uniqueness). **A18 load-bearing**: `substance_exists_at_every_world` proves `Substance s → ∀ w, existsAt s w` via A13 + A18. **A12 demote (Della Rocca route)**: `prop_5_demote_via_PSR_all_attributes` proves *partial* A12 (all-shared-attributes → identity) from A22; the full any-shared-attribute reading is **NOT** derivable — witnessed at kernel level by `A12CounterModel` and the `A12_falsified` theorem in `Models/Counterexamples.lean`. **A13 demote (modal translation)**: `prop_7_demote_via_PSR` delivers full A13 via A23 + A18 + A3-first-clause; equal-strength translation, not reduction. **A14 demote (essence-perception)**: `prop_A14_demote_via_PSR` delivers full A14 via A24 — trivial redescription modulo `Attribute` unfolding. The genuine universality clause that resists PSR demote is A15, not A14. **A15 demote (decomposition)**: `prop_A15_demote_via_decomposition` delivers A15 via A25 + A26 jointly; plenitude alone fails — witnessed by `A15CounterModel` and the `A15_falsified` theorem. **Demote taxonomy**: A12 (partial-only, irreducible), A13 (modal translation, equal strength), A14 (trivial redescription, equal strength), A15 (decomposition required, irreducible). **P19–P20 modal re-derivation**: `prop_19_god_necExists` (God exists at every world), `prop_19_god_eternal_iff_necExists` (A32 + A18 composition: eternal ↔ exists at every world), `prop_20_existenceEssenceUnity` (A18 on God: essential existence ↔ necessary existence) — no new modal commitment; the base A32 bridge plus A18 carry all three. The engineering separation forced by Lean's diamond inheritance — a typeclass-mechanism layering that treats attribute as a \"basic and irreducible way of being\" (Bennett 1984 §16, p. 61) — contrasts with the unified PSR-driven structure Della Rocca's reading would require. |\n| Categorical | ⏳     | `Ethica/Pars1/CategoryForm.lean` (not started) |"
   }
 }

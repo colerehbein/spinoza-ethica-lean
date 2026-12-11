@@ -207,6 +207,55 @@ A18, which adds the S5 half (essential existence ↔ existence at every
 world); A32 + A18 compose into "eternal ↔ exists at every world",
 which is `Modal.prop_19_god_eternal_iff_necExists`.
 
+**Caveat — GAP-4-family flattening**: like A8/A9 (which flatten
+Def. III's paired clauses into a biconditional), A32 flattens Def.
+VIII's full reading. D8 defines *aeternitas* as "ipsam existentiam,
+quatenus ex sola rei aeternae definitione **necessario sequi**
+concipitur" — existence *conceived to follow necessarily* from the
+definition. The base layer's `involvesExistence` carries no
+necessity-of-conception machinery, so `eternal x ↔ involvesExistence
+x` is strictly weaker than the full Def. VIII reading: the necessity
+half is delegated to the modal layer's A18
+(`involvesExistence ↔ ∀ w, existsAt`), and only A32 + A18 together
+give the faithful "eternal ↔ exists at every world". The P21–P23
+eternity route (`prop_21_eternal` / `prop_22_eternal`,
+`Propositions3.lean`) consumes exactly this flattened half — the
+eternity it delivers is essential-existence-eternity, not the full
+necessarily-follows reading.
+
+**Rationale for the unrestricted `∀ x` form**: Def. VIII defines
+eternity *simpliciter* — "ex sola rei aeternae definitione" ranges
+over any eternal thing, not over a category (substance, attribute,
+mode) — and D8's EXPLICATIO hardens the contrast: this existence
+"per durationem aut tempus explicari non potest", where *duratio*
+and *aeternitas* are expressly different notions. Spinoza's own P19
+*demonstratio* performs the identification thing-by-thing, not
+category-by-category: "ad cujus naturam pertinet existere sive
+(quod idem est) ex cujus definitione sequitur ipsum existere
+adeoque (per definitionem 8) est æternus" — the "quod idem est" is
+asserted of the thing under discussion before Def. VIII is applied.
+The bridge therefore ranges unrestrictedly over `Thing`.
+
+**Direction accounting**: the eternal → involvesExistence (`.mp`)
+direction is used by **no theorem yet** — after P21–P23, still
+none; every current consumer (`prop_19_godEternal`,
+`prop_19_attributesEternal`, `prop_20c1_existenceEternal`, and the
+new P21/P22 eternity route via the §5 persistence hypotheses)
+consumes the involvesExistence → eternal (`.mpr`) direction. The
+bridge is deliberately a biconditional (not a bare implication)
+because the Def. VIII ↔ Def. I identification Spinoza performs is
+direction-neutral; but the register should not mistake an unused
+direction for a discharged one.
+
+**Pars V scoping flag**: eternity-of-mind (Pars V, P23's "ejus
+aliquid remanet quod æternum est" and the *sub specie aeternitatis*
+notion of P29) may involve a *different* notion of eternity —
+existence-under-the-form-of-eternity, not the Def. VIII essential
+existence of an eternal thing. When Pars V is mechanised, revisit
+whether A32 covers the mental case or a distinct notion (and a
+distinct bridge) is required. Recorded here so the assumption is
+not silently carried into Pars V.
+
 **Committed at both registers**: like A8–A11, A32 is a Section I
 bridge and is therefore also a `StatedAxioms` field — the
 counter-model register (§δ / §δ-4 instances in
@@ -217,6 +266,8 @@ constant there).
 **Used by**: `prop_19_godEternal`, `prop_19_attributesEternal`,
 `prop_19_godAndAttributesEternal` (Prop. XIX),
 `prop_20c1_existenceEternal` (P20 Corollary I),
+`prop_21_eternal` / `prop_22_eternal` (P21/P22 eternal halves, via
+the §5 persistence hypotheses — GAP-27),
 `Modal.prop_19_god_eternal_iff_necExists`.
 
 **Closes**: the Def. VIII inertness (the `Eternal` primitive had no

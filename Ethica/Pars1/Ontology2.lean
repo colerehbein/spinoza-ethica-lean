@@ -157,11 +157,13 @@ def NaturaNaturans (x : Thing) : Prop :=
     contains a *follows-from* clause that this encoding drops in
     favour of the extensional `Mode ∧ InGod` reading: the
     follows-from relation had no primitive when this definition was
-    written. That dropped clause is GAP-17-adjacent — the primitive
-    `sequiturAbsolutaNatura` now exists (`CausalWorld`, first step of
-    GAP-17's resolution path), and a future refinement could add
-    `sequiturAbsolutaNatura x ∨ sequiturModificato x` here once the
-    mediate-side counterpart lands. -/
+    written. That dropped clause is GAP-17-adjacent — both halves of
+    the disjunction now exist as `CausalWorld` fields
+    (`sequiturAbsolutaNatura` and `sequiturModificato`, landed with
+    P21–P23), but the NaturaNaturata refinement itself stays
+    deferred (it would move this definition to `CausalWorld`
+    strength and ripple through `Intellect` / `Will`); recorded in
+    GAP-17. -/
 def NaturaNaturata (hexists : ∃ g : Thing, IsGod g) (x : Thing) :
     Prop :=
   Mode x ∧ InGod hexists x
@@ -199,7 +201,8 @@ end ont_thought
 /-! ## Infinite modes (P21–P23; P28 scholium) -/
 
 section ont_infinite_modes
-variable {Thing : Type u} [EthicaWorld Thing]
+variable {Thing : Type u} [CausalWorld Thing]
+open CausalWorld
 
 /-- [ont-ImmediateInfiniteMode] LA: "Cum quædam a Deo immediate produci debuerunt videlicet ea quæ ex absoluta ejus natura necessario sequuntur" /
     EN: "As certain things must be produced immediately by God, namely those things which necessarily follow from his absolute nature"
@@ -207,24 +210,45 @@ variable {Thing : Type u} [EthicaWorld Thing]
     An *immediate* infinite mode (P21; P28 scholium): what follows
     directly from the absolute nature of an attribute of God. P23
     gives the extensional side — every mode that exists necessarily
-    and infinitely is an infinite mode of this or the mediate kind —
-    so the predicate's shell is `Mode x ∧ eternal x`. The
-    *following-from* relation ("ex absoluta natura sequitur") has no
-    primitive in the base layer; until one is introduced the shell
-    cannot distinguish immediate from mediate — GAP-17. -/
+    and infinitely is an infinite mode of this or the mediate kind.
+
+    **Refined per GAP-17's resolution path** (landed alongside
+    P21–P23): the following-from primitive `sequiturAbsolutaNatura`
+    (`CausalWorld`, P16 vocabulary) now distinguishes this shell from
+    its mediate sibling:
+    `ImmediateInfiniteMode x := Mode x ∧ sequiturAbsolutaNatura x`.
+    The shell is still *definitional* — it says what an immediate
+    infinite mode is (a mode following from an attribute's absolute
+    nature), not that any exist or that they are infinite; P21's
+    eternal half is mechanised under an explicit §5 persistence
+    hypothesis (`prop_21_eternal`, GAP-27) and the 'infinita' half
+    has no encoding (GAP-26, the GAP-8a/18 cardinality family).
+    `prop_21_immediateShell` (`Propositions3.lean`) is the P21
+    anchor. -/
 def ImmediateInfiniteMode (x : Thing) : Prop :=
-  Mode x ∧ eternal x
+  Mode x ∧ sequiturAbsolutaNatura x
 
 /-- [ont-MediateInfiniteMode] LA: "alia mediantibus his primis quæ tamen sine Deo nec esse nec concipi possunt" /
     EN: "through the means of these primary attributes, which, nevertheless, can neither exist nor be conceived without God"
 
     A *mediate* infinite mode (P22; P28 scholium's "mediantibus his
     primis"): what follows from an attribute of God *as modified*.
-    Same GAP-17 caveat as [ont-ImmediateInfiniteMode] — identical
-    definitional shell at this layer; the immediate/mediate
-    distinction is relational and awaits the follows-from machinery. -/
+
+    **Refined per GAP-17's resolution path** (landed alongside
+    P21–P23, once the mediate-side primitive `sequiturModificato`
+    joined the `CausalWorld` fields — the pair refinement was
+    deliberately withheld earlier because refining only one side
+    would make `ImmediateInfiniteMode ⊆ MediateInfiniteMode`
+    extensionally, which is wrong):
+    `MediateInfiniteMode x := Mode x ∧ sequiturModificato x`.
+    Same definitional caveat as [ont-ImmediateInfiniteMode]: the
+    shell says what a mediate infinite mode is; existence, eternity
+    (`prop_22_eternal`, GAP-27) and infinitude (GAP-26) are the
+    theorems' and gaps' business, not the shell's. P22's
+    modification-condition flattening caveat lives on the
+    `sequiturModificato` field doc (Causation.lean). -/
 def MediateInfiniteMode (x : Thing) : Prop :=
-  Mode x ∧ eternal x
+  Mode x ∧ sequiturModificato x
 end ont_infinite_modes
 
 /-! ## Bridges -/
