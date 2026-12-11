@@ -375,6 +375,11 @@ path (a) as literally stated is unavailable; path (b) is assessed
 there. Recommendation recorded as decision row D5 in
 `docs/m1-gate-pending-decisions.md`.
 
+**M1 gate ruling (D5, 2026-12-10, owner)**: **deferred to M2** —
+the cardinality resolution path is deferred, not closed. The gap
+stays open on exactly these terms; the hand-rolled vocabulary +
+per-proposition Section III axiom remains its M2 resolution path.
+
 ### GAP-8b — Universality of God's attributes over other substances
 
 **Location**:
@@ -831,7 +836,9 @@ Prop`) whose distinct indices give the "infinite ways" dimension.
 via A27); the cardinality clause is explicitly NOT part of A27
 (see the A27 docstring) and is tracked here. Task 16: see the
 consolidated counting-framework assessment below (GAP-8a/GAP-18/
-GAP-26/1p9 family; decision row D5).
+GAP-26/1p9 family; decision row D5). **M1 gate ruling (D5,
+2026-12-10, owner)**: deferred to M2 — deferred, not closed;
+status unchanged.
 
 ---
 
@@ -1063,6 +1070,12 @@ an elimination.
 The hypothesis-free 'non vero transiens' half
 (`prop_18_noTransientEffect`) is proved from P15 alone (row 1p18b).
 
+**M1 gate ruling (D6, 2026-12-10, owner)**: the fired trigger is
+confirmed — the §6(a)–(d) promotion of the A31-candidate is
+**scheduled for M2 start** (not executed at M1). Until then
+`hcover` remains the explicit §5 hypothesis everywhere it is
+consumed.
+
 **Task 14 note (fold-in)**: the A31-candidate's **promotion trigger
 has fired** — a downstream theorem (P29's determinism content, row
 1p29) needs the coverage *unconditionally*; see GAP-31's Task 14
@@ -1152,6 +1165,8 @@ persistence-style commitments (cf. GAP-27) or a cardinality axiom.
 registry rows 1p21 / 1p22 / 1p23 (partial, GAP-26 + GAP-27/28 as
 applicable). Cross-references: GAP-8a, GAP-18. Task 16: see the
 consolidated counting-framework assessment below (decision row D5).
+**M1 gate ruling (D5, 2026-12-10, owner)**: deferred to M2 —
+deferred, not closed; status unchanged.
 
 ---
 
@@ -1428,7 +1443,10 @@ doing so now would churn the §5 discipline for no mechanisation
 gain).
 
 **Status**: ⏳ open (§5 hypothesis; A37-candidate). Registry rows
-1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21).
+1p26 / 1p26b / 1p27 (partial, GAP-31 + GAP-21). **M1 gate ruling
+(D7, 2026-12-10, owner)**: **keep** the antecedent-priced form —
+the post-P29 derivability above stays recorded, no proof rewrites;
+revisit only if a downstream theorem blocks on this form.
 
 ---
 
@@ -1757,7 +1775,9 @@ Concretely:
   things/essences), which is strictly more than counting.
 
 **Recommendation** (decision row D5,
-`docs/m1-gate-pending-decisions.md`): **defer to M2**. The
+`docs/m1-gate-pending-decisions.md`): **defer to M2**. **Ruled as
+recommended 2026-12-10 (owner, D5)**: deferred to M2 — the
+resolution path is deferred, not closed. The
 vocabulary module is cheap (~60–100 lines, no Mathlib), but zero M1
 rows are load-bearing on it, and each proposition it would serve
 needs its own Section III cardinality axiom — the real cost is
@@ -1800,6 +1820,30 @@ the P15–P36 machinery:
   on essence-object / idea-ideatum / counterfactual / productivity
   machinery (Pars II territory or fresh §5-shaped commitments); no
   trigger fired.
+
+---
+
+## M1 gate rulings (D1–D8, 2026-12-10) — effect on this register
+
+The M1 gate was decided by the project owner on 2026-12-10; all
+eight recommendations of `docs/m1-gate-pending-decisions.md` were
+approved as written (log: `docs/DECISIONS.md`). What changed here
+is annotation only — no gap status moved:
+
+- **D5** defers the counting-framework family (GAP-8a, GAP-18,
+  GAP-26, row 1p9) to M2 — the cardinality resolution path is
+  *deferred, not closed*; per-gap ruling notes added above.
+- **D6** confirms GAP-24's fired trigger and schedules the
+  §6(a)–(d) A31 promotion for M2 start.
+- **D7** keeps GAP-31's antecedent-priced form (post-P29
+  derivability stays recorded, not executed).
+- **GAP-33 / GAP-35 unchanged** — neither was a decision row; their
+  statuses (partially closed via the modal layer / open,
+  counterfactual blocked) stand exactly as recorded in Task 16.
+- No `sorry` is added, discharged, or re-priced by any ruling; no
+  axiom is committed, promoted, or demoted by any ruling. D2's
+  M2 discussion and D6's promotion are future §6 work, not M1
+  changes.
 
 ---
 

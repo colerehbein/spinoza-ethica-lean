@@ -3,15 +3,17 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.02331-b31b1b.svg)](https://arxiv.org/abs/2605.02331)
 [![DOI](https://zenodo.org/badge/1227587615.svg)](https://doi.org/10.5281/zenodo.20111520)
 
-> **M1 complete**: all 36 propositions of Pars I (De Deo) are
-> encoded — 97 theorems machine-checked, zero `sorry`, zero
-> `axiom` declarations, every theorem resting only on Lean's
-> three standard logical axioms plus explicit, priced
+> **M1 complete, gate PASSED 2026-12-10**: all 36 propositions of
+> Pars I (De Deo) are encoded — 97 theorems machine-checked, zero
+> `sorry`, zero `axiom` declarations, every theorem resting only on
+> Lean's three standard logical axioms plus explicit, priced
 > commitments. Spinoza's core arc (II, IV, V, VI, VII, X, XIV,
 > XV, XIX, XX) is proved outright; where a *demonstratio* leaps,
 > the leap is a named, priced gap — see the honest-gaps ledger in
 > `docs/gaps.md` and the human-readable gate document
-> `docs/m1-review-package.md`. Two kernel-level irreducibility
+> `docs/m1-review-package.md`. The M1 gate's eight decisions (D1–D8)
+> have been ruled by the project owner — see `docs/DECISIONS.md` and
+> `docs/m1-gate-pending-decisions.md`. Two kernel-level irreducibility
 > results establish that axioms A12 (Proposition V's
 > identity-from-shared-attribute clause) and A15 (Proposition
 > XIV's universality clause) cannot be derived from stated
@@ -33,7 +35,35 @@ intention against a modern dependent-type-theory kernel.
 
 ## M1 status (gate)
 
-Milestone 1 — the whole of Pars I — is at its review gate:
+**The M1 gate PASSED 2026-12-10.** The project owner reviewed the
+gate package and ruled on all eight pending decisions (D1–D8) —
+approved as written:
+
+- **D1 — ADOPTED**: P11 Path A (causa-sui direct); the conditional
+  form is the M1 standing result.
+- **D2 — DEFERRED to M2**: P11 Path B (plenitude/existential
+  promotion), a live philosophical question with Bennett's
+  objection on the table.
+- **D3 — REJECTED**: P11 Path C (power-based; collapses onto
+  Path A).
+- **D4 — REJECTED for M1**: P11 Path D (a posteriori; blocked on
+  GAP-34, Pars II).
+- **D5 — DEFERRED to M2**: the GAP-8a counting framework — the
+  cardinality resolution path is deferred, not closed.
+- **D6 — ADOPTED**: execute the A31 promotion (`hcover`, §6(a)–(d))
+  at M2 start.
+- **D7 — KEEP**: the A37 antecedent-priced form; no proof rewrites.
+- **D8 — KEEP**: A33/A34/A38–A41 stay §5 hypotheses; no triggers
+  fired.
+
+The full record: the append-only decision log **`docs/DECISIONS.md`**
+(eight rulings + the locked design decisions) and the standing
+protocol **`docs/TRANSPARENCY.md`** (how every future milestone
+works: priced commitments, no silent promotions, generated docs,
+honest labelling). The ruling annotations and unchanged analysis:
+`docs/m1-gate-pending-decisions.md`.
+
+Standing facts from the gate review:
 
 - **36 / 36 propositions encoded** (9 proved outright, 24
   partial with priced gaps, 2 deferred to Pars II vocabulary,
@@ -43,9 +73,8 @@ Milestone 1 — the whole of Pars I — is at its review gate:
   `bash scripts/axiom_audit.sh --check`;
   `python3 scripts/gen_coverage.py --check`.
 - The one great open door is unconditional Proposition XI
-  (*Deus necessario existit*): the conditional is proved, the
-  existential is a documented interpretive choice — see the
-  decision table D1–D8 in `docs/m1-gate-pending-decisions.md`.
+  (*Deus necessario existit*): the conditional is proved (D1, the
+  standing result), the existential is D2's open question for M2.
 - The human-readable gate package for the project owner:
   **`docs/m1-review-package.md`** (executive summary, the
   numbers, the gap ledger in plain language, the P11 story,
@@ -84,8 +113,10 @@ texts/
 └── en_part1_elwes.txt … en_part5_elwes.txt   -- Elwes EN per Pars
 docs/
 ├── gaps.md                               -- GAP-N catalogue
-├── coverage.md                           -- Per-proposition status
-└── auxiliary_axioms.md                   -- Section I/II/III register
+├── coverage.md                           -- Per-proposition status (generated)
+├── auxiliary_axioms.md                   -- Section I/II/III register
+├── DECISIONS.md                          -- Append-only project decision log
+└── TRANSPARENCY.md                       -- Standing "how we work" protocol
 papers/
 └── cluster_a_irreducibility/             -- Bennett–Della Rocca paper
 ```

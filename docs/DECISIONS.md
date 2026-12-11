@@ -1,0 +1,58 @@
+# DECISIONS — Project Decision Log — Spinoza's *Ethica*, Pars I in Lean 4
+
+> **Append-only.** Rulings are never silently revised: when a
+> decision is superseded, a *new* entry is added and the old entry is
+> kept, marked `superseded by D-NNN` in its Ruling column. Every
+> owner ruling and every major technical commitment lands here,
+> once, with the date, who decided it, a one-line rationale, and a
+> link to where the full analysis lives. Nothing here is committed
+> into Lean without the pricing discipline of `docs/TRANSPARENCY.md`.
+
+---
+
+## Seed block 1 — the locked design decisions (project plan §1, D1–D7)
+
+Adopted at project inception by the engine team; recorded here at
+log creation (2026-12-10) so the log is complete from day one. The
+original plan document lives outside the repository; these entries
+are the in-repo record of origin.
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| PLAN-D1 | 2026-12-10 | engine-team | Fork, don't restart — build the formalisation on the existing machine-checked development | adopted | preserves prior kernel-verified results and their audit trail | project plan §1 |
+| PLAN-D2 | 2026-12-10 | engine-team | No Mathlib — Lean 4.13.0 pinned in `lean-toolchain`, stdlib-only | adopted | keeps the dependency surface auditable and the kernel environment exactly reproducible | `lean-toolchain`, README (Build) |
+| PLAN-D3 | 2026-12-10 | engine-team | Gap policy — no silent `sorry`: every `sorry` carries a `GAP-N` comment and an entry in `docs/gaps.md`; discharge is a dedicated commit | adopted | a suppressed premise must be visible at the point of use and priced in prose, never hidden | `docs/gaps.md` (Closure protocol) |
+| PLAN-D4 | 2026-12-10 | engine-team | Axiom-audit whitelist — every theorem may depend only on `{propext, Classical.choice, Quot.sound}` plus explicit statement hypotheses; enforced by `scripts/axiom_audit.sh` as a CI gate | adopted | the three whitelisted axioms are features of any classical logic, not Spinozistic commitments; nothing else is kernel-trusted | `docs/axiom-audit.md` (header) |
+| PLAN-D5 | 2026-12-10 | engine-team | Registry-driven docs — `docs/coverage.md` is generated from `texts/registry.json` by `scripts/gen_coverage.py` and never hand-edited | adopted | one source of truth for per-proposition status, with citation audit enforced by a CI gate | `scripts/gen_coverage.py` (docstring) |
+| PLAN-D6 | 2026-12-10 | engine-team | PD-sources-only — public-domain Latin (cltk corpus) + Elwes 1883 (Project Gutenberg / Wikisource) as the only quoted sources; Curley 1985 and Bennett 1984 are consulted, never reproduced | adopted | copyright hygiene and citation verifiability against PD texts | README (Texts) |
+| PLAN-D7 | 2026-12-10 | engine-team | Layering policy — base layer canonical, modal layer selective; the categorical layer is out of scope | adopted | the base layer carries the text's own vocabulary; modal re-derivation only where it earns its keep; categorical machinery would add cost with no Spinoza-textual payoff | README (Methodology summary) |
+
+---
+
+## Seed block 2 — the M1 gate rulings (D1–D8, project owner, 2026-12-10)
+
+All eight recommendations of `docs/m1-gate-pending-decisions.md`
+approved as written. Full analysis and per-row pricing live in that
+file, which is kept unchanged as the decision record.
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| D1 | 2026-12-10 | owner | P11 Path A — causa-sui / a priori direct | **ADOPTED** — the conditional form (`prop_11_conditional`) is the M1 standing result; no new commitment | the conditional is fully mechanised; the path cannot deliver the existential, and A13 has already priced the ontological-argument cost | `docs/m1-gate-pending-decisions.md` (D1 row) |
+| D2 | 2026-12-10 | owner | P11 Path B — reductio via PSR (plenitude route to the existential) | **DEFERRED to M2** — live philosophical question for M2 discussion, Bennett's objection on the table; NOT decided | A42 alone is benign, but A25 plenitude flips the interpretation profile from Bennett-line to Della-Rocca-line | `docs/m1-gate-pending-decisions.md` (D2 row) |
+| D3 | 2026-12-10 | owner | P11 Path C — power-based ("more attributes → more power → necessarily exists") | **REJECTED** as a separate path | it collapses onto Path A (`PotentiaDei`'s causa-sui half *is* `involvesExistence`); its cardinality content routes to D5 | `docs/m1-gate-pending-decisions.md` (D3 row) |
+| D4 | 2026-12-10 | owner | P11 Path D — a posteriori in the scholium ("God cannot be conceived as not existing") | **REJECTED for M1** | blocked on GAP-34 idea/ideatum machinery; 0% formal at any existing layer; Pars II question | `docs/m1-gate-pending-decisions.md` (D4 row) |
+| D5 | 2026-12-10 | owner | GAP-8a counting framework (1p9, GAP-18, GAP-26 family) | **DEFERRED to M2** — the cardinality resolution path is deferred, not closed | Lean 4.13 core has no cardinality machinery (probe-verified); the real price is a fresh Section III axiom per proposition, exactly where Spinoza's text most exceeds his axioms | `docs/m1-gate-pending-decisions.md` (D5 row); `docs/gaps.md` (counting-framework family) |
+| D6 | 2026-12-10 | owner | A31 promotion (GAP-24 `hcover`; trigger fired at row 1p29) | **ADOPTED** — execute the §6(a)–(d) promotion at M2 START, not now | the fired trigger is recorded as the first §6 execution of M2; executing now would churn the M1 gate diff for no disclosure gain | `docs/m1-gate-pending-decisions.md` (D6 row); `docs/gaps.md` (GAP-24) |
+| D7 | 2026-12-10 | owner | A37 re-pricing (GAP-31 `hdetcover`) | **KEEP** — antecedent-priced form retained; post-P29 derivability recorded; no proof rewrites | the derivability is already recorded at GAP-31; re-pricing is churn with no mechanisation gain | `docs/m1-gate-pending-decisions.md` (D7 row); `docs/gaps.md` (GAP-31) |
+| D8 | 2026-12-10 | owner | A33 / A34 / A38–A41 promotion status | **KEEP** — all stay §5 hypotheses | no unconditional-need trigger has fired for any of them (Task 16 sweep); promotion stays governed by the §6 protocol | `docs/m1-gate-pending-decisions.md` (D8 row) |
+
+---
+
+## How to add an entry
+
+1. Take the next free `D-NNN` id (owner rulings and technical
+   commitments share one id space; the PLAN-* seed block is fixed).
+2. One row, one date, one decider (`owner` or `engine-team`), one
+   ruling, one-line rationale, one link.
+3. If superseding: add the new row and put `superseded by <id>` in
+   the old row's Ruling cell. Never edit or delete an old row.

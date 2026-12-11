@@ -395,6 +395,18 @@ machine is, movement for movement, Spinoza's.
 
 ## What happens next: M2 options
 
+> **Ruled 2026-12-10.** The project owner approved all eight
+> recommendations as written: **D1 adopted** (Path A's conditional
+> form is the standing M1 result); **D2 is on the M2 agenda as a
+> live question** (the plenitude/existential promotion, Bennett's
+> objection on the table); **D3/D4 rejected**; **D5 deferred to
+> M2** (the counting framework's resolution path — deferred, not
+> closed); **D6 adopted for M2 start** (the A31 `hcover` promotion
+> is the first §6 execution of M2); **D7 keep** (A37 stays
+> antecedent-priced); **D8 keep** (A33/A34/A38–A41 stay §5 — no
+> triggers fired). The rulings are logged in `docs/DECISIONS.md`;
+> this section's analysis below is kept unchanged.
+
 **Option 1 — the Pars II core arc (per plan).** Begin Pars II
 (De Natura et Modo Mentis): the idea/ideatum machinery that
 GAP-34, GAP-16, GAP-9, and Path D of P11 all await, plus the
@@ -410,9 +422,9 @@ One session of promotion churn; the philosophical cost is
 adopting plenitude, which changes the project's interpretation
 profile from Bennett-line to Della-Rocca-line.
 
-Either choice can be made first; they are independent. The
-decision table in `docs/m1-gate-pending-decisions.md` is the
-document to read and mark.
+Either choice can be made first; they are independent. The decision
+record is `docs/m1-gate-pending-decisions.md` (analysis, now ruled
+row by row); the log is `docs/DECISIONS.md`.
 
 ---
 
@@ -423,7 +435,9 @@ document to read and mark.
 | Per-proposition status (all 36 + corollaries) | `docs/coverage.md` |
 | The gap register — every priced promissory note | `docs/gaps.md` |
 | Auxiliary axioms A1ₑ … A44-candidates, with philosophy | `docs/auxiliary_axioms.md` |
-| The P11 decision table (D1–D8) and reading paths | `docs/m1-gate-pending-decisions.md` |
+| The P11 decision table (D1–D8, ruled 2026-12-10) | `docs/m1-gate-pending-decisions.md` |
+| The append-only decision log | `docs/DECISIONS.md` |
+| The standing transparency protocol (M2 onward) | `docs/TRANSPARENCY.md` |
 | Machine-readable registry (166 rows, cited) | `texts/registry.json` |
 | Theorem-by-theorem axiom dependencies | `docs/axiom-audit.md` |
 | This document | `docs/m1-review-package.md` |
