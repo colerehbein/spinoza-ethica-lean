@@ -179,6 +179,52 @@ aggregation.
 
 ---
 
+## A32 — Eternity is essential existence (Def. VIII ↔ Def. I)
+
+**Lean signature**:
+```lean
+ax_eternal_iff_involvesExistence :
+  ∀ x : Thing, eternal x ↔ involvesExistence x
+```
+
+**Why we add it**: Def. VIII — *Per aeternitatem intelligo ipsam
+existentiam, quatenus ex sola rei aeternae definitione necessario
+sequi concipitur* — defines eternity as existence conceived to follow
+necessarily from the eternal thing's definition (essence) alone. That
+is Def. I's first clause (*essentia involvit existentiam*) read for
+the case at hand, and Spinoza's own Prop. XIX *demonstratio* makes
+the identification explicit: "existence appertains to its nature, or
+(what is the same thing) follows from its definition ; therefore, God
+is eternal (by Def. viii)". Without the bridge, `eternal` is a
+primitive floating free of the register and Def. VIII proves nothing.
+
+**Commentary**: This is a *definitional* bridge, the same family as
+A11 (the two Def. I clauses are one) — Spinoza's "or (what is the
+same thing)" does the identifying work, and the Elwes D8 explanation
+("existence of this kind is conceived as an eternal truth, like the
+essence of a thing") says the same. The modal-layer counterpart is
+A18, which adds the S5 half (essential existence ↔ existence at every
+world); A32 + A18 compose into "eternal ↔ exists at every world",
+which is `Modal.prop_19_god_eternal_iff_necExists`.
+
+**Committed at both registers**: like A8–A11, A32 is a Section I
+bridge and is therefore also a `StatedAxioms` field — the
+counter-model register (§δ / §δ-4 instances in
+`Models/Counterexamples.lean`) carries it without affecting their
+falsifying content (both `eternal` and `involvesExistence` are
+constant there).
+
+**Used by**: `prop_19_godEternal`, `prop_19_attributesEternal`,
+`prop_19_godAndAttributesEternal` (Prop. XIX),
+`prop_20c1_existenceEternal` (P20 Corollary I),
+`Modal.prop_19_god_eternal_iff_necExists`.
+
+**Closes**: the Def. VIII inertness (the `Eternal` primitive had no
+committed connection to any other predicate; no GAP was separately
+tracked — the bridge was introduced alongside P19's mechanisation).
+
+---
+
 # Section II — Substantive promotions of `Pars1Axioms` placeholders (A4, A5)
 
 ---
@@ -761,6 +807,7 @@ the structural status of the §III.A axioms:
 | A13 | A23 (`PSRSelfCause`) + A18 bridge | Full success | Modal translation, equal strength |
 | A14 | A24 (`PSREssencePerception`) | Full success | Trivial redescription, equal strength |
 | A15 | A25 + A26 (`PSRPlenitude`) | Decomposition only | Irreducible (Bennett-line evidence #2) |
+| A27 | — | Not attempted | No modal-translation route (see A27 demote-path note) |
 
 **Counter-models** (`Ethica/Pars1/Models/Counterexamples.lean`)
 provide the kernel-level hard facts for the two irreducibility
@@ -927,14 +974,15 @@ which PSR's existence-explanatory shape cannot reach. The
 distinction sharpens the categorisation of which axioms are
 PSR-reducible and which are not.
 
-**Demote taxonomy after §δ, §δ-2, §δ-3**:
+**Demote taxonomy after §δ, §δ-2, §δ-3, §δ-4**:
 
 | Axiom | Demote outcome | Pattern |
 |-------|----------------|---------|
 | A12 | Partial only — full content irreducible | Bennett-line evidence (universality of attribute-individuation) |
 | A13 | Full success via modal translation | Redescription at equal strength (existence ↔ self-causation) |
 | A14 | Full success, trivially | Redescription at equal strength (Attribute ↔ essence-perception) |
-| A15 | Pending §δ-4 | Predicted: irreducible (true universality clause) |
+| A15 | Decomposition only via A25 + A26 — plenitude alone fails | Irreducible (Bennett-line evidence #2) |
+| A27 | Not attempted | No modal-translation route (see A27 demote-path note; a PSR candidate would relocate, not reduce) |
 
 **Bennett-honest scoping**: A24 is PSR-flavoured. Same caveat as
 A22, A23 — the demote tells us about the *structure* of

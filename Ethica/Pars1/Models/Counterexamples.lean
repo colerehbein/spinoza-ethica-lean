@@ -208,6 +208,11 @@ instance statedAxioms : StatedAxioms T where
   ax_inAnother_iff_conceivedThroughAnother _ := Iff.rfl
   ax_attribute_perSe _ _ _ := trivial
   ax_causaSui_iff _ := Iff.rfl
+  -- A32 (eternity bridge): both `eternal` and `involvesExistence` are
+  -- constant `True` on `T`, so the bridge holds without affecting the
+  -- counter-model's falsifying content (A12 / A15 live elsewhere).
+  ax_eternal_iff_involvesExistence _ :=
+    ⟨fun _ => trivial, fun _ => trivial⟩
 
 /-- `T` satisfies `PSRSubstance`: distinct substances differ in some
     attribute. Every element is a substance, so all 12 distinct
@@ -361,6 +366,11 @@ instance statedAxioms : StatedAxioms T where
   ax_inAnother_iff_conceivedThroughAnother _ := Iff.rfl
   ax_attribute_perSe _ _ _ := trivial
   ax_causaSui_iff _ := Iff.rfl
+  -- A32 (eternity bridge): both `eternal` and `involvesExistence` are
+  -- constant `True` on `T`; the falsifying content (A15 vs. plenitude)
+  -- is untouched.
+  ax_eternal_iff_involvesExistence _ :=
+    ⟨fun _ => trivial, fun _ => trivial⟩
 
 /-- Both `g₁` and `g₂` satisfy `IsGod` in this model (`absolutelyInfinite`
     holds of each). -/

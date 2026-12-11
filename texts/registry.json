@@ -10,7 +10,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+        "incipit": "By that which is ''self-caused'', I mean that of which the essence involves existence"
       },
       "status": "proved",
       "gaps": [],
@@ -26,7 +26,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "A thing is called finite after its kind, when it can be limited by another thing of the same nature"
+        "incipit": "A thing is called ''finite after its kind'', when it can be limited by another thing of the same nature"
       },
       "status": "partial",
       "gaps": [
@@ -44,7 +44,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By substance, I mean that which is in itself, and is conceived through itself"
+        "incipit": "By ''substance'', I mean that which is in itself, and is conceived through itself"
       },
       "status": "proved",
       "gaps": [],
@@ -72,7 +72,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By attribute, I mean that which the intellect perceives as constituting the essence of substance"
+        "incipit": "By ''attribute'', I mean that which the intellect perceives as constituting the essence of substance"
       },
       "status": "proved",
       "gaps": [],
@@ -88,7 +88,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By mode, I mean the modifications of substance, or that which exists in"
+        "incipit": "By ''mode'', I mean the modifications of substance, or that which exists in"
       },
       "status": "proved",
       "gaps": [],
@@ -104,7 +104,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By God, I mean a being absolutely infinite—that is, a substance consisting in infinite attributes"
+        "incipit": "By ''God'', I mean a being absolutely infinite—that is, a substance consisting in infinite attributes"
       },
       "status": "partial",
       "gaps": [
@@ -123,7 +123,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "That thing is called free, which exists solely by the necessity of its own nature"
+        "incipit": "That thing is called ''free'', which exists solely by the necessity of its own nature"
       },
       "status": "partial",
       "gaps": [
@@ -141,7 +141,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "On the other hand, that thing is necessary, or rather constrained, which is determined by something external to itself"
+        "incipit": "On the other hand, that thing is necessary, or rather ''constrained'', which is determined by something external to itself"
       },
       "status": "partial",
       "gaps": [
@@ -159,7 +159,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By eternity, I mean existence itself, in so far as it is conceived necessarily to follow solely from the definition of that which is eternal"
+        "incipit": "By ''eternity'', I mean existence itself, in so far as it is conceived necessarily to follow solely from the definition of that which is eternal"
       },
       "status": "proved",
       "gaps": [],
@@ -429,6 +429,16 @@
         "GAP-18"
       ],
       "notes": "A27 (auxiliary, **substantive metaphysical commitment** — Section III, auxiliary_axioms.md §III.D): `∀ x, caditIntellectumInfinitum x → sequiturAbsolutaNatura x` — Prop. XVI's content claim adopted at the axiom layer (same pattern as A12/A13). `CausalAxioms` field on the GAP-17 follows-from vocabulary. Latin/elwes null: no direct source anchor — the statement itself is anchored at row 1p16. The cardinality clause 'infinita infinitis modis' is deliberately NOT part of A27 — GAP-18."
+    },
+    {
+      "id": "aux32",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars1.ax_eternal_iff_involvesExistence",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "`ax_eternal_iff_involvesExistence` (auxiliary, Section I definitional bridge — auxiliary_axioms.md §I). Def. VIII's eternity is Def. I's involves-existence clause: Spinoza's P19 *demonstratio* identifies them explicitly ('existence appertains to its nature, or (what is the same thing) follows from its definition ; therefore, God is eternal (by Def. viii)'). Committed in **both** registers (`Pars1Axioms` + `StatedAxioms`, A8–A11 parity); counter-models carry it without effect (both sides constant there). Latin/elwes null: Def. VIII already anchors row 1d8; the iff is our explicit commitment. Modal counterpart: A18. Used by P19 (rows 1p19/1p19a/1p19b), 1p20c1, mprop_19_god_eternal_iff_necExists."
     },
     {
       "id": "1p1",
@@ -875,7 +885,7 @@
     {
       "id": "1p19",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_19_godAndAttributesEternal",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Deus sive omnia Dei attributa sunt æterna"
@@ -884,14 +894,62 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "God, and all the attributes of God, are eternal"
       },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`prop_19_godAndAttributesEternal` (`Propositions2.lean`) — full statement `Eternal (god hexists) ∧ ∀ a, Attribute a (god hexists) → Eternal a`. Demonstration route (mirroring Spinoza's): God is a substance (Def. VI via `IsGod.1`), A13 gives `involvesExistence` (P7), A32 (`ax_eternal_iff_involvesExistence` — the Def. VIII bridge, auxiliary_axioms.md §I) makes him eternal. Attribute half (`prop_19_attributesEternal`, row 1p19b) rides the attribute-as-essence reading: A10 (P10) + A8 lift the attribute to a full `Substance`, A13 + A32 make it eternal — exactly the *demonstratio*'s Def. IV → P10 → P7 → D8 chain; no uncommitted machinery. God's existence remains the explicit `hexists` hypothesis (row 1p11). P19 has a Scholium in the source (row 1p19n), not corollaries."
+    },
+    {
+      "id": "1p19a",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_19_godEternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Deus sive omnia Dei attributa sunt æterna"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "God, and all the attributes of God, are eternal"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Audit half (the 1p17b pattern): the first conjunct of Prop. XIX — God is eternal. `prop_19_godEternal`: A13 (P7, substance involves existence) + A32 (D8 bridge, auxiliary_axioms.md §I) on the named God. Registered separately for the coverage audit."
+    },
+    {
+      "id": "1p19b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_19_attributesEternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Ergo unumquodque attributorum æternitatem involvere debet adeoque omnia sunt æterna"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "therefore, eternity must appertain to each of the attributes, and thus all are eternal"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Second conjunct of Prop. XIX — every attribute of God is eternal. `prop_19_attributesEternal`: the attribute-as-essence reading is fully committed — A10 (P10: attribute per se conceived) + A8 lift the attribute to a full `Substance` (Def. III), A13 (P7) gives `involvesExistence`, A32 (D8) gives `Eternal`. This is exactly the *demonstratio*'s Def. IV → P10 → P7 → D8 chain; stronger than the text (holds of every attribute of every substance), noted in the docstring."
+    },
+    {
+      "id": "1p19n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hæc propositio quam clarissime etiam patet ex modo quo"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "This proposition is also evident from the manner in"
+      },
       "status": "deferred",
       "gaps": [],
-      "notes": "Depends on Def. VIII + Prop. XI."
+      "notes": "Scholium of Prop. XIX — quoted structurally (`Propositions2.lean`), not formalised. Content: God's existence, like his essence, is an eternal truth (formalised as P20 Corollary I, row 1p20c1); the cross-reference to the *Principles of Cartesian Philosophy* xix proof is quotation, not mechanisation. Latin/elwes: scholium anchor, no corollary idiom in the source (P19 has a scholium, not corollaries)."
     },
     {
       "id": "1p20",
       "kind": "proposition",
-      "lean": null,
+      "lean": "Ethica.Pars1.prop_20_existenceEssence",
       "latin": {
         "file": "texts/ethica1_la.txt",
         "incipit": "Dei existentia ejusque essentia unum et idem sunt"
@@ -900,9 +958,59 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "The existence of God and his essence are one and the same"
       },
-      "status": "deferred",
+      "status": "proved",
       "gaps": [],
-      "notes": "Depends on Prop. XIX + Def. VI."
+      "notes": "`prop_20_existenceEssence` (`Propositions2.lean`) — the existence–essence identity encoded in Def. I's causation vocabulary: A11 (`ax_causaSui_iff`) instantiated on the named God, `involvesExistence (god hexists) ↔ natureRequiresExistence (god hexists)` — nothing over and above the essence explains God's existence, and conversely. *Causa sui* full form: `prop_20_godIsCausaSui` (row 1p20b). Modal reading of the identity (necessarily, in every world): `Modal.prop_20_existenceEssenceUnity` (A18; row mprop_20_existenceEssenceUnity). Corollary I proved (row 1p20c1); Corollary II (immutabilia) GAP'd — GAP-25 (row 1p20c2)."
+    },
+    {
+      "id": "1p20b",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_20_godIsCausaSui",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Dei existentia ejusque essentia unum et idem sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "The existence of God and his essence are one and the same"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Audit half: the *causa sui* full form of the existence–essence identity — `causaSui (god hexists)` (A13 on the named God). The half that feeds P21+ (the attributes express an existence-explaining essence)."
+    },
+    {
+      "id": "1p20c1",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_20c1_existenceEternal",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Hinc sequitur IÉ Dei existentiam sicut ejus essentiam æternam esse veritatem"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Hence it follows that God's existence, like his essence, is an eternal truth"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "Corollary I of Prop. XX — `prop_20c1_existenceEternal`: `involvesExistence (god hexists) ∧ Eternal (god hexists)` (A13 + A32). 'Eternal truth' as a truth-predicate needs Pars II (A6 idea/ideatum); the mechanised content is the eternity claim about God's existence itself, which is the corollary's load-bearing content."
+    },
+    {
+      "id": "1p20c2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Sequitur IIÉ Deum sive omnia Dei attributa esse immutabilia"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Secondly, it follows that God, and all the attributes of God, are unchangeable"
+      },
+      "status": "deferred",
+      "gaps": [
+        "GAP-25"
+      ],
+      "notes": "Corollary II of Prop. XX — GAP'd, not mechanised. 'Immutabilia' needs change/duration machinery: a mutation-in-respect-to relation (`changesInRespectTo`, or modal world-relative mutation) connected to `Eternal`/`involvesExistence`; no committed axiom does this. The cheap modal route (`∀ w, Eternal (god)`) would restate P19/P20's world-invariance, not unchangeability — GAP-25. P20 itself is mechanised, so the corollary is one primitive short of provable."
     },
     {
       "id": "1p21",
@@ -1058,7 +1166,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "Intellect, in function (actu) finite, or in function infinite, must comprehend the attributes of God"
+        "incipit": "Intellect, in function (''actu'') finite, or in function infinite, must comprehend the attributes of God"
       },
       "status": "deferred",
       "gaps": [],
@@ -1276,7 +1384,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+        "incipit": "By that which is ''self-caused'', I mean that of which the essence involves existence"
       },
       "status": "proved",
       "gaps": [],
@@ -1292,7 +1400,7 @@
       },
       "elwes": {
         "file": "texts/en_part1_elwes.txt",
-        "incipit": "By that which is self-caused, I mean that of which the essence involves existence"
+        "incipit": "By that which is ''self-caused'', I mean that of which the essence involves existence"
       },
       "status": "proved",
       "gaps": [],
@@ -1461,6 +1569,36 @@
       "status": "proved",
       "gaps": [],
       "notes": "A15 demote via A25 (plenitude) + A26 (god uniqueness) jointly — decomposition, not reduction; plenitude alone fails (`A15CounterModel`). Latin/elwes null: demote-attempt experiment, no direct source anchor. Anchor: aux15."
+    },
+    {
+      "id": "mprop_19_god_necExists",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_19_god_necExists",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Modal P19 (necessary existence): every God exists at every world — `IsGod g` → `Substance g` (A13) → A18 → `∀ w, existsAt g w`; mirrors `substance_exists_at_every_world`. Latin/elwes null: no direct source anchor — the S5 reading of P19's *demonstratio* ('Deus … est substantia quæ necessario existit'). Anchor: 1p19."
+    },
+    {
+      "id": "mprop_19_god_eternal_iff_necExists",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_19_god_eternal_iff_necExists",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Modal P19 (eternity form): `eternal g ↔ ∀ w, existsAt g w` — the composition of A32 (base D8 bridge) with A18 (S5 bridge). No new modal commitment; the composed Section I bridges carry the whole content. Latin/elwes null: no direct source anchor. Anchor: 1p19."
+    },
+    {
+      "id": "mprop_20_existenceEssenceUnity",
+      "kind": "modal",
+      "lean": "Ethica.Pars1.Modal.prop_20_existenceEssenceUnity",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Modal P20 (existence–essence unity): for God, `involvesExistence g ↔ ∀ w, existsAt g w` — the A18 biconditional instantiated on God; the 'necessarily, in every world' reading of the identity that the base layer encodes via A11 (`prop_20_existenceEssence`). `Pars1Axioms`-free (A18 needs only the modal-existence layer). Latin/elwes null: no direct source anchor. Anchor: 1p20."
     },
     {
       "id": "model-singleSubstance",
@@ -1776,8 +1914,8 @@
     }
   ],
   "static": {
-    "tally": "**Tally** (the \"fully mechanised\" count excludes theorems that are\ndirect invocations of a Section III commitment axiom; it reflects\nthe post-GAP-10 closure and the Prop. IV expansion):\n\n- ✅ **4 mechanised in the substantive sense** (with one qualifier\n  on Prop. IV — see row note: both-modes case is structurally\n  captured but information-free internally; mixed-category cases\n  exceed Spinoza's textual scope) —\n  - **II** (`prop_2_distinctSubstancesShareNothing` Della-Rocca\n    form + `prop_2_via_def3` Spinoza-textual form, both 1–3 lines);\n  - **IV** (`prop_4_partition` + `prop_4_distinguishedByAttributesOrCategory`,\n    proves both the substance/mode partition and the four-case\n    distinguishability dichotomy — qualifier above);\n  - **VI** (`prop_6_substanceNotProducedByAnother`, 5-line proof\n    chaining Prop. III contrapositive + sameNature unfolding +\n    A12); and\n  - **X** (`prop_10_attributePerSe`, one-line invocation of A10, a\n    Section I *definitional bridge*).\n- 📜 **2 mechanised by direct invocation of a Section III\n  commitment axiom** —\n  - **V** (`prop_5_uniqueSubstancePerAttribute` = direct A12); and\n  - **VII** (`prop_7_existenceBelongsToSubstance` = direct A13).\n  Honest record: A12 *is* essentially Prop. V's content adopted as\n  an axiom, and A13 *is* essentially Prop. VII's content adopted\n  as an axiom (see `auxiliary_axioms.md` §III). The \"proofs\" are\n  one-liners by design.\n- 📜 **+ 1 mechanised by chaining three Section III commitment\n  axioms** — **XIV** (`prop_14_onlyGodIsSubstance` consumes\n  A12 + A14 + A15; structurally the most Section-III-heavy theorem\n  in Pars I, with three commitments threaded through a single\n  proof body). Sorry-free; A14 / A15 are now `Pars1Axioms` fields\n  (post-§F.α promotion) but remain Section III metaphysical\n  commitments per `auxiliary_axioms.md`.\n- 📜 **+ 1 mechanised as direct invocation of a causal-layer\n  Section III commitment** — **XVI** (`prop_16_exNecessitateDivinae`\n  = direct A27, `CausalAxioms.ax_exNecessitateDivinae`; content claim\n  only — the *infinita infinitis modis* cardinality clause is\n  GAP-18).\n- 📜 **+ 1 mechanised under an explicit §5 hypothesis composed with\n  A27** — **XVI Corollary I** (`prop_16c1_efficientCause`; the\n  sequitur → efficient-`Cause` bridge is uncommitted — GAP-21).\n- 🟡 **7 partial** — I (disjointness only — GAP-6 / Prop. I\n  priority requires `conceptualDep` at modal layer), III\n  (substance-restricted — general form awaits modal layer's\n  `hasAttribute`), VIII (not-finite form only; absolutely-infinite\n  reading awaits GAP-8a / cardinality), XV (both conjuncts proved in\n  the demonstrated base-layer reading; the strong modal conceivability\n  reading — GAP-19), XVI (content claim via A27; cardinality\n  clause — GAP-18), XVII (the 'a nemine coactus' half proved\n  hypothesis-free, row 1p17b; the acting half rides A27 + the GAP-21\n  bridge), and XVIII (the immanent half via P15 + P16c1 machinery\n  under the GAP-21 bridge + the GAP-24 coverage bridge; the 'non vero\n  transiens' half proved hypothesis-free, row 1p18b).\n- ⏳/🚫 **22 deferred or blocked**.\n\nProp. XI (announced first big payoff) needs more than GAP-8a\nclosure: see Prop. XI row note above.",
-    "section_iii_utilization": "### Section III axiom utilization\n\nHow load-bearing is each Section III commitment across the project?\n\n| Axiom | Used in (theorems / corollaries)                              | Cost-per-axiom note |\n|-------|---------------------------------------------------------------|---------------------|\n| A12   | `prop_4_distinguishedByAttributesOrCategory` (direct), `prop_5` (direct), `prop_6` (direct, combined with Prop. III contrapositive `cause_implies_sameNature`), `prop_8` (direct), `prop_14` (direct, combined with A14 + A15) | **Most load-bearing** — used directly in 5 propositions. |\n| A13   | `prop_7` + corollaries `prop_7_natureRequiresExistence`, `prop_7_substanceIsCausaSui` | Single proposition + 2 corollaries. |\n| A14   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A15   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A27   | `prop_16` (direct), `prop_16c2` (direct), `prop_16c1` (transitive, combined with the GAP-21 explicit hypothesis), `prop_17_deusAgit` (transitive, via the prop_16c1 machinery), `prop_18_causaImmanens` (transitive, via the prop_16c1 machinery + the GAP-24 coverage bridge) | Single proposition + 2 corollaries + 2 downstream propositions; carries only the content claim — cardinality is GAP-18. |\n\nBennett-line reading note: A12 earns its keep across the project,\nbut A14 and A15 are committed for a single proposition each.\nBennett-leaning readers can drop A14 + A15 to recover the partial\nstate at the cost of losing Prop. XIV; A12 cannot be dropped\nwithout losing four propositions including Prop. V's\nmechanisation altogether.",
-    "cross_layer": "## Cross-layer formalisations\n\nThe methodological note in `Definitions.lean` advertises three\nformalisations of Pars I — base FOL, modal S5, categorical / topos.\n\n| Layer       | Status | File (planned)              |\n|-------------|--------|------------------------------|\n| Base FOL    | 🟡     | `Ethica/Pars1/*` (this work) |\n| Modal S5    | 🟡     | `Ethica/Pars1/ModalForm.lean` — fully connected scaffold with all four demote attempts executed. Bridges A18/A19/A20/A21, candidates A16/A17 (Prop. I priority), Section III commitments A22 (PSR-substance), A23 (PSR-self-cause), A24 (PSR-essence-perception), A25/A26 (PSR-plenitude + god-uniqueness). **A18 load-bearing**: `substance_exists_at_every_world` proves `Substance s → ∀ w, existsAt s w` via A13 + A18. **A12 demote (Della Rocca route)**: `prop_5_demote_via_PSR_all_attributes` proves *partial* A12 (all-shared-attributes → identity) from A22; the full any-shared-attribute reading is **NOT** derivable — witnessed at kernel level by `A12CounterModel` and the `A12_falsified` theorem in `Models/Counterexamples.lean`. **A13 demote (modal translation)**: `prop_7_demote_via_PSR` delivers full A13 via A23 + A18 + A3-first-clause; equal-strength translation, not reduction. **A14 demote (essence-perception)**: `prop_A14_demote_via_PSR` delivers full A14 via A24 — trivial redescription modulo `Attribute` unfolding. The genuine universality clause that resists PSR demote is A15, not A14. **A15 demote (decomposition)**: `prop_A15_demote_via_decomposition` delivers A15 via A25 + A26 jointly; plenitude alone fails — witnessed by `A15CounterModel` and the `A15_falsified` theorem. **Demote taxonomy**: A12 (partial-only, irreducible), A13 (modal translation, equal strength), A14 (trivial redescription, equal strength), A15 (decomposition required, irreducible). The engineering separation forced by Lean's diamond inheritance — a typeclass-mechanism layering that treats attribute as a \"basic and irreducible way of being\" (Bennett 1984 §16, p. 61) — contrasts with the unified PSR-driven structure Della Rocca's reading would require. |\n| Categorical | ⏳     | `Ethica/Pars1/CategoryForm.lean` (not started) |"
+    "tally": "**Tally** (the \"fully mechanised\" count excludes theorems that are\ndirect invocations of a Section III commitment axiom; it reflects\nthe post-GAP-10 closure and the Prop. IV expansion):\n\n- ✅ **4 mechanised in the substantive sense** (with one qualifier\n  on Prop. IV — see row note: both-modes case is structurally\n  captured but information-free internally; mixed-category cases\n  exceed Spinoza's textual scope) —\n  - **II** (`prop_2_distinctSubstancesShareNothing` Della-Rocca\n    form + `prop_2_via_def3` Spinoza-textual form, both 1–3 lines);\n  - **IV** (`prop_4_partition` + `prop_4_distinguishedByAttributesOrCategory`,\n    proves both the substance/mode partition and the four-case\n    distinguishability dichotomy — qualifier above);\n  - **VI** (`prop_6_substanceNotProducedByAnother`, 5-line proof\n    chaining Prop. III contrapositive + sameNature unfolding +\n    A12); and\n  - **X** (`prop_10_attributePerSe`, one-line invocation of A10, a\n    Section I *definitional bridge*).\n- 📜 **2 mechanised by direct invocation of a Section III\n  commitment axiom** —\n  - **V** (`prop_5_uniqueSubstancePerAttribute` = direct A12); and\n  - **VII** (`prop_7_existenceBelongsToSubstance` = direct A13).\n  Honest record: A12 *is* essentially Prop. V's content adopted as\n  an axiom, and A13 *is* essentially Prop. VII's content adopted\n  as an axiom (see `auxiliary_axioms.md` §III). The \"proofs\" are\n  one-liners by design.\n- 📜 **+ 1 mechanised by chaining three Section III commitment\n  axioms** — **XIV** (`prop_14_onlyGodIsSubstance` consumes\n  A12 + A14 + A15; structurally the most Section-III-heavy theorem\n  in Pars I, with three commitments threaded through a single\n  proof body). Sorry-free; A14 / A15 are now `Pars1Axioms` fields\n  (post-§F.α promotion) but remain Section III metaphysical\n  commitments per `auxiliary_axioms.md`.\n- 📜 **+ 1 mechanised as direct invocation of a causal-layer\n  Section III commitment** — **XVI** (`prop_16_exNecessitateDivinae`\n  = direct A27, `CausalAxioms.ax_exNecessitateDivinae`; content claim\n  only — the *infinita infinitis modis* cardinality clause is\n  GAP-18).\n- 📜 **+ 1 mechanised under an explicit §5 hypothesis composed with\n  A27** — **XVI Corollary I** (`prop_16c1_efficientCause`; the\n  sequitur → efficient-`Cause` bridge is uncommitted — GAP-21).\n- 📜 **+ 1 mechanised as a short chain of committed commitments —\n  the eternity pair** — **XIX** (`prop_19_godAndAttributesEternal`:\n  A13 (Section III) + A10/A8 (Section I) + A32 (`ax_eternal_iff_involvesExistence`,\n  the new Section I Def. VIII bridge; the attribute half rides the\n  attribute-as-essence route A10 + A8 + A13 + A32 — exactly the\n  *demonstratio*'s Def. IV → P10 → P7 → D8 chain) and **XX**\n  (`prop_20_existenceEssence` = A11 instantiated on the named God;\n  the existence–essence identity in Def. I's clause vocabulary; the\n  *causa sui* full form `prop_20_godIsCausaSui` is a direct A13).\n  Corollary I of XX (`prop_20c1_existenceEternal`) is proved; P19\n  has a Scholium, not corollaries (row 1p19n); XX Corollary II\n  (immutabilia) is GAP'd — GAP-25, row 1p20c2.\n- 🟡 **7 partial** — I (disjointness only — GAP-6 / Prop. I\n  priority requires `conceptualDep` at modal layer), III\n  (substance-restricted — general form awaits modal layer's\n  `hasAttribute`), VIII (not-finite form only; absolutely-infinite\n  reading awaits GAP-8a / cardinality), XV (both conjuncts proved in\n  the demonstrated base-layer reading; the strong modal conceivability\n  reading — GAP-19), XVI (content claim via A27; cardinality\n  clause — GAP-18), XVII (the 'a nemine coactus' half proved\n  hypothesis-free, row 1p17b; the acting half rides A27 + the GAP-21\n  bridge), and XVIII (the immanent half via P15 + P16c1 machinery\n  under the GAP-21 bridge + the GAP-24 coverage bridge; the 'non vero\n  transiens' half proved hypothesis-free, row 1p18b).\n- ⏳/🚫 **20 deferred or blocked** (P19 and P20 leave the deferred\n  pool; P20 Corollary II enters it as GAP-25).\n\nProp. XI (announced first big payoff) needs more than GAP-8a\nclosure: see Prop. XI row note above.",
+    "section_iii_utilization": "### Section III axiom utilization\n\nHow load-bearing is each Section III commitment across the project?\n\n| Axiom | Used in (theorems / corollaries)                              | Cost-per-axiom note |\n|-------|---------------------------------------------------------------|---------------------|\n| A12   | `prop_4_distinguishedByAttributesOrCategory` (direct), `prop_5` (direct), `prop_6` (direct, combined with Prop. III contrapositive `cause_implies_sameNature`), `prop_8` (direct), `prop_14` (direct, combined with A14 + A15) | **Most load-bearing** — used directly in 5 propositions. |\n| A13   | `prop_7` + corollaries `prop_7_natureRequiresExistence`, `prop_7_substanceIsCausaSui`; the eternity pair — `prop_19_godEternal` / `prop_19_attributesEternal` (via the attribute-as-substance lift), `prop_20_godIsCausaSui`, `prop_20c1_existenceEternal`, and the modal re-derivation `Modal.prop_19_god_necExists` | Single proposition + 2 corollaries + the P19/P20 eternity pair + 1 modal re-derivation. |\n| A14   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A15   | `prop_14` only                                                | **Point-purpose** — committed for one theorem. |\n| A27   | `prop_16` (direct), `prop_16c2` (direct), `prop_16c1` (transitive, combined with the GAP-21 explicit hypothesis), `prop_17_deusAgit` (transitive, via the prop_16c1 machinery), `prop_18_causaImmanens` (transitive, via the prop_16c1 machinery + the GAP-24 coverage bridge) | Single proposition + 2 corollaries + 2 downstream propositions; carries only the content claim — cardinality is GAP-18. |\n\nBennett-line reading note: A12 earns its keep across the project,\nbut A14 and A15 are committed for a single proposition each.\nBennett-leaning readers can drop A14 + A15 to recover the partial\nstate at the cost of losing Prop. XIV; A12 cannot be dropped\nwithout losing four propositions including Prop. V's\nmechanisation altogether.",
+    "cross_layer": "## Cross-layer formalisations\n\nThe methodological note in `Definitions.lean` advertises three\nformalisations of Pars I — base FOL, modal S5, categorical / topos.\n\n| Layer       | Status | File (planned)              |\n|-------------|--------|------------------------------|\n| Base FOL    | 🟡     | `Ethica/Pars1/*` (this work) |\n| Modal S5    | 🟡     | `Ethica/Pars1/ModalForm.lean` — fully connected scaffold with all four demote attempts executed. Bridges A18/A19/A20/A21, candidates A16/A17 (Prop. I priority), Section III commitments A22 (PSR-substance), A23 (PSR-self-cause), A24 (PSR-essence-perception), A25/A26 (PSR-plenitude + god-uniqueness). **A18 load-bearing**: `substance_exists_at_every_world` proves `Substance s → ∀ w, existsAt s w` via A13 + A18. **A12 demote (Della Rocca route)**: `prop_5_demote_via_PSR_all_attributes` proves *partial* A12 (all-shared-attributes → identity) from A22; the full any-shared-attribute reading is **NOT** derivable — witnessed at kernel level by `A12CounterModel` and the `A12_falsified` theorem in `Models/Counterexamples.lean`. **A13 demote (modal translation)**: `prop_7_demote_via_PSR` delivers full A13 via A23 + A18 + A3-first-clause; equal-strength translation, not reduction. **A14 demote (essence-perception)**: `prop_A14_demote_via_PSR` delivers full A14 via A24 — trivial redescription modulo `Attribute` unfolding. The genuine universality clause that resists PSR demote is A15, not A14. **A15 demote (decomposition)**: `prop_A15_demote_via_decomposition` delivers A15 via A25 + A26 jointly; plenitude alone fails — witnessed by `A15CounterModel` and the `A15_falsified` theorem. **Demote taxonomy**: A12 (partial-only, irreducible), A13 (modal translation, equal strength), A14 (trivial redescription, equal strength), A15 (decomposition required, irreducible). **P19–P20 modal re-derivation**: `prop_19_god_necExists` (God exists at every world), `prop_19_god_eternal_iff_necExists` (A32 + A18 composition: eternal ↔ exists at every world), `prop_20_existenceEssenceUnity` (A18 on God: essential existence ↔ necessary existence) — no new modal commitment; the base A32 bridge plus A18 carry all three. The engineering separation forced by Lean's diamond inheritance — a typeclass-mechanism layering that treats attribute as a \"basic and irreducible way of being\" (Bennett 1984 §16, p. 61) — contrasts with the unified PSR-driven structure Della Rocca's reading would require. |\n| Categorical | ⏳     | `Ethica/Pars1/CategoryForm.lean` (not started) |"
   }
 }

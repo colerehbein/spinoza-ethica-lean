@@ -108,6 +108,9 @@ instance pars1Axioms : Pars1Axioms Unit where
     ⟨(), ⟨trivial, trivial⟩, trivial⟩
   ax_IsGod_has_attribute_of                _ _ _ _ _ _ :=
     ⟨⟨trivial, trivial⟩, trivial⟩
+  -- A32 (eternity bridge): on `Unit` both sides reduce to `True`.
+  ax_eternal_iff_involvesExistence         _ :=
+    ⟨fun _ => trivial, fun _ => trivial⟩
 
 /-- Causal layer on `Unit`: the single substance is its own cause
     (causa sui) and is intelligible only through itself. -/

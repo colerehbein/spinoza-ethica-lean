@@ -957,6 +957,42 @@ The hypothesis-free 'non vero transiens' half
 
 ---
 
+## GAP-25 — Unchangeability of God and his attributes (P20 Corollary II)
+
+**Location**: `Ethica/Pars1/Propositions2.lean`, comment block after
+`prop_20c1_existenceEternal`; registry row 1p20c2.
+
+**Issue**: Corollary II — *Sequitur IIÉ Deum sive omnia Dei attributa
+esse immutabilia* — is the unchangeability claim: God and all his
+attributes cannot be changed. The *demonstratio* runs a modus
+tollens through P20: if they could be changed *in respect to
+existence*, they would have to be changed *in respect to essence*
+(since per P20 existence and essence are one and the same) — that is,
+be changed from true to false, which is absurd. Mechanising this
+needs a *mutation-in-respect-to* relation
+(`changesInRespectTo : Thing → Thing → Prop`, or the modal-layer
+world-relative reading: God's existence- and essence-status is
+invariant across worlds) which the base `EthicaWorld` lacks, and no
+committed axiom connects any such relation to `Eternal` /
+`involvesExistence`. Note the candidate encoding
+`∀ w, Eternal (god)` at the modal layer would be a *modal
+restatement*, not the corollary's content: P19/P20 already give
+God's existence as world-invariant under A18 + A32, so the cheap
+route proves what was already proved rather than unchangeability.
+
+**Resolution path**: a change/duration layer (Pars II territory —
+duration *duratio* is Spinoza's own contrast to *aeternitas* in the
+D8 explanation), or a modal-layer mutation relation
+(`mutatesInRespectTo x respect w w'`) with an axiom tying
+essence/existence-invariance to it (a fresh Section III commitment —
+a relocation, not an elimination). Not attempted here.
+
+**Status**: ⏳ open; registry row 1p20c2 (deferred, GAP-25). The
+corollary's P20 dependency is mechanised (`prop_20_existenceEssence`),
+so the corollary is one primitive short of provable.
+
+---
+
 ## Closure protocol
 
 Each gap closure must:

@@ -221,6 +221,21 @@ class Pars1Axioms (Thing : Type u) [EthicaWorld Thing] : Prop where
     ∀ g s a : Thing, IsGod g → Substance s → Attribute a s →
       Attribute a g
 
+  /-- A32 (eternity bridge, Section I): Def. VIII's *aeternitas* —
+      "existence itself, in so far as it is conceived necessarily to
+      follow solely from the definition of the eternal thing" — is
+      coextensive with Def. I's first clause *essentia involvit
+      existentiam*. Spinoza's own Prop. XIX demonstration makes the
+      identification explicit: "existence appertains to its nature, or
+      (what is the same thing) follows from its definition; therefore,
+      God is eternal (by Def. viii)". Catalogued as A32 in
+      `auxiliary_axioms.md` §I (definitional bridge, light commitment;
+      the modal-layer counterpart is A18, which adds the S5 half).
+      First load-bearing use: `prop_19_godEternal` /
+      `prop_19_attributesEternal`. -/
+  ax_eternal_iff_involvesExistence :
+    ∀ x : Thing, eternal x ↔ involvesExistence x
+
   /-- A13 (substance involves existence): every substance's essence
       involves existence. This *is* the content of Prop. VII
       ("Ad naturam substantiae pertinet existere") adopted as an
@@ -315,5 +330,11 @@ class StatedAxioms (Thing : Type u) [EthicaWorld Thing] : Prop where
   /-- A11 (Section I): the two clauses of Def. I are coextensive. -/
   ax_causaSui_iff :
     ∀ x : Thing, involvesExistence x ↔ natureRequiresExistence x
+  /-- A32 (Section I): Def. VIII's eternity is Def. I's
+      involves-existence clause (the P19 demonstration's own
+      "what is the same thing" identification). Catalogued in
+      `auxiliary_axioms.md` §I. -/
+  ax_eternal_iff_involvesExistence :
+    ∀ x : Thing, eternal x ↔ involvesExistence x
 
 end Ethica.Pars1

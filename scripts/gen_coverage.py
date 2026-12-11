@@ -22,7 +22,14 @@ Checks performed (--check; any failure exits 1 with diagnostics on stderr):
   (a) every row's `lean` ref (when non-null): its final identifier appears
       word-boundary-matched somewhere under Ethica/;
   (b) every row's latin / elwes incipit (when non-null) occurs in the
-      normalized text of its file (Wikisource/HTML markup stripped);
+      normalized text of its file (Wikisource/HTML markup stripped) —
+      matched **strictly**: the incipit is also required to occur in the
+      quote-preserving normalization of its file, so an incipit whose
+      span crosses a wiki-quoting run (`''self-caused''` etc.) must carry
+      that quoting verbatim. This is a strengthening of the original
+      loose matcher, not a replacement: the loose check is unchanged for
+      markup-free incipits (they are normalize-invariant), and no row's
+      existing pass was loosened;
   (c) every column-0 `theorem` name enumerated from Ethica/ (namespace
       stack resolved, same discipline as scripts/axiom_audit.sh) has a
       registry row of kind proposition|corollary|modal|model|vocabulary;
@@ -65,12 +72,14 @@ SECTION_BY_KIND = [
 ]
 
 
-def normalize(text):
+def normalize(text, keep_quotes=False):
     """Strip Wikisource/HTML markup and collapse whitespace.
 
     Handles: <ref .../> and <ref ...>...</ref>, generic tags,
     {{sc|...}} templates, [[link|label]] links, ''' bold / '' italic
-    quote runs.
+    quote runs. `keep_quotes=True` preserves the wiki quoting runs
+    ('' and ''') so an incipit can be matched *strictly* against the
+    source file as it actually stands — the strict variant of check (b).
     """
     t = re.sub(r"<ref[^>]*/>", "", text)
     t = re.sub(r"<ref[^>]*>.*?</ref>", "", t, flags=re.S)
@@ -79,7 +88,8 @@ def normalize(text):
     t = t.replace("{{", "").replace("}}", "")
     t = re.sub(r"\[\[([^\]|]*)\|([^\]]*)\]\]", r"\2", t)
     t = re.sub(r"\[\[([^\]]*)\]\]", r"\1", t)
-    t = t.replace("'''", "").replace("''", "")
+    if not keep_quotes:
+        t = t.replace("'''", "").replace("''", "")
     t = re.sub(r"\s+", " ", t)
     return t.strip()
 
@@ -226,8 +236,9 @@ def run_check(registry):
         if not re.search(r"\b%s\b" % re.escape(name), corpus):
             problems.append("(a) row '%s': lean name '%s' not found under Ethica/" % (row["id"], ref))
 
-    # --- (b) incipits found in normalized source texts ---
+    # --- (b) incipits found in normalized source texts (loose + strict) ---
     normalized = {}
+    strict_normalized = {}
     n_inc = 0
     for row in registry["items"]:
         for key in ("latin", "elwes"):
@@ -236,10 +247,18 @@ def run_check(registry):
                 continue
             path = REPO / src["file"]
             if path not in normalized:
-                normalized[path] = normalize(path.read_text(encoding="utf-8", errors="replace"))
+                raw = path.read_text(encoding="utf-8", errors="replace")
+                normalized[path] = normalize(raw)
+                strict_normalized[path] = normalize(raw, keep_quotes=True)
             n_inc += 1
-            if src["incipit"] not in normalized[path]:
+            incipit = normalize(src["incipit"])
+            strict_incipit = normalize(src["incipit"], keep_quotes=True)
+            if incipit not in normalized[path]:
                 problems.append("(b) row '%s': %s incipit not found in %s: %r"
+                                % (row["id"], key, src["file"], src["incipit"]))
+            elif strict_incipit not in strict_normalized[path]:
+                problems.append("(b-strict) row '%s': %s incipit not found in %s "
+                                "under quote-preserving (strict) matching: %r"
                                 % (row["id"], key, src["file"], src["incipit"]))
 
     # --- (c) every column-0 theorem has a coverage row ---

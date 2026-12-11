@@ -482,4 +482,190 @@ theorem prop_18_noTransientEffect (hexists : ∃ g : Thing, IsGod g) :
 
 end prop_18
 
+/-! ### Propositio XIX -/
+
+section prop_19
+variable {Thing : Type u} [EthicaWorld Thing] [Pars1Axioms Thing]
+open EthicaWorld
+
+/-- Prop. XIX, first conjunct — God is eternal.
+
+    LA: *Deus, sive omnia Dei attributa, æterna sunt.*
+    EN (Elwes): "God, and all the attributes of God, are eternal."
+
+    Demonstration route (mirroring Spinoza's): God (per Def. VI) is a
+    substance (`IsGod`'s first conjunct), whose existence is of
+    substance-nature (per Prop. VII = A13), i.e. his existence follows
+    from his essence/definition alone — "or (what is the same thing)
+    follows from its definition" — therefore God is eternal (per
+    Def. VIII). Mechanically: A13 gives `involvesExistence (god
+    hexists)` from `Substance (god hexists)`; the A32 eternity bridge
+    (`ax_eternal_iff_involvesExistence`, the base-layer encoding of
+    Def. VIII) turns that into `Eternal (god hexists)`.
+
+    God's *existence* is still threaded as the explicit `hexists`
+    hypothesis (Prop. XI's deferred content, registry row 1p11): the
+    witness is named via `Ontology2.god`, exactly as in the P15–P18
+    arc. The modal-layer counterpart (necessary existence at every
+    world) is `Modal.prop_19_god_necExists` in `ModalForm.lean`. -/
+theorem prop_19_godEternal (hexists : ∃ g : Thing, IsGod g) :
+    Eternal (god hexists) :=
+  (Pars1Axioms.ax_eternal_iff_involvesExistence _).mpr
+    (Pars1Axioms.ax_substance_involves_existence _
+      (god_isGod hexists).1)
+
+/-- Prop. XIX, second conjunct — every attribute of God is eternal.
+
+    LA: *…omnia Dei attributa sunt æterna.* The *demonstratio*:
+    by Def. IV an attribute of God expresses the essence of the divine
+    substance; eternity appertains to the nature of substance (per
+    Prop. VII); hence eternity must appertain to each attribute
+    ("Ergo unumquodque attributorum æternitatem involvere debet
+    adeoque omnia sunt æterna").
+
+    **Encoding note (reviewer-verified route)**: the base layer
+    already commits the attribute-as-essence reading that the argument
+    needs — A10 (`prop_10_attributePerSe`) makes every attribute of a
+    substance *per se conceived* (Prop. X), and A8 lifts that to the
+    full Def. III `Substance` for the attribute itself. So each
+    attribute `a` of God is itself a substance(-like) thing, A13 gives
+    `involvesExistence a`, and A32 (Def. VIII) makes it eternal. The
+    chain is exactly Spinoza's: Def. IV + Def. III (A10 + A8) + P7
+    (A13) + Def. VIII (A32). No uncommitted machinery is consumed. -/
+theorem prop_19_attributesEternal (hexists : ∃ g : Thing, IsGod g)
+    (a : Thing) (ha : Attribute a (god hexists)) : Eternal a := by
+  -- P10 (A10): the attribute is per se conceived.
+  have hperSe : perSeConceived a :=
+    Pars1Axioms.ax_attribute_perSe a (god hexists) ha
+  -- A8 (Def. III pairing): in itself ⟷ per se conceived.
+  have hin : inItself a :=
+    (Pars1Axioms.ax_inItself_iff_perSeConceived a).mpr hperSe
+  -- Def. III: the attribute is itself a substance.
+  have hsub : Substance a := ⟨hin, hperSe⟩
+  -- P7 (A13): substance involves existence.
+  have hinv : involvesExistence a :=
+    Pars1Axioms.ax_substance_involves_existence a hsub
+  -- D8 (A32): existence explained by essence alone is eternity.
+  exact (Pars1Axioms.ax_eternal_iff_involvesExistence a).mpr hinv
+
+/-- Prop. XIX, full statement: God, and all the attributes of God,
+    are eternal — the Elwes conjunct-pair of the two halves above.
+
+    Textual note: Prop. XIX carries a Scholium in the source (quoted
+    structurally, registry row 1p19n), not corollaries. -/
+theorem prop_19_godAndAttributesEternal (hexists : ∃ g : Thing, IsGod g) :
+    Eternal (god hexists)
+    ∧ ∀ a : Thing, Attribute a (god hexists) → Eternal a :=
+  ⟨prop_19_godEternal hexists,
+   fun a ha => prop_19_attributesEternal hexists a ha⟩
+
+/-! ## Propositio XIX, Scholium — quoted, not formalised
+
+  LA: *Hæc propositio quam clarissime etiam patet ex modo quo
+  (propositione 11) Dei existentiam demonstravi; ex ea inquam
+  demonstratione constat Dei existentiam sicut ejus essentiam æternam
+  esse veritatem. Deinde (propositione 19 Principiorum Cartesii) alio
+  etiam modo Dei æternitatem demonstravi nec opus est eum hic
+  repetere.*
+  EN (Elwes): "This proposition is also evident from the manner in
+  which (in Prop. xi.) I demonstrated the existence of God; it is
+  evident, I repeat, from that proof, that the existence of God, like
+  his essence, is an eternal truth. Further (in Prop. xix. of my
+  "Principles of the Cartesian Philosophy"), I have proved the
+  eternity of God, in another manner, which I need not here repeat."
+
+  The scholium's content ("existence, like essence, is an eternal
+  truth") is exactly what Prop. XX Corollary I formalises below; the
+  cross-reference to the *Principles* proof is quotation, not
+  mechanisation. Registry row 1p19n. -/
+
+end prop_19
+
+/-! ### Propositio XX -/
+
+section prop_20
+variable {Thing : Type u} [CausalWorld Thing] [CausalAxioms Thing]
+open EthicaWorld CausalWorld
+
+/-- Prop. XX — God's existence and God's essence are one and the same.
+
+    LA: *Dei existentia et ejus essentia unum et idem sunt.*
+    EN (Elwes): "The existence of God and his essence are one and the
+    same."
+
+    **Encoding choice (justified)**: "one and the same" is encoded in
+    the causation vocabulary of Def. I (*causa sui*) as the
+    clause-equivalence A11 instantiated on the named God: God's
+    *existence* (`involvesExistence`) and his *essence-as-nature*
+    (`natureRequiresExistence` — his nature cannot be conceived except
+    as existent) are coextensive. Nothing over and above the essence
+    explains God's existence; conversely his essence cannot be
+    conceived without it. This is the base-layer reading of the
+    *demonstratio*'s "illud ipsum quod essentiam Dei constituit,
+    constituit simul ipsius existentiam"; the modal reading of the
+    identity (necessarily, in every world) lives at the S5 layer as
+    `Modal.prop_20_existenceEssenceUnity` (A18: essential existence ↔
+    existence at every world). -/
+theorem prop_20_existenceEssence (hexists : ∃ g : Thing, IsGod g) :
+    involvesExistence (god hexists) ↔
+      natureRequiresExistence (god hexists) :=
+  Pars1Axioms.ax_causaSui_iff _
+
+/-- Prop. XX, the *causa sui* full form: God is self-caused in the
+    complete Def. I sense — his essence involves existence, i.e. the
+    very thing that constitutes his essence constitutes his existence.
+    The half of the identity that feeds P21+ (the attributes express
+    an existence-explaining essence; see the *demonstratio*'s "Eadem
+    ergo Dei attributa quæ Dei æternam essentiam explicant, ejus simul
+    æternam existentiam explicant"). -/
+theorem prop_20_godIsCausaSui (hexists : ∃ g : Thing, IsGod g) :
+    causaSui (god hexists) :=
+  Pars1Axioms.ax_substance_involves_existence _ (god_isGod hexists).1
+
+/-- Prop. XX, Corollary I.
+
+    LA: *Hinc sequitur IÉ Dei existentiam sicut ejus essentiam
+    æternam esse veritatem.*
+    EN (Elwes): "Hence it follows that God's existence, like his
+    essence, is an eternal truth."
+
+    Both halves of the corollary are in hand: his existence involves
+    existence (A13 on the named God — the essence side, the "truth"
+    status his essence has), and his existence is eternal (A32 =
+    Def. VIII, the P19 content the corollary routes through — the
+    corollary's *demonstratio* cites P20, whose own route cites P19).
+    "Eternal truth" as truth-predicate machinery is Pars II (A6);
+    what is mechanised is the eternity claim about existence itself,
+    which is exactly the corollary's load-bearing content. -/
+theorem prop_20c1_existenceEternal (hexists : ∃ g : Thing, IsGod g) :
+    involvesExistence (god hexists) ∧ Eternal (god hexists) :=
+  ⟨prop_20_godIsCausaSui hexists, prop_19_godEternal hexists⟩
+
+/-! ## Propositio XX, Corollary II — GAP'd
+
+  LA: *Sequitur IIÉ Deum sive omnia Dei attributa esse immutabilia.
+  Nam si ratione existentiæ mutarentur, deberent etiam (per
+  propositionem præcedentem) ratione essentiæ mutari hoc est (ut per
+  se notum) ex veris falsa fieri, quod est absurdum.*
+  EN (Elwes): "Secondly, it follows that God, and all the attributes
+  of God, are unchangeable. For if they could be changed in respect to
+  existence, they must also be able to be changed in respect to
+  essence—that is, obviously, be changed from true to false, which is
+  absurd."
+
+  **GAP-25**: "immutabilia" (unchangeable) requires change/duration
+  machinery the base layer lacks — a *mutation-in-respect-to* relation
+  (`changesInRespectTo : Thing → Thing → Prop` or a modal-layer
+  world-relative reading: "no two worlds differ in God's existence or
+  essence"). P20 itself proves the essence-existence unity, so the
+  *demonstratio*'s modus tollens is expressible only once a
+  change-in-respect-to primitive exists; no committed axiom connects
+  any such relation to `Eternal` / `involvesExistence`. Resolution
+  path: modal layer (world-relative essence/existence invariance:
+  `∀ w w', eternal-status of god identical across worlds`), or Pars II
+  duration machinery. GAP'd honestly; no fake encoding. Registry row
+  1p20c2. -/
+
+end prop_20
+
 end Ethica.Pars1

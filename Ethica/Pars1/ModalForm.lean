@@ -731,6 +731,77 @@ theorem prop_A15_demote_via_decomposition
 
 end a15_demote
 
+/-! ## Modal re-derivation of Props. XIX–XX (the eternity pair)
+
+  P19–P20 are genuinely modal claims: necessary existence (P19) and
+  the identity of essential and necessary existence (P20). This
+  section re-derives them under the modal class stack, mirroring
+  `prop_1_priority` / `substance_exists_at_every_world` — no new
+  modal-layer commitment is needed: A18 (essential existence ↔
+  existence at every world) plus the base layer's A13 (substance
+  involves existence) and A32 (D8 eternity bridge,
+  `ax_eternal_iff_involvesExistence`) carry all three theorems. The
+  registry rows live under kind `modal` anchored to 1p19 / 1p20. -/
+
+section modal_prop_19_20
+variable {Thing : Type u} {World : Type v}
+  [ModalEthicaWorld Thing World] [Pars1Axioms Thing]
+  [ModalEthicaAxioms Thing World]
+open EthicaWorld ModalEthicaWorld
+
+/-- Modal Prop. XIX (necessary existence): every God exists at every
+    world. Proof chain: `IsGod g` carries `Substance g`; A13 gives
+    `involvesExistence g`; A18 bridges it to `∀ w, existsAt g w`. This
+    is the S5 reading of P19's *demonstratio* ("Deus … est substantia
+    quæ necessario existit"): the base-layer route runs the same A13
+    content through A18 instead of the D8 bridge. -/
+theorem prop_19_god_necExists (g : Thing) (hg : IsGod g) :
+    ∀ w : World, existsAt g w :=
+  substance_exists_at_every_world g hg.1
+
+/-- Modal Prop. XIX (eternity form): God is eternal iff he exists at
+    every world — the composed Def. VIII + S5 form. Forward: A32 (D8)
+    turns eternity into essential existence, A18 turns essential
+    existence into existence at every world. Backward: A18 then A32.
+    No new bridge is committed; the composition of the two existing
+    Section I bridges (A32 base, A18 modal) is the whole content.
+
+    The `IsGod` hypothesis is kept for textual fidelity to P19's
+    subject ("Deus … æternus") — the biconditional itself holds of any
+    thing once the two bridges are in scope, exactly as `prop_8`'s
+    kept-but-unused `Substance` hypothesis is signed in
+    `Propositions.lean`. -/
+theorem prop_19_god_eternal_iff_necExists (g : Thing) (_hg : IsGod g) :
+    eternal g ↔ ∀ w : World, existsAt g w := by
+  constructor
+  · intro hternal
+    exact (ModalEthicaAxioms.ax_involvesExistence_iff_necExists g).mp
+      ((Pars1Axioms.ax_eternal_iff_involvesExistence g).mp hternal)
+  · intro hEvery
+    exact (Pars1Axioms.ax_eternal_iff_involvesExistence g).mpr
+      ((ModalEthicaAxioms.ax_involvesExistence_iff_necExists g).mpr hEvery)
+
+omit [Pars1Axioms Thing] in
+/-- Modal Prop. XX (existence–essence unity): for God, essential
+    existence (`involvesExistence` — his essence involves existence)
+    and necessary existence (existence at every world) are one and the
+    same — the A18 biconditional instantiated on God. This is the
+    "necessarily, in every world" modal reading of P20's identity that
+    the base layer encodes via A11 (`prop_20_existenceEssence`); the
+    S5 layer is where the identity lives as a biconditional between
+    essence-involving-existence and world-universal existence.
+
+    The `IsGod` hypothesis is kept for textual fidelity to P20's
+    subject (the identity claim is about God); the underlying A18
+    biconditional is world- and thing-generic. The A18 bridge needs
+    only the modal-existence layer, not the base axiom register, so
+    the section variable is trimmed. -/
+theorem prop_20_existenceEssenceUnity (g : Thing) (_hg : IsGod g) :
+    involvesExistence g ↔ ∀ w : World, existsAt g w :=
+  ModalEthicaAxioms.ax_involvesExistence_iff_necExists g
+
+end modal_prop_19_20
+
 /-! ## Deferred and future work
 
   - **A4ₛ-from-A3-substantive demote**. With

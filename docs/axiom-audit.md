@@ -8,7 +8,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 
 | Theorem | Depends on axioms |
 | --- | --- |
+| `Ethica.Pars1.Modal.prop_19_god_eternal_iff_necExists` | (none) |
+| `Ethica.Pars1.Modal.prop_19_god_necExists` | (none) |
 | `Ethica.Pars1.Modal.prop_1_priority` | (none) |
+| `Ethica.Pars1.Modal.prop_20_existenceEssenceUnity` | (none) |
 | `Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | (none) |
 | `Ethica.Pars1.Modal.prop_A14_demote_via_PSR` | (none) |
@@ -39,7 +42,13 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_17c2_soleFreeCause` | Classical.choice |
 | `Ethica.Pars1.prop_18_causaImmanens` | Classical.choice |
 | `Ethica.Pars1.prop_18_noTransientEffect` | Classical.choice |
+| `Ethica.Pars1.prop_19_attributesEternal` | Classical.choice |
+| `Ethica.Pars1.prop_19_godAndAttributesEternal` | Classical.choice |
+| `Ethica.Pars1.prop_19_godEternal` | Classical.choice |
 | `Ethica.Pars1.prop_1_substanceDisjointFromModes` | (none) |
+| `Ethica.Pars1.prop_20_existenceEssence` | Classical.choice |
+| `Ethica.Pars1.prop_20_godIsCausaSui` | Classical.choice |
+| `Ethica.Pars1.prop_20c1_existenceEternal` | Classical.choice |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | (none) |
 | `Ethica.Pars1.prop_2_via_def3` | (none) |
