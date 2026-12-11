@@ -110,6 +110,32 @@ class CausalWorld (Thing : Type u) extends EthicaWorld Thing where
       over which modification is at work (it must also serve P28's
       *finite*-modification side later, where the condition differs). -/
   sequiturModificato : Thing → Prop
+  /-- `causeOfEssence c x` : "c is the cause of the *essence* of x"
+      — Prop. XXV's second half (*"Deus non tantum est causa
+      efficiens rerum existentiæ sed etiam essentiæ"*). A third
+      `CausalWorld`-layer vocabulary field per GAP-30's resolution
+      path (alongside the sequitur pair): **vocabulary, not an
+      axiom** — no substantive constraint is committed on it;
+      P25's essence-half content is §5-hypothesised
+      (`prop_25`'s `hessbridge`, `prop_25_essenceCause`'s `hA4ess`,
+      both in `Propositions4.lean`).
+
+      Two flattening caveats, both belonging to GAP-30's machinery
+      note (the order-of-essences vs order-of-existences
+      distinction, same family as GAP-21's
+      order-of-reasons/order-of-causes bridge):
+      (i) *no essence-objects* — essences are not Things in the
+      universe, so the predicate carries the *mode-of-causation*
+      reading over the same thing-pair: `c` causes `x`'s essence,
+      as distinct from `c` causing `x`'s existence (`Cause c x`).
+      It is deliberately NOT defined as `Cause c x` — collapsing
+      the two readings would erase the distinction P24/P25 turn on;
+      (ii) *efficient-cause flavour is intended reading, not
+      type-enforced* — P25's statement says *causa efficiens …
+      essentiæ*; whether the essence-side "causation" is efficient
+      in the same sense as the existence-side is precisely the
+      interpretive commitment GAP-30 prices. -/
+  causeOfEssence : Thing → Thing → Prop
 
 variable {Thing : Type u} [CausalWorld Thing]
 open EthicaWorld CausalWorld

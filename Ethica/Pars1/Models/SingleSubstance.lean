@@ -127,6 +127,10 @@ instance causalWorld : CausalWorld Unit where
   -- holds universally on `Unit`; unconstrained (no committed axiom
   -- touches it — P22's content is §5-hypothesised).
   sequiturModificato _      := True
+  -- P25 vocabulary (essence-cause, GAP-30): holds universally on
+  -- `Unit`; unconstrained (no committed axiom touches it — P25's
+  -- essence content is §5-hypothesised).
+  causeOfEssence _ _        := True
 
 /-- All causal axioms hold on `Unit`. The substance-restricted A5
     fires vacuously: `sameNature () ()` holds (witnessed by `()`

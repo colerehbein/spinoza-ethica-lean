@@ -692,12 +692,13 @@ via the doc comment and the registry rows ont-Intellect / ont-Will
 infinite modes (what follows directly from the *absolute nature* of
 an attribute of God — "ea quæ ex absoluta ejus natura necessario
 sequuntur") from mediate infinite modes (what follows from an
-attribute *as modified* — "alia mediantibus his primis"). The base
-layer has no *following-from* relation between things and attribute
-natures, so both predicates currently share the identical
-extensional shell `Mode x ∧ eternal x` (justified extensionally by
+attribute *as modified* — "alia mediantibus his primis"). At the
+time the gap was opened, the base layer had no *following-from*
+relation between things and attribute natures, so both predicates
+shared the identical extensional shell `Mode x ∧ eternal x`
+(justified extensionally by
 P23: every necessarily-and-infinitely existing mode is an infinite
-mode). The immediate/mediate distinction is relational and is not
+mode). The immediate/mediate distinction is relational and was not
 encoded.
 
 **Resolution path**: Introduce a follows-from relation
@@ -1142,6 +1143,98 @@ not mechanically attempted.
 1p23 (partial, GAP-28 + GAP-26). The antecedent's *infinitus*
 conjunct is GAP-26; the *necessario existit* conjunct is mechanised
 via the Def. VIII identification as `Eternal x`.
+
+---
+
+## GAP-29 — Def. I's in-se bridge for `causaSui` (P24; A35-candidate)
+
+**Location**: `Ethica/Pars1/Propositions4.lean`, `prop_24` (explicit
+`hD1inSe` hypothesis, §5 form); registry row 1p24.
+
+**Issue**: P24's *demonstratio* is one line — *Patet ex definitione
+1. Id enim cujus natura (in se scilicet considerata) involvit
+existentiam, causa est sui et ex sola suæ naturæ necessitate
+existit* — Def. I alone. Its force against produced things is a
+suppressed Def.-I reading: a thing whose essence, *considered in
+itself*, involves existence is *causa sui*, hence in se (Def. III);
+a produced thing is a mode — in alio (Def. V) — and A1ₑ makes the
+halves exclusive. The register commits `causaSui x :=
+involvesExistence x` (Def. I, first clause) and only A13's direction
+(`Substance → involvesExistence`); nothing links `involvesExistence`
+back to `inItself`, so a mode with an existence-involving essence is
+a model of the stated register. Def. I's parenthetical "(in se
+scilicet considerata)" is exactly the commitment the encoding needs
+made explicit.
+
+**Resolution path**: commit the in-se bridge
+`∀ x, causaSui x → inItself x` as an A35-candidate (Def. I's
+*self*-cause read through A1ₑ: what is caused by nothing other than
+itself is in itself), or derive it at the modal layer from the A18
+necessity reading. Either is a fresh Section III commitment — a
+relocation, not an elimination.
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists on base-layer vocabulary —
+`involvesExistence` has the A18 counterpart, but the bridge to
+`inItself` is ontological, not modal; a PSR-flavoured candidate
+would relocate, not reduce. Attempt-analysis recorded, not
+mechanically attempted.
+
+**Status**: ⏳ open (§5 hypothesis; A35-candidate). Registry row
+1p24 (partial, GAP-29); the corollary consumes the same hypothesis
+(row 1p24c).
+
+---
+
+## GAP-30 — Essence-cause vocabulary / order of essences vs order of existences (P25; A36-candidate)
+
+**Location**: `Ethica/Pars1/Propositions4.lean`, `prop_25` (explicit
+`hessbridge`), `prop_25_essenceCause` (explicit `hA4ess` + `hconc`);
+registry rows 1p25 / 1p25b / 1p24c; vocabulary row
+ont-causeOfEssence.
+
+**Issue**: P25's second half — God is the efficient cause not only
+of the existence of things but also of their essence — has no object
+to attach causation to: essences are not Things in the universe (the
+encoding has no essence-objects), so "c causes x's essence" cannot
+be a `Cause c e` instance between things. The new `CausalWorld` field
+`causeOfEssence : Thing → Thing → Prop` (vocabulary, not an axiom;
+field doc in `Causation.lean` carries the flattening caveats) carries
+the *mode-of-causation* reading over the same thing-pair, but no
+committed axiom constrains it. Two routes are priced separately:
+- the scholium's route (row 1p25): P16 delivers that essence as well
+  as existence is concluded from the divine nature (*"ex data natura
+  divina tam rerum essentia quam existentia debeat necessario
+  concludi"*); converting that order-of-reasons fact into
+  essence-*causation* is the essence-side identification `hessbridge`
+  (`sequiturAbsolutaNatura x → causeOfEssence (god hexists) x`) —
+  the same shape as GAP-21's efficient-cause bridge, one level up
+  (order of essences vs order of existences);
+- the *demonstratio*'s own route (row 1p25b): ¬cause-of-essence →
+  (A4) the essence can be conceived without God → (P15) absurd. The
+  A4-flavoured essence bridge (`hA4ess`) is uncommitted, and the
+  reductio's P15 step needs the conceivability half of P15 — GAP-19
+  (the base layer mechanised only the esse half, row 1p15b).
+
+**Resolution path**: essence-objects or a parameterised cause
+relation at a dedicated essence layer (Pars II
+definition/essence machinery), or commit the A36-candidate pair
+(`hessbridge` + `hA4ess`) as Section III fields. Either is a
+relocation, not an elimination. The corollary's refinement (*"modi
+quibus Dei attributa certo et determinato modo exprimuntur"* — modes
+as attribute-expressions) additionally awaits the modal-layer
+attribute-of-modes `hasAttribute` machinery (GAP-16's machinery
+note; cf. GAP-2's forward note).
+
+**Demote-path note (parity with A27's precedent)**: no
+modal-translation route exists for the essence-side bridge (no
+modal counterpart of `causeOfEssence`; same verdict as GAP-27/28);
+a PSR candidate would relocate, not reduce. Attempt-analysis
+recorded, not mechanically attempted.
+
+**Status**: ⏳ open (§5 hypotheses; A36-candidate). Registry rows
+1p25 (partial) / 1p25b (partial) / 1p24c (partial, shared with
+GAP-29).
 
 ---
 
