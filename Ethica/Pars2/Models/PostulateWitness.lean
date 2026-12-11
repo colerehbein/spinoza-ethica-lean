@@ -34,7 +34,11 @@
   Postulate vocabulary read non-trivially (disclosed): `parsCorporis`
   holds exactly of the three parts of `body`; `Fluidum`/`Molle`/
   `Durum` hold of exactly one element each; `afficiturExterno` holds
-  of the human body and its parts against any external body;
+  of the human body and its parts against any external body — and
+  STRONGER than that wording suggests: the encoding is
+  `afficiturExterno _ _ := True`, so the relation holds of ALL pairs
+  (every body affected by every body — the maximal reading, disclosed
+  here and at the `pars2HubW` instance below);
   `indigetAdConservandum`/`movetPotest`/`disponitPotest` hold of the
   human body; `impingit` holds exactly of the (fluid, soft) pair;
   `ExternumAd y c` is otherness (`y ≠ c`). The MIND-side vocabulary is
@@ -176,8 +180,16 @@ instance causalAxiomsW : CausalAxioms Pw where
     `body` is the human body and a particular thing; its parts are
     exactly `fluid`/`soft`/`hard`; the three kinds hold of exactly one
     element each; `impingit` holds exactly of (fluid, soft); the
-    external vocabulary is witnessed by `ext1`/`ext2`. Mind-side
-    vocabulary empty (disclosed — the postulates are body-side). -/
+    external vocabulary is witnessed by `ext1`/`ext2` — and
+    `afficiturExterno` is read MAXIMALLY: `afficiturExterno _ _ :=
+    True`, so it holds of ALL body-pairs (every body affected by every
+    body), a stronger encoding than the ext1/ext2 witnessing alone
+    (disclosed here and at the header above). Mind-side vocabulary
+    empty (disclosed — the postulates are body-side); the 2p38–2p41
+    arc's new vocabulary (`communeOmnibusPartiToti`,
+    `communeHumanoExterno`, `sequiturExIdea`, the three kinds of
+    knowledge) is likewise empty here — the witness targets the
+    postulates, and the new fields are unconstrained vocabulary. -/
 instance pars2HubW : Pars2CausalWorld Pw where
   toCausalWorld := causalWorldW
   Cogitatio _             := True
@@ -209,6 +221,12 @@ instance pars2HubW : Pars2CausalWorld Pw where
   impingit p q            := p = Pw.fluid ∧ q = Pw.soft
   movetPotest c _         := c = Pw.body
   disponitPotest c _      := c = Pw.body
+  communeOmnibusPartiToti _ := False
+  communeHumanoExterno _    := False
+  sequiturExIdea _ _        := False
+  cognitioPrimiGeneris _    := False
+  cognitioSecundiGeneris _  := False
+  cognitioTertiiGeneris _   := False
 
 /-- Pars II's five stated axioms hold on `Pw` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents — `Homo`/`Affectus`/
@@ -287,7 +305,8 @@ theorem postulateWitness_holds : Pars2Postulata Pw := inferInstance
     `#print axioms` output stays under Lean's message wrap width —
     the audit's parser is line-shaped (see the script's §3); a longer
     name wraps the whitelisted axiom list `[propext, Classical.choice,
-    Quot.sound]` across lines and the gate would misread it. -/
+    Quot.sound]` across lines and the gate fails CLOSED on wrapped
+    lines (unparsable probe line, exit 1). -/
 theorem witness_fullStack :
     Pars1Axioms Pw ∧ CausalAxioms Pw ∧ Pars2Axioms Pw ∧ Pars2Postulata Pw :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩

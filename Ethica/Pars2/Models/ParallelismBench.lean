@@ -179,6 +179,12 @@ instance pars2HubB : Pars2CausalWorld Bool where
   impingit _ _            := False
   movetPotest _ _         := False
   disponitPotest _ _      := False
+  communeOmnibusPartiToti _ := False
+  communeHumanoExterno _    := False
+  sequiturExIdea _ _        := False
+  cognitioPrimiGeneris _    := False
+  cognitioSecundiGeneris _  := False
+  cognitioTertiiGeneris _   := False
 
 /-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents; 2a4 is witnessed by the

@@ -303,6 +303,87 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `movetPotest`. Registry row ont2-disponitPotest. -/
   disponitPotest : Thing → Thing → Prop
 
+  /-- `communeOmnibusPartiToti x` : "x is common to all and equally in
+      the part and the whole" — 2p38's own subject term (*"Illa quæ
+      omnibus communia quæque æque in parte ac in toto sunt"*; Elwes:
+      "Those things, which are common to all, and which are equally in
+      a part and in the whole"). Held as a primitive: the part/whole
+      clause has no composable primitive at this layer (the part-whole
+      relation is D7's aggregate-clause territory, deliberately
+      unanalysed — the `ResSingularis` field note), so both clauses
+      travel whole inside the predicate. Vocabulary, no constraint.
+      Registry row ont2-communeOmnibusPartiToti. -/
+  communeOmnibusPartiToti : Thing → Prop
+
+  /-- `communeHumanoExterno x` : "x is common to and a property of the
+      human body and such external bodies as are wont to affect the
+      human body, equally in each part of either or in the whole" —
+      2p39's subject term (*"Id quod corpori humano et quibusdam
+      corporibus externis a quibus corpus humanum affici solet, commune
+      est et proprium"*). Held as a primitive with two disclosed
+      flattenings: (i) the *affici solet* habituality (wont-to-affect)
+      is folded into the predicate's reading — no habituality operator
+      at this layer; (ii) the ties of `x` to WHICH human body and WHICH
+      external bodies travel contextually (the individuation machinery
+      is absent — the hmindobject territory, GAP-40), so the predicate
+      carries the property content only. Vocabulary, no constraint.
+      Registry row ont2-communeHumanoExterno. -/
+  communeHumanoExterno : Thing → Prop
+
+  /-- `sequiturExIdea j k` : "idea j follows from idea k (in the
+      mind)" — 2p40's follow-relation among ideas (*"Quæcunque ideæ in
+      mente sequuntur ex ideis quæ in ipsa sunt adæquatæ"*). Held as a
+      primitive: the `sequitur`-family primitives run from God's nature
+      to a thing (`sequiturAbsolutaNatura`, `sequiturModificato`),
+      never BETWEEN ideas, and no axiom makes idea-succession structure
+      available — the relation is exactly what 2p40's §5 pricing
+      consumes. Vocabulary, no constraint — in particular, nothing
+      forces the follow-relation to preserve anything (the adequacy
+      preservation is 2p40's priced bridge, GAP-43). Registry row
+      ont2-sequiturExIdea. -/
+  sequiturExIdea : Thing → Thing → Prop
+
+  /-- `cognitioPrimiGeneris x` : "x is knowledge of the first kind —
+      opinion or imagination" — 2p40 scholium II's own naming (*"Ex
+      omnibus supra dictis … Utrumque hunc res contemplandi modum
+      cognitionem primi generis, opinionem vel imaginationem in
+      posterum vocabo"*; Elwes: "I shall call both these ways of
+      regarding things knowledge of the first kind, opinion, or
+      imagination"). The scholium is the definitional source (the
+      NaturaNaturans precedent: vocabulary anchored to a scholium), and
+      it covers BOTH first-kind sources (the vague experience of the
+      senses and the from-signs route). Vocabulary, no constraint — the
+      classification bridge (first-kind ideas are the inadequate and
+      confused ones) is 2p41's §5 pricing (GAP-43, GAP-34's family),
+      NOT committed here. Registry row ont2-cognitioPrimiGeneris. -/
+  cognitioPrimiGeneris : Thing → Prop
+
+  /-- `cognitioSecundiGeneris x` : "x is knowledge of the second kind —
+      reason" — 2p40 scholium II's own naming (*"atque hunc rationem et
+      secundi generis cognitionem vocabo"*; Elwes: "this I call reason
+      and knowledge of the second kind"), the scholium's definitional
+      source being the common notions (2p38's corollary) and the
+      adequate ideas of the properties of things (2p39). Vocabulary, no
+      constraint — the adequacy classification is 2p41's §5 pricing
+      (GAP-43). Registry row ont2-cognitioSecundiGeneris. -/
+  cognitioSecundiGeneris : Thing → Prop
+
+  /-- `cognitioTertiiGeneris x` : "x is knowledge of the third kind —
+      intuitive knowledge (scientia intuitiva)" — 2p40 scholium II's
+      own naming (*"Præter hæc duo cognitionis genera datur, ut in
+      sequentibus ostendam, aliud tertium quod scientiam intuitivam
+      vocabimus"*; Elwes: "there is, as I will hereafter show, a third
+      kind of knowledge, which we will call intuition"). The scholium's
+      route clause (*"ab adæquata idea essentiæ formalis quorundam Dei
+      attributorum ad adæquatam cognitionem essentiæ rerum"*) names
+      machinery this layer lacks twice over: essences are not Things
+      (the GAP-30 machinery note) and the adequate-idea-of-attributes
+      route is the idea/ideatum adequacy territory (GAP-34's family) —
+      so the predicate carries the scholium's naming only; the route
+      clause is quoted, not encoded. Vocabulary, no constraint.
+      Registry row ont2-cognitioTertiiGeneris. -/
+  cognitioTertiiGeneris : Thing → Prop
+
 open Pars2World
 
 variable {Thing : Type u} [Pars2World Thing]

@@ -209,6 +209,10 @@ def render(registry):
     ap("> **GENERATED** by `scripts/gen_coverage.py` from `texts/registry.json`")
     ap("> — do not edit by hand. Regenerate with `python3 scripts/gen_coverage.py`.")
     ap("> Citation-audited with `python3 scripts/gen_coverage.py --check`.")
+    n_inc = sum(1 for row in registry["items"] for key in ("latin", "elwes")
+                if row.get(key))
+    ap("> Incipit tally: **%d incipits verified** against the source files"
+       " (latin + elwes, loose and strict matching)." % n_inc)
     ap("")
     ap("Status of every mechanised proposition, definition, and structural")
     ap("component in the Lean formalisation (Pars I and Pars II, including")

@@ -2298,6 +2298,78 @@ the 1p19n pattern).
 
 ---
 
+## GAP-43 — the common-notions arc (2p38–2p41): adequacy-bridge and kinds-classification pricings
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_238_commonNotionsAdequate`, `prop_239_commonHumanBodyAdequate`,
+`prop_240_adequateFollowers`, `prop_241_kindsFalsityVerity`; registry
+rows 2p38–2p41 (+ corollary/scholium rows 2p38c / 2p39c / 2p40n1 /
+2p40n2); the three-kinds vocabulary rows (ont2-cognitioPrimiGeneris /
+ont2-cognitioSecundiGeneris / ont2-cognitioTertiiGeneris, anchored to
+the 2p40 scholium II as the definitional source — the NaturaNaturans
+precedent). Composition rides the D10 hub; new Pars II vocabulary
+`communeOmnibusPartiToti`, `communeHumanoExterno`, `sequiturExIdea`,
+`cognitioPrimiGeneris`, `cognitioSecundiGeneris`, `cognitioTertiiGeneris`
+(rows ont2-communeOmnibusPartiToti / ont2-communeHumanoExterno /
+ont2-sequiturExIdea and the three kinds).
+
+**Issue**: the common-notions arc's demonstratios leap where the
+committed register has no machinery:
+
+- **2p38** — the demonstratio's route is 2p7c (*"ejus idea … erit
+  necessario in Deo adæquata"*) + 2p11c: 2p7c's adequacy machinery is
+  GAP-34's territory (2p7's corollary is a downstream row, not
+  mechanised) and the adequate-perception half rides GAP-40's
+  `hmindpercipit` territory. Priced: §5 `hcommAdequata` — for a common
+  property (`communeOmnibusPartiToti`) with a pertaining idea in a
+  human mind, the mind perceives it and the idea is adequate. The
+  NEGATIVE half (*"nec A alio modo potest concipi"*) is unstatable (no
+  inadequate-conception predicate; `percipitur` is positive — the
+  2p8-scope precedent). The corollary's common-notion EXISTENCE half
+  rides Lemma 2 of the physical interlude (GAP-41's family) — row
+  2p38c deferred.
+- **2p39** — the same 2p7c adequacy leap plus 2p16's
+  property-involving step (*"idea hujus affectionis proprietatem A
+  involvet"*), both downstream rows; *"in mente adæquata"* read via
+  `pertinetEssentiae` (the 2p11 constitution encoding; the 2p22
+  percipitur alternative disclosed at GAP-40's named reading
+  territory). Priced: §5 `hcommHumAdequata`. The corollary's aptitude
+  comparison is reality-measure territory (the 2p13n precedent, row
+  1p9 / D5's family) — row 2p39c deferred.
+- **2p40** — the demonstratio is *"Patet"* (compressed): the
+  adequacy-preservation across the idea-follow-relation
+  (`sequiturExIdea`, new vocabulary, unconstrained — no axiom forces a
+  follow-relation on ideas to preserve anything) is exactly the
+  idea/ideatum machinery GAP-34's family prices. Priced: §5
+  `hadequatSequuntur`. The demonstratio's divine-intellect clause's
+  quatenus-constituting half is the unstatable quatenus attribution
+  (GAP-18(b)); the unconditioned caused half is the P29 machinery (the
+  2p20 precedent). Scholia I/II quoted (rows 2p40n1 / 2p40n2);
+  scholium II's definitional content IS the three-kinds vocabulary.
+- **2p41** — the kinds-classification packaging: first-kind knowledge
+  is an idea that is NOT adequate, second/third kinds are adequate
+  ideas (the demonstratio's own definitional move from the scholium's
+  source-definitions to adequacy statuses). Priced: §5 `hkindsPrimi` /
+  `hkindsSecTert` (kept separate per the `hpersist` precedent);
+  *"unica falsitatis causa"* / *"necessario vera"* NOT faked — no
+  falsity/verity predicate at this layer (2p34/2p35 ride A6, GAP-34's
+  territory).
+
+**Resolution path**: the idea/ideatum + adequacy machinery (GAP-34)
+closes the 2p38/2p39 adequacy bridges and the 2p41 classification;
+2p16's mechanisation closes the 2p39 property-involving half; GAP-18(b)
+closes the quatenus half of 2p40's demonstratio; a constrained
+follow-relation on ideas would relocate 2p40's bridge into named
+machinery. Each is a relocation, not an elimination.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-43). Registry rows 2p38–2p41
+(partial, GAP-43; 2p38/2p39 additionally GAP-34 + GAP-40; 2p40
+additionally GAP-38's `hideaform` route + GAP-21's `hbridge` route;
+2p41 additionally GAP-34); rows 2p38c / 2p39c / 2p40n1 / 2p40n2
+deferred (quoted, the 1p19n pattern).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

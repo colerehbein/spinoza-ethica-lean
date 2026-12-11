@@ -124,7 +124,11 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | Classical.choice |
 | `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | Classical.choice |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
+| `Ethica.Pars2.prop_238_commonNotionsAdequate` | Classical.choice |
+| `Ethica.Pars2.prop_239_commonHumanBodyAdequate` | Classical.choice |
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | Classical.choice |
+| `Ethica.Pars2.prop_240_adequateFollowers` | Classical.choice |
+| `Ethica.Pars2.prop_241_kindsFalsityVerity` | (none) |
 | `Ethica.Pars2.prop_24_divineIdeaUnique` | Classical.choice |
 | `Ethica.Pars2.prop_25_formalBeingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_26_modesCausedByGod` | Classical.choice |

@@ -1,8 +1,9 @@
 /-
-  Spinoza, *Ethica* Pars II — Propositiones I–VII (P2p1–P2p7).
+  Spinoza, *Ethica* Pars II — Propositiones (P2p1–P2p13, P2p19–P2p23,
+  P2p38–P2p41).
 
-  The first seven propositions of Pars II, encoded over the composition
-  hub (`Ethica/Pars2/Composition.lean`, DECISIONS D10): every theorem
+  The Pars II propositions encoded over the composition hub
+  (`Ethica/Pars2/Composition.lean`, DECISIONS D10): every theorem
   takes `[Pars2CausalWorld Thing]` and consumes Pars II vocabulary
   (`Cogitatio`, `Extensio`, `Idea`, `ideaOf`) and — where the
   *demonstratio* cites Pars I machinery — Pars I theorems through the
@@ -40,6 +41,15 @@
     ("quatenus sub illo attributo / non sub alio") needs
     attribute-indexed causation (GAP-18(b) family + GAP-16) and is
     disclosed, not faked.
+  - 2p38–2p41: the common-notions arc and the three kinds of knowledge
+    from the 2p40 scholium II (vocabulary rows ont2-cognitioPrimiGeneris
+    / ont2-cognitioSecundiGeneris / ont2-cognitioTertiiGeneris, the
+    NaturaNaturans precedent — the scholium is the definitional source);
+    the §5 pricings are GAP-43 (docs/gaps.md): the 2p7c-adequacy bridges
+    (2p38/2p39), the adequacy-preservation across the idea-follow
+    relation `sequiturExIdea` (2p40), and the kinds-classification
+    (2p41) — the falsity/verity readings of 2p41 are disclosed, not
+    faked (no falsity or verity predicate; GAP-34's territory).
 -/
 import Ethica.Pars2.Composition
 import Ethica.Pars1.Propositions2
@@ -1808,5 +1818,297 @@ theorem prop_223_mindKnowsItselfThroughAffectionIdeas
       fun _ => (hselfpercipit c m hm hconst).mp hpercM⟩⟩
 
 end prop_223
+
+/-! ### Propositio II.38 — the common notions -/
+
+section prop_238
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.38** — those things which are common to all, and which
+    are equally in a part and in the whole, cannot be conceived except
+    adequately (registry row 2p38).
+
+    LA: *Illa quæ omnibus communia quæque æque in parte ac in toto
+    sunt, non possunt concipi nisi adæquate.*
+    EN (Elwes): "Those things, which are common to all, and which are
+    equally in a part and in the whole, cannot be conceived except
+    adequately."
+
+    Demonstratio (quoted, opening and close): *Sit A aliquid quod
+    omnibus corporibus commune quodque æque in parte cujuscunque
+    corporis ac in toto est. Dico A non posse concipi nisi adæquate.
+    Nam ejus idea (per corollarium propositionis 7 hujus) erit
+    necessario in Deo adæquata … mens igitur (per corollarium
+    propositionis 11 hujus) A necessario adæquate percipit … nec A
+    alio modo potest concipi.*
+
+    Mechanisation: for a common property `A` (`communeOmnibusPartiToti`,
+    the new 2p38 vocabulary) and a human mind `m` with an idea of `A`
+    pertaining to its essence, the mind PERCEIVES `A` (`percipitur A`,
+    the felt-perception flattening, the 2p19 precedent) and A's idea is
+    ADEQUATE (`IdeaAdequata`) — the positive content of "cannot be
+    conceived except adequately" — packaged with the in-God halves (P15
+    for `A` and for the adequate idea).
+
+    §5 hypothesis `hcommAdequata` (GAP-43, pricing GAP-34 + GAP-40):
+    the demonstratio's own route is 2p7c (*"ejus idea … erit necessario
+    in Deo adæquata"*) + 2p11c — 2p7c's adequacy machinery is GAP-34's
+    territory (2p7's corollary is a downstream row, not mechanised) and
+    the adequate-perception half rides GAP-40's `hmindpercipit`
+    territory; the bridge travels as one §5 hypothesis of the needed
+    shape, with the pertaining idea supplied at the call site (the 2p12
+    `hconst` pattern).
+
+    Pricing options considered for the bridge (recorded per the
+    pricing discipline):
+    (a) *Derive from 2p7's bridges + the P15 coverage* — the
+        demonstratio's own route; rejected: 2p7c's adequacy half is
+        exactly what the register lacks (the idea/ideatum agreement,
+        GAP-34), so the "derivation" would be a priced bridge in
+        hypothesis clothing (the 2p12 option-(a) precedent).
+    (b) *The adequacy bridge as one §5 hypothesis of the needed
+        shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test: the adequacy of a common property's idea
+        is per-property content, not structural causal machinery.
+
+    NOT carried (disclosed): the negative half (*"nec A alio modo
+    potest concipi"* — A cannot be conceived INADEQUATELY) is
+    unstatable (no inadequate-conception predicate; `percipitur` is
+    positive — the 2p8-scope precedent); the corollary's common-notion
+    EXISTENCE half (*"dari quasdam ideas sive notiones omnibus
+    hominibus communes"*) rides Lemma 2 of the physical interlude, not
+    mechanised (GAP-41's family) — quoted, row 2p38c deferred. -/
+theorem prop_238_commonNotionsAdequate
+    (hexists : ∃ g : Thing, IsGod g)
+    (hcommAdequata : ∀ A m : Thing, communeOmnibusPartiToti A →
+      Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) →
+      percipitur A ∧ ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i)
+    (A m : Thing) (hcomm : communeOmnibusPartiToti A) (_hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) :
+    percipitur A ∧ InGod hexists A ∧
+    ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i ∧ InGod hexists i := by
+  obtain ⟨hpA, i, hIdea, hof, hAd⟩ := hcommAdequata A m hcomm _hm hconst
+  exact ⟨hpA, prop_15_omneInDeo hexists A,
+    ⟨i, hIdea, hof, hAd, prop_15_omneInDeo hexists i⟩⟩
+
+end prop_238
+
+/-! ### Propositio II.39 — the common and proper to the human body -/
+
+section prop_239
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.39** — that which is common to and a property of the
+    human body and such other bodies as are wont to affect the human
+    body, and which is present equally in each part of either or in
+    the whole, will be represented by an adequate idea in the mind
+    (registry row 2p39).
+
+    LA: *Id quod corpori humano et quibusdam corporibus externis a
+    quibus corpus humanum affici solet, commune est et proprium
+    quodque in cujuscunque horum parte æque ac in toto est, ejus etiam
+    idea erit in mente adæquata.*
+    EN (Elwes): "That, which is common to and a property of the human
+    body and such other bodies as are wont to affect the human body,
+    and which is present equally in each part of either, or in the
+    whole, will be represented by an adequate idea in the mind."
+
+    Demonstratio (quoted, close): *… idea hujus affectionis
+    proprietatem A involvet (per propositionem 16 hujus) atque adeo …
+    idea hujus affectionis quatenus proprietatem A involvit, erit in
+    Deo adæquata quatenus idea corporis humani affectus est hoc est
+    (per propositionem 13 hujus) quatenus mentis humanæ naturam
+    constituit adeoque (per corollarium propositionis 11 hujus) hæc
+    idea est etiam in mente humana adæquata.*
+
+    Mechanisation: for a human mind `m` with object body `c` (the 2p13
+    `hconst` pattern), an external body `e` afflicting `c`
+    (`afficiturExterno`, the post. 3 vocabulary), and a common property
+    `A` (`communeHumanoExterno`), there is an idea of `A` that is
+    ADEQUATE and pertains to the mind's essence — the *"in mente
+    adæquata"* half read via `pertinetEssentiae` (the 2p11 constitution
+    encoding; the 2p22 percipitur alternative disclosed at GAP-40's
+    named reading territory), packaged with the in-God halves (P15 for
+    `A` and for the idea).
+
+    §5 hypothesis `hcommHumAdequata` (GAP-43, pricing GAP-34): the
+    demonstratio's own route is 2p7c's adequacy + 2p16's
+    property-involving (*"idea hujus affectionis proprietatem A
+    involvet"*) — both downstream rows, not mechanised; the bridge
+    travels as one §5 hypothesis of the needed shape.
+
+    Pricing options considered for the bridge (recorded per the
+    pricing discipline):
+    (a) *Derive from 2p7's bridges + 2p13's constitution* — the
+        demonstratio's own route; rejected: it needs 2p7c's adequacy
+        and 2p16's involvement (GAP-34's territory — a priced bridge
+        in hypothesis clothing, the 2p12 option-(a) precedent).
+    (b) *The adequacy bridge as one §5 hypothesis of the needed
+        shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test (per-property content, not structural).
+
+    NOT carried (disclosed): the corollary's aptitude comparison
+    (*"mens eo aptior est ad plura adæquate percipiendum quo ejus
+    corpus plura habet cum aliis corporibus communia"*) is
+    reality-measure territory (the 2p13n precedent, row 1p9 / D5's
+    family) — row 2p39c deferred. -/
+theorem prop_239_commonHumanBodyAdequate
+    (hexists : ∃ g : Thing, IsGod g)
+    (hcommHumAdequata : ∀ A c e m : Thing, communeHumanoExterno A →
+      Corpus c → afficiturExterno c e → Mens m →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i ∧
+        pertinetEssentiae i m)
+    (A c e m : Thing) (hcomm : communeHumanoExterno A)
+    (_hcorpus : Corpus c) (haff : afficiturExterno c e) (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) :
+    ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i ∧
+      pertinetEssentiae i m ∧ InGod hexists A ∧ InGod hexists i := by
+  obtain ⟨i, hIdea, hof, hAd, hper⟩ :=
+    hcommHumAdequata A c e m hcomm _hcorpus haff hm hconst
+  exact ⟨i, hIdea, hof, hAd, hper,
+    prop_15_omneInDeo hexists A, prop_15_omneInDeo hexists i⟩
+
+end prop_239
+
+/-! ### Propositio II.40 — the adequate followers -/
+
+section prop_240
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.40** — whatsoever ideas in the mind follow from ideas
+    which are therein adequate, are also themselves adequate (registry
+    row 2p40).
+
+    LA: *Quæcunque ideæ in mente sequuntur ex ideis quæ in ipsa sunt
+    adæquatæ, sunt etiam adæquatæ.*
+    EN (Elwes): "Whatsoever ideas in the mind follow from ideas which
+    are therein adequate, are also themselves adequate."
+
+    Demonstratio (quoted): *Patet. Nam cum dicimus in mente humana
+    ideam sequi ex ideis quæ in ipsa sunt adæquatæ, nihil aliud dicimus
+    (per corollarium propositionis 11 hujus) quam quod in ipso divino
+    intellectu detur idea cujus Deus est causa, non quatenus infinitus
+    est nec quatenus plurimarum rerum singularium ideis affectus est
+    sed quatenus tantum humanæ mentis essentiam constituit.*
+
+    Mechanisation: an adequate idea `k` pertaining to the mind's
+    essence (the *"in ipsa"* reading via `pertinetEssentiae`, the 2p11
+    constitution encoding — the 2p22 percipitur alternative disclosed)
+    has a follower `j` (`sequiturExIdea`, the new 2p40 vocabulary) which
+    is ITSELF adequate, packaged with the derived halves: `j` in God
+    (P15), the idea OF `j` in God (2p3's machinery through the hub),
+    and `j` caused by God (the P29 route — the demonstratio's *"idea
+    cujus Deus est causa"* clause; its quatenus-constituting half is
+    the unstatable quatenus attribution, GAP-18(b)).
+
+    §5 hypothesis `hadequatSequuntur` (GAP-43, pricing GAP-34): the
+    demonstratio is *"Patet"* — compressed; the adequacy-preservation
+    across the follow-relation is exactly the idea/ideatum machinery
+    GAP-34's family prices (nothing in the register forces a
+    follow-relation on ideas to preserve adequacy — the relation is
+    unconstrained vocabulary by design).
+
+    Pricing options considered for the bridge (recorded per the
+    pricing discipline):
+    (a) *Derive from the idea-ideæ machinery (2p20's) + the adequacy
+        definition* — rejected: the follow-relation is unconstrained;
+        any "derivation" would re-read the adequacy agreement into it —
+        a priced bridge in hypothesis clothing (the 2p12 option-(a)
+        precedent).
+    (b) *The adequacy-preservation bridge as one §5 hypothesis of the
+        needed shape* — CHOSEN.
+    (c) *Section III axiom on `CausalAxioms`* — rejected on the
+        A27-precedent test (per-relation content, not structural).
+
+    NOT carried (disclosed): the demonstratio's negative quatenus
+    exclusions (*"non quatenus infinitus est nec quatenus … ideis
+    affectus est"*) are the GAP-18(b) territory. Scholium I (row
+    2p40n1) and scholium II (row 2p40n2) — the latter's definitional
+    content IS the three-kinds vocabulary (rows
+    ont2-cognitioPrimiGeneris / ont2-cognitioSecundiGeneris /
+    ont2-cognitioTertiiGeneris, the NaturaNaturans precedent); the
+    scholia themselves are quoted, not formalised. -/
+theorem prop_240_adequateFollowers
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
+      Cause (god hexists) x)
+    (hadequatSequuntur : ∀ m k j : Thing, Mens m → Idea k →
+      IdeaAdequata k → pertinetEssentiae k m → Idea j →
+      sequiturExIdea j k → IdeaAdequata j)
+    (m k j : Thing) (hm : Mens m) (hIdeaK : Idea k) (hAdK : IdeaAdequata k)
+    (hperK : pertinetEssentiae k m) (hIdeaJ : Idea j)
+    (hseq : sequiturExIdea j k) :
+    IdeaAdequata j ∧ InGod hexists j ∧
+    ∃ i : Thing, Idea i ∧ ideaOf i j ∧ InGod hexists i ∧
+      Cause (god hexists) j := by
+  have hAdJ : IdeaAdequata j :=
+    hadequatSequuntur m k j hm hIdeaK hAdK hperK hIdeaJ hseq
+  obtain ⟨i, hIdea, hof, hInG⟩ := prop_23_ideasOfFollowers hexists hideaform j
+  exact ⟨hAdJ, prop_15_omneInDeo hexists j,
+    ⟨i, hIdea, hof, hInG,
+      (prop_29_allDeterminedByDivineNature hexists hbridge j).2⟩⟩
+
+end prop_240
+
+/-! ### Propositio II.41 — the kinds, falsity and verity -/
+
+section prop_241
+variable {Thing : Type u} [Pars2CausalWorld Thing]
+
+/-- **Prop. II.41** — knowledge of the first kind is the only source of
+    falsity; knowledge of the second and third kinds is necessarily
+    true (registry row 2p41).
+
+    LA: *Cognitio primi generis unica est falsitatis causa, secundi
+    autem et tertii est necessario vera.*
+    EN (Elwes): "Knowledge of the first kind is the only source of
+    falsity, knowledge of the second and third kinds is necessarily
+    true."
+
+    Demonstratio (quoted): *Ad primi generis cognitionem illas omnes
+    ideas diximus in præcedenti scholio pertinere quæ sunt inadæquatæ
+    et confusæ atque adeo (per propositionem 35 hujus) hæc cognitio
+    unica est falsitatis causa. Deinde ad cognitionem secundi et tertii
+    illas pertinere diximus quæ sunt adæquatæ adeoque (per propositionem
+    34 hujus) est necessario vera.*
+
+    Mechanisation (the CLASSIFICATION packaging — labelled near-trivial
+    packaging per rule 8 of docs/TRANSPARENCY.md): first-kind knowledge
+    is an idea that is NOT adequate; knowledge of the second and third
+    kinds is an adequate idea. The theorem packages the two
+    classification bridges at the universal level.
+
+    §5 hypotheses `hkindsPrimi` / `hkindsSecTert` (GAP-43, pricing
+    GAP-34): the demonstratio's own definitional move — from the
+    2p40-scholium-II source-definitions of the kinds to their adequacy
+    statuses — needs the idea/ideatum machinery (2p35's falsity = the
+    inadequate idea; 2p34's truth = agreement with the ideatum, A6's
+    territory); the two bridges travel as separate hypotheses per the
+    `hpersist`/`hpersistMed` precedent.
+
+    NOT faked (disclosed): *"unica falsitatis causa"* and *"necessario
+    vera"* are NOT encoded — no falsity or verity predicate exists at
+    this layer (2p34/2p35 are downstream rows riding A6, GAP-34); the
+    classification of the kinds is what the demonstratio's own move
+    licenses, and the falsity/verity readings are the resolution-path
+    alternative. -/
+theorem prop_241_kindsFalsityVerity
+    (hkindsPrimi : ∀ x : Thing, cognitioPrimiGeneris x →
+      Idea x ∧ ¬ IdeaAdequata x)
+    (hkindsSecTert : ∀ x : Thing, (cognitioSecundiGeneris x ∨
+      cognitioTertiiGeneris x) → Idea x ∧ IdeaAdequata x)
+    (x : Thing) :
+    (cognitioPrimiGeneris x → Idea x ∧ ¬ IdeaAdequata x) ∧
+    ((cognitioSecundiGeneris x ∨ cognitioTertiiGeneris x) →
+      Idea x ∧ IdeaAdequata x) :=
+  ⟨hkindsPrimi x, hkindsSecTert x⟩
+
+end prop_241
 
 end Ethica.Pars2
