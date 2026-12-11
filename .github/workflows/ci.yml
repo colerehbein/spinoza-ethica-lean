@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Build
+        run: lake build
+      - name: Gap policy — no silent sorry
+        run: |
+          violations=$(grep -rn '\bsorry\b' Ethica/ | grep -v 'GAP-' || true)
+          if [ -n "$violations" ]; then echo "$violations"; exit 1; fi
+      # HARDEN after Tasks 4-5 land
+      - name: Axiom audit
+        run: scripts/axiom_audit.sh --check
+        continue-on-error: true
+      # HARDEN after Tasks 4-5 land
+      - name: Citation audit
+        run: python3 scripts/gen_coverage.py --check
+        continue-on-error: true
