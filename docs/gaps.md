@@ -2659,6 +2659,112 @@ unconstrained, so the seven-element witness world `Pw` extends to a
 
 ---
 
+## GAP-46 — the conatus doctrine (P3p4–P3p13): destruction, essence, time, imagination
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_34_nullaResNisiExterne`, `prop_35_contrariaNonInEodemSubjecto`,
+`prop_36_unaquaequeResConatur`, `prop_37_conatusEstEssentia`,
+`prop_38_conatusTempusIndefinitum`, `prop_39_mensConaturIndefinite`,
+`prop_310_ideaSecludensCorpus`, `prop_311_potentiaIdea`,
+`prop_312_mensImaginariConatur`, `prop_313_mensRecordariConatur`;
+registry rows 3p4–3p13 (partial), `ont3-destruit` / `ont3-causaExterna` /
+`ont3-inEodemSubjecto` / `ont3-conatus` / `ont3-estActualisEssentia` /
+`ont3-tempusFinitumInvolvit` / `ont3-tempusIndefinitumInvolvit` /
+`ont3-conscius` / `ont3-secluditExistentiam` /
+`ont3-conatusAdImaginandum` / `ont3-conatusAdRecordandum` (proved —
+vocabulary), and the quoted rows 3p1c / 3p2n / 3p3n / 3p9n / 3p11n /
+3p13c / 3p13n (deferred — scholia and corollaries, the 1p19n precedent).
+Eleven new `Pars3World` fields, every one vocabulary-not-axiom (the D18
+pattern carries over unchanged); no Section III entry is added and
+`docs/auxiliary_axioms.md` is unchanged.
+
+**Issue**: P3p4–P3p13 is where Part III stops describing affects and
+starts deriving them from a *striving*. The register has no striving,
+no destruction, no time and no imagination relation, and the
+demonstrationes move between those notions and the causal layer by
+steps that are not derivable. The pricings, theorem by theorem:
+
+- **3p4 (the destruction/externality link)** — the proposition is
+  *"per se patet"* and its content IS the link between two new
+  relations. Priced: `hessentia` (`¬ destruit x x`, the definition's
+  *essentiam affirmat sed non negat*) and `hinternus` (a destroyer is an
+  external cause or the thing itself). The conclusion
+  (`¬ ∃ e, destruit e x ∧ ¬ causaExterna e x`) composes them. Refused:
+  one `destruiturExterne` field (true by abbreviation), a
+  one-hypothesis restatement, a Section III axiom.
+- **3p5 (contrariety)** — `hinterior` (same-subject destroyers are not
+  external causes), `hsubjectoSymm` (same-subject is symmetric — new
+  vocabulary, no orientation given), plus P3p4's *conclusion consumed*
+  as `hexterne` (*"per propositionem præcedentem"*). `inEodemSubjecto`
+  is new vocabulary, not Pars II's `inEodemIndividuo`.
+- **3p6 (THE HINGE)** — one bridge: *if a thing can be destroyed only
+  from outside, then it has a conatus*. **This is the price the whole
+  Part III rests on.** The step from "nothing internal destroys it" to
+  "*it endeavours*" is not a consequence of the causal layer; `conatus`
+  is an added primitive and P3p6 is the causal layer read through it.
+  Said at the signature, in the doc comment, and here — not hidden in a
+  proof. *"Quantum in se est"* is not encoded (no degree-of-power
+  quantifier: the conatus is ungraded).
+- **3p7 (conatus = actual essence)** — *"nihil est præter"* stated as a
+  biconditional from two separately-priced directions (the 2p7 pattern):
+  nothing more than the essence, nothing less. 1p36/1p29 are not
+  consumed (their register form is Pars I's causal layer, which this
+  class chain does not extend).
+- **3p8 (indefinite time)** — the *"nullum … sed"* is the statement's
+  own equation, so `tempusIndefinitumInvolvit := ¬ tempusFinitumInvolvit`
+  is a definition (free). Priced: `hfinitumDestruit` (finite time ⇒
+  destruction with **no** external cause, the text's *"ex sola ipsa
+  potentia qua res existit … deberet destrui"*) plus P3p4 consumed for
+  the *"atqui hoc … est absurdum"*. Time itself is unmodelled, and P3p8
+  is deliberately **not** stated over `duratioIndefinita` (D5): that is a
+  predicate of a thing's duration, and equating it with the conatus's
+  time would assert that modes endure indefinitely — which the text
+  denies.
+- **3p9 (the mind's conatus)** — `hconatus` (P3p3+P3p7's route),
+  `hindefinitum` (P3p8 consumed), `hconscius` (2p23's self-consciousness;
+  no consciousness vocabulary exists below). The *"tam … quam"* scope is
+  **not** in the conclusion: it lives in `hconatus`. Priced, not derived.
+- **3p10 (exclusion)** — `hsecludens` (an excluding idea stands to the
+  body as a destroyer — 2p9c/2p5, neither mechanised), `hexterne` (P3p4),
+  `hinternum` (an idea of the mind is not an external cause of its body).
+  The *"sed eidem est contraria"* half is **not** encoded: no
+  idea-contrariety relation exists (its text is P3p11's scholium, row
+  3p11n).
+- **3p11 (the power parallel)** — **near-trivial packaging, labelled**:
+  the demonstratio is a bare citation (2p7 / 2p14), so the theorem
+  packages one iff-bridge (`hparallelismus`, the power-level reading of
+  2p7's order-identity) and extracts the statement's two directions.
+  2p7's own mechanisation lives on the `CausalWorld` layer, which this
+  class chain does not extend — a relocation, not an elimination.
+- **3p12/3p13 (the directed endeavours)** — `hconatus` (3p6/3p9
+  consumed) plus `hdirectio`, which compresses 2p17 + POSTULATUM 1 +
+  3p11 into one premise because none of its links is in the register.
+  *"Quantum potest"* is ungraded; P3p13's *"donec"* is a temporal
+  structure the register does not have.
+
+**Not priced, disclosed as unencoded**: the *quantum in se est* /
+*quantum potest* measures (no degree-of-power operator); every temporal
+notion (finite/indefinite time, *donec*, "will exist forever"); the good-
+judgement inversion of P3p9's scholium (no evaluation predicate); the
+identity of mind and body in P3p2's scholium (blocked, kernel-witnessed
+at 2p7n); idea-contrariety (P3p10/P3p11n); *aversio* (3p13c).
+
+**Resolution path**: GAP-40 (ideas-as-parts / mind-body identity) closes
+`hconscius` and P3p10's defining route; GAP-34 closes imagination and
+idea-contrariety; GAP-41's physical machinery (with POSTULATUM 1) closes
+3p12/3p13's antecedents; a temporal layer (GAP-25's family) would close
+3p8's counterfactual and 3p13's *donec*. Each is a relocation, not an
+elimination. Satisfiability: the eleven new fields are unconstrained
+`→ Prop`s, so the witness world `Pw` extends to a `Pars3World`
+(`Ethica/Pars3/Models/Witness.lean`, now twenty-one fields, all `False`)
+— no model migration is owed.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-46). Registry rows 3p4–3p13
+(partial), `ont3-*` (proved — vocabulary), 3p1c / 3p2n / 3p3n / 3p9n /
+3p11n / 3p13c / 3p13n (deferred — quoted, not formalised).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

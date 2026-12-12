@@ -5048,7 +5048,7 @@
         "GAP-45"
       ],
       "pars": 3,
-      "notes": "`prop_31_mensAgitEtPatitur` (Pars3/Propositions.lean): `Agit m ∧ Patitur m` from the 2p40s partition (two existence hypotheses `hadeq`/`hinadeq` — 'aliæ adæquatæ sunt, aliæ mutilatæ et confusæ', row 2p40 with its scholia 2p40n1–2p40n2, GAP-43's family) plus TWO separate §5 bridges: `hagit` (adequate idea of the mind → the mind acts — the 2p11c route, GAP-40's arc) and `hpatitur` (inadequate idea → passion). The two directions are NOT fused (hpersist precedent: the text states the two *eatenus* clauses separately). NOT faked: the *quatenus … eatenus* scope restriction — `Agit`/`Patitur` are unary (D2's def), so the scope is carried by the bridges' shape; a scope-restricted encoding needs the ideas-as-parts machinery of GAP-40's family."
+      "notes": "`prop_31_mensAgitEtPatitur` (Pars3/Propositions.lean): `Agit m ∧ Patitur m` from the 2p40s partition (two existence hypotheses `hadeq`/`hinadeq` — 'aliæ adæquatæ sunt, aliæ mutilatæ et confusæ', row 2p40 with its scholia 2p40n1–2p40n2, GAP-43's family) plus TWO separate §5 bridges: `hagit` (adequate idea of the mind → the mind acts — the 2p11c route, GAP-40's arc) and `hpatitur` (inadequate idea → passion). The two directions are NOT fused (hpersist precedent: the text states the two *eatenus* clauses separately). NOT faked: the *quatenus … eatenus* scope restriction — `Agit`/`Patitur` are unary (D2's def), so the scope is carried by the bridges' shape; a scope-restricted encoding needs the ideas-as-parts machinery of GAP-40's family. Scope, stated exactly: the proposition's *quatenus … eatenus* claim is NOT in the conclusion — it lives entirely in the two §5 hypotheses `hagit`/`hpatitur` (each a one-way licence from an idea's adequacy to the mind's acting or passivity); the conclusion is only `Agit m ∧ Patitur m`. Priced, not derived — the scope is bought with GAP-45."
     },
     {
       "id": "3p2",
@@ -5090,6 +5090,502 @@
       ],
       "pars": 3,
       "notes": "`prop_33_actionesExIdeisAdequatis` (Pars3/Propositions.lean): the statement's two quantified halves, derived from FOUR §5 bridges — per direction an existence bridge (`horigo`/`hpendet`: an action (resp. passion) of the mind arises from some idea of the mind — the demonstratio's *quicquid ex mentis natura sequitur* step) and a *solis* exclusivity bridge (`hsolaAdequata`/`hsolaInadaequata`: nothing an action arises from is inadequate, resp. nothing a passion arises from is adequate). The conclusion's existential carries the adequacy conjunct BECAUSE it composes the two bridges, so the theorem is not a restatement of either. Kept separate per the hpersist precedent (the text's two *solis* clauses are two claims). NOT faked: the *proximus* qualifier ('cujus mens causa est proxima') — no proximate/distant distinction in the register; `oriturEx` carries dependence only. `Actio`/`Passio` are D3-EXPLICATIO defs (row 3d3)."
+    },
+    {
+      "id": "3p4",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_34_nullaResNisiExterne",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nulla res nisi a causa externa potest destrui"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Nothing can be destroyed, except by a cause external to itself"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_34_nullaResNisiExterne`: `¬ ∃ e, destruit e x ∧ ¬ causaExterna e x` from TWO §5 premises (GAP-46) — `hessentia` (`¬ destruit x x`: *'definitio … essentiam affirmat sed non negat'*) and `hinternus` (a destroyer is an external cause or the thing itself; no other internal candidate at this layer). The conclusion is the composition, not either premise. Refused options recorded at the theorem: a single `destruiturExterne` field (true by abbreviation), a one-hypothesis restatement, a Section III axiom (A27 test). NOT claimed: that things are never destroyed. P3p4's two vocabulary relations (`destruit`, `causaExterna`) are kept apart precisely because the proposition is their link."
+    },
+    {
+      "id": "3p5",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_35_contrariaNonInEodemSubjecto",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res eatenus contrariæ sunt naturæ hoc est eatenus in eodem subjecto esse nequeunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Things are naturally contrary, that is, cannot exist in the same object, in so far as one is capable of destroying the other"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_35_contrariaNonInEodemSubjecto`: `(destruit a b ∨ destruit b a) → ¬ inEodemSubjecto a b` from `hinterior` (what is in the same subject as `x` and destroys `x` is not an external cause of `x`), `hsubjectoSymm` (same-subject is symmetric — new vocabulary, no orientation given), and P3p4's conclusion CONSUMED as `hexterne` (the *'per propositionem præcedentem'*; the prop_249-consumes-2p48 pattern). `inEodemSubjecto` is new vocabulary distinct from Pars II's `inEodemIndividuo` (subjectum vs individuum, no stated relation). NOT encoded: the *eatenus … quatenus* biconditional surface grammar (one-way implication encoded); *naturaliter contraria* is not a predicate."
+    },
+    {
+      "id": "3p6",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_36_unaquaequeResConatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Unaquæque res quantum in se est, in suo esse perseverare conatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Everything, in so far as it is in itself, endeavours to persist in its own being"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_36_unaquaequeResConatur`: `∃ c, conatus c x` — THE HINGE OF PART III. One §5 bridge `hconatus` whose antecedent is P3p4's conclusion shape ('if a thing can be destroyed only from outside, then it has a conatus') plus P3p4's conclusion consumed as `hexterne`. The move from 'nothing internal destroys it' to 'it *endeavours*' is NOT derivable: `conatus` is new vocabulary and this bridge is exactly its price — P3p6 is the causal layer read through an added primitive, not a consequence of it. NOT encoded: *quantum in se est* (no degree-of-power quantifier: the conatus is ungraded); *in suo esse* (no being-relation — the primitive's name)."
+    },
+    {
+      "id": "3p7",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_37_conatusEstEssentia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Conatus quo unaquæque res in suo esse perseverare conatur, nihil est præter ipsius rei actualem essentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The endeavour, wherewith everything endeavours to persist in its own being, is nothing else but the actual essence of the thing in question"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_37_conatusEstEssentia`: `conatus c x ↔ estActualisEssentia c x` — *'nihil est præter'* as an IDENTITY, stated as a biconditional composed of two separately-priced directional bridges (the prop_27_parallelism pattern): `hconatusEssentia` (nothing more than the essence) and `hessentiaConatus` (nothing less). Conclusion not a restatement of either direction. NOT consumed: 1p36/1p29 (their register form lives on the Pars I causal layer, which this class chain does not extend; as in 2p7c the derivation holds without them). `estActualisEssentia` is new vocabulary, unrelated in the register to Pars II's `pertinetEssentiae`; *potentia sive conatus* is the text's own sive-identity, carried by the two names."
+    },
+    {
+      "id": "3p8",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_38_conatusTempusIndefinitum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Conatus quo unaquæque res in suo esse perseverare conatur, nullum tempus finitum sed indefinitum involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The endeavour, whereby a thing endeavours to persist in its own being, involves no finite time, but an indefinite time"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_38_conatusTempusIndefinitum`: `conatus c x → tempusIndefinitumInvolvit c`, where `tempusIndefinitumInvolvit c := ¬ tempusFinitumInvolvit c` BY DEFINITION — the *'nullum … sed'* pairing is the statement's own equation (the sive/Volitio pattern), free, not priced. Priced (GAP-46): `hfinitumDestruit` (finite time ⇒ destruction with no external cause — *'ex sola ipsa potentia qua res existit … deberet destrui'*) plus P3p4's conclusion consumed for the *'atqui hoc (per propositionem 4) est absurdum'*. NOT encoded: time itself (no ordering/interval/infinity operator; `tempusFinitumInvolvit` is vocabulary); the counterfactual *'existere perget semper'*; and deliberately NOT stated over Pars II's `duratioIndefinita` — D5's predicate is about a thing's duration, P3p8 about its conatus, and equating them would assert things actually endure indefinitely, which the text denies for modes."
+    },
+    {
+      "id": "3p9",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_39_mensConaturIndefinite",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens tam quatenus claras et distinctas quam quatenus confusas habet ideas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The mind, both in so far as it has clear and distinct ideas, and also in so far as it has confused ideas, endeavours to persist in its being for an indefinite period"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40",
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_39_mensConaturIndefinite`: `∃ c, conatus c m ∧ tempusIndefinitumInvolvit c ∧ conscius m c` from `hconatus` (the mind's conatus — the P3p3+P3p7 route), `hindefinitum` (P3p8 consumed), `hconscius` (2p23's *'per ideas affectionum corporis necessario sui sit conscia'* — priced, GAP-40/34's family; no consciousness vocabulary exists below). Scope, stated exactly: the *tam … quam* ('both clear-and-distinct and confused') is NOT in the conclusion — it lives in `hconatus`, which asserts the conatus with no mode qualification. Priced, not derived (the 3p1 fold-in precedent). Textual note: the Latin is *tam … quam*, not *tum … tum*."
+    },
+    {
+      "id": "3p10",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_310_ideaSecludensCorpus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Idea quæ corporis nostri existentiam secludit in nostra mente dari nequit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "An idea, which excludes the existence of our body, cannot be postulated in our mind, but is contrary thereto"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-40",
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_310_ideaSecludensCorpus`: `∀ i, Idea i → pertinetEssentiae i m → ¬ secluditExistentiam i c` from `hsecludens` (an idea of the mind excluding the body's existence stands to the body as a destroyer — 2p9c/2p5's route, neither mechanised), `hexterne` (P3p4 consumed) and `hinternum` (an idea belonging to the mind is not an external cause of its body — the premise that lets the contradiction fire). NOT encoded: the *'sed eidem est contraria'* half — idea-contrariety; the register has no such relation (P3p11's scholium, row 3p11n, is its text; imagination territory of GAP-34/40). Which idea is 'ours' (2p13) is not derived: the body is a parameter."
+    },
+    {
+      "id": "3p11",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_311_potentiaIdea",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quicquid corporis nostri agendi potentiam auget vel minuit, juvat vel coercet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Whatsoever increases or diminishes, helps or hinders the power of activity in our body"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_311_potentiaIdea`: the statement's two directions (augere / minuere, the aid-and-coerce halves folded as at D3) from ONE §5 bridge `hparallelismus` — for the idea of a thing, body-side and mind-side power-change are equivalent (the power-level reading of 2p7's order-identity, an iff, strictly stronger than either direction). **Near-trivial packaging, labelled as such** (TRANSPARENCY rule 8): the demonstratio is a bare citation (*'patet ex propositione 7 partis II vel etiam 14'*), so this is a packaging of a bought parallel, not a derived theorem. NOT re-derived: `prop_27_parallelism` mechanises 2p7 on the CausalWorld layer which this class chain does not extend — the parallel is priced again here (a relocation, not an elimination). `augetPotentiam`/`minuitPotentiam` (D3's body-affection power-changes) are applied to idea-and-mind by a disclosed folding of the text's *'idem de idea et mente'* parallel."
+    },
+    {
+      "id": "3p12",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_312_mensImaginariConatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens quantum potest ea imaginari conatur quæ corporis agendi potentiam augent vel juvant"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The mind, as far as it can, endeavours to conceive those things, which increase or help the power of activity in the body"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-41",
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_312_mensImaginariConatur`: `∃ k, conatus k m ∧ ∀ x, augetPotentiam x c → conatusAdImaginandum k x` from `hconatus` (P3p6/P3p9 consumed — the demonstratio's own *'per propositionem 6 vel 9 hujus'*) and `hdirectio` (the priced bridge, carrying the 2p17 + POSTULATUM 1 + 3p11 chain, none of whose links is in the register). NOT encoded: *quantum potest* (ungraded, as at 3p6); POSTULATUM 1 (GAP-41's physical machinery); 2p17's imagination machinery (GAP-34/40). Brief-vs-text correction recorded: P3p12 is the *quantum potest* endeavour claim, not an 'imagination of absent things' proposition (that is P3p18's territory)."
+    },
+    {
+      "id": "3p13",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_313_mensRecordariConatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum mens ea imaginatur quæ corporis agendi potentiam minuunt vel coercent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "When the mind conceives things which diminish or hinder the body's power of activity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-34",
+        "GAP-41",
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`prop_313_mensRecordariConatur`: `∃ k, conatus k m ∧ ∀ x, minuitPotentiam x c → ∃ y, secluditExistentiam y x ∧ conatusAdRecordandum k y` from `hconatus` (P3p9 consumed) and `hdirectio` (the priced bridge carrying 2p17's *donec* step). NOT encoded: the *'donec'* temporal structure (no until operator — the P3p8 time family); `recordari` vs `imaginari` kept as two target relations with no stated interrelation. The corollary (3p13c) and scholium (3p13n) are quoted-not-formalised rows."
+    },
+    {
+      "id": "ont3-destruit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.destruit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nulla res nisi a causa externa potest destrui"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Nothing can be destroyed, except by a cause external to itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`destruit e x` — 'e destroys x' (P3p4). **Vocabulary, not an axiom.** Held apart from `causaExterna` because P3p4's content is the LINK between them; a single `destruiturExterne` field would make the proposition true by abbreviation. Consumed by `prop_34_nullaResNisiExterne`, `prop_35_contrariaNonInEodemSubjecto`, `prop_36_unaquaequeResConatur`, `prop_38_conatusTempusIndefinitum`, `prop_310_ideaSecludensCorpus`."
+    },
+    {
+      "id": "ont3-causaExterna",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaExterna",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nulla res nisi a causa externa potest destrui"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Nothing can be destroyed, except by a cause external to itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`causaExterna c x` — 'c is a cause external to x' (P3p4, and P3p5's contrast). **Vocabulary, not an axiom.** Distinct from Pars I's `Cause` (which lives on `CausalWorld`, not on the Pars2World→Pars3World chain) and read as 'not internal to x' — internality is not typed either, so the reading is the name (GAP-46)."
+    },
+    {
+      "id": "ont3-inEodemSubjecto",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.inEodemSubjecto",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res eatenus contrariæ sunt naturæ hoc est eatenus in eodem subjecto esse nequeunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Things are naturally contrary, that is, cannot exist in the same object"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`inEodemSubjecto a b` — 'a and b are in the same subject' (P3p5). **Vocabulary, not an axiom.** Kept apart from Pars II's `inEodemIndividuo` (A3'': same individual): *subjectum* is the bearer of inherence, *individuum* the body-individual, and nothing relates the two. Consumed by `prop_35_contrariaNonInEodemSubjecto` (with a symmetry premise)."
+    },
+    {
+      "id": "ont3-conatus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Unaquæque res quantum in se est, in suo esse perseverare conatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Everything, in so far as it is in itself, endeavours to persist in its own being"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatus c x` — 'c is the conatus (endeavour) of x' (P3p6–P3p13). **Vocabulary, not an axiom**; it is the added primitive whose tie to the causal layer is P3p6's whole price (GAP-46). A relation, not a one-place predicate, so P3p7's identity can be stated as a biconditional over `conatus`/`estActualisEssentia`. *Quantum in se est* is ungraded — no degree-of-power measure at this layer. Consumed by 3p6–3p13's theorems."
+    },
+    {
+      "id": "ont3-estActualisEssentia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.estActualisEssentia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "nihil est præter ipsius rei actualem essentiam"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is nothing else but the actual essence of the thing in question"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`estActualisEssentia c x` — 'c is the actual essence of x' (P3p7). **Vocabulary, not an axiom.** Distinct from Pars II's `pertinetEssentiae` (essence-belonging for ideas, 2d2): P3p7 is an identity claim, which belonging cannot express, and the register relates the two by nothing (GAP-46)."
+    },
+    {
+      "id": "ont3-tempusFinitumInvolvit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.tempusFinitumInvolvit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "nullum tempus finitum sed indefinitum involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "involves no finite time, but an indefinite time"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`tempusFinitumInvolvit c` — 'c involves a finite (limiting) time' (P3p8), held in the negative member because the text states the proposition that way. **Vocabulary, not an axiom.** Applies to the conatus, NOT to a thing's duration: `duratioIndefinita` (Pars II D5) is the duration predicate and P3p8 is deliberately not stated over it (equating them would assert modes endure indefinitely). Time itself is unmodelled."
+    },
+    {
+      "id": "ont3-tempusIndefinitumInvolvit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.tempusIndefinitumInvolvit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "nullum tempus finitum sed indefinitum involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "involves no finite time, but an indefinite time"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`tempusIndefinitumInvolvit c := ¬ tempusFinitumInvolvit c` — **by definition** (the text's own *'nullum … sed'* pairing, the sive/Volitio pattern). Free, not priced: what is priced is that the conatus is on the indefinite side, which `prop_38_conatusTempusIndefinitum` derives from P3p4."
+    },
+    {
+      "id": "ont3-conscius",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conscius",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "hujus sui conatus est conscia"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "of this endeavour it is conscious"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conscius m c` — 'm is conscious of c' (P3p9). **Vocabulary, not an axiom.** No consciousness vocabulary existed in Pars II (2p23's *sui conscia* was never a field), so the relation is introduced unconstrained; the 2p23 route (self-consciousness through body-affection ideas) is priced as `hconscius`, GAP-40/34's family."
+    },
+    {
+      "id": "ont3-secluditExistentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.secluditExistentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Idea quæ corporis nostri existentiam secludit in nostra mente dari nequit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "An idea, which excludes the existence of our body, cannot be postulated in our mind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`secluditExistentiam i c` — 'i excludes the existence of c' (P3p10, P3p13). **Vocabulary, not an axiom.** One relation for both occurrences (the `oriturEx` one-relation precedent). Consumed by `prop_310_ideaSecludensCorpus`, `prop_313_mensRecordariConatur`."
+    },
+    {
+      "id": "ont3-conatusAdImaginandum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdImaginandum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens quantum potest ea imaginari conatur quæ corporis agendi potentiam augent vel juvant"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The mind, as far as it can, endeavours to conceive those things"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdImaginandum k x` — 'endeavour k is directed at imagining x' (P3p12). **Vocabulary, not an axiom.** Carries the *quantum potest* hedge in its name (ungraded). `imaginatio` has no relation in the register (only the D4-affect `imaginatioDefixa`), so the target relation is what P3p12 needs. Consumed by `prop_312_mensImaginariConatur`."
+    },
+    {
+      "id": "ont3-conatusAdRecordandum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdRecordandum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "conatur quantum potest rerum recordari quæ horum existentiam secludunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "it endeavours, as far as possible, to remember things which exclude the existence of the first-named things"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdRecordandum k y` — 'endeavour k is directed at remembering y' (P3p13). **Vocabulary, not an axiom.** Kept a separate target from `conatusAdImaginandum` because the proposition contrasts imagining the harmful thing with remembering what excludes it; no interrelation is stated. Consumed by `prop_313_mensRecordariConatur`."
+    },
+    {
+      "id": "3p1c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc sequitur mentem eo pluribus passionibus esse obnoxiam quo plures ideas inadæquatas habet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence it follows that the mind is more or less liable to be acted upon, in proportion as it possesses inadequate ideas"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.1 — quoted, not formalised (the 1p19n precedent): no Lean declaration, row exists so the text's corollary is registered. Content: the mind's liability to passion is proportional to its stock of inadequate ideas, and its activity to its stock of adequate ideas. Not formalisable here because it is a *proportionality* claim ('eo pluribus … quo plures') and the register has no measure of a mind's idea-count or of its activity (the counting family of GAP-8a/GAP-18/GAP-26). Its two directions are the §5 bridges `hagit`/`hpatitur` of row 3p1, already priced there."
+    },
+    {
+      "id": "3p2n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc clarius intelliguntur ex iis quæ in scholio propositionis 7 partis II dicta sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This is made more clear by what was said in the"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.2 — quoted, not formalised (the 1p19n precedent): no Lean declaration, row exists so the scholium is registered. Content: (i) mind and body are one and the same thing conceived under thought and under extension (the 2p7n identity, itself quoted-not-formalised at row 2p7n and witnessed as NOT derivable — `pointwiseIdentityFails`); (ii) the famous *'quid corpus possit, nemo hucusque determinavit'* passage — nobody has yet determined what a body can do from the laws of nature alone, what its fabric is, how the mind moves it, and the sleepwalker/infants/brave-men examples; (iii) the conclusion that the mind's decrees are nothing but the appetites themselves, i.e. the 2p49 affirmation (row 2p49). All three are quoted, none mechanised: (i) blocks on GAP-34's individuation, (ii) is empirical/physiological (GAP-41's machinery), (iii) is 2p49's own priced arc."
+    },
+    {
+      "id": "3p3n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Videmus itaque passiones ad mentem non referri nisi quatenus aliquid habet quod negationem involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Thus we see, that passive states are not attributed to the mind, except in so far as it contains something involving negation"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.3 — quoted, not formalised (the 1p19n precedent). Content: passions are attributed to the mind only insofar as it contains something involving negation, or is regarded as a part of nature that cannot be conceived through itself without other parts; and Spinoza's programme note that he could show passions attach to singular things as to the mind, but treats only of the human mind. NOT mechanised: 'negation' has no register predicate and 'part of nature conceived through others' is the dependence reading (A4/`intelligibleThrough` territory, Pars I layer); the programme note is Spinoza's own scope limitation, quoted."
+    },
+    {
+      "id": "3p9n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hic conatus cum ad mentem solam refertur, voluntas appellatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This endeavour, when referred solely to the mind, is called will"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.9 — quoted, not formalised (the 1p19n precedent). Content: the conatus referred to the mind alone is *voluntas*; referred to mind and body together, *appetitus*; desire is appetite with consciousness thereof; and the inversion of the good ('we do not strive for a thing because we judge it good, but judge it good because we strive for it'). NOT mechanised: *voluntas*/*appetitus* are not register predicates (the will vocabulary is 2p48/2p49's, priced there; `Cupiditas`, row 3ad1, is the definition the scholium's last sentence foreshadows), and the good-judgement inversion needs an evaluation predicate the register lacks."
+    },
+    {
+      "id": "3p11n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Videmus itaque mentem magnas posse pati mutationes"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Thus we see, that the mind can undergo many changes"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.11 — quoted, not formalised (the 1p19n precedent). Two parts: (i) the affect-naming passage — pleasure/pain as the passive transitions to greater/less perfection, *titillatio*/*hilaritas*, *dolor*/*melancholia*, the three primary affects; (ii) the long explanation of how one idea is contrary to another (2p17's imagination, the body's present existence, the excluding idea) — the account P3p10's *'sed eidem est contraria'* half points to (see row 3p10's disclosure). NOT mechanised: (i) names affects the text defines after P3p59 (rows 3ad2/3ad3 encode the two definitions actually given) and (ii) is imagination-contrariety, GAP-34/40's machinery. Registered so the row exists (the part-1 lesson)."
+    },
+    {
+      "id": "3p13c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc sequitur quod mens ea imaginari aversatur quæ ipsius et corporis potentiam minuunt vel coercent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence it follows that the mind shrinks from conceiving those things"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.13 — quoted, not formalised. Content: the mind *aversatur* (shrinks from) imagining what diminishes its own and the body's power. Not formalised because it introduces *aversio* as an attitude toward imagining, and no attitude/aversion relation exists in the register; `conatusAdRecordandum` (row ont3-conatusAdRecordandum) covers the proposition's own directedness only. The word *aversio* is also an affect-definition name in the text's later list (affect def. IX), so encoding it here would pre-empt that row."
+    },
+    {
+      "id": "3p13n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ex his clare intelligimus quid amor quidque odium sit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "From what has been said we may clearly understand the nature of Love and Hate"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.13 — quoted, not formalised. Content: love is pleasure accompanied by the idea of an external cause, hate pain so accompanied; the lover necessarily endeavours to have and keep the beloved present, the hater to remove and destroy the hated. NOT mechanised here: *Amor*/*Odium* are affect definitions VI/VII of the text's later list (after P3p59) — encoding them at P3p13 would be the positional jump the Definitions.lean header now discloses as a deliberate vocabulary-first choice, and their definitions consume `Laetitia`/`Tristitia` (rows 3ad2/3ad3) plus an external-cause idea the register has no relation for."
     }
   ],
   "static": {

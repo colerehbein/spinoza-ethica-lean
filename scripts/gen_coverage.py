@@ -78,10 +78,11 @@ SECTION_BY_KIND = [
     ("proposition", {
         1: "Propositions (I–XXXVI)",
         2: "Pars II propositions (P2p1\u2013P2p49)",
-        3: "Pars III propositions (P3p1\u2013P3p3)"}),
+        3: "Pars III propositions (P3p1\u2013P3p13)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
-        2: "Pars II corollaries & scholia"}),
+        2: "Pars II corollaries & scholia",
+        3: "Pars III corollaries & scholia (quoted, not formalised)"}),
     ("vocabulary", {
         1: "Ontology extensions (P15–P36 arc)",
         2: "Pars II ontology extensions",

@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica* Pars III — satisfiability witness for `Pars3World`.
 
-  The finding (kernel-checked): the eleven Pars III vocabulary fields
+  The finding (kernel-checked): the twenty-one Pars III vocabulary fields
   are simultaneously satisfiable over the existing seven-element
   witness world `Pw` (`Ethica/Pars2/Models/PostulateWitness.lean`),
   which already carries the full committed register (every
@@ -30,7 +30,7 @@ namespace Ethica.Pars3.Models.Witness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars2.Models.PostulateWitness
 
 /-- `Pars3World` over the seven-element witness world: every Part III
-    field is unconstrained, so all eleven are `False`. -/
+    field is unconstrained, so all twenty-one are `False`. -/
 instance pars3WorldW : Pars3World Pw where
   toPars2World := pars2HubW.toPars2World
   CausaAdequata := fun _ _ => False
@@ -44,6 +44,16 @@ instance pars3WorldW : Pars3World Pw where
   determinat := fun _ _ => False
   oriturEx := fun _ _ => False
   essentiaDeterminataAdAgendum := fun _ _ => False
+  destruit := fun _ _ => False
+  causaExterna := fun _ _ => False
+  inEodemSubjecto := fun _ _ => False
+  conatus := fun _ _ => False
+  estActualisEssentia := fun _ _ => False
+  tempusFinitumInvolvit := fun _ => False
+  conscius := fun _ _ => False
+  secluditExistentiam := fun _ _ => False
+  conatusAdImaginandum := fun _ _ => False
+  conatusAdRecordandum := fun _ _ => False
 
 /-- Instance resolution: the witness world is a `Pars3World`, and hence
     (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/

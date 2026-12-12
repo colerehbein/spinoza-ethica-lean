@@ -36,6 +36,20 @@
   per-theorem bridge table: `docs/pars3-affect-note.md`; the decision
   is recorded as D18 in `docs/DECISIONS.md` and priced as GAP-45 in
   `docs/gaps.md`.
+
+  -- Positional disclosure (affect definitions I–IV) ------------------
+  The affect definitions I–IV encoded at the end of this file
+  (*Cupiditas*, *Lætitia*, *Tristitia*, *Admiratio*) stand in the
+  TEXT after P3p59, not at the part's opening: the Latin puts them
+  under *AFFECTUUM DEFINITIONES* only after the last proposition of
+  Part III, and their EXPLICATIONES cite P3p9's scholium, P3p11's
+  scholium and P3p52. They are encoded HERE, at the opening, for
+  vocabulary-first reasons — P3p1–P3p13 already use the affect
+  vocabulary, and a register that introduced the words after their
+  first consumers would have to forward-declare them. The jump is
+  disclosed, not hidden: no registry row claims the text places these
+  definitions before P3p1 (rows 3ad1–3ad4 carry the text's own
+  position in their notes).
 -/
 
 import Ethica.Pars2.Ontology
@@ -59,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all eleven fields to `False` — nothing here can make the
+    setting all twenty-one fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -68,12 +82,30 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       cujus effectus potest clare et distincte per eandem percipi"*;
       Elwes: "By an adequate cause, I mean a cause through which its
       effect can be clearly and distinctly perceived"). Held as a
-      primitive, not a def over a clarity predicate: the register has
-      no "clearly and distinctly perceived through" relation (Pars II's
+      primitive, not a def over a clarity predicate: no
+      clarity/distinctness predicate exists at this layer (Pars II's
       `percipitur` is unary and carries A4''s *sentimus*, not D1's
-      through-cause clarity), so D1's content is carried by the
-      relation's name and reading — disclosed at GAP-45. Vocabulary,
-      no constraint. Registry row ont3-CausaAdequata. -/
+      through-cause clarity).
+
+      The register does carry the *"per … intelligi"* relation —
+      `intelligibleThrough`, in `Ethica/Pars1/Causation.lean`, with
+      axiom A4 (`ax4_effectIntelligibleThroughCause : Cause c e →
+      intelligibleThrough e c`). Encoding D1 as
+      `Cause c e ∧ intelligibleThrough e c` was considered and
+      **refused**: `intelligibleThrough` is a bare dependence relation
+      carrying no adequacy content (the identical shape would satisfy
+      D1's *inadaequata* half, so the *adaequata / inadaequata*
+      contrast would be erased), and this class chain extends
+      `EthicaWorld` through `Pars2World`, not `CausalWorld`, so that
+      encoding would import the Pars I causal layer (and A4 with it)
+      into the affect vocabulary. D1's content is therefore carried by
+      the relation's name and reading — disclosed at GAP-45.
+
+      One of **three** causal relations in the development —
+      `Cause`/`intelligibleThrough` (Pars I), `causeOfEssence`
+      (GAP-30), `CausaAdequata` (here) — with no stated interrelation
+      between them. Stated, not built. Vocabulary, no constraint.
+      Registry row ont3-CausaAdequata. -/
   CausaAdequata : Thing → Thing → Prop
 
   /-- `CausaInadaequata c e` : "`c` is the inadequate (partial) cause
@@ -176,6 +208,109 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       ont3-oriturEx. -/
   oriturEx : Thing → Thing → Prop
 
+  /-- `destruit e x` : "`e` destroys `x`" — the destroying relation of
+      P3p4 (*"Nulla res nisi a causa externa potest destrui"*). Two
+      fields, not one: `destruit` and `causaExterna` are kept apart
+      precisely because P3p4's claim is the *link* between them — folding
+      externality into a single `destruitExterne` relation would make the
+      proposition true by abbreviation (the 2p49 rejected option (a)
+      pattern). Vocabulary, no constraint. Registry row
+      ont3-destruit. -/
+  destruit : Thing → Thing → Prop
+
+  /-- `causaExterna c x` : "`c` is a cause external to `x`" — P3p4's
+      *causa externa* and P3p5's *in eodem subjecto* contrast. Named
+      apart from Pars I's `Cause` (which lives on `CausalWorld`, not on
+      this class chain) and read as "not internal to `x`": the register
+      does not type internality either, so the reading is carried by the
+      name (disclosed, GAP-46). Vocabulary, no constraint. Registry row
+      ont3-causaExterna. -/
+  causaExterna : Thing → Thing → Prop
+
+  /-- `inEodemSubjecto a b` : "`a` and `b` are in the same subject" —
+      P3p5's *"eatenus in eodem subjecto esse nequeunt"*. Kept apart from
+      Pars II's `inEodemIndividuo` (A3'': same *individual*): the text's
+      word here is *subjectum*, the bearer of inherence, and the two are
+      related by nothing in the register (no claim that a subject is an
+      individual or conversely). Vocabulary, no constraint. Registry row
+      ont3-inEodemSubjecto. -/
+  inEodemSubjecto : Thing → Thing → Prop
+
+  /-- `conatus c x` : "`c` is the conatus (endeavour) of `x`" — P3p6's
+      *"Unaquæque res quantum in se est, in suo esse perseverare
+      conatur"* as the relation `x`-endeavours-`c`; P3p7 then says the
+      conatus is the thing's actual essence (`estActualisEssentia`), and
+      P3p8 that it involves indefinite time. Held as a relation rather
+      than a one-place predicate so that P3p7's *"nihil est præter …
+      essentiam"* can be stated as the identity of what the two
+      relations pick out (the 2p7 biconditional-from-two-directional-
+      bridges pattern). The *"quantum in se est"* hedge and the
+      *perseverare* content are carried by the name — no degree-of-power
+      measure exists at this layer (GAP-46). Vocabulary, no constraint.
+      Registry row ont3-conatus. -/
+  conatus : Thing → Thing → Prop
+
+  /-- `estActualisEssentia c x` : "`c` is the actual essence of `x`" —
+      P3p7's *"nihil est præter ipsius rei actualem essentiam"*. Named
+      apart from Pars II's `pertinetEssentiae i x` (essence-*belonging*
+      for ideas, D2 of Pars II): P3p7 states an identity between what
+      the conatus is and the thing's *actual* essence, which
+      essence-belonging cannot express (the two are related by nothing in
+      the register — GAP-46). Vocabulary, no constraint. Registry row
+      ont3-estActualisEssentia. -/
+  estActualisEssentia : Thing → Thing → Prop
+
+  /-- `tempusFinitumInvolvit c` : "`c` involves a finite (limiting) time"
+      — P3p8's *"nullum tempus finitum sed indefinitum involvit"*, held
+      in the negative member of the pair because the text states the
+      proposition in that direction (*"nullum … sed"*). The indefinite
+      member is `tempusIndefinitumInvolvit` **by definition** (below):
+      the *sed* pairing is the proposition's own equation, the `Volitio`
+      / `Realitas` sive-pattern — free, not priced. Applies to the
+      conatus (a thing), not to the thing's duration: `duratioIndefinita`
+      (Pars II D5) is the *duration* predicate and P3p8 is explicitly not
+      a claim about any thing's actual duration (P3p8's demonstratio:
+      the conatus *would* extend indefinitely *if* nothing external
+      destroyed the thing). Vocabulary, no constraint. Registry row
+      ont3-tempusFinitumInvolvit. -/
+  tempusFinitumInvolvit : Thing → Prop
+
+  /-- `conscius m c` : "`m` is conscious of `c`" — P3p9's *"hujus sui
+      conatus est conscia"*. No consciousness vocabulary exists in Pars
+      II (2p23's *sui conscia* was never a field), so the relation is
+      introduced here, unconstrained. Vocabulary, no constraint. Registry
+      row ont3-conscius. -/
+  conscius : Thing → Thing → Prop
+
+  /-- `secluditExistentiam i c` : "`i` excludes the existence of `c`" —
+      P3p10's *"Idea quæ corporis nostri existentiam secludit"* and
+      P3p13's *"rerum … quæ horum existentiam secludunt"*. One relation
+      for both occurrences (the `oriturEx` one-relation precedent: the
+      text uses the same verb and the register has no ground for two).
+      Vocabulary, no constraint. Registry row
+      ont3-secluditExistentiam. -/
+  secluditExistentiam : Thing → Thing → Prop
+
+  /-- `conatusAdImaginandum k x` : "endeavour `k` is directed at
+      imagining `x`" — P3p12's *"Mens quantum potest ea imaginari
+      conatur"*. Blend of the conatus relation with an imagination
+      target; the *quantum potest* hedge is carried by the name (no
+      degree-of-power measure at this layer — GAP-46), and `imaginatio`
+      itself has no relation in the register (only the D4-affect
+      `imaginatioDefixa`), so the target relation is what P3p12 needs.
+      Vocabulary, no constraint. Registry row
+      ont3-conatusAdImaginandum. -/
+  conatusAdImaginandum : Thing → Thing → Prop
+
+  /-- `conatusAdRecordandum k y` : "endeavour `k` is directed at
+      remembering `y`" — P3p13's *"conatur quantum potest rerum
+      recordari quæ horum existentiam secludunt"*. Same shape as
+      `conatusAdImaginandum`; the text's *recordari* and *imaginari* are
+      kept as two targets because the proposition contrasts them
+      (imagining the harmful thing vs. remembering what excludes it).
+      Vocabulary, no constraint. Registry row ont3-conatusAdRecordandum. -/
+  conatusAdRecordandum : Thing → Thing → Prop
+
   /-- `essentiaDeterminataAdAgendum e h` : "`e` is the essence of `h`
       determined (by some given affection) to act" — affect definition
       I's structure (*"Cupiditas est ipsa hominis essentia quatenus ex
@@ -193,6 +328,20 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
 open EthicaWorld Pars2World Pars3World
 
 variable {Thing : Type u} [Pars3World Thing]
+
+/-! ## The conatus pair — P3p8's *"nullum … sed"* read as a definition -/
+
+/-- `tempusIndefinitumInvolvit c` : "`c` involves indefinite time" — P3p8's
+    *"Conatus … nullum tempus finitum sed indefinitum involvit"*. **By
+    definition** `¬ tempusFinitumInvolvit c`: the text pairs the two
+    members in this very proposition, so the equation is the statement's
+    own (the `Volitio` "sive" and `Realitas`/`Perfectio` sive precedents —
+    free, not priced). What remains priced is that the conatus is on the
+    indefinite side at all: `prop_38_conatusTempusIndefinitum` derives
+    that from P3p4, and the *how* (finite time ⇒ destruction from the
+    thing's own power alone) travels as a §5 hypothesis (GAP-46). -/
+def tempusIndefinitumInvolvit (c : Thing) : Prop :=
+  ¬ tempusFinitumInvolvit c
 
 /-! ## Pars III, Definitiones I–III — the opening definitions -/
 
@@ -253,6 +402,15 @@ def AffectusCorporis (x c : Thing) : Prop :=
     EXPLICATIO is (*poss**imus** esse causa*): the same affection is an
     action for the one who is its adequate cause and a passion for the
     one who is only a partial cause, so the definition cannot be unary.
+
+    Fixity note: this conj joins `Affectus x`, NOT `AffectusCorporis x c`
+    — D3's *"harum affectionum"* is a body-affection conjunct
+    (`affectioCorporis x c` plus a power change of that body), and
+    carrying it here would put a free body-argument in the action's
+    subject slot. The body-side conjunct is deferred exactly as D3's
+    idea-side conjunct is (the `AffectusCorporis` precedent): the
+    two-place `Actio`/`Passio` keep the text's *poss**imus*** relativity
+    and leave the affection-of-which-body question to the consumer.
     Registry row 3d3. -/
 def Actio (m x : Thing) : Prop :=
   Affectus x ∧ CausaAdequata m x
@@ -260,8 +418,10 @@ def Actio (m x : Thing) : Prop :=
 /-- **Pars III, Definition III, EXPLICATIO — a passion.** *"alias
     passionem"* (Elwes: "otherwise I call it a passion, or state wherein
     the mind is passive"). `Passio m x` : `x` is a passion of `m` — an
-    affect of which `m` is only the partial (inadequate) cause. Registry
-    row 3d3. -/
+    affect of which `m` is only the partial (inadequate) cause. Same
+    affect conjunct as `Actio` (`Affectus x`, not `AffectusCorporis x c`
+    — the body-side conjunct is deferred; see its note on `Actio`).
+    Registry row 3d3. -/
 def Passio (m x : Thing) : Prop :=
   Affectus x ∧ CausaInadaequata m x
 
@@ -279,7 +439,14 @@ def Passio (m x : Thing) : Prop :=
     D1-EXPLICATIO's *"cupiditatis nomine intelligo hominis quoscunque
     conatus, impetus, appetitus et volitiones"* is why the definition is
     one-place over the essence-so-determined rather than a relation to a
-    particular appetite: the name covers all of them. Registry row 3ad1. -/
+    particular appetite: the name covers all of them.
+
+    Name-only essence tie: `essentiaDeterminataAdAgendum x h` does NOT
+    assert that `x` is `h`'s essence — the essence-identity is carried by
+    the primitive's name and its exact text anchor, and the *"ex data
+    quacunque affectione"* clause lives in the name too (there is no
+    affection argument, per the field's doc). Nothing in the register
+    relates `x` to `h`'s essence beyond the name. Registry row 3ad1. -/
 def Cupiditas (x : Thing) : Prop :=
   ∃ h : Thing, Homo h ∧ essentiaDeterminataAdAgendum x h
 

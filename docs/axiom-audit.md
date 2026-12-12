@@ -147,6 +147,16 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_28_ideasOfSingularThings` | Classical.choice |
 | `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_29c_objectCognition` | Classical.choice |
+| `Ethica.Pars3.prop_310_ideaSecludensCorpus` | (none) |
+| `Ethica.Pars3.prop_311_potentiaIdea` | (none) |
+| `Ethica.Pars3.prop_312_mensImaginariConatur` | (none) |
+| `Ethica.Pars3.prop_313_mensRecordariConatur` | (none) |
 | `Ethica.Pars3.prop_31_mensAgitEtPatitur` | (none) |
 | `Ethica.Pars3.prop_32_necCorpusNecMens` | (none) |
 | `Ethica.Pars3.prop_33_actionesExIdeisAdequatis` | (none) |
+| `Ethica.Pars3.prop_34_nullaResNisiExterne` | (none) |
+| `Ethica.Pars3.prop_35_contrariaNonInEodemSubjecto` | (none) |
+| `Ethica.Pars3.prop_36_unaquaequeResConatur` | (none) |
+| `Ethica.Pars3.prop_37_conatusEstEssentia` | (none) |
+| `Ethica.Pars3.prop_38_conatusTempusIndefinitum` | (none) |
+| `Ethica.Pars3.prop_39_mensConaturIndefinite` | (none) |
