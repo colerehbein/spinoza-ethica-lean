@@ -83,6 +83,13 @@ instance ethicaWorld : EthicaWorld Unit where
   freelyExistent                _   := True
   constrained                   _   := False
   eternal                       _   := True
+  -- A6 vocabulary (row ont-objContinetur): empty here. The one-thing
+  -- world has no ideas at all (`Idea ()` is `False` in the D10 hub,
+  -- `Models/HubUnit.lean`), so the comprehension relation has nothing
+  -- to relate — vacuously empty, not frictionally `True` (the
+  -- honest-trivial-extension rule: an empty relation is disclosed, a
+  -- universal one would fake content).
+  objContinetur                 _ _ := False
 
 /-- All Pars I base axioms hold on `Unit`. -/
 instance pars1Axioms : Pars1Axioms Unit where

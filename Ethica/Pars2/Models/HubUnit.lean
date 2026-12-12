@@ -90,6 +90,14 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   Negatio _ := False
   involvitAffirmationem _ _ := False
 
+/-- **A6 (A45) holds vacuously here** — disclosed: `Idea _ := False` on
+    this world, so the agreement biconditional has no instance. This is
+    a *constructibility* check (the class is inhabitable at the hub),
+    not a content check; `ParallelismBench` and `PostulateWitness` are
+    the non-vacuous A6 witnesses. -/
+instance pars2ComprehensionUnit : Pars2Comprehension Unit where
+  ax6_ideaAgreesWithIdeatum _ _ h := h.elim
+
 /-- The hub's two parent projections share the one `EthicaWorld`:
     definitional, kernel-checked. -/
 example : (pars2HubUnit.toPars2World).toEthicaWorld

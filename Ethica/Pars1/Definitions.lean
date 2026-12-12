@@ -99,6 +99,28 @@ class EthicaWorld (Thing : Type u) where
       follows necessarily from the definition of an eternal thing". -/
   eternal : Thing → Prop
 
+  /-- `objContinetur i x` : "idea `i` objectively contains `x`" — `x`
+      is (part of) the objective content of the idea `i`, the ideatum
+      side A6 names (*"idea vera debet cum suo ideato convenire"*).
+      Argument order follows the text's asymmetry (the idea is what
+      contains; the ideatum what is contained).
+
+      Base-layer placement: A6 is a stated axiom of **Pars I**
+      (registry row `1a6`), so its vocabulary lives with Pars I's
+      other primitives (`involvesExistence`, `eternal`), not behind
+      the `Pars2World` hub — Pars I's own P30 demonstration is a
+      comprehension argument and must be able to name the relation
+      without the Pars II vocabulary. The idea-side typing (`Idea`,
+      `ideaOf`) enters where the A6 *commitment* is stated:
+      `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`
+      (`Ethica/Pars2/Ontology.lean`; auxiliary axiom A45,
+      `docs/auxiliary_axioms.md` §III.E).
+
+      **Vocabulary, not an axiom**: nothing is constrained on the
+      relation by this field — a world may make it empty or total.
+      Registry row `ont-objContinetur`. -/
+  objContinetur : Thing → Thing → Prop
+
 
 variable {Thing : Type u} [EthicaWorld Thing]
 open EthicaWorld

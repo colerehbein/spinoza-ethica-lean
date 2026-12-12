@@ -303,9 +303,11 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "A true idea must correspond with its ideate or object"
       },
-      "status": "blocked",
-      "gaps": [],
-      "notes": "`True : Prop` placeholder; needs Pars II idea/ideatum machinery."
+      "status": "partial",
+      "gaps": [
+        "GAP-34"
+      ],
+      "notes": "**Pars I placeholder row (still `True`), substantive form mechanised as A45 at Pars II** (M3 Task 1, D15). The substantive statement is `Pars2Comprehension.ax6_ideaAgreesWithIdeatum` (`Ethica/Pars2/Ontology.lean`) — `∀ i x, Idea i → (objContinetur i x ↔ ideaOf i x)` — with vocabulary row `ont-objContinetur` and Section III register entry A45 (`docs/auxiliary_axioms.md` §III.E). **Why this row is `partial`, not `proved`**: (i) the `Pars1Axioms` field above remains a `True` placeholder — Pars I has no `Idea`/`ideaOf` vocabulary, so the axiom cannot be stated at its own layer (the placeholder's doc note anticipates exactly this); (ii) the *vera* qualifier is not encoded (no truth predicate; D4's `intrinsecasVeraeIdeae` is a different primitive); (iii) the P30 demonstratio gloss 'id quod in intellectu objective continetur, debet necessario in natura dari' is **monism-absorbed** — its nature-side reading is `InGod`, which `prop_15_omneInDeo` proves of every thing, so a field carrying it would be fake content. What IS mechanised: the agreement relation, and its two first load-bearing uses (`prop_238_commonNotionsAdequate`, `prop_243_trueIdeaKnowsItself`)."
     },
     {
       "id": "1a7",
@@ -1419,7 +1421,7 @@
         "GAP-16",
         "GAP-34"
       ],
-      "notes": "`prop_30_nothingButGod` (`Propositions6.lean`) — the demonstratio's nature-side classification, stated as the strongest licensed form: `∀ x, x = god hexists ∨ Mode x` (P4 + P14; hypothesis-free given `hexists`). The demonstratio routes A6 — 'idea vera debet convenire cum suo ideato … id quod in intellectu objective continetur, debet necessario in natura dari' — and then 1p14c1 + P15; the A6 comprehension-reality bridge is a placeholder (row 1a6, Pars II idea/ideatum machinery) and the register has no comprehension predicate, so under P15's monism a comprehension antecedent (e.g. via `caditIntellectumInfinitum`) would be dead — absorbed per the P27 precedent, with disclosure. NOT carried: the comprehension half (GAP-34) and the intellect-as-mode classification with its finitus/infinitus distinction (GAP-16). Flattening caveat: 'Dei attributa' as a class separate from the substance case is not distinguishable at this layer — attributes satisfy `Substance` via the A10 + A8 lift (the P19 route) and route to the named god under P14; the trichotomy collapses to `god ∨ Mode` (GAP-2's substance-only reading)."
+      "notes": "`prop_30_nothingButGod` (`Propositions6.lean`) — the demonstratio's nature-side classification, stated as the strongest licensed form: `∀ x, x = god hexists ∨ Mode x` (P4 + P14; hypothesis-free given `hexists`). The demonstratio routes A6 — 'idea vera debet convenire cum suo ideato … id quod in intellectu objective continetur, debet necessario in natura dari' — and then 1p14c1 + P15; the A6 comprehension-reality bridge is now stated at Pars II (row 1a6 partial; A45 `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, vocabulary `objContinetur`) but this Pars I theorem does not consume it — P30's own comprehension antecedent remains dead under P15, hence absorbed per the P27 precedent, with disclosure. NOT carried: the comprehension half (GAP-34) and the intellect-as-mode classification with its finitus/infinitus distinction (GAP-16). Flattening caveat: 'Dei attributa' as a class separate from the substance case is not distinguishable at this layer — attributes satisfy `Substance` via the A10 + A8 lift (the P19 route) and route to the named god under P14; the trichotomy collapses to `god ∨ Mode` (GAP-2's substance-only reading)."
     },
     {
       "id": "1p31",
@@ -2315,6 +2317,22 @@
       "notes": "Bridge: every substance is in God (substance case of P15) — `prop_14_onlyGodIsSubstance` routed through the named witness into `InGod`'s identity disjunct. Latin/elwes null: bridge lemma, no direct source anchor. Anchor: 1p14 / 1p15."
     },
     {
+      "id": "ont-objContinetur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.objContinetur",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Idea vera debet cum suo ideato convenire"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A true idea must correspond with its ideate or object"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`objContinetur i x` — 'idea i objectively contains x' (x is part of the idea's objective content; the ideatum side A6 names). **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: nothing is constrained on the relation by the field itself — a world may make it empty or total. Placement rationale: A6 is a stated axiom of **Pars I** (row 1a6), so its vocabulary belongs with Pars I's other primitives rather than behind the `Pars2World` hub; the *commitment* is stated where the idea vocabulary lives (`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, Pars II Ontology, auxiliary axiom A45). Direction note: the first argument is the idea, the second its objective content — the text's own asymmetry ('idea … cum suo ideato'). Threaded through every model: empty where the model has no idea vocabulary (SingleSubstance / MultiWorld / TwoSubstance / Counterexamples — disclosed vacuity), `i = true`-shaped on ParallelismBench (Bool) and `i = Pw.god`-shaped on PostulateWitness (Pw) — both *forced* by A6 there, not chosen."
+    },
+    {
       "id": "ont-NaturaNaturans",
       "kind": "vocabulary",
       "lean": "Ethica.Pars1.NaturaNaturans",
@@ -2564,6 +2582,24 @@
       "status": "proved",
       "gaps": [],
       "notes": "A31 (auxiliary, **substantive metaphysical commitment** — Section III, auxiliary_axioms.md §III.D): the GAP-24 coverage bridge `∀ [inst] hex x, InGod hexists x → caditIntellectumInfinitum x` — 'everything in God falls within the sphere of the infinite intellect' — the quantifier-routing commitment behind P18's 'omnium rerum' (anchor 1p18; NOT a restatement of A27, which runs the other way: cadit → sequitur). Promoted from the explicit §5 hypothesis `hcover` per the gaps.md §6(a)–(d) protocol at M2 start: owner ruling D6 (fired trigger at row 1p29), executed as DECISIONS D9. Latin/elwes null: no direct source anchor — the bridge is the unstated premise P18's demonstratio routes through. The antecedent is stated over the spelled-out `InGod` reading (`inAnother x ∨ x = Classical.choose hex`; `god hexists` is by definition `Classical.choose hexists`) with the EthicaWorld reading-instance quantified inside the field (instance-path diamond disclosure — see the field doc comment in Causation.lean). Demote-path note per the A27 precedent: no modal-translation route (the modal layer has no counterpart for the InGod reading); not attempted."
+    },
+    {
+      "id": "aux45",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars2.ax6_ideaAgreesWithIdeatum",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Idea vera debet cum suo ideato convenire"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "A true idea must correspond with its ideate or object"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-34"
+      ],
+      "notes": "A45 = **A6** (auxiliary, **substantive metaphysical commitment** — Section III, `docs/auxiliary_axioms.md` §III.E): `∀ i x, Idea i → (objContinetur i x ↔ ideaOf i x)` — a true idea's objective content is exactly its ideatum, held as a `Pars2Comprehension` field (`Ethica/Pars2/Ontology.lean`). Encoded at Pars II because Pars I has no idea vocabulary to state it with (row 1a6's placeholder note says exactly this); registered as Section III because *which reading of 'convenire'* the development takes (mutual coverage of content, not mere inclusion) is committed on Spinoza's behalf. First load-bearing uses: `prop_238_commonNotionsAdequate`, `prop_243_trueIdeaKnowsItself` (both derive their `objContinetur` conjuncts from it). NOT encoded: (i) the P30 demonstratio gloss 'id quod in intellectu objective continetur, debet necessario in natura dari' — **monism-absorbed**, not omitted: its nature-side predicate would be `InGod`, which is provable of every thing (`prop_15_omneInDeo`), so a field carrying it would be fake content; (ii) the *vera* qualifier — no truth predicate at this layer (D4's `intrinsecasVeraeIdeae` is an intrinsic-denomination primitive, not truth). Models: `ParallelismBench` and `PostulateWitness` satisfy A6 non-vacuously, `HubUnit` vacuously (no ideas — disclosed)."
     },
     {
       "id": "2d1",
@@ -4289,7 +4325,7 @@
         "GAP-40",
         "GAP-43"
       ],
-      "notes": "`prop_238_commonNotionsAdequate` (Propositions.lean, on the D10 hub): a common property A (`communeOmnibusPartiToti` — 2p38's own subject, both clauses carried whole: no part/whole primitive at this layer, the ResSingularis field note) with a pertaining idea in a human mind is adequately PERCEIVED (percipitur A, the felt-perception flattening, 2p19 precedent) and adequately CONCEIVED (∃ i, Idea i ∧ ideaOf i A ∧ IdeaAdequata i), packaged with the in-God halves (P15 for A and for the adequate idea). §5 hcommAdequata (GAP-43, pricing GAP-34 + GAP-40): the demonstratio's own route is 2p7c ('ejus idea … erit necessario in Deo adæquata') + 2p11c — 2p7c's adequacy machinery is GAP-34's territory (2p7's corollary is a downstream row, not mechanised) and the adequate-perception half rides GAP-40's hmindpercipit territory; the pertaining idea is supplied at the call site (the 2p12 hconst pattern). Flattening (disclosed): 'non possunt concipi nisi adæquate' — the NEGATIVE half ('nec A alio modo potest concipi') unstatable (no inadequate-conception predicate; percipitur is positive, the 2p8-scope precedent). Corollary quoted-not-formalised (row 2p38c — Lemma 2 of the physical interlude not mechanised, GAP-41's family).",
+      "notes": "`prop_238_commonNotionsAdequate` (Propositions.lean, on the D10 hub): a common property A (`communeOmnibusPartiToti` — 2p38's own subject, both clauses carried whole: no part/whole primitive at this layer, the ResSingularis field note) with a pertaining idea in a human mind is adequately PERCEIVED (`percipitur A`, the felt-perception flattening, 2p19 precedent) and adequately CONCEIVED (`IdeaAdequata` assembled in-proof from `Idea` + the intrinsic-denomination step), packaged with the in-God halves (P15 for A and for the idea) and **`objContinetur i A` — DERIVED via A6** (`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, A45). **M3 Task 1 (D15) re-route, honest accounting**: the M2 single bridge `hcommAdequata` is REPLACED by two strictly narrower §5 hypotheses — `hcommIntrinseca` (the intrinsic-denomination step) + `hcommPercipitur` (the perception step); idea-existence/idea-hood/ideatum are no longer assumed (read off the call-site `hconst`), and the agreement with A is now A6's. **What blocked full derivation, exactly**: (i) 2p7c is already mechanised (`prop_27c_objectiveSequence`, row 2p7c) but delivers a formal→objective ORDER claim — *'quicquid ex infinita Dei natura sequitur formaliter, id omne ex Dei idea eodem ordine eademque connexione sequitur in Deo objective'* — while 2p38's demonstratio cites it for *'ejus idea … erit necessario in Deo adæquata'*; the adequacy is NOT in the corollary's text (a citation leap that is Spinoza's, not the register's); (ii) adequacy cannot come from A6 by D4's own definitional stipulation — EXPLICATIO of D4: *'Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'* (adequacy is the INTRINSIC denominations, with the idea-ideatum agreement — precisely A6's content — explicitly excluded). The real ground of the adequacy is the commonness of A, i.e. `communeOmnibusPartiToti`'s content. Flattening (disclosed): 'non possunt concipi nisi adæquate' — the NEGATIVE half ('nec A alio modo potest concipi') unstatable (no inadequate-conception predicate; percipitur is positive, the 2p8-scope precedent). Corollary quoted-not-formalised (row 2p38c — Lemma 2 of the physical interlude not mechanised, GAP-41's family).",
       "pars": 2
     },
     {
@@ -4371,7 +4407,7 @@
         "GAP-34",
         "GAP-44"
       ],
-      "notes": "`prop_243_trueIdeaKnowsItself` (Propositions.lean, on the D10 hub): the idea-of-idea LOOP — from an adequate idea `i` pertaining to a mind, an idea `j` of `i` that is itself adequate and pertains to the same mind, packaged with the in-God halves (P15, derived). The §5 bridge is `hideaIdeaAdequata` (GAP-44, pricing GAP-34): 2p20's machinery (`prop_220_ideaOfMindInGod` for the mind; the `hideaform` idea-forming route one level up for general ideas) delivers the idea-of-idea's EXISTENCE and in-God reference, not its adequacy — that is the idea/ideatum agreement (GAP-34). Options priced: (a) derive from 2p20 + 2p11c (rejected — priced bridge in hypothesis clothing), (b) one §5 bridge (CHOSEN), (c) Section III axiom (rejected, A27-precedent test). NOT faked (disclosed): 'nec de rei veritate potest dubitare' — no doubt predicate at this layer. Scholium quoted (row 2p43n); the norm-of-truth line anchored verbatim there.",
+      "notes": "`prop_243_trueIdeaKnowsItself` (Propositions.lean, on the D10 hub): the idea-of-idea LOOP — from an adequate idea `i` pertaining to a mind, an idea `j` of `i` that is itself adequate and pertains to the same mind, packaged with the in-God halves (P15) and **`objContinetur j i` — DERIVED via A6** (A45). **M3 Task 1 (D15) re-route**: the M2 bridge `hideaIdeaAdequata` is REPLACED by `hideaform` (GAP-38's idea-forming bridge, already travelling in every Pars II theorem) + a narrowed `htransfer`. Now DERIVED (2p3 route through `prop_23_ideasOfFollowers`, the machinery `prop_220_ideaOfMindInGod` runs on): the idea-of-idea's EXISTENCE, its `ideaOf`, its in-God reference, and its objective content (A6) — what m2-gap-ledger §5 called 'already derived' is now actually derived in the code. Still PRICED in `htransfer`: the adequacy of `j` and its belonging to the same mind, kept as ONE hypothesis because the demonstratio carries both with the single 2p11c move (*'ad Deum eodem modo referri … per idem corollarium propositionis 11'*) — splitting would price one textual step twice. **Why A6 does not close the adequacy step**: D4's EXPLICATIO defines adequacy as the intrinsic denominations *excluding* the idea-ideatum agreement (*'Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'*), so an axiom about that agreement cannot yield adequacy; the missing rule is the 2p11c reference-transport on `pertinetEssentiae`, which the register holds as unconstrained vocabulary (GAP-40's family). NOT faked (disclosed): 'nec de rei veritate potest dubitare' — no doubt predicate at this layer. Scholium quoted (row 2p43n); the norm-of-truth line anchored verbatim there.",
       "pars": 2
     },
     {

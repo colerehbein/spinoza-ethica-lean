@@ -1,8 +1,8 @@
 # Auxiliary Axioms Register — Spinoza's *Ethica* in Lean 4
 
 This document catalogues every auxiliary axiom we have added to the
-`Pars1Axioms` and `CausalAxioms` typeclasses *beyond* Spinoza's
-seven (A1–A7). Each auxiliary axiom is a commitment we make on
+`Pars1Axioms`, `CausalAxioms` and `Pars2Comprehension` typeclasses
+*beyond* Spinoza's seven (A1–A7) and beyond Pars II's stated A1'–A5'. Each auxiliary axiom is a commitment we make on
 Spinoza's behalf where the source text leaves a step implicit; the
 register's purpose is to put those commitments under a spotlight,
 not hide them behind a `class`.
@@ -23,8 +23,10 @@ weight differences:
   placeholders (A4, A5)**. Promote Spinoza's own A1–A7 from `True`
   placeholders to substantive content within an extended typeclass.
   Currently A4 and A5 are promoted (A1, A2, A7 are already
-  substantive in `Pars1Axioms`; A3 / A6 await modal / Pars II
-  layers). Medium commitments.
+  substantive in `Pars1Axioms`; A3 awaits the modal layer). A6 is
+  promoted at Pars II strength — not as a `Pars1Axioms` field (Pars I
+  has no idea vocabulary) but as the `Pars2Comprehension` field A45,
+  §III.E below. Medium commitments.
 - **Section III — Substantive metaphysical commitments**. Fill
   demonstrably-incomplete steps in Spinoza's *demonstrationes*.
   Commentary literature widely acknowledges these gaps; the axioms
@@ -787,6 +789,117 @@ PSR-flavoured candidate ("everything in God is intelligible to the
 infinite intellect because everything must be intelligible") would
 relocate the commitment, not reduce it. Not attempted; recorded for
 parity with the A27 demote entry.
+
+---
+
+## §III.E — Comprehension-layer commitments (`Pars2Comprehension`)
+
+## A45 — A6, the agreement of idea and ideatum (objective containment)
+
+**Status**: ✅ committed (M3 Task 1, 2026-12-12; owner ruling D15,
+executed as D17). A `Pars2Comprehension` field
+(`ax6_ideaAgreesWithIdeatum`, `Ethica/Pars2/Ontology.lean`), with the
+base-layer vocabulary `objContinetur` (`EthicaWorld`,
+`Ethica/Pars1/Definitions.lean`; registry row `ont-objContinetur`).
+Section III because *which reading of* **convenire** the development
+takes is a commitment made on Spinoza's behalf — not a definitional
+bridge, and not a stated-axiom row of `Pars2Axioms` (that class is the
+registry's *stated* register: Spinoza's own A1'–A5' at the Pars II
+AXIOMATA marker).
+
+**Text** (exact, at the AXIOMATA marker of `texts/ethica1_la.txt`):
+*VI. Idea vera debet cum suo ideato convenire.*
+Elwes 1883 (`texts/en_part1_elwes.txt`, `ax 6`): "A true idea must
+correspond with its ideate or object."
+
+**Lean signature** (in `Pars2Comprehension`):
+```lean
+ax6_ideaAgreesWithIdeatum :
+  ∀ i x : Thing, Idea i → (objContinetur i x ↔ ideaOf i x)
+```
+with the vocabulary field (`EthicaWorld`):
+```lean
+objContinetur : Thing → Thing → Prop
+```
+
+**Why we add it**: row `1a6` has carried a `True` placeholder since
+M1 — the register had no comprehension predicate to state A6 with, and
+A6 is the premise Pars I's P30 *demonstratio* opens from
+(*"Idea vera debet convenire cum suo ideato (per axioma 6) hoc est (ut
+per se notum) id quod in intellectu objective continetur, debet
+necessario in natura dari"*). Two of Pars II's priced bridges name it
+directly as their missing machinery (GAP-34's family; m2-gap-ledger
+§2b: the largest structural debt in the ledger). With `Idea` /
+`ideaOf` (Pars II) and `objContinetur` (base layer) in place the axiom
+can now be stated, and it is stated where it can be *used*: at Pars II
+strength, on the shared `Thing` universe.
+
+**Encoding disclosures** (all three priced in the field doc comment):
+- *Direction*: `convenire` is encoded as **mutual coverage** of
+  content (`↔`), not as one-way inclusion. The ⟸ half is the axiom's
+  literal force (the idea of `x` has `x` as objective content); the ⟹
+  half says an idea cannot objectively contain what it is not the idea
+  of — the stronger, "agreement"-flavoured reading, disclosed as such.
+- *The `vera` qualifier is not encoded*: the register has no truth
+  predicate at this layer (D4's `intrinsecasVeraeIdeae` is a primitive
+  for *intrinsic denominations*, not truth — see the next bullet), so
+  the field is stated of every idea. This is the flattening the
+  `Pars1Axioms` A6 placeholder note already anticipated.
+- *P30's reality-clause is absorbed, not omitted*: *"id quod in
+  intellectu objective continetur, debet necessario in natura dari"* —
+  the nature-side predicate available here is `InGod`, and `InGod` is
+  **provable of every thing** (`prop_15_omneInDeo`: A1 + A1ₑ + P14c1's
+  uniqueness). A field carrying that clause could be discharged by
+  `prop_15` alone, i.e. it would be fake content. The consequence is
+  the register's honest finding: under monism, A6's *reality* direction
+  collapses into a theorem; its *agreement* direction is what carries
+  content.
+
+**Consequences** (what the commitment delivers, as built):
+- `prop_238_commonNotionsAdequate` gains the derived conjunct
+  `objContinetur i A` and loses the assumption of the idea's
+  existence/ideatum from its §5 bridge (see the theorem doc for the
+  exact residual pricing).
+- `prop_243_trueIdeaKnowsItself` gains `objContinetur j i` and **no
+  longer assumes** the idea-of-idea's existence, idea-hood or in-God
+  reference — those now derive from the 2p3/`hideaform` route.
+- **What A6 cannot deliver** (the M3 Task 1 finding, recorded at both
+  rows): *adequacy*. D4's EXPLICATIO stipulates adequacy as the
+  idea's **intrinsic** denominations *"ut illam secludam quæ extrinseca
+  est nempe convenientiam ideæ cum suo ideato"* — the idea–ideatum
+  agreement is excluded from adequacy **by definition**. So neither
+  2p38's nor 2p43's adequacy step can be an A6 theorem; both remain
+  narrow §5 hypotheses, priced at their theorem docs and in
+  `docs/gaps.md` (GAP-43, GAP-44).
+
+**What is NOT committed**: no truth predicate; no adequacy rule; no
+individuation of ideas by their ideata (2p4's `hideaObj` stays §5 —
+`convenire` is not identity, and the A6 field says nothing about two
+ideas of one object coinciding); no converse of `ideaOf` beyond the
+content-agreement stated.
+
+**Used by**: `prop_238_commonNotionsAdequate`,
+`prop_243_trueIdeaKnowsItself` (both now), and (as the vocabulary
+anchor) every Pars II theorem that mentions `objContinetur`.
+
+**Closes**: GAP-34's *agreement* half (row `1a6`: blocked → partial).
+
+**Related GAPs**: GAP-34 (the residual: *vera*-qualifier, idea
+individuation, and — via D4 — adequacy transfer); GAP-43 (2p38's
+intrinsic-denomination bridge); GAP-44 (2p43's `htransfer`); GAP-38
+(`hideaform`, the idea-forming bridge the two re-routes now consume
+for existence).
+
+**Demote-path note (parity with A27/A31)**: the candidate demotion is
+to *drop the ⟹ half* of the biconditional (keep only
+`ideaOf i x → objContinetur i x`), which is the literal A6 and would
+still carry both re-routes' derived conjuncts — the ⟹ half was chosen
+for textual fidelity to *convenire*, and dropping it is a one-line
+change with **no theorem lost**, so the stronger half is cheap but not
+load-bearing. A modal translation is not available (the modal layer
+has no idea vocabulary at all — `ModalEthicaWorld` carries Pars I's
+ontology only), so no modal demotion route exists; recorded for parity
+with A31.
 
 ---
 

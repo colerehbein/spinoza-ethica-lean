@@ -678,4 +678,65 @@ class Pars2Axioms (Thing : Type u) [Pars2World Thing] : Prop where
     ∀ x : Thing, ResSingularis x → percipitur x →
       Corpus x ∨ ModusCogitandi x
 
+/-! ## A6 — the comprehension bridge (Section III commitment, A45)
+
+  A6 is a **stated axiom of Pars I** (Latin: *Idea vera debet cum suo
+  ideato convenire*; Elwes: "A true idea must correspond with its
+  ideate or object"), and its registry row `1a6` has been a `True`
+  placeholder since M1 — the register had no idea/ideatum vocabulary
+  to state it with. With `Idea`, `ideaOf` (Pars II) and
+  `objContinetur` (base layer, row `ont-objContinetur`) now in place,
+  the axiom can be stated for real.
+
+  **Why a separate class, not a field of `Pars2Axioms`**:
+  `Pars2Axioms` is the registry's *stated* register — Spinoza's own
+  A1'–A5' at the Pars II AXIOMATA marker, which needs no
+  `auxiliary_axioms.md` entry. A6 is stated as a Pars I axiom but
+  cannot be *encoded* there (no idea vocabulary at Pars I); encoding it
+  here is a substantive commitment made on Spinoza's behalf *about*
+  that stated axiom (which reading of *convenire* the development
+  takes), so it is a Section III commitment and carries a register
+  entry (A45, `docs/auxiliary_axioms.md` §III.E). Keeping it a
+  sibling class — not a parent of `Pars2Axioms` — is the
+  `StatedAxioms`/`Pars1Axioms` pattern: a world can satisfy the stated
+  Pars II axioms while falsifying A6's reading, which is exactly what
+  a demotion bench would need. -/
+
+/-- **A6 (A45)** — a true idea's objective content is exactly its
+    ideatum. Encoded as the biconditional over ideas:
+    `objContinetur i x ↔ ideaOf i x`; the ⟸ direction is the axiom's
+    literal force (*the idea of `x` has `x` as objective content*, i.e.
+    it agrees with its ideatum), the ⟹ direction is *convenire* read as
+    agreement rather than mere inclusion (an idea cannot objectively
+    contain what it is not the idea of) — disclosed as the stronger
+    reading, and discharged by every model in `Ethica/Pars2/Models/`.
+
+    **What is deliberately NOT encoded** (and why): the demonstratio
+    gloss A6 carries in Pars I P30 — *"id quod in intellectu objective
+    continetur, debet necessario in natura dari"* (what is objectively
+    contained in the intellect must necessarily be given in nature) —
+    is **absorbed at this layer**, not omitted for convenience: the
+    nature-side predicate available here is `InGod`, and `InGod` is
+    *provable of every thing* (`prop_15_omneInDeo`: A1 + A1ₑ +
+    P14c1's uniqueness), so the gloss's content collapses into a
+    theorem and a field carrying it would be a fake commitment (it
+    could be discharged by `prop_15` alone). The consequence is
+    disclosed in the A45 register entry ("consequences": A6's
+    reality-direction is monism-absorbed; its agreement-direction is
+    what carries content). The *vera* qualifier is likewise not
+    encoded: the register has no truth predicate at this layer (D4's
+    `intrinsecasVeraeIdeae` is the intrinsic-denomination primitive,
+    not a truth predicate), so the axiom is stated of every idea —
+    the flattening is the same one `Pars1Axioms`' A6 placeholder note
+    anticipates ("the substantive form requires the idea/ideatum
+    machinery introduced in Pars II").
+
+    First load-bearing uses (M3 Task 1): `prop_238_commonNotionsAdequate`
+    and `prop_243_trueIdeaKnowsItself`. -/
+class Pars2Comprehension (Thing : Type u) [Pars2World Thing] : Prop where
+  /-- A6: the objective content of an idea is exactly its ideatum.
+      *Idea vera debet cum suo ideato convenire.* -/
+  ax6_ideaAgreesWithIdeatum :
+    ∀ i x : Thing, Idea i → (objContinetur i x ↔ ideaOf i x)
+
 end Ethica.Pars2

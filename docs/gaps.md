@@ -1640,7 +1640,52 @@ intellect's ideas; the intellect-as-mode classification (GAP-16) is
 the adjacent prerequisite. The GAP-16 family and row 1a6 carry the
 same territory.
 
-**Status**: ⏳ open. Registry row 1p30 (partial, GAP-16 + GAP-34).
+### M3 Task 1 (D15) — the comprehension build: what closed, what remains
+
+**Built** (commit `feat(m3): D15 — objective containment + A6`):
+`objContinetur` as a base-layer `EthicaWorld` vocabulary field (row
+`ont-objContinetur`) and **A6 as the Section III commitment A45**
+(`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`,
+`∀ i x, Idea i → (objContinetur i x ↔ ideaOf i x)`), with
+`docs/auxiliary_axioms.md` §III.E as its register entry.
+
+**Closed**: the *agreement* half — the register can now say that an
+idea's objective content is its ideatum, and two theorems consume it
+for real (`prop_238_commonNotionsAdequate`, `prop_243_trueIdeaKnowsItself`
+each derive an `objContinetur` conjunct). Row 1a6: blocked → **partial**
+(the Pars I placeholder field stays `True`; Pars I has no idea
+vocabulary).
+
+**Absorbed, not closed** (recorded finding): A6's P30 gloss *"id quod
+in intellectu objective continetur, debet necessario in natura dari"*
+is **monism-absorbed**. Its nature-side predicate would be `InGod`,
+which `prop_15_omneInDeo` proves of *every* thing; a field carrying
+the clause could be discharged by P15 alone, i.e. it would be fake
+content. Under P15's monism A6's reality-direction is a theorem, and
+only its agreement-direction carries content. The `vera` qualifier
+stays unencoded for the same reason (no truth predicate at this
+layer).
+
+**Remains open, and is NOT A6's to close** (the key negative result,
+text-anchored): **adequacy transfer**. D4's EXPLICATIO —
+*"Dico intrinsecas ut illam secludam quæ extrinseca est nempe
+convenientiam ideæ cum suo ideato"* (`texts/ethica2_la.txt`,
+DEFINITIONES IV) — defines an adequate idea by its INTRINSIC
+denominations **while explicitly excluding the idea–ideatum
+agreement**, which is precisely A6's content. So no reading of A6 can
+yield adequacy; the two re-route targets (2p38's adequate idea of a
+common property, 2p43's adequate idea-of-idea) keep their adequacy
+steps priced, now as single narrow hypotheses named at their theorem
+docs (GAP-43's `hcommIntrinseca`, GAP-44's `htransfer`), with the
+existence/ideatum/containment halves DERIVED. Also open: idea
+individuation by ideatum (2p4's `hideaObj`) — `convenire` is not
+identity; and the Pars I consumers (1p30, 2p11n) still do not route
+through the relation (P30's antecedent is dead under P15).
+
+**Status**: 🟡 **partial** — agreement half committed (A45); adequacy
+transfer and individuation remain priced (GAP-43, GAP-44, GAP-38).
+Registry rows: 1a6 (partial), 1p30 (partial, GAP-16 + GAP-34), 2p38 /
+2p43 (partial; notes updated).
 
 ---
 
@@ -2322,7 +2367,20 @@ committed register has no machinery:
   mechanised) and the adequate-perception half rides GAP-40's
   `hmindpercipit` territory. Priced: §5 `hcommAdequata` — for a common
   property (`communeOmnibusPartiToti`) with a pertaining idea in a
-  human mind, the mind perceives it and the idea is adequate. The
+  human mind, the mind perceives it and the idea is adequate.
+  **M3 Task 1 (D15) re-route — tried and REPLACED, not retired**:
+  2p7c is in fact already mechanised (`prop_27c_objectiveSequence`,
+  row 2p7c) but delivers a formal→objective ORDER claim, whereas the
+  demonstratio cites it for *"ejus idea … erit necessario in Deo
+  adæquata"* — **the adequacy is not in the corollary's text**.
+  Adequacy cannot be supplied by A6 either (D4's EXPLICATIO excludes
+  the idea–ideatum agreement from adequacy — see GAP-34's M3 note), so
+  the single M2 bridge is now TWO strictly narrower §5 hypotheses,
+  `hcommIntrinseca` (the intrinsic-denomination step) +
+  `hcommPercipitur` (the perception step), with the idea's existence,
+  idea-hood, ideatum and its objective containment with `A` DERIVED
+  (the last from A45). The real ground of the adequacy is the
+  *commonness* of `A` — `communeOmnibusPartiToti`'s content. The
   NEGATIVE half (*"nec A alio modo potest concipi"*) is unstatable (no
   inadequate-conception predicate; `percipitur` is positive — the
   2p8-scope precedent). The corollary's common-notion EXISTENCE half
@@ -2362,7 +2420,8 @@ closes the quatenus half of 2p40's demonstratio; a constrained
 follow-relation on ideas would relocate 2p40's bridge into named
 machinery. Each is a relocation, not an elimination.
 
-**Status**: ⏳ open (§5 hypotheses; GAP-43). Registry rows 2p38–2p41
+**Status**: ⏳ open (§5 hypotheses; GAP-43) — 2p38's bridge narrowed by
+the M3 comprehension build (see its bullet). Registry rows 2p38–2p41
 (partial, GAP-43; 2p38/2p39 additionally GAP-34 + GAP-40; 2p40
 additionally GAP-38's `hideaform` route + GAP-21's `hbridge` route;
 2p41 additionally GAP-34); rows 2p38c / 2p39c / 2p40n1 / 2p40n2
@@ -2399,6 +2458,15 @@ register has no machinery. Six separate pricings:
   mind) derives the idea-of-idea's EXISTENCE and its in-God reference,
   but not its ADEQUACY nor its belonging to the mind — that is the
   idea/ideatum agreement (GAP-34). Priced: §5 `hideaIdeaAdequata`.
+  **M3 Task 1 (D15) re-route — PARTIALLY TAKEN**: the existence half
+  is now really derived in the code (2p3 via
+  `prop_23_ideasOfFollowers`), together with `Idea j`, `ideaOf j i`,
+  `InGod j` and — new with A45 — `objContinetur j i`; the M2 bridge is
+  REPLACED by `htransfer`, which prices exactly the two claims the
+  2p11c move carries (adequacy of `j` + membership in `m`), kept as
+  one hypothesis because the demonstratio does not separate them.
+  A6 cannot close the adequacy step (D4's EXPLICATIO excludes
+  agreement from adequacy).
   NOT faked: *"nec de rei veritate potest dubitare"* — no doubt
   predicate at this layer (2p49n's certainty/falsity contrast is the
   same territory). The scholium's *"veritas norma sui et falsi est"*
@@ -2489,10 +2557,13 @@ pairing; GAP-23 closes `hD7only`; GAP-32 closes 2p48's regress stack
 (the regress itself is already mechanised). Each is a relocation, not an
 elimination.
 
-**Status**: ⏳ open (§5 hypotheses; GAP-44). Registry rows 2p43–2p49
-(partial; per-row GAP lists carry the families), 2p44c1 / 2p44c2 /
-2p49c (partial), 2p43n / 2p44n / 2p47n / 2p48n / 2p49n (deferred,
-quoted — the 1p19n pattern).
+**Status**: ⏳ open (§5 hypotheses; GAP-44) — **2p43 narrowed by the M3
+comprehension build** (D15): existence/idea-hood/ideaOf/in-God are now
+derived and `htransfer` prices only the 2p11c adequacy-and-membership
+move (see the 2p43 bullet); the rest of the arc is unchanged. Registry
+rows 2p43–2p49 (partial; per-row GAP lists carry the families),
+2p44c1 / 2p44c2 / 2p49c (partial), 2p43n / 2p44n / 2p47n / 2p48n /
+2p49n (deferred, quoted — the 1p19n pattern).
 
 ---
 

@@ -1835,6 +1835,7 @@ end prop_223
 
 section prop_238
 variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Comprehension Thing]
 
 /-- **Prop. II.38** — those things which are common to all, and which
     are equally in a part and in the whole, cannot be conceived except
@@ -1846,64 +1847,107 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     equally in a part and in the whole, cannot be conceived except
     adequately."
 
-    Demonstratio (quoted, opening and close): *Sit A aliquid quod
-    omnibus corporibus commune quodque æque in parte cujuscunque
-    corporis ac in toto est. Dico A non posse concipi nisi adæquate.
-    Nam ejus idea (per corollarium propositionis 7 hujus) erit
-    necessario in Deo adæquata … mens igitur (per corollarium
-    propositionis 11 hujus) A necessario adæquate percipit … nec A
-    alio modo potest concipi.*
+    Demonstratio (quoted, opening and close, verified at the
+    PROPOSITIO XXXVIII marker of `texts/ethica2_la.txt`): *Sit A
+    aliquid quod omnibus corporibus commune quodque æque in parte
+    cujuscunque corporis ac in toto est. Dico A non posse concipi nisi
+    adæquate. Nam ejus idea (per corollarium propositionis 7 hujus)
+    erit necessario in Deo adæquata tam quatenus ideam corporis humani
+    quam quatenus ideas habet ejusdem affectionum … mens igitur (per
+    corollarium propositionis 11 hujus) A necessario adæquate percipit
+    idque tam quatenus se quam quatenus suum vel quodcunque externum
+    corpus percipit nec A alio modo potest concipi.*
 
     Mechanisation: for a common property `A` (`communeOmnibusPartiToti`,
-    the new 2p38 vocabulary) and a human mind `m` with an idea of `A`
+    the 2p38 vocabulary) and a human mind `m` with an idea of `A`
     pertaining to its essence, the mind PERCEIVES `A` (`percipitur A`,
-    the felt-perception flattening, the 2p19 precedent) and A's idea is
-    ADEQUATE (`IdeaAdequata`) — the positive content of "cannot be
-    conceived except adequately" — packaged with the in-God halves (P15
-    for `A` and for the adequate idea).
+    the felt-perception flattening, the 2p19 precedent) and `A`'s
+    pertaining idea is ADEQUATE (`IdeaAdequata`, assembled in-proof from
+    `Idea` + the intrinsic-denomination step) — the positive content of
+    "cannot be conceived except adequately" — packaged with the in-God
+    halves (P15 for `A` and for the idea) and with `objContinetur i A`,
+    the objective-containment fact A6 supplies (DERIVED, see below).
 
-    §5 hypothesis `hcommAdequata` (GAP-43, pricing GAP-34 + GAP-40):
-    the demonstratio's own route is 2p7c (*"ejus idea … erit necessario
-    in Deo adæquata"*) + 2p11c — 2p7c's adequacy machinery is GAP-34's
-    territory (2p7's corollary is a downstream row, not mechanised) and
-    the adequate-perception half rides GAP-40's `hmindpercipit`
-    territory; the bridge travels as one §5 hypothesis of the needed
-    shape, with the pertaining idea supplied at the call site (the 2p12
-    `hconst` pattern).
+    ## M3 Task 1 (D15) — the 2p7c + 2p11c re-route: what it delivers
+    ## and the exact step it does not
 
-    Pricing options considered for the bridge (recorded per the
-    pricing discipline):
-    (a) *Derive from 2p7's bridges + the P15 coverage* — the
-        demonstratio's own route; rejected: 2p7c's adequacy half is
-        exactly what the register lacks (the idea/ideatum agreement,
-        GAP-34), so the "derivation" would be a priced bridge in
-        hypothesis clothing (the 2p12 option-(a) precedent).
-    (b) *The adequacy bridge as one §5 hypothesis of the needed
-        shape* — CHOSEN.
-    (c) *Section III axiom on `CausalAxioms`* — rejected on the
-        A27-precedent test: the adequacy of a common property's idea
-        is per-property content, not structural causal machinery.
+    The §5 bridge `hcommAdequata` of M2 priced the whole conclusion in
+    one hypothesis. Retried now against the *demonstratio's own* route,
+    the bridge splits into two steps with different fates:
 
-    NOT carried (disclosed): the negative half (*"nec A alio modo
-    potest concipi"* — A cannot be conceived INADEQUATELY) is
-    unstatable (no inadequate-conception predicate; `percipitur` is
-    positive — the 2p8-scope precedent); the corollary's common-notion
-    EXISTENCE half (*"dari quasdam ideas sive notiones omnibus
-    hominibus communes"*) rides Lemma 2 of the physical interlude, not
-    mechanised (GAP-41's family) — quoted, row 2p38c deferred. -/
+    (i) **The 2p7c step — mechanised, but weaker than the demonstratio
+        needs.** 2p7's corollary is NOT yet another row to build:
+        `prop_27c_objectiveSequence` already mechanises it (row 2p7c)
+        and gives, for a caused pair, ideas of both things in God with
+        the idea-side connection. The corollary's Latin is
+        *"quicquid ex infinita Dei natura sequitur formaliter, id omne
+        ex Dei idea eodem ordine eademque connexione sequitur in Deo
+        objective"* — a formal→objective ORDER claim. The *demonstratio*
+        of 2p38 cites it for a stronger claim, *"ejus idea … erit
+        necessario in Deo **adæquata**"* (the idea will be adequate in
+        God). **That adequacy is not in the corollary's text**: the
+        corollary says the objective sequence mirrors the formal one;
+        it never says the mirrored ideas are *adequate*. So the
+        demonstratio's citation leap is Spinoza's, not the register's,
+        and mechanising 2p7c (done) does not close it.
+
+    (ii) **The adequacy step — blocked by D4's own definition, not by
+        missing machinery.** With A6 in place (A45) we can now DERIVE
+        the comprehension half this theorem needs: `objContinetur i A`
+        follows from `ideaOf i A` by
+        `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`. What A6 cannot
+        deliver is adequacy, and the reason is textual and exact — D4's
+        EXPLICATIO (`texts/ethica2_la.txt`, DEFINITIONES IV): *"Dico
+        intrinsecas ut illam secludam quæ extrinseca est nempe
+        convenientiam ideæ cum suo ideato."* Adequacy is defined as the
+        idea's INTRINSIC denominations **with the agreement-of-idea-with-
+        ideatum — precisely A6's content — explicitly excluded**. An
+        axiom about the extrinsic agreement therefore cannot, by the
+        text's own definitional stipulation, yield adequacy; a field
+        that did would be contradicting D4, not formalising A6.
+        The genuine ground of 2p38's adequacy is the *commonness* of `A`
+        (equally in part and whole), which is `communeOmnibusPartiToti`'s
+        content and no axiom's — exactly the per-property step the
+        demonstratio's *"tam quatenus ideam corporis humani quam
+        quatenus ideas habet ejusdem affectionum"* spells out.
+
+    (iii) **The 2p11c step (perception)** — unchanged: `percipitur` is
+        positive vocabulary (2p8-scope precedent) and the mind-side
+        transfer rides GAP-40's `hmindpercipit` territory.
+
+    **Net effect of the re-route** (honest accounting): the single M2
+    bridge is REPLACED by two strictly narrower §5 hypotheses —
+    `hcommIntrinseca` (the intrinsic-denomination step that D4 isolates)
+    and `hcommPercipitur` (the perception step) — and the conclusion
+    gains the derived conjunct `objContinetur i A`. What is no longer
+    assumed: the *existence*, *idea-hood* and *ideatum* of the adequate
+    idea (now read off the call-site `hconst`) and its agreement with
+    `A` (now A6's). What remains assumed is exactly the step D4 forbids
+    A6 to supply, named once instead of bundled.
+
+    NOT carried (disclosed): the negative half (*"nec A alio modo potest
+    concipi"* — A cannot be conceived INADEQUATELY) is unstatable (no
+    inadequate-conception predicate; `percipitur` is positive — the
+    2p8-scope precedent); the corollary's common-notion EXISTENCE half
+    (*"dari quasdam ideas sive notiones omnibus hominibus communes"*)
+    rides Lemma 2 of the physical interlude, not mechanised (GAP-41's
+    family) — quoted, row 2p38c deferred. -/
 theorem prop_238_commonNotionsAdequate
     (hexists : ∃ g : Thing, IsGod g)
-    (hcommAdequata : ∀ A m : Thing, communeOmnibusPartiToti A →
-      Mens m →
-      (∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) →
-      percipitur A ∧ ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i)
+    (hcommIntrinseca : ∀ A : Thing, communeOmnibusPartiToti A →
+      ∀ i : Thing, Idea i → ideaOf i A → intrinsecasVeraeIdeae i)
+    (hcommPercipitur : ∀ A : Thing, communeOmnibusPartiToti A →
+      percipitur A)
     (A m : Thing) (hcomm : communeOmnibusPartiToti A) (_hm : Mens m)
     (hconst : ∃ i : Thing, Idea i ∧ ideaOf i A ∧ pertinetEssentiae i m) :
     percipitur A ∧ InGod hexists A ∧
-    ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i ∧ InGod hexists i := by
-  obtain ⟨hpA, i, hIdea, hof, hAd⟩ := hcommAdequata A m hcomm _hm hconst
-  exact ⟨hpA, prop_15_omneInDeo hexists A,
-    ⟨i, hIdea, hof, hAd, prop_15_omneInDeo hexists i⟩⟩
+    ∃ i : Thing, Idea i ∧ ideaOf i A ∧ IdeaAdequata i ∧ InGod hexists i ∧
+      objContinetur i A := by
+  obtain ⟨i, hIdea, hof, _hper⟩ := hconst
+  have hAd : IdeaAdequata i := ⟨hIdea, hcommIntrinseca A hcomm i hIdea hof⟩
+  exact ⟨hcommPercipitur A hcomm, prop_15_omneInDeo hexists A,
+    ⟨i, hIdea, hof, hAd, prop_15_omneInDeo hexists i,
+      (Pars2Comprehension.ax6_ideaAgreesWithIdeatum i A hIdea).mpr hof⟩⟩
 
 end prop_238
 
@@ -2127,6 +2171,7 @@ end prop_241
 
 section prop_243
 variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Comprehension Thing]
 
 /-- **Prop. II.43** — he who has a true idea simultaneously knows that
     he has a true idea, and cannot doubt of the truth of the thing
@@ -2138,39 +2183,69 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     has a true idea, and cannot doubt of the truth of the thing
     perceived."
 
-    Demonstratio (quoted, opening): *Idea vera in nobis est illa quæ in
-    Deo quatenus per naturam mentis humanæ explicatur, est adæquata
+    Demonstratio (quoted, opening, verified at the PROPOSITIO XLIII
+    marker of `texts/ethica2_la.txt`): *Idea vera in nobis est illa quæ
+    in Deo quatenus per naturam mentis humanæ explicatur, est adæquata
     (per corollarium propositionis 11 hujus). Ponamus itaque dari in
     Deo quatenus per naturam mentis humanæ explicatur, ideam adæquatam
     A. Hujus ideæ debet necessario dari etiam in Deo idea quæ ad Deum
     eodem modo refertur ac idea A (per propositionem 20 hujus cujus
-    demonstratio universalis est).*
+    demonstratio universalis est). At idea A ad Deum referri supponitur
+    quatenus per naturam mentis humanæ explicatur; ergo etiam idea ideæ
+    A ad Deum eodem modo debet referri hoc est (per idem corollarium
+    propositionis 11 hujus) hæc adæquata idea ideæ A erit in ipsa mente
+    quæ ideam adæquatam A habet.*
 
     Mechanisation (the idea-of-idea LOOP): from an adequate idea `i`
     pertaining to a human mind `m`, produce an idea `j` OF `i` that is
     itself adequate and pertains to the same mind — the *"simul scit se
-    veram habere ideam"* half read at the idea-level (2p20's
-    machinery is `prop_220_ideaOfMindInGod`; 2p3's idea-forming route
-    is `hideaform`). Derived halves: `i` and `j` in God (P15). The bridge
-    `hideaIdeaAdequata` (GAP-44, over GAP-34's family) carries all
-    three of the idea-of-idea's conjuncts — its EXISTENCE, its
-    ADEQUACY, and its pertaining to the mind — because only the first
-    is derivable (2p3/`hideaform`, the same route `prop_220` uses); the
-    other two are the priced step.
+    veram habere ideam"* half read at the idea-level.
 
-    Pricing options considered for the bridge (per the pricing
+    ## M3 Task 1 (D15) — the 2p20 re-route: three of five conjuncts now
+    ## DERIVED, the other two still priced
+
+    **Derived** (2p3's idea-forming route through
+    `prop_23_ideasOfFollowers`, the machinery `prop_220_ideaOfMindInGod`
+    runs on — the demonstratio's *"hujus ideæ debet necessario dari
+    etiam in Deo idea … cujus demonstratio universalis est"*): the
+    idea-of-idea's EXISTENCE (`Idea j`), its ideatum (`ideaOf j i`), its
+    in-God reference (`InGod j`, P15), and — new with A6 (A45) — its
+    objective-content fact `objContinetur j i`
+    (`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`). The §5 idea-forming
+    bridge `hideaform` (GAP-38) travels here, as it does in every Pars II
+    theorem that needs an idea to exist.
+
+    **Still priced**, in one narrowed hypothesis `htransfer`: (1) the
+    adequacy of `j` (*"hæc adæquata idea ideæ A"*) and (2) its belonging
+    to the same mind (*"erit in ipsa mente quæ ideam adæquatam A
+    habet"*) — kept as ONE hypothesis because the demonstratio does not
+    separate them: both are carried by the single 2p11c move (*"ad Deum
+    eodem modo referri … per idem corollarium propositionis 11"*), and
+    splitting them would price one textual step twice (the `hpersist`
+    inverse).
+
+    **Why A6 does not close the adequacy step** (the honest blocking
+    step, with its text): A6 supplies *agreement of idea with ideatum*,
+    and D4's EXPLICATIO defines adequate ideas as having the intrinsic
+    denominations **with that very agreement excluded** — *"Dico
+    intrinsecas ut illam secludam quæ extrinseca est nempe
+    convenientiam ideæ cum suo ideato"* (`texts/ethica2_la.txt`,
+    DEFINITIONES IV). So the transfer of ADEQUACY is not an A6 theorem;
+    it is the 2p11c reference-transfer claim (God refers the idea-of-
+    idea the same way he refers the idea), which the register has only
+    as `pertinetEssentiae` vocabulary and no rule transporting. The
+    re-route therefore narrows the price — it does not retire it.
+
+    Pricing options considered for `htransfer` (recorded per the pricing
     discipline):
     (a) *Derive from 2p20's universal proof plus 2p11c* — the
-        demonstratio's own route; rejected: 2p20's machinery (via
-        2p3/`hideaform`) delivers the idea-of-idea's EXISTENCE and its
-        in-God reference, but the adequacy of that idea and its being
-        "in ipsa mente" need the idea/ideatum agreement (GAP-34) — a
-        priced bridge in hypothesis clothing (the 2p12 option-(a)
-        precedent). Splitting the derivable conjunct out would leave
-        the same adequacy bridge to pay and only add plumbing, so the
-        one hypothesis carries the whole shape.
-    (b) *The idea-of-idea adequacy bridge as one §5 hypothesis of the
-        needed shape* — CHOSEN.
+        demonstratio's own route; PARTIALLY TAKEN (above): the existence
+        half now derives, the 2p11c reference-transfer half has no
+        register rule (the `pertinetEssentiae` transport is unconstrained
+        vocabulary, GAP-40's family).
+    (b) *The remaining transfer as one §5 hypothesis* — CHOSEN, narrowed
+        to the two claims the 2p11c move carries, existence no longer
+        among them.
     (c) *Section III axiom on `CausalAxioms`* — rejected on the
         A27-precedent test: the self-adequacy of ideas is per-idea
         epistemic content, not structural causal machinery.
@@ -2183,44 +2258,21 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     quoted-not-formalised (row 2p43n, the 1p19n pattern). -/
 theorem prop_243_trueIdeaKnowsItself
     (hexists : ∃ g : Thing, IsGod g)
-    (hideaIdeaAdequata : ∀ m i : Thing, Mens m → IdeaAdequata i →
-      pertinetEssentiae i m →
-      ∃ j : Thing, Idea j ∧ ideaOf j i ∧ IdeaAdequata j ∧
-        pertinetEssentiae j m)
-    (m i : Thing) (_hm : Mens m) (_hAd : IdeaAdequata i)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (htransfer : ∀ m i j : Thing, Mens m → IdeaAdequata i →
+      pertinetEssentiae i m → Idea j → ideaOf j i →
+      IdeaAdequata j ∧ pertinetEssentiae j m)
+    (m i : Thing) (hm : Mens m) (hAd : IdeaAdequata i)
     (hper : pertinetEssentiae i m) :
     ∃ j : Thing, Idea j ∧ ideaOf j i ∧ IdeaAdequata j ∧
-      pertinetEssentiae j m ∧ InGod hexists i ∧ InGod hexists j := by
-  obtain ⟨j, hIj, hofj, hAdj, hperj⟩ :=
-    hideaIdeaAdequata m i _hm _hAd hper
+      pertinetEssentiae j m ∧ InGod hexists i ∧ InGod hexists j ∧
+      objContinetur j i := by
+  obtain ⟨j, hIj, hofj, _hInG⟩ := prop_23_ideasOfFollowers hexists hideaform i
+  obtain ⟨hAdj, hperj⟩ := htransfer m i j hm hAd hper hIj hofj
   exact ⟨j, hIj, hofj, hAdj, hperj,
-    prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists j⟩
-
-/-! ## Propositio II.43, Scholium — quoted, not formalised (row 2p43n)
-
-  LA (opening): *In scholio propositionis 21 hujus partis explicui quid
-  sit idea ideæ sed notandum præcedentem propositionem per se satis
-  esse manifestam. Nam nemo qui veram habet ideam, ignorat veram ideam
-  summam certitudinem involvere …*
-  EN (Elwes): "I explained in the note to II. xxi. what is meant by the
-  idea of an idea ; but we may remark that the foregoing proposition is
-  in itself sufficiently plain.  No one, who has a true idea, is
-  ignorant that a true idea involves the highest certainty."
-
-  ANCHOR (verbatim, quoted-not-formalised): LA *Sane sicut lux seipsam
-  et tenebras manifestat, sic veritas norma sui et falsi est.* EN
-  (Elwes): "Even as light displays both itself and darkness, so is
-  truth a standard both of itself and of falsity." The 1p19n pattern:
-  the norm-of-truth thesis is the scholium's own image, not a theorem
-  of this development — the register has no falsity predicate (2p35 /
-  GAP-34) and no norm relation, so there is nothing for the sentence
-  to be *about* in Lean. The scholium's remaining questions (why men
-  have false ideas; how one can be sure one's ideas agree with their
-  objects) are answered by Spinoza through 2p19–2p35 and the 2p11c
-  *pars infiniti Dei intellectus* clause — all quoted, none encoded.
-  The "certitudo" vocabulary the scholium introduces is not added: no
-  theorem here consumes it (the 2p49n quoting below records the
-  connection Spinoza himself draws back to this scholium). -/
+    prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists j,
+    (Pars2Comprehension.ax6_ideaAgreesWithIdeatum j i hIj).mpr hofj⟩
 
 end prop_243
 
@@ -2505,8 +2557,13 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
 
     Mechanisation: the demonstratio's own reduction is *"per
     propositionem 38"* — so the theorem consumes 2p38's priced bridge
-    shape verbatim (`hcommAdequata`, the same §5 hypothesis
-    `prop_238_commonNotionsAdequate` takes → GAP-43) plus the
+    shape verbatim (`hcommAdequata` → GAP-43; note the M3 Task 1
+    re-route narrowed *2p38's own* hypothesis into
+    `hcommIntrinseca` + `hcommPercipitur`, but this consumer is left on
+    the M2 bundle shape: its conclusion has no `percipitur` conjunct, so
+    it needs only the adequacy half, and re-shaping it would be churn
+    without a mechanisation gain — recorded rather than silently
+    diverging) plus the
     demonstratio's identification step *"id quod cognitionem dat …
     omnibus commune et æque in parte ac in toto est"* as
     `hcognitioDeiCommunis` (GAP-44). Given a cognition `c` of God's

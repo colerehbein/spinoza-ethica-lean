@@ -190,6 +190,9 @@ instance ethicaWorld : EthicaWorld T where
   freelyExistent _ := True
   constrained _ := False
   eternal _ := True
+  -- A6 vocabulary (row ont-objContinetur): empty — the counter-models
+  -- carry no idea vocabulary (disclosed, the HubUnit precedent).
+  objContinetur _ _ := False
 
 /-- `T` satisfies the stated-axiom register. Every field discharges
     trivially because the ontological/conceptual predicates are
@@ -349,6 +352,9 @@ instance ethicaWorld : EthicaWorld T where
   freelyExistent _ := True
   constrained _ := False
   eternal _ := True
+  -- A6 vocabulary (row ont-objContinetur): empty — the counter-models
+  -- carry no idea vocabulary (disclosed, the HubUnit precedent).
+  objContinetur _ _ := False
 
 /-- `T` satisfies the stated-axiom register, exactly as in the A12
     model (constant ontological predicates; A10 holds because every

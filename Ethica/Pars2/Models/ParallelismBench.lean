@@ -12,8 +12,9 @@
   extension) that:
 
   1. satisfies the FULL register — every `Pars1Axioms`, `CausalAxioms`
-     and `Pars2Axioms` field, on a single shared `EthicaWorld` (the D10
-     hub pattern, as `HubUnit.lean`);
+     and `Pars2Axioms` field AND the M3 comprehension commitment A6
+     (`Pars2Comprehension`, `pars2ComprehensionB` below), on a single
+     shared `EthicaWorld` (the D10 hub pattern, as `HubUnit.lean`);
   2. carries BOTH §5 bridge hypotheses of 2p7 (`hideaord` forward and
      `hideaordConv` converse — the model is a witness that the priced
      bridges are satisfiable, not vacuous);
@@ -75,6 +76,12 @@ instance ethicaWorldB : EthicaWorld Bool where
   freelyExistent x              := x = true
   constrained x                 := x = false
   eternal x                     := x = true
+  -- A6 vocabulary (row ont-objContinetur), read honestly on this
+  -- world: `true` is the only idea (`Idea _ := True`, `ideaOf i _ :=
+  -- i = true` in `pars2HubB`), so `i` objectively contains everything
+  -- iff `i` is that one idea. This is the unique extension satisfying
+  -- A6 here (see `benchPars2Comprehension` below) — not a free choice.
+  objContinetur i _             := i = true
 
 /-- All Pars I base axioms hold on `Bool`. Only `true` is a substance;
     `false` is in alio (a mode). -/
@@ -208,6 +215,18 @@ instance pars2AxiomsB : Pars2Axioms Bool where
     ⟨false, true, false, rfl, trivial, trivial, by decide⟩
   ax25_nullaResSingularisPraeterCorporaEtCogitandiModos _ _ hp :=
     hp.elim
+
+/-- **A6 (A45) holds on this world** — the bench keeps its
+    full-register claim after the M3 comprehension build: `ideaOf i x`
+    and `objContinetur i x` are the same proposition here (`i = true`),
+    so the agreement biconditional is `Iff.rfl`. Note this is not
+    vacuous in the interesting direction: the world's one idea
+    objectively contains EVERY thing, which is exactly the 2p3/2p7c
+    shape (`idea Dei` as the idea of everything) — A6 is satisfied by
+    a world whose objective-content relation is maximally wide, which
+    is why `pointwiseIdentityFails` survives A6. -/
+instance pars2ComprehensionB : Pars2Comprehension Bool where
+  ax6_ideaAgreesWithIdeatum _ _ _ := Iff.rfl
 
 /-! ## The witnesses the §5 hypotheses need -/
 

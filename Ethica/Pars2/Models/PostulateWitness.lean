@@ -50,6 +50,12 @@
   Airtight caveat (disclosed): the set is satisfiable TODAY; a future
   constraint on the still-unconstrained vocabulary could still make
   it jointly inconsistent — rerun this witness after any such change.
+  The witness also carries A6 (M3 Task 1): `Idea _ := True` with
+  `ideaOf i _ := i = Pw.god` forces `objContinetur i _ := i = Pw.god`
+  (the `pars2ComprehensionW` instance), so the comprehension axiom is
+  satisfied NON-vacuously here (the god-idea contains every thing — the
+  2p3 shape).
+
   The witness satisfies the ENCODED postulate fields, not the text's
   full content (the motion/rest mechanics, the recursive composition
   operator, the surface-change machinery — GAP-41's disclosures are
@@ -110,6 +116,11 @@ instance ethicaWorldW : EthicaWorld Pw where
   freelyExistent x              := x = Pw.god
   constrained x                 := x ≠ Pw.god
   eternal x                     := x = Pw.god
+  -- A6 vocabulary (row ont-objContinetur): `Pw.god` is the only idea
+  -- (`Idea _ := True`, `ideaOf i _ := i = Pw.god` in `pars2HubW`), so
+  -- the comprehension relation coincides with that one idea's content
+  -- — forced, not chosen (see `benchPars2Comprehension` below).
+  objContinetur i _             := i = Pw.god
 
 /-- All Pars I base axioms hold on `Pw`: the A1/A2 disjunctions are
     classical excluded instances of `x = god` ( Classical.choice is on
@@ -252,6 +263,13 @@ instance pars2AxiomsW : Pars2Axioms Pw where
     ⟨Pw.body, Pw.fluid, Pw.soft, Or.inl rfl, rfl, rfl, fluid_ne_soft⟩
   ax25_nullaResSingularisPraeterCorporaEtCogitandiModos _ _ hp :=
     hp.elim
+
+/-- **A6 (A45) holds on this world**: `ideaOf i x` and
+    `objContinetur i x` are the same proposition (`i = Pw.god`), so the
+    agreement biconditional is `Iff.rfl` — the god-idea objectively
+    contains every thing (the 2p3 shape). -/
+instance pars2ComprehensionW : Pars2Comprehension Pw where
+  ax6_ideaAgreesWithIdeatum _ _ _ := Iff.rfl
 
 /-! ## The POSTULATA discharged non-vacuously -/
 

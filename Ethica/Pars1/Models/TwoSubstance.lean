@@ -79,6 +79,9 @@ instance ethicaWorld : EthicaWorld TwoSubst where
   freelyExistent                _   := True
   constrained                   _   := False
   eternal                       _   := True
+  -- A6 vocabulary (row ont-objContinetur): empty — no idea vocabulary
+  -- on this Bennett-line world (disclosed; the HubUnit precedent).
+  objContinetur                 _ _ := False
 
 /-! ## Sanity checks (no `Pars1Axioms` needed) -/
 

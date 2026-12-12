@@ -108,6 +108,11 @@ instance ethicaWorld : EthicaWorld ThingT where
   eternal
     | ThingT.necessary => True
     | ThingT.contingent => False
+  -- A6 vocabulary (row ont-objContinetur): empty — this world has no
+  -- idea vocabulary at all (`Pars2World` is not instantiated here), so
+  -- the comprehension relation is honestly empty (the HubUnit
+  -- precedent, disclosed).
+  objContinetur _ _ := False
 
 /-- `ModalEthicaWorld` instance: `necessary` exists at every world,
     `contingent` only at `w0`. The non-uniform graph is what makes
