@@ -1,0 +1,54 @@
+/-
+  Spinoza, *Ethica* Pars III — satisfiability witness for `Pars3World`.
+
+  The finding (kernel-checked): the eleven Pars III vocabulary fields
+  are simultaneously satisfiable over the existing seven-element
+  witness world `Pw` (`Ethica/Pars2/Models/PostulateWitness.lean`),
+  which already carries the full committed register (every
+  `Pars1Axioms`, `CausalAxioms`, `Pars2Axioms`, `Pars2Comprehension`
+  and `Pars2Postulata` field). Since every Pars III field is an
+  unconstrained `→ Prop`, they are all set to `False` here — this is
+  the maximal disclosure rather than a claim of textual adequacy: the
+  Part III theorems' §5 bridges are hypotheses, so they are vacuously
+  satisfiable on this world and the witness says nothing about them.
+
+  What it does establish: extending `Pars2World` to `Pars3World` adds
+  no contradiction, so no model migration is needed for the three
+  Pars II witnesses (`HubUnit`, `ParallelismBench`, `PostulateWitness`
+  instantiate `Pars2World`, whose field set is unchanged) and no §6(d)
+  migration flag is owed for D18.
+
+  No registry row: an `instance` is not a `theorem`, and the coverage
+  script enumerates theorems only. The `example` below is the
+  kernel-checked instance-resolution check.
+-/
+import Ethica.Pars2.Models.PostulateWitness
+import Ethica.Pars3.Definitions
+
+namespace Ethica.Pars3.Models.Witness
+
+open Ethica.Pars1 Ethica.Pars2 Ethica.Pars2.Models.PostulateWitness
+
+/-- `Pars3World` over the seven-element witness world: every Part III
+    field is unconstrained, so all eleven are `False`. -/
+instance pars3WorldW : Pars3World Pw where
+  toPars2World := pars2HubW.toPars2World
+  CausaAdequata := fun _ _ => False
+  CausaInadaequata := fun _ _ => False
+  affectioCorporis := fun _ _ => False
+  augetPotentiam := fun _ _ => False
+  minuitPotentiam := fun _ _ => False
+  transitioAdMajoremPerfectionem := fun _ => False
+  transitioAdMinoremPerfectionem := fun _ => False
+  imaginatioDefixa := fun _ => False
+  determinat := fun _ _ => False
+  oriturEx := fun _ _ => False
+  essentiaDeterminataAdAgendum := fun _ _ => False
+
+/-- Instance resolution: the witness world is a `Pars3World`, and hence
+    (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/
+example : Pars3World Pw := inferInstance
+
+example : Ethica.Pars3.Pars3World Pw := pars3WorldW
+
+end Ethica.Pars3.Models.Witness

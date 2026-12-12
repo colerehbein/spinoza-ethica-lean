@@ -4708,6 +4708,388 @@
       "gaps": [],
       "notes": "The ≥3-element requirement of GAP-41's constructibility note, kernel-checked: ∃ x y z : Pw, x ≠ y ∧ y ≠ z ∧ x ≠ z (god, body, fluid — constructor-injection distinctness; Ethica/Pars2/Models/PostulateWitness.lean).",
       "pars": 2
+    },
+    {
+      "id": "3d1",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.CausaAdequata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Causam adæquatam appello eam cujus effectus potest clare et distincte per eandem percipi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By an adequate cause, I mean a cause through which its effect can be clearly and distinctly perceived"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "`CausaAdequata c e` — 'c is the adequate cause of e' (`Ethica/Pars3/Definitions.lean`, `Pars3World` field — Pars III D1). **Vocabulary, not an axiom**. Primitive, not a def over a clarity predicate: the register has no 'clearly and distinctly perceived through' relation (Pars II's `percipitur` is unary, A4''s *sentimus*), so D1's content is carried by the relation's reading (disclosed, GAP-45). D1's second half is the separate field `CausaInadaequata` (row ont3-CausaInadaequata); no relation between the two is committed. Consumed by `Agit`/`Patitur` (row 3d2) and `Actio`/`Passio` (row 3d3)."
+    },
+    {
+      "id": "3d2",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Agit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nos tum agere dico cum aliquid in nobis aut extra nos fit cujus adæquata sumus causa"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "I say that we act when anything takes place, either within us or externally to us, whereof we are the adequate cause"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "`Agit x` := `∃ e, CausaAdequata x e` and `Patitur x` := `∃ e, CausaInadaequata x e` **by definition** (Pars III D2, `Ethica/Pars3/Definitions.lean`) — the definition's own existential shape ('aliquid … cujus adæquata sumus causa'). NOT encoded: the in-nobis / extra-nos scope distinction (no inside/outside relation at this layer); the existential over both ranges is the definitional core (disclosed). Consumed by `Actio`/`Passio` and by `prop_31_mensAgitEtPatitur` (the §5 bridges `hagit`/`hpatitur`, GAP-45)."
+    },
+    {
+      "id": "3d3",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.AffectusCorporis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Per affectum intelligo corporis affectiones quibus ipsius corporis agendi potentia augetur vel minuitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By emotion I mean the modifications of the body, whereby the active power of the said body is increased or diminished"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "Pars III D3 (`Ethica/Pars3/Definitions.lean`): `AffectusCorporis x c` := `Affectus x ∧ affectioCorporis x c ∧ (augetPotentiam x c ∨ minuitPotentiam x c)`, and the EXPLICATIO's action/passion pair as `Actio m x` := `Affectus x ∧ CausaAdequata m x` / `Passio m x` := `Affectus x ∧ CausaInadaequata m x` (relative to the subject `m`, because 'adæquata poss**imus** esse causa' is subject-relative). NOT encoded: the *et simul harum affectionum ideas* clause — the affect's idea-side is the 'affect as confused idea' question the Pars III pattern note (`docs/pars3-affect-note.md`) defers (it is GAP-34's involvement family and would beg Part III's general definition). Power-change is NOT modelled as an exhaustive/exclusive pair (Post. 1 names affections that do neither)."
+    },
+    {
+      "id": "3ad1",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Cupiditas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cupiditas est ipsa hominis essentia quatenus ex data quacunque ejus affectione determinata concipitur ad aliquid agendum"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Desire'' is the actual essence of man, in so far as it is conceived, as determined to a particular activity by some given modification of itself"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition I (*affectuum definitiones*) — `Cupiditas x` := `∃ h, Homo h ∧ essentiaDeterminataAdAgendum x h`. One-place over the essence-as-determined (not a relation to a particular appetite), following D1's EXPLICATIO ('cupiditatis nomine intelligo hominis quoscunque conatus, impetus, appetitus et volitiones'). The *quatenus ex data affectione determinata* clause is carried by the primitive's name (the affection is part of the essence's constitution per the same EXPLICATIO, hence not a separate argument). NOT encoded: the appetite/desire consciousness distinction (the EXPLICATIO's own 'nullam agnoscere differentiam')."
+    },
+    {
+      "id": "3ad2",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Laetitia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Lætitia est hominis transitio a minore ad majorem perfectionem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Pleasure'' is the transition of a man from a less to a greater perfection"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition II — `Laetitia x` := `transitioAdMajoremPerfectionem x`, a thin alias over the primitive of the same reading (the GAP-9 `Free`/`freelyExistent` precedent). The one substantive word — *transitio*, argued for in the EXPLICATIO ('Dico transitionem. Nam lætitia non est ipsa perfectio') — is carried by the primitive: no comparison-of-perfections operator exists (Pars II's `Perfectio` is a plain predicate, D6's reality synonym). NOT encoded: the 'a minore ad majorem' endpoints as separate arguments."
+    },
+    {
+      "id": "3ad3",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Tristitia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Tristitia est hominis transitio a majore ad minorem perfectionem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Pain'' is the transition of a man from a greater to a less perfection"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition III — `Tristitia x` := `transitioAdMinoremPerfectionem x`, thin alias over its primitive (same note as row 3ad2). Kept a SEPARATE primitive from `Laetitia`: the EXPLICATIO *argues* the two affects' contrariety ('quod tristitia in transitione ad minorem perfectionem consistit, non autem in ipsa minore perfectione'), so encoding it into one signed relation would assume the argument's conclusion."
+    },
+    {
+      "id": "3ad4",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Admiratio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Admiratio est rei alicujus imaginatio in qua mens defixa propterea manet quia hæc singularis imaginatio nullam cum reliquis habet connexionem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Wonder'' is the conception (''imaginatio'') of anything, wherein the mind comes to a stand"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition IV — `Admiratio x` := `imaginatioDefixa x`, thin alias over the primitive. NOT encoded: the *quia*-clause (the singular imagination's lack of connexion with the rest) — no imagination-connexion relation at this layer (2p18's association machinery, GAP-40's family); disclosed on the field. Note the register follows Spinoza's own demotion of wonder ('ego admirationem inter affectus non numero', the D4 EXPLICATIO): the def carries no `Affectus` conjunct."
+    },
+    {
+      "id": "ont3-CausaAdequata",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.CausaAdequata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Causam adæquatam appello eam cujus effectus potest clare et distincte per eandem percipi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By an adequate cause, I mean a cause through which its effect"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`CausaAdequata c e` — 'c is the adequate cause of e' (Pars III D1). **Vocabulary, not an axiom**; unconstrained two-place relation (a world may make it empty or total). Held primitive because the layer has no through-cause clarity relation (Pars II's `percipitur` is unary). Anchor: D1's statement; consumed by `Agit`, `Actio`, and (via §5 bridges) `prop_31_mensAgitEtPatitur` / `prop_33_actionesExIdeisAdequatis`."
+    },
+    {
+      "id": "ont3-CausaInadaequata",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.CausaInadaequata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Inadæquatam autem seu partialem illam voco cujus effectus per ipsam solam intelligi nequit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By an inadequate or partial cause, I mean a cause through which, by itself, its effect cannot be understood"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`CausaInadaequata c e` — 'c is the inadequate (partial) cause of e' (D1 second half). **Vocabulary, not an axiom**; kept apart from `CausaAdequata` (the text names both, commits no relation between them; D2's *at contra* is a contrast of readings, not an encoded exclusivity). Consumed by `Patitur`, `Passio`."
+    },
+    {
+      "id": "ont3-affectioCorporis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.affectioCorporis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Per affectum intelligo corporis affectiones quibus ipsius corporis agendi potentia augetur vel minuitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By emotion I mean the modifications of the body, whereby the active power of the said body is increased"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`affectioCorporis f c` — 'f is an affection (modification) of body c' (D3's subject term). **Vocabulary, not an axiom.** Same content as Pars II's `afficitur c f` in the text's own noun direction, so D3 can be stated without the inversion. Consumed by `AffectusCorporis`."
+    },
+    {
+      "id": "ont3-augetPotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.augetPotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quibus ipsius corporis agendi potentia augetur vel minuitur, juvatur vel coercetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the active power of the said body is increased or diminished, aided or constrained"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`augetPotentiam f c` — 'affection f increases body c's power of acting' (D3's *augetur … juvatur*, the aid half folded in as D3's own *vel* pairs them). **Vocabulary, not an axiom.** Not exhaustive with `minuitPotentiam`: Post. 1 names affections that do neither."
+    },
+    {
+      "id": "ont3-minuitPotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.minuitPotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quibus ipsius corporis agendi potentia augetur vel minuitur, juvatur vel coercetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the active power of the said body is increased or diminished, aided or constrained"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`minuitPotentiam f c` — 'affection f diminishes body c's power of acting' (D3's *minuitur … coercetur*, the constraint half folded in). **Vocabulary, not an axiom**; no relation to `augetPotentiam` committed (Post. 1's third class of affections is neither)."
+    },
+    {
+      "id": "ont3-transitioAdMajoremPerfectionem",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.transitioAdMajoremPerfectionem",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Lætitia est hominis transitio a minore ad majorem perfectionem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is the transition of a man from a less to a greater perfection"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`transitioAdMajoremPerfectionem t` — 't is a transition from a lesser to a greater perfection' (affect def. II). **Vocabulary, not an axiom.** The *transition* reading (D3-EXPLICATIO: 'Dico transitionem … lætitia non est ipsa perfectio') is carried by the primitive's name: no comparison-of-perfections operator exists at this layer. Consumed by `Laetitia` (row 3ad2)."
+    },
+    {
+      "id": "ont3-transitioAdMinoremPerfectionem",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.transitioAdMinoremPerfectionem",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Tristitia est hominis transitio a majore ad minorem perfectionem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is the transition of a man from a greater to a less perfection"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`transitioAdMinoremPerfectionem t` — 't is a transition from a greater to a lesser perfection' (affect def. III). **Vocabulary, not an axiom**; a separate primitive from the greater-direction field so that the EXPLICATIO's contrariety argument is not assumed. Consumed by `Tristitia` (row 3ad3)."
+    },
+    {
+      "id": "ont3-imaginatioDefixa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginatioDefixa",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Admiratio est rei alicujus imaginatio in qua mens defixa propterea manet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Wonder'' is the conception (''imaginatio'') of anything, wherein the mind comes to a stand"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginatioDefixa x` — 'x is an imagination on which the mind remains fixed' (affect def. IV's core). **Vocabulary, not an axiom.** NOT encoded: the *quia*-clause (no connexion with the rest) — no imagination-connexion relation at this layer (2p18's association machinery, GAP-40's family); disclosed on the field. Consumed by `Admiratio` (row 3ad4)."
+    },
+    {
+      "id": "ont3-determinat",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.determinat",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nec corpus mentem ad cogitandum nec mens corpus ad motum neque ad quietem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Body cannot determine mind to think, neither can mind determine body to motion or rest"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`determinat x y` — 'x determines y' (P3p2's relation). **Vocabulary, not an axiom.** Encoding disclosure: the text's *ad cogitandum* / *ad motum neque ad quietem* target-slot is folded into the two-place relation (no motion/rest vocabulary at this layer — GAP-41's physical machinery); P3p2's force is unaffected because it denies determination outright. Consumed by `prop_32_necCorpusNecMens`."
+    },
+    {
+      "id": "ont3-oriturEx",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.oriturEx",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mentis actiones ex solis ideis adæquatis oriuntur, passiones autem a solis inadæquatis pendent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the passive states of the mind depend solely on inadequate ideas"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`oriturEx k i` — 'k arises from / depends on i' (P3p3's relation). **Vocabulary, not an axiom.** *oriri ex* and *pendere ab* are encoded as ONE dependence relation (disclosed): the demonstratio treats them as one move, and two relations with no encoded difference would be a fake distinction. Consumed by `prop_33_actionesExIdeisAdequatis`."
+    },
+    {
+      "id": "ont3-essentiaDeterminataAdAgendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.essentiaDeterminataAdAgendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cupiditas est ipsa hominis essentia quatenus ex data quacunque ejus affectione determinata concipitur ad aliquid agendum"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is the actual essence of man, in so far as it is conceived, as determined to a particular activity"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`essentiaDeterminataAdAgendum e h` — 'e is the essence of h determined (by some given affection) to act' (affect def. I's structure). **Vocabulary, not an axiom.** The determining affection is not a separate argument: D1's EXPLICATIO generalises it to any constitution of the essence ('per affectionem humanæ essentiæ quamcumque ejusdem essentiæ constitutionem intelligimus'). Consumed by `Cupiditas` (row 3ad1)."
+    },
+    {
+      "id": "3p1",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_31_mensAgitEtPatitur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens nostra quædam agit, quædam vero patitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Our mind is in certain cases active, and in certain cases passive"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40",
+        "GAP-43",
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "`prop_31_mensAgitEtPatitur` (Pars3/Propositions.lean): `Agit m ∧ Patitur m` from the 2p40s partition (two existence hypotheses `hadeq`/`hinadeq` — 'aliæ adæquatæ sunt, aliæ mutilatæ et confusæ', row 2p40 with its scholia 2p40n1–2p40n2, GAP-43's family) plus TWO separate §5 bridges: `hagit` (adequate idea of the mind → the mind acts — the 2p11c route, GAP-40's arc) and `hpatitur` (inadequate idea → passion). The two directions are NOT fused (hpersist precedent: the text states the two *eatenus* clauses separately). NOT faked: the *quatenus … eatenus* scope restriction — `Agit`/`Patitur` are unary (D2's def), so the scope is carried by the bridges' shape; a scope-restricted encoding needs the ideas-as-parts machinery of GAP-40's family."
+    },
+    {
+      "id": "3p2",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_32_necCorpusNecMens",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nec corpus mentem ad cogitandum nec mens corpus ad motum neque ad quietem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Body cannot determine mind to think, neither can mind determine body to motion or rest"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-40",
+        "GAP-41",
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "`prop_32_necCorpusNecMens` (Pars3/Propositions.lean): `¬ determinat c m ∧ ¬ determinat m c`, the demonstratio's two applications of 2p6's attribute-separation. Priced premises: `hmentisDeterminans` (whatever determines the mind is a mode of thinking — 2p6), `hcorpusNonCogitatio` (a body is not a mode of thinking — a named premise, not derived: `Corpus` is not typed as extension-mode, GAP-41's family), `hcorporisDeterminans` (determinants of body states are not modes of thinking), `hmensCogitatio` (the mind IS a mode of thinking — 2p11, GAP-40's named reading). Encoding disclosure: `determinat` is two-place — the *ad motum neque ad quietem* target-slot is folded in (no motion/rest vocabulary, GAP-41); the proposition's force is unaffected. The *si quid est* hedge needs no encoding."
+    },
+    {
+      "id": "3p3",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_33_actionesExIdeisAdequatis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mentis actiones ex solis ideis adæquatis oriuntur, passiones autem a solis inadæquatis pendent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The activities of the mind arise solely from adequate ideas"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-43",
+        "GAP-45"
+      ],
+      "pars": 3,
+      "notes": "`prop_33_actionesExIdeisAdequatis` (Pars3/Propositions.lean): the statement's two quantified halves, derived from FOUR §5 bridges — per direction an existence bridge (`horigo`/`hpendet`: an action (resp. passion) of the mind arises from some idea of the mind — the demonstratio's *quicquid ex mentis natura sequitur* step) and a *solis* exclusivity bridge (`hsolaAdequata`/`hsolaInadaequata`: nothing an action arises from is inadequate, resp. nothing a passion arises from is adequate). The conclusion's existential carries the adequacy conjunct BECAUSE it composes the two bridges, so the theorem is not a restatement of either. Kept separate per the hpersist precedent (the text's two *solis* clauses are two claims). NOT faked: the *proximus* qualifier ('cujus mens causa est proxima') — no proximate/distant distinction in the register; `oriturEx` carries dependence only. `Actio`/`Passio` are D3-EXPLICATIO defs (row 3d3)."
     }
   ],
   "static": {

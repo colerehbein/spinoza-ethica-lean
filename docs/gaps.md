@@ -1672,8 +1672,10 @@ text-anchored): **adequacy transfer**. D4's EXPLICATIO —
 convenientiam ideæ cum suo ideato"* (`texts/ethica2_la.txt`,
 DEFINITIONES IV) — defines an adequate idea by its INTRINSIC
 denominations **while explicitly excluding the idea–ideatum
-agreement**, which is precisely A6's content. So no reading of A6 can
-yield adequacy; the two re-route targets (2p38's adequate idea of a
+agreement**, which is precisely A6's content. A6's own content is the
+agreement biconditional, and adequacy's intrinsic denominations are not
+in its scope — so no A6 consequence derives them; the two re-route
+targets (2p38's adequate idea of a
 common property, 2p43's adequate idea-of-idea) keep their adequacy
 steps priced, now as single narrow hypotheses named at their theorem
 docs (GAP-43's `hcommIntrinseca`, GAP-44's `htransfer`), with the
@@ -2564,6 +2566,96 @@ move (see the 2p43 bullet); the rest of the arc is unchanged. Registry
 rows 2p43–2p49 (partial; per-row GAP lists carry the families),
 2p44c1 / 2p44c2 / 2p49c (partial), 2p43n / 2p44n / 2p47n / 2p48n /
 2p49n (deferred, quoted — the 1p19n pattern).
+
+---
+
+## GAP-45 — the Pars III opening (P3p1–P3p3): the action/adequacy and determination bridges
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_31_mensAgitEtPatitur`, `prop_32_necCorpusNecMens`,
+`prop_33_actionesExIdeisAdequatis`; registry rows 3p1 / 3p2 / 3p3. New
+vocabulary (all `Pars3World` fields in `Ethica/Pars3/Definitions.lean`,
+all vocabulary-not-axiom, rows `ont3-CausaAdequata` /
+`ont3-CausaInadaequata` / `ont3-affectioCorporis` /
+`ont3-augetPotentiam` / `ont3-minuitPotentiam` /
+`ont3-transitioAdMajoremPerfectionem` /
+`ont3-transitioAdMinoremPerfectionem` / `ont3-imaginatioDefixa` /
+`ont3-determinat` / `ont3-oriturEx` /
+`ont3-essentiaDeterminataAdAgendum`), plus the DEF rows `3d1`–`3d3`
+(opening D1–D3, incl. the EXPLICATIO's `Actio`/`Passio` pair) and
+`3ad1`–`3ad4` (affect definitions I–IV). The pattern decision behind
+the shape: **D18** (`docs/DECISIONS.md`), written up in
+`docs/pars3-affect-note.md`.
+
+**Issue**: the opening propositions' demonstratios leap where the
+committed register has no machinery. Three separate pricings, each
+carried as named §5 hypotheses on the consuming theorem (the 2p49
+`haffirmatioInIdea` precedent):
+
+- **3p1 (the *eatenus* pair)** — the demonstratio moves from an
+  adequate idea *in the mind* to the mind's ACTING via 2p11c (an
+  adequate idea is adequate in God *quatenus ejusdem mentis essentiam
+  constituit*, so its consequences have the mind as adequate cause).
+  Neither the ideas-as-parts reading of the mind (2p11c's route) nor
+  the adequacy-of-effect transfer is mechanised. Priced: `hagit`
+  (adequate idea → `Agit m`), `hpatitur` (inadequate idea →
+  `Patitur m`) — **separate**, per `hpersist`/`hpersistMed`: the text
+  states two *eatenus* clauses, and the second (partial-cause) route
+  is a distinct 2p11c move, so the two are not fused into one
+  biconditional. The partition premise itself (`hadeq`/`hinadeq`) is
+  the 2p40s import — row 2p40 with its scholia (2p40n1–2p40n2),
+  GAP-43's family, reused.
+- **3p2 (attribute-separation, twice)** — 2p6 is mechanised for
+  things, but the statement needs the determinant's *attribute* typed,
+  and the register does not type `Corpus` as "mode of extension" nor
+  `Mens` as "mode of thinking" (the latter is 2p11's step, GAP-40's
+  named reading). Priced: `hmentisDeterminans` (determinants of the
+  mind are modes of thinking), `hcorpusNonCogitatio` (a body is not),
+  `hcorporisDeterminans` (determinants of body states are not modes of
+  thinking), `hmensCogitatio` (the mind is). Encoding disclosure:
+  `determinat` is two-place — the *ad motum neque ad quietem*
+  target-slot is folded in, since the layer has no motion/rest
+  vocabulary (GAP-41's physical machinery); P3p2's force is unaffected
+  (it denies determination outright).
+- **3p3 (the *quicquid sequitur* step + *solis* exclusivity)** — the
+  demonstratio's *"quicquid ergo ex mentis natura sequitur et cujus
+  mens causa est proxima … necessario ex idea adæquata vel inadæquata
+  sequi debet"* is not derivable: the register has no proximate-cause
+  distinction and no notion of an idea's consequence-set. Priced, per
+  direction: an existence bridge (`horigo` / `hpendet` — an action
+  (resp. passion) of the mind arises from some idea of the mind) and a
+  *solis* exclusivity bridge (`hsolaAdequata` / `hsolaInadaequata`).
+  The conclusion composes the two, so it carries the adequacy conjunct
+  and is not a restatement of either hypothesis. *Proximus* disclosed,
+  not encoded.
+
+**Not §5-priced here, disclosed as unencoded**: P3p1's *quatenus …
+eatenus* scope restriction (`Agit`/`Patitur` are unary predicates —
+D2's def — so the scope is the bridges' shape; a scope-restricted
+encoding needs the ideas-as-parts machinery); D3's *et simul harum
+affectionum ideas* clause and affect-def. IV's *quia*-clause (the
+affect-as-confused-idea and imagination-connexion machinery — GAP-34's
+involvement family, 2p18's association machinery); the affect
+definitions' *transitio* endpoints (carried by the primitives' names —
+no comparison-of-perfections operator).
+
+**Purity (recorded)**: all three theorems are axiom-free —
+`docs/axiom-audit.md` lists them as "(none)". The §5 discipline costs
+them their *unconditional* status, not their purity.
+
+**Resolution path**: GAP-40 (the human-mind arc's ideas-as-parts
+reading, `hmensmode`/`hmenspercipit` family) closes `hagit`/`hpatitur`
+and `hmensCogitatio`; GAP-43's `hcommIntrinseca` and GAP-34's
+involvement family close the affect's idea-side; GAP-41's physical
+machinery closes the folded motion/rest slot. Each is a relocation,
+not an elimination. Satisfiability: every `Pars3World` field is
+unconstrained, so the seven-element witness world `Pw` extends to a
+`Pars3World` (`Ethica/Pars3/Models/Witness.lean`, all fields `False`)
+— no model migration is owed.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-45). Registry rows 3p1 / 3p2 /
+3p3 (partial), 3d1–3d3 / 3ad1–3ad4 (partial — encoding disclosures),
+`ont3-*` (proved — vocabulary).
 
 ---
 

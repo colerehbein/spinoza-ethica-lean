@@ -68,7 +68,8 @@ STATUS_EMOJI = {
 SECTION_BY_KIND = [
     ("definition", {
         1: "Definitions (I–VIII, plus derived `sameNature`)",
-        2: "Pars II definitions (D1–D7) & derived defs"}),
+        2: "Pars II definitions (D1\u2013D7) & derived defs",
+        3: "Pars III definitions (opening D1\u2013D3, action/passion, affect definitions I\u2013IV)"}),
     ("axiom", {
         1: "Axioms (I–VII)",
         2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)"}),
@@ -76,13 +77,15 @@ SECTION_BY_KIND = [
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
         1: "Propositions (I–XXXVI)",
-        2: "Pars II propositions (P2p1–P2p49)"}),
+        2: "Pars II propositions (P2p1\u2013P2p49)",
+        3: "Pars III propositions (P3p1\u2013P3p3)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia"}),
     ("vocabulary", {
         1: "Ontology extensions (P15–P36 arc)",
-        2: "Pars II ontology extensions"}),
+        2: "Pars II ontology extensions",
+        3: "Pars III ontology extensions"}),
     ("modal", {
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
@@ -204,7 +207,7 @@ def rows_by_kind(registry):
 def render(registry):
     lines = []
     ap = lines.append
-    ap("# Coverage Map — Pars I & II")
+    ap("# Coverage Map — Pars I–III")
     ap("")
     ap("> **GENERATED** by `scripts/gen_coverage.py` from `texts/registry.json`")
     ap("> — do not edit by hand. Regenerate with `python3 scripts/gen_coverage.py`.")
@@ -215,7 +218,7 @@ def render(registry):
        " (latin + elwes, loose and strict matching)." % n_inc)
     ap("")
     ap("Status of every mechanised proposition, definition, and structural")
-    ap("component in the Lean formalisation (Pars I and Pars II, including")
+    ap("component in the Lean formalisation (Pars I–III, including")
     ap("the Pars II composition hub). Updated alongside any change")
     ap("that adds, removes, or shifts the status of an item.")
     ap("")

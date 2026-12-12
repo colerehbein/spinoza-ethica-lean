@@ -147,3 +147,6 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_28_ideasOfSingularThings` | Classical.choice |
 | `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_29c_objectCognition` | Classical.choice |
+| `Ethica.Pars3.prop_31_mensAgitEtPatitur` | (none) |
+| `Ethica.Pars3.prop_32_necCorpusNecMens` | (none) |
+| `Ethica.Pars3.prop_33_actionesExIdeisAdequatis` | (none) |

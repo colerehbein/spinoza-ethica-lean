@@ -171,6 +171,11 @@ should precede it, in order:
    (affect as confused idea) will stress `pertinetEssentiae` +
    involvement pricing; one design note on whether affect vocabulary
    follows the 2p49 pattern before P3p1.
+   **EXECUTED (M3 Task 2, D18)**: yes, field-for-field — eleven
+   `Pars3World` vocabulary fields + §5 bridges on the consumers, no
+   Section III axiom. Note: `docs/pars3-affect-note.md`; pricings:
+   GAP-45. The predicted stress on `pertinetEssentiae` did not
+   materialise — Pars II's D2 relation is reused unchanged.
 
 Everything else (d, f, g, c) is cosmetic for Pars III.
 

@@ -87,6 +87,14 @@ file, which is kept unchanged as the decision record.
 
 ---
 
+## Seed block 7 — the M3 Pars III opening (D18, 2026-12-12)
+
+| id | date | decided-by | decision | ruling | rationale (one line) | analysis |
+|----|------|------------|----------|--------|----------------------|----------|
+| D18 | 2026-12-12 | engine-team | Pars III's affect vocabulary follows the **2p49 pattern**: `Pars3World (Thing) extends Pars2World Thing` with eleven unconstrained vocabulary fields (rows `ont3-*`), the opening Definitiones I–III plus the affect definitions I–IV encoded as defs over them (rows `3d1`–`3d3`, `3ad1`–`3ad4`), and every textual tie the register cannot derive carried as a **named §5 hypothesis on the consuming theorem** (P3p1–P3p3, GAP-45); no Section III axiom added; no model migration owed (all fields `False` on the seven-element witness, `Ethica/Pars3/Models/Witness.lean`) | executed | answers `docs/m2-gap-ledger.md` §4 readiness item 2 (the ledger's own question, "does affect vocabulary follow the 2p49 pattern before P3p1?"); the three alternatives (define *actio* as "what arises from an adequate idea"; constrain a vocabulary field; a fresh Section III axiom) each make P3p1/P3p3 true by abbreviation or commit an axiom in disguise, and the definitions must not contain the propositions they are used to prove | `docs/pars3-affect-note.md` (the design note, with the refused-options table and the per-theorem bridge table); `docs/gaps.md` (GAP-45); `Ethica/Pars3/Definitions.lean`; `Ethica/Pars3/Propositions.lean` |
+
+---
+
 ## How to add an entry
 
 1. Take the next free `D-NNN` id (owner rulings and technical

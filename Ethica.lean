@@ -32,7 +32,11 @@ import Ethica.Pars2.Models.HubUnit
 import Ethica.Pars2.Models.ParallelismBench
 import Ethica.Pars2.Models.PostulateWitness
 
+-- Pars III — De origine et natura affectuum
+import Ethica.Pars3.Definitions
+import Ethica.Pars3.Propositions
+import Ethica.Pars3.Models.Witness
+
 -- Future Pars (stubs):
--- import Ethica.Pars3.Definitions   -- De origine et natura affectuum
 -- import Ethica.Pars4.Definitions   -- De servitute humana
 -- import Ethica.Pars5.Definitions   -- De potentia intellectus
