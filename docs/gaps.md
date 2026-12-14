@@ -2743,6 +2743,12 @@ steps that are not derivable. The pricings, theorem by theorem:
   ungraded (no degree-of-power measure; the measure lives in `conatus`'s
   name — not dropped, never formalised). The 1p34→modes extension is the
   one irreducibly new commitment and it has exactly one home.
+  **Commit 3 (D20, GAP-48) supersedes the `hexprimit` row above**: with
+  `exprimit : Thing → Thing → Prop` in the register, step 1 is stated with
+  the relation (`hexprAttributi`), step 2 is the 1p34 substitution at `x`
+  (`hpotentiaExprimit`), and `exprimitPotentiam x` is DERIVED rather than
+  assumed. The universal factual premise over all singular things is gone;
+  see GAP-48 and row 3p6.
 - **3p7 (conatus = actual essence)** — **re-attempted in commit 2; the
   directions are no longer bare converses.** The `←` direction
   (essence ⇒ conatus) is DERIVED from the P3p6 commitment plus
@@ -2952,6 +2958,65 @@ and only what remained became §5 bridges.
 **Status**: ⏳ open (§5 hypotheses; GAP-47). Registry rows 3p14–3p23
 (partial), sixteen `ont3-*` rows (proved — vocabulary), 3p15c / 3p15n /
 3p17n / 3p18n1 / 3p18n2 / 3p22n / 3p23n (deferred — quoted).
+
+---
+
+## GAP-48 — the expression relation (`exprimit`) and the two bridges it does not carry
+
+**Location**: `Ethica/Pars1/Definitions.lean` (field `exprimit`, row
+`ont-exprimit`); `Ethica/Pars1/Propositions4.lean`
+(`prop_25c_modiExprimunt`, row `1p25c-exprimit`);
+`Ethica/Pars3/Propositions.lean` (`prop_36_unaquaequeResConatur`);
+`Ethica/Pars3/Definitions.lean` (`exprimitPotentiam`, row
+ont3-exprimitPotentiam).
+
+**Issue**: `exprimit` was the project's largest relation hole — 19
+propositions across Parts I–III use "expresses" as a relation and the
+register had only two unary stand-ins. 1p25c's *"modi quibus Dei
+attributa certo et determinato modo exprimuntur"* and P3p6's *"res quæ
+Dei potentiam qua Deus est et agit, certo et determinato modo
+exprimunt"* were both unstatable, and 1p25c is P3p6's step 1.
+
+**What was built (D20)**: `exprimit : Thing → Thing → Prop`, a
+base-layer `EthicaWorld` field, vocabulary with no constraint, argument
+order EXPRESSER · EXPRESSED (taken from the Latin's own grammar — see
+the field's doc comment). Empty on every current instance, disclosed:
+no model in the repository has expression content to exercise, and a
+universal relation would fake it.
+
+**What is still paid, per GAP-46's rule — and why it is NOT case (ii)**:
+
+- *the `Mode` → expresses-some-attribute step* (1p25c's *"patet ex
+  propositione 15 et definitione 5"*). The relation exists, so this is
+  case (i): a missing commitment. Carried as `hmodiExprimit` on
+  `prop_25c_modiExprimunt`. D5 defines a mode as *"id quod in alio
+  est"* and never names an attribute it expresses, so the step is not
+  derivable from the vocabulary; `exprimit`'s emptiness makes it
+  satisfiable, not true.
+- *the 1p34 substitution at a thing* (attribute-expression ⇒
+  power-expression). Carried as `hpotentiaExprimit` on `prop_36`, at
+  `x` only. 1p34 (*"Dei potentia est ipsa ipsius essentia"*) is
+  mechanised on the Pars I **causal** layer, which `Pars3World` does
+  not extend; re-adding it here would be a Section III addition inside
+  a feature commit (TRANSPARENCY rule 2).
+
+**What changed for P3p6**: the universal factual premise
+`hexprimit : ∀ y, ResSingularis y → exprimitPotentiam y` is gone.
+`exprimitPotentiam x` is now DERIVED from step 1 (the relation at `x`)
+and step 2 (the 1p34 law at `x`) and then fed to `ConatusExOppositione`
+(unchanged, row 3p6c). No premise of the signature quantifies a power
+claim over all things. `hopponit` remains undeducted, exactly as
+recorded at GAP-46 — the text asserts the opposition.
+
+**Resolution path**: a term for the divine power at the Pars III layer
+(or promoting 1p34's identity into the shared layer) would let
+`exprimitPotentiam` be a `def` over `exprimit` and dissolve the second
+bridge; a `hasAttribute`-style typing of modes (GAP-16) would let the
+first bridge become derivable from D5 + P15.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-48). Registry rows ont-exprimit
+(proved — vocabulary), 1p25c-exprimit (partial), 3p6 (partial),
+ont3-exprimitPotentiam (proved).
 
 ---
 

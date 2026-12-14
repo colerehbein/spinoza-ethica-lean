@@ -73,6 +73,11 @@ instance ethicaWorldB : EthicaWorld Bool where
   intellectPerceivesAsEssence _ a := a = true
   absolutelyInfinite x          := x = true
   expressesEternalEssence _     := True
+  -- Expression relation (row ont-exprimit): empty, disclosed. `false`
+  -- is the mode, but this bench exercises parallelism (idea/body), not
+  -- expression: nothing here is asserted about what the mode expresses,
+  -- and a non-empty setting would add content no theorem tests.
+  exprimit _ _                  := False
   freelyExistent x              := x = true
   constrained x                 := x = false
   eternal x                     := x = true

@@ -51,9 +51,11 @@ SOURCE_FILES = [
 # (display name, regex over the Latin text, expected field or None, note)
 LEMMAS = [
     # ---- Part I ----
-    ("exprimit (relational)", r"exprimit|exprimunt|exprimi", None,
-     "1p25c modes express attributes / P3p6 step 2 divine power; only "
-     "unary expressesEternalEssence exists"),
+    ("exprimit (relational)", r"exprimit|exprimunt|exprimi", "exprimit",
+     "ADDED (D20): `exprimit : Thing → Thing → Prop` at the Part I layer; "
+     "1p25c mechanised as prop_25c_modiExprimunt, P3p6 steps 1-2 restated "
+     "on the relation (unary exprimitPotentiam kept as its power shadow, "
+     "expressesEternalEssence kept unary for Def. VI)"),
     ("determinatur", r"determinat|determinatur|determinantur", "determinat",
      "field exists ONLY on Pars3World: Parts I-II have no determination "
      "relation (1p28 rides Cause)"),

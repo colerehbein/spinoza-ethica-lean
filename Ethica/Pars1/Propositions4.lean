@@ -257,13 +257,12 @@ open EthicaWorld
     partition + P14 route the substance case into the identity with
     the named God, which `hnotgod` excludes.
 
-    **What is NOT carried**: the refinement *"modi quibus Dei
-    attributa certo et determinato modo exprimuntur"* — modes as
-    attribute-*expressions* — needs the attribute-of-modes relation
-    (`hasAttribute`), Pars II / modal-layer territory (GAP-16's
-    machinery note; cf. GAP-2's forward note on the mode-restricted
-    reading). The corollary's classification half ("nothing but
-    modes") is complete as mechanised.
+    **What is NOT carried by THIS theorem**: the refinement *"modi
+    quibus Dei attributa certo et determinato modo exprimuntur"* —
+    modes as attribute-*expressions*. It is mechanised separately, as
+    `prop_25c_modiExprimunt` below, now that the relation `exprimit`
+    exists (row `ont-exprimit`); the classification half here is
+    unchanged and complete.
 
     **Signature note (Task 12 review fold-in)**: the corollary
     consumes only the base layer (`EthicaWorld` + `Pars1Axioms`) —
@@ -277,6 +276,52 @@ theorem prop_25c (hexists : ∃ g : Thing, IsGod g)
   · exact absurd (prop_14_onlyGodIsSubstance (god hexists)
       (god_isGod hexists) x hsub) hnotgod
   · exact hmod
+
+/-- **1p25c, the expression half — modes express the attributes of God**
+    (registry row `1p25c-exprimit`).
+
+    LA (whole corollary, verbatim): *"Res particulares nihil sunt nisi
+    Dei attributorum affectiones sive modi quibus Dei attributa certo
+    et determinato modo exprimuntur."*
+    Demonstratio (whole, verbatim): *"patet ex propositione 15 et
+    definitione 5."*
+
+    **Kernel facts.** The conclusion is `Mode x ∧ ∃ a, Attribute a
+    (god hexists) ∧ exprimit x a ∧ expressesEternalEssence a`. Its
+    first conjunct is `prop_25c`'s DERIVED classification, and its last
+    is Def. VI's fourth conjunct applied to the attribute (`IsGod`'s
+    `∀ a, Attribute a g → expressesEternalEssence a`) — neither is
+    assumed here. Its middle conjunct is the corollary's own
+    expression clause, carried by the relation `exprimit` (row
+    `ont-exprimit`).
+
+    **The priced step, per GAP-46's rule.** The relation exists; the
+    STEP from `Mode y` to *"`y` expresses some attribute of God"* is
+    NOT derivable from it — `exprimit` is unconstrained vocabulary, and
+    D5 defines a mode as *"id quod in alio est"* without naming an
+    attribute it expresses. So that single step travels as the named
+    §5 hypothesis `hmodiExprimit` (GAP-48), universal because *"patet"*
+    is universal: the corollary claims it of *res particulares* as a
+    class. The demonstratio's *per propositionem 15* route (whatever is,
+    is in God) supplies the *in alio* side but not the *expressions*
+    side, and *per definitionem 5* supplies only `Mode`. This is
+    therefore case (i) of GAP-46's rule — a missing commitment, priced —
+    and not case (ii): the vocabulary it needs is now present.
+
+    **Not formalised, disclosed**: *"certo et determinato modo"* — the
+    determinacy of the expression is carried by the relation's name and
+    the citation, with no mode-of-expression operator in the register
+    (the same flattening as `exprimitPotentiam`, row
+    ont3-exprimitPotentiam). -/
+theorem prop_25c_modiExprimunt (hexists : ∃ g : Thing, IsGod g)
+    (x : Thing) (hnotgod : ¬ x = god hexists)
+    (hmodiExprimit : ∀ y : Thing, Mode y →
+      ∃ a : Thing, Attribute a (god hexists) ∧ exprimit y a) :
+    Mode x ∧ ∃ a : Thing, Attribute a (god hexists) ∧ exprimit x a
+      ∧ expressesEternalEssence a := by
+  have hx : Mode x := prop_25c hexists x hnotgod
+  obtain ⟨a, hattr, hexpr⟩ := hmodiExprimit x hx
+  exact ⟨hx, a, hattr, hexpr, (god_isGod hexists).2.2.2 a hattr⟩
 
 /-! ## Propositio XXV, Scholium — quoted, not formalised
 

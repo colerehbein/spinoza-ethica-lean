@@ -67,6 +67,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_25` | Classical.choice |
 | `Ethica.Pars1.prop_25_essenceCause` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_25c` | Classical.choice |
+| `Ethica.Pars1.prop_25c_modiExprimunt` | Classical.choice |
 | `Ethica.Pars1.prop_26_determinedByGod` | Classical.choice |
 | `Ethica.Pars1.prop_26_notSelfDetermining` | Classical.choice |
 | `Ethica.Pars1.prop_27_noUndeterminedEffect` | Classical.choice |

@@ -80,6 +80,11 @@ instance ethicaWorld : EthicaWorld Unit where
   intellectPerceivesAsEssence   _ _ := True
   absolutelyInfinite            _   := True
   expressesEternalEssence       _   := True
+  -- Expression relation (row ont-exprimit): empty. `Unit` has no modes
+  -- (`inAnother ()` is `False`), so nothing here expresses anything.
+  -- Honestly empty, not frictionally `True` — a universal relation
+  -- would fake expression content this world does not have.
+  exprimit                      _ _ := False
   freelyExistent                _   := True
   constrained                   _   := False
   eternal                       _   := True

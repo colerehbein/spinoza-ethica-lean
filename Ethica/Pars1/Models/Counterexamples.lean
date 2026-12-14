@@ -187,6 +187,10 @@ instance ethicaWorld : EthicaWorld T where
   intellectPerceivesAsEssence := perceivesAsEssence
   absolutelyInfinite _ := True
   expressesEternalEssence _ := True
+  -- Expression relation (row ont-exprimit): empty. Every element is a
+  -- substance and there are no modes, so there is no expresser; the
+  -- counter-model's falsification depends only on the attribute graph.
+  exprimit _ _ := False
   freelyExistent _ := True
   constrained _ := False
   eternal _ := True
@@ -349,6 +353,9 @@ instance ethicaWorld : EthicaWorld T where
   intellectPerceivesAsEssence := perceivesAsEssence
   absolutelyInfinite := isAbsInfinite
   expressesEternalEssence _ := True
+  -- Expression relation (row ont-exprimit): empty — no modes in this
+  -- world either; disclosed vacuity, as in the A12 model.
+  exprimit _ _ := False
   freelyExistent _ := True
   constrained _ := False
   eternal _ := True

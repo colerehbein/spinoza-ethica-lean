@@ -113,6 +113,11 @@ instance ethicaWorldW : EthicaWorld Pw where
   intellectPerceivesAsEssence _ a := a = Pw.god
   absolutelyInfinite x          := x = Pw.god
   expressesEternalEssence _     := True
+  -- Expression relation (row ont-exprimit): empty, disclosed. This
+  -- witness exists to discharge the postulata, not expression; the
+  -- modes here (`ext1`, `ext2`, `body`) express nothing, and that is
+  -- stated rather than papered over with `True`.
+  exprimit _ _                  := False
   freelyExistent x              := x = Pw.god
   constrained x                 := x ≠ Pw.god
   eternal x                     := x = Pw.god

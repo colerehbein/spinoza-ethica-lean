@@ -76,6 +76,9 @@ instance ethicaWorld : EthicaWorld TwoSubst where
   intellectPerceivesAsEssence   x a := perceivesAsEssenceGraph x a
   absolutelyInfinite            _   := True
   expressesEternalEssence       _   := True
+  -- Expression relation (row ont-exprimit): empty — no modes on this
+  -- world, so nothing expresses anything (disclosed vacuity).
+  exprimit                      _ _ := False
   freelyExistent                _   := True
   constrained                   _   := False
   eternal                       _   := True

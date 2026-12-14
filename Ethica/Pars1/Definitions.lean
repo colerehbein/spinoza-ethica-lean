@@ -84,8 +84,63 @@ class EthicaWorld (Thing : Type u) where
   absolutelyInfinite : Thing → Prop
 
   /-- "expressing reality" / "exprimens essentiam aeternam et
-      infinitam". Used in Def. VI explanation. -/
+      infinitam". Used in Def. VI explanation.
+
+      **Unary, and kept so — see the reconciliation note on `exprimit`
+      below**: this predicate abbreviates *"expresses the eternal and
+      infinite essence [of God]"* with the OBJECT SLOT DROPPED. Def. VI's
+      own words are *"quorum unumquodque aeternam et infinitam essentiam
+      exprimit"* — the object is *essentia*, not *Deus*, and the register
+      has no term for God's essence as distinct from God. Defining
+      `expressesEternalEssence a` as `exprimit a <god>` is therefore not
+      available (no `god` in scope at this layer without an existence
+      premise, and the object is the wrong one), and defining it as
+      `∀ g, IsGod g → Attribute a g` would make P32's `exprimens` step true
+      by abbreviation. Registry row `ont-expressesEternalEssence`. -/
   expressesEternalEssence : Thing → Prop
+
+  /-- `exprimit x y` : "`x` expresses `y`" — the RELATION the Part I
+      demonstrations actually use, as against the unary abbreviation
+      above.
+
+      **1p25c** (verbatim, `texts/ethica1_la.txt`): *"Res particulares
+      nihil sunt nisi Dei attributorum affectiones sive modi quibus Dei
+      attributa certo et determinato modo exprimuntur."*
+
+      **P3p6, step 2** (verbatim, `texts/ethica3_la.txt`): *"res quæ Dei
+      potentiam qua Deus est et agit, certo et determinato modo
+      exprimunt"*.
+
+      **Argument order, from the Latin's own grammar.** 1p25c puts the
+      expresser in the relative's antecedent (*modi*) and the expressed in
+      the passive subject (*attributa … exprimuntur*): "modes by which the
+      attributes of God are expressed". P3p6 is the same relation in the
+      active voice — *res … potentiam … exprimunt* — things first, what
+      they express second. Both sentences therefore order the terms
+      EXPRESSER · EXPRESSED, so `exprimit x y` reads "`x` expresses `y`"
+      with `x` the mode/thing and `y` the attribute or power expressed.
+
+      **Vocabulary, not an axiom**: nothing constrains the relation here;
+      a world may make it empty or total (the D18/2p49 pattern). What the
+      register could not previously state: that a mode expresses
+      *something* — 1p25c's own clause, which is P3p6's step 1. The
+      bridges from `Mode` to "expresses some attribute" and from
+      attribute-expression to `exprimitPotentiam` are §5 hypotheses on the
+      consuming theorems (GAP-48), NOT fields, so no proposition is true
+      here by abbreviation.
+
+      **Reconciliation of the two unary stand-ins** (decision D20):
+      `expressesEternalEssence a` is NOT defined as `exprimit a ·` — Def.
+      VI's object is God's *essence*, this relation's object slot is a
+      thing, and the abbreviation is kept and disclosed rather than
+      rewritten (defining it would make Def. VI's fourth conjunct
+      analytic). `exprimitPotentiam x` (Pars III) IS the unary shadow of
+      this relation at `y` = God's power, kept as a named special case
+      because the register has no term for the divine power at this class
+      chain's layer (1p34's identity lives on the Pars I causal layer).
+
+      Registry row `ont-exprimit`. -/
+  exprimit : Thing → Thing → Prop
 
   /-- "liberum" : free in Def. VII's strict sense — exists from the
       necessity of its own nature alone. -/

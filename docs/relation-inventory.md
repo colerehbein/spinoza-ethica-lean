@@ -17,24 +17,28 @@ task, a vocabulary row to add.
 
 That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
-against the fields actually declared in the model classes (145 fields, read
+against the fields actually declared in the model classes (148 fields, read
 from the `.lean` sources, never hard-coded).
 
-## Category A — lemmas with no matching field (8 identified · 2 closed · **6 open**)
+## Category A — lemmas with no matching field (8 identified · 3 closed · **5 open**)
 
-Status as of `bceb5a4`: `juvat / coercet` closed by owner ruling D19
-(synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
-demonstratio rather than derived). The six open items follow.
+Status as of `82b7030` + this commit: `juvat / coercet` closed by owner
+ruling D19 (synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
+demonstratio rather than derived); **`exprimit` closed by D20** — the relation
+`exprimit : Thing → Thing → Prop` is now an `EthicaWorld` field (row
+`ont-exprimit`), 1p25c is mechanised as `prop_25c_modiExprimunt`, and P3p6's
+steps 1–2 are restated on it (its two remaining bridges are priced at GAP-48,
+not left as a hole). The five open items follow.
 
 | lemma | propositions | assessment |
 |---|---|---|
-| `exprimit` | **19** (I:12, II:5, III:2) | **Largest by reach.** We have `expressesEternalEssence` — unary, attribute-only. The text needs *modes express attributes* (1p25c, which is **P3p6's step 1**) and *things express the divine power* (P3p6 step 2). `exprimitPotentiam` was added with the conatus fix but is unary; the relation `exprimit x y` is still absent. |
 | `refertur ad` | **16** (II:8, III:8) | The *quatenus* machinery — every "referred to God insofar as…" step. Known as GAP-18(b) and priced per theorem: a relation booked as an axiom. |
 | `juvat / coercet` | **16** (III) | *"auget vel minuit, juvat vel coercet"* — four verbs, two encoded. **RESOLVED by owner ruling D19: synonym-pair**, on the evidence that P3p11's sentence uses both pairs of the same event on both sides. No theorem changes. |
 | `individuat` | 11 (I:1, II:8, III:2) | GAP-34's core: ideas individuated by their ideata. |
 | `perseverare` | 6 (III) | The *object* of conatus; `in suo esse` — "in its being" — unrepresented. |
 | `comprehendit` | 5 (I:2, II:3) | 2p4/2p7/2p8's "comprehends"; probably conflated with `ideaOf`. |
 | `opponitur` | 4 (III) | The original finding. **Added** in `e9458c5` (`opponitur : Thing → Thing → Prop`). Still *asserted*, not derived — the demonstratio asserts the opposition rather than proving it. |
+| `exprimit` | **19** (I:12, II:5, III:2) | **CLOSED (D20).** Added as `exprimit : Thing → Thing → Prop`; 1p25c mechanised; P3p6 steps 1–2 restated and its `exprimitPotentiam` premise derived. No model exercises it (empty everywhere, disclosed) — the hole is the vocabulary, and the vocabulary now exists. |
 | `aversatur` | 3 (II:1, III:2) | *"mens ea imaginari aversatur"* — a distinct attitude, unrepresented. |
 
 ## Category B — field exists but is a substitute or a unary shadow (4 lemmas)
@@ -72,10 +76,14 @@ of a structure.
 
 ## Next actions, ordered
 
-1. **`exprimit` as a relation** — `exprimit : Thing → Thing → Prop` at the
-   Part I layer, keeping `expressesEternalEssence` as the attribute special
-   case. Blocks any honest derivation of P3p6's steps 1–2. **Highest reach
-   (19 propositions), and the only one that unblocks the conatus work.**
+1. ~~**`exprimit` as a relation**~~ — **DONE (D20)**:
+   `exprimit : Thing → Thing → Prop` at the Part I layer, with
+   `expressesEternalEssence` kept as the Def. VI attribute abbreviation and
+   `exprimitPotentiam` kept as the unary power shadow. 1p25c mechanised
+   (`prop_25c_modiExprimunt`); P3p6's steps 1–2 restated on the relation,
+   with `exprimitPotentiam x` now derived. Remaining: the two bridges are
+   §5 hypotheses (GAP-48) until a divine-power term or `hasAttribute`
+   typing exists.
 2. **`refertur ad`** — the quatenus machinery (16 propositions). The single
    biggest conceptual hole in Part II; converts GAP-18(b) from "priced per
    theorem" to a relation with one home.

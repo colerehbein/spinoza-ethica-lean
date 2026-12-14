@@ -585,6 +585,19 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       thing does (expresses power, determinately) and leaves *whose* power
       to the name and the citation.
 
+      **It IS the unary shadow of `exprimit x y`** (Pars I, row
+      `ont-exprimit`), at `y` = God's power: *"res quæ Dei potentiam …
+      exprimunt"* is that relation with its object slot fixed to the
+      divine power. **Kept as a named special case, not replaced** (D20):
+      the register has no term for God's power at this class chain's
+      layer — 1p34 (*"Dei potentia est ipsa ipsius essentia"*) is
+      mechanised on the Pars I causal layer, which `Pars3World` does not
+      extend — so writing `exprimit x (potentiaDei)` would require
+      inventing a term. The relation is therefore not silently dropped
+      and not duplicated: the two names are related by the §5 bridge
+      `hpotentiaExprimit` on the consuming theorem (GAP-48), which is
+      where the 1p34 substitution is paid.
+
       **1p34 is NOT re-axiomatised.** *"Dei potentia est ipsa ipsius
       essentia"* is already mechanised on the Pars I layer
       (`prop_134`/`deiPotentiaEstEssentia` family), which this class chain

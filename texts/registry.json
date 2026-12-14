@@ -1974,7 +1974,25 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "Corollary of Prop. XXV — `prop_25c` (`Propositions4.lean`): every particular thing is a mode — `∀ x, x ≠ god hexists → Mode x`; the demonstratio's route ('patet ex propositione 15 et definitione 5') mechanised as the A1 partition (P4) + P14: the only non-mode is God himself; hypothesis-free given God's existence (row 1p11). The refinement 'modi quibus Dei attributa certo et determinato modo exprimuntur' (modes as attribute-expressions) awaits the modal-layer attribute-of-modes `hasAttribute` machinery (GAP-16's machinery note; cf. GAP-2's forward note) — the classification half is complete as mechanised."
+      "notes": "Corollary of Prop. XXV — `prop_25c` (`Propositions4.lean`): every particular thing is a mode — `∀ x, x ≠ god hexists → Mode x`; the demonstratio's route ('patet ex propositione 15 et definitione 5') mechanised as the A1 partition (P4) + P14: the only non-mode is God himself; hypothesis-free given God's existence (row 1p11). The refinement 'modi quibus Dei attributa certo et determinato modo exprimuntur' (modes as attribute-expressions) is now mechanised SEPARATELY as `prop_25c_modiExprimunt` (row 1p25c-exprimit) on the relation `exprimit` (row ont-exprimit) — this row carries the classification half only."
+    },
+    {
+      "id": "1p25c-exprimit",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_25c_modiExprimunt",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res particulares nihil sunt nisi Dei attributorum affectiones sive modi quibus Dei attributa certo et determinato modo exprimuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Individual things are nothing but modifications of the attributes of God, or modes by which the attributes of God are expressed in a fixed and definite manner"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-48"
+      ],
+      "notes": "`prop_25c_modiExprimunt` (`Ethica/Pars1/Propositions4.lean`) — **1p25c's expression half**, the clause `prop_25c` leaves out. Conclusion: `Mode x ∧ ∃ a, Attribute a (god hexists) ∧ exprimit x a ∧ expressesEternalEssence a`. Derived: the classification conjunct (P4's partition + P14, via `prop_25c`) and the Def. VI conjunct (`∀ a, Attribute a g → expressesEternalEssence a`, `IsGod`'s fourth). Priced: the single step from `Mode y` to 'y expresses some attribute of God' — `hmodiExprimit`, GAP-48 — universal because the demonstratio's `patet` is universal. Per GAP-46's rule this is case (i) (a missing commitment) and not case (ii): the relation `exprimit` now exists (row ont-exprimit). Disclosed, not formalised: *certo et determinato modo* — determinacy is carried by the relation's name, no mode-of-expression operator in the register."
     },
     {
       "id": "1p25s",
@@ -2331,6 +2349,24 @@
       "status": "proved",
       "gaps": [],
       "notes": "`objContinetur i x` — 'idea i objectively contains x' (x is part of the idea's objective content; the ideatum side A6 names). **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: nothing is constrained on the relation by the field itself — a world may make it empty or total. Placement rationale: A6 is a stated axiom of **Pars I** (row 1a6), so its vocabulary belongs with Pars I's other primitives rather than behind the `Pars2World` hub; the *commitment* is stated where the idea vocabulary lives (`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, Pars II Ontology, auxiliary axiom A45). Direction note: the first argument is the idea, the second its objective content — the text's own asymmetry ('idea … cum suo ideato'). Threaded through every model: empty where the model has no idea vocabulary (SingleSubstance / MultiWorld / TwoSubstance / Counterexamples — disclosed vacuity), `i = true`-shaped on ParallelismBench (Bool) and `i = Pw.god`-shaped on PostulateWitness (Pw) — both *forced* by A6 there, not chosen."
+    },
+    {
+      "id": "ont-exprimit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.exprimit",
+      "latin": {
+        "file": "texts/ethica1_la.txt",
+        "incipit": "Res particulares nihil sunt nisi Dei attributorum affectiones sive modi quibus Dei attributa certo et determinato modo exprimuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part1_elwes.txt",
+        "incipit": "Individual things are nothing but modifications of the attributes of God, or modes by which the attributes of God are expressed in a fixed and definite manner"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-48"
+      ],
+      "notes": "`exprimit x y` — 'x expresses y'. **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: nothing is constrained on the relation; a world may make it empty or total (the D18/2p49 pattern). Source: 1p25c (`Res particulares … sive modi quibus Dei attributa certo et determinato modo exprimuntur`) and P3p6 step 2 (`res quæ Dei potentiam qua Deus est et agit, certo et determinato modo exprimunt`). Argument order from the Latin: 1p25c's relative makes the *modi* the expresser and *attributa* the passive subject; P3p6 is the same relation in the active voice (*res … potentiam … exprimunt*) — both order the terms EXPRESSER · EXPRESSED, so `x` is the thing/mode and `y` the attribute or power expressed. Threaded through every `EthicaWorld` instance: **empty** on SingleSubstance, MultiWorld, TwoSubstance, Counterexamples ×2, ParallelismBench and PostulateWitness — disclosed vacuity, never `True` (a universal relation would fake expression content; `Pars3World` instances inherit it through `toPars2World`). Reconciliation (D20): `expressesEternalEssence a` is NOT defined from it (Def. VI's object is God's *essentia*, the object slot here is a thing, and defining it would make Def. VI's fourth conjunct analytic); `exprimitPotentiam x` (Pars III) IS its unary shadow at y = God's power and is kept as a named special case because no term for the divine power exists at that class chain's layer. Closing this row removes the project's largest relation hole (19 propositions across Parts I–III)."
     },
     {
       "id": "ont-NaturaNaturans",
@@ -5146,7 +5182,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_36_unaquaequeResConatur`: **REWRITTEN on review to DERIVE rather than instantiate (commit 2).** Conclusion `∃ c, conatus c x`, now from: `hres` (P3p6's *res singulares*, Pars II's `ResSingularis`), `hessentia` (`¬ destruit x x`, P3p4's premise), `hexterne` (**P3p4 CONSUMED**, *'per propositionem 4 hujus'*), `hopponit` (the *sed contra ei omni … opponitur* clause, now expressible because `opponitur` is a field), `hexprimit` (the *exprimunt* clause via 1p25c/1p34, row ont3-exprimitPotentiam) and `hcomm` (the ONE commitment, row 3p6c). The antecedent `∀ d, destruit d x → opponitur x d` is ASSEMBLED in the proof from three independent premises, so the theorem is no longer the priced restatement the earlier review note described (that note is superseded). **What still fails, stated**: `hopponit` is not derivable — the text asserts the opposition, and *opponitur* is nowhere defined in Part III; and *'quantum potest et in se est'* remains UNGRADED (no degree-of-power measure; the measure lives in `conatus`'s name, row ont3-conatus — not dropped, never formalised)."
+      "notes": "`prop_36_unaquaequeResConatur`: **REWRITTEN on review to DERIVE rather than instantiate (commit 2).** Conclusion `∃ c, conatus c x`, now from: `hres` (P3p6's *res singulares*, Pars II's `ResSingularis`), `hessentia` (`¬ destruit x x`, P3p4's premise), `hexterne` (**P3p4 CONSUMED**, *'per propositionem 4 hujus'*), `hopponit` (the *sed contra ei omni … opponitur* clause, now expressible because `opponitur` is a field), `hexprAttributi` (step 1: the *exprimunt* clause of 1p25c, now stated with the RELATION `exprimit`, row ont-exprimit), `hpotentiaExprimit` (step 2: 1p34's substitution at x, GAP-48) and `hcomm` (the ONE commitment, row 3p6c). The antecedent `∀ d, destruit d x → opponitur x d` is ASSEMBLED in the proof from three independent premises, so the theorem is no longer the priced restatement the earlier review note described (that note is superseded). **What still fails, stated**: `hopponit` is not derivable — the text asserts the opposition, and *opponitur* is nowhere defined in Part III; and *'quantum potest et in se est'* remains UNGRADED (no degree-of-power measure; the measure lives in `conatus`'s name, row ont3-conatus — not dropped, never formalised). **STEPS 1–2 RE-ATTEMPTED with the relation in hand**: the universal factual premise `hexprimit : ∀ y, ResSingularis y → exprimitPotentiam y` is GONE. Step 1 is `hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` (per-x), step 2 is `hpotentiaExprimit : ∀ a, Attribute a g → exprimit x a → exprimitPotentiam x` (per-x), and `exprimitPotentiam x` is now DERIVED between them and fed to `ConatusExOppositione`. No premise quantifies a power claim over all singular things any more; the universally quantified premises left are laws the demonstratio itself cites (P3p4, the *sed contra*, the one commitment). `hres` is retained because `hopponit` consumes it."
     },
     {
       "id": "3p7",
@@ -6201,7 +6237,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`exprimitPotentiam x` — 'x expresses God's power in a certain and determinate way' (P3p6's demonstratio, via 1p25c and **1p34**). One-place, not a relation to God: the Latin's subject is the thing and the object the divine power, the relation to God is already `InGod`'s, and re-encoding it would duplicate it for no textual gain. **1p34 is NOT re-axiomatised** — `prop_34_potentiaEssentia` is mechanised on the Pars I layer, which this class chain does not extend; the cross-reference is named, the axiom is not re-added. What the register lacked was the step from this predicate to *conatur*: that is `Ethica.Pars3.ConatusExOppositione` (row 3p6c)."
+      "notes": "`exprimitPotentiam x` — 'x expresses God's power in a certain and determinate way' (P3p6's demonstratio, via 1p25c and **1p34**). One-place, not a relation to God: the Latin's subject is the thing and the object the divine power, the relation to God is already `InGod`'s, and re-encoding it would duplicate it for no textual gain. **1p34 is NOT re-axiomatised** — `prop_34_potentiaEssentia` is mechanised on the Pars I layer, which this class chain does not extend; the cross-reference is named, the axiom is not re-added. What the register lacked was the step from this predicate to *conatur*: that is `Ethica.Pars3.ConatusExOppositione` (row 3p6c). **Relation reconciliation (D20)**: this predicate IS the unary shadow of the Pars I relation `exprimit x y` (row ont-exprimit) at y = God's power. Kept as a named special case, not replaced: the register has no term for the divine power at this class chain's layer (1p34's identity is mechanised on the Pars I causal layer, which `Pars3World` does not extend), so `exprimit x (potentiaDei)` cannot be written without inventing a term. The two names are tied by the §5 bridge `hpotentiaExprimit` on `prop_36` (GAP-48), which is where the 1p34 substitution is paid; `prop_36` now DERIVES `exprimitPotentiam x` instead of assuming it."
     },
     {
       "id": "3p6c",

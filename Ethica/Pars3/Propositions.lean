@@ -392,12 +392,25 @@ def ConatusExOppositione (x c : Thing) : Prop :=
 
     | demonstratio clause | Lean | status |
     |---|---|---|
-    | *res singulares modi sunt … exprimuntur* | `hres : ResSingularis x`, `hexprimit` | premise (1p25c; `ResSingularis` is Pars II's D7 predicate) |
-    | *exprimunt* (1p34 applied to modes) | `exprimitPotentiam x` | new field, ont3-exprimitPotentiam |
+    | *res singulares modi sunt … exprimuntur* | `hres : ResSingularis x` + `hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` | premise (1p25c, now stated with the RELATION `exprimit`, row `ont-exprimit`/`1p25c-exprimit`) |
+    | *exprimunt* (1p34 applied to modes) | `hpotentiaExprimit` | §5 bridge (GAP-48): what the thing expresses is the divine power |
+    | *exprimunt* → `exprimitPotentiam x` | **DERIVED** | the unary predicate is now a conclusion, not a premise |
     | *neque ulla res … a quo possit destrui* | `hessentia : ¬ destruit x x` | P3p4's premise, reused |
     | *per propositionem 4 hujus* | `hexterne` | **P3p4 CONSUMED** |
     | *sed contra ei omni … opponitur* | `opponitur` + `hopponit` | new field, ont3-opponitur; the step is a premise (see below) |
     | *adeoque … perseverare conatur* | `hcomm : ConatusExOppositione x c` | THE commitment, one home |
+
+    **Change in commit 3 — steps 1–2 re-attempted with the relation in
+    hand.** Before, `hexprimit : ∀ y, ResSingularis y → exprimitPotentiam
+    y` asserted of *every* singular thing that it expresses the divine
+    power: a universal factual premise standing in for 1p25c + 1p34. Now
+    step 1 is stated with the relation the corollary actually uses
+    (`exprimit x a` for an attribute `a` of God) and step 2 is the 1p34
+    substitution at `x`, and `exprimitPotentiam x` is DERIVED between
+    them. No premise of the signature any more quantifies a power claim
+    over all singular things; the only universally quantified premises
+    left are laws the demonstratio itself cites (`hexterne` = P3p4,
+    `hopponit` = the *sed contra*, `hcomm` = the one commitment).
 
     What is DERIVED and what is not — stated exactly. The antecedent
     `∀ d, destruit d x → opponitur x d` is ASSEMBLED here from three
@@ -430,18 +443,22 @@ def ConatusExOppositione (x c : Thing) : Prop :=
     where it fails is a world with `exprimitPotentiam` true and `conatus`
     everywhere false, which the witness already is. Registry row 3p6;
     commitment row 3p6c. -/
-theorem prop_36_unaquaequeResConatur (x : Thing)
+theorem prop_36_unaquaequeResConatur (x g : Thing)
     (hres : ResSingularis x)
     (hessentia : ¬ destruit x x)
     (hexterne : ∀ e y : Thing, destruit e y → causaExterna e y)
     (hopponit : ∀ y : Thing, ResSingularis y →
       (∀ e : Thing, destruit e y → causaExterna e y) → ¬ destruit y y →
       ∀ d : Thing, destruit d y → opponitur y d)
-    (hexprimit : ∀ y : Thing, ResSingularis y → exprimitPotentiam y)
+    (hexprAttributi : ∃ a : Thing, Attribute a g ∧ exprimit x a)
+    (hpotentiaExprimit : ∀ a : Thing, Attribute a g → exprimit x a →
+      exprimitPotentiam x)
     (hcomm : ∀ y : Thing, ∃ c : Thing, ConatusExOppositione y c) :
     ∃ c : Thing, conatus c x := by
   obtain ⟨c, hc⟩ := hcomm x
-  exact ⟨c, hc (hexprimit x hres) (hopponit x hres (fun e => hexterne e x) hessentia)⟩
+  obtain ⟨a, hattr, hexpr⟩ := hexprAttributi
+  exact ⟨c, hc (hpotentiaExprimit a hattr hexpr)
+    (hopponit x hres (fun e => hexterne e x) hessentia)⟩
 
 /-- **Prop. III.7** — the conatus is nothing else but the thing's actual
     essence (registry row 3p7).

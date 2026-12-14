@@ -99,6 +99,10 @@ instance ethicaWorld : EthicaWorld ThingT where
   expressesEternalEssence
     | ThingT.necessary => True
     | ThingT.contingent => False
+  -- Expression relation (row ont-exprimit): empty — the `contingent`
+  -- element is a mode, but this world carries no expression vocabulary
+  -- at all, and inventing one would add content no theorem tests.
+  exprimit _ _ := False
   freelyExistent
     | ThingT.necessary => True
     | ThingT.contingent => False
