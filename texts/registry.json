@@ -32,7 +32,7 @@
       "gaps": [
         "GAP-2"
       ],
-      "notes": "`finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's \"ab **alia**\"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`."
+      "notes": "`finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's \"ab **alia**\"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`. GAP-49 adds the kernel fact: `no_finitumInSuoGenere` (row cm1-attrCollapse-noFinitum) proves `¬ ∃ x, finitumInSuoGenere x` for EVERY `Pars1Axioms` world, so Def. II has no instances at this layer."
     },
     {
       "id": "1d3",
@@ -111,7 +111,7 @@
         "GAP-8a",
         "GAP-8b"
       ],
-      "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion)."
+      "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). GAP-49: since attributes collapse to the substance they qualify (`attribute_eq_substance`), a world with an `IsGod` witness cannot carry two distinct attributes, so the *infinitis* clause is unreachable at this layer for a structural reason as well as a counting one."
     },
     {
       "id": "1d7",
@@ -584,7 +584,7 @@
       "gaps": [
         "GAP-8a"
       ],
-      "notes": "`prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The \"absolutely infinite\" reading (Def. VI) requires GAP-8a (cardinality)."
+      "notes": "`prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The \"absolutely infinite\" reading (Def. VI) requires GAP-8a (cardinality). **Vacuity (GAP-49)**: its hypothesis is uninhabited — `no_finitumInSuoGenere` (`Ethica/Pars1/AttributeCollapse.lean`, row cm1-attrCollapse-noFinitum) — so the theorem holds and its antecedent names nothing in any `Pars1Axioms` world; the open question recorded there is whether Def. II's `terminari potest` should be an existential at all."
     },
     {
       "id": "1p9",
@@ -6266,7 +6266,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked NON-VACUITY of the relation (review of `eafd37c`): on the two-element world `Ew = {god, modus}` (`Ethica/Pars1/Models/ExpressionWitness.lean`) the field is `exprimit _ y := y = Ew.god`, so `∃ x y, exprimit x y` holds by `⟨modus, god, rfl⟩` — a non-empty graph, not an instance of `False`. Why that reading: `intellectPerceivesAsEssence s a := a = Ew.god` on the register, so `Attribute a s` unfolds to `Substance s ∧ a = god` and God is the only attribute of God this layer can name; the reading is forced, not chosen. Before this row every `EthicaWorld` instance set the field to `False`, which made 1p25c's and P3p6's expression premises satisfiable only vacuously — the defect GAP-46's new process rule names. Latin/elwes null: model, no source anchor.",
+      "notes": "Kernel-checked NON-VACUITY of the relation (review of `eafd37c`): on the two-element world `Ew = {god, modus}` (`Ethica/Pars1/Models/ExpressionWitness.lean`) the field is `exprimit _ y := y = Ew.god`, so `∃ x y, exprimit x y` holds by `⟨modus, god, rfl⟩` — a non-empty graph, not an instance of `False`. Why that reading: `intellectPerceivesAsEssence s a := a = Ew.god` on the register, so `Attribute a s` unfolds to `Substance s ∧ a = god` and God is the only attribute of God this layer can name; what is forced is the OBJECT vocabulary, not the relation: with `intellectPerceivesAsEssence s a := a = god` and attributes collapsing to the substance they qualify (row `cm1-attrCollapse-main`, GAP-49), `god` is the only attribute of God the register can name, so any reading of \"x expresses an attribute of God\" takes `god` in its object slot. Making the relation NON-EMPTY is the free choice that turns the world into a witness — the field is unconstrained vocabulary (`Definitions.lean`: \"a world may make it empty or total\"), and `Models/PostulateWitness.lean` reads the SAME `intellectPerceivesAsEssence _ a := a = Pw.god` yet sets `exprimit _ _ := False`. Before this row every `EthicaWorld` instance set the field to `False`, which made 1p25c's and P3p6's expression premises satisfiable only vacuously — the defect GAP-46's new process rule names. Latin/elwes null: model, no source anchor.",
       "pars": 1
     },
     {
@@ -6354,7 +6354,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked: `prop_36_unaquaequeResConatur` FIRES NON-VACUOUSLY on the expression witness world extended to `Pars3World` — `hexprAttributi` discharged by `cm1p25c_hexprAttributi` (the relation is inhabited there, not `False`), `hg : IsGod g` by `cm1p25c_isGodE` through `cm1p25c_godAt`, and the conclusion `∃ c, conatus c Ew.modus` INHABITED (`conatus god modus`). Disclosed: on that world `destruit` is empty, so `hessentia` and the *sed contra* (`hopponit`) are vacuous and `opponitur` unexercised; `exprimitPotentiam` and `conatus` are total, so the step-2 bridge is satisfied by construction, not by content. What it establishes is that P3p6's signature is jointly satisfiable with an INHABITED expression relation — the finding the review of `eafd37c` required. Latin/elwes null: model, no source anchor.",
+      "notes": "Kernel-checked: `prop_36_unaquaequeResConatur` FIRES NON-VACUOUSLY on the expression witness world extended to `Pars3World` — `hexprAttributi` discharged by `cm1p25c_hexprAttributi` (the relation is inhabited there, not `False`), `hg : IsGod g` by `cm1p25c_isGodE` through `cm1p25c_godAt`, and the conclusion `∃ c, conatus c Ew.modus` INHABITED (`conatus god modus`). Disclosed: on that world `destruit` is empty, so `hessentia` and the *sed contra* (`hopponit`) are vacuous and `opponitur` unexercised; `exprimitPotentiam` and `conatus` are total, so the step-2 bridge is satisfied by construction, not by content. What it establishes is that P3p6's signature is jointly satisfiable with an INHABITED expression relation — the finding the review of `eafd37c` required. Disclosed (review of `fa6eb73`): `hpotentiaExprimit` is discharged at `Ethica/Pars3/Models/ExpressionWitness.lean:171` by `fun _ _ _ _ => trivial`, which IGNORES the `hg`-derived `expressesEternalEssence a` term it now takes as an antecedent — the witness shows the premise satisfiable, not that the essence clause does work at this call site. Latin/elwes null: model, no source anchor.",
       "pars": 3
     },
     {
@@ -6378,6 +6378,83 @@
       "gaps": [],
       "notes": "Kernel-checked: `exprimitPotentiam Ew.modus` holds on the witness world — the unary predicate P3p6 DERIVES (`exprimitPotentiam x` is a conclusion, not a premise, since `eafd37c`) is itself inhabited, so the derived step is not an empty slot. Reading disclosed: `exprimitPotentiam` is `True` there, a maximal and non-discriminating reading on a two-element world. Latin/elwes null: model, no source anchor.",
       "pars": 3
+    },
+    {
+      "id": "cm1-attrCollapse-main",
+      "kind": "proposition",
+      "lean": "Ethica.Pars1.attribute_eq_substance",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `attribute_eq_substance (hexists : ∃ g, IsGod g) (a s : Thing) (h : Attribute a s) : a = s` — an attribute of a substance IS that substance, CONDITIONAL on 1p11's standing hypothesis `hexists` (the premise every existence statement in Propositions6/7 already carries). Attribution corrected against the `fa6eb73` review, which claimed the unconditioned form: the load-bearing axioms are A15 (`ax_IsGod_has_attribute_of`, which pushes both `Attribute a s` and A14's `Attribute b a` onto `g`) and A12 (which then gives `s = g` and `a = g`); A14 supplies `b` only, and A10 + A8 + Def. III only make `a` a substance. The unconditioned form is REFUTED at kernel level by row `cm1-attrCollapse-fails`. Whether the collapse is Spinoza's meaning (1p11s) or an artefact of encoding attributes as `Thing`s under A12's identity-by-attribute is recorded as an OPEN interpretive question at GAP-49 / D22, not decided.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-sameNature",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.sameNature_eq",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `sameNature_eq : sameNature x y → x = y`, from A12 alone (no auxiliary hypothesis), because `sameNature` is the Della-Rocca SHARED-attribute form (`∃ a, Attribute a x ∧ Attribute a y`) and A12's precondition is therefore met by construction. This is the half of the collapse that does NOT need 1p11.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-noFinitum",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.no_finitumInSuoGenere",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `no_finitumInSuoGenere : ¬ ∃ x, finitumInSuoGenere x` — Def. II is inhabited in NO `Pars1Axioms` world, since its `∃ y` demands `y ≠ x` of the same nature and `sameNature_eq` forbids it. Consequence recorded at GAP-49: 1p8's hypothesis (`prop_8_substanceIsNotFinite`) is satisfied VACUOUSLY in every world — the theorem is true and its antecedent names nothing. A12 + Def. II's `x ≠ y` clause do the work; the attribute collapse is not needed for this one.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-noTwo",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.no_two_attributes",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `no_two_attributes (hexists) : ¬ ∃ a b s, a ≠ b ∧ Attribute a s ∧ Attribute b s` — no substance has two distinct attributes, given an `IsGod` witness (both attributes are the substance, hence each other). Conditional for a reason: without `hexists` the parallel statement is FALSE in a model (row `cm1-attrCollapse-fails`). This is why the `ExprimitWitness` world carries one attribute; the cause recorded at GAP-49 is the collapse, NOT GAP-8's cardinality clause (which forbids \"infinitely many\", not \"two\").",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-cycleAttr",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.attributeCycle_attribute",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: on the two-element `Bool` world of `Ethica/Pars1/Models/AttributeCycle.lean`, `Attribute a s ↔ a ≠ s` — the attribute reading is non-identity. Lets the counter-model's axiom discharge be read off by `rw` instead of unfolding the instance at each field.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-cycle",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.attributeCycle_pars1Axioms",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: every committed `Pars1Axioms` field holds on the two-element `Bool` world whose attribute reading is non-identity (`Pars1Axioms Bool` inhabited; `propext` its only axiom). A15 is vacuous there because `IsGod` opens with `absolutelyInfinite := fun _ => False` — the world has no God, which is exactly the gap 1p11's `hexists` closes. ⚠ Not a Spinoza world (Spinoza holds God to exist necessarily): its only claim is the non-derivability of the collapse from the committed axiom set.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrCollapse-fails",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.attributeCollapse_fails",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked REFUTATION of the unconditioned claim: `∃ a s : Bool, Attribute a s ∧ a ≠ s` on the model world, so `∀ a s, Attribute a s → a = s` is NOT a consequence of `Pars1Axioms`. The reviewer's chain breaks at its last link — A12 needs the SAME attribute on both substances (`Attribute b s`), while A14 supplies only `Attribute b a`. This row is why GAP-49's 'conditional' qualifier is load-bearing rather than cautious.",
+      "pars": 1
     }
   ],
   "static": {

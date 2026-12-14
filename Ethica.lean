@@ -10,6 +10,7 @@ import Ethica.Pars1.Definitions
 import Ethica.Pars1.Axioms
 import Ethica.Pars1.Causation
 import Ethica.Pars1.Propositions
+import Ethica.Pars1.AttributeCollapse
 import Ethica.Pars1.Ontology2
 import Ethica.Pars1.Propositions2
 import Ethica.Pars1.Propositions3
@@ -23,6 +24,7 @@ import Ethica.Pars1.ModalForm
 import Ethica.Pars1.Models.MultiWorld
 import Ethica.Pars1.Models.Counterexamples
 import Ethica.Pars1.Models.ExpressionWitness
+import Ethica.Pars1.Models.AttributeCycle
 
 -- Pars II — De natura et origine mentis
 import Ethica.Pars2.Ontology

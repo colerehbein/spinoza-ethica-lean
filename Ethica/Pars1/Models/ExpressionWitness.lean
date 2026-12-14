@@ -17,17 +17,25 @@
     (`Mode Ew.modus` = `inAnother ∧ conceivedThroughAnother`, both
     decided by `modus ≠ god`).
 
-  **Why `exprimit _ y := y = Ew.god` and not something else.** The base
-  layer reads `intellectPerceivesAsEssence s a := a = Ew.god` (the
+  **What is forced here, and what is chosen.** What is forced is the
+  OBJECT vocabulary. The base layer reads
+  `intellectPerceivesAsEssence s a := a = Ew.god` (the
   `PostulateWitness` / `ParallelismBench` reading), so
-  `Attribute a s` unfolds to `Substance s ∧ a = Ew.god`: on this world
-  the only attribute of God the register can name IS God himself. With
-  the attribute slot collapsed to `god`, "x expresses an attribute of
-  God" can only mean "x expresses god", so `exprimit x y := y = Ew.god`
-  is the reading the rest of the instance FORCES rather than a free
-  choice — the maximal one that keeps `exprimit` tied to the attribute
-  vocabulary. Disclosed: this is a ONE-ATTRIBUTE world (GAP-8's
-  infinite-attribute clause is not encodable), so the witness shows the
+  `Attribute a s` unfolds to `Substance s ∧ a = Ew.god`, and attributes
+  collapse to the substance they qualify (`attribute_eq_substance`, row
+  `cm1-attrCollapse-main`, GAP-49): `god` is the only attribute of God
+  the register can name. Any relation reading "x expresses an attribute
+  of God" therefore can only take `god` in its object slot — hence
+  `exprimit _ y := y = Ew.god`. Whether that relation is INHABITED at
+  all is the free choice, and it is the choice that turns this world
+  into a witness: the field is unconstrained vocabulary
+  (`Definitions.lean`: "a world may make it empty or total"), and
+  `Models/PostulateWitness.lean` reads the SAME
+  `intellectPerceivesAsEssence _ a := a = Pw.god` yet sets
+  `exprimit _ _ := False` — which is what this file did as first
+  landed. Disclosed: this is a ONE-ATTRIBUTE world, and the CAUSE is
+  the collapse (GAP-49), not GAP-8's cardinality clause — GAP-8 forbids
+  "infinitely many" and says nothing about "two". The witness shows the
   relation inhabited and its consuming hypotheses satisfiable, NOT that
   `exprimit` distinguishes attributes.
 
@@ -37,9 +45,12 @@
     non-empty graph (`(modus, god)`), so it is not the empty relation
     the other instances make it;
   - `modiExprimitHolds` — `hmodiExprimit`'s exact shape holds
-    (`∀ y, Mode y → ∃ a, Attribute a god ∧ exprimit y a`), and its
-    antecedent is NON-VACUOUS: `modusIsMode` proves `Mode Ew.modus`, so
-    the universal is applied rather than skipped;
+    (`∀ y, Mode y → ∃ a, Attribute a god ∧ exprimit y a`). Honest
+    reading of its proof (`fun _ _ => ⟨god, …, rfl⟩`): the implication
+    holds at EVERY `y` and the `Mode` hypothesis is DISCARDED — it is
+    not used to obtain the conclusion. `modusIsMode` adds that `Mode` is
+    inhabited (`Mode Ew.modus`), so the universal is not empty of cases
+    either; it does not make the witness depend on `Mode`'s content;
   - `witness_1p25c` — `prop_25c_modiExprimunt` itself, instantiated on
     this world: the corollary's conclusion is inhabited (a `Mode` thing
     that expresses an attribute of God, with the Def. VI essence clause
@@ -60,11 +71,12 @@
     other instance: Def. VI's essence leg is NOT housed by this witness
     and is not linked to `exprimit` (D20/D21 — see GAP-48's resolution
     path);
-  - no attribute distinction exists (one attribute, above).
+  - no attribute distinction exists (one attribute — the collapse,
+    GAP-49 — not a counting shortfall).
 
-  Theorems registered (kind `model`, pars 1): `exprimitInhabited`,
-  `isGodE`, `modusIsMode`, `modiExprimitHolds`, `hexprAttributiHolds`,
-  `witness_1p25c`.
+  Theorems registered (kind `model`, pars 1) — eight rows: `exprimitInhabited`,
+  `isGodE`, `isGodE_unique`, `godAt`, `modusIsMode`, `modiExprimitHolds`,
+  `hexprAttributiHolds`, `witness_1p25c`.
 -/
 import Ethica.Pars1.Propositions4
 
@@ -102,7 +114,9 @@ instance ethicaWorldE : EthicaWorld Ew where
   -- (the universal reading every instance here uses; disclosed above).
   expressesEternalEssence _     := True
   -- Row `ont-exprimit`, INHABITED here (the point of the file):
-  -- `exprimit x y ↔ y = god`, forced by the attribute reading.
+  -- `exprimit x y ↔ y = god`. The OBJECT slot is forced by the
+  -- attribute reading (attributes collapse to the substance — GAP-49);
+  -- the non-emptiness is the chosen part.
   exprimit _ y                  := y = Ew.god
   freelyExistent x              := x = Ew.god
   constrained x                 := x ≠ Ew.god

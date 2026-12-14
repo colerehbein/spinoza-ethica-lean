@@ -22,6 +22,9 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Modal.prop_A14_demote_via_PSR` | (none) |
 | `Ethica.Pars1.Modal.prop_A15_demote_via_decomposition` | (none) |
 | `Ethica.Pars1.Modal.substance_exists_at_every_world` | (none) |
+| `Ethica.Pars1.Models.AttributeCycle.attributeCollapse_fails` | propext |
+| `Ethica.Pars1.Models.AttributeCycle.attributeCycle_attribute` | propext |
+| `Ethica.Pars1.Models.AttributeCycle.attributeCycle_pars1Axioms` | propext |
 | `Ethica.Pars1.Models.Counterexamples.A12CounterModel.A12_falsified` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.A15_falsified` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₁_IsGod` | (none) |
@@ -36,11 +39,14 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Models.ExpressionWitness.modusIsMode` | (none) |
 | `Ethica.Pars1.Models.ExpressionWitness.witness_1p25c` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Models.TwoSubstance.twosubst_falsifies_A15` | (none) |
+| `Ethica.Pars1.attribute_eq_substance` | (none) |
 | `Ethica.Pars1.cause_implies_sameNature` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.god_isGod` | Classical.choice |
 | `Ethica.Pars1.god_isInGod` | Classical.choice |
 | `Ethica.Pars1.god_unique` | Classical.choice |
 | `Ethica.Pars1.inGod_of_substance` | Classical.choice |
+| `Ethica.Pars1.no_finitumInSuoGenere` | (none) |
+| `Ethica.Pars1.no_two_attributes` | (none) |
 | `Ethica.Pars1.prop_10_attributePerSe` | (none) |
 | `Ethica.Pars1.prop_11_conditional` | Classical.choice |
 | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | (none) |
@@ -110,6 +116,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_7_natureRequiresExistence` | (none) |
 | `Ethica.Pars1.prop_7_substanceIsCausaSui` | (none) |
 | `Ethica.Pars1.prop_8_substanceIsNotFinite` | (none) |
+| `Ethica.Pars1.sameNature_eq` | (none) |
 | `Ethica.Pars1.sameNature_symm` | (none) |
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |

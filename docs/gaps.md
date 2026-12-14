@@ -3002,16 +3002,32 @@ first landed, every instance set `exprimit _ _ := False`, so
 vacuously — zero call sites, uninhabited relation. Two witness files now
 close that (`Ethica/Pars1/Models/ExpressionWitness.lean`,
 `Ethica/Pars3/Models/ExpressionWitness.lean`), on a two-element world
-`Ew = {god, modus}` where `exprimit x y := y = god` — forced rather than
-chosen, because `intellectPerceivesAsEssence s a := a = god` on this
-register makes God his own only nameable attribute. Kernel-checked
-there: `exprimitInhabited` (`∃ x y, exprimit x y`), `modusIsMode`
-(`Mode modus`, so the universal is applied, not skipped),
-`modiExprimitHolds` (`hmodiExprimit`'s exact shape), `witness_1p25c`
+`Ew = {god, modus}` where `exprimit x y := y = god`. What is forced there
+is the OBJECT vocabulary, not the relation: with
+`intellectPerceivesAsEssence s a := a = god`, `god` is the only attribute
+of God the register can name (attributes collapse to the substance they
+qualify — GAP-49), so any reading of "x expresses an attribute of God"
+can only put `god` in its object slot. Making the relation NON-EMPTY is
+the free choice that turns the world into a witness — `Definitions.lean`
+states the field is unconstrained ("a world may make it empty or total"),
+and `Models/PostulateWitness.lean` reads the SAME
+`intellectPerceivesAsEssence _ a := a = Pw.god` yet sets
+`exprimit _ _ := False`. Kernel-checked there: `exprimitInhabited`
+(`∃ x y, exprimit x y`), `modusIsMode` (`Mode modus` — the `Mode`
+antecedent is inhabited),
+`modiExprimitHolds` (`hmodiExprimit`'s exact shape — proved by
+`fun _ _ => ⟨god, …, rfl⟩`, so the implication holds at every `y` while
+the `Mode` hypothesis is DISCARDED: `Mode` is inhabited and the universal
+is nowhere empty, but the witness does not use `Mode`'s content),
+`witness_1p25c`
 (1p25c instantiated with that hypothesis discharged), and `witness_3p6`
 (P3p6 instantiated, `hexprAttributi` discharged, conclusion
 `∃ c, conatus c modus` INHABITED). Disclosed: that world is
-one-attribute (`exprimit` cannot distinguish attributes), `destruit` is
+one-attribute — the CAUSE is the attribute collapse (GAP-49: an attribute
+of a substance is that substance, so `god` is the only attribute of `god`
+this layer can name), not GAP-8's missing cardinality framework, which
+would only forbid "infinitely many" and says nothing about "two" — so
+`exprimit` cannot distinguish attributes. `destruit` is
 empty so the *sed contra* stays unexercised, and `exprimitPotentiam` /
 `conatus` are total there — the step-2 bridge is satisfied by
 construction, not by content.
@@ -3034,8 +3050,10 @@ construction, not by content.
   not a derivation** — it is a hypothesis, and it now takes Def. VI's
   clause `expressesEternalEssence a` as an antecedent, because 1p34
   substitutes the divine ESSENCE for the power. That makes Def. VI's
-  fourth leg a CONSUMED premise rather than an unposed one, and it is
-  how the essence leg is housed today (see the resolution path below).
+  fourth leg a consumed premise rather than an unposed one: the clause is
+  NAMED at the consuming bridge, where it is already implied — not
+  housed, since no layer in the register can host it (see the resolution
+  path below).
 
 **Fidelity fix on 1p25c («`g` is not constrained to be God»)**:
 `hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` took an arbitrary
@@ -3082,9 +3100,106 @@ defining one predicate from the other.
 **Status**: ⏳ open (§5 hypotheses; GAP-48). Registry rows ont-exprimit
 (proved — vocabulary), 1p25c-exprimit (partial; PACKAGING row),
 3p6 (partial), ont3-exprimitPotentiam (proved), and the witness rows
-cm1p25c_exprimitWitness / cm1p25c_modiExprimit /
-cm1p25c_expressionIsGod / cm1p25c_1p25cFires / cm3p6_witness
-(model, proved).
+cm1p25c_exprimitWitness / cm1p25c_modeWitness / cm1p25c_modiExprimit /
+cm1p25c_isGodE / cm1p25c_isGodEUnique / cm1p25c_godAt /
+cm1p25c_1p25cFires / cm1p25c_hexprAttributi / cm3p6_witness /
+cm3p6_modusResSingularis / cm3p6_exprimitPotentiam (model, proved).
+
+---
+
+## GAP-49 — attribute collapse: an attribute of a substance IS that substance (kernel-tested)
+
+**Location**: `Ethica/Pars1/AttributeCollapse.lean` (rows
+`cm1-attrCollapse-main`, `cm1-attrCollapse-sameNature`,
+`cm1-attrCollapse-noFinitum`, `cm1-attrCollapse-noTwo`);
+`Ethica/Pars1/Models/AttributeCycle.lean` (rows
+`cm1-attrCollapse-cycle`, `cm1-attrCollapse-cycleAttr`,
+`cm1-attrCollapse-fails`); consumed at `IsGod` (row `1d6`),
+`finitumInSuoGenere` (row `1d2`), `prop_8_substanceIsNotFinite`
+(row `1p8`), `prop_25c_modiExprimunt` (row `1p25c-exprimit`).
+
+**Issue**: the review of `fa6eb73` claimed that in ANY `Pars1Axioms`
+world `Attribute a s → a = s` is derivable by
+`Attribute a s` → `perSeConceived a` (A10) → `inItself a` (A8) →
+`Substance a` (Def. III) → `∃ b, Attribute b a` (A14) → `a = s`
+(A12). The claim was tested at the kernel and **the chain breaks at
+its last link**: A12 needs the SAME attribute on both substances, and
+A14 supplies `Attribute b a`, an attribute OF `a`; the proof state is
+`has : Attribute a s`, `hba : Attribute b a`, goal `Attribute b s`,
+and nothing in `Pars1Axioms` turns an attribute-of-`a` into an
+attribute-of-`s`. So the claim **as stated — for `[Pars1Axioms Thing]`
+alone — is false**, and `Models/AttributeCycle.lean` refutes it: a
+two-element `Pars1Axioms` world (`attributeCycle_pars1Axioms`,
+`propext` its only axiom) whose attribute reading is non-identity,
+where `attributeCollapse_fails : ∃ a s, Attribute a s ∧ a ≠ s`.
+
+**What the kernel DOES establish** (all rows `proved`, no `sorry`, no
+axiom beyond `propext`):
+
+- `no_finitumInSuoGenere : ¬ ∃ x, finitumInSuoGenere x` and
+  `sameNature_eq : sameNature x y → x = y` — A12 *alone*, no auxiliary
+  hypothesis, because `sameNature` is the *shared*-attribute form.
+- `attribute_eq_substance (hexists : ∃ g, IsGod g) : Attribute a s →
+  a = s` — the collapse, **conditional on 1p11's standing hypothesis**
+  `hexists` (the premise every existence statement in
+  `Propositions6.lean` / `Propositions7.lean` already carries). Note
+  the attribution correction: **the load-bearing axioms are A15 and
+  A12**, not A12 and A14. A15 (`ax_IsGod_has_attribute_of`) pushes
+  both `Attribute a s` and A14's `Attribute b a` onto `g`; A12 then
+  yields `s = g` and `a = g`. A14 is needed only for `b` and for a
+  substance to have *some* attribute; A10 + A8 + Def. III only to make
+  `a` a substance. A1, A1ₑ, A2, A13 are not used.
+- `no_two_attributes (hexists) : ¬ ∃ a b s, a ≠ b ∧ Attribute a s ∧
+  Attribute b s` — the corollary, and the reason the
+  `ExprimitWitness` world has one attribute.
+
+**Interpretive status — recorded, NOT decided.** Kernel facts (above)
+are facts about the committed encoding; they are not by themselves
+facts about Spinoza's text. Whether "an attribute of a substance IS
+that substance" is Spinoza's meaning is an interpretive question, and
+1p11s (*"quicquid est, in Deo est"*) is the passage the options below
+turn on. The three encodings that would answer it differently, on the
+record and unadopted:
+
+- **(a)** attributes are not `Thing`s but a *separate sort*, so
+  `Attribute : Attributum → Thing → Prop` and `a = s` is not even
+  statable. Cost: the attribute argument appears in Prop. X, XIV, the
+  modal layer's `exprimit`, and the Pars III expression chain; every
+  call site re-elaborates.
+- **(b)** A12 restricted to *substances-not-attributes* — i.e.
+  `ax_substanceIdByAttribute` taken only where neither argument is
+  itself an attribute of something. Cost: needs an "is an attribute of
+  something" predicate or a stratification, and the restriction has no
+  textual anchor (Prop. V quantifies over substances, and an attribute
+  is a substance under Def. IV + A10 + A8).
+- **(c)** accept the collapse and read Def. VI's *infinitis
+  attributis* as GAP-8's unencodable clause. Cost: 1p11's infinity
+  clause and the plural attributes of 1p11s become unreachable at this
+  layer, and the expression relation's object slot is confined to
+  `god` (hence `ExprimitWitness`'s forced object vocabulary).
+
+**Consequences to state plainly** at this layer:
+
+1. In any world with an `IsGod` witness — i.e. any world satisfying
+   1p11's hypothesis — no substance has two distinct attributes; a
+   world carrying two distinct attributes of one substance cannot also
+   carry a God. Def. VI's "infinitely many attributes" and 1p11's
+   infinity clause are therefore **not representable** at this layer
+   (GAP-8's cardinality clause, and now also a structural obstruction,
+   not merely a missing counting framework).
+2. `finitumInSuoGenere` (Def. II) is inhabited in **no** `Pars1Axioms`
+   world, so 1p8's hypothesis is satisfied in every world
+   *vacuously*: `prop_8_substanceIsNotFinite` is true, and its
+   antecedent names nothing. This follows from A12 plus Def. II's
+   `x ≠ y` clause, independently of the collapse. Whether Spinoza's
+   *"terminari potest"* should be formalised as an existential at all
+   (rather than as a capacity — `potest` is a modal verb) is an open
+   interpretive question, recorded here, not settled.
+
+**Status**: ⏳ open (structural). No axiom is changed by this entry —
+the task that found it only established and recorded the fact. The
+three options above are the decision surface, recorded as D22 with no
+option adopted.
 
 ---
 

@@ -122,9 +122,12 @@ instance ethicaWorldW : EthicaWorld Pw where
   constrained x                 := x ≠ Pw.god
   eternal x                     := x = Pw.god
   -- A6 vocabulary (row ont-objContinetur): `Pw.god` is the only idea
-  -- (`Idea _ := True`, `ideaOf i _ := i = Pw.god` in `pars2HubW`), so
-  -- the comprehension relation coincides with that one idea's content
-  -- — forced, not chosen (see `benchPars2Comprehension` below).
+  -- (`Idea _ := True`, `ideaOf i _ := i = Pw.god` in `pars2HubW`), so a
+  -- comprehension relation has one candidate idea to be about. What is
+  -- forced is that OBJECT, not the relation: the field is unconstrained
+  -- vocabulary (`Definitions.lean`: "a world may make it empty or
+  -- total"), so reading it as total here is a choice, disclosed
+  -- (see `benchPars2Comprehension` below).
   objContinetur i _             := i = Pw.god
 
 /-- All Pars I base axioms hold on `Pw`: the A1/A2 disjunctions are
