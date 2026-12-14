@@ -3,11 +3,14 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.02331-b31b1b.svg)](https://arxiv.org/abs/2605.02331)
 [![DOI](https://zenodo.org/badge/1227587615.svg)](https://doi.org/10.5281/zenodo.20111520)
 
-> **M1 complete, gate PASSED 2026-12-10**: all 36 propositions of
-> Pars I (De Deo) are encoded — 97 theorems machine-checked, zero
-> `sorry`, zero `axiom` declarations, every theorem resting only on
-> Lean's three standard logical axioms plus explicit, priced
-> commitments. Spinoza's core arc (II, IV, V, VI, VII, X, XIV,
+> **M1 complete, gate PASSED 2026-12-10**; Pars II complete; Pars III in progress.
+> All 36 propositions of Pars I (De Deo) are encoded, and the machine-checked
+> corpus now spans Pars I–III with zero `sorry` and zero `axiom` declarations,
+> every theorem resting only on Lean's three standard logical axioms plus
+> explicit, priced commitments. Counts are **generated, never hand-typed** —
+> the live figures live in `docs/coverage.md` (registry rows, verified
+> incipits, theorems covered) and `docs/axiom-audit.md` (per-theorem axiom
+> footprint). Spinoza's core arc (II, IV, V, VI, VII, X, XIV,
 > XV, XIX, XX) is proved outright; where a *demonstratio* leaps,
 > the leap is a named, priced gap — see the honest-gaps ledger in
 > `docs/gaps.md` and the human-readable gate document
@@ -63,12 +66,12 @@ works: priced commitments, no silent promotions, generated docs,
 honest labelling). The ruling annotations and unchanged analysis:
 `docs/m1-gate-pending-decisions.md`.
 
-Standing facts from the gate review:
+Standing facts from the gate review (counts superseded — see `docs/coverage.md`):
 
-- **36 / 36 propositions encoded** (9 proved outright, 24
+- **36 / 36 Pars I propositions encoded** (9 proved outright, 24
   partial with priced gaps, 2 deferred to Pars II vocabulary,
-  1 blocked on a counting framework), **97 theorems**, **166
-  registry rows**, **0 sorries**.
+  1 blocked on a counting framework). The M1-era tallies below are
+  historical; the live figures are in `docs/coverage.md`.
 - All four CI gates green: `lake build`; the sorry-grep gate;
   `bash scripts/axiom_audit.sh --check`;
   `python3 scripts/gen_coverage.py --check`.
