@@ -74,10 +74,12 @@ LEMMAS = [
     ("conatur / conatus", r"conatur|conatus", "conatus", ""),
     ("perseverare", r"perseverare|perseveret", None,
      "object of conatus; 'in suo esse' unrepresented"),
-    ("opponitur", r"opponitur|opponi", None,
-     "P3p6 step 4 — the original finding"),
-    ("juvat / coercet", r"juvat|coerct|coercet", None,
-     "P3p11: auget vel minuit, juvat vel coercet — 4 verbs, 2 encoded"),
+    ("opponitur", r"opponitur|opponi", "opponitur",
+     "P3p6 step 4 — ADDED in e9458c5; still asserted by the demonstratio, "
+     "not derived from anything"),
+    ("juvat / coercet", r"juvat|coerct|coercet", "augetPotentiam",
+     "RESOLVED by D19: synonym-pair restating auget/minuit; P3p11 uses both "
+     "pairs of the same event"),
     ("aversatur", r"aversatur|aversatione", None,
      "P3p13c / P3p35 shrink-from"),
     ("afficitur", r"afficitur|affici", "afficitur", ""),

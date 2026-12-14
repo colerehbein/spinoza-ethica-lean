@@ -20,7 +20,11 @@ across all three Parts by comparing the demonstratios' relational lemmas
 against the fields actually declared in the model classes (145 fields, read
 from the `.lean` sources, never hard-coded).
 
-## Category A — no field at all (8 lemmas)
+## Category A — lemmas with no matching field (8 identified · 2 closed · **6 open**)
+
+Status as of `bceb5a4`: `juvat / coercet` closed by owner ruling D19
+(synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
+demonstratio rather than derived). The six open items follow.
 
 | lemma | propositions | assessment |
 |---|---|---|
