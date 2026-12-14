@@ -27,6 +27,14 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₁_IsGod` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₂_IsGod` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.plenitude_holds` | (none) |
+| `Ethica.Pars1.Models.ExpressionWitness.exprimitInhabited` | (none) |
+| `Ethica.Pars1.Models.ExpressionWitness.godAt` | Classical.choice |
+| `Ethica.Pars1.Models.ExpressionWitness.hexprAttributiHolds` | Classical.choice |
+| `Ethica.Pars1.Models.ExpressionWitness.isGodE` | (none) |
+| `Ethica.Pars1.Models.ExpressionWitness.isGodE_unique` | (none) |
+| `Ethica.Pars1.Models.ExpressionWitness.modiExprimitHolds` | Classical.choice |
+| `Ethica.Pars1.Models.ExpressionWitness.modusIsMode` | (none) |
+| `Ethica.Pars1.Models.ExpressionWitness.witness_1p25c` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Models.TwoSubstance.twosubst_falsifies_A15` | (none) |
 | `Ethica.Pars1.cause_implies_sameNature` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.god_isGod` | Classical.choice |
@@ -148,6 +156,9 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_28_ideasOfSingularThings` | Classical.choice |
 | `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | Classical.choice |
 | `Ethica.Pars2.prop_29c_objectCognition` | Classical.choice |
+| `Ethica.Pars3.Models.ExpressionWitness.exprimitPotentiamHolds` | (none) |
+| `Ethica.Pars3.Models.ExpressionWitness.modusResSingularis` | (none) |
+| `Ethica.Pars3.Models.ExpressionWitness.witness_3p6` | Classical.choice |
 | `Ethica.Pars3.prop_310_ideaSecludensCorpus` | (none) |
 | `Ethica.Pars3.prop_311_potentiaIdea` | (none) |
 | `Ethica.Pars3.prop_312_mensImaginariConatur` | (none) |

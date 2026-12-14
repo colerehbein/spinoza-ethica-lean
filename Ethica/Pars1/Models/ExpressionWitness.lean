@@ -1,0 +1,209 @@
+/-
+  Spinoza, *Ethica* Pars I — non-vacuity witness for the expression relation
+  `exprimit` (row `ont-exprimit`) and for 1p25c's priced step.
+
+  The finding this file closes (kernel-checked): every `EthicaWorld`
+  instance in the repository sets `exprimit _ _ := False`, so
+  `prop_25c_modiExprimunt`'s hypothesis `hmodiExprimit` was satisfiable
+  only vacuously — zero call sites, uninhabited relation. A relation
+  every instance empties is untested; the theorems that consume it are
+  then true of no world in particular. The `PostulateWitness` precedent
+  (and its `cm2p7_parallelismInstance` registry row) exists exactly to
+  prevent that, and this file applies it to `exprimit`.
+
+  The witness universe (`Ew`, two elements):
+  - `god`  — the one substance (God);
+  - `modus` — a particular thing that is not God, hence a mode
+    (`Mode Ew.modus` = `inAnother ∧ conceivedThroughAnother`, both
+    decided by `modus ≠ god`).
+
+  **Why `exprimit _ y := y = Ew.god` and not something else.** The base
+  layer reads `intellectPerceivesAsEssence s a := a = Ew.god` (the
+  `PostulateWitness` / `ParallelismBench` reading), so
+  `Attribute a s` unfolds to `Substance s ∧ a = Ew.god`: on this world
+  the only attribute of God the register can name IS God himself. With
+  the attribute slot collapsed to `god`, "x expresses an attribute of
+  God" can only mean "x expresses god", so `exprimit x y := y = Ew.god`
+  is the reading the rest of the instance FORCES rather than a free
+  choice — the maximal one that keeps `exprimit` tied to the attribute
+  vocabulary. Disclosed: this is a ONE-ATTRIBUTE world (GAP-8's
+  infinite-attribute clause is not encodable), so the witness shows the
+  relation inhabited and its consuming hypotheses satisfiable, NOT that
+  `exprimit` distinguishes attributes.
+
+  What is kernel-checked here (all four facts, every proof closed, none by
+  `False.elim`):
+  - `exprimitInhabited` — `∃ x y : Ew, exprimit x y`. The relation has a
+    non-empty graph (`(modus, god)`), so it is not the empty relation
+    the other instances make it;
+  - `modiExprimitHolds` — `hmodiExprimit`'s exact shape holds
+    (`∀ y, Mode y → ∃ a, Attribute a god ∧ exprimit y a`), and its
+    antecedent is NON-VACUOUS: `modusIsMode` proves `Mode Ew.modus`, so
+    the universal is applied rather than skipped;
+  - `witness_1p25c` — `prop_25c_modiExprimunt` itself, instantiated on
+    this world: the corollary's conclusion is inhabited (a `Mode` thing
+    that expresses an attribute of God, with the Def. VI essence clause
+    derived from `IsGod`'s fourth conjunct, not assumed);
+  - `hexprAttributiHolds` — P3p6's step-1 premise (`∃ a, Attribute a g ∧
+    exprimit x a`) at `(x, g) = (modus, god)`. Its type mentions only
+    base-layer vocabulary, so it can be stated and proved here; the
+    Pars III invocation lives in `Ethica/Pars3/Models/ExpressionWitness`.
+
+  What the witness does NOT show (disclosed, per GAP-46's relation rule):
+  - the **divine-power bridge** (P3p6's step 2, `hpotentiaExprimit`) is
+    still unexercised here — this file's `exprimitPotentiam` does not
+    exist at the Pars I layer; it is discharged on the Pars III witness
+    file, where it is TRUE by construction, so what that shows is
+    satisfiability, not content;
+  - **`expressesEternalEssence`** (Def. VI's fourth conjunct, row
+    `ont-expressesEternalEssence`) is read `True` here, as on every
+    other instance: Def. VI's essence leg is NOT housed by this witness
+    and is not linked to `exprimit` (D20/D21 — see GAP-48's resolution
+    path);
+  - no attribute distinction exists (one attribute, above).
+
+  Theorems registered (kind `model`, pars 1): `exprimitInhabited`,
+  `isGodE`, `modusIsMode`, `modiExprimitHolds`, `hexprAttributiHolds`,
+  `witness_1p25c`.
+-/
+import Ethica.Pars1.Propositions4
+
+namespace Ethica.Pars1.Models.ExpressionWitness
+
+open Ethica.Pars1 EthicaWorld
+
+/-! ## The two-element world -/
+
+/-- The witness universe: `god` (the one substance) and `modus` (a
+    particular thing that is not God). -/
+inductive Ew
+  | god | modus
+
+/-- `modus` is not `god` — kernel-checked constructor injection (the
+    `noConfusion` idiom of the other models). -/
+def modus_ne_god : Ew.modus ≠ Ew.god := fun h => Ew.noConfusion h
+
+/-! ## The base layer — only `god` is a substance -/
+
+/-- The base `EthicaWorld` on `Ew`. `exprimit x y := y = Ew.god`: the
+    world's only attribute is God himself (`intellectPerceivesAsEssence`
+    reads `a = god`), so "expresses an attribute" is "expresses god". -/
+instance ethicaWorldE : EthicaWorld Ew where
+  inItself x                    := x = Ew.god
+  perSeConceived x              := x = Ew.god
+  involvesExistence x           := x = Ew.god
+  natureRequiresExistence x     := x = Ew.god
+  inAnother x                   := x ≠ Ew.god
+  conceivedThroughAnother x     := x ≠ Ew.god
+  limitedBy _ _                 := False
+  intellectPerceivesAsEssence _ a := a = Ew.god
+  absolutelyInfinite x          := x = Ew.god
+  -- Def. VI's fourth conjunct: NOT linked to `exprimit`, read `True`
+  -- (the universal reading every instance here uses; disclosed above).
+  expressesEternalEssence _     := True
+  -- Row `ont-exprimit`, INHABITED here (the point of the file):
+  -- `exprimit x y ↔ y = god`, forced by the attribute reading.
+  exprimit _ y                  := y = Ew.god
+  freelyExistent x              := x = Ew.god
+  constrained x                 := x ≠ Ew.god
+  eternal x                     := x = Ew.god
+  objContinetur i _             := i = Ew.god
+
+/-- All Pars I base axioms hold on `Ew`: the A1/A2 disjunctions are
+    classical excluded instances of `x = god` (`Classical.choice` is on
+    the audit whitelist); the iff-fields are `Iff.rfl`; the A5ₛ
+    restriction fires only on `god`, which shares its own attribute. -/
+instance pars1AxiomsE : Pars1Axioms Ew where
+  ax1_inItselfOrInAnother := fun x => Classical.em (x = Ew.god)
+  ax1_exclusive := fun _ h => h.2 h.1
+  ax2_perSeOrThroughAnother := fun x => Classical.em (x = Ew.god)
+  ax3_causationDeterminate          := trivial
+  ax4_effectKnowledgeFromCause      := trivial
+  ax5_nothingInCommonNoUnderstanding := trivial
+  ax6_trueIdeaAgreesWithIdeatum     := trivial
+  ax7_conceivableAsNonExistent      := fun _ h h' => h h'
+  ax_inItself_iff_perSeConceived    := fun _ => Iff.rfl
+  ax_inAnother_iff_conceivedThroughAnother := fun _ => Iff.rfl
+  ax_attribute_perSe                := fun _ _ h => h.2
+  ax_causaSui_iff                   := fun _ => Iff.rfl
+  ax_substanceIdByAttribute         :=
+    fun _ _ _ h₁ h₂ => h₁.1.1.trans h₂.1.1.symm
+  ax_substance_involves_existence   := fun _ h => h.1
+  ax_substance_has_attribute := by
+    intro s h
+    have hs : s = Ew.god := h.1
+    subst hs
+    exact ⟨Ew.god, ⟨⟨rfl, rfl⟩, rfl⟩⟩
+  ax_IsGod_has_attribute_of         := fun g _ _ hg _ h₃ => ⟨hg.1, h₃.2⟩
+  ax_eternal_iff_involvesExistence  := fun _ => Iff.rfl
+
+/-! ## The kernel-checked facts -/
+
+/-- `god` is God on this world: a substance, absolutely infinite, with
+    at least one attribute (`god` itself), every attribute of which
+    expresses eternal essence (`expressesEternalEssence` is `True`). -/
+theorem isGodE : IsGod Ew.god :=
+  ⟨⟨rfl, rfl⟩, rfl, ⟨Ew.god, ⟨rfl, rfl⟩, rfl⟩, fun _ _ => trivial⟩
+
+/-- Every `IsGod` on `Ew` IS `Ew.god`: `IsGod g` opens with
+    `Substance g`, and `Substance g` is `g = Ew.god` on this world. -/
+theorem isGodE_unique (g : Ew) (hg : IsGod g) : g = Ew.god := hg.1.1
+
+/-- The named witness `god hexists` (ontology `Classical.choose`) is
+    `Ew.god` on this world — routed through `god_isGod` and
+    `isGodE_unique`, NOT definitional (`god` is a `choose`). Needed
+    because the 1p25c statements are stated at `god hexists`. -/
+theorem godAt (hexists : ∃ g : Ew, IsGod g) : Pars1.god hexists = Ew.god :=
+  isGodE_unique _ (Pars1.god_isGod hexists)
+
+/-- **The relation is INHABITED**: `exprimit Ew.modus Ew.god` holds, so
+    `∃ x y, exprimit x y` — not by `False.elim`, by `rfl` (the relation
+    unfolds to `Ew.god = Ew.god`). The other instances set this field to
+    `False`; the graph here is non-empty. -/
+theorem exprimitInhabited : ∃ x y : Ew, exprimit x y :=
+  ⟨Ew.modus, Ew.god, rfl⟩
+
+/-- The mode `modus` really is a mode — `Mode y = inAnother y ∧
+    conceivedThroughAnother y`, both `Ew.modus ≠ Ew.god`. This is what
+    makes the `hmodiExprimit` instance below NON-VACUOUS: without it the
+    universal would be satisfied by an empty `Mode`. -/
+theorem modusIsMode : Mode Ew.modus :=
+  ⟨modus_ne_god, modus_ne_god⟩
+
+/-- **1p25c's priced step, satisfied non-vacuously**: at every mode, the
+    mode expresses an attribute of God — witness `a = Ew.god`
+    (`Attribute Ew.god (god hexists)` is `⟨Substance (god hexists),
+    god = god⟩`, with `Substance (god hexists)` read through `godAt`),
+    and the mode slot is genuinely occupied by `modusIsMode`. -/
+theorem modiExprimitHolds (hexists : ∃ g : Ew, IsGod g) :
+    ∀ y : Ew, Mode y → ∃ a : Ew, Attribute a (Pars1.god hexists) ∧ exprimit y a :=
+  fun _ _ => ⟨Ew.god, ⟨⟨godAt hexists, godAt hexists⟩, rfl⟩, rfl⟩
+
+/-- **P3p6's step-1 premise is satisfiable**: `∃ a, Attribute a g ∧
+    exprimit x a` at `(x, g) = (modus, god hexists)`. Stated here because
+    the premise's type is base-layer only; consumed at the Pars III
+    invocation in `Ethica/Pars3/Models/ExpressionWitness.witness_3p6`. -/
+theorem hexprAttributiHolds (hexists : ∃ g : Ew, IsGod g) :
+    ∃ a : Ew, Attribute a (Pars1.god hexists) ∧ exprimit Ew.modus a :=
+  ⟨Ew.god, ⟨⟨godAt hexists, godAt hexists⟩, rfl⟩, rfl⟩
+
+/-- **1p25c on the witness world**: `prop_25c_modiExprimunt` instantiated
+    with `x = modus` and the hypothesis `hmodiExprimit` DISCHARGED by
+    `modiExprimitHolds` — the corollary fires non-vacuously and its
+    conclusion is inhabited: a mode that expresses an attribute of God,
+    with the Def. VI clause derived from `IsGod`'s fourth conjunct
+    inside the proof (not supplied by the caller). -/
+theorem witness_1p25c :
+    Mode Ew.modus
+      ∧ ∃ a : Ew, Attribute a (Pars1.god ⟨Ew.god, isGodE⟩)
+          ∧ exprimit Ew.modus a ∧ expressesEternalEssence a :=
+  prop_25c_modiExprimunt ⟨Ew.god, isGodE⟩ Ew.modus
+    (fun h => modus_ne_god (h.trans (godAt ⟨Ew.god, isGodE⟩)))
+    (modiExprimitHolds ⟨Ew.god, isGodE⟩)
+
+/-- Sanity: the expression graph is "everything expresses `god`" and
+    nothing expresses `modus` — `exprimit Ew.god Ew.modus` unfolds to
+    `Ew.modus = Ew.god`. -/
+example : ¬ exprimit Ew.god Ew.modus := modus_ne_god
+
+end Ethica.Pars1.Models.ExpressionWitness

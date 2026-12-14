@@ -393,7 +393,7 @@ def ConatusExOppositione (x c : Thing) : Prop :=
     | demonstratio clause | Lean | status |
     |---|---|---|
     | *res singulares modi sunt … exprimuntur* | `hres : ResSingularis x` + `hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` | premise (1p25c, now stated with the RELATION `exprimit`, row `ont-exprimit`/`1p25c-exprimit`) |
-    | *exprimunt* (1p34 applied to modes) | `hpotentiaExprimit` | §5 bridge (GAP-48): what the thing expresses is the divine power |
+    | *exprimunt* (1p34 applied to modes) | `hpotentiaExprimit` | §5 bridge (GAP-48): what the thing expresses is the divine power; consumes `expressesEternalEssence a` (Def. VI's leg — 1p34 substitutes the divine ESSENCE for the power) |
     | *exprimunt* → `exprimitPotentiam x` | **DERIVED** | the unary predicate is now a conclusion, not a premise |
     | *neque ulla res … a quo possit destrui* | `hessentia : ¬ destruit x x` | P3p4's premise, reused |
     | *per propositionem 4 hujus* | `hexterne` | **P3p4 CONSUMED** |
@@ -411,6 +411,13 @@ def ConatusExOppositione (x c : Thing) : Prop :=
     over all singular things; the only universally quantified premises
     left are laws the demonstratio itself cites (`hexterne` = P3p4,
     `hopponit` = the *sed contra*, `hcomm` = the one commitment).
+
+    **Net premise count across that change: 6 → 7** (the one universal
+    `hexprimit` retired; `hexprAttributi` and `hpotentiaExprimit` added),
+    and **strength at `x` unchanged** — both new premises are stated at
+    `x` alone, exactly where the old universal was instantiated. The
+    review fix then adds `hg`, taking the count 7 → 8; `hg` is the
+    God-typing premise (1p14 discharges it), not a demonstratio step.
 
     What is DERIVED and what is not — stated exactly. The antecedent
     `∀ d, destruit d x → opponitur x d` is ASSEMBLED here from three
@@ -441,8 +448,32 @@ def ConatusExOppositione (x c : Thing) : Prop :=
     Satisfiability note: `ConatusExOppositione` is a `def`, not a field, so
     the witness world is unaffected by it (all 39 fields `False`); a world
     where it fails is a world with `exprimitPotentiam` true and `conatus`
-    everywhere false, which the witness already is. Registry row 3p6;
-    commitment row 3p6c. -/
+    everywhere false, which the witness already is. **Instantiated
+    non-vacuously** in `Ethica/Pars3/Models/ExpressionWitness`
+    (`witness_3p6`), on a world where `exprimit` is inhabited.
+
+    **`hg : IsGod g` — the fidelity fix (review of `eafd37c`).** The
+    premise `hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` took an
+    ARBITRARY `g`, and `Attribute a s := Substance s ∧
+    intellectPerceivesAsEssence s a` — so as encoded, the step said
+    "modes express SOME SUBSTANCE's attributes", not God's. 1p25c is
+    about *Dei attributa*; the demonstratio's *per corollarium
+    propositionis 25 partis I* cites exactly that corollary. `hg` now
+    constrains `g` to God. It is discharged in the intended setting by
+    1p14 (`prop_14_onlyGodIsSubstance` / `god_unique`: any `IsGod` IS
+    God), so it adds no new demonstratio step — it forbids the
+    any-substance reading that was previously admissible.
+
+    `hg` is also LOAD-BEARING in the proof, not decoration: it supplies
+    the Def. VI clause `expressesEternalEssence a` that the step-2
+    bridge consumes (`hg.2.2.2 a hattr`), which is why
+    `hpotentiaExprimit` now takes that clause as an antecedent. 1p34
+    (*"Dei potentia est ipsa ipsius essentia"*) substitutes the divine
+    ESSENCE for the divine power, so the bridge should be stated over
+    an attribute that expresses the eternal essence, not over bare
+    attributeship. The added antecedent is automatically discharged
+    when `hg` holds, so the theorem's strength at `x` is UNCHANGED.
+    Registry row 3p6; commitment row 3p6c. -/
 theorem prop_36_unaquaequeResConatur (x g : Thing)
     (hres : ResSingularis x)
     (hessentia : ¬ destruit x x)
@@ -450,14 +481,15 @@ theorem prop_36_unaquaequeResConatur (x g : Thing)
     (hopponit : ∀ y : Thing, ResSingularis y →
       (∀ e : Thing, destruit e y → causaExterna e y) → ¬ destruit y y →
       ∀ d : Thing, destruit d y → opponitur y d)
+    (hg : IsGod g)
     (hexprAttributi : ∃ a : Thing, Attribute a g ∧ exprimit x a)
-    (hpotentiaExprimit : ∀ a : Thing, Attribute a g → exprimit x a →
-      exprimitPotentiam x)
+    (hpotentiaExprimit : ∀ a : Thing, Attribute a g →
+      expressesEternalEssence a → exprimit x a → exprimitPotentiam x)
     (hcomm : ∀ y : Thing, ∃ c : Thing, ConatusExOppositione y c) :
     ∃ c : Thing, conatus c x := by
   obtain ⟨c, hc⟩ := hcomm x
   obtain ⟨a, hattr, hexpr⟩ := hexprAttributi
-  exact ⟨c, hc (hpotentiaExprimit a hattr hexpr)
+  exact ⟨c, hc (hpotentiaExprimit a hattr (hg.2.2.2 a hattr) hexpr)
     (hopponit x hres (fun e => hexterne e x) hessentia)⟩
 
 /-- **Prop. III.7** — the conatus is nothing else but the thing's actual

@@ -26,9 +26,16 @@ Status as of `82b7030` + this commit: `juvat / coercet` closed by owner
 ruling D19 (synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
 demonstratio rather than derived); **`exprimit` closed by D20** — the relation
 `exprimit : Thing → Thing → Prop` is now an `EthicaWorld` field (row
-`ont-exprimit`), 1p25c is mechanised as `prop_25c_modiExprimunt`, and P3p6's
+`ont-exprimit`), 1p25c is mechanised as `prop_25c_modiExprimunt`, P3p6's
 steps 1–2 are restated on it (its two remaining bridges are priced at GAP-48,
-not left as a hole). The five open items follow.
+not left as a hole), and — since the `eafd37c` review — it is the one
+CLOSED relation that is also **witnessed**: every other instance still reads
+`False`, but `Ethica/Pars1/Models/ExpressionWitness.lean` +
+`Ethica/Pars3/Models/ExpressionWitness.lean` give a world where `exprimit`
+is inhabited, `hmodiExprimit` is discharged with a real mode, and `prop_36`
+fires with an inhabited conclusion (rows `cm1p25c_*`, `cm3p6_witness`).
+That is now the standing bar for any relation this inventory adds —
+GAP-46's new process rule. The five open items follow.
 
 | lemma | propositions | assessment |
 |---|---|---|
@@ -38,7 +45,7 @@ not left as a hole). The five open items follow.
 | `perseverare` | 6 (III) | The *object* of conatus; `in suo esse` — "in its being" — unrepresented. |
 | `comprehendit` | 5 (I:2, II:3) | 2p4/2p7/2p8's "comprehends"; probably conflated with `ideaOf`. |
 | `opponitur` | 4 (III) | The original finding. **Added** in `e9458c5` (`opponitur : Thing → Thing → Prop`). Still *asserted*, not derived — the demonstratio asserts the opposition rather than proving it. |
-| `exprimit` | **19** (I:12, II:5, III:2) | **CLOSED (D20).** Added as `exprimit : Thing → Thing → Prop`; 1p25c mechanised; P3p6 steps 1–2 restated and its `exprimitPotentiam` premise derived. No model exercises it (empty everywhere, disclosed) — the hole is the vocabulary, and the vocabulary now exists. |
+| `exprimit` | **19** (I:12, II:5, III:2) | **CLOSED (D20), and WITNESSED.** Added as `exprimit : Thing → Thing → Prop`; 1p25c mechanised (PACKAGING row — the classification conjunct is 1p25's); P3p6 steps 1–2 restated, its `exprimitPotentiam` premise derived, and its `g` now constrained to God (`hg : IsGod g`). Every non-witness instance still reads `False`, but the expression witness world makes the relation INHABITED and discharges both consuming hypotheses non-vacuously (`cm1p25c_*`, `cm3p6_witness`). Disclosed there: one attribute only, and the divine-power/essence bridges are satisfied by construction, not by content. |
 | `aversatur` | 3 (II:1, III:2) | *"mens ea imaginari aversatur"* — a distinct attitude, unrepresented. |
 
 ## Category B — field exists but is a substitute or a unary shadow (4 lemmas)
@@ -83,7 +90,13 @@ of a structure.
    (`prop_25c_modiExprimunt`); P3p6's steps 1–2 restated on the relation,
    with `exprimitPotentiam x` now derived. Remaining: the two bridges are
    §5 hypotheses (GAP-48) until a divine-power term or `hasAttribute`
-   typing exists.
+   typing exists. **Witness shipped** (the rule in Category A above):
+   `Ethica/Pars1/Models/ExpressionWitness.lean` and
+   `Ethica/Pars3/Models/ExpressionWitness.lean` — `exprimit` inhabited,
+   `hmodiExprimit` and `hexprAttributi` discharged non-vacuously, and
+   `prop_36` firing with an inhabited conclusion. Def. VI's essence leg
+   is consumed at the step-2 bridge, not housed (D21: it would need an
+   essence-as-Thing layer).
 2. **`refertur ad`** — the quatenus machinery (16 propositions). The single
    biggest conceptual hole in Part II; converts GAP-18(b) from "priced per
    theorem" to a relation with one home.

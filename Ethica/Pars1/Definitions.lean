@@ -111,14 +111,22 @@ class EthicaWorld (Thing : Type u) where
       potentiam qua Deus est et agit, certo et determinato modo
       exprimunt"*.
 
-      **Argument order, from the Latin's own grammar.** 1p25c puts the
-      expresser in the relative's antecedent (*modi*) and the expressed in
-      the passive subject (*attributa … exprimuntur*): "modes by which the
-      attributes of God are expressed". P3p6 is the same relation in the
-      active voice — *res … potentiam … exprimunt* — things first, what
-      they express second. Both sentences therefore order the terms
-      EXPRESSER · EXPRESSED, so `exprimit x y` reads "`x` expresses `y`"
-      with `x` the mode/thing and `y` the attribute or power expressed.
+      **Argument order — a SEMANTIC choice, not the surface order.** P3p6
+      is the active voice (*res … potentiam … exprimunt*) and reads
+      expresser-first. 1p25c is NOT expresser-first on the surface: its
+      finite verb *exprimuntur* is PASSIVE and its grammatical subject is
+      *attributa* — "modes **by which** the attributes of God **are
+      expressed**" — so the expressed term comes first there and the
+      modes arrive as the ablative agent. The two sentences therefore do
+      NOT share a surface order, and 1p25c's is expressed-first. The
+      ordering adopted is the SEMANTIC one: the logical subject of the
+      relation (what does the expressing — the *modi* in 1p25c's
+      relative clause, the *res* in P3p6) first, the object (the
+      attribute or power expressed) second, which is the order P3p6's
+      active voice states directly and 1p25c states through its
+      relative. So `exprimit x y` reads "`x` expresses `y`" with `x` the
+      mode/thing and `y` the attribute or power expressed, and a reader
+      coming from 1p25c's surface should expect the terms swapped.
 
       **Vocabulary, not an axiom**: nothing constrains the relation here;
       a world may make it empty or total (the D18/2p49 pattern). What the

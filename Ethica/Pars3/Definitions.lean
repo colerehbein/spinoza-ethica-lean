@@ -598,6 +598,17 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       `hpotentiaExprimit` on the consuming theorem (GAP-48), which is
       where the 1p34 substitution is paid.
 
+      **The bridge is an assertion, not a derivation.** `hpotentiaExprimit`
+      is a HYPOTHESIS on `prop_36`; the register neither derives it nor
+      could — with no term for the divine power at this layer, the
+      identity of "the attribute expressed" with "the power expressed"
+      is priced, not proved. It now also takes Def. VI's clause
+      `expressesEternalEssence a` as an antecedent, so the 1p34
+      substitution is stated over an attribute that expresses the
+      eternal essence rather than over bare attributeship (1p34:
+      *"Dei potentia est ipsa ipsius essentia"*). Asserted, not
+      derived, at both places.
+
       **1p34 is NOT re-axiomatised.** *"Dei potentia est ipsa ipsius
       essentia"* is already mechanised on the Pars I layer
       (`prop_134`/`deiPotentiaEstEssentia` family), which this class chain

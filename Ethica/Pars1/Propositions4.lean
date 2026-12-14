@@ -308,6 +308,22 @@ theorem prop_25c (hexists : ∃ g : Thing, IsGod g)
     therefore case (i) of GAP-46's rule — a missing commitment, priced —
     and not case (ii): the vocabulary it needs is now present.
 
+    **Why the `expressesEternalEssence a` conjunct is in the
+    conclusion** — it appears in neither 1p25c's Latin nor the
+    demonstratio's *patet*, so it needs an accounting. It is there
+    because `Attribute a (god hexists)` carries NO essence content on
+    this register: `intellectPerceivesAsEssence` is unconstrained
+    vocabulary, so "attribute of God" would otherwise be a bare
+    relational tag with nothing of Def. VI in it. The conjunct states
+    the clause that makes the tag mean what Def. VI says an attribute
+    is, and it is not idle: `prop_36`'s step-2 bridge
+    (`hpotentiaExprimit`) now CONSUMES it as an antecedent, since 1p34
+    substitutes the divine ESSENCE for the divine power. It is
+    therefore neither decoration nor a second result — dropping it
+    would leave Def. VI's fourth leg with no consumer anywhere in the
+    development, which is exactly the state review of `eafd37c`
+    flagged as an unposed leg (D21, GAP-48's resolution path).
+
     **Not formalised, disclosed**: *"certo et determinato modo"* — the
     determinacy of the expression is carried by the relation's name and
     the citation, with no mode-of-expression operator in the register

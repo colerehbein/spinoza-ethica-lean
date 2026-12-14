@@ -2684,6 +2684,17 @@ unconstrained, so the seven-element witness world `Pw` extends to a
 > the demonstratio's relational vocabulary term by term against the class
 > fields; any term with no field is a vocabulary row to add, not a
 > hypothesis to sell.
+>
+> **Process rule (added after the `exprimit` review).** Every newly added
+> relation must ship with an INHABITED witness and at least one theorem
+> whose hypothesis it can satisfy non-vacuously. A relation whose every
+> instance is `False` is untested, and any theorem depending on it is
+> vacuously satisfiable — that is a defect, not a disclosure. The
+> `PostulateWitness` / `cm2p7_parallelismInstance` precedent is the
+> pattern: a witness world where the relation has a non-empty graph and
+> the consuming hypothesis is discharged with a real witness, not by
+> `False.elim` (`Ethica/Pars1/Models/ExpressionWitness.lean`,
+> `Ethica/Pars3/Models/ExpressionWitness.lean` for `exprimit`).
 
 
 **Location**: `Ethica/Pars3/Propositions.lean` —
@@ -2979,10 +2990,31 @@ exprimunt"* were both unstatable, and 1p25c is P3p6's step 1.
 
 **What was built (D20)**: `exprimit : Thing → Thing → Prop`, a
 base-layer `EthicaWorld` field, vocabulary with no constraint, argument
-order EXPRESSER · EXPRESSED (taken from the Latin's own grammar — see
-the field's doc comment). Empty on every current instance, disclosed:
-no model in the repository has expression content to exercise, and a
-universal relation would fake it.
+order EXPRESSER · EXPRESSED — a SEMANTIC ordering (logical subject
+first), not the surface order: 1p25c's finite verb is the passive
+*exprimuntur* and its grammatical subject is *attributa*, so its
+surface order is expressed-first, while P3p6's active *exprimunt* is
+expresser-first. The field's doc comment says so explicitly.
+
+**Non-vacuity (review of `eafd37c`; process rule added to GAP-46).** As
+first landed, every instance set `exprimit _ _ := False`, so
+`prop_25c_modiExprimunt` and `prop_36` were satisfiable only
+vacuously — zero call sites, uninhabited relation. Two witness files now
+close that (`Ethica/Pars1/Models/ExpressionWitness.lean`,
+`Ethica/Pars3/Models/ExpressionWitness.lean`), on a two-element world
+`Ew = {god, modus}` where `exprimit x y := y = god` — forced rather than
+chosen, because `intellectPerceivesAsEssence s a := a = god` on this
+register makes God his own only nameable attribute. Kernel-checked
+there: `exprimitInhabited` (`∃ x y, exprimit x y`), `modusIsMode`
+(`Mode modus`, so the universal is applied, not skipped),
+`modiExprimitHolds` (`hmodiExprimit`'s exact shape), `witness_1p25c`
+(1p25c instantiated with that hypothesis discharged), and `witness_3p6`
+(P3p6 instantiated, `hexprAttributi` discharged, conclusion
+`∃ c, conatus c modus` INHABITED). Disclosed: that world is
+one-attribute (`exprimit` cannot distinguish attributes), `destruit` is
+empty so the *sed contra* stays unexercised, and `exprimitPotentiam` /
+`conatus` are total there — the step-2 bridge is satisfied by
+construction, not by content.
 
 **What is still paid, per GAP-46's rule — and why it is NOT case (ii)**:
 
@@ -2998,7 +3030,23 @@ universal relation would fake it.
   `x` only. 1p34 (*"Dei potentia est ipsa ipsius essentia"*) is
   mechanised on the Pars I **causal** layer, which `Pars3World` does
   not extend; re-adding it here would be a Section III addition inside
-  a feature commit (TRANSPARENCY rule 2).
+  a feature commit (TRANSPARENCY rule 2). **The bridge is an assertion,
+  not a derivation** — it is a hypothesis, and it now takes Def. VI's
+  clause `expressesEternalEssence a` as an antecedent, because 1p34
+  substitutes the divine ESSENCE for the power. That makes Def. VI's
+  fourth leg a CONSUMED premise rather than an unposed one, and it is
+  how the essence leg is housed today (see the resolution path below).
+
+**Fidelity fix on 1p25c («`g` is not constrained to be God»)**:
+`hexprAttributi : ∃ a, Attribute a g ∧ exprimit x a` took an arbitrary
+`g`, and `Attribute a s := Substance s ∧ intellectPerceivesAsEssence s
+a` — so the step as stated said "modes express SOME SUBSTANCE's
+attributes", not God's. `prop_36` now takes `(hg : IsGod g)`; the
+intended setting discharges it through 1p14 (`prop_14_onlyGodIsSubstance`
+/ `god_unique`), so no demonstratio step is added — the any-substance
+reading is simply no longer admissible. `hg` is load-bearing: it
+supplies the `expressesEternalEssence a` antecedent above. Strength at
+`x` unchanged.
 
 **What changed for P3p6**: the universal factual premise
 `hexprimit : ∀ y, ResSingularis y → exprimitPotentiam y` is gone.
@@ -3014,9 +3062,29 @@ recorded at GAP-46 — the text asserts the opposition.
 bridge; a `hasAttribute`-style typing of modes (GAP-16) would let the
 first bridge become derivable from D5 + P15.
 
+**Resolution path — Def. VI's essence leg (`expressesEternalEssence`,
+row `ont-expressesEternalEssence`)**. D20 deliberately does NOT define
+this abbreviation from `exprimit`, and that stands (D21): defining
+either from the other would make Def. VI's fourth conjunct analytic and
+would erase the fact that 1p25c's object is *essentia* while
+`exprimit`'s object slot is a thing. But "deliberately separate" had
+become "nobody names it": the leg had no consumer and no path. What it
+would take to HOUSE it is an **essence-as-Thing layer** — nothing in
+the register can put God's eternal essence, as distinct from God, into a
+`Thing` slot, so the bridge that would read
+`exprimit a ⟨essentia Dei⟩ → expressesEternalEssence a` has no right-hand
+term to name. Stated plainly: the object slot cannot host the essence,
+so the bridge's shape is *expressible only as a hypothesis over a term
+the register lacks*. Priced today instead (`hpotentiaExprimit` consumes
+the clause; D21 records the choice), not housed. Do not close this by
+defining one predicate from the other.
+
 **Status**: ⏳ open (§5 hypotheses; GAP-48). Registry rows ont-exprimit
-(proved — vocabulary), 1p25c-exprimit (partial), 3p6 (partial),
-ont3-exprimitPotentiam (proved).
+(proved — vocabulary), 1p25c-exprimit (partial; PACKAGING row),
+3p6 (partial), ont3-exprimitPotentiam (proved), and the witness rows
+cm1p25c_exprimitWitness / cm1p25c_modiExprimit /
+cm1p25c_expressionIsGod / cm1p25c_1p25cFires / cm3p6_witness
+(model, proved).
 
 ---
 

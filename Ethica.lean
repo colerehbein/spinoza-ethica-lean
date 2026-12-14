@@ -22,6 +22,7 @@ import Ethica.Pars1.Models.TwoSubstance
 import Ethica.Pars1.ModalForm
 import Ethica.Pars1.Models.MultiWorld
 import Ethica.Pars1.Models.Counterexamples
+import Ethica.Pars1.Models.ExpressionWitness
 
 -- Pars II — De natura et origine mentis
 import Ethica.Pars2.Ontology
@@ -36,6 +37,7 @@ import Ethica.Pars2.Models.PostulateWitness
 import Ethica.Pars3.Definitions
 import Ethica.Pars3.Propositions
 import Ethica.Pars3.Models.Witness
+import Ethica.Pars3.Models.ExpressionWitness
 
 -- Future Pars (stubs):
 -- import Ethica.Pars4.Definitions   -- De servitute humana
