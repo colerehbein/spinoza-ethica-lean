@@ -49,17 +49,23 @@
     vacuously at every point (it *is* vacuous at `true`, where `true` is an
     attribute of `false` — disclosed below).
 
-  ⚠ Three degeneracies, all disclosed. **First**: this is NOT a Spinoza
+  ⚠ Four degeneracies, all disclosed. **First**: this is NOT a Spinoza
   world — it has no God (`absolutelyInfinite` is `False`), and Spinoza holds
   God to exist necessarily. Since plurality is the point here, note what
   this costs: the world shows non-identity attribute readings are *admitted*
   by the register, not that God has two attributes. **Second**:
   `intellectPerceivesAsEssence := fun s a => a ≠ s` reads "anything distinct
   from `s` constitutes `s`'s essence", which is not a Def. IV-admissible
-  reading (see the field's own comment). **Third** (new): only `false` is a
+  reading (see the field's own comment). **Third**: only `false` is a
   substance here and it has exactly one attribute, so the world carries at
   most ONE attribute per substance — it exercises the restriction, it does
-  not exhibit plurality of attributes of one substance. None of the three
+  not exhibit plurality of attributes of one substance. **Fourth**: the
+  attribute `true` also satisfies `inAnother`/`conceivedThroughAnother`, so it
+  is a `Mode`, and this world sets `eternal`/`involvesExistence` both `True` —
+  a mode that is eternal, which `prop_24` (under `hD1inSe`) would not admit.
+  That is precisely the point being made downstream: `involvesExistence` is an
+  unconstrained field, so a model can *permit* a non-substance to be eternal
+  while nothing in the register can *derive* it (GAP-50). None of the four
   undercuts this file's claims, which are about what the axiom set
   *permits*: that needs only the class as literally written. Registry rows
   `cm1-attrCollapse-cycle`, `cm1-attrCollapse-cycleAttr`,

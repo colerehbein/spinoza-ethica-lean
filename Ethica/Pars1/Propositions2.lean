@@ -595,15 +595,15 @@ theorem prop_19_godEternal (hexists : ∃ g : Thing, IsGod g) :
     ("Ergo unumquodque attributorum æternitatem involvere debet
     adeoque omnia sunt æterna").
 
-    **Encoding note (reviewer-verified route)**: the base layer
-    already commits the attribute-as-essence reading that the argument
-    needs — A10 (`prop_10_attributePerSe`) makes every attribute of a
-    substance *per se conceived* (Prop. X), and A8 lifts that to the
-    full Def. III `Substance` for the attribute itself. So each
-    attribute `a` of God is itself a substance(-like) thing, A13 gives
-    `involvesExistence a`, and A32 (Def. VIII) makes it eternal. The
-    chain is exactly Spinoza's: Def. IV + Def. III (A10 + A8) + P7
-    (A13) + Def. VIII (A32). No uncommitted machinery is consumed.
+    **Encoding note (pre-D23 route — WITHDRAWN)**: before D23 the base
+    layer supplied the attribute-as-essence reading the argument needs —
+    A10 (`prop_10_attributePerSe`) makes every attribute of a substance
+    *per se conceived* (Prop. X), and A8 then lifted that to the full
+    Def. III `Substance` for the attribute itself, so that A13 gave
+    `involvesExistence a` and A32 (Def. VIII) made it eternal. **That
+    route is gone** (D23): A8 no longer infers `inItself` for attributes,
+    so nothing above reaches `involvesExistence a` without a premise the
+    register cannot derive — see the threaded hypothesis below and GAP-50.
 
     **A8 is restricted (D23), so the chain needs one premise stated
     openly.** A8 now yields `perSeConceived a → inItself a` only for
@@ -633,15 +633,19 @@ theorem prop_19_godEternal (hexists : ∃ g : Thing, IsGod g) :
 
     **Why the premise cannot just be dropped (and where the real deficit
     is).** Without `inItself a` the attribute is not a `Substance` (Def.
-    III is a conjunction), so A13 does not fire and nothing else in the
-    register produces `involvesExistence` of a non-substance: `Eternal x`
-    unfolds to `eternal x`, A32 bridges that to `involvesExistence`, and
-    A13 (`Substance s → involvesExistence s`) is the **only** producer, the
-    mode side being excluded by `prop_24` (`Mode x → ¬ involvesExistence
-    x`, itself under `hD1inSe`). The register therefore cannot express "an
-    attribute is eternal and not a substance", which is exactly what 1p19
-    needs. That is GAP-50's entry (options recorded, none chosen), not this
-    proof's error.
+    III is a conjunction), so A13 does not fire and **nothing derives**
+    `involvesExistence` of a non-substance: `Eternal x` unfolds to
+    `eternal x`, A32 bridges that to `involvesExistence`, and A13
+    (`Substance s → involvesExistence s`) is the only **derivation route**,
+    the mode side being excluded by `prop_24` (`Mode x → ¬ involvesExistence
+    x`, itself under `hD1inSe`). The register cannot *derive* "an attribute
+    is eternal and not a substance", which is exactly what 1p19 needs.
+
+    It can still *permit* one — `eternal`/`involvesExistence` are
+    unconstrained fields and `Models/AttributeCycle` sets both `True` on a
+    non-substance attribute — so the honest statement is 'permitted, never
+    derived' (GAP-50's entry: options recorded, none chosen). That is not
+    this proof's error.
 
     Interpretive note, kept separate from both kernel facts: whether the
     threadable premise holds of Spinoza's attributes is GAP-49's open

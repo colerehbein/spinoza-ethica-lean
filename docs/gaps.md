@@ -3315,17 +3315,30 @@ kernel facts.**
 - A32 `ax_eternal_iff_involvesExistence : eternal x ↔ involvesExistence x` —
   the only bridge into the notion (the base-layer encoding of Def. VIII);
 - A13 `ax_substance_involves_existence : Substance s → involvesExistence s` —
-  the **only producer** of `involvesExistence` anywhere in the register;
+  the only **derivation route** to `involvesExistence`. (`involvesExistence`
+  is itself an unconstrained field: a model may set it freely, and
+  `Models/AttributeCycle` does, so the register *permits* a non-substance to
+  be eternal — it merely derives it nowhere);
 - the mode side is excluded: `prop_24 (hD1inSe) (x) (hmode : Mode x) :
   ¬ involvesExistence x`.
 
-Together: whatever `involvesExistence` holds of is a substance, and whatever is
-a mode is not eternal. There is no third case. An attribute that is `inItself`
-is a `Substance` (Def. III is the conjunction) and so is eternal; an attribute
-that is not in itself is not a substance, and nothing produces
-`involvesExistence` for it. **The register therefore cannot express "an
-attribute is eternal and not a substance"** — which is precisely what 1p19's
-attribute conjunct needs in order to say anything beyond 1p19a.
+Together: whatever can be *derived* to `involvesExistence` is a substance, and
+whatever is a mode is not eternal. An attribute that is `inItself` is a
+`Substance` (Def. III is the conjunction) and so is derived eternal; an
+attribute that is not in itself is not a substance, and **nothing derives**
+`involvesExistence` for it — `Eternal a` unfolds to `eternal a`, A32 bridges
+that to `involvesExistence a`, and neither is produced except by A13 on a
+substance. **The register therefore cannot *derive* "an attribute is eternal
+and not a substance"** — which is precisely what 1p19's attribute conjunct
+needs in order to say anything beyond 1p19a.
+
+It can nevertheless *permit* one: `eternal`, `involvesExistence` and
+`natureRequiresExistence` are unconstrained fields, and `Models/AttributeCycle`
+sets both `True` on a non-substance attribute, so `∃ x, Eternal x ∧ ¬ Substance
+x` holds in a committed `Pars1Axioms` instance. The correct statement is
+**permitted but never derived** — the same shape as GAP-49, and the reason the
+honest complaint is that 1p19's conjunct is *underivable*, not that the
+encoding cannot express it.
 
 **This is not a weakening introduced by D23.** Before D23 the same content was
 reached by *inferring* substancehood for every attribute (A10 → A8 →
