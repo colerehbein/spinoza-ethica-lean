@@ -5146,7 +5146,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_36_unaquaequeResConatur`: `∃ c, conatus c x` — THE HINGE OF PART III. One §5 bridge `hconatus` whose antecedent is P3p4's conclusion shape ('if a thing can be destroyed only from outside, then it has a conatus') plus P3p4's conclusion consumed as `hexterne`. The move from 'nothing internal destroys it' to 'it *endeavours*' is NOT derivable: `conatus` is new vocabulary and this bridge is exactly its price — P3p6 is the causal layer read through an added primitive, not a consequence of it. NOT encoded: *quantum in se est* (no degree-of-power quantifier: the conatus is ungraded); *in suo esse* (no being-relation — the primitive's name)."
+      "notes": "`prop_36_unaquaequeResConatur`: **REWRITTEN on review to DERIVE rather than instantiate (commit 2).** Conclusion `∃ c, conatus c x`, now from: `hres` (P3p6's *res singulares*, Pars II's `ResSingularis`), `hessentia` (`¬ destruit x x`, P3p4's premise), `hexterne` (**P3p4 CONSUMED**, *'per propositionem 4 hujus'*), `hopponit` (the *sed contra ei omni … opponitur* clause, now expressible because `opponitur` is a field), `hexprimit` (the *exprimunt* clause via 1p25c/1p34, row ont3-exprimitPotentiam) and `hcomm` (the ONE commitment, row 3p6c). The antecedent `∀ d, destruit d x → opponitur x d` is ASSEMBLED in the proof from three independent premises, so the theorem is no longer the priced restatement the earlier review note described (that note is superseded). **What still fails, stated**: `hopponit` is not derivable — the text asserts the opposition, and *opponitur* is nowhere defined in Part III; and *'quantum potest et in se est'* remains UNGRADED (no degree-of-power measure; the measure lives in `conatus`'s name, row ont3-conatus — not dropped, never formalised)."
     },
     {
       "id": "3p7",
@@ -5165,7 +5165,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_37_conatusEstEssentia`: `conatus c x ↔ estActualisEssentia c x` — *'nihil est præter'* as an IDENTITY, stated as a biconditional composed of two separately-priced directional bridges (the prop_27_parallelism pattern): `hconatusEssentia` (nothing more than the essence) and `hessentiaConatus` (nothing less). Conclusion not a restatement of either direction. NOT consumed: 1p36/1p29 (their register form lives on the Pars I causal layer, which this class chain does not extend; as in 2p7c the derivation holds without them). `estActualisEssentia` is new vocabulary, unrelated in the register to Pars II's `pertinetEssentiae`; *potentia sive conatus* is the text's own sive-identity, carried by the two names."
+      "notes": "`prop_37_conatusEstEssentia`: **RE-ATTEMPTED on review so the two directions are no longer bare converses (commit 2).** `conatus c x ↔ estActualisEssentia c x` — the `←` direction is now DERIVED from the P3p6 commitment (`hcomm : ConatusExOppositione x c`, the same predicate `prop_36` consumes) plus `hessentiaExprimit` (an actual essence expresses the divine power determinately — 1p36 read through 1p34) and `hopponit`. The `→` direction (*'nihil est præter'*, 'nothing more than the essence') remains ONE hypothesis (`hconatusEssentia`): that direction is a premise whose content is that half of the quantified claim, and it is NOT the converse of the derived direction any more (the derived path goes through `exprimitPotentiam` and `opponitur`). Half derived, half assumed, and the signature shows which is which. A fully derived `→` would need 1p29's *'res … aliud non possunt quam id quod ex determinata earum natura necessario sequitur'* at this class chain's layer, which the register does not have."
     },
     {
       "id": "3p8",
@@ -6164,6 +6164,63 @@
       "gaps": [],
       "pars": 3,
       "notes": "Scholium of Prop. III.23 — quoted, not formalised. Content: the pleasure of P3p23 is barely solid and cannot be without mental conflict, because (as P3p27 will show) in so far as one imagines something like oneself affected with pain one must grieve; 'but here we regard hatred only'. NOT mechanised: it is an explicit forward reference to P3p27 and to the like-oneself relation, and its *vix solida* is a degree claim (no intensity order). Anchor verbatim."
+    },
+    {
+      "id": "ont3-opponitur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.opponitur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "sed contra ei omni quod ejusdem existentiam potest tollere, opponitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "but contrariwise it is opposed to all that could take away its existence"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`opponitur x d` — 'x is set against (opposes) d' (P3p6's *sed contra ei omni … opponitur*, with P3p5's contrariety claim as its immediate anchor). **A MISSING RELATION, added after review**: the word occurred in P3p6's demonstratio with no field, so the first encoding landed P3p6's conclusion on a §5 hypothesis whose antecedent restated P3p4's conclusion — a priced restatement instead of a derivation. With the field present, `hopponit` is a premise about a relation the register has. The text asserts rather than derives opposition (*opponitur* is nowhere defined in Part III), so `hopponit` stays a premise; that is disclosed at `prop_36`. Consumed by 3p6/3p7."
+    },
+    {
+      "id": "ont3-exprimitPotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.exprimitPotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "res quæ Dei potentiam qua Deus est et agit, certo et determinato modo exprimunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "they are things which express in a given determinate manner the power of God"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`exprimitPotentiam x` — 'x expresses God's power in a certain and determinate way' (P3p6's demonstratio, via 1p25c and **1p34**). One-place, not a relation to God: the Latin's subject is the thing and the object the divine power, the relation to God is already `InGod`'s, and re-encoding it would duplicate it for no textual gain. **1p34 is NOT re-axiomatised** — `prop_34_potentiaEssentia` is mechanised on the Pars I layer, which this class chain does not extend; the cross-reference is named, the axiom is not re-added. What the register lacked was the step from this predicate to *conatur*: that is `Ethica.Pars3.ConatusExOppositione` (row 3p6c)."
+    },
+    {
+      "id": "3p6c",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.ConatusExOppositione",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "adeoque quantum potest et in se est, in suo esse perseverare conatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Therefore, in so far as it can, and in so far as it is in itself, it endeavours to persist in its own being"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
+      "pars": 3,
+      "notes": "`ConatusExOppositione x c` — **the P3p6 commitment given ONE home** (kind `definition` because it is a `def` over the vocabulary, not a text definition): `exprimitPotentiam x → (∀ d, destruit d x → opponitur x d) → conatus c x`, i.e. the mode's determinate expression of the divine power together with its opposition to everything that could destroy it IS its striving. This is the 1p34→modes extension, the one irreducibly new commitment of the hinge. Consumed by `prop_36` (existence form, `∀ y, ∃ c, ConatusExOppositione y c`) and `prop_37` (at the specific `c`) — deliberately NOT copied into each theorem as a private hypothesis, which is the defect this row and the fix exist to remove. Not promoted to a `Pars3World` field: that would be a Section III addition riding along inside a feature commit (TRANSPARENCY rule 2). Registered as a **candidate** in `docs/auxiliary_axioms.md` §III.F with its demote path."
     }
   ],
   "static": {

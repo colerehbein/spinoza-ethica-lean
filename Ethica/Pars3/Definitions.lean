@@ -545,6 +545,57 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       Vocabulary, no constraint. Registry row ont3-causaExternaAffectus. -/
   causaExternaAffectus : Thing → Thing → Prop
 
+  /-- `opponitur x d` : "`x` is set against (opposes) `d`" — P3p6's
+      demonstratio, verbatim: *"neque ulla res aliquid in se habet a quo
+      possit destrui … sed contra ei omni quod ejusdem existentiam potest
+      tollere, opponitur (per propositionem praecedentem)"*, with P3p5's
+      *"Res eatenus contrariæ sunt naturæ … quatenus una alteram potest
+      destruere"* as its anchor in the proposition immediately before.
+
+      **Why this field exists (the GAP-46 process rule).** *Opponitur* is a
+      word in P3p6's demonstratio that had no field: the first encoding of
+      P3p6 therefore landed its conclusion on a §5 hypothesis whose
+      antecedent restated P3p4's conclusion, and the theorem became a
+      priced restatement rather than a derivation. That was a MISSING
+      RELATION recorded as a missing commitment. With the relation present,
+      the opposition step becomes a premise of the right shape
+      (`∀ d, destruit d x → opponitur x d`) and P3p4 does the work of
+      establishing which things could destroy `x`.
+
+      The text does not derive opposition from destruction — it asserts the
+      *sed contra* as the thing's stance toward everything that could take
+      its existence away. So `hopponit` in `prop_36_unaquaequeResConatur`
+      remains a premise; what changed is that it is now a premise about a
+      RELATION the register has, not a hypothesis standing in for the
+      relation. Vocabulary, no constraint. Registry row ont3-opponitur. -/
+  opponitur : Thing → Thing → Prop
+
+  /-- `exprimitPotentiam x` : "`x` expresses God's power in a certain and
+      determinate way" — P3p6's demonstratio: *"Res enim singulares modi
+      sunt quibus Dei attributa certo et determinato modo exprimuntur (per
+      corollarium propositionis 25 partis I) hoc est (per propositionem 34
+      partis I) res quæ Dei potentiam qua Deus est et agit, certo et
+      determinato modo exprimunt"*.
+
+      **Shape**: one-place, not a relation to God. The Latin's subject is
+      the thing (*res … exprimunt*) and the object is the divine power
+      (*Dei potentiam … exprimunt*); the relation to God is already carried
+      by the register's `InGod` (Pars I/II), and re-encoding it here would
+      duplicate it with no textual gain — so the predicate states what the
+      thing does (expresses power, determinately) and leaves *whose* power
+      to the name and the citation.
+
+      **1p34 is NOT re-axiomatised.** *"Dei potentia est ipsa ipsius
+      essentia"* is already mechanised on the Pars I layer
+      (`prop_134`/`deiPotentiaEstEssentia` family), which this class chain
+      does not extend; the cross-reference is named here and no axiom is
+      added. What the register lacks is the step from "expresses the power
+      determinately" to "endeavours" — that is
+      `Ethica.Pars3.ConatusExOppositione`, given ONE home in
+      `Propositions.lean`. Vocabulary, no constraint. Registry row
+      ont3-exprimitPotentiam. -/
+  exprimitPotentiam : Thing → Prop
+
 open EthicaWorld Pars2World Pars3World
 
 variable {Thing : Type u} [Pars3World Thing]

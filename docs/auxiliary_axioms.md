@@ -351,6 +351,9 @@ to ~12 commitments. Sub-categorisation by role:
   the demote outcome documents whether the derivation is a
   reduction (Della Rocca line) or a relocation / partial-fail
   (Bennett line).
+- **§III.F** — Pars III commitments (candidate: the P3p6 conatus
+  extension). Added in M3 Task 2 part 3; see the entry at the end of
+  this file.
 - **§III.D** — Causal-layer commitments (A27, A31). Prop. XVI's
   content claim and the P18 'omnium rerum' coverage bridge as
   `CausalAxioms` fields, on the follows-from / in-God vocabulary
@@ -1325,3 +1328,74 @@ is precisely the asymmetric content Curley 1988 ch. 1 reads into
 **Closes**: GAP-6 (asymmetry side).
 
 **Related GAP (Bennett-honest scoping)**: same as A16.
+
+---
+
+## §III.F — Pars III commitments
+
+## P3p6-candidate — A mode's determinate expression of power is its striving (Section III, Pars III)
+
+**Status**: ⏳ **not promoted**. Carried as a `def` in Lean
+(`Ethica.Pars3.ConatusExOppositione`, registry row 3p6c) and consumed as
+a named hypothesis by `prop_36_unaquaequeResConatur` and
+`prop_37_conatusEstEssentia` — **one home, not a per-theorem copy**.
+
+**Lean signature**:
+```lean
+def ConatusExOppositione (x c : Thing) : Prop :=
+  exprimitPotentiam x → (∀ d : Thing, destruit d x → opponitur x d) →
+    conatus c x
+```
+with the vocabulary `exprimitPotentiam` (ont3-exprimitPotentiam) and
+`opponitur` (ont3-opponitur), both unconstrained `Pars3World` fields.
+
+**Textual source**: P3p6's demonstratio — *"Res enim singulares modi sunt
+quibus Dei attributa certo et determinato modo exprimuntur (per
+corollarium propositionis 25 partis I) hoc est (per propositionem 34
+partis I) res quæ Dei potentiam qua Deus est et agit, certo et determinato
+modo exprimunt neque ulla res aliquid in se habet a quo possit destrui …
+sed contra ei omni quod ejusdem existentiam potest tollere, opponitur (per
+propositionem praecedentem) adeoque quantum potest et in se est, in suo
+esse perseverare conatur."*
+
+**Why we add it**: 1p34 (*"Dei potentia est ipsa ipsius essentia"*) is
+mechanised at `prop_34_potentiaEssentia` and says it of GOD. Part III's
+hinge applies it to modes: a singular thing's determinate share of the
+divine power is its *conatus*. That extension is not derivable from
+anything at this class chain's layer and it is what the whole of Part III
+rests on. Naming it once turns P3p6 from a restatement of P3p4 into an
+argument with three premises and one consequence.
+
+**Not promoted, and why**: a field with this content on `Pars3World`
+would be a Section III axiom added inside a feature commit, which
+TRANSPARENCY rule 2 forbids ("promotions never ride along inside a larger
+diff"); and the antecedent assembly (opposition from P3p4) is still being
+narrowed, so the candidate's *shape* may yet change. Keeping it a `def`
+also keeps every `Pars3World` field unconstrained, so the witness world
+(`Ethica/Pars3/Models/Witness.lean`, 39 fields) is untouched.
+
+**Demote path**: the commitment cannot be demoted to Section I or II —
+Section I's bridges are definitional clause-equivalences, and this is a
+substantive claim about what modes *are*. What can be tried, and has not
+been: derive it from 1p36 (*"ex data cujuscunque rei essentia quædam
+necessario sequuntur"*) plus 1p29 (*"res … aliud non possunt quam id quod
+ex determinata earum natura necessario sequitur"*) if those were carried
+onto this class chain — which they are not (their register form,
+`sequiturAbsolutaNatura`, lives on the Pars I causal layer). Until then
+it stays a §III candidate, and the honest statement is that Part III's
+hinge is **bought, not derived**, exactly as before — what changed is
+*where* it is stated and *what it now takes as input*.
+
+**Used by**: `prop_36_unaquaequeResConatur` (existential form),
+`prop_37_conatusEstEssentia` (at the specific `c`, giving the derived
+`←` direction of the identity).
+
+**Closes**: the modelling half of GAP-46's P3p6/P3p7 items. Leaves open:
+1p34-as-applied-to-modes at axiom strength, and 1p29's *aliud non possunt*
+(the missing `→` direction of P3p7).
+
+**Bennett-honest scoping**: this is not a PSR-flavoured commitment like
+A12–A15; it is a Spinoza-internal bridge (1p25c + 1p34 + the *sed contra*
+clause). Nobody in the commentary contests that P3p6 needs it — the
+contest is over whether the *demonstratio* supplies it, which on the
+present register it does not.

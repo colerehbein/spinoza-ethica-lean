@@ -2661,6 +2661,31 @@ unconstrained, so the seven-element witness world `Pw` extends to a
 
 ## GAP-46 — the conatus doctrine (P3p4–P3p13): destruction, essence, time, imagination
 
+> **Process rule (added after the `opponitur` finding).** A cited step
+> that will not mechanise is EITHER
+>
+> **(i) a missing commitment** — a *theorem or axiom* the development
+> does not have and cannot derive (2p6's attribute-separation, 1p34 as
+> applied to modes). Price it as a named §5 hypothesis; that is the
+> standing pattern.
+>
+> OR **(ii) a missing RELATION** — a *word in the demonstratio with no
+> field in the vocabulary* (`opponitur` in P3p6). This is a **modelling
+> task**: add the vocabulary row. Pricing it as a hypothesis HIDES the
+> modelling work and produces a theorem that restates its own premise.
+>
+> `opponitur` was case (ii) recorded as case (i): P3p6's proof became a
+> single instantiation of `hconatus`, whose antecedent was P3p4's own
+> conclusion, i.e. exactly the option P3p4 had refused one proposition
+> earlier as "a restatement of the hypothesis". The correction is commit
+> 2 of M3 Task 2 part 3 — `opponitur` and `exprimitPotentiam` are fields,
+> the commitment is `ConatusExOppositione` (one home, row 3p6c), and
+> P3p6/P3p7 now derive. **The rule**: before pricing a leap, inventory
+> the demonstratio's relational vocabulary term by term against the class
+> fields; any term with no field is a vocabulary row to add, not a
+> hypothesis to sell.
+
+
 **Location**: `Ethica/Pars3/Propositions.lean` —
 `prop_34_nullaResNisiExterne`, `prop_35_contrariaNonInEodemSubjecto`,
 `prop_36_unaquaequeResConatur`, `prop_37_conatusEstEssentia`,
@@ -2698,19 +2723,38 @@ steps that are not derivable. The pricings, theorem by theorem:
   vocabulary, no orientation given), plus P3p4's *conclusion consumed*
   as `hexterne` (*"per propositionem præcedentem"*). `inEodemSubjecto`
   is new vocabulary, not Pars II's `inEodemIndividuo`.
-- **3p6 (THE HINGE)** — one bridge: *if a thing can be destroyed only
-  from outside, then it has a conatus*. **This is the price the whole
-  Part III rests on.** The step from "nothing internal destroys it" to
-  "*it endeavours*" is not a consequence of the causal layer; `conatus`
-  is an added primitive and P3p6 is the causal layer read through it.
-  Said at the signature, in the doc comment, and here — not hidden in a
-  proof. *"Quantum in se est"* is not encoded (no degree-of-power
-  quantifier: the conatus is ungraded).
-- **3p7 (conatus = actual essence)** — *"nihil est præter"* stated as a
-  biconditional from two separately-priced directions (the 2p7 pattern):
-  nothing more than the essence, nothing less. 1p36/1p29 are not
-  consumed (their register form is Pars I's causal layer, which this
-  class chain does not extend).
+- **3p6 (THE HINGE)** — **rewritten in commit 2 so that it derives.**
+  The demonstratio's clauses map term by term onto the register:
+
+  | clause | Lean | status |
+  |---|---|---|
+  | *res singulares modi sunt … exprimuntur* | `hres : ResSingularis x`, `hexprimit` | premise (1p25c) |
+  | *exprimunt* (1p34 on modes) | `exprimitPotentiam x` | new field (ont3-exprimitPotentiam) |
+  | *neque ulla res … a quo possit destrui* | `hessentia` | P3p4's premise |
+  | *per propositionem 4 hujus* | `hexterne` | **P3p4 CONSUMED** |
+  | *sed contra ei omni … opponitur* | `opponitur` + `hopponit` | new field (ont3-opponitur) |
+  | *adeoque … perseverare conatur* | `hcomm : ConatusExOppositione` | THE commitment, one home (3p6c) |
+
+  The antecedent `∀ d, destruit d x → opponitur x d` is assembled in the
+  proof from three independent premises; the conclusion is then the
+  commitment's consequent. **What still fails**: `hopponit` is not
+  derivable (the text asserts the opposition — *opponitur* is nowhere
+  defined in Part III), and *"quantum potest et in se est"* remains
+  ungraded (no degree-of-power measure; the measure lives in `conatus`'s
+  name — not dropped, never formalised). The 1p34→modes extension is the
+  one irreducibly new commitment and it has exactly one home.
+- **3p7 (conatus = actual essence)** — **re-attempted in commit 2; the
+  directions are no longer bare converses.** The `←` direction
+  (essence ⇒ conatus) is DERIVED from the P3p6 commitment plus
+  `hessentiaExprimit` (an actual essence expresses the divine power
+  determinately — 1p36 read through 1p34) and `hopponit`. The `→`
+  direction (*"nihil est præter"*, "nothing more than the essence")
+  remains one hypothesis: a premise whose content is that half of the
+  quantified claim, and no longer the converse of anything derived. Half
+  derived, half assumed, visible in the signature. A fully derived `→`
+  would need 1p29's *"res … aliud non possunt quam id quod ex determinata
+  earum natura necessario sequitur"* at this class chain's layer, which
+  the register does not have.
 - **3p8 (indefinite time)** — the *"nullum … sed"* is the statement's
   own equation, so `tempusIndefinitumInvolvit := ¬ tempusFinitumInvolvit`
   is a definition (free). Priced: `hfinitumDestruit` (finite time ⇒
@@ -2762,7 +2806,13 @@ elimination. Satisfiability: the eleven new fields are unconstrained
 
 **Status**: ⏳ open (§5 hypotheses; GAP-46). Registry rows 3p4–3p13
 (partial), `ont3-*` (proved — vocabulary), 3p1c / 3p2n / 3p3n / 3p9n /
-3p11n / 3p13c / 3p13n (deferred — quoted, not formalised).
+3p11n / 3p13c / 3p13n (deferred — quoted, not formalised). Commit 2 of
+M3 Task 2 part 3 closes the *modelling* half of this gap's P3p6/P3p7
+items (the `opponitur` relation, the one-home commitment, the derived
+`←` direction of P3p7) and leaves the *commitment* half open: the
+1p34→modes extension is a §III.F candidate in
+`docs/auxiliary_axioms.md`, and 1p29's *aliud non possunt* is still
+absent from this layer.
 
 ---
 

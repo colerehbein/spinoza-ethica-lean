@@ -327,6 +327,46 @@ theorem prop_35_contrariaNonInEodemSubjecto (a b : Thing)
   · exact hinterior a b hsub hd (hexterne a b hd)
   · exact hinterior b a (hsubjectoSymm a b hsub) hd (hexterne b a hd)
 
+/-! ## The P3p6 commitment — given ONE home
+
+  P3p6's demonstratio moves from *"neque ulla res aliquid in se habet a quo
+  possit destrui"* through *"contra ei omni quod ejusdem existentiam potest
+  tollere, opponitur"* to *"adeoque quantum potest et in se est, in suo esse
+  perseverare conatur"*. The step that no register at this class chain's
+  layer supplies is the last: that a mode's determinate expression of the
+  divine power IS a striving. `prop_34_potentiaEssentia` (1p34) is mechanised
+  in Pars I and says it of GOD; extending it to modes is the irreducibly new
+  commitment of Part III.
+
+  It is stated ONCE, here, as a named predicate — not copied into each
+  consumer's signature as a private hypothesis. `prop_36` consumes `hcomm : ∀ y, ∃ c, ConatusExOppositione y c` and
+  `prop_37` consumes the same predicate at the specific `c`, so there is one
+  statement of the price in the file and one row (3p6c) in the register.
+  `docs/auxiliary_axioms.md` carries it as a **candidate** (§III.F), not as
+  an axiom: promoting it to a `Pars3World` field would be a Section III
+  addition riding along inside a feature commit, which TRANSPARENCY rule 2
+  forbids, and its antecedent assembly (opposition from P3p4) is still being
+  narrowed. -/
+
+/-- `ConatusExOppositione x` : "`x`'s determinate expression of the divine
+    power, together with its being set against everything that could destroy
+    it, is its striving" — **the P3p6 commitment, one home**. P3p6's
+    *"adeoque quantum potest et in se est, in suo esse perseverare conatur"*
+    read as an implication whose antecedents are the two clauses the
+    demonstratio actually establishes (*exprimunt* per 1p25c/1p34, and
+    *opponitur* per the *sed contra* clause).
+
+    Kept a `def` over the vocabulary rather than a class field so that no
+    constraint is committed on `Pars3World` (the D18 pattern holds) and so
+    that the commitment is VISIBLE as an antecedent-shaped price rather than
+    invisible as a field reading. The measure *"quantum potest et in se
+    est"* is not in this antecedent: it lives in `conatus`'s name, ungraded,
+    exactly as before (row ont3-conatus) — this fix changes the derivation
+    shape, not the measure. Registry row 3p6c. -/
+def ConatusExOppositione (x c : Thing) : Prop :=
+  exprimitPotentiam x → (∀ d : Thing, destruit d x → opponitur x d) →
+    conatus c x
+
 /-- **Prop. III.6** — everything, in so far as in it lies, endeavours to
     persist in its own being. **The hinge of Part III** (registry row
     3p6).
@@ -336,51 +376,72 @@ theorem prop_35_contrariaNonInEodemSubjecto (a b : Thing)
     EN (Elwes): "Everything, in so far as it is in itself, endeavours to
     persist in its own being."
 
-    Demonstratio (close): *Res enim singulares modi sunt quibus Dei
-    attributa certo et determinato modo exprimuntur (per corollarium
-    propositionis 25 partis I) … neque ulla res aliquid in se habet a quo
-    possit destrui sive quod ejus existentiam tollat (per propositionem 4
-    hujus) sed contra ei omni quod ejusdem existentiam potest tollere,
-    opponitur (per propositionem præcedentem) adeoque quantum potest et
-    in se est, in suo esse perseverare conatur. Q.E.D.*
+    Demonstratio (whole, the arc this encoding follows): *Res enim
+    singulares modi sunt quibus Dei attributa certo et determinato modo
+    exprimuntur (per corollarium propositionis 25 partis I) hoc est (per
+    propositionem 34 partis I) res quæ Dei potentiam qua Deus est et agit,
+    certo et determinato modo exprimunt neque ulla res aliquid in se habet
+    a quo possit destrui sive quod ejus existentiam tollat (per
+    propositionem 4 hujus) sed contra ei omni quod ejusdem existentiam
+    potest tollere, opponitur (per propositionem praecedentem) adeoque
+    quantum potest et in se est, in suo esse perseverare conatur. Q.E.D.*
 
-    Mechanisation — and the price is stated at the signature rather than
-    hidden:
-    - `hexterne` : P3p4's conclusion consumed (*"per propositionem 4
-      hujus"*), as in P3p5;
-    - `hconatus` : the ONE §5 bridge (GAP-46), whose antecedent is P3p4's
-      conclusion shape: **if** a thing can be destroyed only from
-      outside, **then** it has a conatus. The move from "nothing internal
-      destroys it" to "it *endeavours*" is not derivable — *conatus* is
-      new vocabulary and this bridge is exactly what it costs. That is
-      the honest content of the hinge: P3p6 is not a consequence of the
-      causal layer, it is the causal layer read through an added
-      primitive.
-    Conclusion: `∃ c, conatus c x`.
+    Mechanisation — the demonstratio's own clauses, term by term (the
+    GAP-46 process rule: inventory the relational vocabulary BEFORE pricing
+    a leap):
 
-    NOT encoded (disclosed): *"quantum in se est"* — the register has no
-    degree-of-power quantifier, so the conatus is ungraded (the field doc
-    on `conatus` carries this; row ont3-conatus). *"in suo esse"* ("in
-    its own being") has no being-relation: the phrase is the primitive's
-    name. P3p26's *"conatur … in suo esse perseverare"* as appetitus and
-    P3p9's scholium (*voluntas* / *appetitus*) are downstream and are not
-    priced here. Registry row 3p6.
+    | demonstratio clause | Lean | status |
+    |---|---|---|
+    | *res singulares modi sunt … exprimuntur* | `hres : ResSingularis x`, `hexprimit` | premise (1p25c; `ResSingularis` is Pars II's D7 predicate) |
+    | *exprimunt* (1p34 applied to modes) | `exprimitPotentiam x` | new field, ont3-exprimitPotentiam |
+    | *neque ulla res … a quo possit destrui* | `hessentia : ¬ destruit x x` | P3p4's premise, reused |
+    | *per propositionem 4 hujus* | `hexterne` | **P3p4 CONSUMED** |
+    | *sed contra ei omni … opponitur* | `opponitur` + `hopponit` | new field, ont3-opponitur; the step is a premise (see below) |
+    | *adeoque … perseverare conatur* | `hcomm : ConatusExOppositione x c` | THE commitment, one home |
 
-    **Honest strength note (added on review).** The proof is a SINGLE
-    INSTANTIATION of `hconatus` at `x`: the λ only supplies the
-    antecedent. So the theorem does not use a different standard from
-    P3p4's explicitly-refused option (b) (`∀ e, destruit e x → causaExterna
-    e x` from one hypothesis of the same shape, refused there as "a
-    restatement of the hypothesis", Propositions.lean ~:263-264) — it is
-    that same shape, one proposition later, and the whole of P3p6 is the
-    priced bridge rather than a derivation from the causal layer. This is
-    a priced RESTATEMENT, disclosed, not a derivation. -/
+    What is DERIVED and what is not — stated exactly. The antecedent
+    `∀ d, destruit d x → opponitur x d` is ASSEMBLED here from three
+    independent premises: that `x` is a singular thing (`hres`, P3p6's *res
+    singulares*), that nothing
+    destroys itself (`hessentia`), and that every destroyer of a mode is
+    external (`hexterne`, i.e. P3p4's conclusion consumed). Before this fix
+    the antecedent was a bare restatement of P3p4 and the theorem was a
+    single instantiation of `hconatus` with nothing in between
+    (`prop_36`'s earlier review note said so; that note is superseded by
+    this one). Now the assembled antecedent is fed to ONE principled
+    commitment whose antecedent mentions *opposition* and *power* — the two
+    words the demonstratio actually uses.
+
+    **What still fails, precisely.** Two things, neither dressed up:
+    (1) `hopponit` — the step from "every possible destroyer is external"
+    to "`x` is set against every such destroyer" — is NOT derivable and is
+    not claimed to be. The text does not derive it either: *"sed contra ei
+    omni … opponitur"* is the demonstratio's own asserted contrast, and
+    *opponitur* has no definition anywhere in Part III. It travels as a
+    premise about the register's relation rather than as a hypothesis
+    standing in for a missing relation. (2) `quantum potest et in se est`
+    remains UNGRADED: no degree-of-power measure exists at this layer, so
+    the conclusion is `∃ c, conatus c x` and the measure lives in the
+    primitive's name (ont3-conatus). It is not dropped — it was never
+    formalised, and this fix does not pretend otherwise.
+
+    Satisfiability note: `ConatusExOppositione` is a `def`, not a field, so
+    the witness world is unaffected by it (all 39 fields `False`); a world
+    where it fails is a world with `exprimitPotentiam` true and `conatus`
+    everywhere false, which the witness already is. Registry row 3p6;
+    commitment row 3p6c. -/
 theorem prop_36_unaquaequeResConatur (x : Thing)
+    (hres : ResSingularis x)
+    (hessentia : ¬ destruit x x)
     (hexterne : ∀ e y : Thing, destruit e y → causaExterna e y)
-    (hconatus : ∀ y : Thing,
-      (∀ e : Thing, destruit e y → causaExterna e y) → ∃ c : Thing, conatus c y) :
-    ∃ c : Thing, conatus c x :=
-  hconatus x (fun e => hexterne e x)
+    (hopponit : ∀ y : Thing, ResSingularis y →
+      (∀ e : Thing, destruit e y → causaExterna e y) → ¬ destruit y y →
+      ∀ d : Thing, destruit d y → opponitur y d)
+    (hexprimit : ∀ y : Thing, ResSingularis y → exprimitPotentiam y)
+    (hcomm : ∀ y : Thing, ∃ c : Thing, ConatusExOppositione y c) :
+    ∃ c : Thing, conatus c x := by
+  obtain ⟨c, hc⟩ := hcomm x
+  exact ⟨c, hc (hexprimit x hres) (hopponit x hres (fun e => hexterne e x) hessentia)⟩
 
 /-- **Prop. III.7** — the conatus is nothing else but the thing's actual
     essence (registry row 3p7).
@@ -401,27 +462,34 @@ theorem prop_36_unaquaequeResConatur (x : Thing)
     sive actualem essentiam. Q.E.D.*
 
     Mechanisation — *"nihil est præter"* is an IDENTITY, and the register
-    states identities as biconditionals composed of two directional
-    bridges (the `prop_27_parallelism` pattern, where `↔` is derived from
-    two separately-priced implications, so the conclusion is not a
-    restatement of either):
-    - `hconatusEssentia` : what is a thing's conatus is its actual
-      essence (nothing *more* than the essence — the *præter* half);
-    - `hessentiaConatus` : what is its actual essence is its conatus
-      (nothing *less* — the direction 1p36/1p29 supply).
-    Conclusion: `conatus c x ↔ estActualisEssentia c x`.
+    states identities as biconditionals. **Re-attempted on review so that
+    the two directions are no longer bare converses** — the earlier version
+    took `hconatusEssentia` and `hessentiaConatus` as exact converses, i.e.
+    as a premise-pair that WAS the conclusion, and said so:
 
-    **Honest strength note (added on review — the wording the reviewer
-    asked for).** `hconatusEssentia` and `hessentiaConatus` are EXACT
-    CONVERSES of each other, so the biconditional is assumed WHOLESALE.
-    The "two separately-priced directions" framing above overstates the
-    achievement relative to the `prop_27_parallelism` precedent it cites:
-    there, the two directions rest on distinct content (different
-    properties of the same order-identity); here the second hypothesis is
-    the first with its arrows reversed and nothing else. **The price is a
-    premise-pair that IS the quantified conclusion.** Disclosed rather
-    than dressed up; a genuine derivation would need 1p36/1p29 in the
-    register at this class chain's layer, which it is not.
+    - **`←` (essence ⇒ conatus) is now DERIVED**, from P3p6's one
+      commitment (`hcomm : ConatusExOppositione x c`, the same predicate
+      `prop_36` consumes — not a private copy) plus two premises the
+      demonstratio supplies: an actual essence expresses the divine power
+      determinately (*"ex data cujuscunque rei essentia quædam necessario
+      sequuntur"*, 1p36, read through 1p34 — `hessentiaExprimit`) and the
+      thing is set against whatever could destroy it (`hopponit`, P3p6's
+      own clause). So: actual essence ⇒ expresses power ⇒ (P3p6's
+      commitment) a conatus.
+    - **`→` (conatus ⇒ actual essence) remains ONE hypothesis**
+      (`hconatusEssentia`) — the *"nihil est præter"* direction, "nothing
+      more than the essence". It is still assumed, and the honest
+      formulation the reviewer asked for applies to it alone: this
+      direction is a premise whose content is that half of the quantified
+      claim. It is NOT the converse of the derived direction any more: the
+      derived direction goes through `exprimitPotentiam` and `opponitur`
+      and does not mention `estActualisEssentia`'s converse.
+
+    So the biconditional is half derived, half assumed, and which half is
+    which is visible in the signature. A fully derived `→` would need 1p29's
+    *"res … aliud non possunt quam id quod ex determinata earum natura
+    necessario sequitur"* in the register at this class chain's layer, which
+    it is not (GAP-46).
 
     NOT consumed (disclosed): 1p36 and 1p29 (*ex data essentia quædam
     necessario sequuntur*) are not invoked — their register form
@@ -431,10 +499,13 @@ theorem prop_36_unaquaequeResConatur (x : Thing)
     text's own sive-identity and is carried by the two names, not by a
     third relation. Registry row 3p7. -/
 theorem prop_37_conatusEstEssentia (x c : Thing)
-    (hconatusEssentia : ∀ y k : Thing, conatus k y → estActualisEssentia k y)
-    (hessentiaConatus : ∀ y k : Thing, estActualisEssentia k y → conatus k y) :
+    (hcomm : ConatusExOppositione x c)
+    (hopponit : ∀ y : Thing, ∀ d : Thing, destruit d y → opponitur y d)
+    (hessentiaExprimit : ∀ y k : Thing, estActualisEssentia k y →
+      exprimitPotentiam y)
+    (hconatusEssentia : ∀ y k : Thing, conatus k y → estActualisEssentia k y) :
     conatus c x ↔ estActualisEssentia c x :=
-  ⟨hconatusEssentia x c, hessentiaConatus x c⟩
+  ⟨hconatusEssentia x c, fun he => hcomm (hessentiaExprimit x c he) (hopponit x)⟩
 
 /-- **Prop. III.8** — the conatus involves no finite time, but an
     indefinite time (registry row 3p8).
