@@ -108,7 +108,7 @@ instance pars1AxiomsB : Pars1Axioms Bool where
   ax5_nothingInCommonNoUnderstanding := trivial
   ax6_trueIdeaAgreesWithIdeatum     := trivial
   ax7_conceivableAsNonExistent      := fun _ h h' => h h'
-  ax_inItself_iff_perSeConceived    := fun _ => Iff.rfl
+  ax_inItself_iff_perSeConceived    := fun _ _ => Iff.rfl
   ax_inAnother_iff_conceivedThroughAnother := fun _ => Iff.rfl
   ax_attribute_perSe                := fun _ _ h => h.2
   ax_causaSui_iff                   := fun _ => Iff.rfl

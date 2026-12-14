@@ -66,12 +66,12 @@ visible at the axiom layer and document the alternative.
 
 ---
 
-## A8 — Ontological–conceptual parallelism (*in se* / *per se*)
+## A8 — Ontological–conceptual parallelism (*in se* / *per se*), **restricted to non-attributes** (D23)
 
 **Lean signature**:
 ```lean
 ax_inItself_iff_perSeConceived :
-  ∀ x : Thing, inItself x ↔ perSeConceived x
+  ∀ x : Thing, (¬ ∃ s : Thing, Attribute x s) → (inItself x ↔ perSeConceived x)
 ```
 
 **Why we add it**: Def. III ("substance = in se est et per se
@@ -89,9 +89,45 @@ he argues self-existent items conceived through another are
 logically possible and Spinoza simply assumes their absence.
 Adopting A8 commits us to the Della Rocca / Curley reading.
 
-**Used by**: `prop_4_partition`.
+**The restriction (D23, owner-approved).** A8 was unconditional
+(`∀ x, inItself x ↔ perSeConceived x`) until D23. In that form the
+`perSeConceived → inItself` half, combined with A10 (every attribute
+is per se conceived), made every attribute a substance by inference:
+`Attribute a s → perSeConceived a` (A10) `→ inItself a` (A8)
+`→ Substance a` (Def. III) `→ ∃ b, Attribute b a` (A14)
+`→ a = s` given A15 + A12. The 1p10 Scholium forbids precisely that
+inference, verbatim: *"quamvis duo attributa realiter distincta
+concipiantur hoc est unum sine ope alterius, non possumus tamen inde
+concludere ipsa duo entia sive duas diversas substantias
+constituere"* — "although two attributes may be conceived as really
+distinct, i.e. one without the help of the other, we still cannot
+infer from that that they constitute two beings or two different
+substances." The biconditional is therefore withdrawn **for
+attributes only**; every other thing keeps it. The restriction sits
+at A8 rather than at `Substance` because Axiom 1 has everything
+*in itself or in another* and Def. IV has an attribute *in* God, so
+"conceived through itself" does not put an attribute in itself. The
+hypothesis `¬ ∃ s, Attribute x s` is the weakest sufficient form,
+chosen so that the interpretive question (are attributes also
+substances?) stays open.
 
-**Closes**: GAP-4 (in-half).
+**Rejected alternative**: adding `Attribute x s → ¬ inItself x`
+("attributes are not in themselves"). That picks the other side of a
+contested reading: 1p4 and 1p19 identify God with his attributes via
+*sive*, so if God is in himself his attributes are too, and the
+literature has no consensus (SEP, "Spinoza's Theory of Attributes";
+Shein 2009, §1.3–1.4, §1.8 — "astonishingly little agreement among
+scholars"). D23 records both the change and the refusal.
+
+**Used by**: `prop_4_partition`, `prop_15_omneInDeo` (both through a
+`¬ ∃ s, Attribute x s` case split, since A10 supplies the per-se half
+on the attribute side); no longer derivable through A8:
+`prop_19_attributesEternal` (threads `inItself a` explicitly) and
+`prop_31_modeNaturata` (threads `¬ ∃ s, Attribute x s` for the mode).
+
+**Closes**: GAP-4 (in-half) for non-attributes. **GAP-49** is the
+residual: plurality is permitted again, but whether any model
+realizes two distinct attributes is still open.
 
 ---
 

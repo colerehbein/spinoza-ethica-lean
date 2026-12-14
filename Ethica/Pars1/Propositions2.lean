@@ -137,8 +137,12 @@ theorem prop_15_omneInDeo (hexists : ∃ g : Thing, IsGod g) :
   rcases Pars1Axioms.ax1_inItselfOrInAnother x with hself | hother
   · -- `inItself` case: the substance case. A8 lifts to full `Substance`
     -- (Def. III); per Prop. XIV any substance is the named god.
-    exact inGod_of_substance hexists x
-      ⟨hself, (Pars1Axioms.ax_inItself_iff_perSeConceived x).mp hself⟩
+    have hps : perSeConceived x := by
+      by_cases hattr : ∃ s : Thing, Attribute x s
+      · obtain ⟨s, hs⟩ := hattr
+        exact Pars1Axioms.ax_attribute_perSe x s hs
+      · exact (Pars1Axioms.ax_inItself_iff_perSeConceived x hattr).mp hself
+    exact inGod_of_substance hexists x ⟨hself, hps⟩
   · -- `inAnother` case: definitional — `InGod`'s first disjunct.
     exact Or.inl hother
 
@@ -599,16 +603,28 @@ theorem prop_19_godEternal (hexists : ∃ g : Thing, IsGod g) :
     attribute `a` of God is itself a substance(-like) thing, A13 gives
     `involvesExistence a`, and A32 (Def. VIII) makes it eternal. The
     chain is exactly Spinoza's: Def. IV + Def. III (A10 + A8) + P7
-    (A13) + Def. VIII (A32). No uncommitted machinery is consumed. -/
+    (A13) + Def. VIII (A32). No uncommitted machinery is consumed.
+
+    **A8 is restricted (D23), so the chain needs one premise stated
+    openly.** A8 now yields `perSeConceived a → inItself a` only for
+    things that are not attributes of anything, and `a` *is* an
+    attribute of God. The `inItself a` step is therefore **threaded as
+    an explicit hypothesis** rather than derived: this is the precise
+    point at which 1p19 presupposes that an attribute is itself a
+    substance, which 1p10's Scholium declines to infer (*"non possumus
+    tamen inde concludere … duas diversas substantias constituere"*).
+    Kernel fact: the remainder of the demonstratio is unchanged and A10
+    still supplies the per-se half. Interpretive note, kept separate:
+    whether the threadable premise holds of Spinoza's attributes is
+    GAP-49's open question, not this file's claim. -/
 theorem prop_19_attributesEternal (hexists : ∃ g : Thing, IsGod g)
-    (a : Thing) (ha : Attribute a (god hexists)) : Eternal a := by
+    (a : Thing) (ha : Attribute a (god hexists)) (hin : inItself a) :
+    Eternal a := by
   -- P10 (A10): the attribute is per se conceived.
   have hperSe : perSeConceived a :=
     Pars1Axioms.ax_attribute_perSe a (god hexists) ha
-  -- A8 (Def. III pairing): in itself ⟷ per se conceived.
-  have hin : inItself a :=
-    (Pars1Axioms.ax_inItself_iff_perSeConceived a).mpr hperSe
-  -- Def. III: the attribute is itself a substance.
+  -- Def. III: the attribute is itself a substance — `hin` is threaded,
+  -- not derived (A8 is restricted to non-attributes, D23).
   have hsub : Substance a := ⟨hin, hperSe⟩
   -- P7 (A13): substance involves existence.
   have hinv : involvesExistence a :=
@@ -619,13 +635,19 @@ theorem prop_19_attributesEternal (hexists : ∃ g : Thing, IsGod g)
 /-- Prop. XIX, full statement: God, and all the attributes of God,
     are eternal — the Elwes conjunct-pair of the two halves above.
 
+    The attributes half now carries D23's threaded premise
+    (`hin : ∀ a, Attribute a (god hexists) → inItself a`); see
+    `prop_19_attributesEternal` for why it cannot be derived from the
+    restricted A8.
+
     Textual note: Prop. XIX carries a Scholium in the source (quoted
     structurally, registry row 1p19n), not corollaries. -/
-theorem prop_19_godAndAttributesEternal (hexists : ∃ g : Thing, IsGod g) :
+theorem prop_19_godAndAttributesEternal (hexists : ∃ g : Thing, IsGod g)
+    (hin : ∀ a : Thing, Attribute a (god hexists) → inItself a) :
     Eternal (god hexists)
     ∧ ∀ a : Thing, Attribute a (god hexists) → Eternal a :=
   ⟨prop_19_godEternal hexists,
-   fun a ha => prop_19_attributesEternal hexists a ha⟩
+   fun a ha => prop_19_attributesEternal hexists a ha (hin a ha)⟩
 
 /-! ## Propositio XIX, Scholium — quoted, not formalised
 

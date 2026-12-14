@@ -362,6 +362,13 @@ Proposition XIV has already proved that *only God is substance*.
 So this substance is God — and God, being in himself, is in
 God:
 
+> **Note added after D23** (2026-12-14): A8 is now restricted to
+> things that are not attributes of anything, so this step is
+> carried by a `¬ ∃ s, Attribute x s` case split in the current
+> proof (A10 supplies the per-se half on the attribute side). The
+> snippet below is the M1 form, kept as the review record. See
+> `docs/DECISIONS.md` D23 and `docs/gaps.md` GAP-49.
+
 ```lean
 exact inGod_of_substance hexists x
   ⟨hself, (Pars1Axioms.ax_inItself_iff_perSeConceived x).mp hself⟩

@@ -300,30 +300,33 @@ open EthicaWorld
     sunt". The `¬ NaturaNaturans` half is load-bearing and proved:
     `NaturaNaturans` is `Substance x ∨ ∃ s, Substance s ∧ Attribute
     x s ∧ expressesEternalEssence x`; the substance disjunct dies by
-    P1 (A1ₑ), the attribute disjunct by A10's per-se route — an
-    attribute of a substance is per se conceived (A10), hence in
-    itself (A8), contradicting the mode's in-another half (A1ₑ).
+    P1 (A1ₑ), the attribute disjunct by the threaded premise
+    `hnoattr` (nothing is a mode *and* an attribute of something).
 
     **What is NOT carried**: the demonstratio's premise that
     intellect *differs from* the other modes of thought and is
     conceived through absolute thought (the D5/A6 thought-attribute
     machinery) — GAP-16; the finitus/infinitus intellect
-    distinction is likewise unencoded. Hypothesis-free given the
-    register's Section I commitments (A1ₑ, A8, A9-side of `Mode`,
-    A10) + P1 + P15; no §5 hypothesis needed. -/
+    distinction is likewise unencoded.
+
+    **Threaded premise (D23).** The attribute disjunct used to die by
+    A10's per-se route: an attribute is per se conceived (A10), hence in
+    itself (A8), contradicting the mode's in-another half (A1ₑ). With A8
+    restricted to non-attributes (D23) that route is closed — an
+    attribute may be both per se conceived and in another — and the
+    register contains no axiom tying `Mode` to `¬ Attribute · _`. So the
+    premise is stated, not derived: `¬ ∃ s, Attribute x s`. Kernel fact:
+    the theorem is true of every mode that is not an attribute of
+    anything. Interpretive note, kept separate: whether Spinoza's modes
+    and his attributes are disjoint in this sense is GAP-49's open
+    question (1p10s bears on it; nothing here decides it). -/
 theorem prop_31_modeNaturata (hexists : ∃ g : Thing, IsGod g)
-    (x : Thing) (hmode : Mode x) :
+    (x : Thing) (hmode : Mode x) (hnoattr : ¬ ∃ s : Thing, Attribute x s) :
     NaturaNaturata hexists x ∧ ¬ NaturaNaturans x := by
   refine ⟨⟨hmode, prop_15_omneInDeo hexists x⟩, ?_⟩
   rintro (hsub | ⟨s, _, hattr, _⟩)
   · exact prop_1_substanceDisjointFromModes x hsub hmode
-  · -- An attribute of a substance is per se conceived (A10); a mode
-    -- is in another (Def. V), so not in itself (A1ₑ) — and by A8
-    -- per-se-conceived is in-itself.
-    have hps : perSeConceived x := Pars1Axioms.ax_attribute_perSe x s hattr
-    have hin : inItself x :=
-      (Pars1Axioms.ax_inItself_iff_perSeConceived x).mpr hps
-    exact Pars1Axioms.ax1_exclusive x ⟨hin, hmode.1⟩
+  · exact hnoattr ⟨s, hattr⟩
 
 /-- Prop. XXXI — the proposition proper: intellect-in-act belongs to
     natura naturata, not natura naturans (audit row 1p31b).
@@ -343,8 +346,9 @@ theorem prop_31_modeNaturata (hexists : ∃ g : Thing, IsGod g)
     flattening (intellect not distinguished from any other mode of
     God; finitus/infinitus unencoded) is GAP-16's. -/
 theorem prop_31_intellectNaturata (hexists : ∃ g : Thing, IsGod g)
-    (x : Thing) (h : Intellect hexists x) : ¬ NaturaNaturans x :=
-  (prop_31_modeNaturata hexists x h.1).2
+    (x : Thing) (h : Intellect hexists x)
+    (hnoattr : ¬ ∃ s : Thing, Attribute x s) : ¬ NaturaNaturans x :=
+  (prop_31_modeNaturata hexists x h.1 hnoattr).2
 
 /-- Prop. XXXI — the co-listed half: will belongs to natura
     naturata, not natura naturans (audit row 1p31c).
@@ -360,8 +364,9 @@ theorem prop_31_intellectNaturata (hexists : ∃ g : Thing, IsGod g)
     co-listed in the statement ("ut et voluntas, cupiditas, amor
     etc."). -/
 theorem prop_31_willNaturata (hexists : ∃ g : Thing, IsGod g)
-    (x : Thing) (h : Will hexists x) : ¬ NaturaNaturans x :=
-  (prop_31_modeNaturata hexists x h.1).2
+    (x : Thing) (h : Will hexists x)
+    (hnoattr : ¬ ∃ s : Thing, Attribute x s) : ¬ NaturaNaturans x :=
+  (prop_31_modeNaturata hexists x h.1 hnoattr).2
 
 /-! ## Propositio XXXI, Scholium — quoted, not formalised
 

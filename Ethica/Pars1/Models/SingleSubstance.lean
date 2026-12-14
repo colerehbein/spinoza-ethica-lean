@@ -106,7 +106,7 @@ instance pars1Axioms : Pars1Axioms Unit where
   ax5_nothingInCommonNoUnderstanding         := trivial
   ax6_trueIdeaAgreesWithIdeatum              := trivial
   ax7_conceivableAsNonExistent             _ h := fun _ => h trivial
-  ax_inItself_iff_perSeConceived           _ := Iff.rfl
+  ax_inItself_iff_perSeConceived           _ _ := Iff.rfl
   ax_inAnother_iff_conceivedThroughAnother _ := Iff.rfl
   ax_attribute_perSe                       _ _ _ := trivial
   ax_causaSui_iff                          _ := Iff.rfl

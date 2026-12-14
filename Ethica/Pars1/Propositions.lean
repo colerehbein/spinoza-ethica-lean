@@ -152,12 +152,19 @@ theorem prop_1_priority_base (x : Thing) :
   a mode. Proved from A1 plus the parallelism axioms A8/A9. -/
 
 /-- Prop. IV (partition form): every thing is either a substance or
-    a mode. -/
+    a mode.
+
+    A8 is restricted to non-attributes (D23), so its `.mp` half is not
+    available on an attribute. The case split below is still exhaustive:
+    on an attribute, A10 supplies the per-se half directly. -/
 theorem prop_4_partition (x : Thing) : Substance x ∨ Mode x := by
   rcases Pars1Axioms.ax1_inItselfOrInAnother x with hself | hother
   · left
-    exact ⟨hself,
-      (Pars1Axioms.ax_inItself_iff_perSeConceived x).mp hself⟩
+    by_cases hattr : ∃ s : Thing, Attribute x s
+    · obtain ⟨s, hs⟩ := hattr
+      exact ⟨hself, Pars1Axioms.ax_attribute_perSe x s hs⟩
+    · exact ⟨hself,
+        (Pars1Axioms.ax_inItself_iff_perSeConceived x hattr).mp hself⟩
   · right
     exact ⟨hother,
       (Pars1Axioms.ax_inAnother_iff_conceivedThroughAnother x).mp

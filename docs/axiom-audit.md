@@ -12,10 +12,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Modal.prop_19_god_necExists` | (none) |
 | `Ethica.Pars1.Modal.prop_1_priority` | (none) |
 | `Ethica.Pars1.Modal.prop_20_existenceEssenceUnity` | (none) |
-| `Ethica.Pars1.Modal.prop_29_noContingent` | Classical.choice |
-| `Ethica.Pars1.Modal.prop_33_modal` | Classical.choice |
+| `Ethica.Pars1.Modal.prop_29_noContingent` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.Modal.prop_33_modal` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_33_productionAtEveryWorld` | Classical.choice |
-| `Ethica.Pars1.Modal.prop_35_modal` | Classical.choice |
+| `Ethica.Pars1.Modal.prop_35_modal` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_35_necessaryExistence` | Classical.choice |
 | `Ethica.Pars1.Modal.prop_5_demote_via_PSR_all_attributes` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_7_demote_via_PSR` | Classical.choice |
@@ -39,30 +39,30 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Models.ExpressionWitness.modusIsMode` | (none) |
 | `Ethica.Pars1.Models.ExpressionWitness.witness_1p25c` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Models.TwoSubstance.twosubst_falsifies_A15` | (none) |
-| `Ethica.Pars1.attribute_eq_substance` | (none) |
+| `Ethica.Pars1.attribute_collapse_if_in_itself` | (none) |
 | `Ethica.Pars1.cause_implies_sameNature` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.distinct_attributes_not_both_inItself` | (none) |
 | `Ethica.Pars1.god_isGod` | Classical.choice |
 | `Ethica.Pars1.god_isInGod` | Classical.choice |
 | `Ethica.Pars1.god_unique` | Classical.choice |
 | `Ethica.Pars1.inGod_of_substance` | Classical.choice |
 | `Ethica.Pars1.no_finitumInSuoGenere` | (none) |
-| `Ethica.Pars1.no_two_attributes` | (none) |
 | `Ethica.Pars1.prop_10_attributePerSe` | (none) |
 | `Ethica.Pars1.prop_11_conditional` | Classical.choice |
 | `Ethica.Pars1.prop_14_onlyGodIsSubstance` | (none) |
-| `Ethica.Pars1.prop_15_nihilSineDeo` | Classical.choice |
-| `Ethica.Pars1.prop_15_omneInDeo` | Classical.choice |
+| `Ethica.Pars1.prop_15_nihilSineDeo` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_15_omneInDeo` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_16_exNecessitateDivinae` | Classical.choice |
 | `Ethica.Pars1.prop_16c1_efficientCause` | Classical.choice |
 | `Ethica.Pars1.prop_16c2_causePerSe` | Classical.choice |
 | `Ethica.Pars1.prop_16c3_selfCause` | Classical.choice |
-| `Ethica.Pars1.prop_17_deusAgit` | Classical.choice |
-| `Ethica.Pars1.prop_17_noExternalConstraint` | Classical.choice |
-| `Ethica.Pars1.prop_17c1_noIncitingCause` | Classical.choice |
+| `Ethica.Pars1.prop_17_deusAgit` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_17_noExternalConstraint` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_17c1_noIncitingCause` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_17c2_godIsFree` | Classical.choice |
 | `Ethica.Pars1.prop_17c2_soleFreeCause` | Classical.choice |
 | `Ethica.Pars1.prop_18_causaImmanens` | Classical.choice |
-| `Ethica.Pars1.prop_18_noTransientEffect` | Classical.choice |
+| `Ethica.Pars1.prop_18_noTransientEffect` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_19_attributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godAndAttributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godEternal` | Classical.choice |
@@ -80,36 +80,36 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_24c` | Classical.choice |
 | `Ethica.Pars1.prop_25` | Classical.choice |
 | `Ethica.Pars1.prop_25_essenceCause` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars1.prop_25c` | Classical.choice |
-| `Ethica.Pars1.prop_25c_modiExprimunt` | Classical.choice |
+| `Ethica.Pars1.prop_25c` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_25c_modiExprimunt` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_26_determinedByGod` | Classical.choice |
 | `Ethica.Pars1.prop_26_notSelfDetermining` | Classical.choice |
 | `Ethica.Pars1.prop_27_noUndeterminedEffect` | Classical.choice |
 | `Ethica.Pars1.prop_28_excludes` | Classical.choice |
-| `Ethica.Pars1.prop_28_finiteIsMode` | Classical.choice |
+| `Ethica.Pars1.prop_28_finiteIsMode` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_notWellFounded` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_onestep` | (none) |
 | `Ethica.Pars1.prop_28_regress` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars1.prop_29_allDeterminedByDivineNature` | Classical.choice |
+| `Ethica.Pars1.prop_29_allDeterminedByDivineNature` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_29_naturataSequitur` | Classical.choice |
 | `Ethica.Pars1.prop_2_distinctSubstancesShareNothing` | (none) |
 | `Ethica.Pars1.prop_2_forms_equivalent` | Classical.choice |
 | `Ethica.Pars1.prop_2_via_def3` | Classical.choice |
-| `Ethica.Pars1.prop_30_nothingButGod` | Classical.choice |
-| `Ethica.Pars1.prop_31_intellectNaturata` | Classical.choice |
-| `Ethica.Pars1.prop_31_modeNaturata` | Classical.choice |
-| `Ethica.Pars1.prop_31_willNaturata` | Classical.choice |
-| `Ethica.Pars1.prop_32_willNecessary` | Classical.choice |
+| `Ethica.Pars1.prop_30_nothingButGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_31_intellectNaturata` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_31_modeNaturata` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_31_willNaturata` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_32_willNecessary` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_32_willNotFree` | Classical.choice |
-| `Ethica.Pars1.prop_32c2_intellectWillLikeAllNature` | Classical.choice |
+| `Ethica.Pars1.prop_32c2_intellectWillLikeAllNature` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_33_noSecondGod` | Classical.choice |
-| `Ethica.Pars1.prop_34_potentiaEssentia` | Classical.choice |
+| `Ethica.Pars1.prop_34_potentiaEssentia` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_35_conceivedNecessary` | Classical.choice |
-| `Ethica.Pars1.prop_36_effectFollows` | Classical.choice |
+| `Ethica.Pars1.prop_36_effectFollows` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_3_noCommonNoCause` | Classical.choice |
 | `Ethica.Pars1.prop_3_noCommonNoCause_symm` | Classical.choice |
-| `Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory` | (none) |
-| `Ethica.Pars1.prop_4_partition` | (none) |
+| `Ethica.Pars1.prop_4_distinguishedByAttributesOrCategory` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_4_partition` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_5_uniqueSubstancePerAttribute` | (none) |
 | `Ethica.Pars1.prop_6_substanceNotProducedByAnother` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_7_existenceBelongsToSubstance` | (none) |
@@ -121,48 +121,48 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
-| `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | Classical.choice |
+| `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.Models.ParallelismBench.pointwiseIdentityFails` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.postulateWitness_holds` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.postulateWitness_threeElements` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.witness_fullStack` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.hub_substanceHomoContrast` | Classical.choice |
 | `Ethica.Pars2.prop_210_substanceNotEssenceOfMan` | Classical.choice |
-| `Ethica.Pars2.prop_210c_homoIsModeInGod` | Classical.choice |
-| `Ethica.Pars2.prop_211_humanMindConstitutedByIdea` | Classical.choice |
-| `Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect` | Classical.choice |
-| `Ethica.Pars2.prop_212_objectPerceived` | Classical.choice |
-| `Ethica.Pars2.prop_213_mindObjectIsBody` | Classical.choice |
-| `Ethica.Pars2.prop_219_mindKnowsBodyOnlyThroughAffections` | Classical.choice |
+| `Ethica.Pars2.prop_210c_homoIsModeInGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_211_humanMindConstitutedByIdea` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_212_objectPerceived` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_213_mindObjectIsBody` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_219_mindKnowsBodyOnlyThroughAffections` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_21_thoughtAttribute` | Classical.choice |
-| `Ethica.Pars2.prop_220_ideaOfMindInGod` | Classical.choice |
-| `Ethica.Pars2.prop_221_ideaOfMindUnitedToMind` | Classical.choice |
-| `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | Classical.choice |
-| `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | Classical.choice |
+| `Ethica.Pars2.prop_220_ideaOfMindInGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_221_ideaOfMindUnitedToMind` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
-| `Ethica.Pars2.prop_238_commonNotionsAdequate` | Classical.choice |
-| `Ethica.Pars2.prop_239_commonHumanBodyAdequate` | Classical.choice |
-| `Ethica.Pars2.prop_23_ideasOfFollowers` | Classical.choice |
-| `Ethica.Pars2.prop_240_adequateFollowers` | Classical.choice |
+| `Ethica.Pars2.prop_238_commonNotionsAdequate` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_239_commonHumanBodyAdequate` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_23_ideasOfFollowers` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_240_adequateFollowers` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_241_kindsFalsityVerity` | (none) |
-| `Ethica.Pars2.prop_243_trueIdeaKnowsItself` | Classical.choice |
-| `Ethica.Pars2.prop_244_reasonNecessity` | Classical.choice |
+| `Ethica.Pars2.prop_243_trueIdeaKnowsItself` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_244_reasonNecessity` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_244c1_imaginationContingency` | (none) |
-| `Ethica.Pars2.prop_244c2_subSpecieAeternitatis` | Classical.choice |
-| `Ethica.Pars2.prop_245_ideaInvolvesDeiEssentia` | Classical.choice |
-| `Ethica.Pars2.prop_246_cognitionOfDeiEssentiaAdequate` | Classical.choice |
-| `Ethica.Pars2.prop_247_mindKnowsDeiEssentiam` | Classical.choice |
+| `Ethica.Pars2.prop_244c2_subSpecieAeternitatis` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_245_ideaInvolvesDeiEssentia` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_246_cognitionOfDeiEssentiaAdequate` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_247_mindKnowsDeiEssentiam` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_248_noFreeWill` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_249_volitioIsIdea` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_249c_willIntellectSame` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars2.prop_24_divineIdeaUnique` | Classical.choice |
-| `Ethica.Pars2.prop_25_formalBeingCausedByGod` | Classical.choice |
-| `Ethica.Pars2.prop_26_modesCausedByGod` | Classical.choice |
-| `Ethica.Pars2.prop_27_parallelism` | Classical.choice |
-| `Ethica.Pars2.prop_27c_objectiveSequence` | Classical.choice |
-| `Ethica.Pars2.prop_28_ideasOfSingularThings` | Classical.choice |
-| `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | Classical.choice |
-| `Ethica.Pars2.prop_29c_objectCognition` | Classical.choice |
+| `Ethica.Pars2.prop_24_divineIdeaUnique` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_25_formalBeingCausedByGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_26_modesCausedByGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_27_parallelism` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_27c_objectiveSequence` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_28_ideasOfSingularThings` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_29c_objectCognition` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars3.Models.ExpressionWitness.exprimitPotentiamHolds` | (none) |
 | `Ethica.Pars3.Models.ExpressionWitness.modusResSingularis` | (none) |
 | `Ethica.Pars3.Models.ExpressionWitness.witness_3p6` | Classical.choice |

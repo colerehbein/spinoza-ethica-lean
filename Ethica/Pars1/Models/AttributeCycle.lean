@@ -1,12 +1,28 @@
 /-
-  Spinoza, *Ethica* Pars I — a two-element world in which the *collapse*
-  `Attribute a s → a = s` FAILS.
+  Spinoza, *Ethica* Pars I — a two-element world whose attribute reading is
+  **non-identity**, i.e. an attribute of a substance is not that substance.
 
-  Purpose: `Ethica/Pars1/AttributeCollapse.lean` proves
-  `attribute_eq_substance` only under the standing 1p11 hypothesis
-  `hexists : ∃ g, IsGod g`. This file records why that hypothesis cannot be
-  dropped: on `Bool` with the attribute reading below, every `Pars1Axioms`
-  field holds and yet some attribute of a substance is not that substance.
+  *Role after D23.* Before D23 this world refuted something: the claim that
+  `Attribute a s → a = s` follows from `Pars1Axioms` alone (D22's finding).
+  D23 restricted A8 (`perSeConceived → inItself` no longer applies to
+  attributes), which **blocks that inference at the axiom**, so the world is
+  no longer needed as a refutation of it. It is kept because it now
+  witnesses something else, weaker and still worth having:
+
+  - the restricted axiom set **admits a non-identity attribute reading** —
+    attribute plurality is possible again, where under the old A8 any world
+    with a God had at most one attribute per substance
+    (`no_two_attributes`, retired at D23);
+  - and it still certifies that the *conditional* collapse of
+    `AttributeCollapse.lean` cannot have its `hexists` hypothesis dropped:
+    here `Attribute true false` holds and `true ≠ false`.
+
+  So: this file no longer argues against the axioms; it exhibits a model of
+  them in which attributes are distinct from the substances they qualify.
+  Whether such a world is *Spinoza's* — attributes as what the intellect
+  perceives as constituting an essence are arguably not further things
+  beside it (1p11s) — is interpretive, and this file settles nothing about
+  it (GAP-49).
 
   Why A15 stays vacuous here: `IsGod` opens with `absolutelyInfinite`, which
   this world interprets as `False`, so no `IsGod` witness exists and
@@ -16,13 +32,14 @@
 
   ⚠ Two degeneracies, both disclosed. **First**: this is NOT a Spinoza
   world — it has no God (`absolutelyInfinite` is `False`), and Spinoza holds
-  God to exist necessarily. **Second**: `intellectPerceivesAsEssence :=
-  fun s a => a ≠ s` reads "anything distinct from `s` constitutes `s`'s
-  essence", which is not a Def. IV-admissible reading (see the field's own
-  comment). Neither undercuts this file's claim, which is the
-  *non-derivability* of the collapse from the committed axiom set: that
-  needs only the class as literally written. Registry row
-  `cm-attrCycleWorld`.
+  God to exist necessarily. Since plurality is the point here, note what
+  this costs: the world shows non-identity attribute readings are *admitted*
+  by the register, not that God has two attributes. **Second**:
+  `intellectPerceivesAsEssence := fun s a => a ≠ s` reads "anything distinct
+  from `s` constitutes `s`'s essence", which is not a Def. IV-admissible
+  reading (see the field's own comment). Neither undercuts this file's
+  claim, which is about what the axiom set *permits*: that needs only the
+  class as literally written. Registry row `cm-attrCycleWorld`.
 -/
 import Ethica.Pars1.Definitions
 import Ethica.Pars1.Axioms
@@ -86,7 +103,11 @@ theorem attributeCycle_pars1Axioms : Pars1Axioms Bool where
   ax5_nothingInCommonNoUnderstanding := trivial
   ax6_trueIdeaAgreesWithIdeatum := trivial
   ax7_conceivableAsNonExistent := fun _ h => h
-  ax_inItself_iff_perSeConceived := fun _ => Iff.rfl
+  -- A8 is restricted to non-attributes (D23): the hypothesis is exactly
+  -- `¬ ∃ s, Attribute x s`, so the field is a function of two arguments.
+  -- Here `inItself` and `perSeConceived` are both constantly `True`, so
+  -- `Iff.rfl` closes the consequent under any hypothesis.
+  ax_inItself_iff_perSeConceived := fun _ _ => Iff.rfl
   ax_inAnother_iff_conceivedThroughAnother := fun _ => Iff.rfl
   ax_attribute_perSe := fun _ _ _ => trivial
   ax_causaSui_iff := fun _ => Iff.rfl
@@ -104,9 +125,11 @@ theorem attributeCycle_pars1Axioms : Pars1Axioms Bool where
     · exact ⟨false, (attributeCycle_attribute false true).mpr (by simp)⟩
   ax_IsGod_has_attribute_of := fun _ _ _ hg _ _ => hg.2.1.elim
 
-/-- The collapse FAILS in this world: `true` is an attribute of `false`, and
-    they are distinct. Hence `∀ a s, Attribute a s → a = s` is not a
-    consequence of `Pars1Axioms`. -/
+/-- The attribute reading is non-identity here: `true` is an attribute of
+    `false` and they are distinct. Under D23 this is a **witness of what the
+    restricted register permits** — a non-identity reading of `Attribute` is
+    model-consistent, so attribute plurality is not excluded by the axioms —
+    rather than a refutation of anything. -/
 theorem attributeCollapse_fails :
     ∃ a s : Bool, Attribute a s ∧ a ≠ s :=
   ⟨true, false, by simp [attributeCycle_attribute], by simp⟩

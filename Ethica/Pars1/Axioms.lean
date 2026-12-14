@@ -124,14 +124,47 @@ class Pars1Axioms (Thing : Type u) [EthicaWorld Thing] : Prop where
     ∀ x : Thing,
       ¬ natureRequiresExistence x → ¬ involvesExistence x
 
-  /-- A8 (parallelism, in/perSe): being "in itself" and being
-      "conceived through itself" are coextensive. Spinoza uses this
-      bridge tacitly throughout — Def. III pairs the two clauses but
-      never asserts the iff explicitly. This is a *PSR-flavoured*
-      reading (Della Rocca, Curley); Bennett 1984 §16 declines the
-      coextension. Closes GAP-4 (in-half). -/
+  /-- A8 (parallelism, in/perSe) — **restricted to non-attributes**
+      (D23). For a thing that is not an attribute of anything, being
+      "in itself" and being "conceived through itself" are coextensive.
+      The converse `perSeConceived → inItself` is withdrawn **for
+      attributes only**; everything else keeps the biconditional.
+
+      1p10 Scholium, verbatim: *"quamvis duo attributa realiter
+      distincta concipiantur hoc est unum sine ope alterius, non
+      possumus tamen inde concludere ipsa duo entia sive duas diversas
+      substantias constituere"* — "although two attributes may be
+      conceived as really distinct, i.e. one without the help of the
+      other, we still cannot infer from that that they constitute two
+      beings or two different substances." An **unconditional**
+      `perSeConceived → inItself` does exactly what the scholium
+      forbids: with A10 it makes every attribute a substance (Def. III),
+      A14 gives that "substance" an attribute of its own, A15 lifts it
+      to God, and A12 identifies everything with everything
+      (`AttributeCollapse.lean`).
+
+      Why the restriction sits at A8 and not at `Substance`: Axiom 1
+      says whatever is is either *in itself or in another*, and Def. IV
+      has the intellect perceive an attribute **of** substance as
+      constituting its essence — an attribute is *in* God, so
+      "conceived through itself" does not put it in itself. The
+      hypothesis `¬ ∃ s, Attribute x s` is the weakest sufficient
+      restriction and was chosen deliberately so that the interpretive
+      question (are attributes also substances? 1p4/1p19 read God and
+      his attributes as one via *sive*) stays **open**: no axiom here
+      asserts either answer.
+
+      The rejected alternative — adding `Attribute x s → ¬ inItself x`
+      — was refused because it picks the other side of a contested
+      reading: if God is in himself and 1p4/1p19 identify God with his
+      attributes, his attributes are too. SEP, "Spinoza's Theory of
+      Attributes" (Shein 2009, §1.3–1.4, §1.8) records "astonishingly
+      little agreement among scholars" here. D23 is the record.
+
+      Closes GAP-4 (in-half) for non-attributes; GAP-49 is the
+      residual. -/
   ax_inItself_iff_perSeConceived :
-    ∀ x : Thing, inItself x ↔ perSeConceived x
+    ∀ x : Thing, (¬ ∃ s : Thing, Attribute x s) → (inItself x ↔ perSeConceived x)
 
   /-- A9 (parallelism, alio/throughAnother): being "in another" and
       being "conceived through another" are coextensive. The mode-side
@@ -316,9 +349,13 @@ class StatedAxioms (Thing : Type u) [EthicaWorld Thing] : Prop where
   ax7_conceivableAsNonExistent :
     ∀ x : Thing,
       ¬ natureRequiresExistence x → ¬ involvesExistence x
-  /-- A8 (Section I): in-itself and per-se-conceived are coextensive. -/
+  /-- A8 (Section I): in-itself and per-se-conceived are coextensive
+      **for non-attributes** (D23; restricted on 1p10's Scholium —
+      *"non possumus tamen inde concludere ipsa duo entia sive duas
+      diversas substantias constituere"*). Signature identical to the
+      `Pars1Axioms` field of the same name. -/
   ax_inItself_iff_perSeConceived :
-    ∀ x : Thing, inItself x ↔ perSeConceived x
+    ∀ x : Thing, (¬ ∃ s : Thing, Attribute x s) → (inItself x ↔ perSeConceived x)
   /-- A9 (Section I): in-another and conceived-through-another are
       coextensive. -/
   ax_inAnother_iff_conceivedThroughAnother :
