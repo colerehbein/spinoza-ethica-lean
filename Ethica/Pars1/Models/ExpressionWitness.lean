@@ -21,23 +21,34 @@
   OBJECT vocabulary. The base layer reads
   `intellectPerceivesAsEssence s a := a = Ew.god` (the
   `PostulateWitness` / `ParallelismBench` reading), so
-  `Attribute a s` unfolds to `Substance s ∧ a = Ew.god`, and attributes
-  collapse to the substance they qualify (`attribute_eq_substance`, row
-  `cm1-attrCollapse-main`, GAP-49): `god` is the only attribute of God
-  the register can name. Any relation reading "x expresses an attribute
-  of God" therefore can only take `god` in its object slot — hence
-  `exprimit _ y := y = Ew.god`. Whether that relation is INHABITED at
-  all is the free choice, and it is the choice that turns this world
-  into a witness: the field is unconstrained vocabulary
-  (`Definitions.lean`: "a world may make it empty or total"), and
-  `Models/PostulateWitness.lean` reads the SAME
-  `intellectPerceivesAsEssence _ a := a = Pw.god` yet sets
-  `exprimit _ _ := False` — which is what this file did as first
-  landed. Disclosed: this is a ONE-ATTRIBUTE world, and the CAUSE is
-  the collapse (GAP-49), not GAP-8's cardinality clause — GAP-8 forbids
-  "infinitely many" and says nothing about "two". The witness shows the
-  relation inhabited and its consuming hypotheses satisfiable, NOT that
-  `exprimit` distinguishes attributes.
+   `Attribute a s` unfolds to `Substance s ∧ a = Ew.god`, so `god` is the
+   only attribute of God **this world's perception reading** can name. That
+   is a fact about the reading, not a fact about the axioms: since D23 (not
+   D22) an attribute is no longer a substance by inference, and the collapse
+   `Attribute a s → a = s` carries the premise `inItself a`
+   (`attribute_collapse_if_in_itself`, `Ethica/Pars1/AttributeCollapse.lean:124`);
+   its corollary `distinct_attributes_not_both_inItself` (`:149`) forbids
+   two *distinct* attributes of one substance only when **both** are in
+   themselves. Here `inItself` and `perSeConceived` are the same predicate
+   (`x = Ew.god`), so restricted A8 closes by `Iff.rfl` exactly as the old
+   unconditional A8 did — the world does not distinguish them, and the
+   one-attribute count follows from `intellectPerceivesAsEssence _ a :=
+   a = Ew.god`, not from any axiom (rows `cm1-attrCollapse-conditional`,
+   `cm1-attrCollapse-notBoth`; GAP-49: plurality PERMITTED, UNREALIZED in
+   any committed `Pars1Axioms` model). Any relation reading "x expresses an
+   attribute of God" therefore can only take `god` in its object slot —
+   hence `exprimit _ y := y = Ew.god`. Whether that relation is INHABITED at
+   all is the free choice, and it is the choice that turns this world
+   into a witness: the field is unconstrained vocabulary
+   (`Definitions.lean`: "a world may make it empty or total"), and
+   `Models/PostulateWitness.lean` reads the SAME
+   `intellectPerceivesAsEssence _ a := a = Pw.god` yet sets
+   `exprimit _ _ := False` — which is what this file did as first
+   landed. Disclosed: this is a ONE-ATTRIBUTE world, and the CAUSE is
+   the perception reading plus the collapse (GAP-49), not GAP-8's
+   cardinality clause — GAP-8 forbids "infinitely many" and says nothing
+   about "two". The witness shows the relation inhabited and its consuming
+   hypotheses satisfiable, NOT that `exprimit` distinguishes attributes.
 
   What is kernel-checked here (all four facts, every proof closed, none by
   `False.elim`):
@@ -114,8 +125,9 @@ instance ethicaWorldE : EthicaWorld Ew where
   -- (the universal reading every instance here uses; disclosed above).
   expressesEternalEssence _     := True
   -- Row `ont-exprimit`, INHABITED here (the point of the file):
-  -- `exprimit x y ↔ y = god`. The OBJECT slot is forced by the
-  -- attribute reading (attributes collapse to the substance — GAP-49);
+  -- `exprimit x y ↔ y = god`. The OBJECT slot is forced by this world's
+  -- attribute reading (`a = god`), not by an axiom — the collapse needs
+  -- `inItself a` since D23 (GAP-49);
   -- the non-emptiness is the chosen part.
   exprimit _ y                  := y = Ew.god
   freelyExistent x              := x = Ew.god

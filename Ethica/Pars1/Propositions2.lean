@@ -607,16 +607,46 @@ theorem prop_19_godEternal (hexists : ∃ g : Thing, IsGod g) :
 
     **A8 is restricted (D23), so the chain needs one premise stated
     openly.** A8 now yields `perSeConceived a → inItself a` only for
-    things that are not attributes of anything, and `a` *is* an
-    attribute of God. The `inItself a` step is therefore **threaded as
-    an explicit hypothesis** rather than derived: this is the precise
-    point at which 1p19 presupposes that an attribute is itself a
-    substance, which 1p10's Scholium declines to infer (*"non possumus
-    tamen inde concludere … duas diversas substantias constituere"*).
-    Kernel fact: the remainder of the demonstratio is unchanged and A10
-    still supplies the per-se half. Interpretive note, kept separate:
-    whether the threadable premise holds of Spinoza's attributes is
-    GAP-49's open question, not this file's claim. -/
+    things that are not attributes of anything, and `a` *is* an attribute
+    of God. The `inItself a` step is therefore **threaded as an explicit
+    hypothesis** rather than derived: this is the precise point at which
+    1p19 presupposes that an attribute is itself a substance, which 1p10's
+    Scholium declines to infer (*"non possumus tamen inde concludere …
+    duas diversas substantias constituere"*). Kernel fact: the remainder of
+    the demonstratio is unchanged and A10 still supplies the per-se half.
+
+    **⚠ The threaded premise makes this theorem HOLLOW (reviewer finding;
+    kernel-checked below).** `hin` and `ha` together are stronger than what
+    the conclusion needs: `prop_14_onlyGodIsSubstance` applied to A10's
+    per-se half and to `hin` gives `a = god hexists` *outright* — that is
+    `prop_19_attr_is_god`, proved below from this section's own machinery —
+    and then `Eternal a` is `Eternal (god hexists)`, i.e.
+    `prop_19_godEternal`. The review's derivation, quoted with code markup added: "`hin :
+    inItself a` + `Attribute a (god hexists)` yields `a = god hexists`
+    outright via `prop_14_onlyGodIsSubstance` and `ax_attribute_perSe`".
+    Consequence, stated without softening: this theorem reduces to "if
+    God's attribute is God, God is eternal", a one-line corollary of
+    `prop_19_godEternal` (row 1p19a). 1p19's second conjunct adds NOTHING
+    to its first. Rows 1p19 / 1p19b are marked PARTIAL for that reason, and
+    the hollowness is a theorem (`prop_19_attr_is_god`, row 1p19c) rather
+    than a footnote.
+
+    **Why the premise cannot just be dropped (and where the real deficit
+    is).** Without `inItself a` the attribute is not a `Substance` (Def.
+    III is a conjunction), so A13 does not fire and nothing else in the
+    register produces `involvesExistence` of a non-substance: `Eternal x`
+    unfolds to `eternal x`, A32 bridges that to `involvesExistence`, and
+    A13 (`Substance s → involvesExistence s`) is the **only** producer, the
+    mode side being excluded by `prop_24` (`Mode x → ¬ involvesExistence
+    x`, itself under `hD1inSe`). The register therefore cannot express "an
+    attribute is eternal and not a substance", which is exactly what 1p19
+    needs. That is GAP-50's entry (options recorded, none chosen), not this
+    proof's error.
+
+    Interpretive note, kept separate from both kernel facts: whether the
+    threadable premise holds of Spinoza's attributes is GAP-49's open
+    question; whether 1p19's attribute conjunct needs a substance-independent
+    eternity is GAP-50's. -/
 theorem prop_19_attributesEternal (hexists : ∃ g : Thing, IsGod g)
     (a : Thing) (ha : Attribute a (god hexists)) (hin : inItself a) :
     Eternal a := by
@@ -640,6 +670,15 @@ theorem prop_19_attributesEternal (hexists : ∃ g : Thing, IsGod g)
     `prop_19_attributesEternal` for why it cannot be derived from the
     restricted A8.
 
+    **⚠ Hollowness, stated on the pair**: given `hin`, the second conjunct
+    is not an independent claim. `hin a ha` plus `ha` gives `a = god
+    hexists` (`prop_19_attr_is_god`), so `∀ a, Attribute a (god hexists) →
+    Eternal a` is `Eternal (god hexists)` read over the attributes of God.
+    The conjunction therefore restates its own first conjunct, and the "and"
+    in "God, and all the attributes of God, are eternal" is not carried by
+    anything in the register (GAP-50: eternity is substance-bound). Registry
+    row 1p19 is PARTIAL.
+
     Textual note: Prop. XIX carries a Scholium in the source (quoted
     structurally, registry row 1p19n), not corollaries. -/
 theorem prop_19_godAndAttributesEternal (hexists : ∃ g : Thing, IsGod g)
@@ -648,6 +687,21 @@ theorem prop_19_godAndAttributesEternal (hexists : ∃ g : Thing, IsGod g)
     ∧ ∀ a : Thing, Attribute a (god hexists) → Eternal a :=
   ⟨prop_19_godEternal hexists,
    fun a ha => prop_19_attributesEternal hexists a ha (hin a ha)⟩
+
+/-- **Prop. XIX's collapse, kernel-checked** — the premise 1p19b threads
+    *is* the identity `a = god`. D23 removed the inference
+    `perSeConceived a → inItself a` for attributes; it did not remove the
+    consequence that an attribute which IS in itself is the substance it
+    qualifies (`prop_14_onlyGodIsSubstance` on A10's per-se half + `hin`).
+    With this one line, `Eternal a` for an attribute `a` of God is
+    `Eternal (god hexists)`, which is why rows 1p19 / 1p19b are PARTIAL
+    and why 1p19's second conjunct adds nothing to its first. Registry row
+    1p19c. -/
+theorem prop_19_attr_is_god (hexists : ∃ g : Thing, IsGod g)
+    (a : Thing) (ha : Attribute a (god hexists)) (hin : inItself a) :
+    a = god hexists :=
+  prop_14_onlyGodIsSubstance (god hexists) (god_isGod hexists) a
+    ⟨hin, Pars1Axioms.ax_attribute_perSe a (god hexists) ha⟩
 
 /-! ## Propositio XIX, Scholium — quoted, not formalised
 

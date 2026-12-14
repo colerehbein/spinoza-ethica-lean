@@ -25,6 +25,9 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.Models.AttributeCycle.attributeCollapse_fails` | propext |
 | `Ethica.Pars1.Models.AttributeCycle.attributeCycle_attribute` | propext |
 | `Ethica.Pars1.Models.AttributeCycle.attributeCycle_pars1Axioms` | propext |
+| `Ethica.Pars1.Models.AttributeCycle.oldA8_fails` | propext |
+| `Ethica.Pars1.Models.AttributeCycle.restrictionExercised` | propext |
+| `Ethica.Pars1.Models.AttributeCycle.restrictionHypothesisInhabited` | propext |
 | `Ethica.Pars1.Models.Counterexamples.A12CounterModel.A12_falsified` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.A15_falsified` | (none) |
 | `Ethica.Pars1.Models.Counterexamples.A15CounterModel.g₁_IsGod` | (none) |
@@ -63,6 +66,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_17c2_soleFreeCause` | Classical.choice |
 | `Ethica.Pars1.prop_18_causaImmanens` | Classical.choice |
 | `Ethica.Pars1.prop_18_noTransientEffect` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_19_attr_is_god` | Classical.choice |
 | `Ethica.Pars1.prop_19_attributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godAndAttributesEternal` | Classical.choice |
 | `Ethica.Pars1.prop_19_godEternal` | Classical.choice |

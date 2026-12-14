@@ -121,23 +121,42 @@ omit [CausalAxioms Thing] in
     intellect-perception half; the `Substance (god hexists)` half is
     derived from `IsGod.1` (`god_isGod`); the pairing is packaging.
 
-    **GAP-49 consequence (kernel-true; disclosed)**: this existential's
-    witness is not free. In any world carrying an `IsGod` witness,
-    `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean:105`) —
-    the corollary of `attribute_eq_substance`
-    (`Ethica/Pars1/AttributeCollapse.lean:83`) — makes every attribute of
-    a substance that substance; hence the witness here and the witness of
-    `prop_22_extensionAttribute` must be THE SAME OBJECT, and "thought
-    and extension are two attributes of God" is **unstatable** at this
-    layer: attribute PLURALITY is not representable. The escape is open
-    and inhabited — nothing forbids ONE thing satisfying both `Cogitatio`
-    and `Extensio` (both are unconstrained vocabulary fields,
-    `Ethica/Pars2/Ontology.lean:60-72`), and
-    `Models/ParallelismBench.lean:166-167` is a committed world in which
-    `true` does, witnessing 2p1's and 2p2's conclusions as one attribute
-    rather than two. Nothing about this disclosure changes an axiom or a
-    statement: a limit of the encoding, not of this proof. Decision
-    surface: GAP-49 / D22.
+    **GAP-49 after D23 (kernel-true; disclosed)**: this existential's
+    witness is not free, but the constraint is now a *stated* premise, not
+    an inferred one. Kernel fact: IF an attribute `a` of God is in itself,
+    then `attribute_collapse_if_in_itself`
+    (`Ethica/Pars1/AttributeCollapse.lean:124`) makes it the substance it
+    qualifies — `a = god hexists` — and the corollary
+    `distinct_attributes_not_both_inItself`
+    (`Ethica/Pars1/AttributeCollapse.lean:149`) forbids two *distinct*
+    attributes of one substance from both being in themselves. D23
+    (docs/DECISIONS.md; not D22) restricted A8 so that
+    `perSeConceived → inItself` is no longer available for attributes:
+    substancehood for an attribute is no longer *inferred*, it must be
+    assumed. So the post-D23 status of attribute plurality is:
+
+    - **PERMITTED** — nothing in `Pars1Axioms` identifies an attribute with
+      the substance it qualifies, and nothing forbids two distinct
+      attributes of one God;
+    - **UNREALIZED in any committed `Pars1Axioms` model** — no instance in
+      this repository carries two distinct attributes of one God, so
+      "thought and extension are two attributes of God" is statable and not
+      refuted, but not exhibited. (The one committed world that does carry
+      two distinct attributes, `A15CounterModel` in
+      `Ethica/Pars1/Models/Counterexamples.lean` — `g₂` has both `g₂` and
+      `attr_g₂` as attributes, and `g₂_IsGod` holds — satisfies only
+      `StatedAxioms`, where A15 fails; it is not a `Pars1Axioms` world.)
+      Whether a two-attribute `Pars1Axioms` world should be built is
+      GAP-49's open item.
+
+    The single-thing reading is also open, and inhabited: nothing forbids
+    ONE thing satisfying both `Cogitatio` and `Extensio` (both are
+    unconstrained vocabulary fields, `Ethica/Pars2/Ontology.lean:60-72`),
+    and `Models/ParallelismBench.lean:166-167` is a committed world in
+    which `true` does, witnessing 2p1's and 2p2's conclusions as one
+    attribute rather than two. Nothing in this disclosure changes an axiom
+    or a statement: a limit of the encoding, not of this proof. Decision
+    surface: GAP-49 / D23.
 
     §5 hypothesis `hexpr` (GAP-38): the demonstratio's leap — from
     "singular thoughts are modes expressing God's nature in a certain
@@ -204,20 +223,25 @@ omit [CausalAxioms Thing] in
     (the 2p1 anchor `Cogitatio`'s sibling `Extensio` was introduced
     with this anchor in `Pars2World`).
 
-    **GAP-49 consequence (kernel-true; disclosed)**: `hext`'s witness is
-    forced equal to `hexpr`'s. `no_two_attributes`
-    (`Ethica/Pars1/AttributeCollapse.lean:105`, the corollary of
-    `attribute_eq_substance`, same file :83) makes the extension
-    attribute and the thought attribute of God ONE object in any world
-    carrying a God, so the two `∃ a, …` conclusions of 2p1 and 2p2 are
-    witnessed by the same thing: attribute PLURALITY is unrepresentable
-    at this layer, and "extension and thought are distinct attributes"
-    cannot be said here. The escape is permitted and inhabited — no axiom
-    forbids one thing satisfying both `Extensio` and `Cogitatio`, and
-    `Models/ParallelismBench.lean:166-167` exhibits it — which is the
+        **GAP-49 after D23 (kernel-true; disclosed)**: `hext`'s witness is
+    no longer forced equal to `hexpr`'s. D23 (docs/DECISIONS.md; not D22)
+    restricted A8 so that an attribute of a substance is not thereby
+    `inItself`, which is the only premise the collapse needs:
+    `attribute_collapse_if_in_itself`
+    (`Ethica/Pars1/AttributeCollapse.lean:124`) derives `a = s` from
+    `Attribute a s` *given* `inItself a`, and its corollary
+    `distinct_attributes_not_both_inItself` (same file `:149`) forbids two
+    distinct attributes of one substance from *both* being in themselves.
+    So "extension and thought are distinct attributes" is now statable and
+    not refuted; it is still not exhibited — no committed `Pars1Axioms`
+    model carries two distinct attributes of one God (status: PERMITTED,
+    UNREALIZED). The single-thing reading stays inhabited as well — no
+    axiom forbids one thing satisfying both `Extensio` and `Cogitatio`,
+    and `Models/ParallelismBench.lean:166-167` exhibits it — which is the
     honest shape at this layer of "God is extended and thinking": one
     attribute under two predicates, not two attributes. Row 2p1 carries
-    the full note; GAP-49 / D22 the decision surface.
+    the full note (including the `A15CounterModel` qualifier); GAP-49 /
+    D23 the decision surface.
 
     §5 hypothesis `hext` (GAP-38): same pricing as `hexpr` — the
     intellect-perception half for the extension attribute; the
@@ -614,22 +638,21 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     `intelligibleThrough`.
 
     **GAP-49 relation — stated, and it is none (verified, not assumed)**:
-    the attribute collapse does not touch this theorem. The statement
+    the attribute constraint does not touch this theorem. The statement
     below quantifies over `Idea`, `ideaOf`, `Cause`, `intelligibleThrough`
     and `InGod` and mentions no attribute; the proof consumes
     `prop_23_ideasOfFollowers` and the two GAP-39 bridges — the
     demonstratio's own route, *"Patet ex axiomate 4 partis I"*, i.e. A4 —
-    and never `attribute_eq_substance`
-    (`Ethica/Pars1/AttributeCollapse.lean:83`) nor `no_two_attributes`
-    (`Ethica/Pars1/AttributeCollapse.lean:105`). Recorded here because it
-    is now a live question elsewhere: those two theorems force the
-    existential witnesses of 2p1 (`prop_21_thoughtAttribute`) and 2p2
-    (`prop_22_extensionAttribute`) to be THE SAME OBJECT in any world
-    carrying a God, so attribute PLURALITY is unrepresentable at this
-    layer — while 2p7, which says nothing about how many attributes God
-    has, is independent of that collapse. One thing satisfying both
-    `Cogitatio` and `Extensio` is forbidden by nothing and is what
-    `Models/ParallelismBench.lean:166-167` exhibits.
+    and never `attribute_collapse_if_in_itself`
+    (`Ethica/Pars1/AttributeCollapse.lean:124`) nor
+    `distinct_attributes_not_both_inItself` (`Ethica/Pars1/AttributeCollapse.lean:149`).
+    2p7 says nothing about how many attributes God has, so it is
+    independent of that constraint — where 2p1 and 2p2 are not: their
+    existential witnesses are forced to coincide *if* the attribute is
+    `inItself` (the `hin` premise D23 made explicit), which is why those
+    two rows carry the GAP-49 note and this one does not. One thing
+    satisfying both `Cogitatio` and `Extensio` is forbidden by nothing and
+    is what `Models/ParallelismBench.lean:166-167` exhibits.
 
     NOT carried (disclosed): the scholium's identity claim — the mode
     of extension and the idea of that mode are ONE AND THE SAME THING

@@ -113,7 +113,7 @@
         "GAP-8b",
         "GAP-49"
       ],
-      "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). GAP-49: since attributes collapse to the substance they qualify (`attribute_eq_substance`), a world with an `IsGod` witness cannot carry two distinct attributes, so the *infinitis* clause is unreachable at this layer for a structural reason as well as a counting one."
+      "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). GAP-49 after D23: the earlier clause ('since attributes collapse to the substance they qualify, a world with an `IsGod` witness cannot carry two distinct attributes') is WITHDRAWN — it was written against the retired `attribute_eq_substance`. What holds now: the collapse needs the premise `inItself a` (`attribute_collapse_if_in_itself`, `Ethica/Pars1/AttributeCollapse.lean:124`), and its corollary `distinct_attributes_not_both_inItself` (`:149`) forbids two distinct attributes of one substance only when BOTH are in themselves. So an `IsGod` witness does not by itself exclude two distinct attributes; what does exclude them is a model, and none committed in the `Pars1Axioms` register carries two (`A15CounterModel` in `Models/Counterexamples.lean` does — `g₂` with attributes `g₂` and `attr_g₂` — but only under `StatedAxioms`, where A15 fails). The *infinitis* clause therefore remains unreachable for counting reasons (GAP-8a), no longer for a structural one."
     },
     {
       "id": "1d7",
@@ -909,9 +909,11 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "God, and all the attributes of God, are eternal"
       },
-      "status": "proved",
-      "gaps": [],
-      "notes": "`prop_19_godAndAttributesEternal` (`Propositions2.lean`) — full statement `Eternal (god hexists) ∧ ∀ a, Attribute a (god hexists) → Eternal a`. Demonstration route (mirroring Spinoza's): God is a substance (Def. VI via `IsGod.1`), A13 gives `involvesExistence` (P7), A32 (`ax_eternal_iff_involvesExistence` — the Def. VIII bridge, auxiliary_axioms.md §I) makes him eternal. Attribute half (`prop_19_attributesEternal`, row 1p19b) rides the attribute-as-essence reading: A10 (P10) + A8 lift the attribute to a full `Substance`, A13 + A32 make it eternal — exactly the *demonstratio*'s Def. IV → P10 → P7 → D8 chain; no uncommitted machinery. God's existence remains the explicit `hexists` hypothesis (row 1p11). P19 has a Scholium in the source (row 1p19n), not corollaries."
+      "status": "partial",
+      "gaps": [
+        "GAP-50"
+      ],
+      "notes": "`prop_19_godAndAttributesEternal` (`Propositions2.lean`) — full statement `Eternal (god hexists) ∧ ∀ a, Attribute a (god hexists) → Eternal a`, under the threaded premise `hin : ∀ a, Attribute a (god hexists) → inItself a`. God half (row 1p19a): God is a substance (Def. VI via `IsGod.1`), A13 gives `involvesExistence` (P7), A32 (`ax_eternal_iff_involvesExistence` — the Def. VIII bridge) makes him eternal. **Attribute half is HOLLOW, not merely weakened (PARTIAL, kernel-checked — rows 1p19b / 1p19c)**: given `hin` and `ha`, `prop_19_attr_is_god` gives `a = god hexists` outright (`prop_14_onlyGodIsSubstance` on A10's per-se half + `hin`), so `Eternal a` IS `Eternal (god hexists)` — the second conjunct restates the first, and 1p19 adds NOTHING to 1p19a. The earlier 'A10 + A8 lift the attribute to a full `Substance`' story is withdrawn: D23 restricted A8, so substancehood for an attribute is stated, never derived, and once stated it collapses the attribute onto God. God's existence remains the explicit `hexists` hypothesis (row 1p11). GAP-50 (eternity is substance-bound: `Eternal x := eternal x`, A32 bridges to `involvesExistence`, A13 is the only producer, the mode side excluded by `prop_24`) records the register's deficit and three options, none adopted. P19 has a Scholium in the source (row 1p19n), not corollaries."
     },
     {
       "id": "1p19a",
@@ -941,9 +943,24 @@
         "file": "texts/en_part1_elwes.txt",
         "incipit": "therefore, eternity must appertain to each of the attributes, and thus all are eternal"
       },
+      "status": "partial",
+      "gaps": [
+        "GAP-50"
+      ],
+      "notes": "Second conjunct of Prop. XIX — every attribute of God is eternal. `prop_19_attributesEternal` takes `hin : inItself a` and concludes `Eternal a` through A10's per-se half + Def. III + A13 + A32. **PARTIAL: the theorem is HOLLOW, not merely weakened.** `hin` + `ha` already give `a = god hexists` (`prop_19_attr_is_god`, row 1p19c: `prop_14_onlyGodIsSubstance` on `ax_attribute_perSe` + `hin`), so the conclusion is `Eternal (god hexists)` — a one-line corollary of `prop_19_godEternal` (row 1p19a). It therefore adds nothing to 1p19a, and it holds of no other attribute, because the register cannot make a non-substance eternal: `Eternal x` unfolds to `eternal x`, A32 bridges to `involvesExistence`, and A13 (`Substance s → involvesExistence s`) is the ONLY producer, with the mode side excluded by `prop_24` — GAP-50. The earlier claim that this is 'stronger than the text (holds of every attribute of every substance)' is WITHDRAWN: as encoded it is weaker than the text and does not carry the text's `omnia attributa` distinctness at all."
+    },
+    {
+      "id": "1p19c",
+      "kind": "corollary",
+      "lean": "Ethica.Pars1.prop_19_attr_is_god",
+      "latin": null,
+      "elwes": null,
       "status": "proved",
-      "gaps": [],
-      "notes": "Second conjunct of Prop. XIX — every attribute of God is eternal. `prop_19_attributesEternal`: the attribute-as-essence reading is fully committed — A10 (P10: attribute per se conceived) + A8 lift the attribute to a full `Substance` (Def. III), A13 (P7) gives `involvesExistence`, A32 (D8) gives `Eternal`. This is exactly the *demonstratio*'s Def. IV → P10 → P7 → D8 chain; stronger than the text (holds of every attribute of every substance), noted in the docstring."
+      "gaps": [
+        "GAP-50"
+      ],
+      "notes": "`prop_19_attr_is_god (hexists : ∃ g, IsGod g) (a : Thing) (ha : Attribute a (god hexists)) (hin : inItself a) : a = god hexists` — the kernel-checked corollary that makes 1p19's hollowness a theorem instead of a footnote. One line: `prop_14_onlyGodIsSubstance` applied to `Substance a`, which Def. III builds from `hin` and A10's per-se half (`ax_attribute_perSe`). Consequence, stated plainly: the premise 1p19b threads IS the identity `a = god`, so the second conjunct of 1p19 — `∀ a, Attribute a (god hexists) → Eternal a` — is `Eternal (god hexists)` read over the attributes, i.e. it restates the first conjunct and adds nothing to it (rows 1p19 / 1p19b are PARTIAL for this reason). D23 removed the inference `perSeConceived → inItself`; it did not, and could not, remove the consequence that an attribute which IS in itself is the substance it qualifies. Positive content: this also shows the premise is not idle — it is exactly the hypothesis under which 1p19's attribute half has any content at all (GAP-50).",
+      "pars": 1
     },
     {
       "id": "1p19n",
@@ -1425,7 +1442,7 @@
         "GAP-16",
         "GAP-34"
       ],
-      "notes": "`prop_30_nothingButGod` (`Propositions6.lean`) — the demonstratio's nature-side classification, stated as the strongest licensed form: `∀ x, x = god hexists ∨ Mode x` (P4 + P14; hypothesis-free given `hexists`). The demonstratio routes A6 — 'idea vera debet convenire cum suo ideato … id quod in intellectu objective continetur, debet necessario in natura dari' — and then 1p14c1 + P15; the A6 comprehension-reality bridge is now stated at Pars II (row 1a6 partial; A45 `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, vocabulary `objContinetur`) but this Pars I theorem does not consume it — P30's own comprehension antecedent remains dead under P15, hence absorbed per the P27 precedent, with disclosure. NOT carried: the comprehension half (GAP-34) and the intellect-as-mode classification with its finitus/infinitus distinction (GAP-16). Flattening caveat: 'Dei attributa' as a class separate from the substance case is not distinguishable at this layer — attributes satisfy `Substance` via the A10 + A8 lift (the P19 route) and route to the named god under P14; the trichotomy collapses to `god ∨ Mode` (GAP-2's substance-only reading)."
+      "notes": "`prop_30_nothingButGod` (`Propositions6.lean`) — the demonstratio's nature-side classification, stated as the strongest licensed form: `∀ x, x = god hexists ∨ Mode x` (P4 + P14; hypothesis-free given `hexists`). The demonstratio routes A6 — 'idea vera debet convenire cum suo ideato … id quod in intellectu objective continetur, debet necessario in natura dari' — and then 1p14c1 + P15; the A6 comprehension-reality bridge is now stated at Pars II (row 1a6 partial; A45 `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`, vocabulary `objContinetur`) but this Pars I theorem does not consume it — P30's own comprehension antecedent remains dead under P15, hence absorbed per the P27 precedent, with disclosure. NOT carried: the comprehension half (GAP-34) and the intellect-as-mode classification with its finitus/infinitus distinction (GAP-16). Flattening caveat: 'Dei attributa' as a class separate from the substance case is not distinguishable at this layer — attributes reach `Substance` only under the threaded premise `inItself a` — D23 removed the A10 + A8 lift, so an attribute that is in itself is God by `attribute_collapse_if_in_itself` / `prop_14_onlyGodIsSubstance` (the P19 route, rows 1p19b/1p19c; GAP-49, GAP-50); the trichotomy collapses to `god ∨ Mode` (GAP-2's substance-only reading)."
     },
     {
       "id": "1p31",
@@ -1443,7 +1460,7 @@
       "gaps": [
         "GAP-16"
       ],
-      "notes": "`prop_31_modeNaturata` (`Propositions6.lean`) — the classification for modes generally (the demonstratio's own extension 'ut etiam reliqui modi cogitandi'; the P29 scholium makes natura naturata extensional over all God's attributes' modes): `∀ x, Mode x → NaturaNaturata hexists x ∧ ¬ NaturaNaturans x` — hypothesis-free given the register's Section I commitments (A1ₑ, A8, A10) + P1 + P15. The `NaturaNaturata` half is `Mode x` + P15's monism (exactly the scholium's 'res quæ in Deo sunt'); the `¬ NaturaNaturans` half is load-bearing and proved: the substance disjunct dies by P1 (A1ₑ), the attribute disjunct by A10's per-se route (A10 → per-se-conceived → A8 in-itself → A1ₑ against the mode's in-another half). NOT carried: the demonstratio's premise that intellect is 'certum tantum modus cogitandi' — a determinate mode of *thought*, differing from the other modes and conceived through absolute thought — the thought-mode classification GAP-16 defers (Pars II idea/ideatum machinery). Intellect/will wrappers: rows 1p31b / 1p31c; scholium: row 1p31s."
+      "notes": "`prop_31_modeNaturata` (`Propositions6.lean`) — the classification for modes generally (the demonstratio's own extension 'ut etiam reliqui modi cogitandi'; the P29 scholium makes natura naturata extensional over all God's attributes' modes). Statement as it now stands: `prop_31_modeNaturata (hexists : ∃ g, IsGod g) (x : Thing) (hmode : Mode x) (hnoattr : ¬ ∃ s : Thing, Attribute x s) : NaturaNaturata hexists x ∧ ¬ NaturaNaturans x`. **NOT hypothesis-free since D23** (the earlier note's 'hypothesis-free given A1ₑ, A8, A10 + P1 + P15' is WITHDRAWN): the `NaturaNaturata` half is `Mode x` + P15's monism (exactly the scholium's 'res quæ in Deo sunt'), but the `¬ NaturaNaturans` half now requires `hnoattr`. The substance disjunct still dies by P1 (A1ₑ); the attribute disjunct used to die by the A10 → A8 route (per-se-conceived → in-itself → contradicted by the mode's in-another half), and D23 closed that route for attributes while the register carries no `Mode`/`Attribute` disjointness axiom. PARTIAL for that threaded premise; the proposition is not refuted, it is conditional on the attribute disjunct being absent. NOT carried: the demonstratio's premise that intellect is 'certum tantum modus cogitandi' — a determinate mode of *thought*, differing from the other modes and conceived through absolute thought — the thought-mode classification GAP-16 defers (Pars II idea/ideatum machinery). Intellect/will wrappers: rows 1p31b / 1p31c; scholium: row 1p31s."
     },
     {
       "id": "1p31b",
@@ -1461,7 +1478,7 @@
       "gaps": [
         "GAP-16"
       ],
-      "notes": "Audit half (the 1p19a pattern): the proposition proper over the `Intellect` thin alias — `prop_31_intellectNaturata` (`Propositions6.lean`): `Intellect hexists x → ¬ NaturaNaturans x`. The 'is natura naturata' half is *definitional* (`Intellect` unfolds to `NaturaNaturata`; the alias is GAP-16's); the load-bearing content is the *non-naturans* half, proved as in row 1p31 (P1 + A10 + A8 + A1ₑ). Flattening: the alias does not distinguish intellect from any other mode of God, nor finitus from infinitus — GAP-16."
+      "notes": "Audit half (the 1p19a pattern): the proposition proper over the `Intellect` thin alias — `prop_31_intellectNaturata` (`Propositions6.lean`): `prop_31_intellectNaturata (hexists) (x) (h : Intellect hexists x) (hnoattr : ¬ ∃ s, Attribute x s) : ¬ NaturaNaturans x`. The 'is natura naturata' half is *definitional* (`Intellect` unfolds to `NaturaNaturata`; the alias is GAP-16's); the load-bearing content is the *non-naturans* half, proved as in row 1p31 — i.e. P1 (A1ₑ) for the substance disjunct and the threaded `hnoattr` for the attribute disjunct (the A10 → A8 route used before D23 is closed for attributes). Not hypothesis-free; PARTIAL for that premise as in row 1p31. Flattening: the alias does not distinguish intellect from any other mode of God, nor finitus from infinitus — GAP-16."
     },
     {
       "id": "1p31c",
@@ -1479,7 +1496,7 @@
       "gaps": [
         "GAP-16"
       ],
-      "notes": "Audit half (the 1p19a pattern): the co-listed half over the `Will` thin alias — `prop_31_willNaturata` (`Propositions6.lean`): `Will hexists x → ¬ NaturaNaturans x`, same shape as row 1p31b. Cupiditas / amor need no separate rows — the same alias family co-listed in the statement ('ut et voluntas, cupiditas, amor etc.'). GAP-16 as in row 1p31b."
+      "notes": "Audit half (the 1p19a pattern): the co-listed half over the `Will` thin alias — `prop_31_willNaturata` (`Propositions6.lean`): `prop_31_willNaturata (hexists) (x) (h : Will hexists x) (hnoattr : ¬ ∃ s, Attribute x s) : ¬ NaturaNaturans x`, same shape as row 1p31b and the same threaded premises (P1 + A1ₑ for the substance disjunct, `hnoattr` for the attribute disjunct — the pre-D23 A10 → A8 route is closed). Not hypothesis-free; PARTIAL as in row 1p31. Cupiditas / amor need no separate rows — the same alias family co-listed in the statement ('ut et voluntas, cupiditas, amor etc.'). GAP-16 as in row 1p31b."
     },
     {
       "id": "1p31s",
@@ -3051,7 +3068,7 @@
         "GAP-38",
         "GAP-49"
       ],
-      "notes": "`prop_21_thoughtAttribute` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): `ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — the thought attribute paired with God via Pars I Def. IV. §5 hypothesis `hexpr` prices the demonstratio's leap ('Competit ergo Deo (per definitionem 5 partis I) attributum cujus conceptum singulares omnes cogitationes involvunt'): the intellect-perception half; the `Substance (god hexists)` half is derived from `IsGod.1`, so the theorem is not a restatement. The P25c expressibility route is GAP-16's hasAttribute territory. NOT carried: the D6-I half ('quod Dei æternam et infinitam essentiam exprimit' — the expressesEternalEssence tie). Scholium quoted-not-formalised (row 2p1n). **GAP-49 after D23 (kernel-true; disclosed here)**: attribute plurality is **PERMITTED but UNREALIZED**. Before D23, `attribute_eq_substance` forced every attribute of a substance to BE that substance, so a world with an `IsGod` witness carried at most one attribute per substance and the existential witnesses of 2p1 and 2p2 were forced to coincide — \"thought and extension are two attributes of God\" was **unstatable**. D23 restricted A8 (`perSeConceived → inItself` no longer applies to attributes, on 1p10s), so that inference is gone: nothing now identifies the thought attribute with the extension attribute, and two distinct attributes of God are no longer excluded. What is still missing is a MODEL that realizes two distinct attributes of one God — no committed instance does — so this proposition still does not *say* \"thought and extension are two attributes\"; it says each exists. The single-thing-satisfying-both reading stays available as well (both `Cogitatio` and `Extensio` are unconstrained vocabulary fields, `Ethica/Pars2/Ontology.lean:60-72`; `Ethica/Pars2/Models/ParallelismBench.lean:166-167` sets both `:= True`, and `true` witnesses both conclusions there), so the two propositions remain jointly satisfiable either way. Whether a two-attribute world should also be exhibited is GAP-49's remaining question; 1p11's counting clause stays GAP-8a's.",
+      "notes": "`prop_21_thoughtAttribute` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): `ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — the thought attribute paired with God via Pars I Def. IV. §5 hypothesis `hexpr` prices the demonstratio's leap ('Competit ergo Deo (per definitionem 5 partis I) attributum cujus conceptum singulares omnes cogitationes involvunt'): the intellect-perception half; the `Substance (god hexists)` half is derived from `IsGod.1`, so the theorem is not a restatement. The P25c expressibility route is GAP-16's hasAttribute territory. NOT carried: the D6-I half ('quod Dei æternam et infinitam essentiam exprimit' — the expressesEternalEssence tie). Scholium quoted-not-formalised (row 2p1n). **GAP-49 after D23 (kernel-true; disclosed here)**: attribute plurality is **PERMITTED but UNREALIZED**. Before D23, `attribute_eq_substance` forced every attribute of a substance to BE that substance, so a world with an `IsGod` witness carried at most one attribute per substance and the existential witnesses of 2p1 and 2p2 were forced to coincide — \"thought and extension are two attributes of God\" was **unstatable**. D23 restricted A8 (`perSeConceived → inItself` no longer applies to attributes, on 1p10s), so that inference is gone: nothing now identifies the thought attribute with the extension attribute, and two distinct attributes of God are no longer excluded. What is still missing is a MODEL in the `Pars1Axioms` register that realizes two distinct attributes of one God — no committed `Pars1Axioms` instance does — so this proposition still does not *say* \"thought and extension are two attributes\"; it says each exists. The qualifier is load-bearing: `A15CounterModel` (`Ethica/Pars1/Models/Counterexamples.lean`) DOES carry two distinct attributes of one thing — `g₂` has both `g₂` and `attr_g₂` as attributes there, and `g₂_IsGod` holds — but it satisfies only `StatedAxioms`, where A15 fails, so it is not a `Pars1Axioms` model and cannot be cited as one. A two-attribute world in the full register therefore does not yet exist; a two-attribute world EXISTS under the weaker register. The single-thing-satisfying-both reading stays available as well (both `Cogitatio` and `Extensio` are unconstrained vocabulary fields, `Ethica/Pars2/Ontology.lean:60-72`; `Ethica/Pars2/Models/ParallelismBench.lean:166-167` sets both `:= True`, and `true` witnesses both conclusions there), so the two propositions remain jointly satisfiable either way. Whether a two-attribute world should ALSO be built in the `Pars1Axioms` register (the weaker-register one already exists, above) is GAP-49's remaining question; 1p11's counting clause stays GAP-8a's.",
       "pars": 2
     },
     {
@@ -3071,7 +3088,7 @@
         "GAP-38",
         "GAP-49"
       ],
-      "notes": "`prop_22_extensionAttribute` (`Propositions.lean`, on the D10 hub): `ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)`. Demonstratio: 'Hujus eodem modo procedit ac demonstratio præcedentis propositionis' — the 2p1 route read over extension; the §5 hypothesis `hext` prices the same intellect-perception half as `hexpr` (GAP-38; GAP-16 territory), the Substance half derived from `IsGod.1`. **GAP-49 after D23 (kernel-true; disclosed here)**: the two existential witnesses are no longer forced to coincide — `hext`'s witness may differ from `hexpr`'s. Before D23, `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean`, corollary of `attribute_eq_substance`) made every attribute of a world's God the same object; D23 restricted A8 to non-attributes (1p10s), so the inference that produced that corollary is gone and two distinct attributes of God are no longer excluded. Status: plurality is **PERMITTED but UNREALIZED** — no committed model carries two distinct attributes of one God, so `ResExtensa hexists` still cannot be *shown* to be witnessed by a distinct attribute. The single-thing reading of both `Extensio` and `Cogitatio` is what the committed bench world exhibits (`Ethica/Pars2/Models/ParallelismBench.lean:166-167`) — see row 2p1's note and GAP-49 for the full statement.",
+      "notes": "`prop_22_extensionAttribute` (`Propositions.lean`, on the D10 hub): `ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)`. Demonstratio: 'Hujus eodem modo procedit ac demonstratio præcedentis propositionis' — the 2p1 route read over extension; the §5 hypothesis `hext` prices the same intellect-perception half as `hexpr` (GAP-38; GAP-16 territory), the Substance half derived from `IsGod.1`. **GAP-49 after D23 (kernel-true; disclosed here)**: the two existential witnesses are no longer forced to coincide — `hext`'s witness may differ from `hexpr`'s. Before D23, `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean`, corollary of `attribute_eq_substance`) made every attribute of a world's God the same object; D23 restricted A8 to non-attributes (1p10s), so the inference that produced that corollary is gone and two distinct attributes of God are no longer excluded. Status: plurality is **PERMITTED but UNREALIZED** in the `Pars1Axioms` register — no committed `Pars1Axioms` model carries two distinct attributes of one God, so `ResExtensa hexists` still cannot be *shown* to be witnessed by a distinct attribute there. The qualifier matters: `A15CounterModel` (`Ethica/Pars1/Models/Counterexamples.lean`) does carry two distinct attributes of one thing (`g₂` has `g₂` and `attr_g₂`, and `g₂_IsGod` holds), but only under `StatedAxioms`, where A15 fails — it is not a `Pars1Axioms` model. The single-thing reading of both `Extensio` and `Cogitatio` is what the committed bench world exhibits (`Ethica/Pars2/Models/ParallelismBench.lean:166-167`) — see row 2p1's note and GAP-49 for the full statement.",
       "pars": 2
     },
     {
@@ -6441,7 +6458,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked: on the two-element `Bool` world of `Ethica/Pars1/Models/AttributeCycle.lean`, `Attribute a s ↔ a ≠ s` — the attribute reading is non-identity. Lets the counter-model's axiom discharge be read off by `rw` instead of unfolding the instance at each field.",
+      "notes": "Kernel-checked: on the two-element `Bool` world of `Ethica/Pars1/Models/AttributeCycle.lean`, `Attribute a s ↔ s = false ∧ a = true` — the substance is `false`, its attribute is the other thing, so the attribute reading is non-identity. Lets the counter-model's axiom discharge be read off by `rw` instead of unfolding the instance at each field. Restated at the D23 follow-up, when the world's `inItself` became `x = false` (was: constantly `True`) so that the world could exercise the restricted A8: the reading `Attribute a s ↔ a ≠ s` of the old instance is now `s = false ∧ a = true`.",
       "pars": 1
     },
     {
@@ -6452,7 +6469,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked: every committed `Pars1Axioms` field holds on the two-element `Bool` world whose attribute reading is non-identity (`Pars1Axioms Bool` inhabited; `propext` its only axiom). **Role re-labelled at D23**: the world is no longer a refutation of anything — D23's restricted A8 blocks the `perSeConceived → inItself` step at the axiom — it now WITNESSES that the restricted axiom set admits a non-identity attribute reading, i.e. that attribute plurality is not excluded by the register. A15 is vacuous there because `IsGod` opens with `absolutelyInfinite := fun _ => False` — the world has no God, which is exactly the gap 1p11's `hexists` closes. ⚠ Not a Spinoza world (Spinoza holds God to exist necessarily): what it shows is what the axiom set PERMITS, not what God has.",
+      "notes": "Kernel-checked: every committed `Pars1Axioms` field holds on the two-element `Bool` world whose attribute reading is non-identity (`Pars1Axioms Bool` inhabited; `propext` its only axiom). **Role re-labelled at D23**: the world is no longer a refutation of anything — D23's restricted A8 blocks the `perSeConceived → inItself` step at the axiom — it now WITNESSES that the restricted axiom set admits a non-identity attribute reading, i.e. that attribute plurality is not excluded by the register. **Extended at the D23 follow-up** so that the restriction is actually exercised: `inItself x := x = false` while `perSeConceived _ := True`, `inAnother x := x = true`. On that world the restricted A8 field holds (non-vacuously at `false` — row `cm1-attrRestriction-nonvacuous`), the old unconditional A8 is FALSE (row `cm1-attrRestriction-oldA8Fails`), and an attribute exists that is per-se conceived, not in itself and not a substance (row `cm1-attrRestriction-exercised`). A15 is vacuous there because `IsGod` opens with `absolutelyInfinite := fun _ => False` — the world has no God, which is exactly the gap 1p11's `hexists` closes. ⚠ Not a Spinoza world (Spinoza holds God to exist necessarily), the perception reading is not Def. IV-admissible (`a ≠ s`), and the world carries at most ONE attribute per substance: what it shows is what the axiom set PERMITS, not what God has.",
       "pars": 1
     },
     {
@@ -6463,7 +6480,46 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked `∃ a s : Bool, Attribute a s ∧ a ≠ s` on the model world: the attribute reading is non-identity there, so `∀ a s, Attribute a s → a = s` is NOT a consequence of `Pars1Axioms`. **Re-read at D23**: this is no longer evidence of a gap in the axioms — the restricted A8 removes the inference by design — but the positive witness that a non-identity (plural) attribute reading is model-consistent with the committed register. It also keeps the conditional `attribute_collapse_if_in_itself`'s `hin` premise non-dispensable: here `Attribute true false` holds while `true ≠ false`.",
+      "notes": "Kernel-checked `∃ a s : Bool, Attribute a s ∧ a ≠ s` on the model world (`true` is an attribute of `false` and they are distinct): the attribute reading is non-identity there, so `∀ a s, Attribute a s → a = s` is NOT a consequence of `Pars1Axioms`. **Re-read at D23**: this is no longer evidence of a gap in the axioms — the restricted A8 removes the inference by design — but the positive witness that a non-identity (plural) attribute reading is model-consistent with the committed register. It also keeps the conditional `attribute_collapse_if_in_itself`'s `hin` premise non-dispensable: here `Attribute true false` holds while `true ≠ false`. Re-verified at the D23 follow-up under the world's new `inItself` (`x = false`), which changes nothing here: the `inItself` half of `Substance` is not what this witness turns on.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrRestriction-exercised",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.restrictionExercised",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-49"
+      ],
+      "notes": "**The model that exercises D23's restriction AS a restriction** (closing the review's finding that no committed world distinguished the two A8 texts). `∃ a : Bool, perSeConceived a ∧ ¬ inItself a ∧ ¬ Substance a` in `Ethica/Pars1/Models/AttributeCycle.lean`, whose instance now reads `inItself x := x = false` with `perSeConceived _ := True`: `true` is per-se conceived and NOT in itself, so Def. III's conjunction fails and `true` is NOT a substance. That is precisely the configuration the pre-D23 A8 made impossible and the restricted A8 permits. What it proves: the restricted field is satisfiable by a world with a genuine `perSeConceived ∧ ¬ inItself` attribute — on the SAME world `attributeCycle_pars1Axioms` proves the restricted A8, and `oldA8_fails` proves the old unconditional A8 false. What it does NOT prove: that God has two attributes (this world has no God), or that a two-attribute `Pars1Axioms` world exists (GAP-49).",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrRestriction-oldA8Fails",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.oldA8_fails",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-49"
+      ],
+      "notes": "`¬ ∀ x : Bool, perSeConceived x → inItself x` on the `AttributeCycle` world — the pre-D23 unconditional A8 is FALSE there while the restricted A8 field holds (`attributeCycle_pars1Axioms`, row `cm1-attrCollapse-cycle`). This is what makes D23 a substantive change rather than a re-spelling: before this row, every one of the seven `Pars1Axioms` instances read `inItself ≡ perSeConceived`, so `Iff.rfl` discharged old and new A8 alike and no model could tell them apart.",
+      "pars": 1
+    },
+    {
+      "id": "cm1-attrRestriction-nonvacuous",
+      "kind": "model",
+      "lean": "Ethica.Pars1.Models.AttributeCycle.restrictionHypothesisInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [
+        "GAP-49"
+      ],
+      "notes": "`∃ x : Bool, ¬ ∃ s : Bool, Attribute x s` on the `AttributeCycle` world: A8's hypothesis is inhabited (at `false`), so the restricted biconditional is not discharged at every point by an empty hypothesis — at `false` it carries the real content `inItself false ↔ perSeConceived false`. Disclosed: at `true` the field IS vacuous (the hypothesis fails there, since `true` is an attribute of `false`), so the axiom is exercised non-vacuously at one point of this two-element world and vacuously at the other.",
       "pars": 1
     }
   ],

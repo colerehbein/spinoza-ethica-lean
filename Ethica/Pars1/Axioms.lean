@@ -353,7 +353,20 @@ class StatedAxioms (Thing : Type u) [EthicaWorld Thing] : Prop where
       **for non-attributes** (D23; restricted on 1p10's Scholium —
       *"non possumus tamen inde concludere ipsa duo entia sive duas
       diversas substantias constituere"*). Signature identical to the
-      `Pars1Axioms` field of the same name. -/
+      `Pars1Axioms` field of the same name, and the same restriction, for
+      the same reason: `StatedAxioms` is the register against which the
+      Section III axioms are shown non-derivable, so it must not smuggle in
+      the inference D23 removed — with an unconditional A8 a
+      `StatedAxioms` world could "derive" substancehood for attributes as
+      the retired `attribute_eq_substance` did.
+
+      The rejected alternative — adding `Attribute x s → ¬ inItself x` — is
+      refused here too, for the reason given at the `Pars1Axioms` field: it
+      picks the other side of a contested reading (1p4/1p19 identify God
+      with his attributes via *sive*, so if God is in himself his attributes
+      are too), and SEP, "Spinoza's Theory of Attributes" (Shein 2009
+      §1.3–1.4, §1.8) records "astonishingly little agreement among
+      scholars". D23 is the record; GAP-49 the residual. -/
   ax_inItself_iff_perSeConceived :
     ∀ x : Thing, (¬ ∃ s : Thing, Attribute x s) → (inItself x ↔ perSeConceived x)
   /-- A9 (Section I): in-another and conceived-through-another are
