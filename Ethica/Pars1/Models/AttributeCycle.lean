@@ -14,9 +14,15 @@
   gap 1p11 closes: the collapse is conditionally derivable, not
   unconditionally derivable.
 
-  ⚠ This is NOT a Spinoza world — it has no God, and Spinoza holds God to
-  exist necessarily. Its only claim is the *non-derivability* of the collapse
-  from the committed axiom set. Registry row `cm-attrCycleWorld`.
+  ⚠ Two degeneracies, both disclosed. **First**: this is NOT a Spinoza
+  world — it has no God (`absolutelyInfinite` is `False`), and Spinoza holds
+  God to exist necessarily. **Second**: `intellectPerceivesAsEssence :=
+  fun s a => a ≠ s` reads "anything distinct from `s` constitutes `s`'s
+  essence", which is not a Def. IV-admissible reading (see the field's own
+  comment). Neither undercuts this file's claim, which is the
+  *non-derivability* of the collapse from the committed axiom set: that
+  needs only the class as literally written. Registry row
+  `cm-attrCycleWorld`.
 -/
 import Ethica.Pars1.Definitions
 import Ethica.Pars1.Axioms
@@ -39,6 +45,23 @@ instance attributeCycleWorld : EthicaWorld Bool where
   inAnother := fun _ => False
   conceivedThroughAnother := fun _ => False
   limitedBy := fun _ _ => True
+  -- ⚠ SECOND degeneracy (GAP-49's note on this file; the "no God" caveat
+  -- above is the first, and it has been disclosed since the file was
+  -- written — this one had not been). Read literally, `intellectPerceivesAsEssence
+  -- s a := a ≠ s` says: what the intellect perceives as CONSTITUTING s's
+  -- essence is exactly what is DISTINCT from s. That is not a
+  -- Def. IV-admissible reading — Def. IV has the intellect perceive the
+  -- attribute as constituting the substance's essence, an identity claim
+  -- about essence-constitution, not a non-identity relation between two
+  -- things. Nothing here defends it as exegesis, and nothing should.
+  -- It is nonetheless a VALID witness for what this file claims, because
+  -- the claim is NON-DERIVABILITY: refuting `∀ a s, Attribute a s → a = s`
+  -- as a consequence of `Pars1Axioms` needs only ONE instance of the
+  -- class AS LITERALLY WRITTEN, and the class places no constraint on
+  -- this field — so a reading the register would refuse as exegesis still
+  -- refutes a claim that purports to follow from the axioms alone. What
+  -- this world cannot do is carry weight as a Spinoza model (the first
+  -- caveat), or as evidence about what attributes "really are" (this one).
   intellectPerceivesAsEssence := fun s a => a ≠ s
   absolutelyInfinite := fun _ => False
   expressesEternalEssence := fun _ => True

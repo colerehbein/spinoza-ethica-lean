@@ -83,15 +83,13 @@ theorem no_finitumInSuoGenere : ¬ ∃ x : Thing, finitumInSuoGenere x := by
 theorem attribute_eq_substance
     (hexists : ∃ g : Thing, IsGod g) (a s : Thing) (h : Attribute a s) : a = s := by
   obtain ⟨g, hg⟩ := hexists
-  obtain ⟨hs, hpe⟩ := h
-  have ha : Attribute a s := ⟨hs, hpe⟩
   -- `a` is itself a substance: A10 gives per-se conception, A8 in-itself.
-  have hps : perSeConceived a := Pars1Axioms.ax_attribute_perSe a s ha
+  have hps : perSeConceived a := Pars1Axioms.ax_attribute_perSe a s h
   have hips : inItself a := (Pars1Axioms.ax_inItself_iff_perSeConceived a).mpr hps
   have hsub : Substance a := ⟨hips, hps⟩
   -- A15 pushes every attribute of a substance onto God.
-  have aog : Attribute a g := Pars1Axioms.ax_IsGod_has_attribute_of g s a hg hs ha
-  have sg : s = g := Pars1Axioms.ax_substanceIdByAttribute s g a ha aog
+  have aog : Attribute a g := Pars1Axioms.ax_IsGod_has_attribute_of g s a hg h.1 h
+  have sg : s = g := Pars1Axioms.ax_substanceIdByAttribute s g a h aog
   obtain ⟨b, hba⟩ := Pars1Axioms.ax_substance_has_attribute a hsub
   have bog : Attribute b g := Pars1Axioms.ax_IsGod_has_attribute_of g a b hg hsub hba
   have ag : a = g := Pars1Axioms.ax_substanceIdByAttribute a g b hba bog

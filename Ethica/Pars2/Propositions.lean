@@ -121,6 +121,24 @@ omit [CausalAxioms Thing] in
     intellect-perception half; the `Substance (god hexists)` half is
     derived from `IsGod.1` (`god_isGod`); the pairing is packaging.
 
+    **GAP-49 consequence (kernel-true; disclosed)**: this existential's
+    witness is not free. In any world carrying an `IsGod` witness,
+    `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean:105`) —
+    the corollary of `attribute_eq_substance`
+    (`Ethica/Pars1/AttributeCollapse.lean:83`) — makes every attribute of
+    a substance that substance; hence the witness here and the witness of
+    `prop_22_extensionAttribute` must be THE SAME OBJECT, and "thought
+    and extension are two attributes of God" is **unstatable** at this
+    layer: attribute PLURALITY is not representable. The escape is open
+    and inhabited — nothing forbids ONE thing satisfying both `Cogitatio`
+    and `Extensio` (both are unconstrained vocabulary fields,
+    `Ethica/Pars2/Ontology.lean:60-72`), and
+    `Models/ParallelismBench.lean:166-167` is a committed world in which
+    `true` does, witnessing 2p1's and 2p2's conclusions as one attribute
+    rather than two. Nothing about this disclosure changes an axiom or a
+    statement: a limit of the encoding, not of this proof. Decision
+    surface: GAP-49 / D22.
+
     §5 hypothesis `hexpr` (GAP-38): the demonstratio's leap — from
     "singular thoughts are modes expressing God's nature in a certain
     and determinate way" (the P25c route) to "there belongs to God, per
@@ -185,6 +203,21 @@ omit [CausalAxioms Thing] in
     read over extension; the mechanisation mirrors prop_21 exactly
     (the 2p1 anchor `Cogitatio`'s sibling `Extensio` was introduced
     with this anchor in `Pars2World`).
+
+    **GAP-49 consequence (kernel-true; disclosed)**: `hext`'s witness is
+    forced equal to `hexpr`'s. `no_two_attributes`
+    (`Ethica/Pars1/AttributeCollapse.lean:105`, the corollary of
+    `attribute_eq_substance`, same file :83) makes the extension
+    attribute and the thought attribute of God ONE object in any world
+    carrying a God, so the two `∃ a, …` conclusions of 2p1 and 2p2 are
+    witnessed by the same thing: attribute PLURALITY is unrepresentable
+    at this layer, and "extension and thought are distinct attributes"
+    cannot be said here. The escape is permitted and inhabited — no axiom
+    forbids one thing satisfying both `Extensio` and `Cogitatio`, and
+    `Models/ParallelismBench.lean:166-167` exhibits it — which is the
+    honest shape at this layer of "God is extended and thinking": one
+    attribute under two predicates, not two attributes. Row 2p1 carries
+    the full note; GAP-49 / D22 the decision surface.
 
     §5 hypothesis `hext` (GAP-38): same pricing as `hexpr` — the
     intellect-perception half for the extension attribute; the
@@ -579,6 +612,24 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     own route — and is left to row 2p9; 2p7's demonstratio itself
     speaks of *dependence of cognition* (A4), which is
     `intelligibleThrough`.
+
+    **GAP-49 relation — stated, and it is none (verified, not assumed)**:
+    the attribute collapse does not touch this theorem. The statement
+    below quantifies over `Idea`, `ideaOf`, `Cause`, `intelligibleThrough`
+    and `InGod` and mentions no attribute; the proof consumes
+    `prop_23_ideasOfFollowers` and the two GAP-39 bridges — the
+    demonstratio's own route, *"Patet ex axiomate 4 partis I"*, i.e. A4 —
+    and never `attribute_eq_substance`
+    (`Ethica/Pars1/AttributeCollapse.lean:83`) nor `no_two_attributes`
+    (`Ethica/Pars1/AttributeCollapse.lean:105`). Recorded here because it
+    is now a live question elsewhere: those two theorems force the
+    existential witnesses of 2p1 (`prop_21_thoughtAttribute`) and 2p2
+    (`prop_22_extensionAttribute`) to be THE SAME OBJECT in any world
+    carrying a God, so attribute PLURALITY is unrepresentable at this
+    layer — while 2p7, which says nothing about how many attributes God
+    has, is independent of that collapse. One thing satisfying both
+    `Cogitatio` and `Extensio` is forbidden by nothing and is what
+    `Models/ParallelismBench.lean:166-167` exhibits.
 
     NOT carried (disclosed): the scholium's identity claim — the mode
     of extension and the idea of that mode are ONE AND THE SAME THING

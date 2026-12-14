@@ -30,7 +30,8 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-2"
+        "GAP-2",
+        "GAP-49"
       ],
       "notes": "`finitumInSuoGenere` defined with `x ≠ y` clause (Spinoza's \"ab **alia**\"); under the GAP-2 closure, only meaningful for substances. The `limitedBy` primitive itself is currently **inert** — declared but no axiom constrains it and no theorem consumes it; load-bearing use awaits Pars II body-mode discussion. Mode-restricted reading awaits modal layer's `hasAttribute`. GAP-49 adds the kernel fact: `no_finitumInSuoGenere` (row cm1-attrCollapse-noFinitum) proves `¬ ∃ x, finitumInSuoGenere x` for EVERY `Pars1Axioms` world, so Def. II has no instances at this layer."
     },
@@ -109,7 +110,8 @@
       "status": "partial",
       "gaps": [
         "GAP-8a",
-        "GAP-8b"
+        "GAP-8b",
+        "GAP-49"
       ],
       "notes": "`IsGod` requires ≥1 attribute (third conjunct, **now redundant under A14** but retained for textual fidelity to Spinoza); (a) full *infinitis attributis* cardinality — GAP-8a; (b) universality over substance attributes — GAP-8b ✅ (closed by A15 promotion). GAP-49: since attributes collapse to the substance they qualify (`attribute_eq_substance`), a world with an `IsGod` witness cannot carry two distinct attributes, so the *infinitis* clause is unreachable at this layer for a structural reason as well as a counting one."
     },
@@ -582,7 +584,8 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-8a"
+        "GAP-8a",
+        "GAP-49"
       ],
       "notes": "`prop_8_substanceIsNotFinite` — proves the contrapositive content (no substance is finite-after-its-kind) via A12 + Def. II. The \"absolutely infinite\" reading (Def. VI) requires GAP-8a (cardinality). **Vacuity (GAP-49)**: its hypothesis is uninhabited — `no_finitumInSuoGenere` (`Ethica/Pars1/AttributeCollapse.lean`, row cm1-attrCollapse-noFinitum) — so the theorem holds and its antecedent names nothing in any `Pars1Axioms` world; the open question recorded there is whether Def. II's `terminari potest` should be an existential at all."
     },
@@ -3044,9 +3047,10 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-38"
+        "GAP-38",
+        "GAP-49"
       ],
-      "notes": "`prop_21_thoughtAttribute` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): `ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — the thought attribute paired with God via Pars I Def. IV. §5 hypothesis `hexpr` prices the demonstratio's leap ('Competit ergo Deo (per definitionem 5 partis I) attributum cujus conceptum singulares omnes cogitationes involvunt'): the intellect-perception half; the `Substance (god hexists)` half is derived from `IsGod.1`, so the theorem is not a restatement. The P25c expressibility route is GAP-16's hasAttribute territory. NOT carried: the D6-I half ('quod Dei æternam et infinitam essentiam exprimit' — the expressesEternalEssence tie). Scholium quoted-not-formalised (row 2p1n).",
+      "notes": "`prop_21_thoughtAttribute` (`Ethica/Pars2/Propositions.lean`, on the D10 hub): `ResCogitans hexists := ∃ a, Cogitatio a ∧ Attribute a (god hexists)` — the thought attribute paired with God via Pars I Def. IV. §5 hypothesis `hexpr` prices the demonstratio's leap ('Competit ergo Deo (per definitionem 5 partis I) attributum cujus conceptum singulares omnes cogitationes involvunt'): the intellect-perception half; the `Substance (god hexists)` half is derived from `IsGod.1`, so the theorem is not a restatement. The P25c expressibility route is GAP-16's hasAttribute territory. NOT carried: the D6-I half ('quod Dei æternam et infinitam essentiam exprimit' — the expressesEternalEssence tie). Scholium quoted-not-formalised (row 2p1n). **GAP-49 consequence (kernel-true; disclosed here)**: the existential's witness is not a free choice. `prop_21_thoughtAttribute` and `prop_22_extensionAttribute` each conclude `∃ a, …` over `god hexists`, and in any world carrying an `IsGod` witness those two witnesses are forced to be **the same object** by `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean:105`), the corollary of `attribute_eq_substance` (`Ethica/Pars1/AttributeCollapse.lean:83`): every attribute of a substance IS that substance. So \"thought and extension are two attributes of God\" is **unstatable** at this layer — attribute PLURALITY is not representable. The escape is open and inhabited: nothing forbids ONE thing satisfying both `Cogitatio` and `Extensio` (both are unconstrained vocabulary fields, `Ethica/Pars2/Ontology.lean:60-72`; `Ethica/Pars2/Models/ParallelismBench.lean:166-167` sets both `:= True`, and `true` witnesses both conclusions there), so the two propositions stay jointly satisfiable — by a single attribute, not by two. This is a limit of the encoding (GAP-49; options at D22), not of this proof.",
       "pars": 2
     },
     {
@@ -3063,9 +3067,10 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-38"
+        "GAP-38",
+        "GAP-49"
       ],
-      "notes": "`prop_22_extensionAttribute` (`Propositions.lean`, on the D10 hub): `ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)`. Demonstratio: 'Hujus eodem modo procedit ac demonstratio præcedentis propositionis' — the 2p1 route read over extension; the §5 hypothesis `hext` prices the same intellect-perception half as `hexpr` (GAP-38; GAP-16 territory), the Substance half derived from `IsGod.1`.",
+      "notes": "`prop_22_extensionAttribute` (`Propositions.lean`, on the D10 hub): `ResExtensa hexists := ∃ a, Extensio a ∧ Attribute a (god hexists)`. Demonstratio: 'Hujus eodem modo procedit ac demonstratio præcedentis propositionis' — the 2p1 route read over extension; the §5 hypothesis `hext` prices the same intellect-perception half as `hexpr` (GAP-38; GAP-16 territory), the Substance half derived from `IsGod.1`. **GAP-49 consequence (kernel-true; disclosed here)**: `hext`'s witness is forced equal to `hexpr`'s. In any world with an `IsGod` witness, `no_two_attributes` (`Ethica/Pars1/AttributeCollapse.lean:105`, corollary of `attribute_eq_substance`, same file :83) makes the extension attribute and the thought attribute of God ONE object, so `ResExtensa hexists` cannot be witnessed by an attribute distinct from `ResCogitans`'s. Attribute plurality is unrepresentable at this layer; a single thing satisfying both `Extensio` and `Cogitatio` is permitted by no axiom against it and is what the committed bench world (`Ethica/Pars2/Models/ParallelismBench.lean:166-167`) exhibits — see row 2p1's note and GAP-49 for the full statement.",
       "pars": 2
     },
     {
@@ -3207,7 +3212,7 @@
       "gaps": [
         "GAP-39"
       ],
-      "notes": "prop_27_parallelism (Ethica/Pars2/Propositions.lean, on the D10 hub) — the parallelism theorem. LA verbatim at the PROPOSITIO VII marker (lower-case as printed): 'ordo et connexio idearum idem est ac ordo et connexio rerum'. The demonstratio is one line — 'Patet ex axiomate 4 partis I. Nam cujuscunque causati idea a cognitione causæ cujus est effectus, dependet.' — and cites AXIOM 4 OF PARS I, not an axiom of Pars II (verified against the source file); its mechanised counterpart is already committed (A4ₛ: Cause c e → intelligibleThrough e c). Encoding: the idea-side order-and-connection is intelligibleThrough applied between ideas (ideas are Things — modes of thinking), the thing-side is Cause; for every thing-pair c, e with Cause c e, the ideas of both EXIST in God (DERIVED — prop_23_ideasOfFollowers consumed through the hub: P15 + the A31 field; not a restatement, the 2p5/2p6 pattern) and their connection is EQUIVALENT to the thing-connection — 'idem est' as order-coincidence. §5 hypotheses (GAP-39 — the biggest pricing decision since A31; DECISIONS D11; five options (a)–(e) considered in the theorem doc and GAP-39): hideaord (forward — the demonstratio's own route: the idea of the caused thing depends on the cognition of its cause, lifted from things to ideas) and hideaordConv (converse — the scholium's 'unum eundemque ordinem sive unam eandemque causarum connexionem' strength), kept separate per the hpersist/hpersistMed precedent; a new IdeaOrdo vocabulary field and a Section III axiom were priced and rejected. NOT carried: the scholium's identity claim (modus extensionis et idea illius modi una eademque est res) — not derivable from the register, kernel-witnessed by pointwiseIdentityFails in Models/ParallelismBench.lean (the identity reading is the stronger ontological reading of the scholium — interpretive, not kernel-checked; GAP-34 territory); the idea-level idea-CAUSATION reading is 2p9's route, deliberately not this encoding. Modal disposition stated non-modal explicitly (no Pars II possibility layer — GAP-37 family; the Pars I modal layer's A21 already makes the thing-side world-invariant, so a modal reading would be the GAP-33 necessitarian collapse). Scholium quoted-not-formalised (row 2p7n).",
+      "notes": "prop_27_parallelism (Ethica/Pars2/Propositions.lean, on the D10 hub) — the parallelism theorem. LA verbatim at the PROPOSITIO VII marker (lower-case as printed): 'ordo et connexio idearum idem est ac ordo et connexio rerum'. The demonstratio is one line — 'Patet ex axiomate 4 partis I. Nam cujuscunque causati idea a cognitione causæ cujus est effectus, dependet.' — and cites AXIOM 4 OF PARS I, not an axiom of Pars II (verified against the source file); its mechanised counterpart is already committed (A4ₛ: Cause c e → intelligibleThrough e c). Encoding: the idea-side order-and-connection is intelligibleThrough applied between ideas (ideas are Things — modes of thinking), the thing-side is Cause; for every thing-pair c, e with Cause c e, the ideas of both EXIST in God (DERIVED — prop_23_ideasOfFollowers consumed through the hub: P15 + the A31 field; not a restatement, the 2p5/2p6 pattern) and their connection is EQUIVALENT to the thing-connection — 'idem est' as order-coincidence. §5 hypotheses (GAP-39 — the biggest pricing decision since A31; DECISIONS D11; five options (a)–(e) considered in the theorem doc and GAP-39): hideaord (forward — the demonstratio's own route: the idea of the caused thing depends on the cognition of its cause, lifted from things to ideas) and hideaordConv (converse — the scholium's 'unum eundemque ordinem sive unam eandemque causarum connexionem' strength), kept separate per the hpersist/hpersistMed precedent; a new IdeaOrdo vocabulary field and a Section III axiom were priced and rejected. NOT carried: the scholium's identity claim (modus extensionis et idea illius modi una eademque est res) — not derivable from the register, kernel-witnessed by pointwiseIdentityFails in Models/ParallelismBench.lean (the identity reading is the stronger ontological reading of the scholium — interpretive, not kernel-checked; GAP-34 territory); the idea-level idea-CAUSATION reading is 2p9's route, deliberately not this encoding. Modal disposition stated non-modal explicitly (no Pars II possibility layer — GAP-37 family; the Pars I modal layer's A21 already makes the thing-side world-invariant, so a modal reading would be the GAP-33 necessitarian collapse). Scholium quoted-not-formalised (row 2p7n). **GAP-49 independence (verified, not assumed)**: the attribute collapse does not touch 2p7. The statement above quantifies over `Idea`, `ideaOf`, `Cause`, `intelligibleThrough` and `InGod` and mentions no attribute at all; the proof consumes `prop_23_ideasOfFollowers` plus the two GAP-39 bridges — the demonstratio's own route ('Patet ex axiomate 4 partis I'), i.e. A4 — and never `attribute_eq_substance` (`Ethica/Pars1/AttributeCollapse.lean:83`) or `no_two_attributes` (`:105`). 2p7 says nothing about how many attributes God has, so it survives the collapse of attribute plurality unchanged.",
       "pars": 2
     },
     {

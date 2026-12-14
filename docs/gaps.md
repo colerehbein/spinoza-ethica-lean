@@ -3109,6 +3109,31 @@ cm3p6_modusResSingularis / cm3p6_exprimitPotentiam (model, proved).
 
 ## GAP-49 — attribute collapse: an attribute of a substance IS that substance (kernel-tested)
 
+**Representational limit (summary)** — three consequences, kernel-true
+today, stated before the detail:
+
+- (i) Def. VI's *infinitis attributis* and 1p11's infinity clause are
+  **unreachable** at this layer — not for want of a counting framework
+  (GAP-8a), but because a world carrying a God cannot carry two
+  attributes at all.
+- (ii) **No substance can carry two distinct attributes once a God
+  exists** (`no_two_attributes`), so the existential witnesses produced
+  by 2p1 (`prop_21_thoughtAttribute`) and 2p2
+  (`prop_22_extensionAttribute`) are forced to be the same object:
+  attribute plurality is not representable, and "thought and extension
+  are two attributes of God" cannot be stated here. A single thing
+  satisfying both `Cogitatio` and `Extensio` is permitted — nothing
+  forbids it — and that is the only shape the plurality can take.
+- (iii) `finitumInSuoGenere` (Def. II, used by 1p8) is **uninhabited in
+  every `Pars1Axioms` world** (`no_finitumInSuoGenere`), so 1p8 is true
+  and vacuous: its antecedent names nothing.
+
+The owner is ruling on whether to restructure A8/A10. Options: (a)
+surgical — stop `perSeConceived → inItself` (A8) from making attributes
+into substances, preserving 1p5 and restoring plurality; (b) accept the
+collapse and document it; (c) attributes as a separate sort (largest
+refactor). **Status: PENDING.**
+
 **Location**: `Ethica/Pars1/AttributeCollapse.lean` (rows
 `cm1-attrCollapse-main`, `cm1-attrCollapse-sameNature`,
 `cm1-attrCollapse-noFinitum`, `cm1-attrCollapse-noTwo`);
@@ -3133,8 +3158,17 @@ two-element `Pars1Axioms` world (`attributeCycle_pars1Axioms`,
 `propext` its only axiom) whose attribute reading is non-identity,
 where `attributeCollapse_fails : ∃ a s, Attribute a s ∧ a ≠ s`.
 
-**What the kernel DOES establish** (all rows `proved`, no `sorry`, no
-axiom beyond `propext`):
+**What the kernel DOES establish** (all rows `proved`, no `sorry`) — and
+the axiom footprint is narrower than one blanket phrase suggests: the four
+Pars I theorems below, i.e. the whole contents of
+`Ethica/Pars1/AttributeCollapse.lean`, carry **no axioms at all**
+(`docs/axiom-audit.md` lists `sameNature_eq`,
+`no_finitumInSuoGenere`, `attribute_eq_substance` and
+`no_two_attributes` each as `(none)`). `propext` belongs to the
+counter-model side only: the three `AttributeCycle` model theorems
+(`attributeCycle_attribute`, `attributeCycle_pars1Axioms`,
+`attributeCollapse_fails`). An earlier version of this entry said "no
+axiom beyond `propext`", which understated the Pars I half:
 
 - `no_finitumInSuoGenere : ¬ ∃ x, finitumInSuoGenere x` and
   `sameNature_eq : sameNature x y → x = y` — A12 *alone*, no auxiliary
