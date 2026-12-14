@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica* Pars III — satisfiability witness for `Pars3World`.
 
-  The finding (kernel-checked): the twenty-one Pars III vocabulary fields
+  The finding (kernel-checked): the thirty-seven Pars III vocabulary fields
   are simultaneously satisfiable over the existing seven-element
   witness world `Pw` (`Ethica/Pars2/Models/PostulateWitness.lean`),
   which already carries the full committed register (every
@@ -30,7 +30,7 @@ namespace Ethica.Pars3.Models.Witness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars2.Models.PostulateWitness
 
 /-- `Pars3World` over the seven-element witness world: every Part III
-    field is unconstrained, so all twenty-one are `False`. -/
+    field is unconstrained, so all thirty-seven are `False`. -/
 instance pars3WorldW : Pars3World Pw where
   toPars2World := pars2HubW.toPars2World
   CausaAdequata := fun _ _ => False
@@ -54,6 +54,22 @@ instance pars3WorldW : Pars3World Pw where
   secluditExistentiam := fun _ _ => False
   conatusAdImaginandum := fun _ _ => False
   conatusAdRecordandum := fun _ _ => False
+  simulAffecta := fun _ _ _ => False
+  afficiturMente := fun _ _ => False
+  recordatur := fun _ _ => False
+  causaPerAccidens := fun _ _ => False
+  causaPerSe := fun _ _ => False
+  similis := fun _ _ => False
+  Amor := fun _ _ => False
+  Odium := fun _ _ => False
+  imagoRei := fun _ _ => False
+  junctaImaginiTemporis := fun _ => False
+  affectusExImagine := fun _ _ _ => False
+  idemImagoEtConstitutio := fun _ _ => False
+  imaginatur := fun _ _ => False
+  ponitExistentiam := fun _ _ => False
+  imaginaturAlterumAffectum := fun _ _ _ => False
+  causaExternaAffectus := fun _ _ => False
 
 /-- Instance resolution: the witness world is a `Pars3World`, and hence
     (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/

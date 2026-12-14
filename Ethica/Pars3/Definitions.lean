@@ -73,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all twenty-one fields to `False` — nothing here can make the
+    setting all thirty-seven fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -324,6 +324,226 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       relation to a further thing. Vocabulary, no constraint. Registry
       row ont3-essentiaDeterminataAdAgendum. -/
   essentiaDeterminataAdAgendum : Thing → Thing → Prop
+
+  /-- `simulAffecta m a b` : "mind `m` was ONCE affected by affects `a` and `b`
+      TOGETHER" — P3p14's antecedent (*"Si mens duobus affectibus simul
+      affecta semel fuit"*, Elwes: "If the mind has once been affected by
+      two emotions at the same time").
+
+      **Temporal disclosure (the price this field carries).** The Latin
+      carries three temporal markers: *simul* (at the same time), *semel*
+      (once), and the *postea* of the consequent ("whenever it is
+      afterwards affected"). The register has no temporal operator — no
+      occurrence, no ordering, no instant (`tempusFinitumInvolvit` /
+      `tempusIndefinitumInvolvit` are predicates on a conatus's time, not
+      an ordering; a temporal layer is GAP-25's family and D5's duration
+      predicates are not an order either). Rather than fake one, all three
+      markers are carried by this relation's NAME: *simul … semel* is the
+      "together, at one past occasion" of the first argument-pair, and
+      *postea* is the fact that `afficiturMente m a` (the second
+      occurrence) is a separate premise of `prop_314`. The relation is
+      therefore not a formula over time; it is a primitive whose reading
+      is the text's sentence. Vocabulary, no constraint. Registry row
+      ont3-simulAffecta. -/
+  simulAffecta : Thing → Thing → Thing → Prop
+
+  /-- `afficiturMente m a` : "mind `m` is affected by affect `a`" — P3p14's
+      consequent (*"afficietur etiam altero"*, Elwes: "it will be also
+      affected by the other"). Named apart from Pars II's `afficitur`
+      (body affected by a thing, A4''s *sentimus* shape) because the
+      subject here is the MIND and the object an affect; the two are
+      related by nothing in the register. This is the relation P3p14–P3p18
+      turn on, and the one whose temporal index (`postea`) is disclosed on
+      `simulAffecta`. Vocabulary, no constraint. Registry row
+      ont3-afficiturMente. -/
+  afficiturMente : Thing → Thing → Prop
+
+  /-- `recordatur m b` : "mind `m` remembers (recalls) `b`" — P3p14's
+      demonstratio: *"ubi mens postea eorum alterutrum imaginatur, statim
+      et alterius recordabitur (per propositionem 18 partis II)"*. The
+      *statim* (straightway) is 2p18's association, which the register
+      lacks (GAP-34's imagination machinery), and *recordari* is kept apart
+      from `imaginari` for the reason recorded at `conatusAdRecordandum`:
+      the text contrasts them (P3p12 imagines, P3p13 remembers what
+      excludes). Vocabulary, no constraint. Registry row ont3-recordatur.
+      -/
+  recordatur : Thing → Thing → Prop
+
+  /-- `causaPerAccidens x a` : "`x` is the accidental (*per accidens*) cause
+      of affect `a`" — P3p15: *"Res quæcunque potest esse per accidens causa
+      lætitiæ, tristitiæ vel cupiditatis"*, and its demonstratio's
+      *"non per se sed per accidens causa erit"*.
+
+      NOT defined as "cause via association" — that would make P3p15 true by
+      abbreviation (the 2p49 option-(a) refusal, renewed here): the
+      proposition's content is precisely that association CONFERS accidental
+      causality, so the conferring step is a named §5 hypothesis
+      (`haccidentale`) on `prop_315`, not a definition. The *per se* /
+      *per accidens* contrast is carried by two fields, not one, because the
+      text's contrast (P3p15's *non per se*, P3p17's *per se tristitiæ
+      causa*) is a distinction the affects' definitions (VIII/IX, *propensio*
+      / *aversio*) later depend on. Vocabulary, no constraint. Registry row
+      ont3-causaPerAccidens. -/
+  causaPerAccidens : Thing → Thing → Prop
+
+  /-- `causaPerSe x a` : "`x` is the cause through itself (*per se*) of
+      affect `a`" — P3p17's *"hæc res per se tristitiæ causa"* (Elwes: "the
+      given thing is (by hypothesis) in itself a cause of pain") and P3p15's
+      explicit contrast *"non per se sed per accidens"*. Kept apart from
+      `causaPerAccidens` with no relation committed between them: the text
+      never says the two exhaust the causal field, and P3p15's POSTULATUM 1
+      case (an affection that neither increases nor diminishes power) is a
+      third possibility. Vocabulary, no constraint. Registry row
+      ont3-causaPerSe. -/
+  causaPerSe : Thing → Thing → Prop
+
+  /-- `similis x o` : "`x` has something similar to `o`" — P3p16's
+      *"rem aliquam aliquid habere imaginamur simile objecto"* (Elwes:
+      "we conceive, that a given object has some point of resemblance with
+      another object"). Deliberately NOT Pars I's `sameNature` (2p7's
+      *eadem natura*): resemblance here is a partial, accidental likeness
+      that need not be identity of nature, and the text's whole point is
+      that the point of resemblance *"non sit horum affectuum efficiens
+      causa"* — so no relation to `sameNature` is committed. Vocabulary, no
+      constraint. Registry row ont3-similis. -/
+  similis : Thing → Thing → Prop
+
+  /-- `Amor m x` : "`m` loves `x`" / `m`'s love is directed at `x` — the
+      affect P3p16, P3p19 and P3p21–P3p23 run on (*"eam tamen amabimus"*,
+      *"id quod amat"*, *"amore ergo eum afficiemur"*).
+
+      **Positional disclosure.** The text's DEFINITION of love stands in
+      AFFECTUUM DEFINITIONES VI, *after* P3p59 (*"Amor est lætitia
+      concomitante idea causæ externæ"*), and row 3p13n deferred it for
+      that reason. But P3p16–P3p23 use love substantively, so it is
+      introduced here as a primitive — exactly the positional jump
+      `Laetitia`/`Tristitia` already make in this file (see the header's
+      positional disclosure, rows 3ad2/3ad3). **Not defined as
+      "laetitia + idea of an external cause"**: that abbreviation is the
+      D18 refusal pattern, and the register has no idea-of-a-cause relation
+      to build it from. The def-VI content is bought where it is used —
+      `prop_322`'s `hamorExCausa` bridge — not assumed by the field.
+
+      Binary, not unary: the text's uses here are relational (*id quod
+      amat*), and a unary affect-predicate plus a separate directedness
+      relation would double-count the same content. Vocabulary, no
+      constraint. Registry row ont3-Amor. -/
+  Amor : Thing → Thing → Prop
+
+  /-- `Odium m x` : "`m` hates `x`" — the symmetric primitive to `Amor`,
+      anchored on P3p20 (*"Qui id quod odio habet"*) and affect definition
+      VII (*"Odium est tristitia concomitante idea causæ externæ"*, also
+      after P3p59 — same positional disclosure as `Amor`). Two fields, not
+      one with a sign: the D18 refusal of define-by-abbreviation (a single
+      `Amor` with a polarity bit would make P3p17's *"eandem odio habebimus
+      et simul amabimus"* unstatable). Vocabulary, no constraint. Registry
+      row ont3-Odium. -/
+  Odium : Thing → Thing → Prop
+
+  /-- `imagoRei i x` : "`i` is an image of thing `x`" — P3p18's *"imago rei
+      præteritæ aut futuræ"* and its demonstratio's *"rei imago in se sola
+      considerata"*. The imagination itself is 2p17's (GAP-34); this field
+      is only the image-to-thing arrow the proposition needs, and no
+      relation to `imaginatur` or `affectusExImagine` is committed — the
+      text supplies those links case by case. Vocabulary, no constraint.
+      Registry row ont3-imagoRei. -/
+  imagoRei : Thing → Thing → Prop
+
+  /-- `junctaImaginiTemporis i` : "image `i` is JOINED to the image of past
+      or future time" — P3p18's demonstratio, verbatim: *"nec ipsam ut
+      præteritam aut futuram imaginatur nisi quatenus ejus imago juncta est
+      imagini temporis præteriti aut futuri (vide scholium propositionis 44
+      partis II)"*.
+
+      **This is the disclosure the brief asked for, made explicit.** The
+      field carries "past-or-future" as ONE unanalysed junction. The
+      register therefore cannot say that hope is future-directed and fear
+      future-directed-and-aversive in different ways: the two directions are
+      not separable at this layer, which is exactly why AFFECTUUM
+      DEFINITIONES XII–XV (*spes* / *metus* / *securitas* / *desperatio*)
+      are registered as quoted-not-formalised rows (3p18n2) rather than
+      defined — a *future*-directed imagination plus a degree of doubt is
+      what hope needs, and neither exists here (D16 deferred the modal hub;
+      no time ordering either). Vocabulary, no constraint. Registry row
+      ont3-junctaImaginiTemporis. -/
+  junctaImaginiTemporis : Thing → Prop
+
+  /-- `affectusExImagine m a i` : "affect `a` of mind `m` arises from image
+      `i`" — P3p18's *"Homo ex imagine rei præteritæ aut futuræ eodem
+      lætitiæ et tristitiæ affectu afficitur ac ex imagine rei præsentis"*,
+      whose demonstratio compares the affect *ex imagine* in the two cases.
+      Three places: the mind, the affect, the image — because the
+      proposition's claim is that the same affect follows from either image,
+      and folding any two of the three would state the conclusion in the
+      field. Vocabulary, no constraint. Registry row
+      ont3-affectusExImagine. -/
+  affectusExImagine : Thing → Thing → Thing → Prop
+
+  /-- `idemImagoEtConstitutio i j` : "images `i` and `j` are the same image
+      and correspond to the same constitution of the body" — P3p18's
+      demonstratio, which makes TWO identifications and needs both: the image
+      *in se sola considerata* is identical whatever its time-reference
+      (*"rei imago in se sola considerata eadem est"*, 2p44s), and by 2p16c2
+      the bodily constitution or affection is therefore identical
+      (*"corporis constitutio seu affectus idem est"*).
+
+      Kept as ONE relation with the two layers disclosed in the name ("image
+      and constitution"), not two, because the register has no separate
+      vocabulary for a bodily constitution and inventing one would add a
+      field that only ever appears in this pair. The two-layer reading is
+      named here, and `prop_318` prices the identity step
+      (`hidentitasImaginis`) and the affect step (`haedemAffectus`)
+      separately. Vocabulary, no constraint. Registry row
+      ont3-idemImagoEtConstitutio. -/
+  idemImagoEtConstitutio : Thing → Thing → Prop
+
+  /-- `imaginatur m x` : "`m` imagines `x`" — P3p19's *"Qui id quod amat
+      destrui imaginatur"* and P3p20's *"Qui id quod odio habet, destrui
+      imaginatur"*. The imagination is 2p17's; the register carries it only
+      through `imaginatioDefixa` (D4's wonder) and the two conatus-target
+      relations, none of which is "m imagines x". `x` here is the image, not
+      the imagined content: the destruction/preservation is carried by the
+      image's relation to the loved thing (`secluditExistentiam` /
+      `ponitExistentiam`), which is how the demonstrationes themselves put
+      it. Vocabulary, no constraint. Registry row ont3-imaginatur. -/
+  imaginatur : Thing → Thing → Prop
+
+  /-- `ponitExistentiam y x` : "`y` posits (affirms) the existence of `x`" —
+      P3p19's demonstratio: *"imaginatio ab iis juvatur quæ rei existentiam
+      ponunt et contra coercetur iis quæ rei existentiam secludunt"*. The
+      complement of `secluditExistentiam` (P3p10/P3p13) and kept a separate
+      field for the same reason that one is: the text names the two
+      directions and the register commits no relation between them (a
+      negation link would be a claim the text nowhere makes). Vocabulary, no
+      constraint. Registry row ont3-ponitExistentiam. -/
+  ponitExistentiam : Thing → Thing → Prop
+
+  /-- `imaginaturAlterumAffectum m x a` : "`m` imagines `x` to be affected by
+      affect `a`" — P3p21's *"Qui id quod amat lætitia vel tristitia affectum
+      imaginatur"* and P3p23's *"Qui id quod odio habet, tristitia affectum
+      imaginatur"*. Three places because the affect imagined belongs to
+      ANOTHER thing than the imagining mind — which is the whole content of
+      these propositions (the lover's affect follows the beloved's) and
+      cannot be folded without losing it. Vocabulary, no constraint. Registry
+      row ont3-imaginaturAlterumAffectum. -/
+  imaginaturAlterumAffectum : Thing → Thing → Thing → Prop
+
+  /-- `causaExternaAffectus y a` : "`y` is the external cause of affect `a`"
+      — AFFECTUUM DEFINITIONES VI/VII's *"lætitia/tristitia concomitante idea
+      causæ externæ"*, which P3p22's demonstratio invokes verbatim (*"hæc
+      lætitia vel tristitia in nobis supponitur dari concomitante idea causæ
+      externæ; ergo (per scholium propositionis 13 hujus) … amore vel odio
+      afficiemur"*).
+
+      **The price is stated here.** What the text has is an idea (of the
+      cause) accompanying an affect; the register has no idea-of-a-cause
+      relation and no accompaniment. So the def-VI structure is carried as
+      *"y is the affect's external cause"* — the idea side is NOT encoded,
+      and the step from it to love/hate travels as `prop_322`'s
+      `hamorExCausa` bridge. Named apart from `causaExterna y x` (external
+      to a THING, P3p4/P3p5): the second argument here is an affect.
+      Vocabulary, no constraint. Registry row ont3-causaExternaAffectus. -/
+  causaExternaAffectus : Thing → Thing → Prop
 
 open EthicaWorld Pars2World Pars3World
 

@@ -5244,7 +5244,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_311_potentiaIdea`: the statement's two directions (augere / minuere, the aid-and-coerce halves folded as at D3) from ONE §5 bridge `hparallelismus` — for the idea of a thing, body-side and mind-side power-change are equivalent (the power-level reading of 2p7's order-identity, an iff, strictly stronger than either direction). **Near-trivial packaging, labelled as such** (TRANSPARENCY rule 8): the demonstratio is a bare citation (*'patet ex propositione 7 partis II vel etiam 14'*), so this is a packaging of a bought parallel, not a derived theorem. NOT re-derived: `prop_27_parallelism` mechanises 2p7 on the CausalWorld layer which this class chain does not extend — the parallel is priced again here (a relocation, not an elimination). `augetPotentiam`/`minuitPotentiam` (D3's body-affection power-changes) are applied to idea-and-mind by a disclosed folding of the text's *'idem de idea et mente'* parallel."
+      "notes": "`prop_311_potentiaIdea`: the statement's two directions (augere / minuere, the aid-and-coerce halves folded as at D3) from ONE §5 bridge `hparallelismus` — for the idea of a thing, body-side and mind-side power-change are equivalent (the power-level reading of 2p7's order-identity, an iff, strictly stronger than either direction). **Near-trivial packaging, labelled as such** (TRANSPARENCY rule 8): the demonstratio is a bare citation (*'patet ex propositione 7 partis II vel etiam 14'*), so this is a packaging of a bought parallel, not a derived theorem. NOT re-derived: `prop_27_parallelism` mechanises 2p7 on the CausalWorld layer which this class chain does not extend — the parallel is priced again here (a relocation, not an elimination). **GAP-39 cross-reference (explicit on the row, not only in the doc comment)**: `hparallelismus` here and GAP-39's `prop_27_parallelism` are TWO §5 prices for the SAME 2p7 commitment, laid on DIFFERENT layers — closing GAP-39 closes the CausalWorld parallel, NOT this one; this row's price is retired only when the class-chain layer gains the order-identity, which is GAP-39's relocation plus a cross-layer bridge neither gap currently has. `augetPotentiam`/`minuitPotentiam` (D3's body-affection power-changes) are applied to idea-and-mind by a disclosed folding of the text's *'idem de idea et mente'* parallel."
     },
     {
       "id": "3p12",
@@ -5265,7 +5265,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_312_mensImaginariConatur`: `∃ k, conatus k m ∧ ∀ x, augetPotentiam x c → conatusAdImaginandum k x` from `hconatus` (P3p6/P3p9 consumed — the demonstratio's own *'per propositionem 6 vel 9 hujus'*) and `hdirectio` (the priced bridge, carrying the 2p17 + POSTULATUM 1 + 3p11 chain, none of whose links is in the register). NOT encoded: *quantum potest* (ungraded, as at 3p6); POSTULATUM 1 (GAP-41's physical machinery); 2p17's imagination machinery (GAP-34/40). Brief-vs-text correction recorded: P3p12 is the *quantum potest* endeavour claim, not an 'imagination of absent things' proposition (that is P3p18's territory)."
+      "notes": "`prop_312_mensImaginariConatur`: `∃ k, conatus k m ∧ ∀ x, augetPotentiam x c → conatusAdImaginandum k x` from `hconatus` (P3p6/P3p9 consumed — the demonstratio's own *'per propositionem 6 vel 9 hujus'*) and `hdirectio` (the priced bridge, carrying the 2p17 + POSTULATUM 1 + 3p11 chain, none of whose links is in the register). NOT encoded: *quantum potest* (ungraded, as at 3p6); POSTULATUM 1 (GAP-41's physical machinery); 2p17's imagination machinery (GAP-34/40). Brief-vs-text correction recorded: P3p12 is the *quantum potest* endeavour claim, not an 'imagination of absent things' proposition. The absent-thing locution is Elwes/commentary language, not the text: 'absentis' does not occur in the file, and PROPOSITIO XVIII reads *'Homo ex imagine rei præteritæ aut futuræ …'* — PAST/FUTURE imagination, not absence. This proposition belongs to the P3p17–P3p18 territory (past/future imagination), and even there only by contrast."
     },
     {
       "id": "3p13",
@@ -5586,6 +5586,584 @@
       "gaps": [],
       "pars": 3,
       "notes": "Scholium of Prop. III.13 — quoted, not formalised. Content: love is pleasure accompanied by the idea of an external cause, hate pain so accompanied; the lover necessarily endeavours to have and keep the beloved present, the hater to remove and destroy the hated. NOT mechanised here: *Amor*/*Odium* are affect definitions VI/VII of the text's later list (after P3p59) — encoding them at P3p13 would be the positional jump the Definitions.lean header now discloses as a deliberate vocabulary-first choice, and their definitions consume `Laetitia`/`Tristitia` (rows 3ad2/3ad3) plus an external-cause idea the register has no relation for."
+    },
+    {
+      "id": "3p14",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_314_associatioAffectuum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si mens duobus affectibus simul affecta semel fuit, ubi postea eorum alterutro afficietur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If the mind has once been affected by two emotions at the same time"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47",
+        "GAP-34"
+      ],
+      "pars": 3,
+      "notes": "`prop_314_associatioAffectuum`: `afficiturMente m b` from `hsimul` (once affected by a and b together), `hafficitur` (afterwards affected by a) and two bridges — `hrecordatio` (2p18's *statim … recordabitur*, the association the register lacks, GAP-34) and `haffectusExRecordatione` (2p16c2 + D3: recalling is a bodily affection, so the mind is affected). **Honest strength note**: the conclusion is one step from each bridge; the theorem's content IS their composition. The temporal structure (*simul*/*semel*/*postea*) is NOT faked with an operator — all three markers are carried by `simulAffecta`'s name (field doc), with *postea* entering as the separate premise. NOT encoded: the body-side *duobus corporibus simul affectum* (GAP-41). No corollary or scholium at P3p14 (verified)."
+    },
+    {
+      "id": "3p15",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_315_resPerAccidensCausa",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res quæcunque potest esse per accidens causa lætitiæ, tristitiæ vel cupiditatis"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Anything can, accidentally, be the cause of pleasure, pain, or desire"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_315_resPerAccidensCausa`: `∃ a, (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x a` from POSTULATUM 1's neutral affection (`hneutra`/`haugmentum`), P3p14 CONSUMED (`htranslatio`), `haffectusExPotentia` (P3p11s: a mind-affection raising/lowering power IS joy or sadness) and `haccidentale` (the *'non per se sed per accidens causa erit'* conferral — BOUGHT: `causaPerAccidens` is a bare field, so the proposition is not true by abbreviation). NOT encoded: the *cupiditatis* limb, which the text asserts by *'hac eadem via facile ostendi potest'* with no argument (Cupiditas is D1's essence-determined-to-act, row 3ad1) — registered as unformalised, not silently dropped. Corollary 3p15c and scholium 3p15n deferred."
+    },
+    {
+      "id": "3p16",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_316_similitudoAmorOdium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ex eo solo quod rem aliquam aliquid habere imaginamur simile objecto"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Simply from the fact that we conceive, that a given object has some point of resemblance"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47",
+        "GAP-34",
+        "GAP-33"
+      ],
+      "pars": 3,
+      "notes": "`prop_316_similitudoAmorOdium`: `Amor m x ∨ Odium m x` from the resemblance route alone (`hsimilis`, the bridge `htranslatioSimilitudinis` transferring 3p15's accidental causality along the resemblance, and the two 3p15c directions `hamor`/`hodium` — kept separate because `Amor`/`Odium` are distinct primitives with no sign relation). **Honest strength note**: the *'ex eo solo'* is what the theorem buys — the transfer bridge carries 3p14→3p15→3p15c compressed. NOT encoded: *solet* (habitual modality, no field); which aspect the resemblance consists in (`similis` is one unanalysed relation). This is the imagination's contingency WITHOUT a contingency operator: GAP-33's vocabulary is world-indexed and unavailable under the D10/Pars3 hub (D16 deferred the modal hub) — priced, not built."
+    },
+    {
+      "id": "3p17",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_317_amorEtOdiumSimul",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si rem quæ nos tristitiæ affectu afficere solet, aliquid habere imaginamur simile alteri"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that a thing, which is wont to affect us painfully, has any point of resemblance"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_317_amorEtOdiumSimul`: `Amor m x ∧ Odium m x` — the same `x` on both sides — from TWO DIFFERENT routes: `hodiumPerSe` (the thing is a *per se* cause of sadness; 3p13s's naming gives hate) and `hamorPerSimilitudinem` (P3p16 CONSUMED, *'per propositionem præcedentem'*). The conjunction is therefore not a restatement of either route. NOT encoded: *'æque magno … affectu'* — the equality of intensity; the register has no affect-magnitude measure (the ungraded family of GAP-46/GAP-47); *solet*. Scholium 3p17n (*animi fluctuatio*, tied in the text to *dubitatio* by *'nisi secundum majus et minus'*) deferred."
+    },
+    {
+      "id": "3p18",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_318_imagoTemporis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Homo ex imagine rei præteritæ aut futuræ eodem lætitiæ et tristitiæ affectu afficitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "A man is as much affected pleasurably or painfully by the image of a thing past or future"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47",
+        "GAP-34"
+      ],
+      "pars": 3,
+      "notes": "`prop_318_imagoTemporis`: `(Laetitia a ↔ Laetitia b) ∧ (Tristitia a ↔ Tristitia b)` from two priced identifications in the demonstratio's own order — `hidentitasImaginis` (2p44s: the image *in se sola considerata* is the same whatever its time-reference) and `haedemAffectus` (2p16c2 + D3: same image-and-constitution ⇒ the same affect). The two temporal markers (`_hjuncta`, `_hPraesentis`) are antecedent conditions deliberately NOT consumed by either bridge — the proposition is precisely that the time-reference makes no difference; the leading underscores make the non-consumption visible. **The disclosure the brief asked for**: `junctaImaginiTemporis` holds past-and-future as ONE unanalysed junction, which P3p18 needs and HOPE/FEAR do not — they need a separable *future* direction plus a degree of doubt, which the layer has not (D16 deferred the modal hub; no time ordering). Hence 3p18n2 is a quoted row and *spes*/*metus* are NOT defined as abbreviations of one another (D18 refusal). NOT encoded: *'tametsi non existat'* (2p17, GAP-34); no presence predicate. Scholia 3p18n1/3p18n2 deferred."
+    },
+    {
+      "id": "3p19",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_319_amatum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod amat destrui imaginatur, contristabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives that the object of his love is destroyed will feel pain"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_319_amatum`: the pair of conditionals `(imaginatur m y → ∃ a, Tristitia a) ∧ (imaginatur m z → ∃ b, Laetitia b)` — the statement's own *'…; si contra autem …'* shape — from `hconatus` (P3p12 + 3p13s CONSUMED: the mind's conatus is directed at imagining what it loves, the text's own gloss *'hoc est … ea quæ amat'*), `hcoercet` (an image EXCLUDING the loved thing's existence opposes that conatus ⇒ sadness) and `hjuvat` (an image POSITING it helps ⇒ joy). NOT encoded: *destrui*/*conservari* as imagined contents — carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstratio itself puts it; *quantum potest* ungraded. Disclosed: each conjunct is a single instantiation of its bridge. No scholium or corollary at P3p19 (verified)."
+    },
+    {
+      "id": "3p20",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_320_odiosum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod odio habet, destrui imaginatur, lætabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives that the object of his hate is destroyed will also feel pleasure"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_320_odiosum`: `imaginatur m y → ∃ b, Laetitia b` — P3p19's mirror with the *odium* premise: `hconatus` (P3p13 CONSUMED, *'per 13 propositionem hujus'*) supplies the directedness at what excludes the hated thing; `hjuvat` carries 2p17 + 3p11s to joy. Disclosed: single instantiation of `hjuvat` once `hconatus` supplies the target — the content is bought, not derived. NOT encoded: *destrui* (via `secluditExistentiam`). No scholium or corollary at P3p20 (verified)."
+    },
+    {
+      "id": "3p21",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_321_amatumAffectum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod amat lætitia vel tristitia affectum imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives, that the object of his love is affected pleasurably or painfully"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_321_amatumAffectum`: `(∃ a', Laetitia a') ∧ (∃ b', Tristitia b')` from two bridges in the text's own two parts (*'Quod erat primum'* / *'Deinde'*): `hgaudium` (the beloved's joy posits its existence, helps the lover's conatus ⇒ joy in the lover) and `hdolor` (its sadness destroys it, opposes the conatus ⇒ sadness), both over `imaginaturAlterumAffectum`. **NOT ENCODED — the proposition's headline half**: *'uterque hic affectus major aut minor erit in amante prout … major aut minor est in re amata'*, the AMPLIFICATION thesis. No affect-magnitude measure and no intensity order exists, so the proportionality is not stated rather than stated as a fake monotone map (the *quantum in se est*/*quantum potest* discipline); an invented `maiorEst` field would have no textual content beyond the sentence it was invented for. Carried to GAP-47 as an unencoded measure, not a hypothesis. Disclosed: each conjunct is one instantiation of its bridge. No scholium or corollary at P3p21 (verified)."
+    },
+    {
+      "id": "3p22",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_322_amorErgaCausam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem imaginamur lætitia afficere rem quam amamus, amore erga eum afficiemur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that anything pleasurably affects some object of our love"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_322_amorErgaCausam`: `Amor m y` from P3p21 CONSUMED (`htransmissio`, *'per præcedentem propositionem'*) and ONE bridge `hamorExCausa` — the def-VI/VII step (*'in nobis supponitur dari concomitante idea causæ externæ; ergo … amore vel odio afficiemur'*). **The honest part**: that bridge is where the whole distinctive content sits and it is BOUGHT — the register has no idea-of-a-cause relation and no accompaniment relation, so `causaExternaAffectus` (bare field) stands in for the first and the step to love is the hypothesis. Not define-by-abbreviation, but not derivation either: the *concomitante idea* is priced. NOT encoded: the *odio* limb (one sentence in the text, *'vel odio'*) — the pain-side mechanics live at 3p23 rather than in a second private copy of the same bridge. Scholium 3p22n (*commiseratio*/*favor*/*indignatio*, affect defs XVIII–XX after P3p59) deferred."
+    },
+    {
+      "id": "3p23",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_323_odiosumAffectum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod odio habet, tristitia affectum imaginatur, lætabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives, that an object of his hatred is painfully affected"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-47"
+      ],
+      "pars": 3,
+      "notes": "`prop_323_odiosumAffectum`: `(∃ b', Laetitia b') ∧ (∃ a', Tristitia a')` — the two limbs of *'…; si contra …'* — from `hgaudium` (P3p20 CONSUMED, *'per propositionem 20 hujus'*: the hated thing's pain ⇒ the hater's joy) and `htristitiaContraria` (P3p13's coercion: the hated thing's joy posits its existence and coerces the hater's conatus ⇒ pain). **NOT ENCODED**: *'uterque hic affectus major aut minor erit prout ejus contrarius major aut minor est'* — the magnitude comparison, unencoded for want of any intensity order (GAP-47's unencoded-measure note). Disclosed: each conjunct is one instantiation of its bridge. Scholium 3p23n (*'Hæc lætitia vix solida …'*, anticipating P3p27's pity-for-the-similar) deferred with its anchor."
+    },
+    {
+      "id": "ont3-simulAffecta",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.simulAffecta",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si mens duobus affectibus simul affecta semel fuit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If the mind has once been affected by two emotions at the same time"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`simulAffecta m a b` — 'm was ONCE affected by a and b TOGETHER' (P3p14). **The temporal price, stated on the field**: three markers (*simul*, *semel*, *postea*) are carried by the NAME because the register has no temporal operator — no occurrence, no ordering, no instant (`tempusFinitumInvolvit`/`tempusIndefinitumInvolvit` are predicates on a conatus's time; a temporal layer is GAP-25's family and D5's duration predicates are not an order). *postea* enters `prop_314` as the separate premise `afficiturMente m a`. Not a formula over time; a primitive whose reading is the text's sentence. Consumed by 3p14/3p15."
+    },
+    {
+      "id": "ont3-afficiturMente",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.afficiturMente",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "afficietur etiam altero"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "it will, whenever it is afterwards affected by one of these two, be also affected by the other"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`afficiturMente m a` — 'mind m is affected by affect a' (P3p14's consequent). Kept apart from Pars II's `afficitur` (BODY affected by a thing, A4''s *sentimus* shape): the subject is the mind and the object an affect, and the register relates the two by nothing. The relation P3p14–P3p18 turn on."
+    },
+    {
+      "id": "ont3-recordatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.recordatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "statim et alterius recordabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "it will straightway remember the other also"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`recordatur m b` — 'mind m recalls b' (P3p14's *'statim et alterius recordabitur'*, 2p18's association). Kept apart from imagining as at `conatusAdRecordandum` (the text contrasts P3p12's imagining with P3p13's remembering). The *statim* is the association machinery GAP-34 lacks."
+    },
+    {
+      "id": "ont3-causaPerAccidens",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaPerAccidens",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res quæcunque potest esse per accidens causa lætitiæ, tristitiæ vel cupiditatis"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Anything can, accidentally, be the cause of pleasure, pain, or desire"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`causaPerAccidens x a` — 'x is the accidental (*per accidens*) cause of affect a' (P3p15; also affect defs VIII/IX *propensio*/*aversio*). NOT defined as 'cause via association': that would make P3p15 true by abbreviation (the 2p49 option-(a) refusal renewed), so the conferring step is `prop_315`'s `haccidentale`. One of a *per se*/*per accidens* pair with no relation committed between them (POSTULATUM 1's neutral case is a third possibility)."
+    },
+    {
+      "id": "ont3-causaPerSe",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaPerSe",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Est enim (per hypothesin) hæc res per se tristitiæ causa"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The given thing is (by hypothesis) in itself a cause of pain"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`causaPerSe x a` — 'x is the cause through itself of affect a' (P3p17's *'per se tristitiæ causa'*; P3p15's *'non per se sed per accidens'* contrast). Separate field, no relation to `causaPerAccidens`: the text never says the pair exhausts the causal field. Consumed by 3p17's `hodiumPerSe`."
+    },
+    {
+      "id": "ont3-similis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.similis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quod rem aliquam aliquid habere imaginamur simile objecto"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "that a given object has some point of resemblance with another object"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`similis x o` — 'x has something similar to o' (P3p16). Deliberately NOT Pars I's `sameNature` (2p7's *eadem natura*): the resemblance here is partial and accidental and is explicitly NOT the efficient cause of the affect (*'non sit horum affectuum efficiens causa'*), so no relation to `sameNature` is committed. Which aspect the resemblance consists in is unanalysed (disclosed)."
+    },
+    {
+      "id": "ont3-Amor",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.Amor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Amor est lætitia concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Love'' is pleasure, accompanied by the idea of an external cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`Amor m x` — 'm loves x'. **Positional jump disclosed**: the text's DEFINITION stands in AFFECTUUM DEFINITIONES VI, after P3p59 (row 3p13n deferred it for that reason), but P3p16 and P3p19–P3p23 use love substantively — the same vocabulary-first jump `Laetitia`/`Tristitia` already make (header disclosure, rows 3ad2/3ad3). NOT defined as 'laetitia + idea of an external cause': that abbreviation is the D18 refusal pattern and the register has no idea-of-a-cause relation; the def-VI content is bought at `prop_322`'s `hamorExCausa`. Binary because the text's uses here are relational (*id quod amat*)."
+    },
+    {
+      "id": "ont3-Odium",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.Odium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Odium est tristitia concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Hatred'' is pain, accompanied by the idea of an external cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`Odium m x` — 'm hates x' (P3p20's *'id quod odio habet'*; affect definition VII, after P3p59 — same positional disclosure as `Amor`). Two fields rather than one with a sign: a polarity bit would make P3p17's *'eandem odio habebimus et simul amabimus'* unstatable."
+    },
+    {
+      "id": "ont3-imagoRei",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imagoRei",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ex imagine rei præteritæ aut futuræ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "by the image of a thing past or future"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imagoRei i x` — 'i is an image of thing x' (P3p18, *'rei imago in se sola considerata'*). The imagination itself is 2p17's (GAP-34); this is only the image-to-thing arrow the proposition needs, with no relation committed to `imaginatur` or `affectusExImagine`."
+    },
+    {
+      "id": "ont3-junctaImaginiTemporis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.junctaImaginiTemporis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "nisi quatenus ejus imago juncta est imagini temporis præteriti aut futuri"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "except in so far as its image is joined to the image of time past or future"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`junctaImaginiTemporis i` — 'i is joined to the image of past or future time' (P3p18's demonstratio, verbatim; 2p44s). **The time disclosure**: past and future are held as ONE unanalysed junction — all P3p18 needs, and NOT enough for hope and fear, which need a separable *future* direction plus a degree of doubt (*'de cujus eventu aliquatenus dubitamus'*). That insufficiency is why affect defs XII–XV are quoted rows (3p18n2) and why *spes* is not defined as *metus*-with-a-sign (D18 refusal). No time ordering, occurrences or instants at this layer."
+    },
+    {
+      "id": "ont3-affectusExImagine",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.affectusExImagine",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ac ex imagine rei præsentis"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "as by the image of a thing present"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`affectusExImagine m a i` — 'affect a of m arises from image i' (P3p18). Three places because the proposition's claim is that the SAME affect follows from either image; folding any two would state the conclusion in the field."
+    },
+    {
+      "id": "ont3-idemImagoEtConstitutio",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.idemImagoEtConstitutio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "corporis constitutio seu affectus idem est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the disposition or emotion of the body is identical"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`idemImagoEtConstitutio i j` — 'images i and j are the same image and correspond to the same bodily constitution' (P3p18's demonstratio makes BOTH identifications: 2p44s's *'rei imago in se sola considerata eadem est'* and 2p16c2's *'corporis constitutio seu affectus idem est'*). One relation with the two layers disclosed in the name, because a separate bodily-constitution field would add vocabulary that only ever appears in this pair. `prop_318` still prices the identity step and the affect step separately."
+    },
+    {
+      "id": "ont3-imaginatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod amat destrui imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives that the object of his love is destroyed"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginatur m x` — 'm imagines x' (P3p19/P3p20). The register otherwise carries imagination only via `imaginatioDefixa` (D4's wonder) and the two conatus-target relations. `x` is the IMAGE, not the imagined content: destruction/preservation is carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstrationes put it."
+    },
+    {
+      "id": "ont3-ponitExistentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.ponitExistentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "imaginatio ab iis juvatur quæ rei existentiam ponunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "conception is helped by those things which postulate the existence of a thing"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`ponitExistentiam y x` — 'y posits the existence of x' (P3p19's demonstratio). The complement of `secluditExistentiam` (P3p10/P3p13), kept a separate field for the same reason: the text names the two directions and the register commits no relation between them."
+    },
+    {
+      "id": "ont3-imaginaturAlterumAffectum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginaturAlterumAffectum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui id quod amat lætitia vel tristitia affectum imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives, that the object of his love is affected pleasurably or painfully"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginaturAlterumAffectum m x a` — 'm imagines x to be affected by affect a' (P3p21, P3p23). Three places because the imagined affect belongs to ANOTHER thing than the imagining mind — the whole content of P3p21–P3p23 (the lover's affect follows the beloved's), which cannot be folded without losing it."
+    },
+    {
+      "id": "ont3-causaExternaAffectus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaExternaAffectus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "hæc lætitia vel tristitia in nobis supponitur dari concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "But this pleasure or pain is postulated to come to us accompanied by the idea of an external cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`causaExternaAffectus y a` — 'y is the external cause of affect a' (affect defs VI/VII's *'concomitante idea causæ externæ'*, invoked verbatim by P3p22's demonstratio). **The price is on the field**: what the text has is an IDEA of the cause accompanying an affect; the register has no idea-of-a-cause and no accompaniment relation, so the idea side is NOT encoded and the step from 'y is the affect's external cause' to love/hate of y is `prop_322`'s `hamorExCausa` bridge. Named apart from `causaExterna y x` (external to a THING, P3p4/P3p5)."
+    },
+    {
+      "id": "3p15c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ex eo solo quod rem aliquam affectu lætitiæ vel tristitiæ cujus ipsa non est causa efficiens"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Simply from the fact that we have regarded a thing with the emotion of pleasure or pain"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.15 — quoted, not formalised. Content: from the mere fact of having regarded a thing with the emotion of joy or sadness (though it be not the efficient cause) we can love or hate it. Its chain is 3p14 → 3p11s → 3p12/3p13c → 3p13s's naming. Registered so the row exists (the part-1 lesson) and because `prop_316` consumes it as the tail of `htranslatioSimilitudinis`; not formalised as its own theorem since it would re-run 3p15's and 3p16's bridges under a new name. Registered after P3p15 in the text, before the next PROPOSITIO marker."
+    },
+    {
+      "id": "3p15n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc intelligimus qui fieri potest ut quædam amemus vel odio habeamus absque ulla causa nobis cognita"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence we understand how it may happen, that we love or hate a thing without any cause"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.15 — quoted, not formalised. Content: the *sympathia*/*antipathia* explanation of love and hate whose cause is unknown, plus Spinoza's licence-claim about re-using the terms for *notas vel manifestas etiam qualitates*. NOT mechanised: it introduces no new derived claim (it names the phenomenon 3p14–3p15 already produce) and the *sympathia* vocabulary is not the text's technical term but the authors' custom. Anchor verbatim."
+    },
+    {
+      "id": "3p17n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc mentis constitutio quæ scilicet ex duobus contrariis affectibus oritur, animi vocatur fluctuatio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This disposition of the mind, which arises from two contrary emotions, is called vacillation"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.17 — quoted, not formalised. Content: *animi fluctuatio* (vacillation) as the constitution arising from two contrary affects; its proportion to *dubitatio* as imagination (*'nec animi fluctuatio et dubitatio inter se differunt nisi secundum majus et minus'*); and Spinoza's remark that he derived it from per-se/per-accidens causes only for ease of deduction, denying neither that one object can be the efficient cause of both. NOT mechanised: needs a vacillation relation plus the doubt/magnitude comparison (*'secundum majus et minus'*) — no intensity order exists (GAP-47's unencoded-measure note) and no doubt operator either."
+    },
+    {
+      "id": "3p18n1",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Rem eatenus præteritam aut futuram hic voco quatenus ab eadem affecti fuimus aut afficiemur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "I call a thing past or future, according as we either have been or shall be affected thereby"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium I of Prop. III.18 — quoted, not formalised. Content: the definition of *past or future* as 'that by which we have been or shall be affected' (*'quatenus ipsam vidimus aut videbimus, nos refecit aut reficiet, nos læsit aut lædet'*), and the claim that imagining a thing so affirms its existence so the body is affected as if it were present; plus the remark that the experienced vacillate about the issue (*'deque rei eventu ut plurimum dubitent'*). NOT mechanised: it DEFINES the temporal vocabulary P3p18 uses, which the layer holds as `junctaImaginiTemporis` (past-or-future in one junction, disclosed) — so formalising it would be a definitional restatement of the field's name. The 'as if present' clause is 2p17's (GAP-34). Anchor verbatim."
+    },
+    {
+      "id": "3p18n2",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ex modo dictis intelligimus quid sit spes, metus, securitas, desperatio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "From what has just been said, we understand what is meant by the terms Hope, Fear"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium II of Prop. III.18 — quoted, not formalised: *spes*, *metus*, *securitas*, *desperatio*, *gaudium*, *conscientiæ morsus*, all as *inconstans lætitia/tristitia orta ex imagine rei futuræ vel præteritæ de cujus eventu dubitamus*. **This is the priced insufficiency the brief asked about, stated in one place**: hope and fear require (i) a FUTURE-directed imagination relation separable from the past-directed one — `junctaImaginiTemporis` holds them as one unanalysed junction — and (ii) a degree of doubt (*aliquatenus dubitamus*), i.e. something the register has neither a measure nor an operator for (no time ordering; D16 deferred the modal hub, so no graded possibility either). Encoding them as affect definitions here would be define-by-abbreviation (the D18 refusal) AND would make the derived *'non dari spem sine metu neque metum sine spe'* (affect defs XII/XIII's EXPLICATIO) true by construction — the exact defect the D18 refusals exist to prevent. Registered with its verbatim anchor; affect definitions XII–XV remain owed at the text's own position."
+    },
+    {
+      "id": "3p22n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Propositio 21 nobis explicat quid sit commiseratio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "explains to us the nature of Pity, which we may define as pain arising from another's hurt"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.22 — quoted, not formalised. Content: *commiseratio* (pity) as pain arising from another's hurt; the unnamed joy from another's good; *favor* and *indignatio*; and the forward reference that we pity not only what we have loved but anything we judge like ourselves (P3p27's territory). NOT mechanised: these are affect definitions XVIII–XX of the text's later list (after P3p59), and *favor*/*indignatio* consume the 'resembles ourselves' relation P3p27 will supply — no row exists for it yet. Anchor verbatim."
+    },
+    {
+      "id": "3p23n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc lætitia vix solida et absque ullo animi conflictu esse potest"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This pleasure can scarcely be felt unalloyed"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.23 — quoted, not formalised. Content: the pleasure of P3p23 is barely solid and cannot be without mental conflict, because (as P3p27 will show) in so far as one imagines something like oneself affected with pain one must grieve; 'but here we regard hatred only'. NOT mechanised: it is an explicit forward reference to P3p27 and to the like-oneself relation, and its *vix solida* is a degree claim (no intensity order). Anchor verbatim."
     }
   ],
   "static": {

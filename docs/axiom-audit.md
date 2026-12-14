@@ -151,7 +151,17 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars3.prop_311_potentiaIdea` | (none) |
 | `Ethica.Pars3.prop_312_mensImaginariConatur` | (none) |
 | `Ethica.Pars3.prop_313_mensRecordariConatur` | (none) |
+| `Ethica.Pars3.prop_314_associatioAffectuum` | (none) |
+| `Ethica.Pars3.prop_315_resPerAccidensCausa` | (none) |
+| `Ethica.Pars3.prop_316_similitudoAmorOdium` | (none) |
+| `Ethica.Pars3.prop_317_amorEtOdiumSimul` | (none) |
+| `Ethica.Pars3.prop_318_imagoTemporis` | (none) |
+| `Ethica.Pars3.prop_319_amatum` | (none) |
 | `Ethica.Pars3.prop_31_mensAgitEtPatitur` | (none) |
+| `Ethica.Pars3.prop_320_odiosum` | Classical.choice |
+| `Ethica.Pars3.prop_321_amatumAffectum` | (none) |
+| `Ethica.Pars3.prop_322_amorErgaCausam` | (none) |
+| `Ethica.Pars3.prop_323_odiosumAffectum` | (none) |
 | `Ethica.Pars3.prop_32_necCorpusNecMens` | (none) |
 | `Ethica.Pars3.prop_33_actionesExIdeisAdequatis` | (none) |
 | `Ethica.Pars3.prop_34_nullaResNisiExterne` | (none) |

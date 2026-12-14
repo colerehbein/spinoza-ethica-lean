@@ -2674,7 +2674,8 @@ registry rows 3p4–3p13 (partial), `ont3-destruit` / `ont3-causaExterna` /
 `ont3-conatusAdImaginandum` / `ont3-conatusAdRecordandum` (proved —
 vocabulary), and the quoted rows 3p1c / 3p2n / 3p3n / 3p9n / 3p11n /
 3p13c / 3p13n (deferred — scholia and corollaries, the 1p19n precedent).
-Eleven new `Pars3World` fields, every one vocabulary-not-axiom (the D18
+Ten new `Pars3World` fields plus the def `tempusIndefinitumInvolvit` (whose
+`¬ tempusFinitumInvolvit` equation is free, not a field), every one vocabulary-not-axiom (the D18
 pattern carries over unchanged); no Section III entry is added and
 `docs/auxiliary_axioms.md` is unchanged.
 
@@ -2762,6 +2763,145 @@ elimination. Satisfiability: the eleven new fields are unconstrained
 **Status**: ⏳ open (§5 hypotheses; GAP-46). Registry rows 3p4–3p13
 (partial), `ont3-*` (proved — vocabulary), 3p1c / 3p2n / 3p3n / 3p9n /
 3p11n / 3p13c / 3p13n (deferred — quoted, not formalised).
+
+---
+
+## GAP-47 — the affect mechanics (P3p14–P3p23): association, accidental causes, resemblance, time, and imagined others
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_314_associatioAffectuum`, `prop_315_resPerAccidensCausa`,
+`prop_316_similitudoAmorOdium`, `prop_317_amorEtOdiumSimul`,
+`prop_318_imagoTemporis`, `prop_319_amatum`, `prop_320_odiosum`,
+`prop_321_amatumAffectum`, `prop_322_amorErgaCausam`,
+`prop_323_odiosumAffectum`; registry rows 3p14–3p23 (partial), sixteen
+`ont3-*` vocabulary rows (proved — vocabulary), and the quoted rows 3p15c
+/ 3p15n / 3p17n / 3p18n1 / 3p18n2 / 3p22n / 3p23n (deferred — corollary
+and scholia, the 3p13c/1p19n pattern). `docs/auxiliary_axioms.md` is
+**unchanged**: no Section III entry is added.
+
+**Textual verification (brief vs text)**. The arc's boundary was read
+off `texts/ethica3_la.txt`, not taken from the brief. Two corrections:
+(i) the run is P3p14–P3p23 and the standard reading's "ambition and
+envy" are **not in it** — *invidia* is affect definition XXIII and
+P3p24's corollary, *ambitio* is definition XLIV with P3p29s/P3p31c;
+(ii) P3p17 (ambivalence, *"eandem odio habebimus et simul amabimus"*)
+was omitted from the brief's enumeration but IS in the run and is
+encoded. P3p18's text is *"Homo ex imagine rei præteritæ aut futuræ …"*
+— past/future, not the commentary's "absent things" (the word *absentis*
+does not occur in the file); the row-3p12 note was corrected accordingly.
+
+**Issue**: this is the arc where the affects stop being produced by a
+single object and start being produced by the mind's own history and by
+other minds. Four relations the demonstrationes use have no field at
+this layer, and each one is a *modelling* debt rather than a
+*commitment* debt (see GAP-46's process rule):
+
+- **association** (P3p14): *"Si mens duobus affectibus simul affecta
+  semel fuit"*. The Latin carries three temporal markers (*simul*,
+  *semel*, *postea*) and the register has no temporal operator at all —
+  no occurrence, no ordering, no instant. Rather than fake one,
+  `simulAffecta` carries all three in its name and *postea* enters the
+  theorem as a separate premise (`afficiturMente m a`). Priced: the two
+  bridges `hrecordatio` (2p18's *statim … recordabitur*) and
+  `haffectusExRecordatione` (2p16c2 + D3).
+- **accidental causality** (P3p15–P3p16): *"non per se sed per
+  accidens causa"*. Two bare fields (`causaPerAccidens`, `causaPerSe`)
+  and NO relation between them; the conferral ("association makes x an
+  accidental cause") is `haccidentale` on P3p15, bought. If the field
+  had been defined as "neutral and once conjoined", P3p15 would be true
+  by abbreviation.
+- **resemblance** (P3p16–P3p17): *"aliquid habere simile objecto"*.
+  `similis` is one unanalysed relation, deliberately not Pars I's
+  `sameNature`. The transfer along it (`htranslatioSimilitudinis`)
+  compresses 3p14 → 3p15 → 3p15c, so P3p16's *"ex eo solo"* is what the
+  theorem buys — the imagination's contingency, without a contingency
+  operator: GAP-33's vocabulary is world-indexed and unavailable under
+  the D10/Pars3 hub (D16 deferred the modal hub). Priced, not built.
+- **imagining another's affect** (P3p21–P3p23): *"id quod amat lætitia
+  vel tristitia affectum imaginatur"*. `imaginaturAlterumAffectum` has
+  three places precisely because the affect imagined belongs to another
+  thing; `causaExternaAffectus` stands in for def VI/VII's *"concomitante
+  idea causæ externæ"* with the idea side disclosed as unencoded.
+
+**The time disclosure (P3p18), stated in one place.** P3p18 needs only
+that an image referred to past-or-future be treated like a present one,
+and `junctaImaginiTemporis` — the text's own *"ejus imago juncta est
+imagini temporis præteriti aut futuri"* — gives exactly that as ONE
+unanalysed junction. The two temporal markers are in the statement as
+antecedent conditions and are deliberately NOT consumed by either
+bridge (`_hjuncta`, `_hPraesentis`): the proposition is that the
+time-reference makes no difference. **Hope and fear are the case where
+that vocabulary runs out**: they need (i) a *future*-directed relation
+separable from the past-directed one and (ii) a degree of doubt
+(*"de cujus eventu aliquatenus dubitamus"*). The layer has neither — no
+time ordering, no graded possibility (D16 deferred the modal hub). So
+AFFECTUUM DEFINITIONES XII–XV are quoted rows (3p18n2) with the price
+named, NOT defined: encoding them here would be define-by-abbreviation
+(the D18 refusal) and would make *"non dari spem sine metu neque metum
+sine spe"* true by construction, which is precisely the defect the D18
+refusals exist to prevent.
+
+**Not priced, disclosed as unencoded** (the arc's ungraded family,
+inherited from GAP-46 and extended here):
+- the affect-MAGNITUDE comparisons — P3p21's and P3p23's *"uterque hic
+  affectus major aut minor erit … prout major aut minor est in re
+  amata"*, P3p17's *"æque magno … affectu"*, P3p17n's *"secundum majus
+  et minus"*. No measure of intensity and no order on affects exists.
+  Deliberately NOT a field: an invented `maiorEst` would have no
+  textual content beyond the sentence it was invented for, and a
+  relation with no axioms would licence nothing;
+- *solet* (P3p16/P3p17: *"afficere solet"*) — a habitual modality, no
+  field;
+- *quantum potest* / *quantum in se est* — ungraded, as at GAP-46;
+- the *cupiditatis* limb of P3p15, which the text asserts by *"hac
+  eadem via facile ostendi potest"* with no argument;
+- the body-side of 2p18's association (GAP-41) and the whole imagination
+  machinery behind 2p17/2p44s (GAP-34);
+- *destrui*/*conservari* as imagined contents — carried by
+  `secluditExistentiam`/`ponitExistentiam`, the way the demonstrationes
+  themselves put it.
+
+**Honest strength accounting** (TRANSPARENCY rule 8; the reviewer will
+look here first):
+- `prop_316_similitudoAmorOdium`, `prop_317_amorEtOdiumSimul`,
+  `prop_315_resPerAccidensCausa` are genuine COMPOSITIONS — their
+  conclusions (a disjunction, a conjunction of two different routes, an
+  existential with a conferred label) are implied by no single premise;
+- `prop_314` is a two-bridge composition whose conclusion is one step
+  from each bridge: thin, and said so at the theorem;
+- `prop_319`, `prop_320`, `prop_321`, `prop_323` have conjuncts that are
+  each a single INSTANTIATION of their bridge; the theorem's value is
+  the statement shape (the text's own two-limb structure) and the
+  displayed prices, not derivation. Said so at each theorem;
+- `prop_322` is P3p21 consumed plus ONE bridge (`hamorExCausa`) that
+  carries the entire def-VI step: the *concomitante idea causæ externæ*
+  is priced, not mechanised.
+
+**Resolution path**: GAP-34 (imagination/association) closes
+`hrecordatio` and P3p19's `hjuvat`/`hcoercet`; GAP-41 closes the
+body-side of P3p14/P3p19; a temporal layer (GAP-25's family) with a
+past/future distinction and a graded modality (D16's deferred hub)
+would close `simulAffecta`'s markers and the whole of 3p18n2, and would
+be the first prerequisite of any formalisation of hope and fear; an
+intensity measure would be needed before P3p21/P3p23's amplification
+clause could be stated at all. Each is a relocation, not an elimination.
+Satisfiability: the sixteen new fields are unconstrained `→ Prop`s, so
+the witness world `Pw` extends to a `Pars3World`
+(`Ethica/Pars3/Models/Witness.lean`, now thirty-seven fields, all
+`False`) — no model migration is owed.
+
+**Process note (added on review)**: `opponitur` was a word in P3p6's
+demonstratio with no field, and it was recorded as a §5 hypothesis.
+That is the failure mode GAP-46's new process rule names: a cited step
+that will not mechanise is EITHER a missing commitment OR a missing
+relation, and only the first is a hypothesis. This arc was built the
+other way round — the demonstrationes' relational vocabulary was
+inventoried against the class fields FIRST (16 words, 16 new rows),
+and only what remained became §5 bridges.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-47). Registry rows 3p14–3p23
+(partial), sixteen `ont3-*` rows (proved — vocabulary), 3p15c / 3p15n /
+3p17n / 3p18n1 / 3p18n2 / 3p22n / 3p23n (deferred — quoted).
 
 ---
 
