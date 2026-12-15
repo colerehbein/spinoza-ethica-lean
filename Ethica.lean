@@ -47,6 +47,10 @@ import Ethica.Pars3.Models.AffectusWitness
 import Ethica.Pars3.Models.ImitatioWitness
 import Ethica.Pars3.Models.UltimaWitness
 
+-- Pars IV — De servitute humana
+import Ethica.Pars4.Definitions
+import Ethica.Pars4.Propositions
+import Ethica.Pars4.Models.Witness
+
 -- Future Pars (stubs):
--- import Ethica.Pars4.Definitions   -- De servitute humana
 -- import Ethica.Pars5.Definitions   -- De potentia intellectus

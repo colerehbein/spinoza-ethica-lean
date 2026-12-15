@@ -69,30 +69,36 @@ SECTION_BY_KIND = [
     ("definition", {
         1: "Definitions (I–VIII, plus derived `sameNature`)",
         2: "Pars II definitions (D1\u2013D7) & derived defs",
-        3: "Pars III definitions (opening D1\u2013D3, action/passion, affect definitions I\u2013XLVIII, general definition)"}),
+        3: "Pars III definitions (opening D1\u2013D3, action/passion, affect definitions I\u2013XLVIII, general definition)",
+        4: "Pars IV definitions (I\u2013VIII)"}),
     ("axiom", {
         1: "Axioms (I–VII)",
-        2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)"}),
+        2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)",
+        4: "Pars IV axiom (AXIOMA)"}),
     ("auxiliary", {
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
         1: "Propositions (I–XXXVI)",
         2: "Pars II propositions (P2p1\u2013P2p49)",
-        3: "Pars III propositions (P3p1\u2013P3p59)"}),
+        3: "Pars III propositions (P3p1\u2013P3p59)",
+        4: "Pars IV propositions (P4p1\u2013P4p6)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia",
-        3: "Pars III corollaries & scholia (quoted, not formalised)"}),
+        3: "Pars III corollaries & scholia (quoted, not formalised)",
+        4: "Pars IV corollaries & scholia (quoted, not formalised)"}),
     ("vocabulary", {
         1: "Ontology extensions (P15–P36 arc)",
         2: "Pars II ontology extensions",
-        3: "Pars III ontology extensions"}),
+        3: "Pars III ontology extensions",
+        4: "Pars IV ontology extensions"}),
     ("modal", {
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
         1: "Models (`Ethica/Pars1/Models/`)",
         2: "Pars II composition models",
-        3: "Pars III models"}),
+        3: "Pars III models",
+        4: "Pars IV models"}),
 ]
 
 # Axiom-class field scan paths per pars (check (d)): every `ax<Name> :`
@@ -101,6 +107,7 @@ AXIOM_FIELD_FILES = [
     REPO / "Ethica" / "Pars1" / "Axioms.lean",
     REPO / "Ethica" / "Pars1" / "Causation.lean",
     REPO / "Ethica" / "Pars2" / "Ontology.lean",
+    REPO / "Ethica" / "Pars4" / "Definitions.lean",
 ]
 
 # Definition scan paths per pars (check (d)): every column-0 `def` in
@@ -108,6 +115,7 @@ AXIOM_FIELD_FILES = [
 DEFINITION_FILES = [
     REPO / "Ethica" / "Pars1" / "Definitions.lean",
     REPO / "Ethica" / "Pars2" / "Ontology.lean",
+    REPO / "Ethica" / "Pars4" / "Definitions.lean",
 ]
 
 
@@ -209,7 +217,7 @@ def rows_by_kind(registry):
 def render(registry):
     lines = []
     ap = lines.append
-    ap("# Coverage Map — Pars I–III")
+    ap("# Coverage Map — Pars I–IV")
     ap("")
     ap("> **GENERATED** by `scripts/gen_coverage.py` from `texts/registry.json`")
     ap("> — do not edit by hand. Regenerate with `python3 scripts/gen_coverage.py`.")

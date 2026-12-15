@@ -10423,6 +10423,807 @@
       "gaps": [],
       "pars": 3,
       "notes": "All twenty-four affect definitions XXV–XLVIII and the *affectuum generalis definitio* are inhabited on `Fw` (now thirteen elements: `cupW` a desire, `factumW` a deed added): `AcquiescentiaInSeIpso`/`Gloria` at `joyW`; `Humilitas`/`Poenitentia`/`Pudor` at `sadW`; `Superbia`/`Abjectio` at `mindW`; `Desiderium`/`Aemulatio`/`Gratia`/`Benevolentia`/`Ira`/`Vindicta`/`Crudelitas`/`Timor`/`Audacia`/`Pusillanimitas`/`Consternatio`/`Humanitas`/`Ambitio`/`Luxuria`/`Ebrietas`/`Avaritia`/`Libido` at `cupW`; `AffectusGeneralis` at `imgW`. Disclosed: only the vocabulary class is instantiated (no axiom stack); narrow arbitrary graphs, not textual adequacy; several pre-existing graphs were WIDENED (never narrowed) — `Amor`, `Odium`, `afficiturMente`, `benefecit`, `malefecit`, `plusJustoSentit`, `minusJustoSentit` — and `Homo`, `essentiaDeterminataAdAgendum`, `Idea`, `conatusAdAgendum`, `imaginaturAlterumAffectum` are now inhabited (listed at the theorem); the old V–XXIV theorem is restated on the widened graphs."
+    },
+    {
+      "id": "ont4-certoScimusUtile",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.certoScimusUtile",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per bonum id intelligam quod certo scimus nobis esse utile"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''good'' I mean that which we certainly know to be useful to us."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`certoScimusUtile x` — 'we certainly know x to be useful to us' (P4 D1). **Vocabulary, not an axiom.** Reconciled (L4): no same-stem field; distinct from `Vera`, `intrinsecasVeraeIdeae`, `IdeaAdequata`, `Laetitia`/`Tristitia`, `conducitAdLaetitiam`/`conducitAdTristitiam`, `benefecit`/`malefecit`; no register statement ties them. Consumed by `Bonum` (4d1)."
+    },
+    {
+      "id": "ont4-certoScimusImpedireBonum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.certoScimusImpedireBonum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per malum autem id quod certo scimus impedire quominus boni alicujus simus compotes"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''evil'' I mean that which we certainly know to be a hindrance to us in the attainment of any good."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`certoScimusImpedireBonum x` — 'we certainly know x to hinder our being masters of some good' (P4 D2). **Vocabulary, not an axiom.** Reconciled (L4) with Pars III `Malum` (affect def. XVIII's unary 'is an evil'): distinct, no register statement ties them; `MalumIV` is a separate def over this field and existing `Malum` is not identified with it (L8). Consumed by `MalumIV` (4d2)."
+    },
+    {
+      "id": "ont4-necessarioPonitExistentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.necessarioPonitExistentiam",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "nihil invenimus quod earum existentiam necessario ponat vel quod ipsam necessario secludat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "we find nothing therein, which necessarily asserts their existence or excludes it"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`necessarioPonitExistentiam y x` — 'y necessarily posits x's existence' (P4 D3). **Vocabulary, not an axiom.** Reconciled (L4) with `ponitExistentiam` (P3p19) and `ponitPotentiam` (P3p54): same *ponere* stem, distinct field, no register statement ties them; necessity carried by the name (no modal operator). Consumed by `Contingens` (4d3)."
+    },
+    {
+      "id": "ont4-necessarioSecluditExistentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.necessarioSecluditExistentiam",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "nihil invenimus quod earum existentiam necessario ponat vel quod ipsam necessario secludat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "we find nothing therein, which necessarily asserts their existence or excludes it"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`necessarioSecluditExistentiam y x` — 'y necessarily excludes x's existence' (P4 D3). **Vocabulary, not an axiom.** Reconciled (L4) with `secluditExistentiam` (P3p10/P3p13) and `ponitExistentiam` (P3p19): same *secludere* stem, distinct field, no register statement ties them; necessity in the name. Consumed by `Contingens` (4d3)."
+    },
+    {
+      "id": "ont4-causaDeterminataAdProduci",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.causaDeterminataAdProduci",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "nescimus an ipsæ determinatæ sint ad easdem producendum"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "whether such causes be determined for producing them"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`causaDeterminataAdProduci c x` — 'c is a cause determined to produce x' (P4 D4). **Vocabulary, not an axiom.** Reconciled (L4) with `determinat x y` (P3p2), `determinatAdHocPotiusQuamAdIllud` (affect general def), `CausaAdequata`/`CausaInadaequata` (Pars III): same *determinare*/*causa* families, distinct field, no register statement ties them; *nescimus an* carried by the field's reading. The text's own note cross-refers 1p33s' no-distinction between possible and contingent (recorded at 4d4). Consumed by `Possibile` (4d4)."
+    },
+    {
+      "id": "ont4-diversumTrahunt",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.diversumTrahunt",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "eos qui hominem diversum trahunt"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "those which draw a man in different directions"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`diversumTrahunt a b` — 'affects a and b draw a man in different directions' (P4 D5). **Vocabulary, not an axiom.** Reconciled (L4): no same-stem field; distinct from `aversatur`, `Amor`, `Odium`; no register statement ties them. Consumed by `ContrariiAffectus` (4d5)."
+    },
+    {
+      "id": "ont4-ejusdemGeneris",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.ejusdemGeneris",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quamvis ejusdem sint generis"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "though they are of the same kind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`ejusdemGeneris a b` — 'affects a and b are of the same genus' (P4 D5). **Vocabulary, not an axiom.** Reconciled (L4) with `eiusdemClassis` (P3p46): same grouping territory, distinct fields (*genus* here, *classis vel natio* there), no register statement ties them. Consumed by `ContrariiAffectus` (4d5)."
+    },
+    {
+      "id": "ont4-affectusErgaRemTemporalem",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.affectusErgaRemTemporalem",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Quid per affectum erga rem futuram, præsentem et præteritam intelligam, explicui in scholiis I et II propositionis 18 partis III"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "What I mean by emotion felt towards a thing, future, present, and past, I explained in III. xviii., notes. i. and ii."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`affectusErgaRemTemporalem m a x` — 'a is mind m's affect toward thing x considered as future, present or past' — IS Definition VI (the definition is a cross-reference to 3p18 scholia I–II, deferred rows 3p18n1/3p18n2). **Vocabulary, not an axiom.** Reconciled (L4) with `affectusExImagine`, `junctaImaginiTemporis`, `imagoReiPraeteritae`, `afficiturMente`: distinct, no register statement ties them (not an abbreviation of `affectusExImagine`). Disclosed, not encoded: the distance-limit paragraph (no spatial/temporal distance ordering, GAP-25/47 family). Row 4d6 points at this field."
+    },
+    {
+      "id": "ont4-potestasEfficiendiPerLegesSuaeNaturae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.potestasEfficiendiPerLegesSuaeNaturae",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quatenus potestatem habet quædam efficiendi quæ per solas ipsius naturæ leges possunt intelligi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "in so far as it has the power of effecting what can only be understood by the laws of that nature"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`potestasEfficiendiPerLegesSuaeNaturae x` — 'x has power to effect what can be understood through the laws of its own nature alone' (P4 D8). **Vocabulary, not an axiom.** Reconciled (L4) with `exprimitPotentiam` (P3p6), `augetPotentiam`/`minuitPotentiam` (D3), `ponitPotentiam` (P3p54), `exprimit x y` (Pars I): same *potentia* family, distinct field, no register statement ties them. Consumed by `Virtus` (4d8)."
+    },
+    {
+      "id": "ont4-ideaFalsa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.ideaFalsa",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nihil quod idea falsa positivum habet"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No positive quality possessed by a false idea"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`ideaFalsa x` — 'x is a false idea' (P4p1). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `IdeaAdequata`, `ideaConfusa`; no register statement ties any of them (2p35's falsity-as-privation is priced at P4p1's bridge, not committed as a def). Consumed by `prop_41_falsaeIdeaePositivum`."
+    },
+    {
+      "id": "ont4-positivumIdeae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.positivumIdeae",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quod idea falsa positivum habet"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "positive quality possessed by a false idea"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`positivumIdeae i p` — 'p is something positive that idea i has' (P4p1). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `intrinsecasVeraeIdeae`, `Vera`, `IdeaAdequata`, `ideaConfusa`; no register statement ties them. Consumed by `prop_41_falsaeIdeaePositivum`."
+    },
+    {
+      "id": "ont4-tolliturPraesentiaVeri",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.tolliturPraesentiaVeri",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "tollitur præsentia veri quatenus verum"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "is removed by the presence of what is true, in virtue of its being true"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`tolliturPraesentiaVeri p t` — 'p is removed by the presence of true idea t insofar as it is true' (P4p1). **Vocabulary, not an axiom.** Reconciled (L4) with `destruit` (P3p4) and `secluditExistentiam` (P3p10/P3p13): same removal/exclusion territory, distinct fields, no register statement ties them. Consumed by `prop_41_falsaeIdeaePositivum`; P4p1's scholium (4p1n) contrasts this with the stronger imagination that supervenes."
+    },
+    {
+      "id": "ont4-parsNaturae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.parsNaturae",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Naturæ sumus pars quæ per se absque aliis non potest concipi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "We are only passive, in so far as we are a part of Nature"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`parsNaturae x` — 'x is a part of Nature' (P4p2/P4p4). **Vocabulary, not an axiom.** Reconciled (L4) with `parsCorporis` (Pars II part-of-body) and `inEodemIndividuo`: distinct, no register statement ties them. Consumed by `prop_42_patimurQuatenusNaturaePars`, `prop_44_homoParsNaturae`."
+    },
+    {
+      "id": "ont4-absqueAliisConcipiNonPotest",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.absqueAliisConcipiNonPotest",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quæ per se absque aliis non potest concipi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "which cannot be conceived by itself without other parts"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`absqueAliisConcipiNonPotest x` — 'x cannot be conceived by itself apart from other things' (P4p2). **Vocabulary, not an axiom.** Reconciled (L4) with `perSeConceived` (Pars I Def. III): distinct field; using `¬ perSeConceived` would be a silent type-shift (L8), no register statement ties the two. Consumed by `prop_42_patimurQuatenusNaturaePars`."
+    },
+    {
+      "id": "ont4-potentior",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.potentior",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nulla res singularis in rerum natura datur qua potentior et fortior non detur alia"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "There is no individual thing in nature, than which there is not another more powerful and strong"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`potentior x y` — 'x is more powerful (and stronger) than y' (P4 AXIOMA, P4p3). **Vocabulary, not an axiom.** Reconciled (L4) with `exprimitPotentiam`, `augetPotentiam`/`minuitPotentiam`, `potestasEfficiendiPerLegesSuaeNaturae`: same *potentia* family, distinct comparative field, no register statement ties them. No order axioms committed on it (only the AXIOMA constrains it). Consumed by the axiom and P4p3/P4p4/P4p6."
+    },
+    {
+      "id": "ont4-limitataPotentia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.limitataPotentia",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Vis qua homo in existendo perseverat, limitata est"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The force whereby a man persists in existing is limited"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`limitataPotentia f` — 'force/power f is limited' (P4p3). **Vocabulary, not an axiom.** Reconciled (L4) with `limitedBy` (Pars I Def. II) and `conatus` (P3p6–P3p8): distinct one-place predicate on the force, no register statement ties them. Consumed by `prop_43_visHominisLimitata`, `prop_44`, `prop_46` (via prop_43)."
+    },
+    {
+      "id": "ont4-infiniteSuperaturPotentiaExternorum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.infiniteSuperaturPotentiaExternorum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "a potentia causarum externarum infinite superatur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "is infinitely surpassed by the power of external causes"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`infiniteSuperaturPotentiaExternorum f` — 'force/power f is infinitely surpassed by the power of external causes' (P4p3). **Vocabulary, not an axiom.** Reconciled (L4) with `potentior` and the *potentia* family: distinct; carries the infinite ascent as one unary predicate (no sequence/limit at this layer — GAP-8a/47 family, disclosed). Consumed by `prop_43_visHominisLimitata`, `prop_44`, `prop_46`."
+    },
+    {
+      "id": "ont4-mutationemPatitur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.mutationemPatitur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "ut nullas possit pati mutationes nisi quæ per solam suam naturam possint intelligi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "that he should be capable of undergoing no changes, save such as can be understood through his nature only as their adequate cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`mutationemPatitur h c` — 'h undergoes change c' (P4p4). **Vocabulary, not an axiom.** Reconciled (L4) with `Patitur` (D2 Pars III), `affectioCorporis` (D3), `afficitur` (Pars II): distinct, no register statement ties them. Consumed by `prop_44_homoParsNaturae`."
+    },
+    {
+      "id": "ont4-intelligiturPerSolamNaturam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.intelligiturPerSolamNaturam",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quæ per solam suam naturam possint intelligi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "save such as can be understood through his nature only as their adequate cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`intelligiturPerSolamNaturam c h` — 'change c can be understood through h's nature alone' (P4p4). **Vocabulary, not an axiom.** Reconciled (L4) with `intelligibleThrough` (Pars I A4, CausalWorld), `perSeConceived`: different layers/readings, distinct, no register statement ties them. Consumed by `prop_44_homoParsNaturae`."
+    },
+    {
+      "id": "ont4-definiturPotentiaNostra",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.definiturPotentiaNostra",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "non definitur potentia qua nos in existendo perseverare conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "are not defined by the power, whereby we ourselves endeavour to persist in existing"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`definiturPotentiaNostra p f` — 'passion p's power is defined by our power/conatus f' (P4p5). **Vocabulary, not an axiom.** Reconciled (L4) with `definiturPotentiaCausaeExternae` (the paired definer), `conatus` (P3p6–P3p7), `potentior`: distinct fields, no register statement ties them. Consumed by `prop_45_visPassionisExCausaExterna`, `prop_46`."
+    },
+    {
+      "id": "ont4-definiturPotentiaCausaeExternae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.definiturPotentiaCausaeExternae",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "sed causæ externæ potentia cum nostra comparata"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "but by the power of an external cause compared with our own"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`definiturPotentiaCausaeExternae p x` — 'passion p's power is defined by the power of external cause x compared with our own' (P4p5). **Vocabulary, not an axiom.** Reconciled (L4) with `causaExternaAffectus` (P3 affect defs/P3p22) and `causaExterna` (P3p4/P3p5): distinct; *cum nostra comparata* carried by the name (no comparison/measure operator, GAP-46/47). Consumed by `prop_45_visPassionisExCausaExterna`, `prop_46`."
+    },
+    {
+      "id": "ont4-superatReliquasActiones",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.superatReliquasActiones",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Vis alicujus passionis seu affectus reliquas hominis actiones seu potentiam superare potest"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The force of any passion or emotion can overcome the rest of a man's activities or power"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`superatReliquasActiones p m` — 'the force of affect/passion p overcomes the rest of man m's actions or power' (P4p6). **Vocabulary, not an axiom.** Reconciled (L4) with `potentior` (comparative of things), `infiniteSuperaturPotentiaExternorum` (P4p3, same *superare* stem): distinct fields, no register statement ties them; *potest* and the *seu* pairing carried by the name. Consumed by `prop_46_affectusPertinaciterAdhaeret`."
+    },
+    {
+      "id": "ont4-adhaeretPertinaciter",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.adhaeretPertinaciter",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "ita ut affectus pertinaciter homini adhæreat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "so that the emotion becomes obstinately fixed to him"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`adhaeretPertinaciter p m` — 'affect p adheres pertinaciously to man m' (P4p6). **Vocabulary, not an axiom.** Reconciled (L4): no same-stem field; distinct from `afficiturMente`, `simulAffecta`, `superatReliquasActiones`; no register statement ties them. Consumed by `prop_46_affectusPertinaciterAdhaeret`."
+    },
+    {
+      "id": "4d1",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.Bonum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per bonum id intelligam quod certo scimus nobis esse utile"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''good'' I mean that which we certainly know to be useful to us."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition I — `Bonum x` := `certoScimusUtile x`, a pure def over the new field `certoScimusUtile` (row ont4-certoScimusUtile). Elwes's 'good'; the Preface's relative-exemplar reading is quoted in the Pars IV Definitions header (perfection/imperfection and good/evil as modes of thinking, *una eademque res potest eodem tempore bona et mala et etiam indifferens esse*; good retained relative to the *exemplar humanæ naturæ*). NOT encoded: the exemplar comparison itself (no exemplar-human-nature relation at this layer); the *certo* certainty operator is carried by the field's name. Registry id `4d1` uses the Pars III opening-definitions convention (`3d1`–`3d3` for the opening D1–D3; `3ad*` for the affect defs after P3p59): Pars IV's definitions I–VIII stand at the part's opening, so `4d1`–`4d8`."
+    },
+    {
+      "id": "4d2",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.MalumIV",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per malum autem id quod certo scimus impedire quominus boni alicujus simus compotes"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''evil'' I mean that which we certainly know to be a hindrance to us in the attainment of any good."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition II — `MalumIV x` := `certoScimusImpedireBonum x`, a pure def over the new field (row ont4-certoScimusImpedireBonum). The text's own note *De his præcedentem vide præfationem sub finem* points to the Preface (quoted in the header). **Reconciled (L4/L8) with Pars III's `Malum`** (row ont3-Malum, affect def. XVIII's unary 'is an evil'): same English stem, DIFFERENT vocabulary — no register statement ties them; the existing field is NOT retired or identified with `MalumIV`. Defined as a separate name to avoid a silent type-shift (L8). NOT encoded: the *boni alicujus* quantification/attainment relation (carried by the field's name)."
+    },
+    {
+      "id": "4d3",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.Contingens",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Res singulares voco contingentes quatenus dum ad earum solam essentiam attendimus, nihil invenimus quod earum existentiam necessario ponat vel quod ipsam necessario secludat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Particular things I call ''contingent'' in so far as, while regarding their essence only, we find nothing therein, which necessarily asserts their existence or excludes it."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition III — `Contingens x` := `ResSingularis x ∧ ¬ (∃ y, pertinetEssentiae y x ∧ necessarioPonitExistentiam y x) ∧ ¬ (∃ z, pertinetEssentiae z x ∧ necessarioSecluditExistentiam z x)`. Genus `ResSingularis` (Pars II D7) + the essence restriction `pertinetEssentiae` (Pars II D2) + the two new fields `necessarioPonitExistentiam` / `necessarioSecluditExistentiam` (rows ont4-*; L4-reconciled with `ponitExistentiam`/`secluditExistentiam`/`ponitPotentiam`). The Latin's *vel* is inside the negation: 'nothing that posits OR excludes' → the two negated existentials (L7). *dum ad earum solam essentiam attendimus* carried by the `pertinetEssentiae` restriction (no separate attending predicate). NOT encoded: the modal necessity operator (carried by the field names; GAP-33 family)."
+    },
+    {
+      "id": "4d4",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.Possibile",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Easdem res singulares voco possibiles quatenus dum ad causas ex quibus produci debent, attendimus, nescimus an ipsæ determinatæ sint ad easdem producendum"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Particular things I call ''possible'' in so far as, while regarding the causes whereby they must be produced, we know not, whether such causes be determined for producing them."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition IV — `Possibile x` := `ResSingularis x ∧ ¬ (∃ c, causaDeterminataAdProduci c x)`, over the new field `causaDeterminataAdProduci` (row ont4-causaDeterminataAdProduci; L4-reconciled with `determinat`, `determinatAdHocPotiusQuamAdIllud`, `CausaAdequata`/`CausaInadaequata`). **Text cross-reference recorded verbatim**: *In scholio I propositionis 33 partis I inter possibile et contingens nullam feci differentiam quia ibi non opus erat hæc accurate distinguere* (Elwes: 'In I. xxxiii. note. i., I drew no distinction between possible and contingent, because there was in that place no need to distinguish them accurately') — the earlier scholium is `1p33n1`; no register statement ties `Possibile` to `Contingens` (following the text's own note that 1p33s drew no distinction). The *nescimus an* is carried by the field's reading (no epistemic operator); NOT encoded: the knowing/not-knowing operator and the comparison with our cognition (1p33s's ignorance reading is recorded, not formalised)."
+    },
+    {
+      "id": "4d5",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.ContrariiAffectus",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per contrarios affectus in sequentibus intelligam eos qui hominem diversum trahunt quamvis ejusdem sint generis ut luxuries et avaritia quæ amoris sunt species nec natura sed per accidens sunt contrarii"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''conflicting emotions'' I mean those which draw a man in different directions, though they are of the same kind, such as luxury and avarice, which are both species of love, and are contraries, not by nature, but by accident."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition V — `ContrariiAffectus a b` := `Affectus a ∧ Affectus b ∧ diversumTrahunt a b ∧ ejusdemGeneris a b` — a genus + differentia def over existing `Affectus` (Pars II A3'' vocabulary) plus the two new fields `diversumTrahunt` / `ejusdemGeneris` (rows ont4-*; L4-reconciled). The examples *luxuries et avaritia* are quoted (Pars III's `Luxuria` / `Avaritia` defs, rows 3ad45/3ad47), not turned into conjuncts. **Disclosed, not encoded**: *nec natura sed per accidens sunt contrarii* — no nature-contrariety vs accidental-contrariety distinction at this layer; no `¬ natura` conjunct is added (L7). *hominem* is carried by the field's name (not quantified)."
+    },
+    {
+      "id": "4d6",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.affectusErgaRemTemporalem",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Quid per affectum erga rem futuram, præsentem et præteritam intelligam, explicui in scholiis I et II propositionis 18 partis III, quod vide"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "What I mean by emotion felt towards a thing, future, present, and past, I explained in III. xviii., notes. i. and ii., which see."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition VI — **the definition is a cross-reference**, carried by the field `affectusErgaRemTemporalem m a x` (row ont4-affectusErgaRemTemporalem; L4-reconciled with `affectusExImagine`, `junctaImaginiTemporis`, `imagoReiPraeteritae`, `afficiturMente`). The text cites 3p18's scholia I and II — deferred rows `3p18n1` / `3p18n2` — verbatim, and those rows are cross-referenced here. **Disclosed, not encoded**: the second paragraph on the limit of distinct spatial/temporal imagination (*ut loci sic etiam temporis distantiam non nisi usque ad certum quendam limitem possumus distincte imaginari … omnia æque longe a præsenti distare imaginamur et ad unum quasi temporis momentum referimus*) — no spatial/temporal distance ordering (GAP-25/GAP-47 families). The field doc carries all of this."
+    },
+    {
+      "id": "4d7",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.Finis",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per finem cujus causa aliquid facimus, appetitum intelligo"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By an ''end'', for the sake of which we do something, I mean a desire."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition VII — `Finis x` := `Cupiditas x`, a pure def over existing Pars III vocabulary (affect def. I, row 3ad1). The *appetitus* is folded into `Cupiditas` by the register's own D1 EXPLICATIO anchor *inter appetitum et cupiditatem nulla est differentia* (3p9s; recorded at `Cupiditas` and row `ont3-cupit`). No new field; no `Homo` conjunct added (the *cujus causa aliquid facimus* clause is the definition's relative clause, carried by the name/doc)."
+    },
+    {
+      "id": "4d8",
+      "kind": "definition",
+      "lean": "Ethica.Pars4.Virtus",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Per virtutem et potentiam idem intelligo hoc est (per propositionem 7 partis III) virtus quatenus ad hominem refertur, est ipsa hominis essentia seu natura quatenus potestatem habet quædam efficiendi quæ per solas ipsius naturæ leges possunt intelligi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "By ''virtue'' (''virtus'') and ''power'' I mean the same thing ; that is (III. vii), virtue, in so far as it is referred to man, is a man's nature or essence, in so far as it has the power of effecting what can only be understood by the laws of that nature."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV Definition VIII — `Virtus h` := `Homo h ∧ ∃ e, estActualisEssentia e h ∧ potestasEfficiendiPerLegesSuaeNaturae e`. Genus `Homo`; the *per propositionem 7 partis III* is the existing field `estActualisEssentia` (P3p7's field, row ont3-estActualisEssentia); the differentia is the new field `potestasEfficiendiPerLegesSuaeNaturae` (row ont4-*; L4-reconciled with `exprimitPotentiam` / `augetPotentiam` / `minuitPotentiam` / `ponitPotentiam`). *Per virtutem et potentiam idem intelligo* is carried by the single def name/doc (no separate `Potentia` field, L8 — the text's identification is not committed as a field-equation elsewhere). NOT encoded: the *per solas ipsius naturæ leges* relation (carried by the field name); the general 'power' over all things beyond man (*quatenus ad hominem refertur* restricts to man)."
+    },
+    {
+      "id": "4a1",
+      "kind": "axiom",
+      "lean": "Ethica.Pars4.ax41_nullaResSingularisPotentissima",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nulla res singularis in rerum natura datur qua potentior et fortior non detur alia. Sed quacunque data datur alia potentior a qua illa data potest destrui"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "There is no individual thing in nature, than which there is not another more powerful and strong. Whatsoever thing be given, there is something stronger whereby it can be destroyed."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "Pars IV AXIOMA — `Pars4Axioms.ax41_nullaResSingularisPotentissima` (a stated axiom, the `Pars1Axioms`/`Pars2Axioms` pattern; `ax`-prefixed so the coverage gate enumerates it via `Ethica/Pars4/Definitions.lean` in `AXIOM_FIELD_FILES`). Statement: `∀ x, ResSingularis x → ∃ y, ResSingularis y ∧ y ≠ x ∧ potentior y x ∧ destruit y x`. Encoding: *alia* = `y ≠ x`; *potentior et fortior* folded into `potentior`; *a qua illa data potest destrui* = existing Pars III `destruit` (P3p4); the two sentences are one field (the second with the destroy-clause is the stronger complete form; the first is the same universal without the destroy conjunct, not duplicated as a redundant limb). No order axioms on `potentior` (not stated in the text). Disclosed: the *in infinitum* ascent of P4p3's demonstratio is not in the axiom; it is carried by `infiniteSuperaturPotentiaExternorum`. Witness: `Pars4Axioms P4w` on the finite 2-cycle, disclosed at `Ethica/Pars4/Models/Witness.lean`."
+    },
+    {
+      "id": "4p1",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_41_falsaeIdeaePositivum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nihil quod idea falsa positivum habet, tollitur præsentia veri quatenus verum"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No positive quality possessed by a false idea is removed by the presence of what is true, in virtue of its being true."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_41_falsaeIdeaePositivum` (Pars4/Propositions.lean): `¬ tolliturPraesentiaVeri p t` from `ideaFalsa i`, `Vera t`, `positivumIdeae i p` and the §5 reductio bridge `habsurdum` (carries 2p35 falsity-as-privation, 2p33 no positive, 2p32 true-qua-God, P3p4 no self-destruction; Latin text cites *propositionem 4 partis III*, Elwes's note reads IV. iii — Latin followed, recorded). Proof applies `habsurdum` to the assumed removal (not a restatement; conclusion is the negation). **Not claimed CONSUMED**: `prop_232_omnesIdeaeVerae` is not called — `Vera t` is an explicit premise (2p33/2p35 are not mechanised; their steps live in `habsurdum`). New fields `ideaFalsa`, `positivumIdeae`, `tolliturPraesentiaVeri` (rows ont4-*; L4-reconciled). **PACKAGING**: not near-trivial; one named §5 reductio applied by contradiction. Disclosed not carried: the *quatenus verum* respect; 2p32 not re-run. Scholium 4p1n deferred (row 4p1n)."
+    },
+    {
+      "id": "4p2",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_42_patimurQuatenusNaturaePars",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nos eatenus patimur quatenus Naturæ sumus pars quæ per se absque aliis non potest concipi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "We are only passive, in so far as we are a part of Nature, which cannot be conceived by itself without other parts."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_42_patimurQuatenusNaturaePars` (Pars4/Propositions.lean): `parsNaturae m ∧ absqueAliisConcipiNonPotest m` from `Patitur m` and two independent §5 bridges `hparsNaturae` / `habsqueAliis`, one per conjunct. The proof UNFOLDS the D2 definition `Patitur m` (`∃ e, CausaInadaequata m e`) and feeds the partial-cause witness `e` to both bridges (D2/D1 consumed definitionally). Direction: the demonstratio derives `Patitur → part-of-Nature-not-alone-conceivable`; the converse is not argued and not claimed. New fields `parsNaturae`, `absqueAliisConcipiNonPotest` (rows ont4-*; L4-reconciled with `parsCorporis` and `perSeConceived`). NOT carried: the *quatenus* respect (GAP-18(b) family); *deduci ex solis legibus* is encoded by `CausaInadaequata` per D1. No scholium/corollary at P4p2 (verified)."
+    },
+    {
+      "id": "4p3",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_43_visHominisLimitata",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Vis qua homo in existendo perseverat, limitata est et a potentia causarum externarum infinite superatur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The force whereby a man persists in existing is limited, and is infinitely surpassed by the power of external causes."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_43_visHominisLimitata` (Pars4/Propositions.lean): `limitataPotentia f ∧ infiniteSuperaturPotentiaExternorum f` from `Homo h`, `conatus f h`, `ResSingularis h`, two §5 bridges `hlimit`/`hsuper`, and the instance `[Pars4Axioms Thing]`. Proof **CONSUMES the stated AXIOMA** `Pars4Axioms.ax41_nullaResSingularisPotentissima` (real call: obtains the singular `y ≠ h` more powerful/destroying) and builds both conjuncts at that `y`; the axiom's `y` is genuinely used, not a conclusion-shaped hypothesis. *Vis qua homo in existendo perseverat* read as the Pars III `conatus` relation (`conatus f h`, P3p6–P3p8; no new `vis` field, disclosed). New fields `potentior`, `limitataPotentia`, `infiniteSuperaturPotentiaExternorum` (rows ont4-*; L4-reconciled). NOT carried: the infinite chain A, B, … (no sequence/limit; GAP-8a/47); plural external causes carried by the one axiom-witness `y`. No scholium/corollary at P4p3 (verified)."
+    },
+    {
+      "id": "4p4",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_44_homoParsNaturae",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Fieri non potest ut homo non sit Naturæ pars et ut nullas possit pati mutationes nisi quæ per solam suam naturam possint intelligi quarumque adæquata sit causa"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "It is impossible, that man should not be a part of Nature, or that he should be capable of undergoing no changes, save such as can be understood through his nature only as their adequate cause."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_44_homoParsNaturae` (Pars4/Propositions.lean): `parsNaturae h ∧ ¬ (∀ m', mutationemPatitur h m' → (intelligiturPerSolamNaturam m' h ∧ CausaAdequata h m'))` — the demonstratio's two results conjoined (`parsNaturae h` from the §5 bridge `hpars`; the second limb refuted by the §5 bridge `hcontradictio`, carrying the demonstratio's second reductio). The proof **CONSUMES `prop_43_visHominisLimitata`** (real call, *per propositionem præcedentem*) for `infiniteSuperaturPotentiaExternorum f`. `[Pars4Axioms Thing]` in section because prop_43 uses the axiom. New fields `mutationemPatitur`, `intelligiturPerSolamNaturam` (rows ont4-*; L4-reconciled); `parsNaturae` reused from P4p2. Stated as two limbs (not `¬(¬P ∧ Q)`) so neither limb is vacuous (L2). NOT carried: *per solam suam naturam intelligi* as a relation outside the field; the 1p24c/3p7/1p34 route priced in `hpars`; the 3p4/3p6/1p16/1p21 route priced in `hcontradictio`. Corollary 4p4c deferred (row 4p4c)."
+    },
+    {
+      "id": "4p5",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_45_visPassionisExCausaExterna",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Vis et incrementum cujuscunque passionis ejusque in existendo perseverantia non definitur potentia qua nos in existendo perseverare conamur sed causæ externæ potentia cum nostra comparata"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The power and increase of every passion, and its persistence in existing are not defined by the power, whereby we ourselves endeavour to persist in existing, but by the power of an external cause compared with our own."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_45_visPassionisExCausaExterna` (Pars4/Propositions.lean): `¬ definiturPotentiaNostra p f ∧ definiturPotentiaCausaeExternae p x` from `Passio m p`, `conatus f m`, `causaExternaAffectus x p` and two independent §5 bridges (`hnostra` carrying 3d1/3d2 + 3p7; `hexterna` carrying 2p16). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: each limb is one bridge instance; the conclusion is their conjunction. The *sed* is parsed as `¬ own ∧ external` (L7; no `∨`). New fields `definiturPotentiaNostra`, `definiturPotentiaCausaeExternae` (rows ont4-*; L4-reconciled). `Passio` is D3's EXPLICATIO def; `conatus` is the *potentia qua nos … conamur*; `causaExternaAffectus` is P3 affect-defs/P3p22's external cause. NOT carried: measure of *vis et incrementum* (GAP-46/47); *cum nostra comparata* comparison (field name). No scholium/corollary at P4p5 (verified)."
+    },
+    {
+      "id": "4p6",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_46_affectusPertinaciterAdhaeret",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Vis alicujus passionis seu affectus reliquas hominis actiones seu potentiam superare potest ita ut affectus pertinaciter homini adhæreat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The force of any passion or emotion can overcome the rest of a man's activities or power, so that the emotion becomes obstinately fixed to him."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-57"
+      ],
+      "pars": 4,
+      "notes": "`prop_46_affectusPertinaciterAdhaeret` (Pars4/Propositions.lean): `superatReliquasActiones p m ∧ adhaeretPertinaciter p m` from `Homo m`, `Passio m p`, `conatus f m`, `causaExternaAffectus x p`, `ResSingularis m`, the two bridges `hnostra`/`hexterna` for prop_45, the two bridges `hlimit`/`hsuper` for prop_43, and two §5 bridges `hsuperat`/`hadhaeret`. The proof **CONSUMES `prop_45_visPassionisExCausaExterna`** (real call) for `definiturPotentiaCausaeExternae p x` and **`prop_43_visHominisLimitata`** (real call) for `infiniteSuperaturPotentiaExternorum f`; `hsuperat` carries the *adeoque … superare potest* step, `hadhaeret` the *ita ut … pertinaciter adhæreat* consequent. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: second limb is an instance of `hadhaeret` on the first; content is the composition of the two consumed theorems. New fields `superatReliquasActiones`, `adhaeretPertinaciter` (rows ont4-*; L4-reconciled). The *seu* pairings and *potest* are carried by field names (L7); NOT carried: degree/measure, rest-set as quantified set. Corollary 4p6c deferred (row 4p6c)."
+    },
+    {
+      "id": "4p1n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Intelligitur hæc propositio clarius ex II corollario propositionis 16 partis II"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "This proposition is more clearly understood from II. xvi. Coroll. ii."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.1 — quoted, not formalised. Content: imagination is an idea indicating rather the present constitution of the human body than the nature of the external body (distinctly vs confusedly, *unde fit ut mens errare dicatur*); the sun-at-two-hundred-paces error (error removed when distance known, but not the imagination); the reflection-in-water example; other imaginations (natural constitution or increase/diminution of power) are not contrary to the truth and do not vanish at its presence; a false report can remove a true fear and a false one a true fear (*imaginationes non præsentia veri quatenus verum evanescunt sed quia aliæ occurrunt iis fortiores quæ rerum quas imaginamur, præsentem existentiam secludunt* — 2p17). NOT mechanised: 2p16c2's imagination machinery, 2p17's existence-exclusion, 2p35s's sun discussion (GAP-34/40 family); anchor verbatim, cross-refs as given (II. xvi. Coroll. ii, II. xvii, II. xxxv note)."
+    },
+    {
+      "id": "4p4c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Hinc sequitur hominem necessario passionibus esse semper obnoxium communemque Naturæ ordinem sequi et eidem parere seseque eidem quantum rerum natura exigit, accommodare"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Hence it follows, that man is necessarily always a prey to his passions, that he follows and obeys the general order of nature, and that he accommodates himself thereto, as much as the nature of things demands."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Corollary of Prop. IV.4 — quoted, not formalised. *Hinc sequitur* — follows from P4p4's impossibility (man is a part of Nature and cannot undergo only adequate-cause changes): man is necessarily always subject to passions (*passionibus esse semper obnoxium*), follows and obeys the common order of Nature, and accommodates himself to it as much as the nature of things demands. NOT mechanised: the *semper* / *communem Naturæ ordinem* / *quantum rerum natura exigit* quantifier and order vocabulary; anchor verbatim, cross-reference to P4p4 recorded."
+    },
+    {
+      "id": "4p6c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Affectus quatenus ad mentem refertur nec coerceri nec tolli potest nisi per ideam corporis affectionis contrariæ et fortioris affectione qua patimur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "An emotion, in so far as it is referred to the mind, can only be controlled or destroyed through an idea of a modification of the body contrary to, and stronger than, that which we are undergoing."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Corollary of Prop. IV.6 — quoted, not formalised (with its demonstratio, which invokes P4p6 and the *affectuum generalis definitio*: *Nam affectus quo patimur nec coerceri nec tolli potest nisi per affectum eodem fortiorem eique contrarium (per propositionem præcedentem) hoc est (per generalem affectuum definitionem) nisi per ideam corporis affectionis fortioris et contrariæ affectioni qua patimur*). NOT mechanised: *idea corporis affectionis* and the comparison of contrariety/strength of bodily affection-ideas (GAP-34/46/47 family); anchor verbatim, cross-references as given (P4p6, general affect definition)."
+    },
+    {
+      "id": "cm4_definitionsInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.pars4DefinitionsInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "All eight Pars IV opening definitions and Definition VI's field are inhabited on `P4w` (fifteen elements): `Bonum` at `goodW`; `MalumIV` at `badW`; `Contingens` and `Possibile` at `mindW`; `ContrariiAffectus` at `(affW1, affW2)`; `affectusErgaRemTemporalem` at `(mindW, affW1, thingW)`; `Finis` at `cupW`; `Virtus` at `mindW`. Disclosed: vocabulary-only witness (no Pars I/II axiom stack instantiated); narrow graphs, not textual adequacy; `pertinetEssentiae` and `causaDeterminataAdProduci` are empty (which makes `Contingens`/`Possibile` hold); `Pars4Axioms` is satisfied by a finite 2-cycle (disclosed: no order axioms on `potentior` are committed)."
+    },
+    {
+      "id": "cm4_witness41",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_41",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p1 fires on `P4w`: `¬ tolliturPraesentiaVeri posW trueW` with false idea `falseW`, true idea `trueW`, positive content `posW`; the reductio bridge is discharged non-vacuously because `posW ≠ badPosW` (no `False.elim`). Disclosed: narrow graphs/single instantiation."
+    },
+    {
+      "id": "cm4_witness42",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_42",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p2 fires on `P4w`: `Patitur mindW` inhabited (partial cause `changeW`), both bridges discharged, conclusion `parsNaturae mindW ∧ absqueAliisConcipiNonPotest mindW` holds. Disclosed: narrow graphs; not textual adequacy."
+    },
+    {
+      "id": "cm4_witness43",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_43",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p3 fires on `P4w` consuming `Pars4Axioms`: `limitataPotentia essW ∧ infiniteSuperaturPotentiaExternorum essW` for man `mindW`'s conatus `essW`, with the axiom's finite 2-cycle witness. Disclosed: the *in infinitum* chain is unencoded (the conclusion is via the unary `infiniteSuperatur…` field); finite cycle satisfies the axiom only because no order axioms are committed."
+    },
+    {
+      "id": "cm4_witness44",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_44",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p4 fires on `P4w` consuming `prop_43`: `parsNaturae mindW` and the denial of only-adequate-cause changes, refuted because `mutationemPatitur mindW changeW` holds while `intelligiturPerSolamNaturam changeW mindW` is empty. Disclosed: the emptiness of `intelligiturPerSolamNaturam` is a narrow graph choice, not a claim of the text."
+    },
+    {
+      "id": "cm4_witness45",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_45",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p5 fires on `P4w`: `¬ definiturPotentiaNostra affW1 essW ∧ definiturPotentiaCausaeExternae affW1 bodyW` for passion `affW1` of `mindW` with external cause `bodyW`; both bridges discharged. Disclosed: narrow single-pair graphs."
+    },
+    {
+      "id": "cm4_witness46",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_46",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p6 fires on `P4w` consuming `prop_45` and `prop_43`: `superatReliquasActiones affW1 mindW ∧ adhaeretPertinaciter affW1 mindW`. Disclosed: narrow graphs; no `False.elim`."
     }
   ],
   "static": {
