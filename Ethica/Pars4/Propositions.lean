@@ -849,6 +849,8 @@ theorem prop_413_affectusContingentiPraeteritoRemissior
     hujus) si fortior affectu coercendo sit, eatenus tantum (per
     propositionem 7 hujus) affectum coercere poterit.* Q.E.D.
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).** 
+
     Mechanisation — **CONSUMES `prop_41_falsaeIdeaePositivum`,
     `prop_48_cognitioBoniEtMaliEstAffectus` and
     `prop_47_affectusPerContrariumFortiorem`** (three real calls, the
@@ -872,6 +874,14 @@ theorem prop_413_affectusContingentiPraeteritoRemissior
       cognition IS joy or sadness as conscious) plus the §5 bridge
       `hcognitioAffectus` (joy/sadness is an affect — 3ad2/3ad3's
       definitions do not type it as `Affectus` in the register, disclosed).
+    **NAME VS CONCLUSION (flagged)**: the proposition's sentence is *"vera boni
+    et mali cognitio quatenus vera nullum affectum coercere potest"*; this
+    theorem does NOT assert an absence of coercion. Limb 1 is the
+    demonstratio's intermediate (P4p1's presence-of-the-true step,
+    `¬ tolliturPraesentiaVeri p c`); limb 2 is the *sed tantum quatenus*
+    condition (`coerceturPer a c → …`). The name is the proposition's short
+    handle, not a reading of the conclusion.
+
     **EPISTEMIC (L9)**: `cognitioBoniEtMali c` is the cognition predicate;
     *"quatenus vera"* is carried by `Vera c` (Pars II's truth of an idea)
     on the true side and by `tolliturPraesentiaVeri`'s own *quatenus
@@ -940,6 +950,8 @@ variable [Pars4Axioms Thing]
     affectibus oriuntur, vehementiores esse possunt illa quæ ex vera boni
     et mali cognitione oritur ac proinde (per propositionem 7 hujus)
     eandem coercere vel restinguere poterunt.* Q.E.D.
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).** 
 
     Mechanisation — **CONSUMES `prop_48_cognitioBoniEtMaliEstAffectus`,
     `prop_45_visPassionisExCausaExterna` and
