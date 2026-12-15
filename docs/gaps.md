@@ -3008,7 +3008,7 @@ and scholia, the 3p13c/1p19n pattern). `docs/auxiliary_axioms.md` is
 off `texts/ethica3_la.txt`, not taken from the brief. Two corrections:
 (i) the run is P3p14–P3p23 and the standard reading's "ambition and
 envy" are **not in it** — *invidia* is affect definition XXIII and
-P3p24's corollary, *ambitio* is definition XLIV with P3p29s/P3p31c;
+P3p24's scholium (row 3p24n), *ambitio* is definition XLIV with P3p29s/P3p31c;
 (ii) P3p17 (ambivalence, *"eandem odio habebimus et simul amabimus"*)
 was omitted from the brief's enumeration but IS in the run and is
 encoded. P3p18's text is *"Homo ex imagine rei præteritæ aut futuræ …"*
@@ -3573,28 +3573,55 @@ every new field and fires `prop_325`, `prop_327`, `prop_328`, `prop_329`,
   (`htransmissio`/`htransmissioDolor`) and the def-VII/VI causes
   (`hodioExCausa`/`hamorExCausa`) are §5 bridges; no theorem is consumed
   directly because `prop_323`'s conclusion is a conjunction of both limbs.
-- `prop_325` / `prop_326`: the *affirmare* / *negare* pair on the
-  loved-or-self and hated object — two §5 bridges each (`haffirmare`,
-  `hnegare`); each conjunct is one instantiation.
+- `prop_325` / `prop_326`: **PACKAGING (near-trivial, labelled as such per
+  TRANSPARENCY rule 8)** — the *affirmare* / *negare* pair on the
+  loved-or-self and hated object, two one-line instantiations of two §5
+  bridges each (`haffirmare`, `hnegare`). `conatusAdAffirmandum` /
+  `conatusAdNegandum` are NOT the Pars II `Affirmatio` / `Negatio`
+  primitive (unary 2p49 vocabulary) and no register statement ties them.
+  Disclosed at `prop_325`: the *de nobis deque re amata* scope premise
+  `_hs` is inert (underscore-prefixed, unconsumed), and `haffirmare`
+  quantifies a fresh `x'` free of `a'`, so the conclusion's `x` is an
+  arbitrary Thing unrelated to the affect imagined.
 - `prop_327`: **PACKAGING (near-trivial, labelled as such per TRANSPARENCY
   rule 8)** — a single application of `himitatio` (2p16/2p17
   resemblance-transfer); the bridge carries the whole imitation principle.
   `similis` (existing P3p16 field) is used of affects as the demonstratio
   does; `_hnullus` (*nullo affectu prosecuti*) is deliberately unconsumed.
-- `prop_328`: promoting/removing what conduces to joy/sadness — two §5
-  bridges (`hpromovere`, `hamovere`) carrying 3p12/2p17/2p7c and 3p13/3p20.
-- `prop_329`: doing what men regard with joy / shrinking from it — two §5
-  bridges (`hagere`, `hversio`); de-dicto *imaginamur homines* scope
-  disclosed as unencoded.
-- `prop_330`: glory/shame as internal-cause joy/sadness — two §5 bridges
-  (`hgloria`, `hpudor`); `causaInternaAffectus` prices the idea side as
-  unencoded (mirror of `causaExternaAffectus`).
-- `prop_331`: first limb one application of `hconstantius` whose conclusion
-  is its antecedent (disclosed; *constantius* unencodeable — GAP-47's
-  unencoded-measure family); second limb `hfluctuatio` composes P3p27's
-  imitation with P3p17's `Amor ∧ Odium` (no separate fluctuation field).
-  The *cupere* limb is unformalised (`Cupiditas` is unary; the 3p22
-  odio-limb precedent).
+- `prop_328`: **PACKAGING (near-trivial, labelled as such per TRANSPARENCY
+  rule 8)** — promoting/removing what conduces to joy/sadness, two one-line
+  instantiations of two §5 bridges (`hpromovere`, `hamovere`) carrying
+  3p12/2p17/2p7c and 3p13/3p20. `conducitAdLaetitiam` /
+  `conducitAdTristitiam` tie the affect by NAME ONLY (one-place; unlike
+  `causaExternaAffectus y a` / `causaInternaAffectus x a` which take the
+  affect as an argument); the one-place form was kept because the text
+  names joy/sadness as the target of *conducere* without quantifying an
+  affect value (the `imaginatioDefixa` precedent), disclosed at the field
+  docs and rows.
+- `prop_329`: **PACKAGING (near-trivial, labelled as such per TRANSPARENCY
+  rule 8)** — doing what men regard with joy / shrinking from it, two
+  one-line instantiations of two fresh §5 bridges (`hagere`, `hversio`);
+  the theorem references neither `prop_327` nor `prop_328` (it does not
+  consume them); de-dicto *imaginamur homines* scope disclosed as
+  unencoded.
+- `prop_330`: **PACKAGING (near-trivial, labelled as such per TRANSPARENCY
+  rule 8)** — glory/shame as internal-cause joy/sadness, two one-line
+  instantiations of two fresh §5 bridges (`hgloria`, `hpudor`); the
+  theorem references neither `prop_327` nor `prop_328` (it does not
+  consume them); `causaInternaAffectus` prices the idea side as unencoded
+  (mirror of `causaExternaAffectus`).
+- `prop_331`: **PACKAGING (near-trivial, labelled as such per
+  TRANSPARENCY rule 8; limb 1 is its hypothesis repeated)** — the first
+  conjunct is literally the premise `hamor : Amor m x`: `hconstantius`'s
+  consequent equals its first antecedent (identity bridge), so
+  `hamorAlterius` and `himaginaturAmoris` cannot change the output; the
+  text's *constantius* is unencoded (GAP-47's unencoded-measure family),
+  and a non-vacuous form would need a graded constancy relation or
+  intensity order. Second limb is one instantiation of `hfluctuatio` (a
+  fresh §5 bridge pricing P3p27's imitation on `aversatur` + P3p17's
+  `Amor ∧ Odium`; no separate fluctuation field; no reference to
+  `prop_327`). The *cupere* limb is unformalised (`Cupiditas` is unary;
+  the 3p22 odio-limb precedent).
 
 **Not priced, disclosed as unencoded**: *constantius* and the *plus justo*
 scholia (degree claims, GAP-47 family); de-dicto imagination scope

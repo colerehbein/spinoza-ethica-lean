@@ -1405,7 +1405,7 @@ TRANSPARENCY rule 2 forbids ("promotions never ride along inside a larger
 diff"); and the antecedent assembly (opposition from P3p4) is still being
 narrowed, so the candidate's *shape* may yet change. Keeping it a `def`
 also keeps every `Pars3World` field unconstrained, so the witness world
-(`Ethica/Pars3/Models/Witness.lean`, 39 fields) is untouched.
+(`Ethica/Pars3/Models/Witness.lean`, 48 fields) is untouched.
 
 **Demote path**: the commitment cannot be demoted to Section I or II —
 Section I's bridges are definitional clause-equivalences, and this is a

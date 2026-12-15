@@ -903,7 +903,7 @@ theorem prop_313c_mensAversatur (m c : Thing) (_hm : Mens m) (_hc : Corpus c)
   encoding). The markers were read off `texts/ethica3_la.txt` directly;
   the arc P3p14–P3p23 is TEN propositions, and the standard reading's
   "ambition and envy" do **not** belong to it — *invidia* is affect
-  definition XXIII and P3p24's corollary territory, *ambitio* is
+  definition XXIII and P3p24's scholium territory (row 3p24n), *ambitio* is
   definition XLIV and P3p29s/P3p31c territory. The brief also omitted
   P3p17 (ambivalence, *"eandem odio habebimus et simul amabimus"*), which
   IS in the run. Encoding follows the text.
@@ -1519,8 +1519,9 @@ theorem prop_322_amorErgaCausam (m x y a : Thing)
     Scholium (verified): row 3p23n — *"Hæc lætitia vix solida et absque
     ullo animi conflictu esse potest"*, the anticipation of P3p27's
     pity-for-the-similar. Deferred with its Latin anchor; its content is
-    exactly the "imagining something like oneself" relation P3p27 will
-    need and no row exists yet. Registry row 3p23. -/
+    the "imagining something like oneself" relation — now mechanised at
+    P3p27 on the existing `similis` field (row ont3-similis, the P3p16
+    vocabulary). Registry row 3p23. -/
 theorem prop_323_odiosumAffectum (m x a b : Thing)
     (hodium : Odium m x)
     (htristitia : Tristitia a) (hlaetitia : Laetitia b)
@@ -1612,6 +1613,11 @@ theorem prop_324_odiumAmorErgaCausam (m x y a b : Thing)
     the loved thing, and contrariwise to deny everything we imagine to
     affect it with pain (registry row 3p25).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations — `haffirmare` and `hnegare` —
+    whose consequents are the two conjuncts; the §5 bridges carry the whole
+    *affirmare / negare* content.
+
     LA: *Id omne de nobis deque re amata affirmare conamur quod nos vel rem
     amatam lætitia afficere imaginamur et contra id omne negare quod nos
     vel rem amatam tristitia afficere imaginamur.*
@@ -1637,12 +1643,16 @@ theorem prop_324_odiumAmorErgaCausam (m x y a b : Thing)
       directed at denying it (3p13's exclusion route, priced).
     Conclusion: `(∃ k, conatusAdAffirmandum k x) ∧ (∃ k', conatusAdNegandum k' y)`.
 
-    NOT encoded (disclosed): the *de nobis deque re amata* scope is a
-    disjunction carried by `_hs : s = m ∨ Amor m s` (the register has no
-    part-of-ourselves relation); the *ut præsentia contemplari* gloss is the
-    bridge's work; the content `x`/`y` is a bare Thing (no proposition
-    vocabulary). Disclosed: each conjunct is one instantiation of its
-    bridge. No scholium at P3p25 (verified). Registry row 3p25. -/
+    NOT encoded (disclosed): the *de nobis deque re amata* scope is NOT
+    consumed — it travels as the underscore-prefixed, inert hypothesis
+    `_hs : s = m ∨ Amor m s` (the register has no part-of-ourselves
+    relation); and `haffirmare` quantifies a fresh `x'` free of `a'`, so
+    the conclusion's `x` is an arbitrary Thing with no tie to the affect
+    imagined (the affirmed content is not tied to what was imagined); the
+    *ut præsentia contemplari* gloss is the bridge's work; the content
+    `x`/`y` is a bare Thing (no proposition vocabulary). Disclosed: each
+    conjunct is one instantiation of its bridge. No scholium at P3p25
+    (verified). Registry row 3p25. -/
 theorem prop_325_affirmareNegare (m s x y a b : Thing)
     (_hs : s = m ∨ Amor m s)
     (himagJoy : imaginaturAlterumAffectum m s a)
@@ -1662,6 +1672,11 @@ theorem prop_325_affirmareNegare (m s x y a b : Thing)
 /-- **Prop. III.26** — we endeavour to affirm, concerning the thing we hate,
     everything we imagine to affect it with pain, and contrariwise to deny
     everything we imagine to affect it with joy (registry row 3p26).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations — `haffirmare` and `hnegare` —
+    whose consequents are the two conjuncts; the §5 bridges carry the whole
+    content.
 
     LA: *Id omne de re quam odio habemus, affirmare conamur quod ipsam
     tristitia afficere imaginamur et id contra negare quod ipsam lætitia
@@ -1763,6 +1778,11 @@ theorem prop_327_imitatioAffectuum (m y a : Thing)
     conduce to joy, and to remove or destroy everything we imagine repugnant
     to joy or conducive to sorrow (registry row 3p28).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations — `hpromovere` and `hamovere` —
+    whose consequents are the two conjuncts; the §5 bridges carry the whole
+    promotion/removal content.
+
     LA: *Id omne quod ad lætitiam conducere imaginamur, conamur promovere ut
     fiat; quod vero eidem repugnare sive ad tristitiam conducere imaginamur,
     amovere vel destruere conamur.*
@@ -1820,6 +1840,11 @@ theorem prop_328_promovereAmovere (m x y : Thing)
     regard with joy, and contrariwise shrink from doing what we imagine men
     shrink from (registry row 3p29).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations — `hagere` and `hversio` — whose
+    consequents are the two conjuncts; the §5 bridges carry the whole
+    imitation and doing/aversion content.
+
     LA: *Nos id omne etiam agere conabimur quod homines cum lætitia aspicere
     imaginamur et contra id agere aversabimur quod homines aversari
     imaginamur.*
@@ -1834,13 +1859,15 @@ theorem prop_328_promovereAmovere (m x y : Thing)
     propositionem) id omne quod homines amare sive cum lætitia aspicere
     imaginamur, conabimur agere etc. Q.E.D.*
 
-    Mechanisation — the two limbs, consuming P3p27's imitation and P3p28's
-    promotion principle through the two bridges:
-    - `hagere` : P3p27 + P3p28 — imagining men to regard `x` with joy is an
+    Mechanisation — the two limbs, two fresh §5 bridges (the theorem
+    references neither `prop_327` nor `prop_328`):
+    - `hagere` : fresh §5 bridge pricing the P3p27 imitation and P3p28
+      promotion steps — imagining men to regard `x` with joy is an
       endeavour directed at doing `x` (the `conatusAdAgendum` target);
-    - `hversio` : P3p27's imitation read on `aversatur` — imagining men
-      shrinking from `y` makes us shrink from `y` (the *agere* infinitive
-      folded into the existing `aversatur` field's reading, as at 3p13c).
+    - `hversio` : fresh §5 bridge pricing the P3p27 imitation read on
+      `aversatur` — imagining men shrinking from `y` makes us shrink from
+      `y` (the *agere* infinitive folded into the existing `aversatur`
+      field's reading, as at 3p13c).
     Conclusion: `(∃ k, conatusAdAgendum k x) ∧ aversatur m y`.
 
     NOT encoded (disclosed): the propositional scope *"imaginamur homines
@@ -1868,6 +1895,11 @@ theorem prop_329_agereAversari (m h x y : Thing)
     he has done something which he imagines to affect others with pain, he
     will contemplate himself with pain (registry row 3p30).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations — `hgloria` and `hpudor` —
+    whose consequents are the two conjuncts; the §5 bridges carry the whole
+    glory/shame content.
+
     LA: *Si quis aliquid egit quod reliquos lætitia afficere imaginatur, is
     lætitia concomitante idea sui tanquam causa afficietur sive se ipsum cum
     lætitia contemplabitur. Si contra aliquid egit quod reliquos tristitia
@@ -1887,11 +1919,12 @@ theorem prop_329_agereAversari (m h x y : Thing)
     conscientia sui tanquam causa afficietur sive seipsum cum lætitia
     contemplabitur et contra. Q.E.D.*
 
-    Mechanisation — the two limbs, with the text's own two ingredients
-    (*opinion about others* + *consciousness of self as cause*):
-    - `hgloria` : P3p27 transmission + 2p19/2p23 self-consciousness +
-      def-internal-cause — imagining others affected with joy by one's deed
-      yields joy with an internal-cause structure;
+    Mechanisation — the two limbs, two fresh §5 bridges (the theorem
+    references neither `prop_327` nor `prop_328`), with the text's own two
+    ingredients (*opinion about others* + *consciousness of self as cause*):
+    - `hgloria` : fresh §5 bridge pricing P3p27's transmission + 2p19/2p23
+      self-consciousness + def-internal-cause — imagining others affected
+      with joy by one's deed yields joy with an internal-cause structure;
     - `hpudor` : the same on the pain side.
     Conclusion:
     `(∃ c, Laetitia c ∧ afficiturMente m c ∧ causaInternaAffectus m c) ∧
@@ -1934,6 +1967,18 @@ theorem prop_330_gloriaPudor (m o e a b : Thing)
     it more constantly; but if we imagine him to shrink from what we love,
     we shall suffer vacillation of mind (registry row 3p31).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8;
+    limb 1 is its hypothesis repeated).** The first conjunct is literally
+    the premise `hamor : Amor m x`: `hconstantius`'s consequent equals its
+    first antecedent (identity bridge), so `hamorAlterius` and
+    `himaginaturAmoris` cannot change the output and the conclusion's first
+    conjunct is `hamor` itself — the text's content *constantius* (more
+    steadfastly) is unencoded. The signature shows it: `hamor : Amor m x`
+    appears verbatim as the first conjunct. A non-vacuous form would
+    require a graded constancy relation or intensity order (GAP-47's
+    unencoded-measure family), absent from the register. The second limb is
+    one instantiation of its bridge.
+
     LA: *Si aliquem imaginamur amare vel cupere vel odio habere aliquid
     quod ipsi amamus, cupimus vel odio habemus, eo ipso rem constantius
     amabimus, etc. Si autem id quod amamus, eum aversari imaginamur vel
@@ -1953,21 +1998,23 @@ theorem prop_330_gloriaPudor (m o e a b : Thing)
     eodem ergo tempore hoc idem amabimus et aversabimur sive (vide scholium
     propositionis 17 hujus) animi fluctuationem patiemur. Q.E.D.*
 
-    Mechanisation — the text's two limbs:
-    - `hconstantius` : P3p27 consumed + the new-cause step — given we love
-      `x` and imagine `h` loving `x`, we love `x` (the degree *constantius*
-      is unencoded; see below);
-    - `hfluctuatio` : P3p27 on `aversatur` + P3p17's ambivalence — loving
-      `x` while imagining `h` averse to `x` yields `Amor m x ∧ Odium m x`,
-      which is what *animi fluctuatio* names at 3p17s (no separate
-      fluctuation field is invented).
+    Mechanisation — the text's two limbs, two fresh §5 bridges (the
+    theorem references neither `prop_327` nor `prop_328`):
+    - `hconstantius` : an IDENTITY bridge — its consequent is its own first
+      antecedent (`Amor m' x'`), so limb 1 returns `hamor` unchanged (the
+      text's *constantius* is unencoded; see the PACKAGING note above);
+    - `hfluctuatio` : fresh §5 bridge pricing P3p27 on `aversatur` +
+      P3p17's ambivalence — loving `x` while imagining `h` averse to `x`
+      yields `Amor m x ∧ Odium m x`, which is what *animi fluctuatio*
+      names at 3p17s (no separate fluctuation field is invented).
     Conclusion: `(Amor m x) ∧ (Amor m x ∧ Odium m x)`.
 
-    HONEST STRENGTH: the first conjunct is a single application of
-    `hconstantius` and its conclusion is already the antecedent `hamor`; its
-    *constantius* (more steadfastly) is a degreeless comparison the register
-    cannot state — disclosed, not faked (GAP-47's unencoded-measure family).
-    The second conjunct is the real composition (P3p27 + P3p17 pattern).
+    HONEST STRENGTH: limb 1 is vacuous — the conclusion is the antecedent
+    `hamor` repeated, and `hamorAlterius`, `himaginaturAmoris` and
+    `hconstantius` are unused for it; *constantius* is a degreeless
+    comparison the register cannot state, disclosed not faked (GAP-47's
+    unencoded-measure family). The second conjunct is the real composition
+    (P3p27's imitation priced as a bridge + P3p17's pattern).
 
     NOT encoded (disclosed): *cupere* and the *odio habere* limbs — the
     text's *etc.*; `Cupiditas` is unary (essence determined to act) and the

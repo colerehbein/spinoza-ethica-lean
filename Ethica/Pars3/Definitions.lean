@@ -643,8 +643,14 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       Same conatus-target shape as `conatusAdImaginandum` /
       `conatusAdRecordandum`; a separate field because *affirmare* is not
       *imaginari* and the proposition names a distinct target. The content
-      `x` is the "id omne" affirmed. Vocabulary, no constraint. Registry
-      row ont3-conatusAdAffirmandum. -/
+      `x` is the "id omne" affirmed. **NOT the same primitive as Pars II's
+      `Affirmatio`** (2p49 vocabulary, `Ethica/Pars2/Ontology.lean`,
+      `Affirmatio : Thing → Prop`): `Affirmatio` is a unary property of a
+      mode of thinking, whereas this is a two-place endeavour-target
+      relation, and **no register statement ties the two** (no definition,
+      no bridge) — the 2p48s *affirmandi/negandi* vocabulary and P3p25's
+      *affirmare conamur* are left unreconciled beyond the name. Vocabulary,
+      no constraint. Registry row ont3-conatusAdAffirmandum. -/
   conatusAdAffirmandum : Thing → Thing → Prop
 
   /-- `conatusAdNegandum k x` : "endeavour `k` is directed at denying
@@ -653,15 +659,28 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       negare quod ipsam lætitia afficere imaginamur"*. Kept apart from
       `conatusAdAffirmandum` as the *contra* pair the text names (the
       `secluditExistentiam`/`ponitExistentiam` discipline: no relation
-      between the two is committed). Vocabulary, no constraint. Registry
-      row ont3-conatusAdNegandum. -/
+      between the two is committed). **NOT the same primitive as Pars II's
+      `Negatio`** (2p49 vocabulary, `Ethica/Pars2/Ontology.lean`,
+      `Negatio : Thing → Prop`): `Negatio` is a unary property of a mode of
+      thinking, whereas this is a two-place endeavour-target relation, and
+      **no register statement ties the two** (no definition, no bridge).
+      Vocabulary, no constraint. Registry row ont3-conatusAdNegandum. -/
   conatusAdNegandum : Thing → Thing → Prop
 
   /-- `conducitAdLaetitiam x` : "`x` conduces to joy" — P3p28's *"Id omne
       quod ad lætitiam conducere imaginamur"*. One-place predicate because
       the text's *conducere* is directed at an affect (joy), not at a
-      second thing; `Laetitia` is the affect vocabulary's primitive.
-      Vocabulary, no constraint. Registry row ont3-conducitAdLaetitiam. -/
+      second thing; `Laetitia` is the affect vocabulary's primitive. The tie
+      to `Laetitia` is NAME-ONLY — nothing in the register forces an `x`
+      with `conducitAdLaetitiam x` to relate to any actual `Laetitia`
+      (unlike `causaExternaAffectus y a` / `causaInternaAffectus x a`, which
+      take the affect as an argument). The one-place form was kept because
+      the proposition names joy as the target of *conducere* without
+      quantifying an affect value and no affect-argument relation was
+      invented; this is the `imaginatioDefixa` precedent (the name carries
+      the textual linkage without a definitional or relational tie).
+      Disclosed, not hidden. Vocabulary, no constraint. Registry row
+      ont3-conducitAdLaetitiam. -/
   conducitAdLaetitiam : Thing → Prop
 
   /-- `conducitAdTristitiam x` : "`x` conduces to sadness" — P3p28's *"quod
@@ -669,8 +688,16 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       *repugnare* (be repugnant to joy) clause is FOLDED into this field by
       the text's own *sive* pairing (the `oriturEx` / `augetPotentiam`
       precedent): the register has no separate "repugnant to joy" field
-      and the sentence treats the two as one reading. Vocabulary, no
-      constraint. Registry row ont3-conducitAdTristitiam. -/
+      and the sentence treats the two as one reading. The tie to `Tristitia`
+      is NAME-ONLY — nothing in the register forces an `x` with
+      `conducitAdTristitiam x` to relate to any actual `Tristitia` (unlike
+      `causaExternaAffectus y a` / `causaInternaAffectus x a`, which take
+      the affect as an argument); the one-place form was kept because the
+      proposition names sadness as the target of *conducere* without
+      quantifying an affect value, and no affect-argument relation was
+      invented (the `imaginatioDefixa` precedent). Disclosed, not hidden.
+      Vocabulary, no constraint. Registry row
+      ont3-conducitAdTristitiam. -/
   conducitAdTristitiam : Thing → Prop
 
   /-- `conatusAdPromovendum k x` : "endeavour `k` is directed at promoting
