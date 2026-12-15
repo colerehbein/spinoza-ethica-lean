@@ -590,6 +590,161 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `ont-aversatur`. -/
   aversatur : Thing → Thing → Prop
 
+  /-- `aptaAdPluraPercipiendum m` : "`m` is apt (fitted) to perceive very
+      many things" — 2p14's *"Mens humana apta est ad plurima
+      percipiendum"*. Vocabulary, no constraint. Disclosed: (i) "plurima"
+      is folded into the predicate — no counting framework (GAP-8a's
+      family); the 2p14 theorem carries it by two distinct perceived
+      affections (the 2a4 "multis modis" two-witness precedent); (ii) the
+      comparative clause *"et eo aptior quo ejus corpus pluribus modis
+      disponi potest"* is NOT carried: no degree measure and no *quo …
+      eo* correlative operator exist (the 2p13n aptitude-comparison note,
+      row 1p9 / D5's family) — the field carries the positive *apta* limb
+      only, the comparative is disclosed as unencoded. Reconciled (L4)
+      with Pars V's `aptiorAdResTertioCognitionisGenereIntelligendum`
+      (P5p26) and Pars IV's `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`
+      (P4p38): distinct, no register tie. Registry row
+      ont2-aptaAdPluraPercipiendum. Consumed by `prop_214_mensAptaAdPluraPercipiendum`. -/
+  aptaAdPluraPercipiendum : Thing → Prop
+
+  /-- `compositaExPluribusIdeis i` : "idea `i` is composed of very many
+      ideas" — 2p15's *"non est simplex sed ex plurimis ideis
+      composita"*. Vocabulary, no constraint. Disclosed: (i) *non est
+      simplex* is not separately encoded — no simplicity predicate
+      exists; the corrective *"non simplex sed …"* is read as the
+      assertion of composition; (ii) there is no part-of-idea relation at
+      this layer — the body-part relation is `parsCorporis` (bodies), so
+      the composition is the unary predicate's reading and the 2p15
+      bridge carries it (GAP-66; GAP-34's/41's family); (iii) "ex
+      plurimis" is carried by two distinct component parts and their two
+      ideas (the 2a4 two-witness convention). Reconciled (L4): distinct
+      from `parsCorporis`, `pertinetEssentiae`, `IdeaAdequata`; no
+      register tie. Registry row ont2-compositaExPluribusIdeis.
+      Consumed by `prop_215_ideaMentisComposita`. -/
+  compositaExPluribusIdeis : Thing → Prop
+
+  /-- `involvitNaturam x y` : "`x` involves the nature of `y`" — 2p16's
+      *"involvere debet naturam corporis humani et simul naturam corporis
+      externi"* (of the idea of a mode) and 2p17's *"modo qui naturam
+      corporis alicujus externi involvit"* (of the mode itself).
+      Vocabulary, no constraint. Argument order subject-first (the
+      involving thing, then the nature involved) — as the Latin has it in
+      both places. Reconciled (L4): distinct from `involvitEssentiamDei`
+      (unary, 2p45's idea-involves-God's-essence), `involvitAffirmationem`
+      (2p49) and `involvesExistence` (Pars I Def. I): the relation
+      inventory's "involvit" entry (flagged PARTIAL: only the
+      essence/affirmation special cases existed) now has its nature-slot
+      form; no register statement ties them (GAP-34's family prices the
+      involvement's content). Registry row ont2-involvitNaturam.
+      Consumed by `prop_216_ideaInvolvitNaturamUtriusque`, `prop_217_…`,
+      `prop_225_…`, `prop_227_…`. -/
+  involvitNaturam : Thing → Thing → Prop
+
+  /-- `involvitCognitionemAdequatam a x` : "`a` involves an adequate
+      cognition of `x`" — the negative claims 2p24, 2p25, 2p27:
+      *"adaequatam cognitionem … non involvit"* (2p24, 2p27) and
+      *"adaequatam … cognitionem non involvit"* (2p25). Subject `a` is a
+      mind (2p24) or an idea (2p25, 2p27); `x` is the thing known (or the
+      part). Vocabulary, no constraint. Held as a primitive and
+      deliberately NOT a `def` over `IdeaAdequata`/`ideaOf`: defining it
+      would make the three negative propositions true by abbreviation and
+      swallow their priced bridges. Reconciled (L4): distinct from
+      `involvitNaturam` (2p16, nature-involvement), `involvitEssentiamDei`
+      (2p45), `involvitAffirmationem` (2p49); `IdeaAdequata` (D4) is the
+      adequate-cognition counterpart named but NOT tied (no register
+      statement equates them; the negative propositions' bridges carry the
+      adequacy claim). Disclosed (L7): *involvere* + *adaequata cognitio*
+      are folded into one binary predicate. Registry row
+      ont2-involvitCognitionemAdequatam. Consumed by `prop_224_…`,
+      `prop_225_…`, `prop_227_…`. -/
+  involvitCognitionemAdequatam : Thing → Thing → Prop
+
+  /-- `utPraesensContemplatur m x` : "mind `m` contemplates `x` as present
+      (to itself)" — 2p17's *"mens humana idem corpus externum ut actu
+      existens vel ut sibi praesens contemplabitur"* and 2p17c's *"velut
+      praesentia essent"*. Vocabulary, no constraint. Argument order
+      subject-first (the mind, then what is regarded). Disclosed: *"ut
+      actu existens vel ut sibi praesens"* — the two *vel* alternatives
+      are one regard (Elwes: "as actually existing, or as present to
+      itself"); the *actu existens* half is the same content as the
+      D7/`ResSingularis` flattening of 2p13 (disclosed, L8), folded into
+      the name. No time-index slot: the *donec* persisting-until is the
+      2p17 theorem's `hseclud` boundary condition, not a field (no
+      temporal operator at this layer — GAP-25's family). Reconciled
+      (L4) with `necessarioContemplatur` / `contingenterContemplatur`
+      (2p44) and `subSpecieAeternitatis` (2p44c2): same contemplari
+      family, different mode-of-regarding, no register tie. Registry row
+      ont2-utPraesensContemplatur. Consumed by `prop_217_contemplaturUtPraesens`. -/
+  utPraesensContemplatur : Thing → Thing → Prop
+
+  /-- `simulAffectumSemel c y₁ y₂` : "body `c` was once affected by bodies
+      `y₁` and `y₂` together" — 2p18's *"Si corpus humanum a duobus vel
+      pluribus corporibus simul affectum fuerit semel"*. Vocabulary, no
+      constraint. Temporal disclosure (the `simulAffecta` precedent):
+      *simul* (at the same time) and *semel* (once) are carried by this
+      relation's name; the *postea* of the consequent is the separate
+      premise `imaginatur m y₁` of the theorem. No temporal operator at
+      this layer (GAP-25's family / D5). "duobus vel pluribus" → two
+      distinct witnesses `y₁ ≠ y₂` (the 2a4 precedent). Reconciled (L4)
+      with Pars III's `simulAffecta m a b`: that field's subject is a MIND
+      and its objects are affects (3p14's *"duobus affectibus simul
+      affecta semel"*); this field's subject is a BODY and its objects
+      external BODIES (2p18) — distinct relations, no register statement
+      ties them; `simulAffecta` is NOT hoisted. Registry row
+      ont2-simulAffectumSemel. Consumed by `prop_218_imaginaturDuoRecordatur`. -/
+  simulAffectumSemel : Thing → Thing → Thing → Prop
+
+  /-- `secluditExistentiam i c` : "`i` excludes the existence of `c`" —
+      HOISTED to `Pars2World` (D26's rule: the word occurs in Pars II and
+      Pars III; Pars III extends Pars II, so every Pars III consumer still
+      resolves the field). 2p17's *"donec corpus afficiatur affectu qui
+      ejusdem corporis existentiam vel praesentiam secludat"* (the
+      Pars II anchor), P3p10's *"Idea quæ corporis nostri existentiam
+      secludit"* and P3p13's *"rerum … quæ horum existentiam
+      secludunt"*. One relation for all occurrences (the `oriturEx`
+      one-relation precedent). Vocabulary, no constraint. Registry row
+      ont3-secluditExistentiam (id kept; lean ref now `Ethica.Pars2.secluditExistentiam`). -/
+  secluditExistentiam : Thing → Thing → Prop
+
+  /-- `recordatur m b` : "mind `m` remembers (recalls) `b`" — HOISTED to
+      `Pars2World` (D26's rule). 2p18's *"ubi mens postea eorum aliquod
+      imaginabitur, statim et aliorum recordabitur"* (the Pars II anchor)
+      and P3p14's demonstratio: *"ubi mens postea eorum alterutrum
+      imaginatur, statim et alterius recordabitur (per propositionem 18
+      partis II)"*. The *statim* (straightway) is 2p18's association (no
+      temporal operator; `recordatur` carries the recall only), and
+      *recordari* is kept apart from `imaginari` for the reason recorded
+      at `conatusAdRecordandum`: the text contrasts them (P3p12 imagines,
+      P3p13 remembers what excludes). Vocabulary, no constraint. Registry
+      row ont3-recordatur (id kept; lean ref now `Ethica.Pars2.recordatur`). -/
+  recordatur : Thing → Thing → Prop
+
+  /-- `imaginatur m x` : "`m` imagines `x`" — HOISTED to `Pars2World`
+      (D26's rule: the word occurs in Pars II 2p17s/2p18 and throughout
+      Pars III; Pars III extends Pars II). The Pars II anchor is 2p18's
+      *"ubi mens postea eorum aliquod imaginabitur"* (and 2p17s's
+      *"imaginemur"* / 2p18s *"imaginatur"*); the Pars III anchors are
+      P3p19's *"Qui id quod amat destrui imaginatur"* and P3p20's *"Qui id
+      quod odio habet, destrui imaginatur"*. The register carries
+      imagination otherwise only through `imaginatioDefixa` (D4's wonder)
+      and the two conatus-target relations, none of which is "m imagines
+      x". In P3p19/P3p20 `x` here is the image, not the imagined content:
+      the destruction/preservation is carried by the image's relation to
+      the loved thing (`secluditExistentiam` / `ponitExistentiam`), which
+      is how the demonstrationes themselves put it.
+
+      **Reconciled (L4) with the affect definitions V–XXIV — disclosed
+      content shift, same field.** In `Commiseratio` (XVIII, row 3ad18)
+      the same two-place field carries the imagined CONTENT, not an image:
+      `imaginatur m y` is "m imagines another y" and `imaginatur m e` is
+      "m imagines an evil e" (the Latin *alteri quem nobis similem esse
+      imaginamur* / *mali quod … evenit*). No new field was added and no
+      register statement equates the image-reading with the
+      content-reading; the two readings are kept apart by this disclosure.
+      Vocabulary, no constraint. Registry row ont3-imaginatur (id kept;
+      lean ref now `Ethica.Pars2.imaginatur`). -/
+  imaginatur : Thing → Thing → Prop
+
 open Pars2World
 
 variable {Thing : Type u} [Pars2World Thing]

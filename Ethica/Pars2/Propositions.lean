@@ -1,6 +1,6 @@
 /-
-  Spinoza, *Ethica* Pars II — Propositiones (P2p1–P2p13, P2p19–P2p23,
-  P2p38–P2p41).
+  Spinoza, *Ethica* Pars II — Propositiones (P2p1–P2p18, P2p19–P2p27,
+  P2p32, P2p38–P2p49).
 
   The Pars II propositions encoded over the composition hub
   (`Ethica/Pars2/Composition.lean`, DECISIONS D10): every theorem
@@ -62,6 +62,20 @@
     vocabulary). All §5 pricings are GAP-44; the scholia are quoted
     (rows 2p43n / 2p44n / 2p47n / 2p48n / 2p49n), with 2p43n's
     *"veritas norma sui et falsi est"* anchored verbatim.
+  - 2p14–2p18 (the GAP-66 gap-fill): apta (2p14, PACKAGING+CONSUMES —
+    consumes `prop_212` twice), composita (2p15, PACKAGING),
+    involvitNaturam (2p16, PACKAGING), utPraesensContemplatur (2p17,
+    PACKAGING+CONSUMES — consumes `prop_216`), imaginatur/recordatur
+    (2p18, PACKAGING). All §5 pricings are GAP-66; deferred rows
+    2p16c1 / 2p16c2 / 2p17c / 2p17n / 2p18n.
+  - 2p24–2p27 (the same GAP-66 block): the negative knowledge claims —
+    2p24, 2p26 PACKAGING; 2p25, 2p27 PACKAGING+CONSUMES (consume
+    `prop_216` and use A46). Deferred row 2p26c. The six new fields
+    (`aptaAdPluraPercipiendum`, `compositaExPluribusIdeis`,
+    `involvitNaturam`, `involvitCognitionemAdequatam`,
+    `utPraesensContemplatur`, `simulAffectumSemel`) and the three
+    HOISTED fields (`secluditExistentiam`, `recordatur`, `imaginatur`)
+    carry ont2-* rows; non-vacuity in `Models/GapFillWitness.lean`.
 -/
 import Ethica.Pars2.Composition
 import Ethica.Pars1.Propositions2
@@ -1457,6 +1471,460 @@ theorem prop_213_mindObjectIsBody (hexists : ∃ g : Thing, IsGod g)
 
 end prop_213
 
+/-! ### Propositio II.14 — the mind is apt to perceive very many things -/
+
+section prop_214
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.14** — the human mind is apt to perceive very many
+    things, and is the more apt the more its body can be disposed in
+    many ways (registry row 2p14).
+
+    LA: *Mens humana apta est ad plurima percipiendum et eo aptior quo
+    ejus corpus pluribus modis disponi potest.*
+    EN (Elwes): "The human mind is capable of perceiving a great number
+    of things, and is so in proportion as its body is capable of
+    receiving a great number of impressions."
+
+    Demonstratio (quoted): *Corpus enim humanum (per postulata 3 et 6)
+    plurimis modis a corporibus externis afficitur disponiturque ad
+    corpora externa plurimis modis afficiendum. At omnia quæ in corpore
+    humano contingunt (per propositionem 12 hujus) mens humana
+    percipere debet; est ergo mens humana apta ad plurima percipiendum
+    et eo aptior etc.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES:
+    `prop_212_objectPerceived` (real call, twice — *per propositionem 12
+    hujus*), which supplies `percipitur f₁`, `InGod f₁` and the idea of
+    `f₁` (and likewise for `f₂`) from 2p12's machinery. PRICED: §5
+    bridge `hapta` (GAP-66) — when the body admits two distinct
+    affections the mind is `aptaAdPluraPercipiendum`; "plurima" is
+    carried by the two distinct witnesses `f₁ ≠ f₂` (the 2a4 "multis
+    modis" two-witness precedent; no counting — GAP-8a's family). The
+    demonstratio's own route (2p12's perception → aptitude) has no
+    register step, so the bridge is the priced conclusion; option (b) of
+    the 2p12 pricing pattern.
+    **Postulates**: the demonstratio cites post. 3 and post. 6; the
+    two-witness content of "plurimis modis … afficitur" IS the free
+    hypotheses `haff₁`, `haff₂`, `hne` (afficitur c f₁ ∧ afficitur c f₂ ∧
+    f₁ ≠ f₂). Post. 3's own `afficiturExterno` field and post. 6's
+    `disponitPotest` are NOT called: neither is the relation 2p12's
+    perception machinery runs on (`afficitur` is), and *disponitur ad* /
+    *disponi potest* (passive) is not the active `disponitPotest`
+    (disclosed; L5).
+    **Not carried (disclosed, L7)**: the comparative clause *et eo
+    aptior quo ejus corpus pluribus modis disponi potest* — no degree
+    measure and no *quo … eo* correlative operator exist (the 2p13n
+    aptitude-comparison note, row 1p9 / D5's family); the field
+    `aptaAdPluraPercipiendum` carries the positive *apta ad plurima*
+    limb only; the comparative is disclosed as unencoded.
+    **VOCABULARY (L4)**: one new unary field `aptaAdPluraPercipiendum`,
+    reconciled with Pars V's
+    `aptiorAdResTertioCognitionisGenereIntelligendum` (P5p26) and Pars
+    IV's `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`
+    (P4p38): distinct, no register tie.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the aptitude;
+    the conclusion conjoins the aptitude with the two perceived
+    affections and the derived `InGod`/idea halves. No scholium or
+    corollary at 2p14 (verified). Registry row 2p14. -/
+theorem prop_214_mensAptaAdPluraPercipiendum
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hmindpercipit : ∀ c f m : Thing, Mens m → afficitur c f →
+      (∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m) →
+      percipitur f)
+    (hapta : ∀ m c : Thing, Mens m → CorpusHumanum c →
+      (∃ f₁ f₂ : Thing, afficitur c f₁ ∧ afficitur c f₂ ∧ f₁ ≠ f₂) →
+      aptaAdPluraPercipiendum m)
+    (c f₁ f₂ m : Thing) (hc : Corpus c) (hhc : CorpusHumanum c) (hm : Mens m)
+    (hconst : ∃ i : Thing, Idea i ∧ ideaOf i c ∧ pertinetEssentiae i m)
+    (haff₁ : afficitur c f₁) (haff₂ : afficitur c f₂) (hne : f₁ ≠ f₂) :
+    aptaAdPluraPercipiendum m ∧
+      (percipitur f₁ ∧ InGod hexists f₁ ∧
+        (∃ k : Thing, Idea k ∧ ideaOf k f₁ ∧ InGod hexists k)) ∧
+      (percipitur f₂ ∧ InGod hexists f₂ ∧
+        (∃ k : Thing, Idea k ∧ ideaOf k f₂ ∧ InGod hexists k)) := by
+  obtain ⟨hp₁, hg₁, hk₁⟩ :=
+    prop_212_objectPerceived hexists hideaform hmindpercipit c f₁ m hc haff₁ hm hconst
+  obtain ⟨hp₂, hg₂, hk₂⟩ :=
+    prop_212_objectPerceived hexists hideaform hmindpercipit c f₂ m hc haff₂ hm hconst
+  exact ⟨hapta m c hm hhc ⟨f₁, f₂, haff₁, haff₂, hne⟩,
+    ⟨hp₁, hg₁, hk₁⟩, ⟨hp₂, hg₂, hk₂⟩⟩
+
+end prop_214
+
+/-! ### Propositio II.15 — the idea of the mind is composite -/
+
+section prop_215
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.15** — the idea which constitutes the formal being of the
+    human mind is not simple, but composed of very many ideas (registry
+    row 2p15).
+
+    LA: *Idea quæ esse formale humanæ mentis constituit non est simplex
+    sed ex plurimis ideis composita.*
+    EN (Elwes): "The idea, which constitutes the actual being of the
+    human mind, is not simple, but compounded of a great number of
+    ideas."
+
+    Demonstratio (quoted): *Idea quæ esse formale humanæ mentis
+    constituit, est idea corporis (per propositionem 13 hujus) quod
+    (per postulatum 1) ex plurimis valde compositis individuis
+    componitur. At cujuscunque individui corpus componentis datur
+    necessario (per corollarium propositionis 8 hujus) in Deo idea;
+    ergo (per propositionem 7 hujus) idea corporis humani ex plurimis
+    hisce partium componentium ideis est composita.*
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)**: no proposition is called. DERIVED: the constituting idea `i`
+    with its object `x` (2p11's `hconstituiturIdea` shape, GAP-40
+    pricing reused as hypothesis, with `CorpusHumanum x` — 2p13's body —
+    the 2p15 bridge's premise); two distinct parts `p₁ ≠ p₂` of `x`
+    (`hpartes` — post. 1's "plurimis individuis" lifted to the mind's
+    object body, two-witness convention 2a4; post. 1's own
+    `ax2post1_compositumExIndividuis` is not called: it speaks of a
+    human body with two parts but does not tie that body to the mind's
+    object `x`, so `hpartes` carries the tie, GAP-41); the idea of each
+    part (2p8c's machinery: `hideaform` applied to `p₁`, `p₂` after the
+    A31/P15 `caditIntellectumInfinitum` route, as at 2p3/2p22);
+    `InGod i` (P15). PRICED: §5 bridge `hcomposita` (GAP-66) — the idea
+    of the whole is `compositaExPluribusIdeis` when its object has the
+    two parts and each part has its idea; 2p7/2p8c's composition step
+    with no compositional primitive behind it.
+    **Not carried (disclosed, L7)**: *non est simplex* — no simplicity
+    predicate exists; the corrective *non simplex sed …* is read as the
+    assertion of composition; post. 1's "valde compositum" (each part
+    itself very composite) is unencoded (post 1's own disclosure,
+    GAP-41); no part-of-idea relation exists (the composition is the
+    unary field's reading, L8).
+    **VOCABULARY (L4)**: one new unary field `compositaExPluribusIdeis`,
+    distinct from `parsCorporis` (bodies only), `pertinetEssentiae` and
+    `IdeaAdequata`: no register tie.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the mind's
+    idea is composite; the conclusion is the existential packaging with
+    the part-ideas and the composition. No scholium or corollary at 2p15
+    (verified). Registry row 2p15. -/
+theorem prop_215_ideaMentisComposita
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hconstituiturIdea : ∀ m : Thing, Mens m →
+      ∃ i x : Thing, Idea i ∧ ideaOf i x ∧ CorpusHumanum x ∧
+        pertinetEssentiae i m)
+    (hpartes : ∀ x : Thing, CorpusHumanum x →
+      ∃ p₁ p₂ : Thing, parsCorporis p₁ x ∧ parsCorporis p₂ x ∧ p₁ ≠ p₂)
+    (hcomposita : ∀ i x p₁ p₂ j₁ j₂ : Thing, Idea i → ideaOf i x →
+      parsCorporis p₁ x → parsCorporis p₂ x → p₁ ≠ p₂ →
+      Idea j₁ → ideaOf j₁ p₁ → Idea j₂ → ideaOf j₂ p₂ →
+      compositaExPluribusIdeis i)
+    (m : Thing) (hm : Mens m) :
+    ∃ i x p₁ p₂ j₁ j₂ : Thing,
+      Idea i ∧ ideaOf i x ∧ CorpusHumanum x ∧ pertinetEssentiae i m ∧
+      parsCorporis p₁ x ∧ parsCorporis p₂ x ∧ p₁ ≠ p₂ ∧
+      Idea j₁ ∧ Idea j₂ ∧ ideaOf j₁ p₁ ∧ ideaOf j₂ p₂ ∧
+      compositaExPluribusIdeis i ∧ InGod hexists i := by
+  obtain ⟨i, x, hI, hof, hhc, hper⟩ := hconstituiturIdea m hm
+  obtain ⟨p₁, p₂, hp₁, hp₂, hne⟩ := hpartes x hhc
+  have hcad₁ : caditIntellectumInfinitum p₁ :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists p₁
+      (prop_15_omneInDeo hexists p₁)
+  obtain ⟨j₁, hj₁I, hj₁of⟩ := hideaform p₁ hcad₁
+  have hcad₂ : caditIntellectumInfinitum p₂ :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists p₂
+      (prop_15_omneInDeo hexists p₂)
+  obtain ⟨j₂, hj₂I, hj₂of⟩ := hideaform p₂ hcad₂
+  exact ⟨i, x, p₁, p₂, j₁, j₂, hI, hof, hhc, hper, hp₁, hp₂, hne,
+    hj₁I, hj₂I, hj₁of, hj₂of,
+    hcomposita i x p₁ p₂ j₁ j₂ hI hof hp₁ hp₂ hne hj₁I hj₁of hj₂I hj₂of,
+    prop_15_omneInDeo hexists i⟩
+
+end prop_215
+
+/-! ### Propositio II.16 — the idea of a mode involves both natures -/
+
+section prop_216
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.16** — the idea of every mode in which the human body is
+    affected by external bodies must involve the nature of the human
+    body and at the same time the nature of the external body (registry
+    row 2p16).
+
+    LA: *Idea cujuscunque modi quo corpus humanum a corporibus externis
+    afficitur, involvere debet naturam corporis humani et simul
+    naturam corporis externi.*
+    EN (Elwes): "The idea of every mode, in which the human body is
+    affected by external bodies, must involve the nature of the human
+    body, and also the nature of the external body."
+
+    Demonstratio (quoted): *Omnes enim modi quibus corpus aliquod
+    afficitur ex natura corporis affecti et simul ex natura corporis
+    afficientis sequuntur (per axioma 1 post corollarium lemmatis 3):
+    quare eorum idea (per axioma 4 partis I) utriusque corporis
+    naturam necessario involvet adeoque idea cujuscunque modi quo
+    corpus humanum a corpore externo afficitur, corporis humani et
+    corporis externi naturam involvit.*
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)**: the demonstratio's two steps are priced as two §5 bridges
+    (GAP-66): `hinvolvitModus` — the mode `f` of an affected human body
+    `c` (with external `y`) involves the nature of `c` and of `y` (the
+    physical interlude's axiom 1 after lemma 3; the interlude's
+    machinery is GAP-41's); `hinvolvitIdea` — the idea of a thing
+    involves whatever the thing involves (Pars I A4's "cognitio
+    effectus a causa dependet" step, Pars I row 1a4; not derivable from
+    the register). DERIVED alongside: the idea `i` of `f` exists
+    (`hideaform`, 2p3's machinery through the A31/P15 route); `InGod`
+    of `f` and of `i` (P15); the two nature-involvements are the bridge
+    instances.
+    **Not carried (disclosed)**: *sequuntur … ex natura* (the modes'
+    following-from both natures) has no consequence-relation slot at
+    this layer and is carried by `hinvolvitModus`; the *simul* (at the
+    same time) is the conjunction of the two natures, folded into the
+    relation's reading (L7).
+    **VOCABULARY (L4)**: one new binary field `involvitNaturam`
+    (subject-first: the involving thing, then the nature involved),
+    reconciled with `involvitEssentiamDei` (unary, 2p45),
+    `involvitAffirmationem` (2p49) and `involvesExistence` (Pars I
+    Def. I): distinct, no register tie — the relation inventory's
+    PARTIAL *involvit* entry now has its nature-slot form (GAP-34's
+    family carries the involvement's content).
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the idea's
+    involvement of both natures; the conclusion is the existential
+    packaging. Corollaries 2p16c1 and 2p16c2 deferred rows (quoted); no
+    scholium at 2p16. Registry row 2p16. -/
+theorem prop_216_ideaInvolvitNaturamUtriusque
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (c f y : Thing) (hc : CorpusHumanum c) (haff : afficitur c f)
+    (hy : ExternumAd y c) :
+    ∃ i : Thing, Idea i ∧ ideaOf i f ∧ involvitNaturam i c ∧
+      involvitNaturam i y ∧ InGod hexists f ∧ InGod hexists i := by
+  obtain ⟨hfc, hfy⟩ := hinvolvitModus c f y hc haff hy
+  have hcad : caditIntellectumInfinitum f :=
+    CausalAxioms.ax_inGod_under_infinite_intellect hexists f
+      (prop_15_omneInDeo hexists f)
+  obtain ⟨i, hIi, hofi⟩ := hideaform f hcad
+  exact ⟨i, hIi, hofi,
+    hinvolvitIdea i f hIi hofi c hfc, hinvolvitIdea i f hIi hofi y hfy,
+    prop_15_omneInDeo hexists f, prop_15_omneInDeo hexists i⟩
+
+end prop_216
+
+/-! ## Propositio II.16, Corollaria — quoted, not formalised
+
+  Corollary I (row 2p16c1, deferred). LA: *Hinc sequitur primo mentem
+  humanam plurimorum corporum naturam una cum sui corporis natura
+  percipere.* — deferred: the "plurimorum corporum … percipere"
+  generalisation needs the collective route (GAP-42's family) and the
+  per-mode idea-possession step; the mechanised 2p16 gives the
+  single-mode involvement only.
+
+  Corollary II (row 2p16c2, deferred). LA (opening): *Sequitur secundo
+  quod ideæ quas corporum externorum habemus, magis nostri corporis
+  constitutionem quam corporum externorum naturam indicant …* —
+  deferred: the comparative *magis … quam* has no measure (GAP-66; the
+  2p13n reality-measure note); the reference to the appendix of Part I
+  is Part I's unmechanised appendix. -/
+
+/-! ### Propositio II.17 — the external body is contemplated as present -/
+
+section prop_217
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.17** — if the human body is affected in a way which
+    involves the nature of some external body, the human mind will
+    contemplate that external body as actually existing, or as present
+    to itself, until the body is affected by an affection which excludes
+    the existence or presence of that body (registry row 2p17).
+
+    LA: *Si humanum corpus affectum est modo qui naturam corporis
+    alicujus externi involvit, mens humana idem corpus externum ut actu
+    existens vel ut sibi præsens contemplabitur donec corpus afficiatur
+    affectu qui ejusdem corporis existentiam vel præsentiam secludat.*
+    EN (Elwes): "If the human body is affected in a manner which involves
+    the nature of any external body, the human mind will regard the said
+    external body as actually existing, or as present to itself, until
+    the human body be affected in such a way, as to exclude the existence
+    or the presence of the said external body."
+
+    Demonstratio (quoted): *Patet. Nam quamdiu corpus humanum sic
+    affectum est tamdiu mens humana (per propositionem 12 hujus) hanc
+    corporis affectionem contemplabitur hoc est (per propositionem
+    præcedentem) ideam habebit modi actu existentis quæ naturam corporis
+    externi involvit … adeoque mens (per corollarium I præcedentis)
+    corpus externum ut actu existens vel ut præsens contemplabitur
+    donec afficiatur etc.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES:
+    `prop_216_ideaInvolvitNaturamUtriusque` (real call — *per
+    propositionem præcedentem*), whose conclusion supplies the idea `i`
+    of the mode and `involvitNaturam i y` (derived from 2p16's two
+    bridges). PRICED: §5 bridge `hcontemplatur` (GAP-66) — when the
+    mind's body is affected by a mode whose idea involves `y`'s nature,
+    and no affection of the body yet excludes `y`'s existence, the mind
+    contemplates `y` as present (`utPraesensContemplatur m y`); 2p16's
+    two bridges and `hideaform` pass through.
+    **Not carried (disclosed)**: the *donec* as a temporal
+    until/transition — no temporal operator and no state-change
+    semantics (the 3p12/3p13 *donec* precedent); the negative condition
+    "no excluding affection yet" is the *donec* content as a boundary
+    condition `hseclud`, load-bearing in the bridge's shape (L7). *ut
+    actu existens vel ut sibi præsens* — one regard
+    (`utPraesensContemplatur`; Elwes "as actually existing, or as
+    present to itself"); the "actu existens" half is the D7/
+    `ResSingularis` flattening of 2p13 (disclosed, L8). 2p12 is
+    mechanised (`prop_212_objectPerceived`) but NOT called: the
+    demonstratio's 2p12 step is folded into `hcontemplatur`'s antecedent
+    (the mind's perceiving of the affection is what the bridge asserts)
+    (L5).
+    **VOCABULARY (L4)**: one new binary field `utPraesensContemplatur`
+    (subject-first), reconciled with `necessarioContemplatur` /
+    `contingenterContemplatur` (2p44) and `subSpecieAeternitatis`
+    (2p44c2): same contemplation family, distinct modes, no register
+    tie. HOIST: `secluditExistentiam` moves from `Pars3World` to
+    `Pars2World` (D26's rule — the word occurs in Pars II 2p17 and in
+    Pars III 3p10/3p13; Pars III extends Pars II, so every Pars III
+    consumer still resolves the field; row `ont3-secluditExistentiam`
+    keeps its id with the lean ref now `Ethica.Pars2.secluditExistentiam`).
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    regarding-as-present; the conclusion conjoins it with the derived
+    `InGod` halves. Corollary 2p17c and Scholium 2p17n deferred rows
+    (quoted). Registry row 2p17. -/
+theorem prop_217_contemplaturUtPraesens
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (hcontemplatur : ∀ c f y m i : Thing, Mens m → ExternumAd y c →
+      Idea i → ideaOf i f → involvitNaturam i y →
+      (∃ j : Thing, Idea j ∧ ideaOf j c ∧ pertinetEssentiae j m) →
+      ¬ (∃ g : Thing, afficitur c g ∧ secluditExistentiam g y) →
+      utPraesensContemplatur m y)
+    (c f y m : Thing) (hc : CorpusHumanum c) (hm : Mens m)
+    (hy : ExternumAd y c) (haff : afficitur c f)
+    (hconst : ∃ j : Thing, Idea j ∧ ideaOf j c ∧ pertinetEssentiae j m)
+    (hseclud : ¬ ∃ g : Thing, afficitur c g ∧ secluditExistentiam g y) :
+    utPraesensContemplatur m y ∧ InGod hexists y ∧ InGod hexists f := by
+  obtain ⟨i, hIi, hofi, _, hiy, _, _⟩ :=
+    prop_216_ideaInvolvitNaturamUtriusque hexists hideaform hinvolvitModus
+      hinvolvitIdea c f y hc haff hy
+  exact ⟨hcontemplatur c f y m i hm hy hIi hofi hiy hconst hseclud,
+    prop_15_omneInDeo hexists y, prop_15_omneInDeo hexists f⟩
+
+end prop_217
+
+/-! ## Propositio II.17, Corollarium & Scholium — quoted, not formalised
+
+  Corollary (row 2p17c, deferred). LA (opening): *Mens corpora externa a
+  quibus corpus humanum semel affectum fuit, quamvis non existant nec
+  præsentia sint, contemplari tamen poterit velut præsentia essent.* —
+  deferred: the trace / surface-change machinery (post. 5, GAP-41) and
+  the repetition structure (*quoties … quoties*) are unencoded.
+
+  Scholium (row 2p17n, deferred). LA (opening): *Videmus itaque qui
+  fieri potest ut ea quæ non sunt veluti præsentia contemplemur, ut sæpe
+  fit …* — the methodological note on the postulates and experience;
+  quoted, not formalised (the 1p19n pattern). -/
+
+/-! ### Propositio II.18 — imagining one, the mind recalls the other -/
+
+section prop_218
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.18** — if the human body has once been affected by two or
+    more bodies at the same time, when the mind afterwards imagines any
+    of them it will straightway remember the others also (registry row
+    2p18).
+
+    LA: *Si corpus humanum a duobus vel pluribus corporibus simul
+    affectum fuerit semel, ubi mens postea eorum aliquod imaginabitur,
+    statim et aliorum recordabitur.*
+    EN (Elwes): "If the human body has once been affected by two or more
+    bodies at the same time, when the mind afterwards imagines any of
+    them, it will straightway remember the others also."
+
+    Demonstratio (quoted): *Mens (per corollarium præcedentis) corpus
+    aliquod ea de causa imaginatur quia scilicet humanum corpus a
+    corporis externi vestigiis eodem modo afficitur disponiturque ac
+    affectum est cum quædam ejus partes ab ipso corpore externo fuerunt
+    impulsæ sed (per hypothesin) corpus tum ita fuit dispositum ut mens
+    duo simul corpora imaginaretur; ergo jam etiam duo simul
+    imaginabitur atque mens ubi alterutrum imaginabitur, statim et
+    alterius recordabitur.*
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)**: one §5 bridge, `hrecordatio` (GAP-66), carrying the
+    association the demonstratio extracts from the hypothesis: after the
+    body has once been affected by two bodies together, imagining either
+    straightway recalls the other — both directions
+    (*alterutrum … alterius*), so the conclusion is the pair of
+    implications (imaginatur m y₁ → recordatur m y₂) ∧
+    (imaginatur m y₂ → recordatur m y₁). DERIVED alongside: `InGod` of
+    `y₁` and `y₂` (P15).
+    **Not carried (disclosed, L7)**: *statim* (straightway) — no temporal
+    operator (the `recordatur` field doc's own disclosure); *postea*
+    (afterwards) is the second occurrence, a separate premise; *duobus
+    vel pluribus* → two distinct witnesses `y₁ ≠ y₂` (the 2a4
+    precedent); the *vestigia* / "eodem modo afficitur disponiturque"
+    trace-machinery (post. 5, GAP-41) is inside the bridge. 2p17c (the
+    corollary the demonstratio cites) is a deferred row, not mechanised:
+    its conclusion (the formerly affecting bodies regarded as present)
+    is not this theorem's associational step, so nothing is consumed
+    (L5).
+    **VOCABULARY (L4)**: one new three-place field `simulAffectumSemel`
+    — body `c`, the two bodies `y₁`, `y₂` — with the temporal markers
+    (*simul*, *semel*) carried in the name (the `simulAffecta`
+    precedent); reconciled with Pars III's `simulAffecta m a b` (mind
+    and affects; 3p14): distinct relations, no tie, and `simulAffecta`
+    is NOT hoisted. HOIST: `imaginatur` and `recordatur` move from
+    `Pars3World` to `Pars2World` (D26's rule — both occur in Pars II
+    2p17s/2p18 and throughout Pars III; Pars III extends Pars II so every
+    Pars III consumer still resolves them; rows ont3-imaginatur /
+    ont3-recordatur keep their ids with lean refs now
+    `Ethica.Pars2.imaginatur` / `Ethica.Pars2.recordatur`).
+    *imaginatur*'s image-vs-content disclosure (Pars III row) stands.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    imagination-then-recall pair; the conclusion is the two-directional
+    implication pair plus the derived `InGod` halves. Scholium 2p18n
+    (memory) deferred row (quoted). Registry row 2p18. -/
+theorem prop_218_imaginaturDuoRecordatur
+    (hexists : ∃ g : Thing, IsGod g)
+    (hrecordatio : ∀ c m y₁ y₂ : Thing, Mens m → CorpusHumanum c →
+      simulAffectumSemel c y₁ y₂ → y₁ ≠ y₂ →
+      (imaginatur m y₁ → recordatur m y₂) ∧
+      (imaginatur m y₂ → recordatur m y₁))
+    (c m y₁ y₂ : Thing) (hc : CorpusHumanum c) (hm : Mens m)
+    (hsim : simulAffectumSemel c y₁ y₂) (hne : y₁ ≠ y₂) :
+    (imaginatur m y₁ → recordatur m y₂) ∧
+      (imaginatur m y₂ → recordatur m y₁) ∧
+      InGod hexists y₁ ∧ InGod hexists y₂ := by
+  obtain ⟨h12, h21⟩ := hrecordatio c m y₁ y₂ hm hc hsim hne
+  exact ⟨h12, h21, prop_15_omneInDeo hexists y₁, prop_15_omneInDeo hexists y₂⟩
+
+end prop_218
+
+/-! ## Propositio II.18, Scholium — quoted, not formalised
+
+  Scholium (row 2p18n, deferred). LA (opening): *Hinc clare intelligimus
+  quid sit memoria. Est enim nihil aliud quam quædam concatenatio
+  idearum naturam rerum quæ extra corpus humanum sunt involventium quæ
+  in mente fit secundum ordinem et concatenationem affectionum corporis
+  humani …* — the definition of memory and the association's order
+  (*secundum ordinem et concatenationem affectionum corporis humani*)
+  exceed the layer: no memory relation, no ordering machinery; quoted
+  (the 1p19n pattern). -/
+
 /-! ### Propositio II.19 — the mind knows the body only through
            the ideas of the body's affections -/
 
@@ -1909,6 +2377,266 @@ theorem prop_223_mindKnowsItselfThroughAffectionIdeas
       fun _ => (hselfpercipit c m hm hconst).mp hpercM⟩⟩
 
 end prop_223
+
+/-! ### Propositio II.24 — the mind does not involve adequate knowledge of the body's parts -/
+
+section prop_224
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.24** — the human mind does not involve an adequate
+    knowledge of the parts composing the human body (registry row 2p24).
+
+    LA: *Mens humana partium corpus humanum componentium adæquatam
+    cognitionem non involvit.*
+    EN (Elwes): "The human mind does not involve an adequate knowledge of
+    the parts composing the human body."
+
+    Demonstratio (quoted, close): *… adeoque cujuscunque partis corpus
+    humanum componentis cognitio in Deo est quatenus plurimis rerum
+    ideis affectus est et non quatenus corporis humani tantum habet
+    ideam hoc est (per propositionem 13 hujus) ideam quæ humanæ mentis
+    naturam constituit atque adeo (per corollarium propositionis 11
+    hujus) humana mens partium corpus humanum componentium adæquatam
+    cognitionem non involvit.*
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)**: the demonstratio is a *quatenus* argument (God's cognition of a
+    part obtains quatenus God is affected by many ideas, not quatenus He
+    has the idea of the human body) — GAP-18(b)'s respect vocabulary does
+    not exist, so the negative conclusion is priced as a single §5
+    bridge `hinadequata` (GAP-66): no part of a human body is an object of
+    adequate cognition involved by the mind. The proof is the bridge's
+    instance; no derived limb besides.
+    The demonstratio's citations — lemma 4 (parts separable), 2p3, 2p9,
+    2p7, 2p13, 2p11c — are downstream rows / forward references: none is
+    the theorem's conclusion, so none is called (2p13 and 2p11c are
+    mechanised but their conclusions do not contain the negative claim)
+    (L5).
+    **VOCABULARY (L4)**: one new binary field
+    `involvitCognitionemAdequatam` — deliberately NOT a `def` over
+    `IdeaAdequata`/`ideaOf` (that would make the negative proposition
+    true by abbreviation); reconciled with `involvitNaturam` (2p16),
+    `involvitEssentiamDei` (2p45), `involvitAffirmationem` (2p49):
+    distinct, no tie. **Not carried (disclosed)**: *partium* plural is
+    the universal over parts (`parsCorporis p c`); the "certa quadam
+    ratione invicem communicant" of lemma 3's definition is GAP-41's.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    non-involvement; the conclusion is its negated relation at `(m, p)`.
+    No scholium or corollary at 2p24 (verified). Registry row 2p24. -/
+theorem prop_224_mensNonInvolvitCognitionemAdequatamPartium
+    (m c p : Thing) (hm : Mens m) (hc : CorpusHumanum c)
+    (hp : parsCorporis p c)
+    (hinadequata : ∀ m c p : Thing, Mens m → CorpusHumanum c →
+      parsCorporis p c → ¬ involvitCognitionemAdequatam m p) :
+    ¬ involvitCognitionemAdequatam m p :=
+  hinadequata m c p hm hc hp
+
+end prop_224
+
+/-! ### Propositio II.25 — the idea of an affection does not involve adequate
+           knowledge of the external body -/
+
+section prop_225
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.25** — the idea of any affection of the human body does
+    not involve an adequate knowledge of the external body (registry row
+    2p25).
+
+    LA: *Idea cujuscunque affectionis corporis humani adæquatam corporis
+    externi cognitionem non involvit.*
+    EN (Elwes): "The idea of each modification of the human body does not
+    involve an adequate knowledge of the external body."
+
+    Demonstratio (quoted): *Ideam affectionis corporis humani eatenus
+    corporis externi naturam involvere ostendimus (vide propositionem 16
+    hujus) quatenus externum ipsum humanum corpus certo quodam modo
+    determinat. At quatenus externum corpus individuum est quod ad
+    corpus humanum non refertur, ejus idea sive cognitio in Deo est (per
+    propositionem 9 hujus) quatenus Deus affectus consideratur alterius
+    rei idea quæ (per propositionem 7 hujus) ipso corpore externo prior
+    est natura. Quare corporis externi adæquata cognitio in Deo non est
+    quatenus ideam affectionis humani corporis habet sive idea
+    affectionis corporis humani adæquatam corporis externi cognitionem
+    non involvit.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES:
+    `prop_216_ideaInvolvitNaturamUtriusque` (real call — *vide
+    propositionem 16 hujus*), which supplies the idea `i'` of the
+    affection with `involvitNaturam i' y`; with `[Pars2Individuation
+    Thing]` (A46, one idea per ideatum) `i' = i` for any idea `i` with
+    `ideaOf i f`, so `involvitNaturam i y` is DERIVED. PRICED: §5 bridge
+    `hinadequata` (GAP-66) — the idea of an affection does not involve an
+    adequate cognition of the external body (the demonstratio's quatenus
+    step, GAP-18(b)). Conclusion: `involvitNaturam i y ∧
+    ¬ involvitCognitionemAdequatam i y`.
+    **Not carried (disclosed)**: the quatenus respect (*quatenus externum
+    corpus individuum est quod ad corpus humanum non refertur*) —
+    GAP-18(b); 2p9's ordered-regress clause and 2p7's priority — downstream
+    rows, not called (L5). **VOCABULARY**: reuses `involvitNaturam` and
+    `involvitCognitionemAdequatam`; no new field.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    non-involvement of adequate cognition of the external body; the
+    conclusion conjoins it with the derived nature-involvement. No
+    scholium or corollary at 2p25 (verified). Registry row 2p25. -/
+theorem prop_225_ideaNonInvolvitAdequatamExterni
+    [Pars2Individuation Thing]
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (hinadequata : ∀ i f c y : Thing, Idea i → ideaOf i f →
+      afficitur c f → ExternumAd y c →
+      ¬ involvitCognitionemAdequatam i y)
+    (i f c y : Thing) (hIi : Idea i) (hof : ideaOf i f)
+    (hc : CorpusHumanum c) (haff : afficitur c f) (hy : ExternumAd y c) :
+    involvitNaturam i y ∧ ¬ involvitCognitionemAdequatam i y := by
+  obtain ⟨i', hIi', hofi', _, hiy', _, _⟩ :=
+    prop_216_ideaInvolvitNaturamUtriusque hexists hideaform hinvolvitModus
+      hinvolvitIdea c f y hc haff hy
+  have heq : i' = i :=
+    Pars2Individuation.ax46_ideaIndividuatur i' i f hIi' hIi hofi' hof
+  rw [← heq]
+  exact ⟨hiy', hinadequata i' f c y hIi' hofi' haff hy⟩
+
+end prop_225
+
+/-! ### Propositio II.26 — no external body is perceived except through the
+           affections of one's own body -/
+
+section prop_226
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.26** — the human mind does not perceive any external body
+    as actually existing, except through the ideas of the affections of
+    its own body (registry row 2p26).
+
+    LA: *Mens humana nullum corpus externum ut actu existens percipit
+    nisi per ideas affectionum sui corporis.*
+    EN (Elwes): "The human mind does not perceive any external body as
+    actually existing, except through the ideas of the modifications of
+    its own body."
+
+    Demonstratio (quoted): *Si a corpore aliquo externo corpus humanum
+    nullo modo affectum est, ergo (per propositionem 7 hujus) nec idea
+    corporis humani hoc est (per propositionem 13 hujus) nec mens humana
+    idea existentiæ illius corporis ullo etiam modo affecta est sive
+    existentiam illius corporis externi ullo modo percipit. At quatenus
+    corpus humanum a corpore aliquo externo aliquo modo afficitur
+    eatenus (per propositionem 16 hujus cum corollario I ejusdem) corpus
+    externum percipit.*
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)**: the only-through claim is priced as one §5 bridge `hnisi`
+    (GAP-66), the biconditional `percipitur y ↔ ∃ f, afficitur c f ∧
+    percipitur f` — the same "per ideas affectionum" flattening as
+    2p19's `hmediata` (one-affection existential; the idea-indexed
+    collective route is GAP-42's disclosed flattening). DERIVED
+    alongside: `InGod y` (P15).
+    **Not carried (disclosed, L7)**: "ut actu existens" is the
+    D7/`ResSingularis` flattening of 2p13 (`hres` is the premise; the
+    field `ResSingularis y` carries the qualifier) — disclosed; the
+    *quatenus* clauses (GAP-18(b)); the demonstratio's 2p7/2p13 step and
+    the 2p16 c1 step are inside the bridge and are not called (2p7c not
+    mechanised; 2p16 is mechanised in this commit — its conclusion is
+    the idea-side nature-involvement, not the perception claim; 2p16c1
+    is a deferred row) (L5). **VOCABULARY**: no new field beyond the
+    block's `involvitCognitionemAdequatam`; `percipitur`, `afficitur`,
+    `ExternumAd`, `ResSingularis` reused.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    only-through claim; the conclusion is the biconditional plus the
+    derived `InGod`. Corollary 2p26c deferred row (quoted); no scholium
+    at 2p26. Registry row 2p26. -/
+theorem prop_226_nullumCorpusNisiPerAffectiones
+    (hexists : ∃ g : Thing, IsGod g)
+    (hnisi : ∀ c m y : Thing, Mens m → CorpusHumanum c → ExternumAd y c →
+      ResSingularis y →
+      (percipitur y ↔ ∃ f : Thing, afficitur c f ∧ percipitur f))
+    (c m y : Thing) (hm : Mens m) (hc : CorpusHumanum c)
+    (hy : ExternumAd y c) (hres : ResSingularis y) :
+    (percipitur y ↔ ∃ f : Thing, afficitur c f ∧ percipitur f) ∧
+      InGod hexists y :=
+  ⟨hnisi c m y hm hc hy hres, prop_15_omneInDeo hexists y⟩
+
+end prop_226
+
+/-! ## Propositio II.26, Corollarium — quoted, not formalised
+
+  Corollary (row 2p26c, deferred). LA: *Quatenus mens humana corpus
+  externum imaginatur eatenus adæquatam ejus cognitionem non habet.* —
+  deferred: *quatenus … eatenus* (GAP-18(b)) and the identification
+  "imaginatur" ↔ "per ideas affectionum corporis contemplatur" (the
+  2p17n scholium's *vide scholium propositionis 17 hujus*) are not
+  statable at this layer; the mechanised 2p25/2p27 block is the
+  adequate-knowledge side. -/
+
+/-! ### Propositio II.27 — the idea of an affection does not involve adequate
+           knowledge of the human body itself -/
+
+section prop_227
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.27** — the idea of any affection of the human body does
+    not involve an adequate knowledge of the human body itself (registry
+    row 2p27).
+
+    LA: *Idea cujuscunque affectionis corporis humani adæquatam ipsius
+    humani corporis cognitionem non involvit.*
+    EN (Elwes): "The idea of each modification of the human body does not
+    involve an adequate knowledge of the human body itself."
+
+    Demonstratio (quoted): *Quælibet idea cujuscunque affectionis humani
+    corporis eatenus naturam corporis humani involvit quatenus ipsum
+    humanum corpus certo quodam modo affici consideratur (vide
+    propositionem 16 hujus). At quatenus corpus humanum individuum est
+    quod multis aliis modis affici potest, ejus idea etc. Vide
+    demonstrationem propositionis 25 hujus.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES:
+    `prop_216_ideaInvolvitNaturamUtriusque` (real call — *vide
+    propositionem 16 hujus*), giving `involvitNaturam i c` for the idea
+    `i` of an affection of `c` (again via A46 as at 2p25). CROSS-
+    REFERENCE (L5): the demonstratio's *Vide demonstrationem
+    propositionis 25 hujus* is the same priced step as 2p25's bridge,
+    here with the object slot on the human body `c` itself;
+    `prop_225_…`'s bridge is NOT called because its object slot is the
+    external body (`ExternumAd y c` scoping), while 2p27's demonstratio
+    asks about the body's OWN adequate cognition — disclosed. PRICED:
+    §5 bridge `hinadequata`, object the human body `c`:
+    `¬ involvitCognitionemAdequatam i c`. Conclusion: `involvitNaturam i c ∧
+    ¬ involvitCognitionemAdequatam i c`.
+    **Not carried (disclosed)**: "quatenus … ut multis aliis modis affici
+    potest" is GAP-18(b)'s respect; no new vocabulary (reuses the two
+    `involvit*` fields). **NAME VS CONCLUSION (flagged, L11)**: the name
+    states non-involvement of adequate cognition of the human body; the
+    conclusion conjoins it with the derived nature-involvement. No
+    scholium or corollary at 2p27 (verified). Registry row 2p27. -/
+theorem prop_227_ideaNonInvolvitAdequatamCorporis
+    [Pars2Individuation Thing]
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (hinadequata : ∀ i c : Thing, Idea i → CorpusHumanum c →
+      ¬ involvitCognitionemAdequatam i c)
+    (i f c y : Thing) (hIi : Idea i) (hof : ideaOf i f)
+    (hc : CorpusHumanum c) (haff : afficitur c f) (hy : ExternumAd y c) :
+    involvitNaturam i c ∧ ¬ involvitCognitionemAdequatam i c := by
+  obtain ⟨i', hIi', hofi', hic', _, _, _⟩ :=
+    prop_216_ideaInvolvitNaturamUtriusque hexists hideaform hinvolvitModus
+      hinvolvitIdea c f y hc haff hy
+  have heq : i' = i :=
+    Pars2Individuation.ax46_ideaIndividuatur i' i f hIi' hIi hofi' hof
+  rw [← heq]
+  exact ⟨hic', hinadequata i' c hIi' hc⟩
+
+end prop_227
 
 /-! ### Propositio II.32 — ideas referred to God are true (the paradigm case of `refertur`) -/
 

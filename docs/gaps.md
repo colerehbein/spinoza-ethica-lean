@@ -902,11 +902,16 @@ parameter no `Thing → Thing → Prop` carries; the register has no respect
 vocabulary (GAP-16's `hasAttribute`). **BLOCKED.** (iv) 2p28's
 *"quatenus ad humanam mentem tantum referuntur"* shows the target slot is
 not God-only — why the field is not defined from `InGod` — and 2p28 is
-not mechanised (no row for 2p24–2p37): nothing to re-attempt. (v)
+not mechanised: nothing to re-attempt there. (Rows 2p24–2p27 now exist,
+mechanised in GAP-66, but the quatenus respect those rows price is
+GAP-18(b)'s and no `refertur` re-attempt is opened by them.) (v)
 2p5/2p6's *"quatenus tantum ut res cogitans consideratur"* is
 attribute-indexed causal attribution — *quatenus* + *consideratur*, not
-`refertur` — unchanged, blocked on GAP-16's `hasAttribute`. (vi) 2p25 and
-2p36 are not mechanised: no rows, nothing to re-attempt.
+`refertur` — unchanged, blocked on GAP-16's `hasAttribute`. (vi) 2p25 is
+now mechanised (row 2p25, `prop_225_ideaNonInvolvitAdequatamExterni`,
+GAP-66 — the `refertur` re-attempt is unaffected: its bridge is a quatenus
+step, not a `refertur` instance); 2p36 is not mechanised: no row, nothing
+to re-attempt.
 
 **What remains in GAP-18 proper**: the (b) resolution path's *infinite
 ways* dimension — a per-attribute index on the consequence relation
@@ -2430,13 +2435,16 @@ demonstratios leap where the committed register has no machinery:
   to God quatenus constituting the mind's essence) is the unstatable
   quatenus attribution (GAP-18(b)), carried only through the bridge's
   shape; 2p16's nature-involving step (a downstream row, not
-  mechanised) is consumed only through the bridge.
+  mechanised at this date — NOW mechanised as `prop_216_…`, PACKAGING,
+  GAP-66, row 2p16) is consumed only through the bridge (the 2p23
+  bridge is unchanged by that row).
 
 **Pricing discipline** (options recorded in the theorem docs): the
 demonstratios' own routes (2p7's bridges + 2p9 + 2p20's same-manner
 clause) were priced and REJECTED as derivations — each needs the
-idea/ideatum agreement (GAP-34) or 2p16 (a downstream row), so the
-"derivation" would be a priced bridge in hypothesis clothing (the
+idea/ideatum agreement (GAP-34) or 2p16 (a downstream row; now row
+2p16, GAP-66), so the "derivation" would be a priced bridge in
+hypothesis clothing (the
 2p12 option-(a) precedent); the Section III axiom option was rejected
 on the A27-precedent test (per-mind, not structural). The §5
 hypotheses travel per-theorem, kept separate (the
@@ -2535,7 +2543,9 @@ committed register has no machinery:
 
 **Resolution path**: the idea/ideatum + adequacy machinery (GAP-34)
 closes the 2p38/2p39 adequacy bridges and the 2p41 classification;
-2p16's mechanisation closes the 2p39 property-involving half; GAP-18(b)
+2p16's mechanisation closes the 2p39 property-involving half (2p16 is
+now mechanised, row 2p16, GAP-66 — PACKAGING with its two bridges; the
+2p39 property-involving step still needs its own bridge); GAP-18(b)
 closes the quatenus half of 2p40's demonstratio; a constrained
 follow-relation on ideas would relocate 2p40's bridge into named
 machinery. Each is a relocation, not an elimination.
@@ -5789,8 +5799,9 @@ named):
 
 Unmechanised cited grounds (disclosed as such): 5p17c (deferred
 corollary), the 3p35s *zelotypia* definition (3p35n deferred), 2p8c,
-2p26, 2p17s, 2p18s, 2p40s2, affect definitions 1/2/23/25; 4d8 is a `def`
-(`Virtus`), not a proposition.
+2p17s, 2p18s, 2p40s2, affect definitions 1/2/23/25; 4d8 is a `def`
+(`Virtus`), not a proposition. (2p26, listed here at this addendum's date,
+is now mechanised — GAP-66, rows 2p26/2p26c.)
 
 **The 14 fields.** P5p19 `conaturUtDeusIpsumContraAmet` (*ut* clause and
 *contra* folded; the embedded reciprocal love NOT asserted, not
@@ -5910,9 +5921,10 @@ named):
 | 5p37 | `prop_529` (5p29) | the understanding-source conjunction | `hcontra`/`htollere` (plus the `prop_533` call) |
 | 5p38 | `prop_537` (5p37); `prop_523` (5p23); `prop_529` (5p29); `prop_430_nullaResPerCommuneMala` (4p30) | the two universal negations over the three-place fields; the destruction/remainder pair; the understanding-source conjunction; the 4p30 no-evil-through-the-common claim | `hpatitur`/`htimet` |
 
-Unmechanised cited grounds (disclosed as such): 2p26, 2p46, 2p40s2,
+Unmechanised cited grounds (disclosed as such): 2p46, 2p40s2,
 2p17s, 2p16c2, 2p11, the general affect definition, affect definitions
-6/25/30; 1d1, 1d6, 1d8 (+ its explication), 2d6, 3d1, 4d8-family `def`s;
+6/25/30; 1d1, 1d6, 1d8 (+ its explication), 2d6, 3d1, 4d8-family `def`s
+(2p26, listed at this addendum's date, is now mechanised — GAP-66);
 the deferred rows 5p32c, 5p17c etc. **1p11's own status is disclosed:**
 `prop_11_conditional` is mechanised; 2p3's `prop_23_ideasOfFollowers` is
 mechanised; neither is called.
@@ -6134,3 +6146,197 @@ narrowed.
 --check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
 — all run. Registry 1183 → 1208 rows; theorems 505 → 513; incipits 1860 →
 1902. Part V and the Ethica are complete through Prop. XLII.
+
+---
+
+## GAP-66 — the Part II gap-fill block (2p14–2p18, 2p24–2p27): six new vocabulary fields, three hoisted fields, and the priced bridges
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_214_mensAptaAdPluraPercipiendum`,
+`prop_215_ideaMentisComposita`,
+`prop_216_ideaInvolvitNaturamUtriusque`,
+`prop_217_contemplaturUtPraesens`,
+`prop_218_imaginaturDuoRecordatur`,
+`prop_224_mensNonInvolvitCognitionemAdequatamPartium`,
+`prop_225_ideaNonInvolvitAdequatamExterni`,
+`prop_226_nullumCorpusNisiPerAffectiones`,
+`prop_227_ideaNonInvolvitAdequatamCorporis`; registry rows
+2p14–2p18, 2p24–2p27 (+ deferred 2p16c1 / 2p16c2 / 2p17c / 2p17n /
+2p18n / 2p26c); vocabulary rows `ont2-aptaAdPluraPercipiendum`,
+`ont2-compositaExPluribusIdeis`, `ont2-involvitNaturam`,
+`ont2-involvitCognitionemAdequatam`, `ont2-utPraesensContemplatur`,
+`ont2-simulAffectumSemel`; hoisted rows `ont3-secluditExistentiam`,
+`ont3-recordatur`, `ont3-imaginatur` (ids kept, lean refs now
+`Ethica.Pars2.*`); `Ethica/Pars2/Ontology.lean`; witness
+`Ethica/Pars2/Models/GapFillWitness.lean`.
+
+**Issue**: the Pars II arc between the 2p12/2p13 perception machinery and
+the 2p19–2p23 self-knowledge arc had no rows (the same gap GAP-18's M3
+note recorded for 2p24–2p37). The nine propositions' demonstrations
+leap where the committed register has no machinery: aptitudes (2p14),
+composition of ideas (2p15), nature-involvement (2p16/2p17), the regard
+as present (2p17), association in imagination/memory (2p18), and the
+negative adequate-cognition claims (2p24/2p25/2p27) with the only-through
+perception claim (2p26). Each is priced as an explicit §5 bridge; no new
+Section III axiom is added (the A27-precedent test: these are per-mind /
+per-idea claims, and the two general machinery steps are vocabulary, not
+axioms).
+
+**Per proposition.**
+
+- **2p14** — `prop_214_mensAptaAdPluraPercipiendum`: **PACKAGING+CONSUMES**
+  (dual label). CONSUMES `prop_212_objectPerceived` twice (real call,
+  *per propositionem 12 hujus*), giving `percipitur`, `InGod` and idea
+  halves; PRICED §5 `hapta`: two distinct affections of the body (2a4
+  two-witness convention for *plurima*) yield
+  `aptaAdPluraPercipiendum m`. NOT carried (disclosed): the comparative
+  *et eo aptior quo ejus corpus pluribus modis disponi potest* — no
+  degree measure, no *quo … eo* operator (2p13n/1p9 reality-measure
+  territory); post. 3's `afficiturExterno` and post. 6's `disponitPotest`
+  are not called (`afficitur` is the relation 2p12 runs on; *disponi
+  potest* passive is not the active field). New field
+  `aptaAdPluraPercipiendum` (L4 reconciled with Pars V's
+  `aptiorAdResTertioCognitionisGenereIntelligendum` and Pars IV's
+  `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`).
+- **2p15** — `prop_215_ideaMentisComposita`: **PACKAGING**. DERIVED: the
+  constituting idea `i`/object `x` (2p11 `hconstituiturIdea` shape,
+  with `CorpusHumanum x`), two distinct parts `p₁ ≠ p₂` (`hpartes` —
+  post. 1 lifted to the mind's body; `ax2post1_compositumExIndividuis`
+  not called: it does not tie its body to the object `x`), the ideas of
+  the parts (`hideaform` + A31/P15 ×2, 2p8c's machinery), `InGod i`
+  (P15). PRICED §5 `hcomposita`: the idea of the whole is
+  `compositaExPluribusIdeis`. NOT carried: *non est simplex* (no
+  simplicity predicate; the corrective *sed* read as the composition
+  assertion); no part-of-idea relation. New field
+  `compositaExPluribusIdeis`.
+- **2p16** — `prop_216_ideaInvolvitNaturamUtriusque`: **PACKAGING**.
+  PRICED, two §5 bridges: `hinvolvitModus` (the physical interlude's
+  axiom 1 after lemma 3, GAP-41's interlude) and `hinvolvitIdea` (Pars I
+  A4's *cognitio effectus a causa dependet* step). DERIVED: `hideaform`
+  for `f` (2p3 machinery via A31/P15), `InGod` of `f` and `i` (P15). New
+  field `involvitNaturam` (subject-first; reconciled with
+  `involvitEssentiamDei`, `involvitAffirmationem`, `involvesExistence`
+  — the relation inventory's PARTIAL *involvit* entry).
+  Corollaries 2p16c1 / 2p16c2 deferred.
+- **2p17** — `prop_217_contemplaturUtPraesens`: **PACKAGING+CONSUMES**
+  (dual label). CONSUMES `prop_216_ideaInvolvitNaturamUtriusque` (real
+  call, *per propositionem præcedentem*); PRICED §5 `hcontemplatur`.
+  The *donec* is the boundary condition `hseclud` (no affection yet
+  excluding `y`'s existence), no temporal operator (the 3p12/3p13
+  precedent); *ut actu existens vel ut sibi præsens* folded to one
+  regard; 2p12 mechanised but NOT called (folded into the bridge's
+  antecedent). New field `utPraesensContemplatur`; HOIST of
+  `secluditExistentiam` to `Pars2World` (D26's rule; Pars III extends
+  Pars II). Corollary 2p17c and Scholium 2p17n deferred.
+- **2p18** — `prop_218_imaginaturDuoRecordatur`: **PACKAGING**. PRICED §5
+  `hrecordatio`: both directions (*alterutrum … alterius*) of
+  imagining-one-recall-the-other; DERIVED `InGod` of `y₁`, `y₂` (P15).
+  *statim*/*postea* have no temporal operator (disclosed); *duobus vel
+  pluribus* → two distinct witnesses; the *vestigia* trace-machinery
+  (post. 5, GAP-41) is inside the bridge; 2p17c is a deferred row, not
+  consumed. New field `simulAffectumSemel` (subject a body, objects
+  bodies — reconciled with Pars III's `simulAffecta m a b` which is
+  mind/affects and NOT hoisted); HOIST `imaginatur` and `recordatur` to
+  `Pars2World` (D26's rule). Scholium 2p18n deferred.
+- **2p24** — `prop_224_mensNonInvolvitCognitionemAdequatamPartium`:
+  **PACKAGING**, one §5 bridge `hinadequata` carrying the quatenus
+  argument (GAP-18(b)); citations lemma 4, 2p3, 2p9, 2p7, 2p13, 2p11c are
+  not called (none is the conclusion). New field
+  `involvitCognitionemAdequatam` — deliberately NOT a `def` over
+  `IdeaAdequata`/`ideaOf`.
+- **2p25** — `prop_225_ideaNonInvolvitAdequatamExterni`:
+  **PACKAGING+CONSUMES** (dual label). CONSUMES
+  `prop_216_ideaInvolvitNaturamUtriusque` (real call, *vide
+  propositionem 16 hujus*) and `[Pars2Individuation Thing]` (A46) to
+  identify the two ideas of the affection; DERIVED `involvitNaturam i y`;
+  PRICED §5 `hinadequata`. No new field.
+- **2p26** — `prop_226_nullumCorpusNisiPerAffectiones`: **PACKAGING**,
+  one §5 bridge `hnisi` — the biconditional `percipitur y ↔ ∃ f,
+  afficitur c f ∧ percipitur f`, the same *per ideas affectionum*
+  flattening as 2p19's `hmediata`; DERIVED `InGod y` (P15); *ut actu
+  existens* = `ResSingularis y` (2p13's D7 flattening, disclosed). No new
+  field. Corollary 2p26c deferred.
+- **2p27** — `prop_227_ideaNonInvolvitAdequatamCorporis`:
+  **PACKAGING+CONSUMES** (dual label). CONSUMES
+  `prop_216_ideaInvolvitNaturamUtriusque` (real call) + A46; PRICED §5
+  `hinadequata` with the object slot on the human body; CROSS-REFERENCE:
+  2p25's bridge is NOT called (its object slot is the external body);
+  DERIVED `involvitNaturam i c`. No new field.
+
+**Vocabulary (L4).** Six new `Pars2World` fields:
+`aptaAdPluraPercipiendum`, `compositaExPluribusIdeis`,
+`involvitNaturam`, `involvitCognitionemAdequatam`,
+`utPraesensContemplatur`, `simulAffectumSemel` — every one unconstrained
+vocabulary with a verbatim Latin anchor, an `ont2-*` row, and a
+reconciliation paragraph naming the existing counterparts it is distinct
+from. Three fields HOISTED from `Pars3World` to `Pars2World` on D26's
+rule (the word occurs in Pars II and Pars III; Pars III extends Pars II):
+`secluditExistentiam` (2p17), `recordatur` and `imaginatur` (2p18) — ids
+kept (`ont3-*`), lean refs now `Ethica.Pars2.*`, `pars` set to 2, the
+moved field doc carries the Pars II anchor alongside the Pars III one.
+`simulAffecta` is NOT hoisted (mind/affects vs body/bodies).
+
+**Witness (L2).** `Ethica/Pars2/Models/GapFillWitness.lean` on the
+thirteen-element `Gw` (god, body, part1, part2, mind, ext, aff1, aff2,
+iBody, iPart1, iPart2, iAff1, iAff2). `ideaOf i x := i = idOf x`
+(functional), `Idea x := x ≠ body`: A46 holds by `h₁.trans h₂.symm` and
+A45 (the agreement biconditional) by `Iff.rfl`; `objContinetur` is the
+same equation. Exact field delta: the six new `Pars2World` fields are
+**new** narrow graphs on `Gw` (all six INHABITED: `aptaAdPluraPercipiendum
+mind`, `compositaExPluribusIdeis iBody`, `involvitNaturam` on
+{aff1,aff2,iAff1,iAff2}×{body,ext}, `involvitCognitionemAdequatam` only at
+`(mind, god)`, `utPraesensContemplatur` at `(mind, ext)`,
+`simulAffectumSemel` at `(body, ext, part1)` and the swapped pair); the
+three hoisted fields keep EVERY pre-existing graph unchanged — in the 12
+existing `Pars2World`-instantiating worlds the six new fields read
+`False`, the hoisted fields keep their existing values (moved verbatim
+from the child `Pars3World` instance to that world's `Pars2World`
+instance where one existed; the Pars2-only worlds read them `False`) —
+so **0 widened from `False`, 0 widened from an inhabited graph, 0
+narrowed** across the 12 existing worlds, and 9 new field graphs on `Gw`
+(6 new + 3 hoisted), all inhabited. Non-vacuity outside the premise's
+sort: `involvitCognitionemAdequatam` is inhabited ONLY at `(mind, god)`,
+which is outside every negative claim's pair (`(mind, part1)`,
+`(iAff1, ext)`, `(iAff1, body)`), so `witness_224`/`witness_225`/
+`witness_227` are not empty-graph trivialities. `secluditExistentiam` is
+inhabited at `(ext, ext)`; `imaginatur`/`recordatur` at `(mind, ext)`
+and `(mind, part1)`. No diagonal/reflexive instance is required (pairs
+are `(mind, god)`, `(mind, ext)`, `(mind, part1)`, `(aff1, body)`,
+`(aff1, ext)`, `(body, ext, part1)`). All nine theorems fire:
+`witness_214`, `witness_215`, `witness_216`, `witness_217`,
+`witness_218`, `witness_224`, `witness_225`, `witness_226`,
+`witness_227`; the full stack `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms
+∧ Pars2Comprehension ∧ Pars2Individuation` holds
+(`witness_fullStackG`). Rows `cm2p14_witness214` … `cm2p27_witness227`,
+`cm2g66_*` (30 helper-shape rows). Disclosed: the witness is a narrow
+finite graph — satisfiability, not the text's content.
+
+**L11 (name vs conclusion).** Flags at every theorem and row: 2p14's
+name states the aptitude, the conclusion conjoins it with the two
+perceptions and derived halves; 2p15's name states the mind's idea is
+composite, the conclusion is the existential packaging; 2p16's name
+states the idea's involvement of both natures, the conclusion is the
+existential packaging; 2p17's name states the regarding-as-present, the
+conclusion conjoins it with the derived `InGod` halves; 2p18's name
+states the imagination-then-recall pair, the conclusion is the
+two-directional implication pair plus `InGod`; 2p24/2p25/2p27's names
+state the non-involvement, the conclusion is the negated relation at the
+given pair (2p25/2p27 conjoin it with the derived nature-involvement);
+2p26's name states the only-through claim, the conclusion is the
+biconditional plus the derived `InGod`.
+
+**Stale statements updated.** GAP-18's M3 note said 2p28 and 2p25/2p36
+had no rows and that no row existed for 2p24–2p37: 2p24–2p27 now have
+rows (2p28, 2p29–2p31, 2p33–2p37 and 2p42 remain for the next batch and
+are NOT claimed here). The Pars V addenda's "unmechanised cited grounds"
+lists dropped 2p26 with a dated note (2p17s/2p18s/2p16c2 remain
+unmechanised: they are scholia and a corollary, deferred rows).
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check` (563 theorems, all within the whitelist); `scripts/gen_coverage.py
+--check` (1270 rows; 1090 lean refs; 1944 incipits; 563/563 theorems;
+20 defs + 44 axiom fields); `scripts/relation_inventory.py` (423 declared
+fields, 0 holes). Registry 1208 → 1270 rows (9 propositions, 6 deferred,
+6 vocabulary, 41 model rows); theorems 513 → 563 (41 in
+`GapFillWitness.lean`, 9 in `Propositions.lean`). Rows 2p14–2p18 /
+2p24–2p27 status `partial` (the §5 bridges are named at each row).

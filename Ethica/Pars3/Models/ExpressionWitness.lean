@@ -96,6 +96,16 @@ instance pars2WorldE : Pars2World Ew where
   -- Aversion relation (row ont-aversatur, Pars II–III layer): empty on this
   -- world — this witness is the Pars III expression one (disclosed).
   aversatur _ _ := False
+  secluditExistentiam _ _          := False
+  recordatur _ _                   := False
+  imaginatur _ _                   := False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer over `Ew` -/
 
@@ -125,12 +135,10 @@ instance pars3WorldE : Pars3World Ew where
   estActualisEssentia _ _          := False
   tempusFinitumInvolvit _          := False
   conscius _ _                     := False
-  secluditExistentiam _ _          := False
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
   afficiturMente _ _               := False
-  recordatur _ _                   := False
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis _ _                      := False
@@ -140,7 +148,6 @@ instance pars3WorldE : Pars3World Ew where
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
   idemImagoEtConstitutio _ _       := False
-  imaginatur _ _                   := False
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus _ _         := False

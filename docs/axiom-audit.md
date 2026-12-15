@@ -125,6 +125,47 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.aptaInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.compositaInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.haptaHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hcompositaHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hconstG` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hconstituiturIdeaHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hcontemplaturHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hexistsG` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hideaformG` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hinadequata224Holds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hinadequata225Holds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hinadequata227Holds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hinvolvitIdeaHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hinvolvitModusHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hmindpercipitHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hnisiHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hpartesHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.hrecordatioHolds` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.idea_iAff1` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.idea_iBody` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.idea_idOf` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.idea_idOf_neq` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.imaginaturInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.involvitCognitionemAdequatamInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.involvitNaturamInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.isGodG` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.recordaturInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.resSingularis_ext` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.secluditInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.simulAffectumInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.utPraesensInhabited` | (none) |
+| `Ethica.Pars2.Models.GapFillWitness.witness_214` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_215` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_216` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_217` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_218` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_224` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_225` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_226` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_227` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.GapFillWitness.witness_fullStackG` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.Models.IndividuationWitness.individuaturInhabited` | (none) |
 | `Ethica.Pars2.Models.IndividuationWitness.twoDistinctIdeata` | (none) |
 | `Ethica.Pars2.Models.IndividuationWitness.witness_24` | propext, Classical.choice, Quot.sound |
@@ -150,12 +191,21 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_211c_mindWithinInfiniteIntellect` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_212_objectPerceived` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_213_mindObjectIsBody` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_214_mensAptaAdPluraPercipiendum` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_215_ideaMentisComposita` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_216_ideaInvolvitNaturamUtriusque` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_217_contemplaturUtPraesens` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_218_imaginaturDuoRecordatur` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_219_mindKnowsBodyOnlyThroughAffections` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_21_thoughtAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_220_ideaOfMindInGod` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_221_ideaOfMindUnitedToMind` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_224_mensNonInvolvitCognitionemAdequatamPartium` | Classical.choice |
+| `Ethica.Pars2.prop_225_ideaNonInvolvitAdequatamExterni` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_226_nullumCorpusNisiPerAffectiones` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_227_ideaNonInvolvitAdequatamCorporis` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_232_omnesIdeaeVerae` | Classical.choice |
 | `Ethica.Pars2.prop_238_commonNotionsAdequate` | propext, Classical.choice, Quot.sound |

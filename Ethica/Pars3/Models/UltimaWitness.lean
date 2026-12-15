@@ -116,6 +116,18 @@ instance pars2WorldU : Pars2World Uw where
   Negatio _                := False
   involvitAffirmationem _ _ := False
   aversatur _ _            := False
+  secluditExistentiam _ _          := False
+  recordatur m x                   := m = Uw.mindW ∧
+    (x = Uw.thingW ∨ x = Uw.otherW ∨ x = Uw.mindW)
+  imaginatur m x                   := m = Uw.mindW ∧
+    (x = Uw.thingW ∨ x = Uw.otherW ∨ x = Uw.mindW)
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer -/
 
@@ -142,15 +154,12 @@ instance pars3WorldU : Pars3World Uw where
     (c = Uw.mind2W ∧ x = Uw.mind2W)
   tempusFinitumInvolvit _          := False
   conscius _ _                     := False
-  secluditExistentiam _ _          := False
   conatusAdImaginandum k x         := k = Uw.conW ∧ x = Uw.thingW
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
   afficiturMente m a               := (m = Uw.mindW ∧
       (a = Uw.joyW ∨ a = Uw.sadW)) ∨ (m = Uw.mind2W ∧ a = Uw.joyW2) ∨
     (m = Uw.otherW ∧ a = Uw.sadW)
-  recordatur m x                   := m = Uw.mindW ∧
-    (x = Uw.thingW ∨ x = Uw.otherW ∨ x = Uw.mindW)
   causaPerAccidens _ a             := a = Uw.joyW
   causaPerSe _ _                   := False
   similis _ _                      := False
@@ -160,8 +169,6 @@ instance pars3WorldU : Pars3World Uw where
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
   idemImagoEtConstitutio _ _       := False
-  imaginatur m x                   := m = Uw.mindW ∧
-    (x = Uw.thingW ∨ x = Uw.otherW ∨ x = Uw.mindW)
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus x a         :=

@@ -36,6 +36,7 @@ import Ethica.Pars2.Models.ParallelismBench
 import Ethica.Pars2.Models.PostulateWitness
 import Ethica.Pars2.Models.ReferturWitness
 import Ethica.Pars2.Models.IndividuationWitness
+import Ethica.Pars2.Models.GapFillWitness
 
 -- Pars III — De origine et natura affectuum
 import Ethica.Pars3.Definitions

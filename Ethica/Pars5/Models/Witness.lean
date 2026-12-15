@@ -266,6 +266,17 @@ instance pars2WorldP5 : Pars2World P5w where
   Negatio _                := False
   involvitAffirmationem _ _ := False
   aversatur m x            := m = P5w.mindW ∧ x = P5w.badW
+  secluditExistentiam _ _          := False
+  recordatur m y                   := m = P5w.mindW ∧ y = P5w.thingW
+  imaginatur m y                   := m = P5w.mindW ∧
+    (y = P5w.thingW ∨ y = P5w.badW)
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer -/
 
@@ -295,13 +306,11 @@ instance pars3WorldP5 : Pars3World P5w where
   estActualisEssentia e h          := e = P5w.essW ∧ h = P5w.mindW
   tempusFinitumInvolvit _          := False
   conscius _ c                     := c = P5w.affW1
-  secluditExistentiam _ _          := False
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
   afficiturMente m a               := m = P5w.mindW ∧
     (a = P5w.affW1 ∨ a = P5w.affW2)
-  recordatur m y                   := m = P5w.mindW ∧ y = P5w.thingW
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis y m                      := y = P5w.thingW ∧ m = P5w.mindW
@@ -314,8 +323,6 @@ instance pars3WorldP5 : Pars3World P5w where
   affectusExImagine m a i          := m = P5w.mindW ∧
     (a = P5w.affW1 ∨ a = P5w.affW2) ∧ i = P5w.thingW
   idemImagoEtConstitutio _ _       := False
-  imaginatur m y                   := m = P5w.mindW ∧
-    (y = P5w.thingW ∨ y = P5w.badW)
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus x p         := (p = P5w.affW1 ∨ p = P5w.affW2) ∧ x = P5w.bodyW

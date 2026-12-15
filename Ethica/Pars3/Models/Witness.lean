@@ -51,12 +51,10 @@ instance pars3WorldW : Pars3World Pw where
   estActualisEssentia := fun _ _ => False
   tempusFinitumInvolvit := fun _ => False
   conscius := fun _ _ => False
-  secluditExistentiam := fun _ _ => False
   conatusAdImaginandum := fun _ _ => False
   conatusAdRecordandum := fun _ _ => False
   simulAffecta := fun _ _ _ => False
   afficiturMente := fun _ _ => False
-  recordatur := fun _ _ => False
   causaPerAccidens := fun _ _ => False
   causaPerSe := fun _ _ => False
   similis := fun _ _ => False
@@ -66,7 +64,6 @@ instance pars3WorldW : Pars3World Pw where
   junctaImaginiTemporis := fun _ => False
   affectusExImagine := fun _ _ _ => False
   idemImagoEtConstitutio := fun _ _ => False
-  imaginatur := fun _ _ => False
   ponitExistentiam := fun _ _ => False
   imaginaturAlterumAffectum := fun _ _ _ => False
   causaExternaAffectus := fun _ _ => False

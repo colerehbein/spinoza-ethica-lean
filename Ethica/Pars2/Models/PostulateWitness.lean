@@ -268,6 +268,16 @@ instance pars2HubW : Pars2CausalWorld Pw where
   -- witness is body-side; the inhabited `aversatur` is
   -- `Ethica/Pars3/Models/AversioWitness.lean`.
   aversatur _ _ := False
+  secluditExistentiam := fun _ _ => False
+  recordatur := fun _ _ => False
+  imaginatur := fun _ _ => False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-- Pars II's five stated axioms hold on `Pw` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents — `Homo`/`Affectus`/

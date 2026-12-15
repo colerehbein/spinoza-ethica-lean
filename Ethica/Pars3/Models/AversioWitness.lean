@@ -145,6 +145,16 @@ instance pars2WorldA : Pars2World Aw where
   -- the file): "the mind shrinks from x". One pair only — not a universal
   -- relation.
   aversatur a b            := a = Aw.mindW ∧ b = Aw.harmW
+  secluditExistentiam a b          := a = Aw.exclW ∧ b = Aw.harmW
+  recordatur _ _                   := False
+  imaginatur _ _                   := False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer -/
 
@@ -173,12 +183,10 @@ instance pars3WorldA : Pars3World Aw where
   estActualisEssentia _ _          := False
   tempusFinitumInvolvit _          := False
   conscius _ _                     := False
-  secluditExistentiam a b          := a = Aw.exclW ∧ b = Aw.harmW
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum a b         := a = Aw.conW ∧ b = Aw.exclW
   simulAffecta _ _ _               := False
   afficiturMente _ _               := False
-  recordatur _ _                   := False
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis _ _                      := False
@@ -188,7 +196,6 @@ instance pars3WorldA : Pars3World Aw where
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
   idemImagoEtConstitutio _ _       := False
-  imaginatur _ _                   := False
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus _ _         := False

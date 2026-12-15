@@ -123,6 +123,17 @@ instance pars2WorldI : Pars2World Iw where
   Negatio _                := False
   involvitAffirmationem _ _ := False
   aversatur a b            := (a = Iw.otherW ∨ a = Iw.mindW) ∧ b = Iw.thingW
+  secluditExistentiam a b          := a = Iw.otherW ∧ b = Iw.affectW
+  recordatur m x                   := m = Iw.mindW ∧ x = Iw.thingW
+  imaginatur m x                   := m = Iw.mindW ∧
+    (x = Iw.thingW ∨ x = Iw.otherW)
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer -/
 
@@ -146,13 +157,11 @@ instance pars3WorldI : Pars3World Iw where
   estActualisEssentia _ _          := False
   tempusFinitumInvolvit _          := False
   conscius a b                     := a = Iw.mindW ∧ b = Iw.mindW
-  secluditExistentiam a b          := a = Iw.otherW ∧ b = Iw.affectW
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta m a b               := m = Iw.mindW ∧ a = Iw.thingW ∧
     b = Iw.affectW
   afficiturMente _ a               := a = Iw.affectW ∨ a = Iw.affectSimW
-  recordatur m x                   := m = Iw.mindW ∧ x = Iw.thingW
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis a b                      := b = Iw.mindW ∨ b = Iw.affectW ∨
@@ -166,8 +175,6 @@ instance pars3WorldI : Pars3World Iw where
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
   idemImagoEtConstitutio _ _       := False
-  imaginatur m x                   := m = Iw.mindW ∧
-    (x = Iw.thingW ∨ x = Iw.otherW)
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum m x a  := m = Iw.mindW ∧
     (x = Iw.thingW ∨ x = Iw.otherW ∨ x = Iw.mindW) ∧ a = Iw.affectW

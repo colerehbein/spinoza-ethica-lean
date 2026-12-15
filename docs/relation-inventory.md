@@ -19,8 +19,10 @@ That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
 against the fields actually declared in the model classes (151 fields at the
 first pass, 152 after D26's `aversatur`, 288 at the Pars IV opening, 289
-now (the `nescimusAnCausaDeterminata` field added at the opening review); read
-from the `.lean` sources, never hard-coded). `SOURCE_FILES` is the scanner's
+then (`nescimusAnCausaDeterminata` at the opening review), 423 now (the
+nine GAP-66 Pars II fields incl. the three hoisted `ont3-*` fields; read
+from the `.lean` sources, never hard-coded; the script's current
+report says 423). `SOURCE_FILES` is the scanner's
 file list — it was extended at the Pars IV opening to include
 `Ethica/Pars4/Definitions.lean` (before that, Pars IV fields were invisible
 to the inventory, so a missing Part IV relation could never have shown up as

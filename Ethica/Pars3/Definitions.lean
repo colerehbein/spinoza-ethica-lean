@@ -306,14 +306,7 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       row ont3-conscius. -/
   conscius : Thing → Thing → Prop
 
-  /-- `secluditExistentiam i c` : "`i` excludes the existence of `c`" —
-      P3p10's *"Idea quæ corporis nostri existentiam secludit"* and
-      P3p13's *"rerum … quæ horum existentiam secludunt"*. One relation
-      for both occurrences (the `oriturEx` one-relation precedent: the
-      text uses the same verb and the register has no ground for two).
-      Vocabulary, no constraint. Registry row
-      ont3-secluditExistentiam. -/
-  secluditExistentiam : Thing → Thing → Prop
+  -- `secluditExistentiam` HOISTED to `Pars2World` (D26's rule: occurs in 2p17 and Pars III; Pars III extends Pars II).
 
   /-- `conatusAdImaginandum k x` : "endeavour `k` is directed at
       imagining `x`" — P3p12's *"Mens quantum potest ea imaginari
@@ -382,16 +375,7 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       ont3-afficiturMente. -/
   afficiturMente : Thing → Thing → Prop
 
-  /-- `recordatur m b` : "mind `m` remembers (recalls) `b`" — P3p14's
-      demonstratio: *"ubi mens postea eorum alterutrum imaginatur, statim
-      et alterius recordabitur (per propositionem 18 partis II)"*. The
-      *statim* (straightway) is 2p18's association, which the register
-      lacks (GAP-34's imagination machinery), and *recordari* is kept apart
-      from `imaginari` for the reason recorded at `conatusAdRecordandum`:
-      the text contrasts them (P3p12 imagines, P3p13 remembers what
-      excludes). Vocabulary, no constraint. Registry row ont3-recordatur.
-      -/
-  recordatur : Thing → Thing → Prop
+  -- `recordatur` HOISTED to `Pars2World` (D26's rule: occurs in 2p18 and Pars III; Pars III extends Pars II).
 
   /-- `causaPerAccidens x a` : "`x` is the accidental (*per accidens*) cause
       of affect `a`" — P3p15: *"Res quæcunque potest esse per accidens causa
@@ -524,26 +508,7 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       ont3-idemImagoEtConstitutio. -/
   idemImagoEtConstitutio : Thing → Thing → Prop
 
-  /-- `imaginatur m x` : "`m` imagines `x`" — P3p19's *"Qui id quod amat
-      destrui imaginatur"* and P3p20's *"Qui id quod odio habet, destrui
-      imaginatur"*. The imagination is 2p17's; the register carries it only
-      through `imaginatioDefixa` (D4's wonder) and the two conatus-target
-      relations, none of which is "m imagines x". In P3p19/P3p20 `x` here is
-      the image, not the imagined content: the destruction/preservation is
-      carried by the image's relation to the loved thing
-      (`secluditExistentiam` / `ponitExistentiam`), which is how the
-      demonstrationes themselves put it.
-
-      **Reconciled (L4) with the affect definitions V–XXIV — disclosed
-      content shift, same field.** In `Commiseratio` (XVIII, row 3ad18) the
-      same two-place field carries the imagined CONTENT, not an image:
-      `imaginatur m y` is "m imagines another y" and `imaginatur m e` is "m
-      imagines an evil e" (the Latin *alteri quem nobis similem esse
-      imaginamur* / *mali quod … evenit*). No new field was added and no
-      register statement equates the image-reading with the
-      content-reading; the two readings are kept apart by this disclosure.
-      Vocabulary, no constraint. Registry row ont3-imaginatur. -/
-  imaginatur : Thing → Thing → Prop
+  -- `imaginatur` HOISTED to `Pars2World` (D26's rule: occurs in 2p17s/2p18 and Pars III; Pars III extends Pars II).
 
   /-- `ponitExistentiam y x` : "`y` posits (affirms) the existence of `x`" —
       P3p19's demonstratio: *"imaginatio ab iis juvatur quæ rei existentiam

@@ -95,6 +95,18 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   -- Aversion relation (row ont-aversatur, Pars II–III layer): empty here —
   -- no Pars III vocabulary on this hub (the `refertur` precedent, disclosed).
   aversatur _ _ := False
+  -- `secluditExistentiam`, `recordatur`, `imaginatur` HOISTED to `Pars2World`
+  -- (D26's rule; GAP-66): empty here.
+  secluditExistentiam _ _ := False
+  recordatur _ _ := False
+  imaginatur _ _ := False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-- **A6 (A45) holds vacuously here** — disclosed: `Idea _ := False` on
     this world, so the agreement biconditional has no instance. This is

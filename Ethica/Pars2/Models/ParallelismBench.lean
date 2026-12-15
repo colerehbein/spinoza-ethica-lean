@@ -219,6 +219,18 @@ instance pars2HubB : Pars2CausalWorld Bool where
   -- bench witnesses order-parallelism; the inhabited `aversatur` is
   -- `Ethica/Pars3/Models/AversioWitness.lean`.
   aversatur _ _ := False
+  -- `secluditExistentiam`, `recordatur`, `imaginatur` HOISTED to `Pars2World`
+  -- (D26's rule; GAP-66): empty here.
+  secluditExistentiam _ _ := False
+  recordatur _ _ := False
+  imaginatur _ _ := False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents; 2a4 is witnessed by the

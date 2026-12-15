@@ -440,6 +440,17 @@ instance pars2WorldP4 : Pars2World P4w where
   Negatio _                := False
   involvitAffirmationem _ _ := False
   aversatur m x            := m = P4w.mindW ∧ x = P4w.badW
+  secluditExistentiam _ _          := False
+  recordatur _ _                   := False
+  imaginatur m y                   := m = P4w.mindW ∧
+    (y = P4w.thingW ∨ y = P4w.badW)
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 /-! ## The Pars III layer -/
 
@@ -468,13 +479,11 @@ instance pars3WorldP4 : Pars3World P4w where
   estActualisEssentia e h          := e = P4w.essW ∧ h = P4w.mindW
   tempusFinitumInvolvit _          := False
   conscius _ c                     := c = P4w.affW1
-  secluditExistentiam _ _          := False
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
   afficiturMente m a               := m = P4w.mindW ∧
     (a = P4w.affW1 ∨ a = P4w.affW2)
-  recordatur _ _                   := False
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis y m                      := y = P4w.thingW ∧ m = P4w.mindW
@@ -487,8 +496,6 @@ instance pars3WorldP4 : Pars3World P4w where
   affectusExImagine m a i          := m = P4w.mindW ∧
     (a = P4w.affW1 ∨ a = P4w.affW2) ∧ i = P4w.thingW
   idemImagoEtConstitutio _ _       := False
-  imaginatur m y                   := m = P4w.mindW ∧
-    (y = P4w.thingW ∨ y = P4w.badW)
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus x p         := (p = P4w.affW1 ∨ p = P4w.affW2) ∧ x = P4w.bodyW

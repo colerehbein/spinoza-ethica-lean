@@ -193,6 +193,18 @@ instance pars2HubI : Pars2CausalWorld Iw where
   -- Aversion relation (row ont-aversatur, Pars II–III layer): empty here —
   -- no Pars III vocabulary on this world (disclosed).
   aversatur _ _ := False
+  -- `secluditExistentiam`, `recordatur`, `imaginatur` HOISTED to `Pars2World`
+  -- (D26's rule; GAP-66): empty here.
+  secluditExistentiam _ _ := False
+  recordatur _ _ := False
+  imaginatur _ _ := False
+  -- GAP-66 (P2p14–18, P2p24–27): the six new Pars II vocabulary fields, empty on this world (disclosed).
+  aptaAdPluraPercipiendum _ := False
+  compositaExPluribusIdeis _ := False
+  involvitNaturam _ _ := False
+  involvitCognitionemAdequatam _ _ := False
+  utPraesensContemplatur _ _ := False
+  simulAffectumSemel _ _ _ := False
 
 instance pars2AxiomsI : Pars2Axioms Iw where
   ax21_hominisEssentiaNonInvolvitExistentiam _ hx := hx.elim
