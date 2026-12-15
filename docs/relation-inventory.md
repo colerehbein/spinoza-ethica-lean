@@ -18,7 +18,8 @@ task, a vocabulary row to add.
 That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
 against the fields actually declared in the model classes (151 fields at the
-first pass, 152 after D26's `aversatur`, 288 as of the Pars IV opening; read
+first pass, 152 after D26's `aversatur`, 288 at the Pars IV opening, 289
+now (the `nescimusAnCausaDeterminata` field added at the opening review); read
 from the `.lean` sources, never hard-coded). `SOURCE_FILES` is the scanner's
 file list — it was extended at the Pars IV opening to include
 `Ethica/Pars4/Definitions.lean` (before that, Pars IV fields were invisible

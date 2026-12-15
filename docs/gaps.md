@@ -4176,7 +4176,7 @@ relativistic reading of *perfectio/imperfectio* and *bonum/malum*
 (quoted at `Ethica/Pars4/Definitions.lean` header), DEFINITIONES
 I–VIII (rows `4d1`–`4d8`), the stated AXIOMA (`4a1`), and P4p1–P4p6
 (rows `4p1`–`4p6`), with deferred rows `4p1n`, `4p4c`, `4p6c`.
-`Pars4World (Thing) extends Pars3World Thing` adds **23 unconstrained
+`Pars4World (Thing) extends Pars3World Thing` adds **24 unconstrained
 vocabulary fields** (rows `ont4-*`), and the stated axiom is the
 separate `Pars4Axioms` class field `ax41_nullaResSingularisPotentissima`
 (the `Pars1Axioms`/`Pars2Axioms` pattern; `ax`-prefixed; the coverage
@@ -4190,25 +4190,46 @@ part's opening, so `4d1`–`4d8`, no `a`):
 - `4d1` **Bonum** — `Bonum x := certoScimusUtile x`. Pure def over
   the new field `certoScimusUtile` (L4: distinct from `Vera`,
   `IdeaAdequata`, `Laetitia`/`Tristitia`, `conducitAdLaetitiam`/
-  `conducitAdTristitiam`, `benefecit`/`malefecit`).
-- `4d2` **MalumIV** — `MalumIV x := certoScimusImpedireBonum x`. Pure
-  def over a new field; **not** identified with Pars III's `Malum`
-  (affect def. XVIII), L4/L8 reconciliation at the field and row.
+  `conducitAdTristitiam`, `benefecit`/`malefecit`). **Disclosed**: the
+  certainty *certo scimus* is in the name; the *nobis* ("to us") is
+  prose-only — the name `certoScimusUtile` does not carry it and no
+  first-person or exemplar relation is wired in.
+- `4d2` **MalumIV** — `MalumIV x := certoScimusImpedireQuominusBonumCompotes x`.
+  Pure def over a new field; **not** identified with Pars III's `Malum`
+  (affect def. XVIII), L4/L8 reconciliation at the field and row. The
+  name carries *certo scimus*, *impedire*, *quominus*, *bonum*,
+  *compotes*; **disclosed**: the *boni alicujus* ("some good")
+  quantification, the *nobis* ("to us") and the subjunctive *simus* are
+  carried only by the prose gloss — no quantification over goods and no
+  first-person or exemplar relation is wired in.
 - `4d3` **Contingens** — `ResSingularis x ∧ ¬∃y (pertinetEssentiae y x
   ∧ necessarioPonitExistentiam y x) ∧ ¬∃z (pertinetEssentiae z x ∧
   necessarioSecluditExistentiam z x)`. New fields reconciled (L4)
   with `ponitExistentiam`/`secluditExistentiam`/`ponitPotentiam`;
   Latin *vel* inside the negation → two negated existentials (L7);
   *dum ad earum solam essentiam attendimus* via `pertinetEssentiae`.
-- `4d4` **Possibile** — `ResSingularis x ∧ ¬∃c (causaDeterminataAdProduci
-  c x)`. New field reconciled with `determinat`,
-  `determinatAdHocPotiusQuamAdIllud`, `CausaAdequata`/`CausaInadaequata`.
-  **Text cross-reference recorded verbatim** (Latin and Elwes):
-  *In scholio I propositionis 33 partis I inter possibile et contingens
-  nullam feci differentiam…* (earlier row `1p33n1`); no register
-  statement ties `Possibile` and `Contingens`. The *nescimus an* is
-  carried by the field's reading; the epistemic operator is not
-  encoded.
+  **Disclosed (epistemic)**: the *invenimus* ("we find") is Definition
+  III's own epistemic qualification — *quatenus dum ad earum solam
+  essentiam attendimus, nihil invenimus* is what we find while
+  attending to the essence alone, not a claim about what the thing
+  could contain; no finding/cognition relation is wired in (the modal
+  *necessario* loss is disclosed at the field, GAP-33 family).
+- `4d4` **Possibile** — `ResSingularis x ∧ ∀c (nescimusAnCausaDeterminata
+  c x)`. New epistemic field `nescimusAnCausaDeterminata` (row
+  `ont4-nescimusAnCausaDeterminata`) over the ontic content
+  `causaDeterminataAdProduci` (row `ont4-causaDeterminataAdProduci`,
+  reconciled with `determinat`, `determinatAdHocPotiusQuamAdIllud`,
+  `CausaAdequata`/`CausaInadaequata`). **The negation is EPISTEMIC**:
+  *nescimus an ipsæ determinatæ sint ad easdem producendum* — we do NOT
+  KNOW whether the causes are determined; the earlier
+  `¬ (∃ c, causaDeterminataAdProduci c x)` form turned our ignorance
+  into an ontic non-determination and is replaced. **Text
+  cross-reference recorded verbatim** (Latin and Elwes): *In scholio I
+  propositionis 33 partis I inter possibile et contingens nullam feci
+  differentiam…* (earlier row `1p33s1`); no register statement ties
+  `Possibile` and `Contingens`. **Disclosed**: no epistemic operator or
+  cognition relation exists at this layer — the ignorance is a
+  vocabulary predicate, not a modality over propositions.
 - `4d5` **ContrariiAffectus** — `Affectus a ∧ Affectus b ∧
   diversumTrahunt a b ∧ ejusdemGeneris a b`. New fields reconciled
   with `eiusdemClassis`, `aversatur`, `Amor`/`Odium`. *nec natura sed
@@ -4219,7 +4240,10 @@ part's opening, so `4d1`–`4d8`, no `a`):
   `affectusErgaRemTemporalem m a x`; cites 3p18 scholia I–II
   (deferred rows `3p18n1`/`3p18n2`); the second paragraph on the
   limit of distinct spatial/temporal imagination is quoted and not
-  encoded (no distance ordering; GAP-25/47 family).
+  encoded (no distance ordering; GAP-25/47 family). **Placeholder
+  (disclosed)**: `affectusErgaRemTemporalem` is a pure placeholder —
+  no register statement ties it to 3p18's temporal vocabulary and no
+  theorem consumes it.
 - `4d7` **Finis** — `Finis x := Cupiditas x`. Pure def over existing
   Pars III vocabulary; *appetitus* folded into `Cupiditas` by the
   register's own D1 EXPLICATIO anchor *inter appetitum et cupiditatem
@@ -4237,19 +4261,31 @@ destruit y x`. *alia* = `y ≠ x`; *potentior et fortior* folded into
 `potentior`; *a qua illa data potest destrui* = existing P3p4
 `destruit`; the two sentences are one field (the second with the
 destroy-clause is the stronger complete form; the first is not
-duplicated as a redundant limb). **No order axioms** on `potentior`
+duplicated as a redundant limb). **Disclosed (domain restriction)**:
+the Latin's first sentence is restricted to *res singularis* (*Nulla
+res singularis in rerum natura datur…*), which the field encodes; the
+second sentence (*Sed quacunque data datur alia potentior a qua illa
+data potest destrui*) is UNRESTRICTED (*quacunque data* — "whatsoever
+thing be given"), whereas the Lean field quantifies only over
+`ResSingularis x` and also requires `ResSingularis y`; the wider domain
+is not encoded. **No order axioms** on `potentior`
 (irreflexivity/transitivity/well-foundedness are not in the text);
 the witness's finite 2-cycle satisfies the field for that reason,
 disclosed at `Ethica/Pars4/Models/Witness.lean`.
 
 **P4p1–P4p6 (rows `4p1`–`4p6`).**
-- P4p1 `prop_41_falsaeIdeaePositivum`: `¬ tolliturPraesentiaVeri p t`
+- P4p1 `prop_41_falsaeIdeaePositivum`: **PACKAGING (near-trivial,
+  labelled as such per TRANSPARENCY rule 8)** — one named §5 reductio
+  (`habsurdum`) applied by contradiction; `¬ tolliturPraesentiaVeri p t`
   via the §5 reductio bridge `habsurdum` (2p35/2p33/2p32/P3p4);
   `prop_232_omnesIdeaeVerae` is NOT claimed consumed (not called;
   `Vera t` is a premise); the Latin cites *propositionem 4 partis III*
   where Elwes reads IV. iii (recorded). New fields `ideaFalsa`,
   `positivumIdeae`, `tolliturPraesentiaVeri`.
-- P4p2 `prop_42_patimurQuatenusNaturaePars`: unfolds the D2 def
+- P4p2 `prop_42_patimurQuatenusNaturaePars`: **PACKAGING (near-trivial,
+  labelled as such per TRANSPARENCY rule 8)** — each conjunct is one
+  instantiation of its own §5 bridge, on the partial-cause witness
+  obtained by unfolding `Patitur m`. Unfolds the D2 def
   `Patitur` (real definitional consumption) and derives `parsNaturae m
   ∧ absqueAliisConcipiNonPotest m` from two independent bridges, one
   per conjunct. New fields `parsNaturae`, `absqueAliisConcipiNonPotest`
@@ -4263,8 +4299,11 @@ disclosed at `Ethica/Pars4/Models/Witness.lean`.
   carried by `infiniteSuperaturPotentiaExternorum`'s name (no
   sequence/limit; GAP-8a/47).
 - P4p4 `prop_44_homoParsNaturae`: **consumes
-  `prop_43_visHominisLimitata`** (real call) for the finitude the
-  impossible immutability contradicts; `parsNaturae h` from a bridge,
+  `prop_43_visHominisLimitata`** (real call) and takes BOTH of its
+  limbs (`limitataPotentia f`, `infiniteSuperaturPotentiaExternorum f`)
+  into `hcontradictio` for the finitude the impossible immutability
+  contradicts (the text cites P4p3 whole; no premise is inert, L3);
+  `parsNaturae h` from a bridge,
   the denial of only-adequate-cause changes from the reductio bridge.
   Stated as two conjoined limbs, not `¬(¬P ∧ Q)`, so neither limb is
   vacuous (L2). New fields `mutationemPatitur`,
@@ -4279,29 +4318,43 @@ disclosed at `Ethica/Pars4/Models/Witness.lean`.
   the field names (GAP-46/47).
 - P4p6 `prop_46_affectusPertinaciterAdhaeret`: **consumes
   `prop_45_visPassionisExCausaExterna` and
-  `prop_43_visHominisLimitata`** (both real calls); `hsuperat` carries
-  *adeoque … superare potest*, `hadhaeret` the *ita ut … pertinaciter
-  adhæreat*; **PACKAGING (near-trivial, labelled per rule 8)** — the
-  second limb is an instance of `hadhaeret` on the first. New fields
-  `superatReliquiActiones` → `superatReliquasActiones` and
-  `adhaeretPertinaciter`.
+  `prop_43_visHominisLimitata`** (both real calls), taking BOTH limbs
+  of each (`¬ definiturPotentiaNostra p f` and
+  `definiturPotentiaCausaeExternae p x`; `limitataPotentia f` and
+  `infiniteSuperaturPotentiaExternorum f`) into `hsuperat` (so
+  `hnostra`/`hlimit` are genuinely used; no premise inert, L3);
+  `hsuperat` carries *adeoque … superare potest*, `hadhaeret` the
+  *ita ut … pertinaciter adhæreat*; **PACKAGING (near-trivial, labelled
+  per rule 8)** — the second limb is an instance of `hadhaeret` on the
+  first. New fields `superatReliquasActiones` and `adhaeretPertinaciter`.
 
 **What is disclosed rather than encoded (the price).** (i) The
 Preface's *exemplar humanæ naturæ* comparison behind good/evil and
 perfect/imperfect is quoted at the Definitions header, not a field;
-(ii) the modal/epistemic operators *necessario*, *nescimus an*,
-*infinite*, *potest* are carried by field names (GAP-33 family); (iii)
-the spatial/temporal distance-limit paragraph of Definition VI is
-unencoded (GAP-25/47); (iv) the *per solam ipsius naturæ leges* clause
-and *per solas ipsius naturæ leges* in Definitions VIII/IV are in the
-field names, not relations; (v) the *in infinitum* ascent of P4p3 is
-not a sequence/limit; (vi) the *quatenus* respects remain GAP-18(b)'s
-family; (vii) *nec natura sed per accidens* (D5) is a contrast about
-the contrariety's status, not a negation of a field (L7); (viii)
-Definition VI is a cross-reference whose scholia rows `3p18n1`/`3p18n2`
-stay deferred. **No definition is forced against the Latin**; every
-new field's doc carries its exact anchor, its L4 reconciliation and
-its disclosures.
+(ii) the modal operators *necessario*, *infinite*, *potest* are
+carried by field names (GAP-33 family) — *nescimus an* is NOT among
+them: it is the epistemic vocabulary predicate `nescimusAnCausaDeterminata`
+(D4; the ontic `¬ ∃` reading is rejected); (iii) the spatial/temporal
+distance-limit paragraph of Definition VI is unencoded (GAP-25/47);
+(iv) the *per solam ipsius naturæ leges* clause and *per solas ipsius
+naturæ leges* in Definitions VIII/IV are in the field names, not
+relations; (v) the *in infinitum* ascent of P4p3 is not a
+sequence/limit; (vi) the *quatenus* respects remain GAP-18(b)'s family;
+(vii) *nec natura sed per accidens* (D5) is a contrast about the
+contrariety's status, not a negation of a field (L7); (viii) Definition
+VI is a cross-reference whose scholia rows `3p18n1`/`3p18n2` stay
+deferred, and `affectusErgaRemTemporalem` is a pure placeholder (no
+register statement ties it to 3p18's temporal vocabulary; no theorem
+consumes it); (ix) D1/D2's *nobis* ("to us"), D2's *boni alicujus*
+quantification and *simus*, and the *invenimus* ("we find") of D3 are
+prose-only — no first-person, exemplar, good-quantification or
+finding/cognition relation is wired in; (x) the AXIOMA's second
+sentence (*Sed quacunque data datur alia potentior…*) is unrestricted
+in the Latin (*quacunque data*), while the Lean field quantifies only
+over `ResSingularis x` and requires `ResSingularis y` — the wider
+domain is not encoded. **No definition is forced against the Latin**;
+every new field's doc carries its exact anchor, its L4 reconciliation
+and its disclosures.
 
 **Witness.** `Ethica/Pars4/Models/Witness.lean` (fifteen-element `P4w`,
 rows `cm4_*`): defines `Pars4World` and `Pars4Axioms`; proves all
@@ -4314,10 +4367,10 @@ this world.
 
 **Status**: ⏳ open (encoding disclosures; GAP-57). Registry rows
 `4d1`–`4d8` (partial), `4a1` (partial), `4p1`–`4p6` (partial), `4p1n`,
-`4p4c`, `4p6c` (deferred), twenty-three `ont4-*` rows (proved —
-vocabulary), seven `cm4_*` model rows (proved). Registry 638 → 686
+`4p4c`, `4p6c` (deferred), twenty-four `ont4-*` rows (proved —
+vocabulary), seven `cm4_*` model rows (proved). Registry 638 → 687
 rows (8 definition rows + 1 axiom row + 6 proposition rows + 3 deferred
-rows + 23 vocabulary rows + 7 model rows).
+rows + 24 vocabulary rows + 7 model rows).
 
 ---
 

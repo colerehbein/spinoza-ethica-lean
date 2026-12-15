@@ -108,31 +108,39 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       `intrinsecasVeraeIdeae`, `IdeaAdequata`, `Laetitia`/`Tristitia`
       (affect predicates), `conducitAdLaetitiam`/`conducitAdTristitiam`
       (P3p28's conduciveness) and `benefecit`/`malefecit` (deeds); no
-      register statement ties it to any of them. The *nobis* ("to us")
-      and the certainty *certo* are carried by the field's name and
-      reading (the register has no first-person or certainty operator
-      at this layer). Consumed by `Bonum` (row 4d1). Vocabulary, no
-      constraint. Registry row ont4-certoScimusUtile. -/
+      register statement ties it to any of them. The certainty *certo
+      scimus* is carried by the field's name; **disclosed**: the *nobis*
+      ("to us") is prose-only — the name `certoScimusUtile` does not
+      carry it, and no first-person relation and no exemplar
+      (`exemplar humanæ naturæ`) relation is wired in (the register has
+      neither operator at this layer). Consumed by `Bonum` (row 4d1).
+      Vocabulary, no constraint. Registry row ont4-certoScimusUtile. -/
   certoScimusUtile : Thing → Prop
 
-  /-- `certoScimusImpedireBonum x` : "we certainly know `x` to hinder
-      our being masters of some good" — Definition II's differentia
-      (*"Per malum autem id quod certo scimus impedire quominus boni
-      alicujus simus compotes"*; Elwes: "By evil I mean that which we
-      certainly know to be a hindrance to us in the attainment of any
-      good"). **Reconciled (L4) with Pars III's `Malum`** (row
-      ont3-Malum, affect definition XVIII's unary "is an evil"): same
-      English stem, DIFFERENT vocabulary — Pars III's `Malum e` is the
-      evil an imagined other suffers (P3 affect def. XVIII), while this
-      field is Part IV's certainty-relative definition; no register
+  /-- `certoScimusImpedireQuominusBonumCompotes x` : "we certainly know
+      `x` to hinder (quominus) our being masters (compotes) of good" —
+      Definition II's differentia (*"Per malum autem id quod certo
+      scimus impedire quominus boni alicujus simus compotes"*; Elwes:
+      "By evil I mean that which we certainly know to be a hindrance to
+      us in the attainment of any good"). The name carries *certo
+      scimus*, *impedire*, *quominus*, *bonum* and *compotes*; it drops
+      the *alicujus* ("some/any good") quantification, the *nobis*
+      ("to us" — Elwes's "to us") and the subjunctive *simus*.
+      **Disclosed**: those three are carried only by this prose gloss —
+      no quantification over goods and no first-person or exemplar
+      relation is wired in. **Reconciled (L4) with Pars III's `Malum`**
+      (row ont3-Malum, affect definition XVIII's unary "is an evil"):
+      same English stem, DIFFERENT vocabulary — Pars III's `Malum e` is
+      the evil an imagined other suffers (P3 affect def. XVIII), while
+      this field is Part IV's certainty-relative definition; no register
       statement ties the two, and Part IV's `MalumIV` is a separate def
       (the existing `Malum` field is NOT redefined or identified with
       it — L8). Also distinct from `Vera` and from `certoScimusUtile`:
       the two D1/D2 fields are kept apart (the text's two definitions;
       no relation committed). Consumed by `MalumIV` (row 4d2).
       Vocabulary, no constraint. Registry row
-      ont4-certoScimusImpedireBonum. -/
-  certoScimusImpedireBonum : Thing → Prop
+      ont4-certoScimusImpedireQuominusBonumCompotes. -/
+  certoScimusImpedireQuominusBonumCompotes : Thing → Prop
 
   /-- `necessarioPonitExistentiam y x` : "`y` necessarily posits the
       existence of `x`" — Definition III's clause (*"dum ad earum solam
@@ -170,16 +178,44 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       determination of thinking), `CausaAdequata` / `CausaInadaequata`
       (Pars III causal vocabulary): same *determinare* / *causa*
       families, distinct field, no register statement ties any of them;
-      the *produci* target is built into the name. The *nescimus an*
-      (we do not know whether) is carried by the field's reading —
-      Definition IV makes possibility relative to our ignorance (the
-      1p33s distinction the text itself cross-refers: *"In scholio I
-      propositionis 33 partis I inter possibile et contingens nullam
-      feci differentiam quia ibi non opus erat hæc accurate
-      distinguere"*, recorded at row 4d4 and `1p33n1`). Consumed by
-      `Possibile` (row 4d4). Vocabulary, no constraint. Registry row
-      ont4-causaDeterminataAdProduci. -/
+      the *produci* target is built into the name. This field is the
+      ONTIC content *"c is determined to produce x"*; Definition IV's
+      *nescimus an* is NOT a negation of it — the ignorance is carried
+      by `nescimusAnCausaDeterminata`, which is what `Possibile`
+      consumes. (The 1p33s distinction the text itself cross-refers:
+      *"In scholio I propositionis 33 partis I inter possibile et
+      contingens nullam feci differentiam quia ibi non opus erat hæc
+      accurate distinguere"*, recorded at row 4d4 and `1p33s1`.)
+      **Not consumed** by `Possibile` directly (the epistemic field is);
+      vocabulary for the determination the ignorance is about. Registry
+      row ont4-causaDeterminataAdProduci. -/
   causaDeterminataAdProduci : Thing → Thing → Prop
+
+  /-- `nescimusAnCausaDeterminata c x` : "we do not know whether cause
+      `c` is determined to produce `x`" — Definition IV's epistemic
+      clause (*"quatenus dum ad causas ex quibus produci debent,
+      attendimus, nescimus an ipsæ determinatæ sint ad easdem
+      producendum"*; Elwes: "while regarding the causes whereby they
+      must be produced, we know not, whether such causes be determined
+      for producing them"). The *nescimus an* is EPISTEMIC: our
+      ignorance, while attending to the causes, whether
+      `causaDeterminataAdProduci c x` holds — NOT the ontic denial
+      `¬ causaDeterminataAdProduci c x`. Definition IV does not say the
+      causes are undetermined; it says we do not know whether they are
+      determined. The *dum ad causas ex quibus produci debent, attendimus*
+      clause is carried by this field's name and reading (no separate
+      "attending to the causes" predicate at this layer).
+      **Disclosed**: no epistemic operator or cognition relation exists
+      at this layer — the ignorance is a vocabulary predicate over the
+      cause and the thing, not a modality over propositions.
+      **Reconciled (L4)**: no same-stem field; distinct from
+      `determinat`, `determinatAdHocPotiusQuamAdIllud`,
+      `CausaAdequata`/`CausaInadaequata` and from
+      `causaDeterminataAdProduci` (the determination it is ignorance
+      about); no register statement ties them. Consumed by `Possibile`
+      (row 4d4). Vocabulary, no constraint. Registry row
+      ont4-nescimusAnCausaDeterminata. -/
+  nescimusAnCausaDeterminata : Thing → Thing → Prop
 
   /-- `diversumTrahunt a b` : "affects `a` and `b` draw a man in
       different directions" — Definition V's differentia (*"Per
@@ -220,7 +256,11 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       III is distinct; no register statement ties this field to it (the
       definition is a cross-reference, not an abbreviation — it does
       not collapse into `affectusExImagine`, whose image slot is not a
-      thing slot). **Disclosed, not encoded**: Definition VI's second
+      thing slot). **Placeholder (disclosed)**: this field is a pure
+      placeholder — no register statement ties it to 3p18's temporal
+      vocabulary and NO theorem consumes it (the cited scholia, rows
+      `3p18n1` / `3p18n2`, are deferred). **Disclosed, not encoded**:
+      Definition VI's second
       paragraph on the limit of distinct spatial/temporal imagination
       (*"ut loci sic etiam temporis distantiam non nisi usque ad certum
       quendam limitem possumus distincte imaginari … omnia æque longe a
@@ -444,11 +484,15 @@ def Bonum (x : Thing) : Prop :=
     to the Preface's good/evil relativity (quoted in the header).
 
     `MalumIV` is a separate def over the field
-    `certoScimusImpedireBonum`; **not** identified with Pars III's
-    `Malum` (affect def. XVIII) — L4/L8 reconciliation at that field
-    and row 4d2. Registry row 4d2. -/
+    `certoScimusImpedireQuominusBonumCompotes`; **not** identified with
+    Pars III's `Malum` (affect def. XVIII) — L4/L8 reconciliation at
+    that field and row 4d2. **Disclosed**: the *boni alicujus*
+    ("some good") quantification, the *nobis* ("to us") and the
+    subjunctive *simus* are carried only by the prose gloss — no
+    quantification over goods and no first-person or exemplar
+    (`exemplar humanæ naturæ`) relation is wired in. Registry row 4d2. -/
 def MalumIV (x : Thing) : Prop :=
-  certoScimusImpedireBonum x
+  certoScimusImpedireQuominusBonumCompotes x
 
 /-- **Pars IV, Definition III — *Contingens* (contingent).** *"Res
     singulares voco contingentes quatenus dum ad earum solam essentiam
@@ -465,8 +509,16 @@ def MalumIV (x : Thing) : Prop :=
     — "nothing that posits OR excludes" → the two negated existentials
     (L7). The *dum ad earum solam essentiam attendimus* clause is
     carried by the `pertinetEssentiae` restriction (the register has no
-    separate "attending to essence" predicate). The text's cross-ref in
-    Definition IV to 1p33s is recorded at row 4d4. Registry row 4d3. -/
+    separate "attending to essence" predicate). **Disclosed (epistemic)**:
+    the *invenimus* ("we find") is Definition III's own epistemic
+    qualification — *quatenus dum ad earum solam essentiam attendimus,
+    nihil invenimus* is what WE find while attending to the essence
+    alone, not a claim that nothing in the thing could posit or exclude
+    its existence; the clause is carried by the `pertinetEssentiae`
+    restriction and the field names, with no finding/cognition relation
+    wired in (the modal *necessario* loss is disclosed at the field,
+    GAP-33 family). The text's cross-ref in Definition IV to 1p33s is
+    recorded at row 4d4. Registry row 4d3. -/
 def Contingens (x : Thing) : Prop :=
   ResSingularis x ∧
     ¬ (∃ y : Thing, pertinetEssentiae y x ∧ necessarioPonitExistentiam y x) ∧
@@ -482,18 +534,27 @@ def Contingens (x : Thing) : Prop :=
     scholio I propositionis 33 partis I inter possibile et contingens
     nullam feci differentiam quia ibi non opus erat hæc accurate
     distinguere."* — recorded at row 4d4 (the cross-reference is the
-    text's, and `1p33n1` is the earlier scholium's row).
+    the text's, and `1p33s1` is the earlier scholium's row).
 
-    The definition's structure: `ResSingularis x` and no cause
-    determined to produce `x` (`causaDeterminataAdProduci c x`). The
-    *nescimus an* is carried by the field's reading (no epistemic
-    operator; disclosed at the field). The *easdem res singulares* ties
-    it to Definition III's `ResSingularis`; the two defs are kept
-    distinct (no register statement relates `Contingens` and
-    `Possibile`, because 1p33s draws no distinction there). Registry
-    row 4d4. -/
+    The definition's structure: `ResSingularis x`, and for every cause
+    `c`, we do not know whether `c` is determined to produce `x`
+    (`nescimusAnCausaDeterminata c x`). The negation is **EPISTEMIC**,
+    as in the Latin: *nescimus an ipsæ determinatæ sint* — "we do NOT
+    KNOW whether the causes are determined", not "the causes are NOT
+    determined"; a `¬ ∃ c, causaDeterminataAdProduci c x` reading would
+    turn our ignorance into an ontic non-determination. The *dum ad
+    causas ex quibus produci debent, attendimus* clause is carried by
+    the epistemic field's name and reading (see
+    `nescimusAnCausaDeterminata`); the ontic content the ignorance is
+    about is `causaDeterminataAdProduci`. **Disclosed**: no epistemic
+    operator or cognition relation exists at this layer — the ignorance
+    is a vocabulary predicate, not a modality over propositions. The
+    *easdem res singulares* ties it to Definition III's `ResSingularis`;
+    the two defs are kept distinct (no register statement relates
+    `Contingens` and `Possibile`, because 1p33s draws no distinction
+    there). Registry row 4d4. -/
 def Possibile (x : Thing) : Prop :=
-  ResSingularis x ∧ ¬ (∃ c : Thing, causaDeterminataAdProduci c x)
+  ResSingularis x ∧ ∀ c : Thing, nescimusAnCausaDeterminata c x
 
 /-- **Pars IV, Definition V — *Contrarii affectus* (conflicting
     emotions).** *"Per contrarios affectus in sequentibus intelligam
@@ -580,14 +641,24 @@ def Virtus (h : Thing) : Prop :=
     (which omits the destroy-clause); the first sentence's universal is
     the same `∀ x, ResSingularis x → ∃ y, ...` without the `destruit`
     conjunct, so it is carried by this field rather than duplicated as
-    a redundant limb. No order axioms are committed on `potentior`
+    a redundant limb. **Disclosed (domain restriction)**: the Latin's
+    FIRST sentence is restricted to *res singularis* (*"Nulla res
+    singularis in rerum natura datur…"*), which is what this field
+    encodes; the SECOND sentence is UNRESTRICTED — *"Sed quacunque
+    data datur alia potentior a qua illa data potest destrui"*
+    ("whatsoever thing be given…") — whereas the Lean field quantifies
+    only over `ResSingularis x` and also requires `ResSingularis y`.
+    The wider domain of the second sentence is not encoded; the *quacunque
+    data* restriction is disclosed here and at row `4a1` / GAP-57. No order axioms are committed on `potentior`
     (neither irreflexivity nor transitivity is stated — the text
     nowhere states them, and the axiom alone constrains the relation).
     Registry row `4a1`. -/
 class Pars4Axioms (Thing : Type u) [Pars4World Thing] : Prop where
   /-- P4 Axiom: no singular thing is the most powerful; given any
       singular thing there is another, more powerful, which can destroy
-      it. -/
+      it. Domain disclosed: the field quantifies over `ResSingularis`
+      (the Latin's *quacunque data* of the second sentence is
+      unrestricted and is not encoded). -/
   ax41_nullaResSingularisPotentissima :
     ∀ x : Thing, ResSingularis x →
       ∃ y : Thing, ResSingularis y ∧ y ≠ x ∧ potentior y x ∧ destruit y x

@@ -257,10 +257,11 @@ instance pars3WorldP4 : Pars3World P4w where
 instance pars4WorldP4 : Pars4World P4w where
   toPars3World := pars3WorldP4
   certoScimusUtile a              := a = P4w.goodW
-  certoScimusImpedireBonum a      := a = P4w.badW
+  certoScimusImpedireQuominusBonumCompotes a := a = P4w.badW
   necessarioPonitExistentiam _ _  := False
   necessarioSecluditExistentiam _ _ := False
   causaDeterminataAdProduci _ _   := False
+  nescimusAnCausaDeterminata _ _  := True
   diversumTrahunt a b             := a = P4w.affW1 ∧ b = P4w.affW2
   ejusdemGeneris a b              := a = P4w.affW1 ∧ b = P4w.affW2
   affectusErgaRemTemporalem m a x := m = P4w.mindW ∧ a = P4w.affW1 ∧
@@ -318,13 +319,15 @@ instance pars4AxiomsP4 : Pars4Axioms P4w where
     are INHABITED on `P4w`** — jointly satisfiable, none contradictory
     or forced vacuous. `Bonum` at `goodW`; `MalumIV` at `badW`;
     `Contingens` and `Possibile` at `mindW` (nothing in its essence
-    posits/excludes existence; no cause is determined to produce it);
+    posits/excludes existence; we do not know whether any cause is
+    determined to produce it);
     `ContrariiAffectus` at `(affW1, affW2)`; Definition VI's
     `affectusErgaRemTemporalem` at `(mindW, affW1, thingW)`; `Finis`
     at `cupW`; `Virtus` at `mindW`. Disclosed: the graphs are narrow,
     not textual adequacy (`pertinetEssentiae` and
-    `causaDeterminataAdProduci` are empty, which is what makes
-    `Contingens`/`Possibile` hold). -/
+    `causaDeterminataAdProduci` are empty, and the epistemic predicate
+    `nescimusAnCausaDeterminata` is uniformly `True` on this world —
+    disclosed, which is what makes `Contingens`/`Possibile` hold). -/
 theorem pars4DefinitionsInhabited :
     (∃ x : P4w, Bonum x) ∧
     (∃ x : P4w, MalumIV x) ∧
@@ -337,7 +340,7 @@ theorem pars4DefinitionsInhabited :
   refine ⟨⟨P4w.goodW, rfl⟩, ⟨P4w.badW, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨P4w.mindW, mindW_ne_god, fun ⟨_, h1, _⟩ => h1,
       fun ⟨_, h1, _⟩ => h1⟩
-  · exact ⟨P4w.mindW, mindW_ne_god, fun ⟨_, hc⟩ => hc⟩
+  · exact ⟨P4w.mindW, mindW_ne_god, fun _ => trivial⟩
   · exact ⟨P4w.affW1, P4w.affW2, Or.inl rfl, Or.inr rfl,
       ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
   · exact ⟨P4w.mindW, P4w.affW1, P4w.thingW, rfl, rfl, rfl⟩
@@ -396,7 +399,7 @@ theorem witness_44 :
     (fun _ _ _ _ hf _ _ => hf.1)
     (fun _ _ _ _ hf _ _ _ => hf.1)
     (by
-      intro h' f' _hh _hf hpars _hsup honly
+      intro h' f' _hh _hf hpars _hlim _hsup honly
       rw [hpars] at honly
       have hm : mutationemPatitur P4w.mindW P4w.changeW := ⟨rfl, rfl⟩
       obtain ⟨hint, _⟩ := honly P4w.changeW hm
@@ -442,7 +445,7 @@ theorem witness_46 :
     (fun _ _ _ _ hce => hce)
     (fun _ _ _ _ hf _ _ => hf.1)
     (fun _ _ _ _ hf _ _ _ => hf.1)
-    (fun _ _ _ _ hpass _hcon _hce hdefExt _hsup =>
+    (fun _ _ _ _ hpass _hcon _hce _hdefNostra hdefExt _hlim _hsup =>
       ⟨hdefExt.1, hpass.2.1⟩)
     (fun _ _ _ hsupAt => hsupAt)
 

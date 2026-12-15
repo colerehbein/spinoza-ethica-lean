@@ -65,8 +65,13 @@ variable {Thing : Type u} [Pars4World Thing]
     ipsa, quod (per propositionem 4 partis III) est absurdum. Ergo nihil
     quod idea etc. Q.E.D.*
 
-    Mechanisation: the demonstratio is a reductio, and the theorem is
-    that reductio with the one §5 bridge `habsurdum` carrying its chain
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one named §5 reductio (`habsurdum`)
+    applied by contradiction; the proof is that single bridge
+    application and the conclusion is the negation of the assumption,
+    with no derived intermediate. The demonstratio is a reductio, and
+    the theorem is that reductio with the one §5 bridge `habsurdum`
+    carrying its chain
     (2p35 falsity as privation of knowledge in inadequate ideas; 2p33
     false ideas have nothing positive on account of which they are
     called false; 2p32 referred to God they are true; P3p4 nothing is
@@ -107,7 +112,11 @@ theorem prop_41_falsaeIdeaePositivum
     solis legibus nostræ naturæ deduci nequit. Patimur igitur quatenus
     Naturæ sumus pars quæ per se absque aliis nequit concipi. Q.E.D.*
 
-    Mechanisation: `Patitur m` is D2 of Pars III (`∃ e,
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: each conjunct is one instantiation of its
+    own §5 bridge (`hparsNaturae`, `habsqueAliis`) on the partial-cause
+    witness obtained by unfolding `Patitur m`. `Patitur m` is D2 of
+    Pars III (`∃ e,
     CausaInadaequata m e`) — the proof UNFOLDS it and obtains the
     partial cause `e`, so the D2/D1 definitions are genuinely
     consumed. The demonstration's *"hoc est"* — partial cause / not
@@ -229,8 +238,10 @@ theorem prop_43_visHominisLimitata
       demonstratio's second reductio (3p4/3p6 + 1p16 + 1p21) and
       refutes `honly`. Before that it **CONSUMES
       `prop_43_visHominisLimitata`** (real call: *"per propositionem
-      præcedentem"*) to obtain `infiniteSuperaturPotentiaExternorum f`
-      — the finitude the impossible immutability would contradict.
+      præcedentem"*) and takes BOTH of its limbs — `limitataPotentia f`
+      and `infiniteSuperaturPotentiaExternorum f` — into `hcontradictio`
+      (the text cites P4p3 whole; no premise is inert, L3) — the
+      finitude the impossible immutability would contradict.
     **Not carried (disclosed)**: the *per solam suam naturam intelligi*
     relation is the field `intelligiturPerSolamNaturam`; the
     *mutatio* vocabulary is `mutationemPatitur`; *homo non sit Naturæ
@@ -250,19 +261,19 @@ theorem prop_44_homoParsNaturae
       ResSingularis y' → potentior y' h' → destruit y' h' →
       infiniteSuperaturPotentiaExternorum f')
     (hcontradictio : ∀ (h' f' : Thing), Homo h' → conatus f' h' →
-      parsNaturae h' → infiniteSuperaturPotentiaExternorum f' →
+      parsNaturae h' → limitataPotentia f' → infiniteSuperaturPotentiaExternorum f' →
       (∀ m' : Thing, mutationemPatitur h' m' →
         (intelligiturPerSolamNaturam m' h' ∧ CausaAdequata h' m')) →
       False) :
     parsNaturae h ∧
       ¬ (∀ m' : Thing, mutationemPatitur h m' →
         (intelligiturPerSolamNaturam m' h ∧ CausaAdequata h m')) := by
-  obtain ⟨_, hsup⟩ :=
+  obtain ⟨hlim, hsup⟩ :=
     prop_43_visHominisLimitata h f hh hf hres hlimit hsuper
   have hparsH : parsNaturae h := hpars h hh
   refine ⟨hparsH, ?_⟩
   intro honly
-  exact hcontradictio h f hh hf hparsH hsup honly
+  exact hcontradictio h f hh hf hparsH hlim hsup honly
 
 end prop_43
 
@@ -339,11 +350,13 @@ variable [Pars4Axioms Thing]
     Mechanisation — **CONSUMES `prop_45_visPassionisExCausaExterna`
     and `prop_43_visHominisLimitata`** (both real calls, *"per
     propositionem præcedentem"* and *"per propositionem 3 hujus"*):
-    - `prop_45` supplies `definiturPotentiaCausaeExternae p x` (its
-      second limb; the first limb is carried through the call and
-      passed to it via `hnostra`);
-    - `prop_43` supplies `infiniteSuperaturPotentiaExternorum f` (from
-      the stated AXIOMA via `hlimit` / `hsuper`);
+    - `prop_45` supplies BOTH limbs — `¬ definiturPotentiaNostra p f`
+      and `definiturPotentiaCausaeExternae p x` — passed in full to
+      `hsuperat` (so `hnostra` is genuinely used, L3);
+    - `prop_43` supplies BOTH limbs — `limitataPotentia f` and
+      `infiniteSuperaturPotentiaExternorum f` (from the stated AXIOMA
+      via `hlimit` / `hsuper`) — passed in full to `hsuperat` (so
+      `hlimit` is genuinely used, L3);
     - the §5 bridge `hsuperat` carries the demonstratio's *"adeoque …
       superare potest"* step at those two facts, yielding
       `superatReliquasActiones p m`; the §5 bridge `hadhaeret` carries
@@ -377,18 +390,19 @@ theorem prop_46_affectusPertinaciterAdhaeret
       ResSingularis y' → potentior y' h' → destruit y' h' →
       infiniteSuperaturPotentiaExternorum f')
     (hsuperat : ∀ (m' p' x' f' : Thing), Passio m' p' → conatus f' m' →
-      causaExternaAffectus x' p' → definiturPotentiaCausaeExternae p' x' →
+      causaExternaAffectus x' p' → ¬ definiturPotentiaNostra p' f' →
+      definiturPotentiaCausaeExternae p' x' → limitataPotentia f' →
       infiniteSuperaturPotentiaExternorum f' → superatReliquasActiones p' m')
     (hadhaeret : ∀ (m' p' : Thing), Passio m' p' →
       superatReliquasActiones p' m' → adhaeretPertinaciter p' m') :
     superatReliquasActiones p m ∧ adhaeretPertinaciter p m := by
   have h45 := prop_45_visPassionisExCausaExterna m p x f hpass hcon hce
     hnostra hexterna
-  obtain ⟨_, hdefExt⟩ := h45
-  obtain ⟨_, hsup⟩ :=
+  obtain ⟨hdefNostra, hdefExt⟩ := h45
+  obtain ⟨hlim, hsup⟩ :=
     prop_43_visHominisLimitata m f hh hcon hres hlimit hsuper
   have hsupAt : superatReliquasActiones p m :=
-    hsuperat m p x f hpass hcon hce hdefExt hsup
+    hsuperat m p x f hpass hcon hce hdefNostra hdefExt hlim hsup
   exact ⟨hsupAt, hadhaeret m p hpass hsupAt⟩
 
 end prop_46
