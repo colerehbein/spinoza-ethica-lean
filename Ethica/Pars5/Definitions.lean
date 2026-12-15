@@ -1093,7 +1093,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       `amorErgaDeumMentemMaximeOccupat` (P5p16): no register tie.
       **Disclosed (L7/L8)**: binary over (mind, God); *est æternus* is this
       field's content; the *qui ex tertio cognitionis genere oritur* relative
-      clause is carried by the theorem's premise/bridge, not by the field;
+      clause is NOT in the field and NOT in the theorem's premise (the premise
+      is the bare `amorDeiIntellectualis m g`) — it is priced only in the
+      bridge `haeternus`;
       no modal operator for *necessario* (1a3's modality priced in the
       bridge). Consumed by `prop_533`. Vocabulary, no constraint. Registry
       row ont5-amorDeiIntellectualisEstAeternus. -/

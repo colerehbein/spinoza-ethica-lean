@@ -163,7 +163,8 @@
            `haeternus` passed through and two bridges `hcontra`/`htollere`;
            two new three-place fields. Scholium 5p37n deferred.
     P5p38 — PACKAGING, priced (two §5 bridges `hpatitur`/`htimet`; cites
-           2p11, 5p23, 5p29, 5p37, 4p30, 5p21; three new fields).
+           2p11, 5p23, 5p29, 5p37, 4p30 (5p21 only in the Scholium 5p38n);
+           three new fields).
            Scholium 5p38n deferred.
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
@@ -2246,8 +2247,8 @@ theorem prop_537_nihilContrariumAmoriIntellectuali
     from the proportional field to the conjunction of the two comparatives,
     via two §5 bridges (`hpatitur`, `htimet`) which price 2p11 (the mind's
     essence is knowledge — the demonstration's opening), 5p23, 5p29, 5p37,
-    4p30 (*affectibus qui nostræ naturæ sunt contrarii … qui mali sunt*)
-    and 5p21. **VOCABULARY (L4/L7/L8)**: three new unary fields —
+    and 4p30 (*affectibus qui nostræ naturæ sunt contrarii … qui mali sunt*);
+    5p21 is cited only in the deferred Scholium 5p38n, not the Demonstratio. **VOCABULARY (L4/L7/L8)**: three new unary fields —
     `quoPluresResSecundoEtTertioGenereIntelligit` (the proportional and the
     *res* universal folded into the name with NO counting/degree, GAP-47
     family; both kinds named; reconciled with
