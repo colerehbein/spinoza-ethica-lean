@@ -1981,13 +1981,18 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
       why the `hveritas` bridge must carry the `InGod` scope.
 
     **Hypothesis-free content**: none of the three conjuncts is assumed
-    as a package. `InGod hexists i` is derived from `hrefertur`; the
-    agreement is derived from A45; `Vera i` is the `hveritas` consequent,
+    as a package. `InGod hexists i` is obtained by instantiating the priced bridge
+    `hrefertur`; the
+    agreement is an A45 instance; `Vera i` is the `hveritas` consequent,
     and `hveritas` alone does not yield it (it needs `InGod hexists i`,
     which is `hrefertur`'s consequent). The two hypotheses are therefore
-    both load-bearing and independent — this is a composition, not a
-    restatement (contrast GAP-46's `opponitur` failure mode, which this
-    theorem avoids).
+    both load-bearing — but be precise about what this theorem IS: a
+    **near-trivial PACKAGING** (labelled as such, TRANSPARENCY rule 8).
+    Each conjunct is an instance: `InGod` of `hrefertur`, the agreement of
+    A45 (free for every idea), `Vera` of `hveritas`. Nothing new is
+    established beyond instantiating the two priced bridges; what the
+    theorem provides is a formal home for 2p32's sentence, and a visible
+    record at the signature that it rests on reading (A).
 
     **Satisfiability / non-vacuity (GAP-46's relation rule)**:
     `Ethica/Pars2/Models/ReferturWitness.lean` — a world where

@@ -147,7 +147,7 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       true idea", an adequacy-side primitive, and D4's EXPLICATIO
       *explicitly excludes* the idea–ideatum agreement from the
       intrinsic denominations — so identifying `Vera` with
-      `intrinsecasVeraeIdeae`, or with `IdeaAdequata`, would contradict
+      `intrinsecasVeraeIdeae`, or with `IdeaAdequata`, would conflict with
       the one textual fact GAP-34's M3 note rests on).
 
       **Kept apart from `intrinsecasVeraeIdeae` and from `IdeaAdequata`
@@ -160,7 +160,14 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       and no proposition is true by abbreviation. The one leap 2p32's
       demonstratio makes into this predicate is the §5 hypothesis
       `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/
-      Propositions.lean`, GAP-18's M3 note). Registry row `ont2-Vera`. -/
+      Propositions.lean`, GAP-18's M3 note). Registry row `ont2-Vera`.
+
+      **Why Pars II and not the base layer**: truth is predicated of
+      *ideas*, and `Idea`/`ideaOf` are Pars II vocabulary — unlike
+      `refertur`, whose word occurs in all three Parts and so earned the
+      base layer (D24). Pars I's A6 *"Idea vera debet cum suo ideato
+      convenire"* therefore still has no truth predicate at its own
+      layer; row 1a6's placeholder is unchanged. -/
   Vera : Thing → Prop
 
   /-- `duratioIndefinita x` : "x has duration" — D5's *"indefinita

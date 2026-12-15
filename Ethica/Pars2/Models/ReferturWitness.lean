@@ -35,7 +35,7 @@
   (`Vera Rw.idea`) and its content is not vacuous; it is NOT tied to
   agreement or to `intrinsecasVeraeIdeae` anywhere.
 
-  What is kernel-checked here (all seven facts, every proof closed, none by
+  What is kernel-checked here (all nine facts, every proof closed, none by
   `False.elim`):
   - `referturInhabited` — `∃ x y : Rw, refertur x y` (the relation has a
     non-empty graph: `(idea, god)`);
@@ -63,7 +63,7 @@
   statable anywhere; and the agreement premise's derivation uses A45 directly
   (as in the theorem), not 2p7c.
 
-  Theorems registered (kind `model`, Pars II) — seven rows: `cm2p32_referturInhabited`,
+  Theorems registered (kind `model`, Pars II) — nine rows: `cm2p32_referturInhabited`,
   `cm2p32_veraInhabited`, `cm2p32_isGodR`, `cm2p32_hreferturHolds`,
   `cm2p32_hveritasHolds`, `cm2p32_witness232`, `cm2p32_witnessFullStack`.
 -/

@@ -17,7 +17,7 @@ task, a vocabulary row to add.
 
 That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
-against the fields actually declared in the model classes (148 fields, read
+against the fields actually declared in the model classes (150 fields, read
 from the `.lean` sources, never hard-coded).
 
 ## Category A — lemmas with no matching field (8 identified · 4 closed · **4 open**)
@@ -125,3 +125,25 @@ pass had listed `exprimit` three times under three names, and counted fields
 that exist on narrower layers or as unary substitutes. The correction is
 recorded here rather than silently folded in: a count that cannot be
 re-derived is not a finding.
+
+
+## Category B — unary predicates (NOT covered by the script)
+
+The script audits relational lemmas only. A **unary predicate** can be missing
+in exactly the same way and is invisible to it. `Vera` ("is true") is the
+proof: the register has had `IdeaAdequata` and `intrinsecasVeraeIdeae` since
+M1 and never a predicate for truth itself, so 2p32's *veræ sunt* had nowhere
+to land — added at Pars II in D24, found by reading the demonstratio, not by
+this tool.
+
+Hand-check table (extend the script's `LEMMAS` to a `PREDICATES` list if this
+recurs):
+
+| predicate | propositions | field | home |
+|---|---|---|---|
+| *verus / vera* | 2p32, 2p36 | `Vera` | Pars II (D24) — **added, after the gap** |
+| *falsus* | 2p41 (disclosed) | none | not encoded; 2p41 discloses |
+| *clarus / distinctus* | 2p36 | none | disclosed |
+| *adæquatus* | many | `IdeaAdequata` | Pars II |
+| *æternus* | 1p19 group | `eternal` / `Eternal` | base layer (GAP-50: substance-bound) |
+| *infinitus* | Def. VI | `absolutelyInfinite` | base layer (partial — GAP-8a) |

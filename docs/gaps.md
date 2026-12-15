@@ -1738,8 +1738,8 @@ which `prop_15_omneInDeo` proves of *every* thing; a field carrying
 the clause could be discharged by P15 alone, i.e. it would be fake
 content. Under P15's monism A6's reality-direction is a theorem, and
 only its agreement-direction carries content. The `vera` qualifier
-stays unencoded for the same reason (no truth predicate at this
-layer).
+stays unencoded for the same reason (no truth predicate at Pars I; the
+Pars II `Vera`, D24, exists but is not used here).
 
 **Remains open, and is NOT A6's to close** (the key negative result,
 text-anchored): **adequacy transfer**. D4's EXPLICATIO —

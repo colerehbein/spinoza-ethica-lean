@@ -911,7 +911,7 @@ strength, on the shared `Thing` universe.
   narrow §5 hypotheses, priced at their theorem docs and in
   `docs/gaps.md` (GAP-43, GAP-44).
 
-**What is NOT committed**: no truth predicate; no adequacy rule; no
+**What is NOT committed**: no truth predicate at Pars I (the Pars II `Vera`, D24, is Pars II-only and is not adequacy); no adequacy rule; no
 individuation of ideas by their ideata (2p4's `hideaObj` stays §5 —
 `convenire` is not identity, and the A6 field says nothing about two
 ideas of one object coinciding); no converse of `ideaOf` beyond the
