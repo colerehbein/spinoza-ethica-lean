@@ -1233,6 +1233,376 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       row ont4-homoInconstans. -/
   homoInconstans : Thing → Prop
 
+  /- ## The P4p36–P4p45 proposition vocabulary (rows ont4-*; L4
+      reconciliations and Latin anchors at each field). -/
+
+  /-- `summumBonumVirtutemSectantium b` : "`b` is the highest good of
+      those who pursue virtue" — P4p36's *"Summum bonum eorum qui
+      virtutem sectantur, omnibus commune est"* (Elwes: "The highest
+      good of those who follow virtue is common to all"). **Reconciled
+      (L4/L8) with `summumMentisBonum`** (P4p28's *summum mentis
+      bonum*): a DISTINCT field — the Latin predication differs
+      (*summum bonum eorum qui virtutem sectantur* against *summum
+      mentis bonum*) and no register statement ties the two; the
+      demonstration's *per propositionem 28* step (that highest good is
+      knowing God) is priced in the theorem's bridge, NOT committed as
+      a field equation (disclosed). Distinct also from `Bonum` (D1),
+      `deiCognitio` (P4p28) and `cupitBeateVivere` (P4p21); no
+      register statement ties them. **Disclosed**: the *eorum qui
+      virtutem sectantur* restriction is carried by the field name —
+      there is no separate virtue-pursuer predicate at this layer
+      (P4p37's `sectaturVirtutem` is a separate field and no register
+      statement ties it to this one). Vocabulary, no constraint.
+      Registry row ont4-summumBonumVirtutemSectantium. -/
+  summumBonumVirtutemSectantium : Thing → Prop
+
+  /-- `aequeGaudetDeSummoBono m b` : "mind `m` can equally rejoice in
+      the highest good `b`" — P4p36's *"eoque omnes æque gaudere
+      possunt"* (Elwes: "and therefore all can equally rejoice
+      therein"). **Reconciled (L4)** with `Laetitia` (P3 affect def. II,
+      the joy-transition of a TRANSITION, not an action of rejoicing),
+      the Pars III reaction fields (`gaudetExAlteriusBono`,
+      `gaudetExAlteriusMalo`, `gaudetExAlteriusFelicitate` — rejoicing
+      AT another's good/evil, a different object), `aspicitCumLaetitia`
+      and `cupit`; distinct fields, no register statement ties them.
+      **Disclosed**: (i) *æque* ("equally") is carried by the name — no
+      comparison across persons and no degree operator exists at this
+      layer (GAP-47 family); (ii) *possunt* ("can") is the field's
+      capability reading (the `movetPotest` precedent), no modality
+      operator; (iii) the *de* + ablative ("rejoice in it") is carried
+      by the second argument. Vocabulary, no constraint. Registry row
+      ont4-aequeGaudetDeSummoBono. -/
+  aequeGaudetDeSummoBono : Thing → Thing → Prop
+
+  /-- `sectaturVirtutem m` : "`m` pursues virtue" — P4p36/P4p37's *"qui
+      virtutem sectantur"* (Elwes: "those who follow virtue"), *"qui
+      sectatur virtutem"*. **Reconciled (L4)** with `exVirtuteAgit`
+      (P4p23), `exVirtuteAbsoluteAgit` (P4p24), `exDuctuRationisAgit`
+      (P4p24) and `Virtus` (D8): a person-level PURSUIT predicate, not
+      the acting-from-virtue predicates; distinct fields, no register
+      statement ties them. **Disclosed**: the demonstration's *"qui ex
+      rationis dictamine vivit hoc est (per propositionem 24 hujus) qui
+      virtutem sectatur"* equates it with living by the dictate of
+      reason (`exDuctuRationisAgit`); that equation is the
+      demonstration's own *hoc est* and is priced in the theorem's
+      bridge, NOT committed as a `def` or field equation (L8).
+      Vocabulary, no constraint. Registry row ont4-sectaturVirtutem. -/
+  sectaturVirtutem : Thing → Prop
+
+  /-- `cupitBonumAlteri m b n` : "`m` desires good `b` for another man
+      `n`" — P4p37's *"Bonum quod unusquisque qui sectatur virtutem,
+      sibi appetit, reliquis hominibus etiam cupiet"* (Elwes: "The good
+      which every man, who follows after virtue, desires for himself he
+      will also desire for other men"). **Reconciled (L4/L8)** with
+      `cupit m x` (P3 affect def. XXXIII, the mind's desiring of a
+      thing for itself — P4p19's homing of *appetere*, 3p9s): this
+      field has a THIRD place (the beneficiary `n`), the *alteri*; it
+      is NOT `cupit m b` (the second argument is *for whom*, not *what*)
+      and it is not a conjunction of two `cupit`s. Distinct from
+      `cupitBeateVivere`/`cupitExistere` (P4p21) and `suumUtileQuaerit`
+      (P4p20); no register statement ties any of them. **Disclosed**:
+      the *reliquis hominibus* ("the remaining men") restriction is
+      carried by the field name's *alteri* — there is no `n ≠ m`
+      premise at this layer; *appetit*/*cupiet* are the one *cupere*
+      verb. Vocabulary, no constraint. Registry row
+      ont4-cupitBonumAlteri. -/
+  cupitBonumAlteri : Thing → Thing → Thing → Prop
+
+  /-- `disponitCorpusHumanumPluribusModisAffici x` : "`x` disposes the
+      human body so that it can be affected in many ways" — P4p38's
+      *"Id quod corpus humanum ita disponit ut pluribus modis possit
+      affici"* (Elwes: "Whatsoever disposes the human body, so as to
+      render it capable of being affected in an increased number of
+      ways"). **Reconciled (L4)** with Pars II's `disponitPotest c y`
+      (post. 6: "`c` can arrange `y`" — a capability relation with a
+      thing object, not this unary disposition of the human body) and
+      with `afficitur` (Pars II D3's body-affection); distinct fields,
+      no register statement ties them. **Disclosed**: the *corpus
+      humanum* is built into the name (no `CorpusHumanum` conjunct is
+      required at this layer); *possit* is the capability reading.
+      Vocabulary, no constraint. Registry row
+      ont4-disponitCorpusHumanumPluribusModisAffici. -/
+  disponitCorpusHumanumPluribusModisAffici : Thing → Prop
+
+  /-- `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda x` :
+      "`x` renders the human body apt for affecting external bodies in
+      many ways" — P4p38's second subject clause *"vel quod idem aptum
+      reddit ad corpora externa pluribus modis afficiendum"* (Elwes:
+      "or of affecting external bodies in an increased number of
+      ways"). **Reconciled (L4)** with the paired
+      `disponitCorpusHumanumPluribusModisAffici` (the *vel* of P4p38
+      pairs the two descriptions; kept apart because the Latin names
+      them separately, L7/L10), with `afficitur` and
+      `communeHumanoExterno` (Pars II); distinct fields, no register
+      statement ties them. **Disclosed**: *corpora externa* is built
+      into the name (no Pars II external-corpus argument); the gerund
+      *afficiendum* is read as the body's affecting external bodies.
+      Vocabulary, no constraint. Registry row
+      ont4-aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda. -/
+  aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda : Thing → Prop
+
+  /-- `corpusMinusAptumReddit y` : "`y` renders the human body less apt
+      for these things" — P4p38's *"id noxium est quod corpus ad hæc
+      minus aptum reddit"* (Elwes: "whatsoever renders the body less
+      capable in this respect"). Kept as its own field, NOT as the
+      negation of `disponitCorpusHumanumPluribusModisAffici` /
+      `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`: the
+      Latin uses a different verb phrase (*minus aptum reddit*) and
+      pairs the cases with *et contra* (the `neglegitSuumUtile`
+      precedent). **Reconciled (L4)** with those two fields, `destruit`
+      and `MalumIV`; distinct, no register statement ties them.
+      **Disclosed**: *minus* ("less") is carried by the name — no
+      degree or ordering operator exists at this layer (GAP-47 family).
+      Vocabulary, no constraint. Registry row
+      ont4-corpusMinusAptumReddit. -/
+  corpusMinusAptumReddit : Thing → Prop
+
+  /-- `utileHomini x` : "`x` is useful to man" — P4p38's *"homini est
+      utile"* (Elwes: "is useful to man") and P4p40's *"utilia sunt"*
+      (Elwes: "is useful"). **Reconciled (L4)** with `Bonum` (D1,
+      certainty-of-usefulness — a `def` over the epistemic field, not
+      this predication), `certoScimusUtile`, `suumUtileQuaerit` (P4p20,
+      a man's seeking his own utility), `juvatAgendiPotentiam` (P4p29)
+      and `adIntelligendumConducit` (P4p26); distinct fields, no
+      register statement ties any of them. **Disclosed**: the *homini*
+      ("to man") is built into the name (no `Homo` argument);
+      P4p40's bare *utilia* is read through this field (the *homini*
+      carried from P4p38), and the demonstration's *bona sunt* step is
+      priced in the bridge, not equated with `Bonum` (L8). Vocabulary,
+      no constraint. Registry row ont4-utileHomini. -/
+  utileHomini : Thing → Prop
+
+  /-- `noxiumHomini y` : "`y` is harmful to man" — P4p38's *"id noxium
+      est"* (Elwes: "is hurtful to man"). **Reconciled (L4/L8)** with
+      `MalumIV` (D2's *malum*, the *def* used at P4p39/P4p40/P4p42 for
+      the Latin *mala*): a DISTINCT predicate — the Latin's word here is
+      *noxium* and the register does NOT define `noxiumHomini` as
+      `MalumIV` (no silent equation); distinct also from `noxium`-
+      family — none other exists — from `coercetAgendiPotentiam`
+      (P4p29) and `corpusMinusAptumReddit`; no register statement ties
+      them. **Disclosed**: the *homini* is built into the name.
+      Vocabulary, no constraint. Registry row ont4-noxiumHomini. -/
+  noxiumHomini : Thing → Prop
+
+  /-- `conservatMotusQuietisRationem x` : "`x` brings it about that the
+      ratio of motion and rest which the parts of the human body have
+      among themselves is preserved" — P4p39's *"Quæ efficiunt ut motus
+      et quietis ratio quam corporis humani partes ad invicem habent,
+      conservetur"* (Elwes: "Whatsoever brings about the preservation
+      of the proportion of motion and rest, which the parts of the
+      human body mutually possess"). **Reconciled (L4)** with Pars II's
+      `parsCorporis` (the part-of-a-body relation), `inEodemIndividuo`
+      (same individual) and `CorpusHumanum`; no field carried the
+      *motus et quietis ratio* before (Pars II's body-mechanics fields
+      are `movetPotest`/`disponitPotest`, postulates 1–6's capabilities)
+      — distinct field, no register statement ties them. **Disclosed**:
+      the *partes corporis humani ad invicem* clause is built into the
+      name (no parts argument and no `parsCorporis` conjunct at this
+      layer); no measure of the ratio is encoded. Vocabulary, no
+      constraint. Registry row ont4-conservatMotusQuietisRationem. -/
+  conservatMotusQuietisRationem : Thing → Prop
+
+  /-- `aliamMotusQuietisRationemInducit x` : "`x` brings it about that
+      the parts of the human body have another ratio of motion and rest
+      among themselves" — P4p39's *"ea contra mala quæ efficiunt ut
+      corporis humani partes aliam ad invicem motus et quietis habeant
+      rationem"* (Elwes: "whatsoever causes a change in such proportion
+      is bad"). The paired field to `conservatMotusQuietisRationem`,
+      NOT its negation (the Latin's *aliam … rationem habere* is a
+      positive different-ratio claim, and the two are paired by *et ea
+      contra*). **Reconciled (L4)** with `conservatMotusQuietisRationem`,
+      `mutationemPatitur` (P4p4) and `destruit`; distinct, no register
+      statement ties them. **Disclosed**: *aliam* ("another") is carried
+      by the name; the parts clause is built in; no measure.
+      Vocabulary, no constraint. Registry row
+      ont4-aliamMotusQuietisRationemInducit. -/
+  aliamMotusQuietisRationemInducit : Thing → Prop
+
+  /-- `conducitAdCommunemSocietatem x` : "`x` conduces to the common
+      society of men" — P4p40's *"Quæ ad hominum communem societatem
+      conducunt"* (Elwes: "Whatsoever conduces to man's social life").
+      **Reconciled (L4)** with `adIntelligendumConducit` (P4p26's
+      *conducere ad* with understanding as end — a different end),
+      `conducitAdLaetitiam`/`conducitAdTristitiam` (P3p28) and
+      `efficitUtHominesConcorditerVivant` (the *sive*-paired field
+      below); distinct, no register statement ties them. **Disclosed**:
+      the *hominum communis societas* is built into the name (no
+      society/commonwealth vocabulary at this layer — *civitas* is
+      carried only by `inducitDiscordiamInCivitatem`). Vocabulary, no
+      constraint. Registry row ont4-conducitAdCommunemSocietatem. -/
+  conducitAdCommunemSocietatem : Thing → Prop
+
+  /-- `efficitUtHominesConcorditerVivant x` : "`x` brings it about that
+      men live concordantly" — P4p40's *"sive quæ efficiunt ut homines
+      concorditer vivant"* (Elwes: "or causes men to live together in
+      harmony"). **Reconciled (L4)** with `conducitAdCommunemSocietatem`
+      (the *sive*-paired description; kept apart because the Latin
+      names the two — L7/L10) and with `exDuctuRationisAgit` (P4p24's
+      living under reason — the demonstration's *per propositionem 35*
+      step equates concordant living with it; priced in the bridge, not
+      a field equation); distinct, no register statement ties them.
+      **Disclosed**: *homines* is built into the name. Vocabulary, no
+      constraint. Registry row ont4-efficitUtHominesConcorditerVivant. -/
+  efficitUtHominesConcorditerVivant : Thing → Prop
+
+  /-- `inducitDiscordiamInCivitatem x` : "`x` introduces discord into
+      the commonwealth" — P4p40's *"quæ discordiam in civitatem
+      inducunt"* (Elwes: "whatsoever brings discord into a State").
+      **Reconciled (L4)** with `efficitUtHominesConcorditerVivant` (its
+      opposite case, NOT its negation — the Latin pairs them by *illa
+      contra*), `naturaDiscrepat` (P4p33) and `contrarius` (P4p30);
+      distinct, no register statement ties them. **Disclosed**:
+      *civitas* (the commonwealth/State) is built into the name; the
+      demonstration's *discordias concitant* is the same field's reading.
+      Vocabulary, no constraint. Registry row
+      ont4-inducitDiscordiamInCivitatem. -/
+  inducitDiscordiamInCivitatem : Thing → Prop
+
+  /-- `directeBona a` : "`a` is directly good" — P4p41's *"Lætitia
+      directe mala non est sed bona"* with the demonstration's *"lætitia
+      directe bona est"* (Elwes: "Pleasure in itself is not bad but
+      good"). **Reconciled (L4/L8)** with `Bonum` (D1's certainty-of-
+      usefulness): a DISTINCT field — the *directe* qualification is
+      kept in the name (L7/L10) and the register does NOT identify
+      `directeBona` with `Bonum` (no silent equation); distinct also
+      from `directeMala` (its paired field) and `utileHomini` (P4p38);
+      no register statement ties them. **Disclosed**: *directe*
+      ("directly") is the text's own qualification (Elwes renders it
+      "in itself"); the register has no "considered in itself alone"
+      operator and no definition of directness — the word travels in
+      the field name only. Vocabulary, no constraint. Registry row
+      ont4-directeBona. -/
+  directeBona : Thing → Prop
+
+  /-- `directeMala a` : "`a` is directly bad" — P4p41's *"Lætitia directe
+      mala non est"* and *"tristitia autem contra directe est mala"*
+      (Elwes: "Pleasure in itself is not bad … pain in itself is bad").
+      **Reconciled (L4/L8)** with `MalumIV` (D2) and `directeBona`:
+      a DISTINCT field, NOT `MalumIV` and NOT the negation of
+      `directeBona`; no register statement ties them. **Disclosed**:
+      *directe* is carried by the name only (no directness operator).
+      Vocabulary, no constraint. Registry row ont4-directeMala. -/
+  directeMala : Thing → Prop
+
+  /-- `Hilaritas a` : "`a` is cheerfulness (mirth)" — P4p42's
+      *"Hilaritas excessum habere nequit sed semper bona est"* (Elwes:
+      "Mirth cannot be excessive, but is always good") and the
+      demonstration's *"Hilaritas … est lætitia quæ quatenus ad corpus
+      refertur, in hoc consistit quod corporis omnes partes pariter sint
+      affectæ"* (3p11s's definition, cited there). **Reconciled (L4)**
+      with `Laetitia` (P3 affect def. II: hilaritas is called a
+      *lætitia* in the text, but the register does NOT define
+      `Hilaritas` as `Laetitia` and no register statement ties them —
+      the text's genus claim is priced in the theorem's bridge, L8),
+      with `Titillatio` (P4p43's other joy-species, kept apart) and
+      with `excessumHabet`; distinct fields. **Disclosed**: the 3p11s
+      definition's differentia (*omnes partes pariter affectæ*) is
+      carried by the name and doc only — no body-parts machinery at
+      this layer (the 3p11s definitions are not mechanised, row 3p11n
+      family). Vocabulary, no constraint. Registry row ont4-Hilaritas. -/
+  Hilaritas : Thing → Prop
+
+  /-- `Melancholia a` : "`a` is melancholy" — P4p42's *"contra
+      melancholia semper mala"* (Elwes: "contrariwise, Melancholy is
+      always bad") and the demonstration's *"melancholia … est
+      tristitia quæ quatenus ad corpus refertur, in hoc solo consistit
+      quod corporis agendi potentia absolute minuitur vel coercetur"*
+      (3p11s). **Reconciled (L4)** with `Tristitia` (P3 affect def. III
+      — not defined as `Tristitia`, no register statement ties them,
+      L8), `Hilaritas` (the paired field) and `excessumHabet`; distinct.
+      **Disclosed**: the 3p11s definition's differentia (*absolute
+      minuitur*) is carried by the name/doc only. Vocabulary, no
+      constraint. Registry row ont4-Melancholia. -/
+  Melancholia : Thing → Prop
+
+  /-- `excessumHabet a` : "affect `a` admits of excess" — P4p42's
+      *"Hilaritas excessum habere nequit"* (Elwes: "Mirth cannot be
+      excessive"), P4p43's *"Titillatio excessum habere potest"* and
+      P4p44's *"Amor et cupiditas excessum habere possunt"*. **Reconciled
+      (L4)** with the Pars III affect vocabulary (`Laetitia`,
+      `Tristitia`, `inconstans`) and with `excessumHabetAmor` (P4p44's
+      love-side field, kept apart — see there): a bare predicate over an
+      affect, no register statement ties it to any other field.
+      **DISCLOSED (degree, GAP-47 family)**: *excessus* is a degree/limit
+      notion ("going too far") and the register has NO degree, limit or
+      measure operator at this layer — the field is a bare predicate on
+      the affect; *nequit*/*potest*/*possunt* are the modal words carried
+      by the theorem's bridge and the fields' names (no modality
+      operator, GAP-33 family). Vocabulary, no constraint. Registry row
+      ont4-excessumHabet. -/
+  excessumHabet : Thing → Prop
+
+  /-- `Titillatio a` : "`a` is titillation (localized pleasure)" —
+      P4p43's *"Titillatio excessum habere potest et mala esse"*
+      (Elwes: "Stimulation may be excessive and bad") and the
+      demonstration's *"Titillatio est lætitia quæ quatenus ad corpus
+      refertur, in hoc consistit quod una vel aliquot ejus partes præ
+      reliquis afficiuntur"* (3p11s). **Reconciled (L4)** with
+      `Laetitia` (not defined as it, no register tie — L8), `Hilaritas`
+      (the other joy-species, kept apart), `Dolor` (its paired
+      sadness-species) and `excessumHabet`; distinct fields. **Disclosed**:
+      the 3p11s differentia (*una vel aliquot partes præ reliquis
+      afficiuntur*) is carried by the name/doc only. Vocabulary, no
+      constraint. Registry row ont4-Titillatio. -/
+  Titillatio : Thing → Prop
+
+  /-- `Dolor a` : "`a` is pain (grief)" — P4p43's *"dolor autem eatenus
+      potest esse bonus quatenus titillatio seu lætitia est mala"*
+      (Elwes: "on the other hand, grief may be good, in so far as
+      stimulation or pleasure is bad"), where the text calls it
+      *tristitia* (*"dolor qui contra tristitia est"*). **Reconciled
+      (L4)** with `Tristitia` (P3 affect def. III — not identified, no
+      register tie, L8), `Titillatio` (the paired field), `Tristitia`'s
+      `transitioAdMinoremPerfectionem` and `MalumIV`; distinct.
+      **Disclosed**: the *seu lætitia* ("that is to say, joy") pairing
+      of the sentence is recorded at the theorem, not committed as a
+      field equation; the demonstration's *in se solo consideratus* is
+      priced in the bridge. Vocabulary, no constraint. Registry row
+      ont4-Dolor. -/
+  Dolor : Thing → Prop
+
+  /-- `excessumHabetAmor m x` : "the love `m` has for `x` admits of
+      excess" — P4p44's *"Amor et cupiditas excessum habere possunt"*
+      (Elwes: "Love and desire may be excessive"). Kept as a TWO-PLACE
+      field because Pars III's `Amor m x` is a relation (`m` loves `x`),
+      not an affect-element predicate (L8 — no silent type-shift from
+      the relation to a unary element); **reconciled (L4)** with
+      `excessumHabet` (P4p42/P4p43's unary field over affect
+      elements — the register does NOT tie the two), with `Amor`
+      (P3 affect def. VI), `Odium` (def. VII) and `Cupiditas`
+      (def. I); distinct, no register statement ties them.
+      **Disclosed**: *excessum habere possunt* is a degree claim
+      (GAP-47 family) — no degree/measure, the field is a bare
+      predicate; *possunt* is the capability reading. Vocabulary, no
+      constraint. Registry row ont4-excessumHabetAmor. -/
+  excessumHabetAmor : Thing → Thing → Prop
+
+  /-- `bonumEstOdium m x` : "the hatred `m` bears `x` is good" —
+      P4p45's *"Odium nunquam potest esse bonum"* (Elwes: "Hatred can
+      never be good"). **Reconciled (L4/L8)** with `Bonum` (D1's *def*
+      over certainty-of-usefulness, predicated of things — the register
+      does NOT identify `bonumEstOdium` with `Bonum`, no silent
+      equation), `MalumIV` (D2), `Odium` (P3 affect def. VII, the
+      relation whose goodness this field is about) and `Amor`; distinct,
+      no register statement ties them. **Disclosed**: *nunquam*
+      ("never") is the negation the theorem states, not temporal
+      operator; *potest* is the bridge's licence. Vocabulary, no
+      constraint. Registry row ont4-bonumEstOdium. -/
+  bonumEstOdium : Thing → Thing → Prop
+
+  /-- `conaturDestruere m x` : "`m` endeavours to destroy `x`" — P4p45's
+      *"Hominem quem odimus destruere conamur"* (Elwes: "When we hate a
+      man, we endeavour to destroy him", citing 3p39). **Reconciled
+      (L4)** with `conatus f m` (P3p6's striving relation, which has no
+      object slot), `destruit e x` (P3p4's destruction by a cause),
+      `conatusAdMalumInferendum` (P3 affect def. XXXI's desire directed
+      at inflicting evil, which has a desire-element first argument) and
+      `Odium`; distinct fields, no register statement ties them.
+      **Disclosed**: the object `x` is the person hated (P4p45's own
+      *hominem*; no `Homo` conjunct is required at this layer).
+      Vocabulary, no constraint. Registry row ont4-conaturDestruere. -/
+  conaturDestruere : Thing → Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]

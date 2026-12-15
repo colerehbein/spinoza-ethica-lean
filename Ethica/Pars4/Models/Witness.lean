@@ -34,10 +34,15 @@
   exceeds every other — it shows the comparisons fire, not the ordering's
   texture, disclosed); `causaExternaAffectus` and
   `definiturPotentiaCausaeExternae` admit both `affW1` and `affW2` at
-  `bodyW`; `transitioAdMajoremPerfectionem` / `transitioAdMinorem-
-  Perfectionem` and `conscius _ c` hold at `affW1`; `oriturEx` and
-  `essentiaDeterminataAdAgendum` hold for `cupW`/`thingW` at `affW1`/
-  `mindW` (so there are two distinct desires — `multis aliis`); the
+  `bodyW`; `transitioAdMajoremPerfectionem` holds at `affW1` and
+  `conscius _ c` holds at `affW1`; `transitioAdMinoremPerfectionem`
+  holds at `affW2` (MOVED off `affW1` for the P4p41 witness — see the
+  P4p36–P4p45 paragraph below; the P4p18 witness `witness_418` now
+  supplies its sadness at `affW2`); `oriturEx` and
+  `essentiaDeterminataAdAgendum` hold for `cupW`/`thingW` at
+  `affW1`/`mindW` (so there are two distinct desires — `multis aliis`);
+  `oriturEx`'s source slot was widened from `affW1` alone to
+  `affW1 ∨ affW2` for that P4p41/P4p18 move (disclosed); the
   imagining predicates (`causamInPraesentiAdesseImaginatur`,
   `causamNonAdesseImaginatur`, the four P4p10 predicates,
   `remUtNecessariamImaginatur`, `remPraeteritamImaginatur`) and
@@ -60,8 +65,9 @@
 
   Theorems registered (kind `model`, Pars IV): `pars4DefinitionsInhabited`,
   `witness_41`–`witness_46` (the opening), `witness_47`–`witness_415`
-  (P4p7–P4p15), `witness_416`–`witness_425` (P4p16–P4p25) and
-  `witness_426`–`witness_435` (P4p26–P4p35).
+  (P4p7–P4p15), `witness_416`–`witness_425` (P4p16–P4p25),
+  `witness_426`–`witness_435` (P4p26–P4p35) and `witness_436`–`witness_445`
+  (P4p36–P4p45).
 
   Graphs widened or added for the P4p16–P4p25 witnesses (all disclosed,
   none a claim about Spinoza): `aversatur` (`mindW`/`badW`) and `cupit`
@@ -146,7 +152,52 @@
   **Disclosed P4p32 subject class.** `passionibusObnoxius` is inhabited at
   `mind2W`, which is NOT a `Homo`. P4p32 carries no `Homo` premise: the
   subject class is unrestricted, and `passionibusObnoxius` does NOT carry
-  the human subject. -/
+  the human subject.
+
+  **Graphs widened or added for the P4p36–P4p45 witnesses (all disclosed,
+  none a claim about Spinoza).** The twenty-four new vocabulary fields are
+  narrow graphs: `summumBonumVirtutemSectantium` at `goodW`,
+  `aequeGaudetDeSummoBono` at `(mindW, goodW)`, `sectaturVirtutem mindW`,
+  `cupitBonumAlteri` at `(mindW, goodW|thingW, mindW)`,
+  `disponitCorpusHumanumPluribusModisAffici` and
+  `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` at `thingW`,
+  `corpusMinusAptumReddit`/`noxiumHomini`/`aliamMotusQuietisRationemInducit`/
+  `inducitDiscordiamInCivitatem`/`Melancholia`/`Titillatio` at `badW`,
+  `utileHomini` at `goodW ∨ thingW`, `conservatMotusQuietisRationem`/
+  `efficitUtHominesConcorditerVivant`/`Hilaritas`/`Dolor` at `goodW`,
+  `conducitAdCommunemSocietatem` at `goodW ∨ thingW`, `directeBona` at
+  `affW1`, `directeMala` at `affW2`, `excessumHabet` at
+  `badW ∨ cupW ∨ thingW`, `excessumHabetAmor` at `(mindW, thingW)`,
+  `bonumEstOdium` at `(mindW, goodW)` and `conaturDestruere` at
+  `(mindW, badW)`. Three EXISTING graphs were changed for these witnesses:
+  `transitioAdMinoremPerfectionem` moved from `affW1` to `affW2` (so the
+  joy `affW1` and the sadness `affW2` of P4p41 are DISTINCT elements and
+  the theorem's `¬ directeMala` limb is not contradicted by its
+  `directeMala` limb; `witness_418` now supplies its sadness at `affW2`);
+  `oriturEx`'s source slot was widened from `affW1` alone to
+  `affW1 ∨ affW2` for that move; `Amor` (Pars III) was widened from
+  `False` to `(mindW, thingW)` and `Odium` from `False` to `(mindW, badW)`
+  (P4p44/P4p45 need a love and a hatred in the premises). Every theorem
+  `witness_436`–`witness_445` fires with its premises and conclusion
+  inhabited (P4p36 at `goodW`/`mindW`; P4p37 at `(mindW, goodW)`; P4p38 at
+  `thingW`/`badW`; P4p39 and P4p40 at `goodW`/`badW`; P4p41 at
+  `(affW1, affW2)`; P4p42 at `(goodW, badW)`; P4p43 at `(badW, goodW)`;
+  P4p44 at `(mindW, thingW)` and `cupW`; P4p45 at `(mindW, badW)`).
+
+  **Disclosed diagonal/reflexive triviality (P4p37).** `witness_437`'s
+  universal `∀ n, Homo n → cupitBonumAlteri mindW goodW n` has only ONE
+  `Homo` to range over (`mindW`), so it fires on the DIAGONAL `n = mindW`:
+  the *reliquis hominibus* limb is witnessed at the same man as the
+  desirer. Widening `Homo` is not done (it would break the `parsNaturae`
+  and `Homo`-guarded bridges of the P4p1–P4p25 witnesses); the *alteri* is
+  carried by the field name, and the witness fires at the only available
+  `Homo`.
+
+  **Disclosed P4p45 non-vacuity.** `bonumEstOdium` is a singleton graph at
+  `(mindW, goodW)`; `witness_445` fires at `(mindW, badW)`, where the
+  predicate is FALSE, and the falsity is kernel-checked by the disjointness
+  of `goodW` and `badW` (no vacuous falsity elimination). `conaturDestruere
+  mindW badW` is inhabited, so both bridges fire. -/
 
 import Ethica.Pars4.Propositions
 
@@ -181,6 +232,7 @@ def thingW_ne_god : P4w.thingW ≠ P4w.godW := fun h => P4w.noConfusion h
 def thingW_ne_cupW : P4w.thingW ≠ P4w.cupW := fun h => P4w.noConfusion h
 def affW2_ne_falseW : P4w.affW2 ≠ P4w.falseW := fun h => P4w.noConfusion h
 def goodW_ne_mindW : P4w.goodW ≠ P4w.mindW := fun h => P4w.noConfusion h
+def goodW_ne_thingW : P4w.goodW ≠ P4w.thingW := fun h => P4w.noConfusion h
 def thingW_ne_mindW : P4w.thingW ≠ P4w.mindW := fun h => P4w.noConfusion h
 def mind2W_ne_mindW : P4w.mind2W ≠ P4w.mindW := fun h => P4w.noConfusion h
 def mind2W_ne_god : P4w.mind2W ≠ P4w.godW := fun h => P4w.noConfusion h
@@ -215,7 +267,9 @@ instance ethicaWorldP4 : EthicaWorld P4w where
 
 /-- `Pars2World` on `P4w`: `Mens`/`Homo` at `mindW`, `Corpus` at
     `bodyW`; `Affectus` at `affW1`/`affW2`; `Vera` at `trueW`; `Idea`
-    at the two ideas; every other field `False`. -/
+    at the two ideas; `Amor` at `(mindW, thingW)` and `Odium` at
+    `(mindW, badW)` (widened for the P4p44/P4p45 witnesses — see the
+    P4p36–P4p45 paragraph); the other Pars III fields `False`. -/
 instance pars2WorldP4 : Pars2World P4w where
   toEthicaWorld            := ethicaWorldP4
   Cogitatio _              := True
@@ -277,10 +331,11 @@ instance pars3WorldP4 : Pars3World P4w where
   augetPotentiam _ _               := False
   minuitPotentiam _ _              := False
   transitioAdMajoremPerfectionem a := a = P4w.affW1
-  transitioAdMinoremPerfectionem a := a = P4w.affW1
+  transitioAdMinoremPerfectionem a := a = P4w.affW2
   imaginatioDefixa _               := False
   determinat _ _                   := False
-  oriturEx k i                     := (k = P4w.cupW ∨ k = P4w.thingW) ∧ i = P4w.affW1
+  oriturEx k i                     := (k = P4w.cupW ∨ k = P4w.thingW) ∧
+    (i = P4w.affW1 ∨ i = P4w.affW2)
   essentiaDeterminataAdAgendum x h := (x = P4w.cupW ∨ x = P4w.thingW) ∧ h = P4w.mindW
   destruit e x                     := x ≠ P4w.godW ∧
     e = (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
@@ -299,8 +354,8 @@ instance pars3WorldP4 : Pars3World P4w where
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis _ _                      := False
-  Amor _ _                         := False
-  Odium _ _                        := False
+  Amor m x                         := m = P4w.mindW ∧ x = P4w.thingW
+  Odium m x                        := m = P4w.mindW ∧ x = P4w.badW
   imagoRei _ _                     := False
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
@@ -480,6 +535,30 @@ instance pars4WorldP4 : Pars4World P4w where
   affectibusPassionumConflictatur m := m = P4w.mindW ∨ m = P4w.mind2W
   homoVarius m := m = P4w.mindW ∨ m = P4w.mind2W
   homoInconstans m := m = P4w.mindW ∨ m = P4w.mind2W
+  summumBonumVirtutemSectantium b := b = P4w.goodW
+  aequeGaudetDeSummoBono m b := m = P4w.mindW ∧ b = P4w.goodW
+  sectaturVirtutem m := m = P4w.mindW
+  cupitBonumAlteri m b n := m = P4w.mindW ∧ (b = P4w.goodW ∨ b = P4w.thingW) ∧ n = P4w.mindW
+  disponitCorpusHumanumPluribusModisAffici x := x = P4w.thingW
+  aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda x := x = P4w.thingW
+  corpusMinusAptumReddit y := y = P4w.badW
+  utileHomini x := x = P4w.goodW ∨ x = P4w.thingW
+  noxiumHomini y := y = P4w.badW
+  conservatMotusQuietisRationem x := x = P4w.goodW
+  aliamMotusQuietisRationemInducit y := y = P4w.badW
+  conducitAdCommunemSocietatem x := x = P4w.goodW ∨ x = P4w.thingW
+  efficitUtHominesConcorditerVivant x := x = P4w.goodW
+  inducitDiscordiamInCivitatem y := y = P4w.badW
+  directeBona a := a = P4w.affW1
+  directeMala a := a = P4w.affW2
+  Hilaritas h := h = P4w.goodW
+  Melancholia m := m = P4w.badW
+  excessumHabet a := a = P4w.badW ∨ a = P4w.cupW ∨ a = P4w.thingW
+  Titillatio ti := ti = P4w.badW
+  Dolor d := d = P4w.goodW
+  excessumHabetAmor m x := m = P4w.mindW ∧ x = P4w.thingW
+  bonumEstOdium m x := m = P4w.mindW ∧ x = P4w.goodW
+  conaturDestruere m x := m = P4w.mindW ∧ x = P4w.badW
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -787,7 +866,10 @@ theorem witness_414 :
       exact absurd (hp.2.symm.trans ht.1) posW_ne_badPosW)
     (fun _ c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
     (fun _ c' hcons _ => hcons)
-    (fun c' h => by rcases h with h | h <;> (rw [h]; exact Or.inl rfl))
+    (fun c' h => by
+      rcases h with h | h
+      · rw [h]; exact Or.inl rfl
+      · rw [h]; exact Or.inr (Or.inl rfl))
     (by
       intro a' b' _ hb
       rw [hb.1, hb.2]
@@ -810,13 +892,16 @@ theorem witness_415 :
     P4w.cupW P4w.thingW P4w.affW1 P4w.bodyW P4w.essW
     rfl mindW_ne_god
     rfl (Or.inr rfl)
-    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, Or.inl rfl⟩
     ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ thingW_ne_cupW
-    ⟨Or.inr rfl, rfl⟩ (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩ (Or.inl rfl)
     ⟨Or.inl rfl, rfl, Or.inr rfl⟩ ⟨rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
     (fun _ c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
     (fun _ c' hcons _ => hcons)
-    (fun c' h => by rcases h with h | h <;> (rw [h]; exact Or.inl rfl))
+    (fun c' h => by
+      rcases h with h | h
+      · rw [h]; exact Or.inl rfl
+      · rw [h]; exact Or.inr (Or.inl rfl))
     (fun c' hc => by
       rcases hc with ⟨_, _, hx, _⟩
       rcases hx with rfl | rfl
@@ -853,7 +938,7 @@ theorem witness_416 :
       faciliusRestinguitur P4w.cupW P4w.thingW :=
   prop_416_cupiditasFuturaFaciliusCoercetur P4w.affW1 P4w.cupW P4w.thingW
     rfl rfl
-    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, Or.inl rfl⟩
     ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
     (fun _i _c _d _hc _hf hcup' _hor _hd hs => by
       rcases hcup' with ⟨h, _hh, hEss⟩
@@ -868,7 +953,7 @@ theorem witness_417 :
     P4w.thingW P4w.thingW
     rfl (Or.inr rfl)
     ⟨thingW_ne_god, fun ⟨_, hp⟩ => hp.1, fun ⟨_, hp⟩ => hp.1⟩ ⟨rfl, rfl⟩
-    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, Or.inl rfl⟩
     ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
     (fun _i _c _d _x _hc _hv _hcont _hvers hcup' _hor _hd hpres => by
       rcases hcup' with ⟨h, _hh, hEss⟩
@@ -882,10 +967,10 @@ theorem witness_417 :
     conclusion fires through that disjunct alone (the bridge proof never
     uses `hl`/`ht`). -/
 theorem witness_418 : potentior P4w.cupW P4w.thingW :=
-  prop_418_cupiditasExLaetitiaFortior P4w.affW1 P4w.affW1 P4w.cupW P4w.thingW
+  prop_418_cupiditasExLaetitiaFortior P4w.affW1 P4w.affW2 P4w.cupW P4w.thingW
     rfl rfl
     ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩
-    ⟨Or.inl rfl, rfl⟩ ⟨Or.inr rfl, rfl⟩
+    ⟨Or.inl rfl, Or.inl rfl⟩ ⟨Or.inr rfl, Or.inr rfl⟩
     (fun _l _t _c _d _hl _ht _hc _hd horc _hord =>
       Or.inr (Or.inr horc.1))
 
@@ -1139,6 +1224,162 @@ theorem witness_435 : naturaConvenit P4w.mindW P4w.mindW :=
       rcases hrm with rfl
       rcases hrn with rfl
       exact Or.inr ⟨rfl, rfl⟩)
+
+
+/-! ## P4p36–P4p45 witnesses -/
+
+/-- **P4p36 fires on `P4w`**: `goodW` is the highest good of those who
+    pursue virtue, `mindW` (a `Homo`) has something in common with its
+    nature (`communeHabetCumNatura goodW mindW` holds) and can equally
+    rejoice in it — both limbs inhabited non-vacuously. -/
+theorem witness_436 :
+    (∀ m : P4w, Homo m → communeHabetCumNatura P4w.goodW m) ∧
+      (∀ m : P4w, Homo m → aequeGaudetDeSummoBono m P4w.goodW) :=
+  prop_436_summumBonumOmnibusCommune P4w.goodW rfl
+    (fun b' hb' m' hm' => by
+      rcases hb' with rfl
+      rcases hm' with rfl
+      exact ⟨Or.inl rfl, rfl⟩)
+    (fun b' hb' m' hm' _hc => by
+      rcases hb' with rfl
+      rcases hm' with rfl
+      exact ⟨rfl, rfl⟩)
+
+/-- **P4p37 fires on `P4w`**: the virtue-pursuer `mindW` desires `goodW`
+    for himself (`cupit mindW goodW`) and desires it for the other man.
+    DISCLOSED: only `mindW` is a `Homo` on this world, so the *reliquis
+    hominibus* limb `∀ n, Homo n → cupitBonumAlteri mindW goodW n` fires
+    on the DIAGONAL (`n = mindW`) — there is no second `Homo` element. -/
+theorem witness_437 :
+    ∀ n : P4w, Homo n → cupitBonumAlteri P4w.mindW P4w.goodW n :=
+  prop_437_bonumSibiAppetitumAliisCupit P4w.mindW P4w.goodW rfl rfl
+    ⟨rfl, Or.inl rfl⟩
+    (fun m' b' n' hm' _hsv happ' hn' => by
+      rcases hm' with rfl
+      rcases hn' with rfl
+      exact ⟨rfl, happ'.2, rfl⟩)
+
+/-- **P4p38 fires on `P4w`**: `thingW` satisfies BOTH subject clauses
+    (disposing the human body and rendering it apt for affecting external
+    bodies) and is `utileHomini`; `badW` renders the body less apt and is
+    `noxiumHomini` — both limbs inhabited non-vacuously. -/
+theorem witness_438 : utileHomini P4w.thingW ∧ noxiumHomini P4w.badW :=
+  prop_438_quodCorpusDisponitHominiUtile P4w.thingW P4w.badW
+    (Or.inl rfl) rfl
+    (fun x' hx' => by
+      rcases hx' with h | h <;> exact Or.inr h)
+    (fun y' hy' => hy')
+
+/-- **P4p39 fires on `P4w`**: `goodW` preserves the ratio of motion and
+    rest of the human body's parts and is `Bonum`; `badW` induces another
+    ratio and is `MalumIV` — both limbs inhabited. -/
+theorem witness_439 : Bonum P4w.goodW ∧ MalumIV P4w.badW :=
+  prop_439_rationemMotusQuietisConservantBona P4w.goodW P4w.badW rfl rfl
+    (fun x' hx' => by
+      rcases hx' with rfl
+      exact Or.inl rfl)
+    (fun y' hy' => by
+      rcases hy' with rfl
+      rfl)
+
+/-- **P4p40 fires on `P4w`**: `goodW` satisfies both the *conducit ad
+    communem societatem* and the *efficit ut homines concorditer vivant*
+    clause and is `utileHomini`; `badW` brings discord into the
+    commonwealth and is `MalumIV` — both limbs inhabited. -/
+theorem witness_440 : utileHomini P4w.goodW ∧ MalumIV P4w.badW :=
+  prop_440_quaeAdCommunemSocietatemConducuntUtilia P4w.goodW P4w.badW
+    (Or.inl (Or.inl rfl)) rfl
+    (fun x' hx' => by
+      rcases hx' with h | h
+      · rcases h with rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr rfl
+      · rcases h with rfl
+        exact Or.inl rfl)
+    (fun y' hy' => by
+      rcases hy' with rfl
+      rfl)
+
+/-- **P4p41 fires on `P4w`**: `affW1` is a joy (`transitioAdMajorem
+    Perfectionem`) and `affW2` is a sadness (the widened
+    `transitioAdMinoremPerfectionem`); the joy is not directly bad and is
+    directly good, the sadness is directly bad. DISCLOSED: the joy and the
+    sadness here are DISTINCT elements (`affW1`, `affW2`) — the witness
+    moved `transitioAdMinoremPerfectionem` off `affW1` to `affW2` for this
+    theorem, precisely so that the two limbs are not both read at `affW1`. -/
+theorem witness_441 :
+    (¬ directeMala P4w.affW1 ∧ directeBona P4w.affW1) ∧
+      directeMala P4w.affW2 :=
+  prop_441_laetitiaDirecteBonaTristitiaDirecteMala P4w.affW1 P4w.affW2 rfl
+    rfl
+    (fun l' hl' => by
+      rcases hl' with rfl
+      exact ⟨fun h => P4w.noConfusion h, rfl⟩)
+    (fun t' ht' => ht')
+
+/-- **P4p42 fires on `P4w`**: `goodW` is cheerfulness (and `Bonum`,
+    without excess); `badW` is melancholy (and `MalumIV`) — both limbs
+    inhabited. -/
+theorem witness_442 :
+    (¬ excessumHabet P4w.goodW ∧ Bonum P4w.goodW) ∧
+      MalumIV P4w.badW :=
+  prop_442_hilaritasSemperBonaMelancholiaSemperMala P4w.goodW P4w.badW rfl rfl
+    (fun h' hh' => by
+      rcases hh' with rfl
+      exact ⟨fun h => by
+        rcases h with h1 | h1
+        · exact P4w.noConfusion h1
+        · rcases h1 with h2 | h2
+          · exact P4w.noConfusion h2
+          · exact P4w.noConfusion h2,
+        Or.inl rfl⟩)
+    (fun m' hm' => by
+      rcases hm' with rfl
+      rfl)
+
+/-- **P4p43 fires on `P4w`**: `badW` is titillation, admits of excess and
+    is `MalumIV`; `goodW` is pain and `Bonum` — the second limb
+    `MalumIV badW → Bonum goodW` is inhabited (its antecedent true and its
+    consequent true). -/
+theorem witness_443 :
+    (excessumHabet P4w.badW ∧ MalumIV P4w.badW) ∧
+      (MalumIV P4w.badW → Bonum P4w.goodW) :=
+  prop_443_titillatioExcessumHabetDolorEatenusBonus P4w.badW P4w.goodW rfl rfl
+    (fun ti' ht' => by
+      rcases ht' with rfl
+      exact ⟨Or.inl rfl, rfl⟩)
+    (fun ti' d' ht' hd' _hm => by
+      rcases ht' with rfl
+      rcases hd' with rfl
+      exact Or.inl rfl)
+
+/-- **P4p44 fires on `P4w`**: `mindW` loves `thingW` (`Amor mindW
+    thingW`) and that love admits of excess; the desire `cupW` is a
+    `Cupiditas` and admits of excess — both limbs inhabited. -/
+theorem witness_444 :
+    excessumHabetAmor P4w.mindW P4w.thingW ∧ excessumHabet P4w.cupW :=
+  prop_444_amorCupiditasExcessumHaberePossunt P4w.mindW P4w.thingW P4w.cupW
+    ⟨rfl, rfl⟩ ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩
+    (fun m' x' hm' => hm')
+    (fun c' hc' => by
+      obtain ⟨h, hh, hx⟩ := hc'
+      rcases hh with rfl
+      rcases hx.1 with h1 | h1
+      · exact Or.inr (Or.inl h1)
+      · exact Or.inr (Or.inr h1))
+
+/-- **P4p45 fires on `P4w`**: `mindW` hates `badW` (`Odium mindW badW`),
+    endeavouring to destroy it (`conaturDestruere mindW badW`), and that
+    hatred is NOT good (`¬ bonumEstOdium mindW badW`) — the predicate
+    `bonumEstOdium` is inhabited elsewhere (`(mindW, goodW)`), so the
+    negated conclusion is non-vacuous. -/
+theorem witness_445 : ¬ bonumEstOdium P4w.mindW P4w.badW :=
+  prop_445_odiumNunquamBonum P4w.mindW P4w.badW ⟨rfl, rfl⟩
+    (fun m' x' hm' => hm')
+    (fun m' x' hm' hg => by
+      rcases hm' with ⟨_, hx1⟩
+      rcases hg with ⟨_, hx2⟩
+      exact goodW_ne_badW (hx2.symm.trans hx1))
 
 
 end Ethica.Pars4.Models.Witness

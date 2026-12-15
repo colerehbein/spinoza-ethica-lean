@@ -4756,6 +4756,174 @@ proposition rows + 6 deferred rows + 10 model rows).
 
 ---
 
+## GAP-61 — P4p36–P4p45: the highest-good/common-society vocabulary, *directe*, the affect species (`Hilaritas`/`Melancholia`/`Titillatio`/`Dolor`), *excessum*, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions XXXVI–XLV (rows `4p36`–`4p45`),
+with **24 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p36n`, `4p37n1`, `4p37n2`, `4p39n`, `4p44n`,
+`4p45n1`, `4p45c1`, `4p45c2`, `4p45n2`, and ten model rows
+`cm4_witness436`–`cm4_witness445`. Theorems:
+`prop_436_summumBonumOmnibusCommune`,
+`prop_437_bonumSibiAppetitumAliisCupit`,
+`prop_438_quodCorpusDisponitHominiUtile`,
+`prop_439_rationemMotusQuietisConservantBona`,
+`prop_440_quaeAdCommunemSocietatemConducuntUtilia`,
+`prop_441_laetitiaDirecteBonaTristitiaDirecteMala`,
+`prop_442_hilaritasSemperBonaMelancholiaSemperMala`,
+`prop_443_titillatioExcessumHabetDolorEatenusBonus`,
+`prop_444_amorCupiditasExcessumHaberePossunt`,
+`prop_445_odiumNunquamBonum`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as such
+per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**Consumed (real calls).** None: every demonstration step is priced in
+the named §5 bridges on the consuming theorem and repeated at its row
+(L5). Disclosed non-consumption:
+- `prop_436`: cites P4p24, P4p26, P4p28 and 2p47; their conclusions (the
+  *ex ductu rationis* equation, the *nihil aliud quam intelligere*
+  biconditional, the *summum bonum ↔ dei cognitio* pair, 2p47's idea of
+  God) yield neither *commune* nor *gaudere* at the pair.
+- `prop_437`: cites the DEFERRED corollary 4p35c1, P4p19, P4p24, P4p26,
+  3ad1, 2p11, 2p47, 1p15; `prop_419`'s conclusion (judging good/bad ⇒
+  desiring/avoiding) does not yield the desire for another's good.
+- `prop_438`: cites 2p14, P4p26/P4p27; `prop_426`/`prop_427` yield neither
+  `utileHomini` nor `noxiumHomini`.
+- `prop_439`: `prop_438` concludes `utileHomini x ∧ noxiumHomini y`, not
+  `Bonum`/`MalumIV`, and the register ties `utileHomini` to `Bonum` by
+  nothing.
+- `prop_440`: `prop_435` concludes `naturaConvenit m n`, not concordant
+  living nor `ex ductu rationis vivere`.
+- `prop_441`, `prop_442`: `prop_439`'s `Bonum`/`MalumIV` are at its own
+  elements and no register statement ties `Hilaritas`/`Melancholia` to the
+  ratio/aptitude fields; `prop_438`'s conclusion is `utileHomini`.
+- `prop_443`: P4p6, P4p38, P4p41 (directness predicates, not `Bonum`),
+  P4p5, P4p3 priced; the theorem's OWN first limb is the antecedent of the
+  second (*per primam partem propositionis hujus*).
+- `prop_444`: *per propositionem præcedentem* (P4p43) priced —
+  `prop_443`'s first limb is about `Titillatio ti` (an affect element)
+  while the love is the two-place `Amor m x`, and no register statement
+  ties `excessumHabetAmor m x` to `excessumHabet`.
+- `prop_445`: 3p39 priced; *per propositionem 37 hujus* priced —
+  `prop_437` concludes the desire for another's good, not what one
+  endeavours against a man.
+
+**The 'common to all' question (L4).** P4p36's *omnibus commune est* is
+read through the EXISTING `communeHabetCumNatura b m` (P4p29/P4p30) — no
+new commonness field is added; the dative construction is a shift from the
+register's *commune habere cum natura* (the good first, the man second)
+and is disclosed at the theorem and the field. `naturaConvenit` (P4p31–35)
+is NOT used: the proposition's word is *commune*, not *convenire*. The
+subject phrase *summum bonum eorum qui virtutem sectantur* is a new field
+`summumBonumVirtutemSectantium`, distinct from P4p28's `summumMentisBonum`
+(no register statement ties them; the *per propositionem 28* step is
+priced in the bridge); `sectaturVirtutem` (P4p37) is a separate field, not
+tied to it; the demonstration's own equation of *virtutem sectari* with
+*ex rationis dictamine vivere* (P4p24's *hoc est*) is priced in the
+bridge, not a def.
+
+**The *directe* question (L7, P4p41).** *directe* IS encoded: in the two
+new field names `directeBona` / `directeMala` (Elwes: "in itself"). The
+register has no directness operator and no definition of "considered in
+itself alone" — the qualification travels in the field names only; the
+fields are NOT identified with `Bonum`/`MalumIV` (L8). Recorded: the
+sentence's *directe* qualifies *mala* only, while the demonstration
+attaches it to *bona* (*lætitia directe bona est*); the theorem follows
+the demonstration for the positive limb.
+
+**The affect species (L4, P4p42–P4p43).** *hilaritas*, *melancholia*,
+*titillatio*, *dolor* had no fields (the 3p11s definitions are not
+mechanised). New fields `Hilaritas`, `Melancholia`, `Titillatio`, `Dolor`;
+the text's genus claims (*hilaritas* and *titillatio* are *lætitia*,
+*melancholia* and *dolor* *tristitia*) are NOT committed as defs or field
+equations — they are priced in the bridges (L8), and no register statement
+ties the species to `Laetitia`/`Tristitia` or to each other. `Hilaritas` /
+`Melancholia` are kept apart from `Titillatio` / `Dolor` (P4p42 vs P4p43).
+
+**The degree claims (GAP-47 family).** The register has NO degree, limit
+or measure operator at this layer, and these are disclosed at the fields,
+the theorems and the rows:
+- *excessum habere* (P4p42 *nequit*, P4p43/P4p44 *potest*/*possunt*):
+  `excessumHabet` is a BARE unary predicate over affect elements, and
+  `excessumHabetAmor m x` a bare TWO-PLACE predicate (Pars III's `Amor
+  m x` is a relation, so a unary element predicate would be a silent
+  type-shift, L8); the two are not tied. *nequit*/*potest*/*possunt* are
+  modal words carried by the bridges and the field names (GAP-33 family).
+- *eo magis quo majorem Dei habuerit cognitionem* (P4p37's second limb)
+  is a PROPORTIONALITY over a degree of God-cognition and is NOT CARRIED:
+  the theorem states the first limb only, and the proportionality is
+  recorded (the P4p20 precedent). *No `maioremDeiCognitionem` ordering is
+  invented.*
+- *eo utilius quo corpus ab eo aptius redditur* (P4p38) is likewise NOT
+  CARRIED; *minus aptum* is carried by the field name `corpusMinusAptumReddit`,
+  *æque* (P4p36) by `aequeGaudetDeSummoBono`'s name, and the *infinitos
+  virium … gradus et modos* of P4p43's demonstration is priced in its
+  bridge.
+- *semper* (P4p42) and *nunquam* (P4p45) are NOT temporal operators (the
+  unconditional predication and the plain negation are the readings);
+  *eatenus … quatenus* (P4p43) is the implication `MalumIV ti → Bonum d`
+  — the register has no extent operator, so the correlation is not a
+  measure.
+
+**The remaining new fields (each L4-reconciled, anchor at the field and
+row).** P4p36: `summumBonumVirtutemSectantium`, `aequeGaudetDeSummoBono`
+(reconciled with `Laetitia` and the Pars III reaction fields
+`gaudetExAlteriusBono`/`gaudetExAlteriusMalo`/`gaudetExAlteriusFelicitate`).
+P4p37: `sectaturVirtutem`, `cupitBonumAlteri m b n` (three-place, the
+beneficiary `n`; NOT `cupit m b`; *appetere* homed to `cupit`, 3p9s /
+P4p19 precedent; the *reliquis hominibus* restriction is in the *alteri*
+argument with no `n ≠ m` premise, disclosed). P4p38:
+`disponitCorpusHumanumPluribusModisAffici`,
+`aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (the *vel*
+pair, kept apart), `corpusMinusAptumReddit` (NOT their negation),
+`utileHomini`, `noxiumHomini` (NOT `MalumIV`; *noxium* is the Latin's own
+word). P4p39: `conservatMotusQuietisRationem`,
+`aliamMotusQuietisRationemInducit` (NOT its negation). P4p40:
+`conducitAdCommunemSocietatem`, `efficitUtHominesConcorditerVivant` (the
+*sive* pair), `inducitDiscordiamInCivitatem` (NOT a negation); *utilia
+sunt* reuses P4p38's `utileHomini`, *mala* is D2 `MalumIV`. P4p44:
+`excessumHabetAmor`. P4p45: `bonumEstOdium m x` (NOT `Bonum`),
+`conaturDestruere m x` (P3p6's `conatus f m` has no object slot).
+**The *vel* / *sive* / *seu* connectives** are read as the Latin's own
+disjunctions/pairings where the text names two descriptions (P4p38 *vel*,
+P4p40 *sive*, P4p43 *seu lætitia* recorded); the *et contra* / *et ea
+contra* / *illa contra* of P4p38–P4p42 are the second limbs, not negations
+of the first (L7).
+
+**L11 name-vs-conclusion flags (docs and rows).** 4p36 (name covers the
+*omnibus commune* limb; conclusion conjoins both), 4p37 (name covers limb
+1; the *eo magis quo* limb not carried), 4p38 (name covers the useful
+limb; conclusion conjoins both), 4p39 (same), 4p40 (same), 4p41 (name
+states both limbs; conclusion also carries ¬ directeMala l), 4p42 (name
+states the cheerfulness limb; conclusion conjoins both), 4p43 (name
+states both limbs; second limb is the conditional), 4p44 (name states both
+limbs; predication), 4p45 (name states the sentence's claim; conclusion
+is the negation at the pair).
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` gains the 24 narrow field
+graphs (listed in its header), widens `Amor` from `False` to
+`(mindW, thingW)` and `Odium` from `False` to `(mindW, badW)`, MOVES
+`transitioAdMinoremPerfectionem` off `affW1` to `affW2` (so P4p41's joy
+`affW1` and sadness `affW2` are distinct elements: with both at `affW1`
+the theorem's `¬ directeMala` and `directeMala` limbs would contradict)
+and widens `oriturEx`'s source slot to `affW1 ∨ affW2` for that move;
+`witness_418` supplies its sadness at `affW2` and the P4p14/P4p15
+`Affectus` bridges take the extra branch. All ten theorems
+(`witness_436`–`witness_445`, rows `cm4_*`) fire with premises and
+conclusions inhabited (no `False → False` witness limb). Disclosed:
+P4p37's *reliquis hominibus* limb fires on the DIAGONAL `n = mindW` (only
+`mindW` is a `Homo`; widening `Homo` is not done); P4p45's negation is
+non-vacuous because `bonumEstOdium` is inhabited at `(mindW, goodW)` while
+the theorem fires at `(mindW, badW)`; the graphs are narrow and not
+textual adequacy; no Pars I/II axiom stack is instantiated.
+
+**Status**: ⏳ open (encoding disclosures; GAP-61). Registry rows
+`4p36`–`4p45` (partial), `4p36n`/`4p37n1`/`4p37n2`/`4p39n`/`4p44n`/`4p45n1`/
+`4p45c1`/`4p45c2`/`4p45n2` (deferred), twenty-four `ont4-*` rows (proved —
+vocabulary), ten `cm4_*` model rows (proved). Registry 820 → 873 rows (24
+vocabulary rows + 10 proposition rows + 9 deferred rows + 10 model rows).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

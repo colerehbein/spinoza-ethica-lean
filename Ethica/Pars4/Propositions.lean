@@ -1,8 +1,8 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars IV — De servitute humana
-  Propositions P4p1–P4p35 (the opening of Part IV through the
-  beginning of the freedom arc)
+  Propositions P4p1–P4p45 (the opening of Part IV through the
+  freedom arc's first propositions)
 
   Sources: texts/ethica4_la.txt (Latin Library, public domain);
   texts/en_part4_elwes.txt (Elwes 1883, public domain). Citation
@@ -42,6 +42,26 @@
            (two real calls). `appetere` is homed to `cupit` (3p9s D1
            EXPLICATIO, the 4d7 precedent). `potentior` carries 4p18's
            *fortior*. Deferred rows: 4p17n, 4p18n, 4p20n, 4p22c.
+    P4p26–35 — priced (24 new fields; 4p31–4p35's *natura convenire* is the
+           new `naturaConvenit`); no CONSUMED claims. Deferred rows: 4p31c,
+           4p32n, 4p34n, 4p35c1, 4p35c2, 4p35n.
+    P4p36–45 — priced (24 new fields: the highest good of virtue-pursuers,
+           the equal-rejoicing predicate, virtue-pursuit, desire-for-another,
+           the body-disposition/aptitude and useful/harmful predicates, the
+           motion-rest-ratio pair, the common-society trio, `directeBona`/
+           `directeMala` for P4p41's *directe*, the affect-species `Hilaritas`/
+           `Melancholia`/`Titillatio`/`Dolor`, `excessumHabet`/`excessumHabetAmor`,
+           `bonumEstOdium`, `conaturDestruere`); no CONSUMED claims (each
+           demonstration's cited propositions are priced in the bridges — see
+           the per-theorem docs). *omnibus commune est* uses the EXISTING
+           `communeHabetCumNatura` (no new commonness field); *utilia* reuses
+           P4p38's `utileHomini`. Disclosed: P4p37's *eo magis quo majorem Dei
+           cognitionem* proportionality and P4p38's *eo utilius quo* are NOT
+           carried (GAP-47 family); P4p41's *directe* IS carried (field names);
+           P4p42's *semper* is not a temporal operator; P4p43's *eatenus …
+           quatenus* is the implication `MalumIV ti → Bonum d`. Deferred rows:
+           4p36n, 4p37n1, 4p37n2, 4p39n, 4p44n, 4p45n1, 4p45c1, 4p45c2,
+           4p45n2.
 -/
 
 import Ethica.Pars4.Definitions
@@ -2178,6 +2198,641 @@ theorem prop_435_exDuctuRationisConveniunt
       naturaConvenit m' n') :
     naturaConvenit m n :=
   hconv m n hm hn hrm hrn
+
+
+/-! ## P4p36–P4p45 -/
+
+/-- **Prop. IV.36** — the highest good of those who pursue virtue is
+    common to all, and therefore all can equally rejoice in it (registry
+    row 4p36).
+
+    LA: *Summum bonum eorum qui virtutem sectantur, omnibus commune est
+    eoque omnes æque gaudere possunt.*
+    EN (Elwes): "The highest good of those who follow virtue is common to
+    all, and therefore all can equally rejoice therein."
+
+    Demonstratio (quoted, close): *Ex virtute agere est ex ductu rationis
+    agere (per propositionem 24 hujus) et quicquid ex ratione conamur
+    agere, est intelligere (per propositionem 26 hujus) atque adeo (per
+    propositionem 28 hujus) summum bonum eorum qui virtutem sectantur,
+    est Deum cognoscere hoc est (per propositionem 47 partis II et ejusdem
+    scholium) bonum quod omnibus hominibus commune est et ab omnibus
+    hominibus quatenus ejusdem sunt naturæ, possideri æque potest.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two limbs
+    conjoined (the *eoque* is the consequence, L7): `∀ m, Homo m →
+    communeHabetCumNatura b m` from the §5 bridge `hcommune`, and `∀ m,
+    Homo m → aequeGaudetDeSummoBono m b` from `hgaudere`, which takes the
+    first limb's content as antecedent (the *eoque* step). The bridges
+    price the demonstration's chain: 4p24's *ex virtute agere est ex
+    ductu rationis agere*, 4p26's *quicquid ex ratione conamur agere est
+    intelligere*, 4p28's *summum bonum eorum qui virtutem sectantur est
+    Deum cognoscere*, and 2p47's *bonum quod omnibus hominibus commune est
+    et ab omnibus hominibus quatenus ejusdem sunt naturæ possideri æque
+    potest*. **THE VOCABULARY (L4)**: `summumBonumVirtutemSectantium` is
+    a new field, distinct from P4p28's `summumMentisBonum` (different
+    predication, no register tie — the *per propositionem 28* step is
+    priced in the bridge, not a field equation); *omnibus commune est*
+    uses the EXISTING `communeHabetCumNatura b m` (no new commonness
+    field), with the dative construction *omnibus commune est* read
+    through the register's *commune habere cum natura* field (argument
+    order: the good first, the man second) — disclosed; `aequeGaudet
+    DeSummoBono` new, reconciled with `Laetitia` and the P3 reaction
+    fields. **Not carried (disclosed)**: *æque* ("equally") is carried by
+    the field name only — no comparison across persons and no degree
+    operator (GAP-47 family); *possunt* is the capability reading; the
+    *quatenus ejusdem sunt naturæ* restriction of the demonstration is
+    NOT encoded (no *same nature* premise on the bridges; the
+    demonstration's *possideri æque potest* is recorded and its
+    possession-vocabulary is not a field here); the demonstration's
+    *possideri* against the sentence's *gaudere* is recorded, one field
+    `aequeGaudetDeSummoBono` carries the sentence's word. **No CONSUMED
+    claim (L5, disclosed)**: the demonstration cites P4p24, P4p26, P4p28
+    and 2p47; none is called — their conclusions (the *ex ductu rationis*
+    equation, the *nihil aliud quam intelligere* biconditional, the
+    *summum bonum ↔ dei cognitio* pair, 2p47's idea-of-God contents) do
+    not yield *commune* or *gaudere* at this pair and no register statement
+    ties them; all are priced in the two bridges. **NAME VS CONCLUSION
+    (flagged)**: the name covers the *ommibus commune* limb; the
+    conclusion conjoins both limbs. **Scholium 4p36n** (*Si quis autem
+    roget quid si summum bonum …*) is deferred — row 4p36n. Registry row
+    4p36. -/
+theorem prop_436_summumBonumOmnibusCommune
+    (b : Thing) (hsum : summumBonumVirtutemSectantium b)
+    (hcommune : ∀ b' : Thing, summumBonumVirtutemSectantium b' →
+      ∀ m' : Thing, Homo m' → communeHabetCumNatura b' m')
+    (hgaudere : ∀ b' : Thing, summumBonumVirtutemSectantium b' →
+      ∀ m' : Thing, Homo m' → communeHabetCumNatura b' m' →
+      aequeGaudetDeSummoBono m' b') :
+    (∀ m : Thing, Homo m → communeHabetCumNatura b m) ∧
+      (∀ m : Thing, Homo m → aequeGaudetDeSummoBono m b) := by
+  refine ⟨fun m hm => hcommune b hsum m hm, ?_⟩
+  intro m hm
+  exact hgaudere b hsum m hm (hcommune b hsum m hm)
+
+/-- **Prop. IV.37** — the good which everyone who pursues virtue desires
+    for himself, he will also desire for other men, and so much the more
+    in proportion as he has a greater knowledge of God (registry row 4p37).
+
+    LA: *Bonum quod unusquisque qui sectatur virtutem, sibi appetit,
+    reliquis hominibus etiam cupiet et eo magis quo majorem Dei habuerit
+    cognitionem.*
+    EN (Elwes): "The good which every man, who follows after virtue,
+    desires for himself he will also desire for other men, and so much
+    the more, in proportion as he has a greater knowledge of God."
+
+    Demonstratio (quoted, close): *Homines quatenus ex ductu rationis
+    vivunt, sunt homini utilissimi (per corollarium I propositionis 35
+    hujus) atque adeo (per propositionem 19 hujus) ex ductu rationis
+    conabimur necessario efficere ut homines ex ductu rationis vivant. At
+    bonum quod unusquisque qui ex rationis dictamine vivit hoc est (per
+    propositionem 24 hujus) qui virtutem sectatur, sibi appetit, est
+    intelligere (per propositionem 26 hujus); ergo bonum quod unusquisque
+    qui virtutem sectatur, sibi appetit, reliquis hominibus etiam cupiet.
+    Deinde cupiditas quatenus ad mentem refertur, est ipsa mentis essentia
+    (per 1 affectuum definitionem); mentis autem essentia in cognitione
+    consistit (per propositionem 11 partis II) quæ Dei cognitionem
+    involvit (per propositionem 47 partis II) et sine qua (per
+    propositionem 15 partis I) nec esse nec concipi potest adeoque quo
+    mentis essentia majorem Dei cognitionem involvit, eo cupiditas qua is
+    qui virtutem sectatur, bonum quod sibi appetit, alteri cupit, etiam
+    major erit.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's first limb —
+    `∀ n, Homo n → cupitBonumAlteri m b n` — from one §5 bridge `haliis`
+    on the pursuer `m` (`Homo m`, `sectaturVirtutem m`), the good `b` he
+    desires for himself (`cupit m b`, the register's homing of *appetere*
+    to `cupit`, the 3p9s / P4p19 precedent) and another man `n`. The
+    bridge prices the demonstration's chain: 4p35c1 (DEFERRED row
+    4p35c1: men living under reason are most useful to man), P4p19's
+    *ex ductu rationis conabimur … ,* 4p24's *hoc est … qui virtutem
+    sectatur* (the equation of *ex rationis dictamine vivere* with
+    *virtutem sectari*, which `sectaturVirtutem` records as the text's own
+    *hoc est* and does NOT commit as a def), 4p26's *sibi appetit, est
+    intelligere*, 3ad1 (*cupiditas … est ipsa mentis essentia*), 2p11
+    (the mind's essence is knowledge), 2p47 (it involves the knowledge of
+    God) and 1p15 (*sine qua nec esse nec concipi potest*). **NAME VS
+    CONCLUSION (flagged)**: the name covers the first limb (*bonum sibi
+    appetitum aliis cupit*); the **second limb** — *et eo magis quo
+    majorem Dei habuerit cognitionem* — is a PROPORTIONALITY over a
+    degree of God-cognition and is NOT CARRIED: the register has no
+    degree or ratio operator for the *eo magis quo … majorem* scale
+    (GAP-47 family), and no `maioremDeiCognitionem` ordering exists; it
+    is recorded here and in the row, not encoded (the P4p20 precedent).
+    The *ALITER* demonstration and *Scholia I–II* (4p37n1, 4p37n2) are
+    deferred. **VOCABULARY (L4)**: `sectaturVirtutem` distinct from
+    `exVirtuteAgit`/`exVirtuteAbsoluteAgit`/`exDuctuRationisAgit`/`Virtus`;
+    `cupitBonumAlteri m b n` is a three-place field (beneficiary `n`) and
+    is NOT `cupit m b`; the *reliquis hominibus* ("the remaining men")
+    restriction is carried by the field's *alteri*, with no `n ≠ m`
+    premise (disclosed, L7: the restriction is dropped from the
+    quantifier and named in the field). **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites the corollary 4p35c1 (DEFERRED),
+    P4p19, P4p24, P4p26, 3ad1, 2p11, 2p47, 1p15; none is called —
+    `prop_419`'s conclusion (judging good/bad ⇒ desiring/avoiding) does
+    not yield the desire for another's good, and the others are not
+    propositions of this Part; priced in `haliis`. Registry row 4p37. -/
+theorem prop_437_bonumSibiAppetitumAliisCupit
+    (m b : Thing) (hm : Homo m)
+    (hsv : sectaturVirtutem m) (happ : cupit m b)
+    (haliis : ∀ (m' b' n' : Thing), Homo m' → sectaturVirtutem m' →
+      cupit m' b' → Homo n' → cupitBonumAlteri m' b' n') :
+    ∀ n : Thing, Homo n → cupitBonumAlteri m b n := by
+  intro n hn
+  exact haliis m b n hm hsv happ hn
+
+/-- **Prop. IV.38** — what disposes the human body so that it can be
+    affected in many ways, or renders it apt for affecting external
+    bodies in many ways, is useful to man, and more useful in proportion
+    as the body is thereby rendered more apt; and contrariwise what
+    renders the body less apt for these things is harmful (registry row
+    4p38).
+
+    LA: *Id quod corpus humanum ita disponit ut pluribus modis possit
+    affici vel quod idem aptum reddit ad corpora externa pluribus modis
+    afficiendum, homini est utile et eo utilius quo corpus ab eo aptius
+    redditur ut pluribus modis afficiatur aliaque corpora afficiat et
+    contra id noxium est quod corpus ad hæc minus aptum reddit.*
+    EN (Elwes): "Whatsoever disposes the human body, so as to render it
+    capable of being affected in an increased number of ways, or of
+    affecting external bodies in an increased number of ways, is useful to
+    man ; and is so, in proportion as the body is thereby rendered more
+    capable of being affected or affecting other bodies in an increased
+    number of ways ; contrariwise, whatsoever renders the body less
+    capable in this respect is hurtful to man."
+
+    Demonstratio (whole): *Quo corpus ad hæc aptius redditur, eo mens
+    aptior ad percipiendum redditur (per propositionem 14 partis II)
+    adeoque id quod corpus hac ratione disponit aptumque ad hæc reddit,
+    est necessario bonum seu utile (per propositiones 26 et 27 hujus) et
+    eo utilius quo corpus ad hæc aptius potest reddere et contra (per
+    eandem propositionem 14 partis II inversam et propositiones 26 et 27
+    hujus) noxium si corpus ad hæc minus aptum reddat.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two limbs at the
+    given pair (`utileHomini x ∧ noxiumHomini y`), each one §5 bridge
+    instantiation: `hutile` takes the disjunctive subject condition (**the
+    *vel* is the Latin's disjunction ∨ of two — L7**: *disponit … ut
+    pluribus modis possit affici* OR *aptum reddit ad corpora externa
+    pluribus modis afficiendum*, kept as two fields because the Latin names
+    the two descriptions) and yields `utileHomini x`; `hnoxium` carries
+    the *et contra id noxium est quod corpus ad hæc minus aptum reddit*
+    limb. The bridges price the demonstration's chain: 2p14 (as the body
+    is rendered more apt, the mind more apt to perceive — and its inverse
+    *per eandem … inversam*), P4p26/P4p27 (*necessario bonum seu utile*).
+    **Not carried (disclosed, GAP-47 family)**: the *eo utilius quo corpus
+    ab eo aptius redditur* proportionality — the register has no degree or
+    ratio operator; *minus aptum* is carried by the field name
+    `corpusMinusAptumReddit`, not by a comparison. **READING DISCLOSED**:
+    the sentence's *homini est utile* is `utileHomini`; the demonstration's
+    *necessario bonum seu utile* and the 2p14 *mens aptior ad percipiendum*
+    step are priced in `hutile` — `Bonum` (D1) is NOT equated with
+    `utileHomini` (L8); the demonstration's *aptumque ad hæc reddit* is
+    read through the same disjunctive condition (it presupposes the
+    *disponit* clause). **No CONSUMED claim (L5)**: the demonstration cites
+    2p14 and P4p26/P4p27; none is called — `prop_426`'s conclusion is the
+    *ex ratione* biconditional and `prop_427`'s the guarded
+    *reveraConducit*/`impeditIntelligere` disjunction; neither yields
+    `utileHomini`, and no register statement ties them; priced in the two
+    bridges. **VOCABULARY (L4)**: five new fields —
+    `disponitCorpusHumanumPluribusModisAffici`,
+    `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`,
+    `corpusMinusAptumReddit` (NOT the negation of the first two),
+    `utileHomini`, `noxiumHomini` (NOT `MalumIV`, no silent equation).
+    **NAME VS CONCLUSION (flagged)**: the name covers the useful limb; the
+    conclusion conjoins both limbs. No scholium or corollary at P4p38
+    (verified). Registry row 4p38. -/
+theorem prop_438_quodCorpusDisponitHominiUtile
+    (x y : Thing)
+    (hx : disponitCorpusHumanumPluribusModisAffici x ∨
+      aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda x)
+    (hy : corpusMinusAptumReddit y)
+    (hutile : ∀ x' : Thing,
+      (disponitCorpusHumanumPluribusModisAffici x' ∨
+        aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda x') →
+      utileHomini x')
+    (hnoxium : ∀ y' : Thing, corpusMinusAptumReddit y' → noxiumHomini y') :
+    utileHomini x ∧ noxiumHomini y :=
+  ⟨hutile x hx, hnoxium y hy⟩
+
+/-- **Prop. IV.39** — what brings it about that the ratio of motion and
+    rest which the parts of the human body have among themselves is
+    preserved is good, and contrariwise what brings it about that the
+    parts of the human body have another ratio of motion and rest is bad
+    (registry row 4p39).
+
+    LA: *Quæ efficiunt ut motus et quietis ratio quam corporis humani
+    partes ad invicem habent, conservetur, bona sunt et ea contra mala
+    quæ efficiunt ut corporis humani partes aliam ad invicem motus et
+    quietis habeant rationem.*
+    EN (Elwes): "Whatsoever brings about the preservation of the
+    proportion of motion and rest, which the parts of the human body
+    mutually possess, is good ; contrariwise, whatsoever causes a change
+    in such proportion is bad."
+
+    Demonstratio (quoted, close): *Corpus humanum indiget ut conservetur
+    plurimis aliis corporibus (per postulatum 4 partis II). At id quod
+    formam humani corporis constituit, in hoc consistit quod ejus partes
+    motus suos certa quadam ratione sibi invicem communicent (per
+    definitionem ante lemma 4, quam vide post propositionem 13 partis II).
+    Ergo quæ efficiunt ut motus et quietis ratio quam corporis humani
+    partes ad invicem habent, conservetur, eadem humani corporis formam
+    conservant et consequenter efficiunt (per postulata 3 et 6 partis II)
+    ut corpus humanum multis modis affici et ut idem corpora externa
+    multis modis afficere possit adeoque (per propositionem præcedentem)
+    bona sunt. Deinde quæ efficiunt ut corporis humani partes aliam motus
+    et quietis rationem obtineant, eadem (per eandem definitionem partis
+    II) efficiunt ut corpus humanum aliam formam induat hoc est (ut per se
+    notum et in fine præfationis hujus partis monuimus) ut corpus humanum
+    destruatur …* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion `Bonum x ∧ MalumIV y` from the
+    two limbs' §5 bridges: `hbona` on `conservatMotusQuietisRationem x`
+    (the *quæ efficiunt ut … conservetur* subject), `hmala` on
+    `aliamMotusQuietisRationemInducit y` (the *et ea contra* subject, L7:
+    the *et … contra* is the second limb, not a negation of the first).
+    The bridges price the demonstration's chain: 2post4 (the body needs
+    many other bodies to be preserved), the definition before lemma 4
+    after 2p13 (the form of the human body consists in its parts
+    communicating their motion in a certain ratio), 2post3/2post6 (the
+    body is affected in many ways and affects external bodies in many
+    ways), the *per propositionem præcedentem* (P4p38, priced — see
+    below), the *aliam formam induat* and *corpus humanum destruatur* (the
+    Preface's remark on death) steps. **The *per propositionem præcedentem*
+    (P4p38) step is priced in `hbona` (L5, disclosed)**: P4p38's theorem
+    concludes `utileHomini x ∧ noxiumHomini y` (not `Bonum`/`MalumIV`),
+    and the register has no statement tying `utileHomini` to `Bonum`, so
+    `prop_438` is NOT called. **VOCABULARY (L4)**: `conservatMotusQuietis
+    Rationem` and `aliamMotusQuietisRationemInducit` are new fields (the
+    *motus et quietis ratio* of the body's parts had no field; reconciled
+    with Pars II `parsCorporis`/`inEodemIndividuo`/`CorpusHumanum`); the
+    second is NOT the negation of the first; *bona*/*mala* are read through
+    D1 `Bonum` / D2 `MalumIV` (disclosed: the sentence's *mala* is `MalumIV`,
+    not P4p38's `noxiumHomini`). **Not carried (disclosed)**: the
+    *quam corporis humani partes ad invicem habent* parts clause is built
+    into the field name; no measure of the ratio. **NAME VS CONCLUSION
+    (flagged)**: the name covers the good limb; the conclusion conjoins
+    both limbs. **Scholium 4p39n** (*Quantum hæc menti obesse vel prodesse
+    possunt …*) is deferred — row 4p39n. Registry row 4p39. -/
+theorem prop_439_rationemMotusQuietisConservantBona
+    (x y : Thing)
+    (hx : conservatMotusQuietisRationem x)
+    (hy : aliamMotusQuietisRationemInducit y)
+    (hbona : ∀ x' : Thing, conservatMotusQuietisRationem x' → Bonum x')
+    (hmala : ∀ y' : Thing, aliamMotusQuietisRationemInducit y' → MalumIV y') :
+    Bonum x ∧ MalumIV y :=
+  ⟨hbona x hx, hmala y hy⟩
+
+/-- **Prop. IV.40** — what conduces to the common society of men, or
+    brings it about that men live concordantly, is useful, and
+    contrariwise what introduces discord into the commonwealth is bad
+    (registry row 4p40).
+
+    LA: *Quæ ad hominum communem societatem conducunt sive quæ efficiunt
+    ut homines concorditer vivant, utilia sunt et illa contra mala quæ
+    discordiam in civitatem inducunt.*
+    EN (Elwes): "Whatsoever conduces to man's social life, or causes men
+    to live together in harmony, is useful, whereas whatsoever brings
+    discord into a State is bad."
+
+    Demonstratio (whole): *Nam quæ efficiunt ut homines concorditer
+    vivant, simul efficiunt ut ex ductu rationis vivant (per
+    propositionem 35 hujus) atque adeo (per propositiones 26 et 27 hujus)
+    bona sunt et (per eandem rationem) illa contra mala sunt quæ
+    discordias concitant.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion `utileHomini x ∧ MalumIV y`
+    from two §5 bridges: `hutilia` on the disjunctive subject condition
+    (**the *sive* is read as the Latin disjunction ∨ of two field
+    descriptions, L7**: *conducunt ad hominum communem societatem* OR
+    *efficiunt ut homines concorditer vivant*; the text treats them as one
+    condition and the demonstration uses only the second) and `hmala` on
+    `inducitDiscordiamInCivitatem y` (the *et illa contra* limb). The
+    bridges price the demonstration's chain: P4p35 (concordant living
+    entails living under the guidance of reason), P4p26/P4p27 (*bona
+    sunt*), and *per eandem rationem … discordias concitant*. **READING
+    DISCLOSED**: the sentence's *utilia sunt* is read through P4p38's
+    `utileHomini` (the register's usefulness predication, *homini* carried
+    from P4p38; the sentence's bare *utilia* has no separate field), and
+    the demonstration's *bona sunt* is priced in `hutilia` — `Bonum` (D1)
+    is NOT equated with `utileHomini` (L8); the sentence's *mala* is read
+    through D2 `MalumIV`. **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites *per propositionem 35 hujus* and P4p26/P4p27;
+    `prop_435`'s conclusion is `naturaConvenit m n` (not *efficiunt ut
+    homines concorditer vivant* nor *ex ductu rationis vivant*), and
+    `prop_426`/`prop_427` do not yield *utilia*; no register statement
+    ties them, so none is called — priced in the two bridges.
+    **VOCABULARY (L4)**: three new fields —
+    `conducitAdCommunemSocietatem`, `efficitUtHominesConcorditerVivant`
+    (the *sive*-paired description, distinct, no register tie), and
+    `inducitDiscordiamInCivitatem` (NOT the negation of the concordant
+    field). **NAME VS CONCLUSION (flagged)**: the name covers the useful
+    limb; the conclusion conjoins both limbs. No scholium or corollary at
+    P4p40 (verified). Registry row 4p40. -/
+theorem prop_440_quaeAdCommunemSocietatemConducuntUtilia
+    (x y : Thing)
+    (hx : conducitAdCommunemSocietatem x ∨ efficitUtHominesConcorditerVivant x)
+    (hy : inducitDiscordiamInCivitatem y)
+    (hutilia : ∀ x' : Thing,
+      (conducitAdCommunemSocietatem x' ∨ efficitUtHominesConcorditerVivant x') →
+      utileHomini x')
+    (hmala : ∀ y' : Thing, inducitDiscordiamInCivitatem y' → MalumIV y') :
+    utileHomini x ∧ MalumIV y :=
+  ⟨hutilia x hx, hmala y hy⟩
+
+/-- **Prop. IV.41** — joy is not directly bad but directly good;
+    contrariwise sadness is directly bad (registry row 4p41).
+
+    LA: *Lætitia directe mala non est sed bona; tristitia autem contra
+    directe est mala.*
+    EN (Elwes): "Pleasure in itself is not bad but good : contrariwise,
+    pain in itself is bad."
+
+    Demonstratio (whole): *Lætitia (per propositionem 11 partis III cum
+    ejusdem scholio) est affectus quo corporis agendi potentia augetur vel
+    juvatur; tristitia autem contra est affectus quo corporis agendi
+    potentia minuitur vel coercetur adeoque (per propositionem 38 hujus)
+    lætitia directe bona est etc.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the Latin's two
+    limbs — (¬ directeMala l ∧ directeBona l) for the joy `l`, and
+    `directeMala t` for the sadness `t` (the *contra* limb, L7) — each one
+    §5 bridge instantiation (`hlaet`, `htrist`). The bridges price the
+    demonstration's chain: 3p11 with its scholium (joy is the affect by
+    which the body's power of acting is increased or helped; sadness the
+    affect by which it is diminished or coerced) and the *per
+    propositionem 38 hujus* step (P4p38: what disposes the body to be
+    affected in many ways is useful). **THE *directe* (L7, disclosed)**:
+    the word IS encoded — in the two field names `directeBona` /
+    `directeMala` (not dropped and not folded into `Bonum`/`MalumIV`, no
+    register statement ties them, L8); the text's *directe* is rendered
+    "in itself" by Elwes, and the register has NO directness operator or
+    definition of "considered in itself alone" — the qualification travels
+    in the field names only. **The sentence's *directe* qualifies *mala*
+    only (*Lætitia directe mala non est sed bona*), while the
+    demonstration attaches it to *bona* (*lætitia directe bona est*): the
+    theorem follows the demonstration for the positive limb, and this
+    shift is recorded here (not silent).** **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites 3p11s and *per propositionem 38
+    hujus*; `prop_438`'s conclusion is `utileHomini x ∧ noxiumHomini y`,
+    not `directeBona`, and no register statement ties them; priced in the
+    two bridges. **Not carried (disclosed)**: 3p11's *augetur vel juvatur*
+    / *minuitur vel coercetur* is priced in the bridges; *for which* the
+    body's power — no `augetPotentiam`/`minuitPotentiam` conjunct is
+    required at this layer. **NAME VS CONCLUSION (flagged)**: the name
+    states both limbs (joy directly good, sadness directly bad); the
+    conclusion also carries the negated limb ¬ directeMala l. No scholium
+    or corollary at P4p41 (verified). Registry row 4p41. -/
+theorem prop_441_laetitiaDirecteBonaTristitiaDirecteMala
+    (l t : Thing) (hl : Laetitia l) (ht : Tristitia t)
+    (hlaet : ∀ l' : Thing, Laetitia l' → ¬ directeMala l' ∧ directeBona l')
+    (htrist : ∀ t' : Thing, Tristitia t' → directeMala t') :
+    (¬ directeMala l ∧ directeBona l) ∧ directeMala t :=
+  ⟨hlaet l hl, htrist t ht⟩
+
+/-- **Prop. IV.42** — cheerfulness (mirth) cannot be excessive but is
+    always good, and contrariwise melancholy is always bad (registry row
+    4p42).
+
+    LA: *Hilaritas excessum habere nequit sed semper bona est et contra
+    melancholia semper mala.*
+    EN (Elwes): "Mirth cannot be excessive, but is always good ;
+    contrariwise, Melancholy is always bad."
+
+    Demonstratio (quoted, close): *Hilaritas (vide ejus definitionem in
+    scholio propositionis 11 partis III) est lætitia quæ quatenus ad
+    corpus refertur, in hoc consistit quod corporis omnes partes pariter
+    sint affectæ hoc est (per propositionem 11 partis III) quod corporis
+    agendi potentia augetur vel juvatur ita ut omnes ejus partes eandem
+    ad invicem motus et quietis rationem obtineant atque adeo (per
+    propositionem 39 hujus) hilaritas semper est bona nec excessum habere
+    potest. At melancholia (cujus etiam definitionem vide in scholio
+    propositionis 11 partis III) est tristitia quæ quatenus ad corpus
+    refertur, in hoc solo consistit quod corporis agendi potentia
+    absolute minuitur vel coercetur adeoque (per propositionem 38 hujus)
+    semper est mala.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the two limbs —
+    (¬ excessumHabet h ∧ Bonum h) for the cheerfulness `h`, `MalumIV m`
+    for the melancholy `m` (the *et contra* limb, L7) — each one §5
+    bridge instantiation (`hhilar`, `hmelan`). The bridges price the
+    demonstration's chain: 3p11s's definitions of *hilaritas* (joy with
+    all parts of the body equally affected, the body's power increased so
+    that all parts keep the same ratio of motion and rest) and of
+    *melancholia* (sadness with the body's power absolutely diminished),
+    3p11 (the power increase/decrease), the *per propositionem 39 hujus*
+    step (P4p39: what preserves the ratio of motion and rest is good),
+    and the *per propositionem 38 hujus* step. **Not carried (disclosed)**:
+    *semper* ("always") is NOT a temporal operator — the unconditional
+    predication is the reading (`hhilar`/`hmelan` carry no modality or
+    tense, the P4p35 precedent); *excessum* is a DEGREE notion and the
+    register has no degree/limit measure (GAP-47 family) — `excessumHabet`
+    is a bare predicate over the affect, and *nequit*/*potest* are carried
+    by the bridge and the field's name (no modality operator, GAP-33
+    family). **VOCABULARY (L4)**: `Hilaritas`, `Melancholia`, `excessumHabet`
+    are new fields; `Hilaritas`/`Melancholia` are NOT defined as
+    `Laetitia`/`Tristitia` (the demonstration's *est lætitia*/*est
+    tristitia* genus claims are priced in the bridges, L8), and no
+    register statement ties them. **No CONSUMED claim (L5, disclosed)**:
+    the demonstration cites *per propositionem 39 hujus* and *per
+    propositionem 38 hujus*; `prop_439`'s conclusion is `Bonum x ∧
+    MalumIV y` at its two elements and `prop_438`'s is `utileHomini x ∧
+    noxiumHomini y` — neither yields `Bonum` for the cheerfulness or
+    `MalumIV` for the melancholy, and no register statement ties
+    `Hilaritas`/`Melancholia` to `conservatMotusQuietisRationem` or to
+    `corpusMinusAptumReddit`; priced in the two bridges. **NAME VS
+    CONCLUSION (flagged)**: the name states the cheerfulness limb; the
+    conclusion conjoins both limbs. No scholium or corollary at P4p42
+    (verified). Registry row 4p42. -/
+theorem prop_442_hilaritasSemperBonaMelancholiaSemperMala
+    (h m : Thing) (hh : Hilaritas h) (hm : Melancholia m)
+    (hhilar : ∀ h' : Thing, Hilaritas h' → ¬ excessumHabet h' ∧ Bonum h')
+    (hmelan : ∀ m' : Thing, Melancholia m' → MalumIV m') :
+    (¬ excessumHabet h ∧ Bonum h) ∧ MalumIV m :=
+  ⟨hhilar h hh, hmelan m hm⟩
+
+/-- **Prop. IV.43** — titillation (localized pleasure) can be excessive
+    and bad; pain, however, can be good in so far as titillation or joy
+    is bad (registry row 4p43).
+
+    LA: *Titillatio excessum habere potest et mala esse; dolor autem
+    eatenus potest esse bonus quatenus titillatio seu lætitia est mala.*
+    EN (Elwes): "Stimulation may be excessive and bad ; on the other hand,
+    grief may be good, in so far as stimulation or pleasure is bad."
+
+    Demonstratio (quoted, close): *Titillatio est lætitia quæ quatenus ad
+    corpus refertur, in hoc consistit quod una vel aliquot ejus partes præ
+    reliquis afficiuntur (vide ejus definitionem in scholio propositionis
+    11 partis III) cujus affectus potentia tanta esse potest ut reliquas
+    corporis actiones superet (per propositionem 6 hujus) eique pertinaciter
+    adhæreat atque adeo impediat quominus corpus aptum sit ut plurimis
+    aliis modis afficiatur adeoque (per propositionem 38 hujus) mala esse
+    potest. Deinde dolor qui contra tristitia est, in se solo consideratus
+    non potest esse bonus (per propositionem 41 hujus). Verum quia ejus
+    vis et incrementum definitur potentia causæ externæ cum nostra
+    comparata (per propositionem 5 hujus) possumus ergo hujus affectus
+    infinitos virium concipere gradus et modos (per propositionem 3 hujus)
+    atque adeo eundem talem concipere qui titillationem possit coercere ut
+    excessum non habeat et eatenus (per primam partem propositionis hujus)
+    efficere ne corpus minus aptum reddatur ac proinde eatenus erit
+    bonus.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the Latin's two
+    limbs — (excessumHabet ti ∧ MalumIV ti) for the titillation `ti` and
+    `MalumIV ti → Bonum d` for the pain `d`. The first is one §5 bridge
+    instantiation (`htitill`), pricing 3p11s's definition of *titillatio*
+    (one or several parts affected before the rest), P4p6 (its power can
+    overcome the body's other actions and adhere pertinaciously), the
+    *impediat quominus corpus aptum sit* step and the *per propositionem
+    38 hujus* step. The second is the *eatenus … quatenus* conditional: its
+    antecedent is the already-derived `MalumIV ti` (the *per primam partem
+    propositionis hujus* step), and `hdolor` prices the demonstration's
+    remaining chain — 4p41's *in se solo consideratus non potest esse
+    bonus*, 4p5's *vis et incrementum definitur potentia causæ externæ cum
+    nostra comparata*, the *infinitos virium … gradus et modos* and P4p3
+    steps — yielding `Bonum d` from `MalumIV ti`. **THE *eatenus …
+    quatenus* (L7, disclosed)**: encoded as the implication
+    `MalumIV ti → Bonum d` — the *quatenus* clause is the antecedent; the
+    register has NO extent/degree operator, so the "to the extent that"
+    correlation is NOT a measure and *in so far as* holds no graded
+    content. **The *infinitos virium … gradus et modos* and *excessum non
+    habeat* prose (GAP-47 family)**: no degree of force and no excess
+    measure exists; `excessumHabet` is a bare predicate. **The *seu
+    lætitia***: the sentence's *titillatio seu lætitia est mala* pairs
+    titillation with joy; the theorem uses `Titillatio ti` alone and the
+    pairing is recorded (the demonstration's own equiparation is priced in
+    `hdolor`; `Titillatio` and `Laetitia` are distinct fields, L8).
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites P4p6,
+    *per propositionem 38 hujus*, *per propositionem 41 hujus*, *per
+    propositionem 5 hujus* and *per propositionem 3 hujus*; `prop_441`'s
+    conclusion is `(¬ directeMala l ∧ directeBona l) ∧ directeMala t`
+    (directness predicates, not `Bonum`), `prop_443`'s own first limb is
+    the antecedent here, and `prop_438`/`prop_45_visPassionisExCausaExterna`
+    do not yield `excessumHabet`/`Bonum`; priced in `htitill`/`hdolor`. **VOCABULARY
+    (L4)**: `Titillatio` and `Dolor` are new fields; *mala* is D2
+    `MalumIV` and *bonus* D1 `Bonum` (disclosed: `MalumIV ti` is the
+    antecedent of the second limb, so the *mala* of the sentence is read
+    through D2, not through P4p38's `noxiumHomini`); *dolor qui contra
+    tristitia est* is recorded, `Dolor` not identified with `Tristitia`.
+    **NAME VS CONCLUSION (flagged)**: the name states both limbs; the
+    conclusion's second limb is the implication (the *eatenus* conditional
+    is not a claim that pain is good). No scholium or corollary at P4p43
+    (verified). Registry row 4p43. -/
+theorem prop_443_titillatioExcessumHabetDolorEatenusBonus
+    (ti d : Thing) (htit : Titillatio ti) (hdol : Dolor d)
+    (htitill : ∀ ti' : Thing, Titillatio ti' → excessumHabet ti' ∧ MalumIV ti')
+    (hdolor : ∀ (ti' d' : Thing), Titillatio ti' → Dolor d' → MalumIV ti' → Bonum d') :
+    (excessumHabet ti ∧ MalumIV ti) ∧ (MalumIV ti → Bonum d) := by
+  obtain ⟨h1, h2⟩ := htitill ti htit
+  exact ⟨⟨h1, h2⟩, fun _ => hdolor ti d htit hdol h2⟩
+
+/-- **Prop. IV.44** — love and desire can be excessive (registry row
+    4p44).
+
+    LA: *Amor et cupiditas excessum habere possunt.*
+    EN (Elwes): "Love and desire may be excessive."
+
+    Demonstratio (quoted, close): *Amor est lætitia (per definitionem 6
+    affectuum) concomitante idea causæ externæ; titillatio igitur (per
+    scholium propositionis 11 partis III) concomitante idea causæ externæ
+    amor est atque adeo amor (per propositionem præcedentem) excessum
+    habere potest. Deinde cupiditas eo est major quo affectus ex quo
+    oritur major est (per propositionem 37 partis III). Quare ut affectus
+    (per propositionem 6 hujus) reliquas hominis actiones superare potest,
+    sic etiam cupiditas quæ ex eodem affectu oritur, reliquas cupiditates
+    superare ac proinde eundem excessum habere poterit quem in præcedenti
+    propositione titillationem habere ostendimus.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two limbs
+    conjoined — `excessumHabetAmor m x` and `excessumHabet c` — each one
+    §5 bridge instantiation (`hamoris`, `hcupid`). The bridges price the
+    demonstration's chain: 3ad6 (*Amor est lætitia concomitante idea
+    causæ externæ*), 3p11s (titillation with the accompanying idea of an
+    external cause IS love), the *per propositionem præcedentem* step
+    (P4p43's first limb: titillation admits of excess), 3p37 (*cupiditas
+    eo est major quo affectus ex quo oritur major est*), P4p6 (an affect
+    can overcome the rest of a man's actions) and the *eundem excessum
+    habere poterit* step. **No CONSUMED claim (L5, disclosed)**: *per
+    propositionem præcedentem* (P4p43) is cited, but `prop_443`'s first
+    limb is about `Titillatio ti` (an affect-element predicate) while the
+    love here is the two-place `Amor m x`, and the register has no
+    statement tying `excessumHabetAmor m x` to `excessumHabet`; the step
+    is priced in `hamoris` — `prop_443` is NOT called. **VOCABULARY
+    (L4/L8)**: `excessumHabetAmor m x` is a two-place field (the Pars III
+    `Amor m x` is a relation, not an affect element — no silent
+    type-shift), kept distinct from the unary `excessumHabet`; `Cupiditas`
+    is 3ad1's def, `Amor` P3 affect def. VI. **Not carried (disclosed,
+    GAP-47 family)**: *excessum* is a degree notion and the register has no
+    degree/limit measure, and *possunt*/*poterit* are the bridges'
+    capability licence (no modality operator, GAP-33 family); the *eo
+    major quo … major* proportionality of the demonstration is priced in
+    `hcupid`, not encoded. **NAME VS CONCLUSION (flagged)**: the name
+    states both limbs; the conclusion is the two predications at the
+    given love and desire. **Scholium 4p44n** (*Hilaritas quam bonam esse
+    dixi, concipitur facilius quam observatur …*) is deferred — row 4p44n.
+    Registry row 4p44. -/
+theorem prop_444_amorCupiditasExcessumHaberePossunt
+    (m x c : Thing) (hamor : Amor m x) (hcup : Cupiditas c)
+    (hamoris : ∀ (m' x' : Thing), Amor m' x' → excessumHabetAmor m' x')
+    (hcupid : ∀ c' : Thing, Cupiditas c' → excessumHabet c') :
+    excessumHabetAmor m x ∧ excessumHabet c :=
+  ⟨hamoris m x hamor, hcupid c hcup⟩
+
+/-- **Prop. IV.45** — hatred can never be good (registry row 4p45).
+
+    LA: *Odium nunquam potest esse bonum.*
+    EN (Elwes): "Hatred can never be good."
+
+    Demonstratio (whole): *Hominem quem odimus destruere conamur (per
+    propositionem 39 partis III) hoc est (per propositionem 37 hujus)
+    aliquid conamur quod malum est. Ergo etc.* Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion `¬ bonumEstOdium m x` is
+    produced by two §5 bridge instantiations in sequence: `hdestruit`
+    prices *Hominem quem odimus destruere conamur (per propositionem 39
+    partis III)*, giving `conaturDestruere m x`; `hmalum` prices the
+    *hoc est (per propositionem 37 hujus) aliquid conamur quod malum est*
+    step — the endeavour against a man is an endeavour to do something
+    bad, so the hatred is not good — yielding the negation. **No CONSUMED
+    claim (L5, disclosed)**: the demonstration cites 3p39 and *per
+    propositionem 37 hujus*; `prop_437`'s conclusion is the desire for
+    another's good (`∀ n, Homo n → cupitBonumAlteri m b n`), not a claim
+    about what one endeavours against a man, and `prop_437` is NOT called;
+    both steps are priced in the bridges. **VOCABULARY (L4/L8)**:
+    `bonumEstOdium m x` is a two-place field (the goodness of the hatred,
+    NOT `Bonum` — no silent equation; `Odium m x` is P3 affect def. VII's
+    relation); `conaturDestruere m x` is a new two-place field (P3p6's
+    `conatus f m` has no object slot; reconciled with `destruit`,
+    `conatusAdMalumInferendum`). **Not carried (disclosed)**: *nunquam*
+    ("never") is the negation the theorem states, not a temporal
+    operator; *potest* is the bridge's licence (no modality operator,
+    GAP-33 family); the scholium's restriction *per odium illud tantum
+    intelligere quod est erga homines* is NOT a conjunct of the theorem
+    (no `Homo` premise on `x`; the restriction is recorded at the
+    deferred row 4p45n1). **NAME VS CONCLUSION (flagged)**: the name
+    states the sentence's own claim; the conclusion is its negation at
+    the given pair. **Scholium 4p45n1** (*Nota me hic et in
+    sequentibus …*), **Corollary 4p45c1** (*Invidia, irrisio,
+    contemptus, ira, vindicta …*), **Corollary 4p45c2** (*Quicquid ex eo
+    quod odio affecti sumus …*) and **Scholium 4p45n2** (*Inter
+    irrisionem … et risum magnam agnosco differentiam …*) are deferred —
+    rows 4p45n1, 4p45c1, 4p45c2, 4p45n2. Registry row 4p45. -/
+theorem prop_445_odiumNunquamBonum
+    (m x : Thing) (hod : Odium m x)
+    (hdestruit : ∀ (m' x' : Thing), Odium m' x' → conaturDestruere m' x')
+    (hmalum : ∀ (m' x' : Thing), conaturDestruere m' x' → ¬ bonumEstOdium m' x') :
+    ¬ bonumEstOdium m x :=
+  hmalum m x (hdestruit m x hod)
 
 
 end Ethica.Pars4
