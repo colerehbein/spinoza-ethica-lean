@@ -46,6 +46,7 @@ SOURCE_FILES = [
     "Ethica/Pars1/Causation.lean",
     "Ethica/Pars2/Ontology.lean",
     "Ethica/Pars3/Definitions.lean",
+    "Ethica/Pars4/Definitions.lean",
 ]
 
 # (display name, regex over the Latin text, expected field or None, note)
