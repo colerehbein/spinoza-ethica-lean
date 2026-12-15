@@ -394,6 +394,13 @@ instance ethicaWorldP4 : EthicaWorld P4w where
     `(mindW, badW)` (widened for the P4p44/P4p45 witnesses — see the
     P4p36–P4p45 paragraph); the other Pars III fields `False`. -/
 instance pars2WorldP4 : Pars2World P4w where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toEthicaWorld            := ethicaWorldP4
   Cogitatio _              := True
   Extensio _               := True

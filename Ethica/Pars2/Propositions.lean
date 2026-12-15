@@ -1,6 +1,5 @@
 /-
-  Spinoza, *Ethica* Pars II — Propositiones (P2p1–P2p18, P2p19–P2p27,
-  P2p32, P2p38–P2p49).
+  Spinoza, *Ethica* Pars II — Propositiones (P2p1–P2p49, complete).
 
   The Pars II propositions encoded over the composition hub
   (`Ethica/Pars2/Composition.lean`, DECISIONS D10): every theorem
@@ -76,6 +75,17 @@
     `utPraesensContemplatur`, `simulAffectumSemel`) and the three
     HOISTED fields (`secluditExistentiam`, `recordatur`, `imaginatur`)
     carry ont2-* rows; non-vacuity in `Models/GapFillWitness.lean`.
+  - 2p28–2p31, 2p33–2p37, 2p42 (the GAP-67 closing batch — Part II's last
+    ten rows, so all 49 Part II propositions are mechanised): 2p28, 2p29,
+    2p31, 2p33, 2p34, 2p36, 2p42 PACKAGING+CONSUMES (consume `prop_225`,
+    `prop_227`, `prop_230`, `prop_15_omneInDeo` + `hveritas` bridge,
+    `prop_232`, `prop_15`+`prop_29`, `prop_241`); 2p30, 2p35, 2p37
+    PACKAGING (2p35 at `[Pars2World]` only, 2p34 at `[Pars2World]
+    [Pars2Comprehension]` as 2p32). All §5 pricings are GAP-67. Five new
+    `Pars2World` fields (`confusa`, `Falsa`, `formaFalsitatis`,
+    `cognitioDurationis`, `distinguitVerumAFalso`, rows ont2-*) with
+    non-vacuity in `Models/CloseWitness.lean`; deferred rows 2p28n /
+    2p29c / 2p29n / 2p31c / 2p35n.
 -/
 import Ethica.Pars2.Composition
 import Ethica.Pars1.Propositions2
@@ -2638,6 +2648,288 @@ theorem prop_227_ideaNonInvolvitAdequatamCorporis
 
 end prop_227
 
+/-! ### Propositio II.28 — the ideas of the affections, referred to the mind alone, are confused -/
+
+section prop_228
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.28** — the ideas of the affections of the human body, in so
+    far as they are referred to the human mind only, are not clear and
+    distinct but confused (registry row 2p28).
+
+    LA (verbatim, `texts/ethica2_la.txt`): *Ideæ affectionum corporis
+    humani quatenus ad humanam mentem tantum referuntur, non sunt claræ
+    et distinctæ sed confusæ.*
+    EN (Elwes): "The ideas of the modifications of the human body, in so
+    far as they have reference only to the human mind, are not clear and
+    distinct, but confused."
+
+    Demonstratio (quoted): *Ideæ enim affectionum corporis humani tam
+    corporum externorum quam ipsius humani corporis naturam involvunt
+    (per propositionem 16 hujus) nec tantum corporis humani sed ejus
+    etiam partium naturam involvere debent … At (per propositiones 24 et
+    25 hujus) corporum externorum adæquata cognitio ut et partium corpus
+    humanum componentium in Deo non est quatenus humana mente sed
+    quatenus aliis ideis affectus consideratur. Sunt ergo hæ affectionum
+    ideæ quatenus ad solam humanam mentem referuntur, veluti consequentiæ
+    absque præmissis hoc est (ut per se notum) ideæ confusæ.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_225_ideaNonInvolvitAdequatamExterni` (real call — the
+    demonstratio's *per propositiones 24 et 25 hujus*), which supplies
+    `¬ involvitCognitionemAdequatam i y` for the idea `i` of an affection
+    `f` of the body `c` with an external body `y`; PRICED: §5 bridge
+    `hconfusa` (*non-involvement of adequate cognition of the external
+    body ⇒ the idea, referred to the mind, is not clear and distinct and
+    is confused* — the demonstratio's *veluti consequentiae absque
+    præmissis* step, GAP-67). CROSS-REFERENCE (L5): 2p24 is cited too
+    (*per propositiones 24 et 25*) but its mechanised conclusion,
+    `prop_224_…`, has the MIND as subject (`¬ involvitCognitionemAdequatam
+    m p`, adequate cognition of the parts) — not the idea `i` — so it is
+    NOT called; 2p16's machinery is inside `prop_225`'s call, not called
+    directly here.
+
+    **The `quatenus ad humanam mentem tantum referuntur` clause.** The
+    target slot of `refertur` is a MIND here (not God) — the occurrence
+    GAP-18's M3 note recorded as the reason `refertur` is not defined from
+    `InGod`. The clause travels as the premise `href : refertur i m`
+    (base-layer `EthicaWorld` field, row `ont-refertur`); its *tantum*
+    (ONLY the mind) is an exclusivity condition with no slot in a binary
+    relation and is **not carried** (GAP-18(b)'s family) — disclosed.
+
+    **NOT carried (disclosed).** The `quatenus` respect (GAP-18(b)); the
+    *claræ et distinctæ* is read as `IdeaAdequata`'s negation — the
+    equivalence is 2p36's own *adæquatæ sive claræ ac distinctæ ideæ* and
+    D4's EXPLICATIO, a disclosed reading, not a definitional tie (L8);
+    the demonstratio's 2p16 citation (the ideas of affections involve the
+    nature of the external body and of the parts) is inside `prop_225`'s
+    bridge; *ut per se notum* is the priced `hconfusa` bridge itself.
+    **VOCABULARY (L4)**: `confusa` is the new `Pars2World` field (row
+    `ont2-confusa`); read against `IdeaAdequata` (distinct, no tie),
+    `intrinsecasVeraeIdeae`, and the three `cognitio…Generis` kinds.
+    **NAME VS CONCLUSION (L11)**: the name states the confusion of the
+    ideas; the conclusion conjoins it with the negated adequacy
+    (`¬ IdeaAdequata i ∧ confusa i`). Scholium row `2p28n` deferred.
+    Registry row 2p28. -/
+theorem prop_228_ideaeConfusae
+    [Pars2Individuation Thing]
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (hinadequata : ∀ i f c y : Thing, Idea i → ideaOf i f →
+      afficitur c f → ExternumAd y c →
+      ¬ involvitCognitionemAdequatam i y)
+    (hconfusa : ∀ i y m : Thing, Idea i → Mens m → refertur i m →
+      ¬ involvitCognitionemAdequatam i y → ¬ IdeaAdequata i ∧ confusa i)
+    (i f c y m : Thing) (hIi : Idea i) (hof : ideaOf i f)
+    (hc : CorpusHumanum c) (haff : afficitur c f) (hy : ExternumAd y c)
+    (hm : Mens m) (href : refertur i m) :
+    ¬ IdeaAdequata i ∧ confusa i := by
+  obtain ⟨_, hinv⟩ :=
+    prop_225_ideaNonInvolvitAdequatamExterni hexists hideaform hinvolvitModus
+      hinvolvitIdea hinadequata i f c y hIi hof hc haff hy
+  exact hconfusa i y m hIi hm href hinv
+
+end prop_228
+
+/-! ### Propositio II.29 — the idea of the idea of an affection does not involve adequate cognition of the mind -/
+
+section prop_229
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.29** — the idea of the idea of each affection of the human
+    body does not involve an adequate knowledge of the human mind
+    (registry row 2p29).
+
+    LA (verbatim): *Idea ideæ cujuscunque affectionis corporis humani
+    adæquatam humanæ mentis cognitionem non involvit.*
+    EN (Elwes): "The idea of the idea of each modification of the human
+    body does not involve an adequate knowledge of the human mind."
+
+    Demonstratio (quoted): *Idea enim affectionis corporis humani (per
+    propositionem 27 hujus) adæquatam ipsius corporis cognitionem non
+    involvit sive ejus naturam adæquate non exprimit hoc est (per
+    propositionem 13 hujus) cum natura mentis non convenit adæquate
+    adeoque (per axioma 6 partis I) hujus ideæ idea adæquate humanæ mentis
+    naturam non exprimit sive adæquatam ejus cognitionem non involvit.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_227_ideaNonInvolvitAdequatamCorporis` (real call, *per
+    propositionem 27 hujus*), giving `¬ involvitCognitionemAdequatam i c`
+    for the idea `i` of the affection; PRICED: §5 bridge `hadaequatIdea`
+    (the 2p13 + 2p27 → A6 step: the idea of the idea `j` does not express
+    the mind's nature adequately, so it does not involve adequate
+    cognition of the mind `m` — the demonstratio's *cum natura mentis non
+    convenit adæquate … per axioma 6*, GAP-67). The 2p27 call carries
+    2p27's own premises (`haff`, `hy`) along (L5: 2p27's mechanisation is
+    stated with the affection and external-body slots; 2p16's route is
+    inside that call).
+
+    **NOT carried (disclosed).** 2p13's citation (*per propositionem 13*)
+    is the identification of the mind's object with `c` (the body), which
+    the bridge assumes via the `CorpusHumanum c`/`Mens m` premises — the
+    mechanised `prop_213_mindObjectIsBody` is NOT called (its conclusion
+    is an existential over the object body, not the cognition claim); the
+    *naturam adæquate exprimit* wording has no `exprimit`-on-ideas field
+    (it is `involvitCognitionemAdequatam`'s reading, disclosed); A6's
+    agreement is the A45 biconditional (its *adequate* form is not
+    encodable — D4's EXPLICATIO excludes agreement from the intrinsic
+    denominations, the 2p38 precedent). **VOCABULARY**: no new field
+    (reuses `involvitCognitionemAdequatam`). **NAME VS CONCLUSION (L11)**:
+    the name states the non-involvement of adequate cognition of the mind;
+    the conclusion is that negated relation at `(j, m)`.
+    Corollary `2p29c` and Scholium `2p29n` deferred. Registry row 2p29. -/
+theorem prop_229_ideaIdeaeNonInvolvitMentem
+    [Pars2Individuation Thing]
+    (hexists : ∃ g : Thing, IsGod g)
+    (hideaform : ∀ x : Thing, caditIntellectumInfinitum x →
+      ∃ i : Thing, Idea i ∧ ideaOf i x)
+    (hinvolvitModus : ∀ c f y : Thing, CorpusHumanum c → afficitur c f →
+      ExternumAd y c → involvitNaturam f c ∧ involvitNaturam f y)
+    (hinvolvitIdea : ∀ i f : Thing, Idea i → ideaOf i f →
+      ∀ x : Thing, involvitNaturam f x → involvitNaturam i x)
+    (hinadequataCorporis : ∀ i c : Thing, Idea i → CorpusHumanum c →
+      ¬ involvitCognitionemAdequatam i c)
+    (hadaequatIdea : ∀ i j c m : Thing, Idea i → Idea j → ideaOf j i →
+      CorpusHumanum c → Mens m → ¬ involvitCognitionemAdequatam i c →
+      ¬ involvitCognitionemAdequatam j m)
+    (i j f c y m : Thing) (hIi : Idea i) (hof : ideaOf i f)
+    (hIj : Idea j) (hoj : ideaOf j i) (hc : CorpusHumanum c)
+    (haff : afficitur c f) (hy : ExternumAd y c) (hm : Mens m) :
+    ¬ involvitCognitionemAdequatam j m := by
+  obtain ⟨_, hinv⟩ :=
+    prop_227_ideaNonInvolvitAdequatamCorporis hexists hideaform hinvolvitModus
+      hinvolvitIdea hinadequataCorporis i f c y hIi hof hc haff hy
+  exact hadaequatIdea i j c m hIi hIj hoj hc hm hinv
+
+end prop_229
+
+/-! ### Propositio II.30 — the duration of our body is known only inadequately -/
+
+section prop_230
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.30** — we can have no knowledge of the duration of our body
+    except a very inadequate one (registry row 2p30).
+
+    LA (verbatim): *Nos de duratione nostri corporis nullam nisi admodum
+    inadæquatam cognitionem habere possumus.*
+    EN (Elwes): "We can only have a very inadequate knowledge of the
+    duration of our body."
+
+    Demonstratio (quoted, close): *Nostri igitur corporis duratio a
+    communi naturæ ordine et rerum constitutione pendet. Qua autem ratione
+    constitutæ sint, ejus rei adæquata cognitio datur in Deo quatenus
+    earum omnium ideas et non quatenus tantum humani corporis ideam habet
+    (per corollarium propositionis 9 hujus); quare cognitio durationis
+    nostri corporis est in Deo admodum inadæquata quatenus tantum naturam
+    mentis humanæ constituere consideratur hoc est (per corollarium
+    propositionis 11 hujus) hæc cognitio est in nostra mente admodum
+    inadæquata.*
+
+    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** PRICED: the single
+    §5 bridge `hduratio` (GAP-67) — every cognition of the duration of the
+    human body is inadequate, the demonstratio's *admodum inadæquata*
+    conclusion; the proof is the bridge's instance at a given cognition
+    (the universality is in the conclusion, *nullam nisi admodum
+    inadæquatam*). DERIVED: `InGod hexists c` (P15, `prop_15_omneInDeo`,
+    the demonstratio's *cognitio … est in Deo* framing). The demonstratio's
+    route is A1' (essence does not involve necessary existence), 1p21,
+    1p28's regress, 2p9c and 2p11c — all inside the bridge: 1p21/1p28 are
+    Pars I machinery giving the *communi naturæ ordine* (the regime where a
+    thing's duration is determined by other things), 2p9c/2p11c are the
+    *quatenus* clauses GAP-18(b) cannot state (L5: `prop_211c_…` is
+    mechanised but its conclusion is the mind-within-intellect claim, not
+    the inadequacy claim, so it is not called). **NOT carried
+    (disclosed)**: *admodum* (the very-inadequate degree — no degree
+    measure, the 1p9/2p13n reality-measure territory); the `quatenus`
+    respects (GAP-18(b)); the causal-chain reading itself (1p28).
+    **VOCABULARY (L4)**: `cognitioDurationis` (row `ont2-cognitioDurationis`,
+    binary: the cognition `i`, the thing `c` whose duration is cognised) —
+    distinct from `duratioIndefinita` (D5's property of the thing) and
+    from the unary `cognitioEssentiaeDei`/`cognitio…Generis` predicates.
+    **NAME VS CONCLUSION (L11)**: the name states the inadequacy of the
+    duration cognition; the conclusion is the universal inadequacy claim
+    conjoined with `InGod hexists c`. No scholium or corollary at 2p30
+    (verified). Registry row 2p30. -/
+theorem prop_230_durationisCorporisInadaequata
+    (hexists : ∃ g : Thing, IsGod g)
+    (hduratio : ∀ i c : Thing, Idea i → CorpusHumanum c →
+      cognitioDurationis i c → ¬ IdeaAdequata i)
+    (c : Thing) (hc : CorpusHumanum c) :
+    (∀ i : Thing, Idea i → cognitioDurationis i c → ¬ IdeaAdequata i) ∧
+      InGod hexists c :=
+  ⟨fun i hi hcog => hduratio i c hi hc hcog, prop_15_omneInDeo hexists c⟩
+
+end prop_230
+
+/-! ### Propositio II.31 — the duration of singular things outside us is known only inadequately -/
+
+section prop_231
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.31** — we can have no knowledge of the duration of singular
+    things which are outside us except a very inadequate one (registry row
+    2p31).
+
+    LA (verbatim): *Nos de duratione rerum singularium quæ extra nos sunt,
+    nullam nisi admodum inadæquatam cognitionem habere possumus.*
+    EN (Elwes): "We can only have a very inadequate knowledge of the
+    duration of particular things external to ourselves."
+
+    Demonstratio (quoted): *Unaquæque enim res singularis sicuti humanum
+    corpus ab alia re singulari determinari debet ad existendum et
+    operandum certa ac determinata ratione et hæc iterum ab alia et sic in
+    infinitum (per propositionem 28 partis I). Cum autem ex hac communi
+    rerum singularium proprietate in præcedenti propositione demonstravimus
+    nos de duratione nostri corporis non nisi admodum inadæquatam
+    cognitionem habere, ergo hoc idem de rerum singularium duratione erit
+    concludendum …*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_230_durationisCorporisInadaequata` (real call, *in præcedenti
+    propositione demonstravimus*), whose universal conclusion is the
+    premise of the priced bridge; PRICED: §5 bridge `hcommunis` (the
+    *communi rerum singularium proprietate* transfer: 1p28's
+    determination-regress is the common property that carries 2p30's
+    result from the body to any singular thing outside us, GAP-67).
+    DERIVED: `InGod hexists x` (P15). The 1p28 citation is Pars I's
+    *unaquæque res singularis ab alia determinatur* — mechanised as
+    `prop_28_regress`/1p28's own row, NOT called (its conclusion is the
+    regress, not the duration claim; L5).
+
+    **NOT carried (disclosed).** *admodum* (degree); 1p28's regress as a
+    chain (the bridge carries the transfer, not the chain); the
+    *quatenus* clauses (GAP-18(b)). **VOCABULARY**: no new field (reuses
+    `cognitioDurationis`, `ResSingularis` (D7), `ExternumAd` for *quæ
+    extra nos sunt*). **NAME VS CONCLUSION (L11)**: the name states the
+    inadequacy for singular things outside us; the conclusion is the
+    universal inadequacy claim at `x` conjoined with `InGod hexists x`.
+    Corollary `2p31c` (all particular things are contingent and
+    corruptible) deferred; no scholium at 2p31 (verified). Registry row
+    2p31. -/
+theorem prop_231_durationisRerumSingulariumInadaequata
+    (hexists : ∃ g : Thing, IsGod g)
+    (hduratio : ∀ i c : Thing, Idea i → CorpusHumanum c →
+      cognitioDurationis i c → ¬ IdeaAdequata i)
+    (hcommunis : ∀ x c : Thing, ResSingularis x → CorpusHumanum c →
+      ExternumAd x c →
+      (∀ i : Thing, Idea i → cognitioDurationis i c → ¬ IdeaAdequata i) →
+      ∀ i : Thing, Idea i → cognitioDurationis i x → ¬ IdeaAdequata i)
+    (x c : Thing) (hx : ResSingularis x) (hc : CorpusHumanum c)
+    (hext : ExternumAd x c) :
+    (∀ i : Thing, Idea i → cognitioDurationis i x → ¬ IdeaAdequata i) ∧
+      InGod hexists x :=
+  ⟨hcommunis x c hx hc hext
+      (prop_230_durationisCorporisInadaequata hexists hduratio c hc).1,
+    prop_15_omneInDeo hexists x⟩
+
+end prop_231
+
 /-! ### Propositio II.32 — ideas referred to God are true (the paradigm case of `refertur`) -/
 
 section prop_232
@@ -2694,7 +2986,9 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
       absence), kept apart from `intrinsecasVeraeIdeae` / `IdeaAdequata`
       (D4's EXPLICATIO excludes the agreement from the intrinsic
       denominations, so identifying truth with adequacy here would assert
-      2p34, which is not mechanised). Scoped to `InGod` deliberately: an
+      2p34, which was not mechanised when this doc was written — now
+      mechanised as the priced bridge of `prop_234_omnisIdeaAdequataVera`,
+      GAP-67; still no register tie is added). Scoped to `InGod` deliberately: an
       unscoped "agrees ⇒ true" would make every idea true, because A45
       makes the agreement hold of every idea — that conflicts with
       2p35's falsity. The text's own restriction ("quæ in Deo sunt") is
@@ -2757,6 +3051,336 @@ theorem prop_232_omnesIdeaeVerae
   exact ⟨hveritas i hi hin hagree, hin, hagree⟩
 
 end prop_232
+
+section prop_233
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Comprehension Thing]
+
+/-- **Prop. II.33** — there is nothing positive in ideas on account of
+    which they are called false (registry row 2p33).
+
+    LA (verbatim, `texts/ethica2_la.txt`): *Nihil in ideis positivum est
+    propter quod falsæ dicuntur.*
+    EN (Elwes): "There is nothing positive in ideas, which causes them to
+    be called false."
+
+    Demonstratio (quoted): *Si negas, concipe si fieri potest, modum
+    positivum cogitandi qui formam erroris sive falsitatis constituat. Hic
+    cogitandi modus non potest esse in Deo (per propositionem præcedentem);
+    extra Deum autem etiam nec esse nec concipi potest (per propositionem
+    15 partis I). Atque adeo nihil potest dari positivum in ideis propter
+    quod falsæ dicuntur.*
+
+    **PACKAGING+CONSUMES (dual label).** The demonstratio is a reductio:
+    suppose `e` is a positive mode of thinking constituting the form of
+    error (*modum positivum cogitandi qui formam erroris sive falsitatis
+    constituat* → the new field `formaFalsitatis e`, row
+    `ont2-formaFalsitatis`). Then `e` is an idea (the proposition's own
+    sort, *nihil … in ideis*), hence in God by 1p15 — CONSUMES
+    `prop_15_omneInDeo` (real call, *per propositionem 15 partis I*) —
+    hence true by 2p32's bridge (`hveritas`, the same bridge shape
+    `prop_232_omnesIdeaeVerae` prices; the agreement premise is DERIVED
+    from A45, `Pars2Comprehension.ax6_ideaAgreesWithIdeatum`), which
+    contradicts `hcontra` (that what constitutes the form of falsity is
+    not true). **CROSS-REFERENCE (L5)**: 2p32 is cited (*per propositionem
+    præcedentem*); `prop_232_omnesIdeaeVerae` is NOT called, because its
+    conclusion needs `refertur i g` — 2p33 quantifies over any mode of
+    thinking, not over ideas referred to God, and the bridge `hrefertur`
+    is not available for it; the *same* `hveritas` bridge is therefore
+    re-priced here at prop_232's own shape and scope (`InGod`).
+
+    **NOT carried (disclosed).** 1p15's *nec esse nec concipi potest*
+    (*extra Deum*) clause — the reductio runs entirely on the in-God
+    limb; the *positive* character of the supposed mode (that it is a
+    *positivum*) is carried by `formaFalsitatis`'s reading only (no
+    positivity predicate); the *form of error* vs *form of falsity* pair
+    is one predicate (*sive*); the demonstratio's *si negas, concipe si
+    fieri potest* is the reductio's negation. **VOCABULARY (L4)**:
+    `formaFalsitatis` (constituting predicate of 2p33's demonstratio) and
+    `ModusCogitandi` (A3''s genus, reused) — reconciled with `Falsa`
+    (2p35), `Vera` (2p32), `ModusCogitandi`: distinct, no register tie.
+    **NAME VS CONCLUSION (L11)**: the name states the non-positivity; the
+    conclusion is the refuted existential over the proposition's own sort
+    (`Idea e ∧ ModusCogitandi e ∧ formaFalsitatis e`). No scholium or
+    corollary at 2p33 (verified). Registry row 2p33. -/
+theorem prop_233_nihilPositivumFalsitatis
+    (hexists : ∃ g : Thing, IsGod g)
+    (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
+      (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
+    (hcontra : ∀ e : Thing, Idea e → formaFalsitatis e → ¬ Vera e) :
+    ¬ ∃ e : Thing, Idea e ∧ ModusCogitandi e ∧ formaFalsitatis e := by
+  rintro ⟨e, hIe, _hmod, hform⟩
+  have hin : InGod hexists e := prop_15_omneInDeo hexists e
+  have hagree : ∀ x : Thing, objContinetur e x ↔ ideaOf e x :=
+    fun x => Pars2Comprehension.ax6_ideaAgreesWithIdeatum e x hIe
+  exact hcontra e hIe hform (hveritas e hIe hin hagree)
+
+end prop_233
+
+/-! ### Propositio II.34 — every adequate idea in us is true -/
+
+section prop_234
+variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
+
+/-- **Prop. II.34** — every idea which in us is absolute, or adequate and
+    perfect, is true (registry row 2p34).
+
+    LA (verbatim): *Omnis idea quæ in nobis est absoluta sive adæquata et
+    perfecta, vera est.*
+    EN (Elwes): "Every idea, which in us is absolute or adequate and
+    perfect, is true."
+
+    Demonstratio (quoted): *Cum dicimus dari in nobis ideam adæquatam et
+    perfectam, nihil aliud dicimus (per corollarium propositionis 11 hujus)
+    quam quod in Deo quatenus nostræ mentis essentiam constituit, detur
+    idea adæquata et perfecta et consequenter (per propositionem 32 hujus)
+    nihil aliud dicimus quam quod talis idea sit vera.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_232_omnesIdeaeVerae` (real call, *per propositionem 32 hujus*):
+    the adequate idea `i` is referred to God — the 2p11c step priced as
+    `hadeqRefertur : Idea i → IdeaAdequata i → refertur i (god hexists)`
+    (the demonstratio's *in Deo quatenus nostræ mentis essentiam
+    constituit*) — and prop_232 then supplies `Vera i`; its conclusion is
+    the theorem's whole conclusion, so this is a near-trivial packaging of
+    the 2p32 machinery (labelled per TRANSPARENCY rule 8). This is the
+    step GAP-34's own note recorded as *unmechanised* (the `Vera` field
+    doc's *identifying truth with adequacy here would assert 2p34, which
+    is not mechanised*): 2p34 is now mechanised — as the priced
+    `hadeqRefertur` + the A45-derived agreement inside `prop_232`, NOT as
+    a register tie between `Vera` and `IdeaAdequata`.
+
+    **NOT carried (disclosed).** *absoluta sive adæquata et perfecta* is
+    ONE apposition (sive): D4's EXPLICATIO says the adequate idea is
+    considered *in se sine relatione ad objectum* (the *absoluta*) and has
+    all the intrinsic denominations of a true idea (the *perfecta*, D6's
+    *perfectio* = *realitas*); both are carried by `IdeaAdequata`'s
+    reading (D4) — `Perfectio` is NOT conjoined as a separate premise
+    (that would be an inert premise, L3) and the *perfecta* is disclosed,
+    not separately encoded. The 2p11c citation is the priced
+    `hadeqRefertur`; `prop_211c_mindWithinInfiniteIntellect` is NOT called
+    (its conclusion is the mind-within-intellect claim, not the
+    reference of the idea to God; L5).
+    **NAME VS CONCLUSION (L11)**: the name states that every adequate idea
+    is true; the conclusion is `Vera i`. **Strength**: stated at
+    `[Pars2World Thing] [Pars2Comprehension Thing]` — as 2p32, the causal
+    layer is not needed. No scholium or corollary at 2p34 (verified).
+    Registry row 2p34. -/
+theorem prop_234_omnisIdeaAdequataVera
+    (hexists : ∃ g : Thing, IsGod g)
+    (hrefertur : ∀ i g : Thing, IsGod g → refertur i g → InGod hexists i)
+    (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
+      (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
+    (hadeqRefertur : ∀ i : Thing, Idea i → IdeaAdequata i →
+      refertur i (god hexists))
+    (i : Thing) (hi : Idea i) (hAd : IdeaAdequata i) :
+    Vera i :=
+  (prop_232_omnesIdeaeVerae hexists hrefertur hveritas i (god hexists)
+    (god_isGod hexists) hi (hadeqRefertur i hi hAd)).1
+
+end prop_234
+
+/-! ### Propositio II.35 — falsity is the privation of cognition which inadequate ideas involve -/
+
+section prop_235
+variable {Thing : Type u} [Pars2World Thing]
+
+/-- **Prop. II.35** — falsity consists in the privation of knowledge which
+    inadequate, mutilated or confused ideas involve (registry row 2p35).
+
+    LA (verbatim): *Falsitas consistit in cognitionis privatione quam ideæ
+    inadæquatæ sive mutilatæ et confusæ involvunt.*
+    EN (Elwes): "Falsity consists in the privation of knowledge, which
+    inadequate, fragmentary, or confused ideas involve."
+
+    Demonstratio (quoted): *Nihil in ideis positivum datur quod falsitatis
+    formam constituat (per propositionem 33 hujus); at falsitas in absoluta
+    privatione consistere nequit (mentes enim, non corpora errare nec
+    falli dicuntur) neque etiam in absoluta ignorantia; diversa enim sunt
+    ignorare et errare; quare in cognitionis privatione quam rerum
+    inadæquata cognitio sive ideæ inadæquatæ et confusæ involvunt,
+    consistit.*
+
+    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** PRICED: the single
+    §5 bridge `hprivatio` (GAP-67), which states 2p35's own equivalence:
+    for an idea, being false IS being inadequate — the privation of
+    cognition which inadequate ideas involve (the register has no
+    privation predicate and no tie between `Falsa` and `IdeaAdequata`, so
+    the equivalence is priced, not a `def`). The proof is the bridge's
+    instance at a given idea; no derived limb. **CROSS-REFERENCE (L5)**:
+    2p33 is cited (*per propositionem 33 hujus*) as the negative limb
+    (*nihil in ideis positivum*); `prop_233_nihilPositivumFalsitatis` is
+    NOT called — its conclusion refutes a positive form of falsity and
+    does not entail the equivalence (no register statement relates
+    `formaFalsitatis` to `Falsa`); its `hcontra` bridge is a different
+    claim. The demonstratio's contrast *mentes enim, non corpora errare
+    nec falli dicuntur* and the *ignorare ≠ errare* distinction are NOT
+    carried (no mind/body or ignorance vocabulary at this layer) —
+    disclosed. *Mutilatæ* is folded into the inadequate-and-confused
+    description of the ideas whose privation falsity is (no third status
+    field; `confusa` is the 2p28/2p36 field, no tie to `Falsa` or
+    `IdeaAdequata`).
+
+    **NAME VS CONCLUSION (L11)**: the name states that falsity consists
+    in privation; the conclusion is the priced equivalence
+    `Falsa i ↔ ¬ IdeaAdequata i`. **Strength**: stated at
+    `[Pars2World Thing]` only — neither the causal layer nor A45 is
+    needed. Scholium row `2p35n` deferred; no corollary at 2p35 (verified).
+    Registry row 2p35. -/
+theorem prop_235_falsitasInPrivatione
+    (hprivatio : ∀ i : Thing, Idea i → (Falsa i ↔ ¬ IdeaAdequata i))
+    (i : Thing) (hi : Idea i) :
+    Falsa i ↔ ¬ IdeaAdequata i :=
+  hprivatio i hi
+
+end prop_235
+
+/-! ### Propositio II.36 — inadequate ideas follow by the same necessity -/
+
+section prop_236
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Comprehension Thing]
+
+/-- **Prop. II.36** — inadequate and confused ideas follow by the same
+    necessity as adequate, or clear and distinct, ideas (registry row
+    2p36).
+
+    LA (verbatim): *Ideæ inadæquatæ et confusæ eadem necessitate
+    consequuntur ac adæquatæ sive claræ ac distinctæ ideæ.*
+    EN (Elwes): "Inadequate and confused ideas follow by the same
+    necessity, as adequate or clear and distinct ideas."
+
+    Demonstratio (quoted): *Ideæ omnes in Deo sunt (per propositionem 15
+    partis I) et quatenus ad Deum referuntur, sunt veræ (per propositionem
+    32 hujus) et (per corollarium propositionis 7 hujus) adæquatæ adeoque
+    nullæ inadæquatæ nec confusæ sunt nisi quatenus ad singularem alicujus
+    mentis referuntur (qua de re vide propositiones 24 et 28 hujus) adeoque
+    omnes tam adæquatæ quam inadæquatæ eadem necessitate (per corollarium
+    propositionis 6 hujus) consequuntur.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_15_omneInDeo` (real call, *per propositionem 15 partis I*) for
+    `InGod` and `prop_29_allDeterminedByDivineNature` (real call, the P29
+    route — 2p36's own *eadem necessitate*: everything fathomable follows
+    from the absolute divine nature, A27), giving `sequiturAbsolutaNatura
+    i` and `Cause (god hexists) i`; PRICED: `hveritas`, the **same**
+    bridge shape `prop_232_omnesIdeaeVerae` prices (with the agreement
+    premise DERIVED from A45), for the demonstratio's *quatenus ad Deum
+    referuntur, sunt veræ*; plus prop_29's own bridge `hbridge`.
+    **CROSS-REFERENCE (L5)**: 2p32 is cited (*per propositionem 32
+    hujus*); `prop_232_omnesIdeaeVerae` is NOT called — its conclusion
+    needs `refertur i g` and the demonstratio's *quatenus ad Deum
+    referuntur* is the respect GAP-18(b) cannot state; 2p7c (*per
+    corollarium propositionis 7*) is cited and **not mechanised** (row
+    2p7c deferred); 2p6c (*per corollarium propositionis 6*) is the
+    deferred row `2p6c`; 2p24 and 2p28 are cited (*vide propositiones 24
+    et 28 hujus*) to locate the inadequacy in the mind-reference —
+    `prop_228_ideaeConfusae` is NOT called (its premise `refertur i m`
+    for a singular mind is not supplied by 2p36, which speaks of ideas in
+    God). 1p15's *ideæ omnes in Deo sunt* is consumed.
+
+    **The *eadem necessitate … ac* comparison — read as the uniform
+    universal (disclosed).** The conclusion holds of an arbitrary idea
+    `i` (`Idea i`), adequate or inadequate alike: no adequacy condition
+    sits in any premise, which is what "the SAME necessity" amounts to
+    (both sorts follow from the absolute divine nature). A two-place
+    comparator between an adequate and an inadequate idea, or a
+    disjunction over the adequacy status, is NOT encoded (no comparator
+    vocabulary; adequacy-branch premises would be inert, L3) — disclosed.
+    Note that in this register the necessity is in any case uniform for
+    every thing (A27 via `prop_29`), so the contrast has no further
+    formal bite; the text's *inadæquatæ et confusæ* qualifier survives in
+    `confusa` (row `ont2-confusa`) but is not conjoined to the conclusion
+    (L7: restriction dropped, disclosed).
+
+    **NOT carried (disclosed).** The *ac*-comparison; the *singularem
+    alicujus mentis* location of inadequacy (GAP-18(b)'s respect); 2p7c
+    and 2p6c (deferred rows). **VOCABULARY**: no new field.
+    **NAME VS CONCLUSION (L11)**: the name states the same-necessity
+    claim; the conclusion is `Cause (god hexists) i ∧ sequiturAbsolutaNatura
+    i ∧ Vera i ∧ InGod hexists i` for an arbitrary idea. No scholium or
+    corollary at 2p36 (verified). Registry row 2p36. -/
+theorem prop_236_ideaeInadaequataeEademNecessitate
+    (hexists : ∃ g : Thing, IsGod g)
+    (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
+      (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
+    (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x → Cause (god hexists) x)
+    (i : Thing) (hi : Idea i) :
+    Cause (god hexists) i ∧ sequiturAbsolutaNatura i ∧ Vera i ∧
+      InGod hexists i := by
+  have hin : InGod hexists i := prop_15_omneInDeo hexists i
+  have hV : Vera i :=
+    hveritas i hi hin
+      (fun x => Pars2Comprehension.ax6_ideaAgreesWithIdeatum i x hi)
+  obtain ⟨hseq, hcause⟩ :=
+    prop_29_allDeterminedByDivineNature hexists hbridge i
+  exact ⟨hcause, hseq, hV, hin⟩
+
+end prop_236
+
+/-! ### Propositio II.37 — the common property does not constitute any essence -/
+
+section prop_237
+variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+
+/-- **Prop. II.37** — that which is common to all (lemma 2) and equally in
+    a part and in the whole does not constitute the essence of any
+    singular thing (registry row 2p37).
+
+    LA (verbatim): *Id quod omnibus commune (de his vide supra lemma 2)
+    quodque æque in parte ac in toto est, nullius rei singularis essentiam
+    constituit.*
+    EN (Elwes): "That which is common to all (cf. Lemma II., above), and
+    which is equally in a part and in the whole, does not constitute the
+    essence of any particular thing."
+
+    Demonstratio (quoted): *Si negas, concipe si fieri potest, id
+    essentiam alicujus rei singularis constituere nempe essentiam B. Ergo
+    (per definitionem 2 hujus) id sine B non poterit esse neque concipi;
+    atqui hoc est contra hypothesin : ergo id ad essentiam B non pertinet
+    nec alterius rei singularis essentiam constituit.*
+
+    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** PRICED: the single
+    §5 bridge `hD2` (GAP-67) — the D2 step turned to the conflict with the
+    hypothesis: if `A` belongs to the essence of the singular thing `B`,
+    then (D2, *quo dato res necessario ponitur et quo sublato res
+    necessario tollitur*) `A` cannot be common to all (*atqui hoc est
+    contra hypothesin*: what is common is in other things, so it does not
+    require `B`). DERIVED: `InGod hexists A` (P15, *prop_15_omneInDeo*).
+    The reductio's shape is the bridge's instance: `hcomm` + `hD2` give
+    `¬ pertinetEssentiae A B` for arbitrary singular `B`, hence the
+    demonstratio's *nec alterius rei singularis essentiam constituit*
+    (the universal in the conclusion). **CROSS-REFERENCE (L5)**: D2 is
+    cited (*per definitionem 2 hujus*); the register's `pertinetEssentiae`
+    is the D2 primitive (its doc carries D2), but D2 carries no
+    dependency content in the register (no `sine B esse` relation), so the
+    citation is priced in `hD2`, not derived. Lemma 2 (*de his vide supra
+    lemma 2*) is the source of the subject term: mechanised as
+    `communeOmnibusPartiToti` (2p38's field, row ont2-communeOmnibusPartiToti)
+    — the lemma's own derivation is the physical interlude, GAP-41's
+    family, not called.
+
+    **NOT carried (disclosed).** *essentiam constituit* vs *ad essentiam
+    pertinet* — the text itself uses both (the demonstratio's premise and
+    conclusion) for one relation, `pertinetEssentiae` (D2's field);
+    *sine B nec esse nec concipi potest* (D2's inconceivability clause) is
+    inside `hD2`, no dependency vocabulary. **VOCABULARY**: no new field
+    (reuses `communeOmnibusPartiToti`, `pertinetEssentiae`,
+    `ResSingularis`). **NAME VS CONCLUSION (L11)**: the name states that
+    the common property constitutes no singular essence; the conclusion
+    conjoins the derived `InGod hexists A` with the universal
+    `∀ B, ResSingularis B → ¬ pertinetEssentiae A B`. No scholium or
+    corollary at 2p37 (verified). Registry row 2p37. -/
+theorem prop_237_communeNonConstituitEssentiam
+    (hexists : ∃ g : Thing, IsGod g)
+    (hD2 : ∀ A B : Thing, communeOmnibusPartiToti A → ResSingularis B →
+      pertinetEssentiae A B → False)
+    (A : Thing) (hcomm : communeOmnibusPartiToti A) :
+    InGod hexists A ∧ ∀ B : Thing, ResSingularis B → ¬ pertinetEssentiae A B := by
+  refine ⟨prop_15_omneInDeo hexists A, fun B hB hpert => ?_⟩
+  exact hD2 A B hcomm hB hpert
+
+end prop_237
 
 /-! ### Propositio II.38 — the common notions -/
 
@@ -3077,7 +3701,8 @@ variable {Thing : Type u} [Pars2CausalWorld Thing]
 
     NOT faked (disclosed): *"unica falsitatis causa"* and *"necessario
     vera"* are NOT encoded — no falsity or verity predicate exists at
-    this layer (2p34/2p35 are downstream rows riding A6, GAP-34); the
+    this layer (2p34/2p35 were downstream rows riding A6, GAP-34 — now
+    mechanised as priced bridges in GAP-67, still without a register tie); the
     classification of the kinds is what the demonstratio's own move
     licenses, and the falsity/verity readings are the resolution-path
     alternative. -/
@@ -3093,6 +3718,74 @@ theorem prop_241_kindsFalsityVerity
   ⟨hkindsPrimi x, hkindsSecTert x⟩
 
 end prop_241
+
+section prop_242
+variable {Thing : Type u} [Pars2CausalWorld Thing]
+
+/-- **Prop. II.42** — knowledge of the second and third kinds, and not of
+    the first kind, teaches us to distinguish the true from the false
+    (registry row 2p42).
+
+    LA (verbatim, `texts/ethica2_la.txt`): *Secundi et tertii et non primi
+    generis cognitio docet nos verum a falso distinguere.*
+    EN (Elwes): "Knowledge of the second and third kinds, not knowledge of
+    the first kind, teaches us to distinguish the true from the false."
+
+    Demonstratio (quoted): *Hæc propositio per se patet. Qui enim inter
+    verum et falsum scit distinguere, debet adæquatam veri et falsi habere
+    ideam hoc est (per II scholium propositionis 40 hujus) verum et falsum
+    secundo aut tertio cognitionis genere cognoscere.*
+
+    **PACKAGING+CONSUMES (dual label).** CONSUMES
+    `prop_241_kindsFalsityVerity` (real call — the *per II scholium
+    propositionis 40 hujus* classification: first-kind items are ideas and
+    not adequate, second/third-kind items are ideas and adequate),
+    relaying 2p41's own two bridges `hkindsPrimi` / `hkindsSecTert`; the
+    theorem then applies its two priced §5 bridges: `hdocent`
+    (*adequate idea ⇒ teaches us to distinguish true from false* — the
+    demonstratio's *debet adæquatam veri et falsi habere ideam*) and
+    `hprimi` (*inadequate idea ⇒ does not*). The *et non primi* limb is
+    DERIVED: from `hx` a second/third-kind item is adequate, and if it
+    were first-kind it would be inadequate (2p41's classification) yet
+    `hdocent` says it distinguishes — contradicting `hprimi`; so
+    `¬ cognitioPrimiGeneris x`. **CROSS-REFERENCE (L5)**: 2p40s2 is cited
+    (*per II scholium propositionis 40 hujus*) as the definitional source
+    of the three kinds — quoted, row `2p40n2`; not a proposition to call.
+    2p41 is the mechanised form of what the demonstratio uses, and IS
+    called.
+
+    **NOT carried (disclosed).** *docet nos* — the "us" (the human mind as
+    subject) is folded into `distinguitVerumAFalso`'s reading (no mind
+    slot); *per se patet* is the pricing; *veri et falsi* — the adequate
+    idea OF true and OF false is not separately encoded (one predicate,
+    2p42's *verum a falso distinguere*); the exclusivity between the three
+    kinds is not a register axiom (the kinds are unconstrained fields) —
+    the derivation uses 2p41's classification bridges as hypotheses and
+    `hprimi`'s asymmetry, disclosed. **VOCABULARY (L4)**:
+    `distinguitVerumAFalso` (row `ont2-distinguitVerumAFalso`) — distinct
+    from `Vera`/`Falsa`, from the three kind predicates, and from Pars
+    IV/V's `intelligit`. **NAME VS CONCLUSION (L11)**: the name states the
+    kind-to-distinguishing claim; the conclusion is
+    `distinguitVerumAFalso x ∧ ¬ cognitioPrimiGeneris x` for a
+    second/third-kind item `x`. No scholium or corollary at 2p42
+    (verified). Registry row 2p42. -/
+theorem prop_242_kindsVerumAFalso
+    (hkindsPrimi : ∀ x : Thing, cognitioPrimiGeneris x →
+      Idea x ∧ ¬ IdeaAdequata x)
+    (hkindsSecTert : ∀ x : Thing, (cognitioSecundiGeneris x ∨
+      cognitioTertiiGeneris x) → Idea x ∧ IdeaAdequata x)
+    (hdocent : ∀ x : Thing, Idea x → IdeaAdequata x →
+      distinguitVerumAFalso x)
+    (hprimi : ∀ x : Thing, Idea x → ¬ IdeaAdequata x →
+      ¬ distinguitVerumAFalso x)
+    (x : Thing) (hx : cognitioSecundiGeneris x ∨ cognitioTertiiGeneris x) :
+    distinguitVerumAFalso x ∧ ¬ cognitioPrimiGeneris x := by
+  have h241 := prop_241_kindsFalsityVerity hkindsPrimi hkindsSecTert x
+  have h2 : Idea x ∧ IdeaAdequata x := h241.2 hx
+  have hd : distinguitVerumAFalso x := hdocent x h2.1 h2.2
+  exact ⟨hd, fun hp => hprimi x (h241.1 hp).1 (h241.1 hp).2 hd⟩
+
+end prop_242
 
 /-! ### Propositio II.43 — who has a true idea knows that he has it -/
 

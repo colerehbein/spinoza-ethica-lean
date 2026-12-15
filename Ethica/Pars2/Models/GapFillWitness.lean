@@ -168,6 +168,13 @@ instance causalAxiomsG : CausalAxioms Gw where
 /-! ## The D10 hub over `Gw` — the Pars II vocabulary read non-trivially -/
 
 instance pars2HubG : Pars2CausalWorld Gw where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toCausalWorld := causalWorldG
   Cogitatio _             := True
   Extensio _              := True

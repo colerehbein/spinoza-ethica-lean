@@ -155,8 +155,13 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       **Kept apart from `intrinsecasVeraeIdeae` and from `IdeaAdequata`
       deliberately**: no axiom ties them. That truth is not adequacy is
       a textual thesis (2p34 *"Omnis idea quæ in nobis est absoluta sive
-      adæquata et perfecta, vera est"*), and 2p34/2p35 are not mechanised
-      — a tie here would be 2p34 assumed, not proved.
+      adæquata et perfecta, vera est"*); at the time of this field's
+      writing 2p34/2p35 were not mechanised and a tie here would have
+      been 2p34 assumed, not proved. **Now mechanised (GAP-67)**: 2p34
+      as `prop_234_omnisIdeaAdequataVera` (a priced `hadeqRefertur` +
+      `prop_232`'s A45-derived agreement) and 2p35 as
+      `prop_235_falsitasInPrivatione` (a priced equivalence) — still NO
+      register tie, and none added.
 
       **Vocabulary, no constraint** — a world may make it empty or total,
       and no proposition is true by abbreviation. The one leap 2p32's
@@ -744,6 +749,105 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       Vocabulary, no constraint. Registry row ont3-imaginatur (id kept;
       lean ref now `Ethica.Pars2.imaginatur`). -/
   imaginatur : Thing → Thing → Prop
+
+  /-- `confusa x` : "`x` is a confused idea" — 2p28's *"non sunt claræ
+      et distinctæ sed confusæ"* (Pars II anchor, verbatim,
+      `texts/ethica2_la.txt`), 2p35's *"ideæ inadæquatæ sive mutilatæ et
+      confusæ"* and 2p36's *"Ideæ inadæquatæ et confusæ"*. Held as a
+      primitive because the register has no confusion predicate: the
+      *claræ et distinctæ / confusæ* contrast is 2p28's own conclusion and
+      2p35's description of the ideas whose privation falsity is.
+      **Vocabulary, no constraint**: nothing ties `confusa` to
+      `¬ IdeaAdequata` — `IdeaAdequata` is D4's adequate idea, and
+      2p36's *"adæquatæ sive claræ ac distinctæ ideæ"* is read as the
+      disclosed equivalence of the two epithets, NOT as a definitional
+      tie (that reading is disclosed at 2p28 and 2p36), nor to
+      `cognitioPrimiGeneris` (2p40s2's classification is 2p41's priced
+      bridge). *Mutilatæ* (2p35, 2p29c) is folded into the
+      inadequate-and-confused description — no third status field.
+      **Reconciled (L4)**: distinct from `IdeaAdequata` (D4, a def),
+      `intrinsecasVeraeIdeae` (D4's intrinsic denominations), `Vera` /
+      `Falsa` (2p32/2p35, truth-side predicates of an idea), and the
+      three `cognitio…Generis` kind predicates (2p40s2's items, not
+      properties of a given idea). Registry row ont2-confusa.
+      Consumed by `prop_228_ideaeConfusae`; inhabited in
+      `Ethica/Pars2/Models/CloseWitness.lean`. -/
+  confusa : Thing → Prop
+
+  /-- `Falsa x` : "`x` (an idea) is false" — 2p33's *"propter quod falsæ
+      dicuntur"* and 2p35's *"Falsitas consistit in cognitionis
+      privatione quam ideæ inadæquatæ … involvunt"* (Pars II anchors).
+      Held as a primitive: the register's truth-side vocabulary was
+      `Vera` (2p32) alone, and **no principle ties them** — identifying
+      `Falsa` with `¬ Vera`, or with `¬ IdeaAdequata`, would assert 2p35
+      by abbreviation. 2p35's equivalence is its own priced §5 bridge;
+      2p33's non-positivity claim runs on `formaFalsitatis`.
+      **Vocabulary, no constraint** (a world may make it empty or total;
+      the CloseWitness world reads `Falsa` and `Vera` independently, and
+      discloses that the register has no complementarity between them).
+      **Reconciled (L4)**: distinct from `Vera` (2p32, no tie),
+      `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), and
+      `formaFalsitatis` (2p33's constituting predicate of a mode of
+      thinking). Registry row ont2-Falsa. Consumed by 2p35's bridge
+      hypothesis (`prop_235_falsitasInPrivatione`). -/
+  Falsa : Thing → Prop
+
+  /-- `formaFalsitatis e` : "`e` constitutes the form of error or falsity"
+      — 2p33's demonstratio verbatim: *"concipe si fieri potest, modum
+      positivum cogitandi qui formam erroris sive falsitatis constituat"*
+      (and 2p35's *"quod falsitatis formam constituat"*). Held as a
+      primitive: 2p33's reductio SUPPOSES such a positive mode of thinking
+      and refutes its existence, and the register had no predicate for
+      "being the form of falsity". **Vocabulary, no constraint.**
+      **Reconciled (L4)**: distinct from `Falsa` (the predicate of an
+      idea that is false — 2p35's term, a truth-value-side property) and
+      from `ModusCogitandi` (A3''s genus): `formaFalsitatis` is a
+      *constituting* predicate of a mode of thinking (2p33's *modum
+      positivum cogitandi*), not the truth-valued `Falsa`; no register
+      statement relates them. Registry row ont2-formaFalsitatis. Used in
+      `prop_233_nihilPositivumFalsitatis`'s conclusion; inhabited in
+      `CloseWitness.lean` OUTSIDE the idea-sort (`formaFalsitatis` at
+      `body`, which is not an `Idea` there) — the non-vacuity disclosure
+      of that file. -/
+  formaFalsitatis : Thing → Prop
+
+  /-- `cognitioDurationis i x` : "`i` is a cognition of the duration of
+      `x`" — 2p30's *"Nos de duratione nostri corporis … cognitionem
+      habere possumus"* and 2p31's *"de duratione rerum singularium quæ
+      extra nos sunt"* (Pars II anchors). First argument the cognition
+      (an idea), second the thing whose duration is cognised. Held as a
+      primitive: `duratioIndefinita x` says only that `x` HAS duration
+      (D5), never that anything cognises that duration, and the
+      register's other cognition predicates are unary (`cognitioEssentiaeDei`,
+      2p46) or kind-classifications (2p40s2). **Vocabulary, no
+      constraint**: nothing forces a cognition of any duration to exist,
+      and nothing ties `cognitioDurationis` to `IdeaAdequata` (the
+      inadequacy claim is 2p30/2p31's priced bridges). **Reconciled
+      (L4)**: distinct from `duratioIndefinita` (D5, a property of the
+      thing), `cognitioEssentiaeDei` (2p46), `cognitioPrimiGeneris` /
+      `Secundi` / `Tertii` (2p40s2), and `distinguitVerumAFalso` (2p42).
+      Registry row ont2-cognitioDurationis. Used in
+      `prop_230_durationisCorporisInadaequata` and
+      `prop_231_durationisRerumSingulariumInadaequata`; inhabited in
+      `CloseWitness.lean`. -/
+  cognitioDurationis : Thing → Thing → Prop
+
+  /-- `distinguitVerumAFalso x` : "`x` (a cognition) teaches us to
+      distinguish the true from the false" — 2p42's *"docet nos verum a
+      falso distinguere"* and its demonstratio's *"inter verum et falsum
+      scit distinguere"* (Pars II anchor). Held as a primitive: the verb
+      *distinguere* had no field, and the register's truth-side
+      predicates (`Vera`, `Falsa`, `intrinsecasVeraeIdeae`) are of ideas,
+      not of the act of distinguishing; 2p42's *docet nos* is folded into
+      the predicate's reading (the "us" is the human mind, the reading's
+      implicit subject). **Vocabulary, no constraint. Reconciled (L4)**:
+      distinct from `Vera` / `Falsa` (2p32/2p35), from the three
+      `cognitio…Generis` kind predicates (2p40s2 — 2p42's priced bridges
+      connect the kinds to this predicate, no register statement does),
+      and from Pars IV/V's `intelligit` (4p26's understanding predicate,
+      distinct). Registry row ont2-distinguitVerumAFalso. Consumed by
+      `prop_242_kindsVerumAFalso`; inhabited in `CloseWitness.lean`. -/
+  distinguitVerumAFalso : Thing → Prop
 
 open Pars2World
 

@@ -97,6 +97,13 @@ instance ethicaWorldA : EthicaWorld Aw where
     signature needs is non-empty (`Mens`, `Corpus`); everything else is
     `False`. -/
 instance pars2WorldA : Pars2World Aw where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toEthicaWorld            := ethicaWorldA
   Cogitatio _              := True
   Extensio _               := True

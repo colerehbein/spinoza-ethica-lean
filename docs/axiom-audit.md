@@ -125,6 +125,54 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.adequata_iBody` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.cognitioDurationisInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.confusaInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.distinguitInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.falsaInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.formaFalsitatisInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.formaFalsitatis_nonIdea` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hD2C` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hadaequatIdeaC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hadeqReferturC` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.hbridgeC` | Classical.choice |
+| `Ethica.Pars2.Models.CloseWitness.hcommunisC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hconfusaC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hconstC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hcontraC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hdocentC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hduratioC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hexistsC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hideaformC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hinadequata227C` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hinadequate225C` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hinvolvitIdeaC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hinvolvitModusC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hkindsPrimiC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hkindsSecTertC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hprimiC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hprivatioC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.hreferturC` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.hveritasC` | Classical.choice |
+| `Ethica.Pars2.Models.CloseWitness.idea_iAff1` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.idea_iBody` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.idea_idOfC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.idea_idOfC_neq` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.isGodC` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.not_adequata_iAff1` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.referturInhabited` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.resSingularis_ext` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.witness_228` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_229` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_230` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_231` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_233` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_234` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_235` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.witness_236` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_237` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.CloseWitness.witness_242` | (none) |
+| `Ethica.Pars2.Models.CloseWitness.witness_fullStackC` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.Models.GapFillWitness.aptaInhabited` | (none) |
 | `Ethica.Pars2.Models.GapFillWitness.compositaInhabited` | (none) |
 | `Ethica.Pars2.Models.GapFillWitness.haptaHolds` | (none) |
@@ -206,13 +254,23 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_225_ideaNonInvolvitAdequatamExterni` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_226_nullumCorpusNisiPerAffectiones` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_227_ideaNonInvolvitAdequatamCorporis` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_228_ideaeConfusae` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_229_ideaIdeaeNonInvolvitMentem` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
+| `Ethica.Pars2.prop_230_durationisCorporisInadaequata` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_231_durationisRerumSingulariumInadaequata` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_232_omnesIdeaeVerae` | Classical.choice |
+| `Ethica.Pars2.prop_233_nihilPositivumFalsitatis` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_234_omnisIdeaAdequataVera` | Classical.choice |
+| `Ethica.Pars2.prop_235_falsitasInPrivatione` | (none) |
+| `Ethica.Pars2.prop_236_ideaeInadaequataeEademNecessitate` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.prop_237_communeNonConstituitEssentiam` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_238_commonNotionsAdequate` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_239_commonHumanBodyAdequate` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_240_adequateFollowers` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_241_kindsFalsityVerity` | (none) |
+| `Ethica.Pars2.prop_242_kindsVerumAFalso` | (none) |
 | `Ethica.Pars2.prop_243_trueIdeaKnowsItself` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_244_reasonNecessity` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_244c1_imaginationContingency` | (none) |

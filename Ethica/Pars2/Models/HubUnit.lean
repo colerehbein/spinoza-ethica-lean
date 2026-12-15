@@ -44,6 +44,13 @@ open Pars2World Ethica.Pars1.CausalWorld
     `EthicaWorld` is that model's `ethicaWorld`, referenced not
     copied), and the `Pars2World` fields are trivial constants. -/
 instance pars2HubUnit : Pars2CausalWorld Unit where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toCausalWorld := causalWorld
   Cogitatio _ := False
   Extensio _ := False

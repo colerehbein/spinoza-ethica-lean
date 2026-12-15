@@ -3902,7 +3902,7 @@
       "gaps": [
         "GAP-18"
       ],
-      "notes": "`Vera x` — 'x is true' (of an idea): 2p32's predicate ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') and 2p41's 'secundi autem et tertii est necessario vera'. **New `Pars2World` field** (`Ethica/Pars2/Ontology.lean`), vocabulary, no constraint — a world may make it empty or total. Held as a primitive because the register had NO truth predicate at all: GAP-34 and GAP-43 disclose the absence ('no truth predicate at this layer'); A45's agreement biconditional `objContinetur i x ↔ ideaOf i x` says nothing about truth, and D4's `intrinsecasVeraeIdeae` is 'has the intrinsic denominations of a true idea' — an adequacy-side primitive whose EXPLICATIO *excludes* the idea–ideatum agreement ('Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'). `Vera` is therefore kept APART from `intrinsecasVeraeIdeae` and from `IdeaAdequata`: no axiom ties them; identifying truth with adequacy here would assert 2p34 ('Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est'), and 2p34/2p35 are not mechanised. The one leap into `Vera` is the §5 hypothesis `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/Propositions.lean`; GAP-18's M3 note), scoped to `InGod` so that the bridge does not say every idea is true (which would conflict with 2p35's falsity, because A45 makes the agreement hold of every idea). INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `Vera x := x = god ∨ x = idea`, row cm2p32_veraInhabited), where both `Vera` and `Idea` hold of exactly `{god, idea}`. Disclosed: every other `Pars2World` instance reads it `False`."
+      "notes": "`Vera x` — 'x is true' (of an idea): 2p32's predicate ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') and 2p41's 'secundi autem et tertii est necessario vera'. **New `Pars2World` field** (`Ethica/Pars2/Ontology.lean`), vocabulary, no constraint — a world may make it empty or total. Held as a primitive because the register had NO truth predicate at all: GAP-34 and GAP-43 disclose the absence ('no truth predicate at this layer'); A45's agreement biconditional `objContinetur i x ↔ ideaOf i x` says nothing about truth, and D4's `intrinsecasVeraeIdeae` is 'has the intrinsic denominations of a true idea' — an adequacy-side primitive whose EXPLICATIO *excludes* the idea–ideatum agreement ('Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'). `Vera` is therefore kept APART from `intrinsecasVeraeIdeae` and from `IdeaAdequata`: no axiom ties them; identifying truth with adequacy here would assert 2p34 ('Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est'), and 2p34/2p35 were not mechanised at this row's writing (**now mechanised — GAP-67**, as priced bridges; still no register tie, and none added). The one leap into `Vera` is the §5 hypothesis `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/Propositions.lean`; GAP-18's M3 note), scoped to `InGod` so that the bridge does not say every idea is true (which would conflict with 2p35's falsity, because A45 makes the agreement hold of every idea). INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `Vera x := x = god ∨ x = idea`, row cm2p32_veraInhabited), where both `Vera` and `Idea` hold of exactly `{god, idea}`. Disclosed: every other `Pars2World` instance reads it `False` except `Ethica/Pars2/Models/CloseWitness.lean` (GAP-67), where `Vera x := x ≠ body` so the `hveritas` bridge can be discharged for every idea."
     },
     {
       "id": "ont2-Mens",
@@ -4547,6 +4547,91 @@
       "pars": 2
     },
     {
+      "id": "ont2-confusa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.confusa",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "non sunt claræ et distinctæ sed confusæ"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "are not clear and distinct, but confused"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`confusa x` — 'x is a confused idea' (2p28's *non sunt claræ et distinctæ sed confusæ*, 2p35's *ideæ inadæquatæ sive mutilatæ et confusæ*, 2p36's *Ideæ inadæquatæ et confusæ*). **New `Pars2World` field**, vocabulary, no constraint — nothing ties `confusa` to `¬ IdeaAdequata` (the *claræ et distinctæ* equivalence is 2p36's own *sive*, read as a disclosed reading at 2p28/2p36, NOT a definitional tie) nor to `cognitioPrimiGeneris` (2p41's priced classification). *Mutilatæ* is folded into this predicate (no third status field). **Reconciled (L4)**: distinct from `IdeaAdequata` (D4, a def over `Idea` + `intrinsecasVeraeIdeae`), `Vera` / `Falsa` (truth-side predicates), and the three `cognitio…Generis` kind predicates (2p40s2's items). Consumed by `prop_228_ideaeConfusae`; inhabited in `Ethica/Pars2/Models/CloseWitness.lean` (`confusaInhabited`, `hconfusaC`).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-Falsa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Falsa",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Nihil in ideis positivum est propter quod falsæ dicuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "There is nothing positive in ideas, which causes them to be called false"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`Falsa x` — 'x (an idea) is false' (2p33's *falsæ dicuntur*, 2p35's *Falsitas consistit in cognitionis privatione quam ideæ inadæquatæ … involvunt*). **New `Pars2World` field**, vocabulary, no constraint — kept apart from `Vera` (2p32): no axiom ties them, and identifying `Falsa` with `¬ Vera` or with `¬ IdeaAdequata` would assert 2p35 by abbreviation. 2p35's equivalence is its own priced §5 bridge (`hprivatio`); 2p33's non-positivity runs on `formaFalsitatis`. **Reconciled (L4)**: distinct from `Vera` (no tie), `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), `formaFalsitatis` (the constituting predicate of 2p33). Consumed by `prop_235_falsitasInPrivatione`'s bridge; inhabited in `CloseWitness.lean` (`falsaInhabited`, `hprivatioC`); the witness discloses that its `Vera` and `Falsa` are independent.",
+      "pars": 2
+    },
+    {
+      "id": "ont2-formaFalsitatis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.formaFalsitatis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "modum positivum cogitandi qui formam erroris sive falsitatis constituat"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "a positive mode of thinking, which should constitute the distinctive quality of falsehood"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`formaFalsitatis e` — 'e constitutes the form of error or falsity' (2p33's demonstratio verbatim: *concipe si fieri potest, modum positivum cogitandi qui formam erroris sive falsitatis constituat*; 2p35's *quod falsitatis formam constituat*). **New `Pars2World` field**, vocabulary, no constraint: 2p33's reductio SUPPOSES such a positive mode of thinking and refutes its existence, and the register had no predicate for 'being the form of falsity'. **Reconciled (L4)**: distinct from `Falsa` (the truth-value-side predicate of an idea, 2p35) and `ModusCogitandi` (A3''s genus); no register statement relates them. Used in `prop_233_nihilPositivumFalsitatis`'s conclusion; in `CloseWitness.lean` it is inhabited ONLY at `body`, which is NOT an `Idea` there — the L2 non-vacuity-outside-the-premise's-sort disclosure (`formaFalsitatis_nonIdea`).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-cognitioDurationis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.cognitioDurationis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Nos de duratione nostri corporis nullam nisi admodum inadæquatam cognitionem habere possumus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "We can only have a very inadequate knowledge of the duration of our body"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`cognitioDurationis i x` — 'i is a cognition of the duration of x' (2p30's *de duratione nostri corporis … cognitionem habere possumus*, 2p31's *de duratione rerum singularium quæ extra nos sunt*). First argument the cognition (an idea), second the thing whose duration is cognised. **New `Pars2World` field**, vocabulary, no constraint — `duratioIndefinita` (D5) says only that a thing HAS duration, never that anything cognises it; nothing forces a cognition of a duration to exist, and nothing ties the field to `IdeaAdequata` (the inadequacy claim is 2p30/2p31's priced bridges `hduratio`/`hcommunis`). **Reconciled (L4)**: distinct from `duratioIndefinita` (D5), `cognitioEssentiaeDei` (2p46), the three `cognitio…Generis` kinds, `distinguitVerumAFalso` (2p42). Used by `prop_230_durationisCorporisInadaequata` and `prop_231_durationisRerumSingulariumInadaequata`; inhabited in `CloseWitness.lean` (`cognitioDurationisInhabited`, at `(iAff1, body)` and `(iAff1, ext)`).",
+      "pars": 2
+    },
+    {
+      "id": "ont2-distinguitVerumAFalso",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.distinguitVerumAFalso",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Secundi et tertii et non primi generis cognitio docet nos verum a falso distinguere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Knowledge of the second and third kinds, not knowledge of the first kind, teaches us to distinguish the true from the false"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`distinguitVerumAFalso x` — 'x (a cognition) teaches us to distinguish the true from the false' (2p42's *docet nos verum a falso distinguere* and the demonstratio's *inter verum et falsum scit distinguere*). **New `Pars2World` field**, vocabulary, no constraint: the verb *distinguere* had no field, and `Vera`/`Falsa` are predicates of ideas, not of the act of distinguishing; 2p42's *docet nos* is folded into the reading (the 'us' is the human mind). **Reconciled (L4)**: distinct from `Vera` / `Falsa` (2p32/2p35), from the three `cognitio…Generis` kind predicates (2p40s2 — 2p42's priced bridges connect them, no register statement does), and from Pars IV/V's `intelligit`. Consumed by `prop_242_kindsVerumAFalso`'s bridges (`hdocent`, `hprimi`); inhabited in `CloseWitness.lean` at `iBody` (`distinguitInhabited`, `hdocentC`, `hprimiC`).",
+      "pars": 2
+    },
+    {
       "id": "model-pars2HubUnit",
       "kind": "model",
       "latin": null,
@@ -4694,6 +4779,82 @@
       "pars": 2
     },
     {
+      "id": "2p28",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_228_ideaeConfusae",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Ideæ affectionum corporis humani quatenus ad humanam mentem tantum referuntur, non sunt claræ et distinctæ sed confusæ"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The ideas of the modifications of the human body, in so far as they have reference only to the human mind, are not clear and distinct, but confused."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_228_ideaeConfusae` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_225_ideaNonInvolvitAdequatamExterni` (real call, the demonstratio's *per propositiones 24 et 25 hujus*), giving `¬ involvitCognitionemAdequatam i y` for the idea `i` of an affection `f` of the body `c` with an external body `y`; PRICED §5 bridge `hconfusa`: the non-involvement of adequate cognition of the external body yields `¬ IdeaAdequata i ∧ confusa i` for the idea referred to the mind (`refertur i m`), the demonstratio's *veluti consequentiae absque præmissis* step (GAP-67). CROSS-REFERENCE (L5): 2p24 is cited too but `prop_224_…`'s conclusion has the MIND as subject (`¬ involvitCognitionemAdequatam m p`), not the idea `i`, so it is NOT called; 2p16 is inside `prop_225`'s call. **The `quatenus ad humanam mentem tantum referuntur` clause**: `refertur i m` — the MIND target slot GAP-18's M3 note recorded as the reason `refertur` is not defined from `InGod`; the *tantum* (ONLY the mind) is an exclusivity condition with no slot in a binary relation, disclosed as NOT carried (GAP-18(b)). NOT carried (disclosed): the *quatenus* respect (GAP-18(b)); *claræ et distinctæ* is read as the negation of `IdeaAdequata` — 2p36's own *adæquatæ sive claræ ac distinctæ ideæ* and D4's EXPLICATIO, a disclosed reading, not a definitional tie (L8). VOCABULARY (L4): new field `confusa` (row ont2-confusa), reconciled with `IdeaAdequata` (distinct, no tie), `intrinsecasVeraeIdeae`, the `cognitio…Generis` kinds. NAME VS CONCLUSION (L11): the name states the confusion; the conclusion is the negated adequacy conjoined with the confusion. Scholium row 2p28n deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p29",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_229_ideaIdeaeNonInvolvitMentem",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Idea ideæ cujuscunque affectionis corporis humani adæquatam humanæ mentis cognitionem non involvit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The idea of the idea of each modification of the human body does not involve an adequate knowledge of the human mind."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_229_ideaIdeaeNonInvolvitMentem` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_227_ideaNonInvolvitAdequatamCorporis` (real call, *per propositionem 27 hujus*), giving `¬ involvitCognitionemAdequatam i c` for the idea `i` of the affection `f`; PRICED §5 bridge `hadaequatIdea`: the idea of the idea `j` of `i` does not involve adequate cognition of the mind `m` (the 2p13 + 2p27 → A6 step of the demonstratio, GAP-67). The 2p27 call carries 2p27's own premises (`afficitur c f`, `ExternumAd y c`), disclosed (L5). NOT called: `prop_213_mindObjectIsBody` (*per propositionem 13* — its conclusion is the existential over the object body, not the cognition claim), 2p16's route (inside `prop_225`/`prop_227`'s bridge). NOT carried (disclosed): the *naturam adæquate exprimit* wording (no `exprimit`-on-ideas field; carried by `involvitCognitionemAdequatam`'s reading); A6's agreement is A45's biconditional, whose adequacy-side is not encodable (D4's EXPLICATIO, the 2p38 precedent). VOCABULARY: no new field (reuses `involvitCognitionemAdequatam`). NAME VS CONCLUSION (L11): the name states the non-involvement of adequate cognition of the mind; the conclusion is that negated relation at `(j, m)`. Corollary 2p29c and Scholium 2p29n deferred.",
+      "pars": 2
+    },
+    {
+      "id": "2p30",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_230_durationisCorporisInadaequata",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Nos de duratione nostri corporis nullam nisi admodum inadæquatam cognitionem habere possumus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "We can only have a very inadequate knowledge of the duration of our body."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_230_durationisCorporisInadaequata` (Propositions.lean, on the D10 hub): **PACKAGING (near-trivial, TRANSPARENCY rule 8)** — PRICED §5 bridge `hduratio`: every cognition of the duration of the human body is inadequate; the conclusion is the universal claim `(∀ i, Idea i → cognitioDurationis i c → ¬ IdeaAdequata i)` conjoined with `InGod hexists c` DERIVED (P15). The demonstratio's route — A1' (essence does not involve necessary existence), 1p21, 1p28's regress, 2p9c, 2p11c — is inside the bridge: the Pars I machinery gives the *communi naturæ ordine*, the *quatenus* clauses are GAP-18(b)'s. `prop_211c_mindWithinInfiniteIntellect` is mechanised but NOT called (its conclusion is mind-within-intellect, not the inadequacy claim; L5). NOT carried (disclosed): *admodum* (no degree measure); the quatenus respects (GAP-18(b)); the causal chain of 1p28. VOCABULARY (L4): new binary field `cognitioDurationis` (row ont2-cognitioDurationis) — distinct from `duratioIndefinita` (D5) and the unary `cognitioEssentiaeDei`/`cognitio…Generis` predicates. NAME VS CONCLUSION (L11): the name states the inadequacy of the duration cognition; the conclusion is the universal inadequacy claim plus derived `InGod`. No scholium or corollary at 2p30 (verified).",
+      "pars": 2
+    },
+    {
+      "id": "2p31",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_231_durationisRerumSingulariumInadaequata",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Nos de duratione rerum singularium quæ extra nos sunt, nullam nisi admodum inadæquatam cognitionem habere possumus"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "We can only have a very inadequate knowledge of the duration of particular things external to ourselves."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_231_durationisRerumSingulariumInadaequata` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_230_durationisCorporisInadaequata` (real call, *in præcedenti propositione demonstravimus*), whose universal conclusion is the premise of the priced bridge; PRICED §5 bridge `hcommunis`: the *communi rerum singularium proprietate* transfer — 1p28's determination-regress carries 2p30's result from the body to any singular thing `x` outside us (`ResSingularis x`, `ExternumAd x c`) (GAP-67); DERIVED `InGod hexists x` (P15). `prop_28_regress` (1p28's regress) is NOT called (its conclusion is the regress, not the duration claim; L5). NOT carried (disclosed): *admodum* (degree); the regress as a chain (inside the bridge); the quatenus clauses (GAP-18(b)). VOCABULARY: no new field (reuses `cognitioDurationis`, `ResSingularis`, `ExternumAd`). NAME VS CONCLUSION (L11): the name states the inadequacy for singular things outside us; the conclusion is the universal inadequacy claim at `x` conjoined with derived `InGod hexists x`. Corollary 2p31c deferred; no scholium at 2p31 (verified).",
+      "pars": 2
+    },
+    {
       "id": "2p32",
       "kind": "proposition",
       "lean": "Ethica.Pars2.prop_232_omnesIdeaeVerae",
@@ -4710,6 +4871,101 @@
         "GAP-18"
       ],
       "notes": "`prop_232_omnesIdeaeVerae` (Propositions.lean, stated at `[Pars2World Thing] [Pars2Comprehension Thing]` — no causal layer needed, so it applies under the D10 hub): **the paradigm case of the quatenus relation `refertur` (row ont-refertur, D24)**. Statement: `Idea i → IsGod g → refertur i g → Vera i ∧ InGod hexists i ∧ (∀ x, objContinetur i x ↔ ideaOf i x)`. Demonstratio (quoted): 'Omnes enim ideæ quæ in Deo sunt, cum suis ideatis omnino conveniunt (per corollarium propositionis 7 hujus) adeoque (per axioma 6 partis I) omnes veræ sunt.' — the proof REPLACES 'omnes ideæ quatenus ad Deum referuntur' with 'omnes ideæ quæ in Deo sunt'; that substitution is the reading (A) the encoding takes (referred-to-God as in-God); the respect reading (reading (B), 2p11c / 2p43's 'quatenus per naturam … explicatur') is disclosed as unstatable. §5 hypotheses, both load-bearing and independent: `hrefertur : ∀ i g, IsGod g → refertur i g → InGod hexists i` (the interpretive bridge from the relation to in-God — NOT a field, so 2p32's antecedent is not analytic), and `hveritas : ∀ i, Idea i → InGod hexists i → (∀ x, objContinetur i x ↔ ideaOf i x) → Vera i` (the 'adeoque (per axioma 6) … veræ sunt' step, into the new truth predicate `Vera`, row ont2-Vera). PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8): every conjunct is an instance — `InGod hexists i` is obtained by instantiating the priced bridge `hrefertur`, the agreement is an A45 instance, and `Vera i` is the `hveritas` consequent. Nothing new is established beyond those instantiations; the row exists so 2p32's sentence has a formal home and so the dependence on reading (A) is visible at the signature. Sources: `InGod hexists i` (from `href` via `hrefertur`), the agreement `∀ x, objContinetur i x ↔ ideaOf i x` (an immediate instance of A45 — its biconditional is stated over EVERY idea, so 2p7c's own machinery is not consumed here; disclosed, not dressed up as a 2p7c derivation: the agreement is free for every idea, which is exactly why the `hveritas` bridge must carry the `InGod` scope). No conjunct is assumed as a package: `hveritas` alone cannot give `Vera i` (it needs `InGod`, which is `hrefertur`'s consequent) — a composition, not a restatement. NOT carried (disclosed): the quatenus RESPECT (GAP-18(b) stays open — a third parameter the binary relation lacks), 'eodem modo refertur' (2p20/2p22/2p43), the scholium's 'veritas norma sui et falsi est' (row 2p43n). Witness: `Ethica/Pars2/Models/ReferturWitness.lean` — `refertur` inhabited, both hypotheses discharged, conclusion inhabited (rows cm2p32_witness232 / cm2p32_referturInhabited / cm2p32_hreferturHolds / cm2p32_hveritasHolds). GAP-46's second process rule (every new relation ships with an inhabited witness) is discharged there. NOTE: 2p24–2p37 were otherwise not mechanised — this row adds 2p32 only; 2p33–2p37 stay absent (no rows), disclosed at GAP-18's M3 note.",
+      "pars": 2
+    },
+    {
+      "id": "2p33",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_233_nihilPositivumFalsitatis",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Nihil in ideis positivum est propter quod falsæ dicuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "There is nothing positive in ideas, which causes them to be called false."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_233_nihilPositivumFalsitatis` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — the demonstratio is a reductio: suppose `e` is a positive mode of thinking constituting the form of error (new field `formaFalsitatis e`, row ont2-formaFalsitatis), an idea (the proposition's own sort, *nihil … in ideis*), hence in God by 1p15 — CONSUMES `prop_15_omneInDeo` (real call, *per propositionem 15 partis I*) — hence true by `hveritas` (the same bridge shape `prop_232_omnesIdeaeVerae` prices; the agreement premise is DERIVED from A45), contradicting the priced bridge `hcontra` (what constitutes the form of falsity is not true). CROSS-REFERENCE (L5): 2p32 is cited (*per propositionem præcedentem*); `prop_232` is NOT called (its conclusion needs `refertur i g`, which 2p33 does not supply for an arbitrary mode of thinking); the same `hveritas` bridge is re-priced at prop_232's own shape and `InGod` scope. Conclusion: `¬ ∃ e, Idea e ∧ ModusCogitandi e ∧ formaFalsitatis e`. NOT carried (disclosed): 1p15's *extra Deum nec esse nec concipi* clause (the reductio runs on the in-God limb); the *positivum* predicate (carried by `formaFalsitatis`'s reading); *form of error* vs *form of falsity* folded to one predicate (*sive*). VOCABULARY (L4): `formaFalsitatis`, reconciled with `Falsa`, `Vera`, `ModusCogitandi` (distinct, no tie). NAME VS CONCLUSION (L11): the name states the non-positivity; the conclusion is the refuted existential over the proposition's own sort. No scholium or corollary at 2p33 (verified).",
+      "pars": 2
+    },
+    {
+      "id": "2p34",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_234_omnisIdeaAdequataVera",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Every idea, which in us is absolute or adequate and perfect, is true."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_234_omnisIdeaAdequataVera` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_232_omnesIdeaeVerae` (real call, *per propositionem 32 hujus*): the adequate idea `i` is referred to God — the 2p11c step priced as `hadeqRefertur : Idea i → IdeaAdequata i → refertur i (god hexists)`, the demonstratio's *in Deo quatenus nostræ mentis essentiam constituit* — and prop_232 then supplies `Vera i`, the theorem's whole conclusion. This is the step the `Vera` field doc and GAP-34 recorded as *unmechanised* (now mechanised as the priced reference + the A45-derived agreement inside `prop_232`, NOT as a register tie between `Vera` and `IdeaAdequata`). NOT carried (disclosed): *absoluta sive adæquata et perfecta* is ONE apposition — the *absoluta* is D4's *in se sine relatione ad objectum* and the *perfecta* is D6's perfection = reality, both carried by `IdeaAdequata`'s reading; `Perfectio` is NOT conjoined (would be an inert premise, L3). `prop_211c_mindWithinInfiniteIntellect` NOT called (its conclusion is mind-within-intellect, not the reference to God; L5). NAME VS CONCLUSION (L11): the name states that every adequate idea is true; the conclusion is `Vera i`. STRENGTH: at `[Pars2World Thing] [Pars2Comprehension Thing]` (as 2p32 — no causal layer). No scholium or corollary at 2p34 (verified).",
+      "pars": 2
+    },
+    {
+      "id": "2p35",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_235_falsitasInPrivatione",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Falsitas consistit in cognitionis privatione quam ideæ inadæquatæ sive mutilatæ et confusæ involvunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Falsity consists in the privation of knowledge, which inadequate, fragmentary, or confused ideas involve."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_235_falsitasInPrivatione` (Propositions.lean, on the D10 hub): **PACKAGING (near-trivial, TRANSPARENCY rule 8)** — PRICED §5 bridge `hprivatio`: for an idea, being false IS being inadequate (the privation of cognition inadequate ideas involve); conclusion `Falsa i ↔ ¬ IdeaAdequata i`. CROSS-REFERENCE (L5): 2p33 is cited (*per propositionem 33 hujus*) as the negative limb; `prop_233` is NOT called — its conclusion refutes a positive form of falsity and does not entail the equivalence (no register statement relates `formaFalsitatis` to `Falsa`). NOT carried (disclosed): *mentes enim, non corpora errare nec falli dicuntur* and the *ignorare ≠ errare* distinction (no mind/body or ignorance vocabulary); *mutilatæ* folded into the inadequate-and-confused description (`confusa` is 2p28/2p36's field, no tie). VOCABULARY (L4): new field `Falsa` (row ont2-Falsa), reconciled with `Vera` (distinct, no tie), `intrinsecasVeraeIdeae`, `IdeaAdequata`, `formaFalsitatis`. NAME VS CONCLUSION (L11): the name states that falsity consists in privation; the conclusion is the priced equivalence. STRENGTH: at `[Pars2World Thing]` only. Scholium 2p35n deferred; no corollary at 2p35 (verified).",
+      "pars": 2
+    },
+    {
+      "id": "2p36",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_236_ideaeInadaequataeEademNecessitate",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Ideæ inadæquatæ et confusæ eadem necessitate consequuntur ac adæquatæ sive claræ ac distinctæ ideæ"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Inadequate and confused ideas follow by the same necessity, as adequate or clear and distinct ideas."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_236_ideaeInadaequataeEademNecessitate` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_15_omneInDeo` (real call, *per propositionem 15 partis I*) for `InGod` and `prop_29_allDeterminedByDivineNature` (real call, the P29 route: everything fathomable follows from the absolute divine nature, A27), giving `sequiturAbsolutaNatura i` and `Cause (god hexists) i`; PRICED `hveritas` (the same bridge shape `prop_232_omnesIdeaeVerae` prices, agreement DERIVED from A45) for the demonstratio's *quatenus ad Deum referuntur, sunt veræ*, plus prop_29's bridge `hbridge`. CROSS-REFERENCE (L5): 2p32 is cited; `prop_232` is NOT called (its conclusion needs `refertur i g`, and *quatenus ad Deum referuntur* is GAP-18(b)'s respect); 2p7c and 2p6c are cited and are deferred rows; 2p24/2p28 are cited to locate inadequacy in the mind-reference — `prop_228` is NOT called (its premise `refertur i m` is not supplied here). **The *eadem necessitate … ac* comparison** is read as the uniform universal (the conclusion holds of an arbitrary idea, adequate or inadequate alike: no adequacy condition sits in any premise) — a two-place comparator or an adequacy-disjunction is not encoded (no comparator vocabulary; adequacy-branch premises would be inert, L3), and the register's necessity is uniform for everything anyway (A27 via `prop_29`); the *inadæquatæ et confusæ* qualifier survives in `confusa` but is not conjoined to the conclusion (L7, disclosed). NOT carried: the *ac*-comparison; the *singularem alicujus mentis* location (GAP-18(b)). VOCABULARY: no new field. NAME VS CONCLUSION (L11): the name states the same-necessity claim; the conclusion is `Cause (god hexists) i ∧ sequiturAbsolutaNatura i ∧ Vera i ∧ InGod hexists i`. No scholium or corollary at 2p36 (verified).",
+      "pars": 2
+    },
+    {
+      "id": "2p37",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_237_communeNonConstituitEssentiam",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Id quod omnibus commune (de his vide supra lemma 2) quodque æque in parte ac in toto est, nullius rei singularis essentiam constituit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "That which is common to all (cf. Lemma II., above), and which is equally in a part and in the whole, does not constitute the essence of any particular thing."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_237_communeNonConstituitEssentiam` (Propositions.lean, on the D10 hub): **PACKAGING (near-trivial, TRANSPARENCY rule 8)** — PRICED §5 bridge `hD2`: the D2 step turned to the conflict with the hypothesis (if `A` belongs to the essence of the singular `B`, then by D2 *quo dato res necessario ponitur et quo sublato res necessario tollitur* `A` cannot be common to all — *atqui hoc est contra hypothesin*), so `¬ pertinetEssentiae A B` for arbitrary singular `B`; DERIVED `InGod hexists A` (P15). CROSS-REFERENCE (L5): D2 is cited (*per definitionem 2 hujus*); the register's `pertinetEssentiae` is the D2 primitive but carries no dependency content (no *sine B esse* relation), so the citation is priced in `hD2`. Lemma 2 is the source of the subject term — mechanised as `communeOmnibusPartiToti` (ont2-communeOmnibusPartiToti); the lemma's own derivation (physical interlude) is GAP-41's family, not called. NOT carried (disclosed): *essentiam constituit* vs *ad essentiam pertinet* (the text uses both for `pertinetEssentiae`); D2's inconceivability clause. VOCABULARY: no new field (reuses `communeOmnibusPartiToti`, `pertinetEssentiae`, `ResSingularis`). NAME VS CONCLUSION (L11): the name states that the common property constitutes no singular essence; the conclusion conjoins derived `InGod hexists A` with the universal `∀ B, ResSingularis B → ¬ pertinetEssentiae A B`. No scholium or corollary at 2p37 (verified).",
       "pars": 2
     },
     {
@@ -4793,6 +5049,25 @@
         "GAP-43"
       ],
       "notes": "`prop_241_kindsFalsityVerity` (Propositions.lean, on the D10 hub): the kinds-classification packaging — first-kind knowledge is an idea that is NOT adequate; knowledge of the second and third kinds is an adequate idea. NEAR-TRIVIAL PACKAGING (labelled as such, rule 8): the two classification bridges travel as §5 hypotheses hkindsPrimi / hkindsSecTert (GAP-43, pricing GAP-34; kept separate per the hpersist precedent) — the demonstratio's own definitional move from the 2p40-scholium-II source-definitions to adequacy statuses needs the idea/ideatum machinery (2p35's falsity = the inadequate idea; 2p34's truth = agreement, A6's territory). NOT faked (disclosed): 'unica falsitatis causa' and 'necessario vera' are NOT encoded — no falsity predicate and no verity predicate at THIS layer (the Pars II `Vera`, D24, exists but is not used here and is not adequacy); the classification is what the demonstratio's own move licenses.",
+      "pars": 2
+    },
+    {
+      "id": "2p42",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_242_kindsVerumAFalso",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Secundi et tertii et non primi generis cognitio docet nos verum a falso distinguere"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Knowledge of the second and third kinds, not knowledge of the first kind, teaches us to distinguish the true from the false."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-67"
+      ],
+      "notes": "`prop_242_kindsVerumAFalso` (Propositions.lean, on the D10 hub): **PACKAGING+CONSUMES (dual label)** — CONSUMES `prop_241_kindsFalsityVerity` (real call, the *per II scholium propositionis 40 hujus* classification, relaying 2p41's bridges `hkindsPrimi`/`hkindsSecTert`); PRICED §5 bridges `hdocent` (adequate idea ⇒ distinguishes true from false; the demonstratio's *debet adæquatam veri et falsi habere ideam*) and `hprimi` (inadequate idea ⇒ does not); the *et non primi* limb is DERIVED: second/third-kind items are adequate by 2p41, and if first-kind they would be inadequate — contradicting `hdocent`/`hprimi` — so `¬ cognitioPrimiGeneris x`. CROSS-REFERENCE (L5): 2p40s2 (*per II scholium propositionis 40 hujus*) is the definitional source of the three kinds — quoted, row 2p40n2, not a proposition to call. NOT carried (disclosed): *docet nos* (the \"us\" folded into `distinguitVerumAFalso`'s reading; no mind slot); *per se patet* (the pricing); the adequate idea OF true and OF false (one predicate); the exclusivity of the kinds (not a register axiom — the derivation uses 2p41's classification bridges as hypotheses plus `hprimi`'s asymmetry). NOTE (L7, Latin): the brief for this batch quoted 2p42 as *\"Secundum et tertium cognitionis genus non ex eo oriri potest quod primum\"* — that is not the text; `texts/ethica2_la.txt` reads *Secundi et tertii et non primi generis cognitio docet nos verum a falso distinguere*, the incipit carried here verbatim, and the theorem encodes THAT sentence. VOCABULARY (L4): new field `distinguitVerumAFalso` (row ont2-distinguitVerumAFalso), reconciled with `Vera`/`Falsa`, the kind predicates, and Pars IV/V's `intelligit`. NAME VS CONCLUSION (L11): the name states the kind-to-distinguishing claim; the conclusion is `distinguitVerumAFalso x ∧ ¬ cognitioPrimiGeneris x`. No scholium or corollary at 2p42 (verified).",
       "pars": 2
     },
     {
@@ -5100,6 +5375,91 @@
       "status": "deferred",
       "gaps": [],
       "notes": "Corollary of Prop. II.26 — deferred, quoted. The *quatenus … eatenus* form is GAP-18(b)'s respect, and the identification *imaginatur* ↔ *per ideas affectionum corporis contemplatur* (the 2p17n scholium's *vide scholium propositionis 17 hujus*) is not statable at this layer; the mechanised 2p25/2p27 block is the adequate-knowledge side.",
+      "pars": 2
+    },
+    {
+      "id": "2p28n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Idea quæ naturam mentis humanæ constituit, demonstratur eodem modo non esse, in se sola considerata, clara et distincta"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "The idea which constitutes the nature of the human mind is, in the same manner, proved not to be, when considered in itself alone, clear and distinct"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.28 — quoted, not formalised. The scholium repeats the proposition's result for the idea which constitutes the nature of the mind, the idea of the mind, and the ideas of ideas of affections: none is clear and distinct considered in itself alone, quatenus they are referred to the mind only. NOT mechanised: the *in se sola considerata* / *quatenus ad solam mentem* repetitions for the mind-idea and the idea-of-idea are the same quantified claim as 2p28 (`prop_228_ideaeConfusae`) at other subjects, but the scholium is expository, not a new demonstration; anchor verbatim, cross-reference 2p28. The strand's subject terms (`idea mentis humanae`, `ideae idearum affectionum`) are named in the scholium and have no separate fields.",
+      "pars": 2
+    },
+    {
+      "id": "2p29c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur mentem humanam quoties ex communi naturæ ordine res percipit, nec sui ipsius nec sui corporis nec corporum externorum adæquatam sed confusam tantum et mutilatam habere cognitionem"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence it follows that the human mind, when it perceives things after the common order of nature, has not an adequate but only a confused and fragmentary knowledge of itself"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. II.29 — deferred, quoted. The human mind, perceiving things after the common order of nature, has only confused and mutilated knowledge of itself, its body, and external bodies (via 2p23, 2p19, 2p26, then 2p29, 2p27, 2p25 and 2p28 cum scholio). NOT mechanised: the *communis naturæ ordo* regime (the from-without determination of 2p29n) is not a field, and the three negated adequate-cognition claims are the 2p29/2p27/2p25 bridges at a further subject (the mind's self-cognition); the corollary is the aggregation of the 2p25/2p27/2p29/2p28 block, quoted with its cross-references.",
+      "pars": 2
+    },
+    {
+      "id": "2p29n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Dico expresse quod mens nec sui ipsius nec sui corporis nec corporum externorum adæquatam sed confusam tantum et mutilatam cognitionem habeat"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "I say expressly, that the mind has not an adequate but only a confused knowledge of itself, its own body, and of external bodies, whenever it perceives things after the common order of nature"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.29 — quoted, not formalised. The scholium draws the explicit contrast: the mind's knowledge is confused and mutilated when it is determined from without (the fortuitous occurrence of things, *ex communi naturæ ordine*) — NOT when it is determined from within, to understand agreements, differences and oppositions — *quoties enim hoc vel alio modo interne disponitur, tum res clare …*. NOT mechanised: the *externe* vs *interne* determination contrast, the *communi naturæ ordine* and the *clare (et distincte)* clause have no fields; anchor verbatim, cross-reference 2p29 and 2p29c.",
+      "pars": 2
+    },
+    {
+      "id": "2p31c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Hinc sequitur omnes res particulares contingentes et corruptibiles esse"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "Hence it follows that all particular things are contingent and perishable"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. II.31 — deferred, quoted. All particular things are contingent and corruptible: no adequate knowledge of their duration (2p31), which is what contingency and the possibility of corruption mean (1p33s1); by 1p29 nothing else is contingent. NOT mechanised: the modal predicates *contingens* and *corruptibilis* have no fields at this layer (contingency is 1p33s1's modal territory and the modal layer's, GAP-33's family); anchor verbatim, cross-references 2p31, 1p33s1, 1p29.",
+      "pars": 2
+    },
+    {
+      "id": "2p35n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "In scholio propositionis 17 hujus partis explicui qua ratione error in cognitionis privatione consistit"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "I explained how error consists in the privation of knowledge, but in order to throw more light on the subject I will give an example"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. II.35 — quoted, not formalised. Error consists in the privation of knowledge; the examples: men thinking themselves free (conscious of their actions, ignorant of their causes — *liberæ voluntatis* a phrase without an idea), and the sun appearing ~200 feet away (*affectio nostri corporis essentiam solis involvit*). NOT mechanised: the freedom-illusion example is 2p48s's/3p2s's territory, the sun-distance example is the imagination/privation machinery of 2p17s; the scholium's *error in privatione* claim is 2p35's own; anchor verbatim, cross-references 2p17s, 2p35.",
       "pars": 2
     },
     {
@@ -5665,6 +6025,545 @@
       "status": "proved",
       "gaps": [],
       "notes": "Kernel-checked: the witness carries the FULL committed register on `Gw` — `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms ∧ Pars2Comprehension ∧ Pars2Individuation` on the D10 hub over one shared `EthicaWorld` — jointly with the inhabited GAP-66 fields. Airtight caveat (disclosed): satisfiable TODAY; a future constraint on the still-unconstrained vocabulary could still make this world jointly inconsistent — rerun the witness after any such change. Named short so the axiom audit's line-shaped `#print axioms` output does not wrap.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p28_witness228",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_228",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_228_ideaeConfusae` FIRES on `Cw` — conclusion `¬ IdeaAdequata iAff1 ∧ confusa iAff1`; `prop_225` is really called (its 2p25 bridge `hinadequate225C` discharged), `refertur iAff1 mind` is a real inhabitant (`Or.inl`), and `confusa` is inhabited at `iAff1` AND elsewhere, so the conclusion is not an empty-graph triviality.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p29_witness229",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_229",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_229_ideaIdeaeNonInvolvitMentem` FIRES on `Cw` — conclusion `¬ involvitCognitionemAdequatam iAff1 mind`; `prop_227` is really called (bridges `hinadequate225C`, `hinadequata227C` discharged) at `(i, j) = (iAff1, iAff1)`, `ideaOf iAff1 iAff1` real (`rfl`). `involvitCognitionemAdequatam` is inhabited elsewhere, at `(mind, god)` only, so the negated relation is not an empty-graph triviality.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p30_witness230",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_230",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_230_durationisCorporisInadaequata` FIRES on `Cw` at `c = body` — the universal inadequacy claim plus `InGod hexistsC body`; the bridge `hduratioC` is discharged, and `cognitioDurationis` is inhabited at `(iAff1, body)` so the universal is not vacuous for want of a cognition of that duration.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p31_witness231",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_231",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_231_durationisRerumSingulariumInadaequata` FIRES on `Cw` at `(x, c) = (ext, body)` — real call to `prop_230` inside; `cognitioDurationis` is inhabited at `(iAff1, ext)` (the x-pair), so the conclusion is not vacuous.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p33_witness233",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_233",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_233_nihilPositivumFalsitatis` FIRES on `Cw` — the refuted existential `∃ e, Idea e ∧ ModusCogitandi e ∧ formaFalsitatis e` is false there EVEN THOUGH `formaFalsitatis` is inhabited (at `body` only, which is not an `Idea`): the non-vacuity is outside the premise's sort (row `cm2g67_formaFalsitatisInhabited`, `formaFalsitatis_nonIdea`).",
+      "pars": 2
+    },
+    {
+      "id": "cm2p34_witness234",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_234",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_234_omnisIdeaAdequataVera` FIRES on `Cw` at `i = iBody` (the one adequate idea), real call to `prop_232`; `refertur iBody (god hexistsC)` is inhabited through `hadeqReferturC` (the pair `(iBody, god)`), conclusion `Vera iBody`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p35_witness235",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_235",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_235_falsitasInPrivatione` FIRES on `Cw` at `i = iAff1` — the equivalence `Falsa iAff1 ↔ ¬ IdeaAdequata iAff1`; both sides HOLD (one-sort-two-ideals world), so the bridge is non-vacuous.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p36_witness236",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_236",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_236_ideaeInadaequataeEademNecessitate` FIRES on `Cw` at `i = iAff1` — real calls to `prop_29_allDeterminedByDivineNature` and P15, `hveritasC`/`hbridgeC` discharged; conclusion `Cause (god hexistsC) iAff1 ∧ sequiturAbsolutaNatura iAff1 ∧ Vera iAff1 ∧ InGod hexistsC iAff1` inhabited.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p37_witness237",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_237",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_237_communeNonConstituitEssentiam` FIRES on `Cw` at `A = ext` (the one `communeOmnibusPartiToti`), conclusion `InGod hexistsC ext ∧ ∀ B, ResSingularis B → ¬ pertinetEssentiae ext B`; `pertinetEssentiae` is inhabited elsewhere, at `(iBody, mind)` only, so the negation is not an empty-graph triviality.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p42_witness242",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_242",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_242_kindsVerumAFalso` FIRES on `Cw` at `x = iBody` (the one `cognitioSecundiGeneris`, hence the `hx` disjunct is inhabited) — real call to `prop_241`; conclusion `distinguitVerumAFalso iBody ∧ ¬ cognitioPrimiGeneris iBody`, and the derived `¬ cognitioPrimiGeneris` limb is non-vacuous because `cognitioPrimiGeneris` is uninhabited there.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_fieldsInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.confusaInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked non-vacuity of the GAP-67 fields (the file's `confusaInhabited`, `falsaInhabited`, `formaFalsitatisInhabited`, `cognitioDurationisInhabited`, `distinguitInhabited`, `referturInhabited`, `formaFalsitatis_nonIdea`): every new field graph is non-empty on `Cw`, and `formaFalsitatis` sits OUTSIDE the idea sort (at `body`) — the L2 disclosure.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_confusaInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.confusaInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x : Cw, confusa x` — `iAff1` (and every idea but the adequate `iBody`).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_falsaInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.falsaInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x : Cw, Falsa x` — `iAff1`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_formaFalsitatisInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.formaFalsitatisInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x : Cw, formaFalsitatis x` — `body` ONLY (not an idea).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_cognitioDurationisInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.cognitioDurationisInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ i x : Cw, cognitioDurationis i x` — `(iAff1, body)` and `(iAff1, ext)`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_distinguitInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.distinguitInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x : Cw, distinguitVerumAFalso x` — `iBody` ONLY.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_referturInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.referturInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x y : Cw, refertur x y` — `(iAff1, mind)` (2p28's mind-target) and `(iBody, god)` (2p34's God-target); nowhere else.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_formaFalsitatis_nonIdea",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.formaFalsitatis_nonIdea",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: L2 non-vacuity outside the premise's sort: `formaFalsitatis body ∧ ¬ Idea body` — 2p33's refutation is not an empty-graph triviality.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_adequata_iBody",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.adequata_iBody",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `IdeaAdequata iBody` — the ONE adequate idea of `Cw` (`intrinsecasVeraeIdeae x := x = iBody`).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_not_adequata_iAff1",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.not_adequata_iAff1",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `¬ IdeaAdequata iAff1` — plumbing for 2p28/2p30/2p31.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_isGodC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.isGodC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `IsGod Cw.god` (substance, absolutely infinite, an attribute, its fourth conjunct trivial).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hexistsC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hexistsC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ g : Cw, IsGod g` — the named existential on the witness world. Plumbing.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_idea_idOfC_neq",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.idea_idOfC_neq",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `idOfC y ≠ Cw.body` for every `y` — every `idOfC` value is an idea under `Idea x := x ≠ body`. Plumbing for `hideaformC`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_idea_idOfC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.idea_idOfC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `Idea (idOfC x)` for every `x` on `Cw`. Plumbing; `idOfC` is the witness's functional `ideaOf`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_idea_iBody",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.idea_iBody",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `Idea Cw.iBody`. Plumbing.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_idea_iAff1",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.idea_iAff1",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `Idea Cw.iAff1`. Plumbing for `witness_228`/`229`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_resSingularis_ext",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.resSingularis_ext",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `ResSingularis Cw.ext`. Plumbing for `witness_231`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hideaformC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hideaformC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: The exact shape of the shared `hideaform` hypothesis holds on `Cw` via `idOfC`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hconstC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hconstC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: The 2p12/2p14 constitutive-idea shape holds at `iBody` on `Cw`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hinvolvitModusC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hinvolvitModusC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p16/2p27's `hinvolvitModus` bridge shape holds on `Cw` (`aff1`/`aff2` involve `body` and `ext`).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hinvolvitIdeaC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hinvolvitIdeaC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p16/2p27's `hinvolvitIdea` bridge shape holds on `Cw`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hinadequate225C",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hinadequate225C",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p25's `hinadequata` bridge shape holds on `Cw` — no idea of an affection of `body` involves adequate cognition of `ext`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hinadequata227C",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hinadequata227C",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p27's `hinadequata` bridge shape holds on `Cw` — no idea involves adequate cognition of `body` itself.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hconfusaC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hconfusaC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p28's `hconfusa` bridge shape holds on `Cw` — the idea `iAff1` referred to `mind` (and only it) is `¬ IdeaAdequata` and `confusa`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hadaequatIdeaC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hadaequatIdeaC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p29's `hadaequatIdea` bridge shape holds on `Cw`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hduratioC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hduratioC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p30's `hduratio` bridge shape holds on `Cw` — the cognition at `(iAff1, body)` is inadequate.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hcommunisC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hcommunisC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p31's `hcommunis` bridge shape holds on `Cw` — the transfer to `(iAff1, ext)`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hveritasC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hveritasC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p32/2p33/2p34/2p36's `hveritas` bridge shape holds on `Cw` — every idea is `Vera`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hcontraC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hcontraC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p33's `hcontra` bridge shape holds on `Cw` — the one `formaFalsitatis` (`body`) is not an idea, so nothing both `Idea` and `formaFalsitatis` is `Vera`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hreferturC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hreferturC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p32/2p34's `hrefertur` bridge shape holds on `Cw` — the only God-target pair is `(iBody, god)`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hadeqReferturC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hadeqReferturC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p34's `hadeqRefertur` bridge shape holds on `Cw` — the one adequate idea is referred to `god hexistsC`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hprivatioC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hprivatioC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p35's `hprivatio` bridge shape holds on `Cw` — `Falsa i ↔ ¬ IdeaAdequata i` for every idea.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hbridgeC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hbridgeC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p29/2p36's `hbridge` bridge shape holds on `Cw` (`Cause` is total there).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hD2C",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hD2C",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p37's `hD2` bridge shape holds on `Cw` — nothing `communeOmnibusPartiToti` (only `ext`) is `pertinetEssentiae` of anything.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hkindsPrimiC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hkindsPrimiC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p42's `hkindsPrimi` bridge shape holds on `Cw` (no first-kind item there).",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hkindsSecTertC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hkindsSecTertC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p42's `hkindsSecTert` bridge shape holds on `Cw` — the one second-kind item `iBody` is an idea and adequate.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hdocentC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hdocentC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p42's `hdocent` bridge shape holds on `Cw` — the adequate idea `iBody` is `distinguitVerumAFalso`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_hprimiC",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.hprimiC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p42's `hprimi` bridge shape holds on `Cw` — an inadequate idea is not `distinguitVerumAFalso`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2g67_fullStack",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.CloseWitness.witness_fullStackC",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: the witness carries the FULL committed register on `Cw` — `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms ∧ Pars2Comprehension ∧ Pars2Individuation`.",
       "pars": 2
     },
     {

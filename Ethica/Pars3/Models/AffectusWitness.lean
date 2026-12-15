@@ -88,6 +88,13 @@ instance ethicaWorldF : EthicaWorld Fw where
 /-- `Pars2World` on `Fw`: `Mens` at `mindW`, `Corpus` at `bodyW`; the rest
     `False`. -/
 instance pars2WorldF : Pars2World Fw where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toEthicaWorld            := ethicaWorldF
   Cogitatio _              := True
   Extensio _               := True

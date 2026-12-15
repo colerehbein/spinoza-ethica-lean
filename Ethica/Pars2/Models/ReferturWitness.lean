@@ -183,6 +183,13 @@ instance causalAxiomsR : CausalAxioms Rw where
     `idea`). All other Pars II vocabulary is empty/false, as on
     `PostulateWitness`. -/
 instance pars2HubR : Pars2CausalWorld Rw where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toCausalWorld := causalWorldR
   Cogitatio _             := True
   Extensio _              := True

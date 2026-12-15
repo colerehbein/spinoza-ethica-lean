@@ -901,8 +901,11 @@ naturam mentis humanæ explicatur"* are the blocking texts. A third
 parameter no `Thing → Thing → Prop` carries; the register has no respect
 vocabulary (GAP-16's `hasAttribute`). **BLOCKED.** (iv) 2p28's
 *"quatenus ad humanam mentem tantum referuntur"* shows the target slot is
-not God-only — why the field is not defined from `InGod` — and 2p28 is
-not mechanised: nothing to re-attempt there. (Rows 2p24–2p27 now exist,
+not God-only — why the field is not defined from `InGod`. 2p28 is now
+mechanised (row 2p28, `prop_228_ideaeConfusae`, GAP-67): the clause travels
+as the premise `refertur i m`, the *tantum* exclusivity is disclosed as not
+carried — no `refertur` re-attempt is opened (its bridge has no `hrefertur`
+shape; the priced step is `hconfusa`). (Rows 2p24–2p27 now exist,
 mechanised in GAP-66, but the quatenus respect those rows price is
 GAP-18(b)'s and no `refertur` re-attempt is opened by them.) (v)
 2p5/2p6's *"quatenus tantum ut res cogitans consideratur"* is
@@ -910,8 +913,10 @@ attribute-indexed causal attribution — *quatenus* + *consideratur*, not
 `refertur` — unchanged, blocked on GAP-16's `hasAttribute`. (vi) 2p25 is
 now mechanised (row 2p25, `prop_225_ideaNonInvolvitAdequatamExterni`,
 GAP-66 — the `refertur` re-attempt is unaffected: its bridge is a quatenus
-step, not a `refertur` instance); 2p36 is not mechanised: no row, nothing
-to re-attempt.
+step, not a `refertur` instance); 2p36 is now mechanised (row 2p36,
+`prop_236_ideaeInadaequataeEademNecessitate`, GAP-67) — its 2p32 citation
+is re-priced as the same `hveritas` bridge, no `refertur` re-attempt
+opened.
 
 **What remains in GAP-18 proper**: the (b) resolution path's *infinite
 ways* dimension — a per-attribute index on the consequence relation
@@ -6327,8 +6332,8 @@ biconditional plus the derived `InGod`.
 
 **Stale statements updated.** GAP-18's M3 note said 2p28 and 2p25/2p36
 had no rows and that no row existed for 2p24–2p37: 2p24–2p27 now have
-rows (2p28, 2p29–2p31, 2p33–2p37 and 2p42 remain for the next batch and
-are NOT claimed here). The Pars V addenda's "unmechanised cited grounds"
+rows (2p28, 2p29–2p31, 2p33–2p37 and 2p42 were then still open and are
+NOT claimed here — **superseded**: they are mechanised in GAP-67). The Pars V addenda's "unmechanised cited grounds"
 lists dropped 2p26 with a dated note (2p17s/2p18s/2p16c2 remain
 unmechanised: they are scholia and a corollary, deferred rows).
 
@@ -6340,3 +6345,203 @@ fields, 0 holes). Registry 1208 → 1270 rows (9 propositions, 6 deferred,
 6 vocabulary, 41 model rows); theorems 513 → 563 (41 in
 `GapFillWitness.lean`, 9 in `Propositions.lean`). Rows 2p14–2p18 /
 2p24–2p27 status `partial` (the §5 bridges are named at each row).
+
+---
+
+## GAP-67 — closing Part II (2p28–2p31, 2p33–2p37, 2p42): five new vocabulary fields and the priced bridges
+
+**Location**: `Ethica/Pars2/Propositions.lean` —
+`prop_228_ideaeConfusae`, `prop_229_ideaIdeaeNonInvolvitMentem`,
+`prop_230_durationisCorporisInadaequata`,
+`prop_231_durationisRerumSingulariumInadaequata`,
+`prop_233_nihilPositivumFalsitatis`, `prop_234_omnisIdeaAdequataVera`,
+`prop_235_falsitasInPrivatione`,
+`prop_236_ideaeInadaequataeEademNecessitate`,
+`prop_237_communeNonConstituitEssentiam`, `prop_242_kindsVerumAFalso`;
+registry rows 2p28–2p31, 2p33–2p37, 2p42 (+ deferred 2p28n / 2p29c /
+2p29n / 2p31c / 2p35n); vocabulary rows `ont2-confusa`, `ont2-Falsa`,
+`ont2-formaFalsitatis`, `ont2-cognitioDurationis`,
+`ont2-distinguitVerumAFalso`; `Ethica/Pars2/Ontology.lean`; witness
+`Ethica/Pars2/Models/CloseWitness.lean`.
+
+**Issue**: 2p28–2p31, 2p33–2p37 and 2p42 were the last rows missing from
+Part II (the residue GAP-66 named as "for the next batch"). Their
+demonstrations leap where the register has no machinery: confusion
+(2p28), the idea-of-idea's adequacy (2p29), duration-cognition (2p30/31),
+the non-positivity of falsity and the truth of adequate ideas
+(2p33/2p34), falsity as privation (2p35), the *eadem necessitate*
+consequence (2p36), the common property vs essence (2p37), and the
+kinds' distinguishing true from false (2p42). Each leap is priced as an
+explicit §5 bridge; no new Section III axiom is added (the A27-precedent
+test: per-idea / per-cognition claims; three general machinery steps —
+`confusa`, `Falsa`, `cognitioDurationis` — are vocabulary plus bridges).
+
+**Per proposition.**
+
+- **2p28** — `prop_228_ideaeConfusae`: **PACKAGING+CONSUMES** (dual label).
+  CONSUMES `prop_225_ideaNonInvolvitAdequatamExterni` (real call, the
+  demonstratio's *per propositiones 24 et 25 hujus*), giving
+  `¬ involvitCognitionemAdequatam i y`; PRICED §5 `hconfusa`: that
+  non-involvement yields `¬ IdeaAdequata i ∧ confusa i` for the idea
+  referred to the mind (`refertur i m`). CROSS-REFERENCE: 2p24 is cited
+  too but its mechanised conclusion has the MIND as subject
+  (`¬ involvitCognitionemAdequatam m p`), not the idea `i` — not called.
+  The *quatenus ad humanam mentem tantum referuntur* clause is the
+  MIND-target slot of `refertur` (the occurrence GAP-18's M3 note named
+  as the reason `refertur` is not defined from `InGod`); the *tantum*
+  exclusivity is not carried (GAP-18(b)). *claræ et distinctæ* is read as
+  `¬ IdeaAdequata` (2p36's own *sive*; D4) — disclosed reading, not a
+  tie. New field `confusa`. Scholium row 2p28n deferred.
+- **2p29** — `prop_229_ideaIdeaeNonInvolvitMentem`:
+  **PACKAGING+CONSUMES** (dual label). CONSUMES
+  `prop_227_ideaNonInvolvitAdequatamCorporis` (real call, *per
+  propositionem 27 hujus*); PRICED §5 `hadaequatIdea` (the 2p13 + 2p27 →
+  A6 step). `prop_213_mindObjectIsBody` cited (*per propositionem 13*) and
+  NOT called (its conclusion is the object-existential, not the cognition
+  claim). No new field. Deferred rows 2p29c, 2p29n.
+- **2p30** — `prop_230_durationisCorporisInadaequata`: **PACKAGING**
+  (near-trivial, rule 8), one §5 bridge `hduratio`; DERIVED `InGod c`
+  (P15). The demonstratio's A1'/1p21/1p28/2p9c/2p11c route is inside the
+  bridge (`prop_211c` mechanised, NOT called — L5). New field
+  `cognitioDurationis`. *admodum* (degree) not carried.
+- **2p31** — `prop_231_durationisRerumSingulariumInadaequata`:
+  **PACKAGING+CONSUMES** (dual label). CONSUMES
+  `prop_230_durationisCorporisInadaequata` (real call, *in præcedenti
+  propositione demonstravimus*), its universal conclusion passed into the
+  §5 bridge `hcommunis` (the *communi rerum singularium proprietate*
+  transfer from 1p28's regress); DERIVED `InGod x` (P15). `prop_28_regress`
+  not called (L5). No new field. Corollary 2p31c deferred.
+- **2p33** — `prop_233_nihilPositivumFalsitatis`: **PACKAGING+CONSUMES**
+  (dual label). The reductio: `formaFalsitatis e` + `Idea e` ⇒ `InGod e`
+  (CONSUMES `prop_15_omneInDeo`, *per propositionem 15 partis I*) ⇒
+  `Vera e` via the `hveritas` bridge (the same shape `prop_232` prices;
+  agreement DERIVED from A45), contradicting the §5 bridge `hcontra`.
+  CROSS-REFERENCE: 2p32 is cited (*per propositionem præcedentem*);
+  `prop_232_omnesIdeaeVerae` is NOT called (it needs `refertur i g`, which
+  2p33 does not supply) — the same `hveritas` bridge is re-priced at
+  prop_232's shape and `InGod` scope. New field `formaFalsitatis`.
+- **2p34** — `prop_234_omnisIdeaAdequataVera`: **PACKAGING+CONSUMES**
+  (dual label). CONSUMES `prop_232_omnesIdeaeVerae` (real call, *per
+  propositionem 32 hujus*); the 2p11c step is priced as `hadeqRefertur`
+  (`IdeaAdequata i → refertur i (god hexists)`). This is the step the
+  `Vera` field doc / GAP-34 recorded as unmechanised — now mechanised as
+  the priced reference + prop_232's A45-derived agreement, NOT as a
+  register tie between `Vera` and `IdeaAdequata`. *absoluta sive adæquata
+  et perfecta* is one apposition; `Perfectio` not conjoined (would be
+  inert, L3). Strength: `[Pars2World] [Pars2Comprehension]` (as 2p32).
+- **2p35** — `prop_235_falsitasInPrivatione`: **PACKAGING** (near-trivial,
+  rule 8), one §5 bridge `hprivatio` stating `Falsa i ↔ ¬ IdeaAdequata i`.
+  CROSS-REFERENCE: 2p33 cited, `prop_233` NOT called (its conclusion does
+  not entail the equivalence; no tie between `formaFalsitatis` and
+  `Falsa`). *mentes non corpora errare* and *ignorare ≠ errare* not
+  carried. *mutilatæ* folded. New field `Falsa`. Strength:
+  `[Pars2World]` only. Scholium row 2p35n deferred.
+- **2p36** — `prop_236_ideaeInadaequataeEademNecessitate`:
+  **PACKAGING+CONSUMES** (dual label). CONSUMES `prop_15_omneInDeo` and
+  `prop_29_allDeterminedByDivineNature` (real calls: the P29 route is
+  2p36's *eadem necessitate*, A27); PRICED `hveritas` (same shape as
+  prop_232's) plus prop_29's `hbridge`. CROSS-REFERENCE: 2p32, 2p7c,
+  2p6c, 2p24, 2p28 all cited; none called (2p32 needs `refertur i g`;
+  2p7c/2p6c are deferred rows; `prop_228` needs `refertur i m`). The
+  *eadem necessitate … ac* comparison is read as the uniform universal
+  (no adequacy condition in any premise); a two-place comparator or an
+  adequacy-disjunction is NOT encoded (no comparator vocabulary; inert
+  branches, L3), and the register's necessity is uniform anyway (A27 via
+  prop_29). *inadæquatæ et confusæ* not conjoined (L7, disclosed). No new
+  field.
+- **2p37** — `prop_237_communeNonConstituitEssentiam`: **PACKAGING**
+  (near-trivial, rule 8), one §5 bridge `hD2` (the D2 step turned to the
+  conflict with the hypothesis); DERIVED `InGod A` (P15). D2 cited; the
+  register's `pertinetEssentiae` carries no dependency content, so the
+  citation is priced. Lemma 2's subject term is `communeOmnibusPartiToti`
+  (2p38's field); the lemma's own derivation is GAP-41's family. No new
+  field.
+- **2p42** — `prop_242_kindsVerumAFalso`: **PACKAGING+CONSUMES** (dual
+  label). CONSUMES `prop_241_kindsFalsityVerity` (real call, the *per II
+  scholium propositionis 40 hujus* classification); PRICED `hdocent` and
+  `hprimi`; the *et non primi* limb is DERIVED (`¬ cognitioPrimiGeneris x`
+  from 2p41's classification + the two bridges). 2p40s2 quoted (row
+  2p40n2). New field `distinguitVerumAFalso`. **Latin note**: the brief
+  for this batch quoted 2p42 as *"Secundum et tertium cognitionis genus
+  non ex eo oriri potest quod primum"*; `texts/ethica2_la.txt` reads
+  *Secundi et tertii et non primi generis cognitio docet nos verum a falso
+  distinguere* — the source incipit is carried verbatim and the theorem
+  encodes that sentence (L7).
+
+**Vocabulary (L4).** Five new `Pars2World` fields, every one unconstrained
+vocabulary with a verbatim Latin anchor, an `ont2-*` row, and a
+reconciliation paragraph naming the existing counterparts it is distinct
+from: `confusa` (2p28/2p35/2p36 — distinct from `IdeaAdequata`,
+`intrinsecasVeraeIdeae`, `Vera`/`Falsa`, the kind predicates),
+`Falsa` (2p33/2p35 — distinct from `Vera`, no tie),
+`formaFalsitatis` (2p33/2p35 — distinct from `Falsa`, `ModusCogitandi`),
+`cognitioDurationis` (2p30/2p31 — distinct from `duratioIndefinita` (D5),
+`cognitioEssentiaeDei`, the kinds, `distinguitVerumAFalso`),
+`distinguitVerumAFalso` (2p42 — distinct from `Vera`/`Falsa`, the kinds,
+Pars IV/V's `intelligit`). No field is hoisted, no field is renamed; the
+thirteen existing `Pars2World`-instantiating worlds each gained an
+explicit `:= False` line for the five (0 widened from `False`, 0 widened
+from an inhabited graph, 0 narrowed).
+
+**Witness (L2).** `Ethica/Pars2/Models/CloseWitness.lean` on the
+thirteen-element `Cw` (the `GapFillWitness` `Gw` shape adjusted).
+`ideaOf i x := i = idOfC x`, `Idea x := x ≠ body`; A46 holds by
+`h₁.trans h₂.symm`, A45 by `Iff.rfl`. `intrinsecasVeraeIdeae x := x = iBody`
+— `iBody` is the ONE adequate idea, every other idea inadequate (the
+two-sort world 2p35's equivalence and 2p42's bridges need). `Vera x :=
+x ≠ body`, `Falsa x := x ≠ body ∧ x ≠ iBody`, `confusa x := x ≠ body ∧
+x ≠ iBody`, `formaFalsitatis x := x = body` (body is NOT an `Idea` — the
+L2 non-vacuity-outside-the-premise's-sort case: `formaFalsitatis_nonIdea`),
+`cognitioDurationis i x := i = iAff1 ∧ (x = body ∨ x = ext)`,
+`distinguitVerumAFalso x := x = iBody`, `refertur x y := (x = iAff1 ∧ y =
+mind) ∨ (x = iBody ∧ y = god)` (the two pairs 2p28 and 2p34 need),
+`communeOmnibusPartiToti x := x = ext`, `cognitioSecundiGeneris x := x =
+iBody`. **Exact delta**: 5 new field graphs, all inhabited; 0 widened
+from `False`, 0 widened from an inhabited graph, 0 narrowed across the
+twelve other worlds. Non-vacuity outside the premise's sort: `formaFalsitatis`
+inhabited only at `body` (not an `Idea`); `involvitCognitionemAdequatam`
+inhabited only at `(mind, god)`; `pertinetEssentiae` only at `(iBody, mind)`
+— outside the `ext`-pair 2p37 negates. All ten theorems fire
+(`witness_228`, `witness_229`, `witness_230`, `witness_231`,
+`witness_233`, `witness_234`, `witness_235`, `witness_236`,
+`witness_237`, `witness_242`) and the full stack holds
+(`witness_fullStackC`). Disclosed limit: `Vera` and `Falsa` are
+independent unconstrained fields, so on `Cw` an inadequate idea is both
+`Vera` and `Falsa` — the register states no complementarity (that tie is
+what 2p34/2p35's bridges price).
+
+**L11 (name vs conclusion).** Flags at every theorem and row: 2p28's name
+states the confusion, the conclusion conjoins it with `¬ IdeaAdequata`;
+2p29's name states the non-involvement, the conclusion is that negated
+relation at `(j, m)`; 2p30/2p31's names state the inadequacy, the
+conclusions are the universal inadequacy claim (plus derived `InGod`);
+2p33's name states the non-positivity, the conclusion is the refuted
+existential over the idea-mode sort; 2p34's name states the adequacy →
+truth claim, the conclusion is `Vera i`; 2p35's name states falsity =
+privation, the conclusion is the priced equivalence; 2p36's name states
+the same-necessity claim, the conclusion conjoins four limbs for an
+arbitrary idea; 2p37's name states the essence claim, the conclusion
+conjoins derived `InGod` with the universal negation; 2p42's name states
+the kind-to-distinguishing claim, the conclusion is
+`distinguitVerumAFalso x ∧ ¬ cognitioPrimiGeneris x`.
+
+**Stale statements updated.** GAP-18's M3 note (iv) said 2p28 "is not
+mechanised: nothing to re-attempt there" and (vi) said 2p36 "is not
+mechanised: no row, nothing to re-attempt" — both now have rows and
+theorems (2p28 is the *ad humanam mentem* occurrence of `refertur`, now
+`prop_228`'s premise; 2p36 is `prop_236`). GAP-66's closing note ("2p28,
+2p29–2p31, 2p33–2p37 and 2p42 remain for the next batch and are NOT
+claimed here") is superseded by this section. The `Vera` field doc's
+"2p34/2p35 are not mechanised" and `ont2-Vera`'s note are corrected with
+a dated note on the row (2p34/2p35 are now mechanised as priced
+bridges; `Vera` is still not tied to `IdeaAdequata` or `Falsa`).
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check` (621 theorems, all within the whitelist); `scripts/gen_coverage.py
+--check` (1339 rows; 1154 lean refs; 1984 incipits; 621/621 theorems;
+20 defs + 44 axiom fields); `scripts/relation_inventory.py` (428 declared
+fields, 0 holes). Registry 1270 → 1339 rows (10 propositions, 5 deferred,
+5 vocabulary, 49 model rows); theorems 563 → 621 (48 in
+`CloseWitness.lean`, 10 in `Propositions.lean`). Rows 2p28–2p31 /
+2p33–2p37 / 2p42 status `partial` (the §5 bridges named at each row).
+Part II now has all 49 propositions mechanised.

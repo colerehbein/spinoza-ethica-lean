@@ -70,6 +70,13 @@ instance ethicaWorldU : EthicaWorld Uw where
 /-! ## The Pars II layer -/
 
 instance pars2WorldU : Pars2World Uw where
+  -- GAP-67: the Part II closing block's five vocabulary fields — read
+  -- `False` in this world (not inhabited here; width unchanged).
+  confusa _ := False
+  Falsa _ := False
+  formaFalsitatis _ := False
+  cognitioDurationis _ _ := False
+  distinguitVerumAFalso _ := False
   toEthicaWorld            := ethicaWorldU
   Cogitatio _              := True
   Extensio _               := True
