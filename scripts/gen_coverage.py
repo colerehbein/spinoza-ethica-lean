@@ -83,7 +83,7 @@ SECTION_BY_KIND = [
         2: "Pars II propositions (P2p1\u2013P2p49)",
         3: "Pars III propositions (P3p1\u2013P3p59)",
         4: "Pars IV propositions (P4p1–P4p73)",
-        5: "Pars V propositions (P5p1–P5p28)"}),
+        5: "Pars V propositions (P5p1–P5p38)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia",

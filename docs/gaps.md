@@ -5866,3 +5866,149 @@ mind `m` (as 5p24's *intelligimus*).
 --check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
 — all run. Registry 1099 → 1135 rows; theorems 465 → 485; incipits 1732 →
 1784.
+
+## GAP-65 addendum 3 — P5p29–P5p38: the *amor Dei intellectualis* block, two real calls (5p36←5p35, 5p37←5p33), reused Pars IV vocabulary, deferred rows
+
+**What is encoded.** P5p29–P5p38 (rows `5p29`–`5p38`), deferred rows
+`5p29n`, `5p31n`, `5p32c`, `5p33n`, `5p34c`, `5p34n`, `5p36c`, `5p36n`,
+`5p37n`, `5p38n` (the ten scholia/corollaries of the block; **5p32c is
+where the term *amor Dei intellectualis* is NAMED**, quoted not formalised
+— the term itself is mechanised from P5p33). **18 further unconstrained
+`Pars5World` fields** (rows `ont5-*`, each L4-reconciled with its exact
+Latin anchor) and 10 model rows `cm5_witness529`–`cm5_witness538`.
+Registry 1135 → 1183 rows. `docs/coverage.md` regenerated;
+`scripts/gen_coverage.py` Pars V proposition title now `P5p1–P5p38`.
+
+**Derived vs priced.** Two real calls, each dual-labelled
+PACKAGING+CONSUMES (the 4p56 / P5p7 / P5p23 precedent), each the text's
+own immediate-predecessor citation:
+
+* `prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat`
+  **CONSUMES** `prop_535_deusSeIpsumAmatAmoreIntellectualiInfinito`
+  (*per propositionem præcedentem*); `prop_535`'s bridge `hamat` is
+  passed through and its conclusion is an argument of both `hidem` and
+  `hpars`.
+* `prop_537_nihilContrariumAmoriIntellectuali` **CONSUMES**
+  `prop_533_amorDeiIntellectualisEstAeternus` (*per propositiones 33 et
+  29 hujus*); `prop_533`'s bridge `haeternus` is passed through and its
+  conclusion is an argument of both `hcontra` and `htollere`.
+
+All other propositions are PACKAGING (near-trivial bridge
+instantiations). Disclosed non-calls (all mechanised, none called — each
+because its conclusion is not the priced step; each priced in the bridge
+named):
+
+| proposition | mechanised & cited | conclusion | priced in |
+|---|---|---|---|
+| 5p29 | `prop_521` (5p21); `prop_523` (5p23); `prop_244c2_subSpecieAeternitatis` (2p44c2); `prop_213_mindObjectIsBody` (2p13) | the two `duranteCorpore` conditionals; the destruction/remainder pair; the idea-premise `subSpecieAeternitatis` step; the converse 2p13 direction | `hnonEx`/`hess` |
+| 5p31 | `prop_529` (5p29); `prop_521` (5p21); `prop_523` (5p23); `prop_530` (5p30) | the understanding-source conjunction; the two `duranteCorpore` conditionals; the destruction/remainder pair; the self-knowledge conditional | `hpend` |
+| 5p32 | `prop_527` (5p27); `prop_530` (5p30) | the acquiescence field; the self-knowledge conditional | `hdelect`/`hconcom` |
+| 5p33 | `prop_531` (5p31); Part I *Axioma 3* (`ax3_causationDeterminate`, a CONTENT-FREE PLACEHOLDER `True`, GAP-7 — NOT called) | the `eternal m → pendet …` conditional; *True* | `haeternus` |
+| 5p34 | `prop_521` (5p21) | the two `imaginatur`/`recordatur` conditionals | `hobnoxius` |
+| 5p35 | `prop_23_ideasOfFollowers` (2p3); `prop_11_conditional` (1p11) | the idea-of-a-following-things existential; the 1p11 conditional | `hamat` |
+| 5p36 | `prop_532` (5p32); `prop_33_actionesExIdeisAdequatis` (3p3); `prop_25c`; `prop_211c_mindWithinInfiniteIntellect` (2p11c) | the delight+accompaniment conjunction; the adequate-ideas action claim; the mode/expression classification; the mind-within-intellect corollary | `hidem`/`hpars` (plus the `prop_535` call) |
+| 5p37 | `prop_529` (5p29) | the understanding-source conjunction | `hcontra`/`htollere` (plus the `prop_533` call) |
+| 5p38 | `prop_537` (5p37); `prop_523` (5p23); `prop_529` (5p29); `prop_430_nullaResPerCommuneMala` (4p30) | the two universal negations over the three-place fields; the destruction/remainder pair; the understanding-source conjunction; the 4p30 no-evil-through-the-common claim | `hpatitur`/`htimet` |
+
+Unmechanised cited grounds (disclosed as such): 2p26, 2p46, 2p40s2,
+2p17s, 2p16c2, 2p11, the general affect definition, affect definitions
+6/25/30; 1d1, 1d6, 1d8 (+ its explication), 2d6, 3d1, 4d8-family `def`s;
+the deferred rows 5p32c, 5p17c etc. **1p11's own status is disclosed:**
+`prop_11_conditional` is mechanised; 2p3's `prop_23_ideasOfFollowers` is
+mechanised; neither is called.
+
+**The 18 fields.** P5p29 `intelligitSubSpecieAeternitatis` (binary
+(mind, thing); NOT identified with Pars II's `subSpecieAeternitatis r x`,
+whose first slot is an idea), `concipitCorporisPraesentemActualemExistentiam`,
+`concipitCorporisEssentiamSubSpecieAeternitatis`; P5p30
+`cognoscitSeEtCorpusSubSpecieAeternitatis` (reflexive *se* folded, NOT
+reified), `scitSeInDeoEsseEtPerDeumConcipi` (*in Deo esse* and *per Deum
+concipi* folded into ONE field); P5p31
+`tertiumCognitionisGenusPendetAMenteUtAFormaliCausa`; P5p32
+`delectaturTertioCognitionisGenere` (*quicquid … eo* universal object
+FOLDED — a disclosed narrowing), `concomitanteIdeaDeiTanquamCausa`;
+P5p33 `amorDeiIntellectualis`, `amorDeiIntellectualisEstAeternus`;
+P5p35 `deusSeIpsumAmatAmoreIntellectualiInfinito`; P5p36
+`amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat`,
+`amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat`; P5p37
+`contrariusAmoriIntellectuali`, `potestTollereAmoremIntellectualem`
+(both three-place (mind, God, item)); P5p38
+`quoPluresResSecundoEtTertioGenereIntelligit`,
+`minusPatiturAbAffectibusMalis`, `mortemMinusTimet`. All are vocabulary,
+not axioms; reconciliations and L7/L8 disclosures are at the field doc
+comments and the `ont5-*` rows.
+
+**Reused vocabulary (NO new field where an existing one carries the
+text).** 5p34 adds NO vocabulary: the conclusion reuses Pars IV's
+`passionibusObnoxius m` (4p32's *homines passionibus sunt obnoxii*;
+role disclosed — 4p32's subject and antecedent are NOT re-asserted, the
+subject here is *Mens*) and P5p21's `duranteCorpore m`, both UNCHANGED.
+5p30's first limb reuses Pars IV's `deumCognoscit m` (no God slot; the
+`IsGod g` premise is used by `hscit` only, disclosed). 5p31 reuses Pars
+I's `eternal` as the *quatenus* antecedent (no new "eternal" field, no
+type-shift). 5p36 reuses `amorDeiIntellectualis m g` as the subject.
+
+**The *amor Dei intellectualis* decision (disclosed).** The term is NAMED
+in the 5p32 corollary (row `5p32c`, deferred) and occurs in the
+propositions 5p33, 5p35 (*amore intellectuali infinito*), 5p36 (*mentis
+amor intellectualis erga Deum*), 5p37 (*huic amori intellectuali*). It
+is mechanised as a NEW field `amorDeiIntellectualis m g`, NOT homed to
+Pars III's `Amor m g`: the 5p32c differential (*non quatenus ipsum ut
+præsentem imaginamur … sed quatenus Deum æternum esse intelligimus*) is
+not asserted by the bare field, and no register statement ties the two
+(L8 — no silent homing; the reconciliation is at the field and row).
+The predication *est æternus* is a distinct binary field
+`amorDeiIntellectualisEstAeternus`, because Pars I's `eternal : Thing →
+Prop` cannot carry it (the love is a `Prop`-level relation, not an
+element); `eternal` is NOT type-shifted and no fake love-element is
+introduced.
+
+**Witness (exact counts, delta of this commit).** `P5w` unchanged
+(sixteen constructors). **18 new Pars V field graphs**; **0 widened from
+`False`**; **2 widened from an inhabited graph** — `eternal` gains the
+disjunct `a = mindW` (P5p31's witness: the mind is eternal in 5p31's
+*quatenus*) and `passionibusObnoxius` gains `m = mindW` (was `m =
+mind2W`; P5p34's witness requires the antecedent at a `Mens`, and `mind2W`
+is NOT a `Mens` on `P5w`); **0 narrowed**. Running totals: 80 new Pars V
+field graphs, 7 widened from `False`, 4 fields (5 events) widened from
+an inhabited graph (`contrarius`, `Amor`, `eternal` twice,
+`passionibusObnoxius`), 0 narrowed. All ten new witness theorems
+(`witness_529`–`witness_538`) fire. **Non-vacuity outside the premise's
+sort (itemised)**: `concipitCorporisPraesentemActualemExistentiam` only
+at `mind2W` (not a `Mens`), so `witness_529`'s first limb is non-vacuous
+universe-wide but not over the premise's sort; `contrariusAmoriIntellectuali`
+and `potestTollereAmoremIntellectualem` only at `(mind2W, godW, affW1)`
+and `(mind2W, godW, affW2)`, so `witness_537`'s negations are not from
+empty graphs but hold because the fields are uninhabited at the
+premise's sort. Over the premise's sort: `witness_529` second limb,
+`witness_530` (antecedent ∧ both limbs at `mindW`/`godW`), `witness_531`
+(`eternal mindW` after the widening), `witness_532`, `witness_533`,
+`witness_534` (`passionibusObnoxius mindW` after the widening),
+`witness_535`, `witness_536`, `witness_538`. **No diagonal or reflexive
+instance in P5p29–P5p38**: the pairs are `(mindW, godW)`, `(mind2W, godW,
+affW1/affW2)`, `(mindW, thingW)`; the God slot is always `godW`.
+
+**Not carried (disclosed, plain).** 5p36's restriction *non quatenus
+infinitus est sed quatenus per essentiam humanæ mentis sub specie
+æternitatis consideratam explicari potest* is DROPPED from the formal
+content (not a field, not a premise; stated plainly at the field and at
+`prop_536`, priced in `hidem`); *infinito* (5p35) and *infiniti* (5p36)
+carry NO degree/infinity measure (GAP-47 family), and 1d6's *absolute
+infinitus* is not re-asserted as `absolutelyInfinite`; *pars* (5p36) has
+NO part/whole mereology; *in natura* (5p37) is NOT a predicate (`Thing`
+is the domain); the modal *possit* (5p37) is the field name `potest`, not
+a modality operator; *necessario* (5p30, 5p33) is the theorem's assertion
+/ priced in the bridges; *non nisi* (5p34) is the implication, not a
+temporal operator; the *quicquid … eo* universal object of 5p32 is
+FOLDED into the unary field (a disclosed narrowing); the proportional
+*quo plures … eo* (5p38) and the comparatives *minus* (5p38) have NO
+counting/degree; *mortem* (5p38) folded into the field name (no
+death-item); *nostra* (5p30), *intelligimus*/*delectamur* (5p32) are
+re-indexed onto the mind `m`; 5p29's *ex eo non … sed ex eo* is a
+conjunction of a negation with an affirmation (no causal-explanatory
+operator); 5p37's *sive* pairs two formulations, neither a negation.
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
+— all run. Registry 1135 → 1183 rows; theorems 485 → 505; incipits 1784 →
+1860.

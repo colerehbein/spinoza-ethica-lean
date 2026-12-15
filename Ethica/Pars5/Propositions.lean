@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars V — De potentia intellectus seu de libertate humana
-  Propositions P5p1–P5p28 (the opening of Part V; then the affect
+  Propositions P5p1–P5p38 (the opening of Part V; then the affect
   analysis through P5p9–P5p18: the less harmful affect referred to many
   causes, the power of ordering bodily affections, the frequency and
   mind-occupation of images, images joined to clearly understood things,
@@ -14,7 +14,15 @@
   proportional understanding of singular things and God, the highest
   virtue as third-kind understanding, the desire proportioned to aptness,
   the acquiescence born of the third kind, and the origin of that desire
-  in the second kind of knowledge)
+  in the second kind of knowledge; then the *amor Dei intellectualis*
+  block P5p29–P5p38: understanding under the form of eternity and the
+  body's present existence, the mind's knowledge of God, the third kind's
+  dependence on the mind as formal cause, delight accompanied by the idea
+  of God, the eternity of the intellectual love, the mind's passion
+  liability only during the body, God's infinite intellectual love of
+  himself, the mind's love as God's own love and part of the infinite
+  love, the indestructibility of the intellectual love, and the
+  diminishing of evil affects and of the fear of death)
 
   Sources: texts/ethica5_la.txt (Latin Library, public domain);
   texts/en_part5_elwes.txt (Elwes 1883, public domain). Citation
@@ -119,14 +127,52 @@
            field. No scholium/corollary.
     P5p28 — priced (two §5 bridges `hprimo`/`hsecundo`; cites 2p40s2,
            affect def 1; three new unary fields). No scholium/corollary.
+    P5p29 — PACKAGING, priced (two §5 bridges `hnonEx`/`hess`; cites
+           5p21, 2p26, 1d8+expl, 2p44c2, 5p23, 2p13; three new fields).
+           Scholium 5p29n deferred.
+    P5p30 — PACKAGING, priced (two §5 bridges `hcognDeum`/`hscit`; cites
+           1d8; the conclusion is the *quatenus … eatenus* conditional;
+           two new fields; `deumCognoscit` reused). No scholium/corollary.
+    P5p31 — PACKAGING, priced (one §5 bridge `hpend`; cites 5p29, 5p21,
+           5p23, 5p30, 2p46, 2p40s2, 3d1; the conclusion is the
+           conditional `eternal m → …`; one new field). Scholium 5p31n
+           deferred.
+    P5p32 — PACKAGING, priced (two §5 bridges `hdelect`/`hconcom`; cites
+           5p27, affect def 25, 5p30; two new fields). Corollary 5p32c
+           (where *amor Dei intellectualis* is NAMED) deferred.
+    P5p33 — PACKAGING, priced (one §5 bridge `haeternus`; cites 5p31 and
+           Part I Axioma 3 — a content-free placeholder, NOT called —
+           plus the 5p32c corollary, deferred; two new fields:
+           `amorDeiIntellectualis`, `amorDeiIntellectualisEstAeternus`).
+           Scholium 5p33n deferred.
+    P5p34 — PACKAGING, priced (one §5 bridge `hobnoxius`; cites 2p17s,
+           2p16c2, general affect def, 5p21; NO new field:
+           `passionibusObnoxius` and `duranteCorpore` reused).
+           Corollary 5p34c and Scholium 5p34n deferred.
+    P5p35 — PACKAGING, priced (one §5 bridge `hamat`; cites 1d6, 2d6, 2p3,
+           1p11, 1d1 and the deferred 5p32c corollary; one new field).
+           No scholium/corollary.
+    P5p36 — PACKAGING+CONSUMES (DUAL label): consumes `prop_535` (real
+           call, *per propositionem præcedentem*) plus its bridge `hamat`
+           passed through and two bridges `hidem`/`hpars`; cites 5p32,
+           3p3, 1p25c, 2p11c, 5p32c (deferred); two new fields; subject
+           reuses `amorDeiIntellectualis`. Corollary 5p36c and Scholium
+           5p36n deferred.
+    P5p37 — PACKAGING+CONSUMES (DUAL label): consumes `prop_533` (real
+           call, *per propositiones 33 et 29 hujus*) plus its bridge
+           `haeternus` passed through and two bridges `hcontra`/`htollere`;
+           two new three-place fields. Scholium 5p37n deferred.
+    P5p38 — PACKAGING, priced (two §5 bridges `hpatitur`/`htimet`; cites
+           2p11, 5p23, 5p29, 5p37, 4p30, 5p21; three new fields).
+           Scholium 5p38n deferred.
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
   per TRANSPARENCY rule 8); P5p7 carries BOTH labels — DERIVED (its proof
   genuinely consumes the stated Axioma I) and PACKAGING (dual label as at
   4p56: the proof is still a bridge instantiation); P5p10, P5p14, P5p23,
-  P5p25 and P5p27 carry the dual label PACKAGING+CONSUMES because they
-  genuinely call `prop_501`, `prop_504`, `prop_522`, `prop_524` and
-  `prop_525` respectively. Every L11 name-vs-conclusion flag is at the
+  P5p25, P5p27, P5p36 and P5p37 carry the dual label PACKAGING+CONSUMES
+  because they genuinely call `prop_501`, `prop_504`, `prop_522`,
+  `prop_524`, `prop_525`, `prop_535` and `prop_533` respectively. Every L11 name-vs-conclusion flag is at the
   theorem and its registry row. The P5p9–P5p18 block adds 24 new
   `Pars5World` vocabulary fields (all reconciled at the field and ont5-*
   rows) and four deferred rows (`5p10n`, `5p17c`, `5p18c`, `5p18n`). The
@@ -136,7 +182,14 @@
   the text (5p21's `imaginatur`/`recordatur`, 5p22's `Idea`/`ideaOf`/
   `subSpecieAeternitatis`/`InGod`, 5p23's `pertinetEssentiae`/`eternal`
   are reused) and its chain is real: `prop_523` consumes `prop_522`,
-  `prop_525` consumes `prop_524`, `prop_527` consumes `prop_525`.
+  `prop_525` consumes `prop_524`, `prop_527` consumes `prop_525`. The
+  P5p29–P5p38 block adds 18 further `Pars5World` vocabulary fields (all
+  reconciled at the field and ont5-* rows) and ten deferred rows
+  (`5p29n`, `5p31n`, `5p32c`, `5p33n`, `5p34c`, `5p34n`, `5p36c`,
+  `5p36n`, `5p37n`, `5p38n`); it adds NO vocabulary where existing fields
+  carry the text (5p34's `passionibusObnoxius` and `duranteCorpore`
+  reused; 5p30's first limb reuses `deumCognoscit`) and its chain is
+  real: `prop_536` consumes `prop_535` and `prop_537` consumes `prop_533`.
 -/
 
 import Ethica.Pars5.Definitions
@@ -1641,5 +1694,593 @@ theorem prop_528_cupiditasTertioGenereExPrimoNonOriturExSecundoOritur
     ¬ cupiditasCognoscendiTertioGenereExPrimoOritur m ∧
       cupiditasCognoscendiTertioGenereExSecundoOritur m :=
   ⟨hprimo m hm hcupiditas, hsecundo m hm hcupiditas⟩
+
+/-- **Prop. V.29** — whatsoever the mind understands under the form of
+    eternity, it understands not because it conceives the body's present
+    actual existence, but because it conceives the body's essence under
+    the form of eternity (registry row 5p29).
+
+    LA: *Quicquid mens sub specie æternitatis intelligit, id ex eo non
+    intelligit quod corporis præsentem actualem existentiam concipit sed
+    ex eo quod corporis essentiam concipit sub specie æternitatis.*
+    EN (Elwes): "Whatsoever the mind understands under the form of
+    eternity, it does not understand by virtue of conceiving the present
+    actual existence of the body, but by virtue of conceiving the essence
+    of the body under the form of eternity."
+
+    Demonstratio (quoted, close): *Quatenus mens præsentem sui corporis
+    existentiam concipit eatenus durationem concipit quæ tempore
+    determinari potest et eatenus tantum potentiam habet concipiendi res
+    cum relatione ad tempus (per propositionem 21 hujus et propositionem
+    26 partis II). At æternitas per durationem explicari nequit (per
+    definitionem 8 partis I et ipsius explicationem) … quia de natura
+    rationis est res sub specie æternitatis concipere (per II corollarium
+    propositionis 44 partis II) et ad mentis naturam etiam pertinet
+    corporis essentiam sub specie æternitatis concipere (per
+    propositionem 23 hujus) et præter hæc duo nihil aliud ad mentis
+    essentiam pertinet (per propositionem 13 partis II) ergo hæc potentia
+    concipiendi res sub specie æternitatis ad mentem non pertinet nisi
+    quatenus corporis essentiam sub specie æternitatis concipit. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges from `Mens m` — `hnonEx`
+    yielding the first limb (for every `x` the mind understands under the
+    form of eternity, it does not conceive the body's present actual
+    existence) and `hess` yielding the second (it conceives the body's
+    essence under the form of eternity). The bridges price the
+    demonstration's grounds: 5p21, 2p26, 1d8 and its explication
+    (`hnonEx`, the duration/eternity argument) and 2p44c2, 5p23, 2p13
+    (`hess`, the two things that belong to the mind's essence).
+    **VOCABULARY (L4/L7/L8)**: three new fields —
+    `intelligitSubSpecieAeternitatis` (binary over (mind, thing);
+    reconciled with `intelligit` and Pars II's `subSpecieAeternitatis r x`,
+    NOT identified with the latter whose first slot is an idea),
+    `concipitCorporisPraesentemActualemExistentiam` (unary over the mind,
+    body folded in; reconciled with `duranteCorpore`, `CorpusHumanum`,
+    `duratioIndefinita`) and
+    `concipitCorporisEssentiamSubSpecieAeternitatis` (unary over the mind;
+    reconciled with `subSpecieAeternitatis` and the sibling just named).
+    **Disclosed (L7)**: the *quicquid* universal is the theorem's `∀ x`,
+    the *ex eo non … sed ex eo* contrast is the conjunction of a negation
+    (`hnonEx`'s `¬`) with an affirmation (no causal-explanatory operator;
+    the *eatenus* of the demonstration is folded into the bridges);
+    *præsentem actualem* are in the name, no present-time operator.
+    **No CONSUMED claim (L5, disclosed)**: 5p21 (`prop_521`), 5p23
+    (`prop_523`), 2p44c2 (`prop_244c2_subSpecieAeternitatis`) and 2p13
+    (`prop_213_mindObjectIsBody`) are mechanised and NOT called — their
+    conclusions (the two `duranteCorpore` conditionals; the destruction/
+    remainder pair; the idea-premise `subSpecieAeternitatis`; the 2p13
+    idea-of-essence biconditional direction) are not this proposition's
+    two limbs, which are priced in the bridges; 2p26 is unmechanised and
+    priced in `hnonEx`; 1d8 is a `def` (Def. VIII), not a proposition.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the source of
+    the understanding; the conclusion conjoins the universal negative
+    limb with the body's-essence affirmation. The Scholium 5p29n (*Res
+    duobus modis a nobis ut actuales concipiuntur …*, citing 2p45 and its
+    scholium) is deferred (row 5p29n). Registry row 5p29. -/
+theorem prop_529_quidquidMensSubSpecieAeternitatisIntelligitExCorporeEssentia
+    (m : Thing) (hm : Mens m)
+    (hnonEx : ∀ (m' x' : Thing), Mens m' → intelligitSubSpecieAeternitatis m' x' →
+      ¬ concipitCorporisPraesentemActualemExistentiam m')
+    (hess : ∀ (m' : Thing), Mens m' → concipitCorporisEssentiamSubSpecieAeternitatis m') :
+    (∀ x : Thing, intelligitSubSpecieAeternitatis m x →
+      ¬ concipitCorporisPraesentemActualemExistentiam m) ∧
+      concipitCorporisEssentiamSubSpecieAeternitatis m :=
+  ⟨fun x hx => hnonEx m x hm hx, hess m hm⟩
+
+/-- **Prop. V.30** — our mind, in so far as it knows itself and the body
+    under the form of eternity, has necessarily a knowledge of God, and
+    knows that it is in God and is conceived through God (registry row
+    5p30).
+
+    LA: *Mens nostra quatenus se et corpus sub æternitatis specie
+    cognoscit eatenus Dei cognitionem necessario habet scitque se in Deo
+    esse et per Deum concipi.*
+    EN (Elwes): "Our mind, in so far as it knows itself and the body under
+    the form of eternity, has to that extent necessarily a knowledge of
+    God, and knows that it is in God, and is conceived through God."
+
+    Demonstratio (quoted, close): *Æternitas est ipsa Dei essentia
+    quatenus hæc necessariam involvit existentiam (per definitionem 8
+    partis I). Res igitur sub specie æternitatis concipere est res
+    concipere quatenus per Dei essentiam ut entia realia concipiuntur
+    sive quatenus per Dei essentiam involvunt existentiam adeoque mens
+    nostra quatenus se et corpus sub specie æternitatis concipit eatenus
+    Dei cognitionem necessario habet scitque etc. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the *quatenus … eatenus*
+    conditional from the new antecedent field to the two limbs, via two §5
+    bridges (`hcognDeum`, `hscit`) which price 1d8 (the demonstration's
+    single citation) and the *scitque* clause. **VOCABULARY (L4/L7/L8)**:
+    two new fields — `cognoscitSeEtCorpusSubSpecieAeternitatis` (unary over
+    the mind, reflexive *se* and *corpus* folded in; reconciled with
+    `intelligitSubSpecieAeternitatis` (5p29, different verb), Pars II's
+    `subSpecieAeternitatis r x` and `clareEtDistincteIntelligit`) and
+    `scitSeInDeoEsseEtPerDeumConcipi` (binary over (mind, God); the *in
+    Deo esse* and *per Deum concipi* folded into ONE field; reconciled
+    with `InGod`, which has no God argument and is defined on the chosen
+    witness, and with `deumCognoscit`) — and the first limb reuses Pars
+    IV's `deumCognoscit m` (P4p28's *Deum cognoscere*) UNCHANGED, with its
+    role disclosed: that field has no God slot (the object is in the
+    name), so the `IsGod g` premise is used by `hscit` only, not by the
+    first limb. **Disclosed (L7)**: *nostra* ("our") is the mind `m`;
+    *necessario* is the theorem's assertion (no modal operator; the
+    necessity is priced in the bridges); *eatenus* is the antecedent
+    `cognoscitSeEtCorpusSubSpecieAeternitatis m`, not a degree.
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites only
+    1d8 (a `def`, Def. VIII), so there is no mechanised proposition to
+    call; 5p22's `subSpecieAeternitatis` field is reconciled but not
+    used (no idea slot here). **NAME VS CONCLUSION (flagged, L11)**: the
+    name states the necessary knowledge of God and the knowing-that; the
+    conclusion is the conditional to `deumCognoscit m ∧
+    scitSeInDeoEsseEtPerDeumConcipi m g`. No scholium or corollary at
+    P5p30 (verified). Registry row 5p30. -/
+theorem prop_530_mensSeEtCorpusSubSpecieAeternitatisCognoscitDeumCognoscit
+    (m g : Thing) (hm : Mens m) (hg : IsGod g)
+    (hcognDeum : ∀ (m' : Thing), Mens m' → cognoscitSeEtCorpusSubSpecieAeternitatis m' →
+      deumCognoscit m')
+    (hscit : ∀ (m' g' : Thing), Mens m' → IsGod g' →
+      cognoscitSeEtCorpusSubSpecieAeternitatis m' → scitSeInDeoEsseEtPerDeumConcipi m' g') :
+    cognoscitSeEtCorpusSubSpecieAeternitatis m →
+      deumCognoscit m ∧ scitSeInDeoEsseEtPerDeumConcipi m g :=
+  fun hc => ⟨hcognDeum m hm hc, hscit m g hm hg hc⟩
+
+/-- **Prop. V.31** — the third kind of knowledge depends on the mind as
+    on its formal cause, in so far as the mind itself is eternal (registry
+    row 5p31).
+
+    LA: *Tertium cognitionis genus pendet a mente tanquam a formali causa
+    quatenus mens ipsa æterna est.*
+    EN (Elwes): "The third kind of knowledge depends on the mind, as its
+    formal cause, in so far as the mind itself is eternal."
+
+    Demonstratio (quoted, close): *Mens nihil sub æternitatis specie
+    concipit nisi quatenus sui corporis essentiam sub æternitatis specie
+    concipit (per propositionem 29 hujus) hoc est (per propositiones 21 et
+    23 hujus) nisi quatenus æterna est adeoque (per propositionem
+    præcedentem) quatenus æterna est, Dei habet cognitionem, quæ quidem
+    cognitio est necessario adæquata (per propositionem 46 partis II) ac
+    proinde mens quatenus æterna est, ad illa omnia cognoscendum est apta
+    quæ ex data hac Dei cognitione consequi possunt (per propositionem 40
+    partis II) … cujus propterea mens (per definitionem 1 partis III)
+    quatenus æterna est, causa est adæquata seu formalis. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the conditional `eternal m →
+    tertiumCognitionisGenusPendetAMenteUtAFormaliCausa m`, the
+    *quatenus mens ipsa æterna est* being the antecedent (reusing Pars I's
+    `eternal` — no new "eternal" field and no type-shift, L8), with one §5
+    bridge `hpend` pricing 5p29, 5p21, 5p23, 5p30, 2p46, 2p40s2 and 3d1
+    (*definitionem 1 partis III*, the adequate/formal-cause definition).
+    **VOCABULARY (L4/L7/L8)**: one new unary field
+    `tertiumCognitionisGenusPendetAMenteUtAFormaliCausa` (over the mind;
+    reconciled with Pars II's `cognitioTertiiGeneris x` (an item IS
+    knowledge of the third kind — a different predicate), with Pars III's
+    `CausaAdequata`/`CausaInadaequata` and `Actio`; no `formalisCausa`
+    field exists in the register; *tanquam a formali causa* folded into
+    the name, no kind argument). **Disclosed (L7)**: the *nisi quatenus*
+    chain of the demonstration is not a formal operator (priced in
+    `hpend`); *necessario* is priced there too. **No CONSUMED claim (L5,
+    disclosed)**: 5p29 (`prop_529`), 5p21 (`prop_521`), 5p23 (`prop_523`)
+    and 5p30 (`prop_530`) are mechanised and NOT called — 5p29's
+    conclusion is the understanding-source conjunction, 5p21's the two
+    `duranteCorpore` conditionals, 5p23's the destruction/remainder pair
+    and 5p30's the self-knowledge conditional; none is this proposition's
+    *pendet a mente ut a formali causa* limb, which is priced in `hpend`;
+    2p46 and 2p40s2 are unmechanised and priced there; 3d1 is a `def`
+    (`Actio`/`CausaAdequata` pair), not a proposition. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states the dependence of the
+    third kind on the mind as formal cause; the conclusion is the
+    conditional at `m`. The Scholium 5p31n (*Quo igitur unusquisque hoc
+    cognitionis genere plus pollet …*) is deferred (row 5p31n). Registry
+    row 5p31. -/
+theorem prop_531_tertiumCognitionisGenusPendetAMenteUtAFormaliCausa
+    (m : Thing) (hm : Mens m)
+    (hpend : ∀ (m' : Thing), Mens m' → eternal m' →
+      tertiumCognitionisGenusPendetAMenteUtAFormaliCausa m') :
+    eternal m → tertiumCognitionisGenusPendetAMenteUtAFormaliCausa m :=
+  fun he => hpend m hm he
+
+/-- **Prop. V.32** — whatsoever we understand by the third kind of
+    knowledge, we take delight in, and that with the accompanying idea of
+    God as cause (registry row 5p32).
+
+    LA: *Quicquid intelligimus tertio cognitionis genere, eo delectamur
+    et quidem concomitante idea Dei tanquam causa.*
+    EN (Elwes): "Whatsoever we understand by the third kind of knowledge,
+    we take delight in, and our delight is accompanied by the idea of God
+    as cause."
+
+    Demonstratio (quoted, close): *Ex hoc cognitionis genere summa quæ
+    dari potest mentis acquiescentia (per propositionem 27 hujus) hoc est
+    (per 25 affectuum definitionem) lætitia oritur eaque concomitante
+    idea sui et consequenter (per propositionem 30 hujus) concomitante
+    etiam idea Dei tanquam causa. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges from `Mens m`, one per limb
+    (`hdelect`, `hconcom`), pricing 5p27, affect definition 25
+    (*Acquiescentia in se ipso* = *lætitia concomitante idea sui*), 5p30
+    and the *concomitante idea* clause (which Pars III leaves unencoded —
+    disclosed there and here). **VOCABULARY (L4/L7/L8)**: two new unary
+    fields — `delectaturTertioCognitionisGenere` (the *quicquid … eo*
+    universal object FOLDED into the name: no object argument, a disclosed
+    narrowing of the text's object slot; reconciled with `Laetitia` and
+    `exTertioCognitionisGenereOriturSummaMentisAcquiescentia`) and
+    `concomitanteIdeaDeiTanquamCausa` (the *concomitante* clause as a
+    whole predication over the mind; reconciled with `Amor m x` (3d6's
+    *lætitia concomitante idea*) and `deumCognoscit`; NO accompaniment
+    relation exists in the register). **Disclosed (L7)**: the Latin's
+    *intelligimus*/*delectamur* ("we") is re-indexed onto the mind `m`;
+    *quidem* is the second conjunct; *tanquam causa* folded into the name;
+    no degree. **No CONSUMED claim (L5, disclosed)**: 5p27 (`prop_527`)
+    and 5p30 (`prop_530`) are mechanised and NOT called — 5p27's
+    conclusion is the acquiescence field, 5p30's the self-knowledge
+    conditional, and neither matches the two limbs priced in `hdelect` /
+    `hconcom`; affect definition 25 is a `def` (3ad25). **NAME VS
+    CONCLUSION (flagged, L11)**: the name states the delight and its
+    accompaniment; the conclusion conjoins the two fields at `m`. The
+    Corollary 5p32c (*Ex tertio cognitionis genere oritur necessario amor
+    Dei intellectualis … hoc est quod amorem Dei intellectualem voco*) —
+    the place where the term *amor Dei intellectualis* is NAMED — is
+    deferred (row 5p32c); the term itself is mechanised from P5p33 on
+    (`amorDeiIntellectualis`). Registry row 5p32. -/
+theorem prop_532_quidquidTertioCognitionisGenereIntelligimusDelectamur
+    (m : Thing) (hm : Mens m)
+    (hdelect : ∀ (m' : Thing), Mens m' → delectaturTertioCognitionisGenere m')
+    (hconcom : ∀ (m' : Thing), Mens m' → concomitanteIdeaDeiTanquamCausa m') :
+    delectaturTertioCognitionisGenere m ∧ concomitanteIdeaDeiTanquamCausa m :=
+  ⟨hdelect m hm, hconcom m hm⟩
+
+/-- **Prop. V.33** — the intellectual love of God, which arises from the
+    third kind of knowledge, is eternal (registry row 5p33).
+
+    LA: *Amor Dei intellectualis qui ex tertio cognitionis genere oritur,
+    est æternus.*
+    EN (Elwes): "The intellectual love of God, which arises from the third
+    kind of knowledge, is eternal."
+
+    Demonstratio (quoted, close): *Tertium enim cognitionis genus (per
+    propositionem 31 hujus et axioma 3 partis I) est æternum adeoque (per
+    idem axioma partis I) amor qui ex eodem oritur, est etiam necessario
+    æternus. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `haeternus` from `Mens m`,
+    `IsGod g` and `amorDeiIntellectualis m g` to
+    `amorDeiIntellectualisEstAeternus m g`. The bridge prices 5p31, the
+    Part I *Axioma 3* and the *necessario* modality. **Disclosed about
+    Axioma 3 (L5)**: `Pars1Axioms.ax3_causationDeterminate` is a
+    CONTENT-FREE PLACEHOLDER (`True`, GAP-7; the register itself says
+    "DO NOT REFERENCE in proofs"), so the text's *per axioma 3 partis I*
+    cannot be a call and is NOT claimed as one — the step is priced in
+    `haeternus`; 5p31 (`prop_531`) is mechanised and NOT called (its
+    conclusion is the *pendet a mente ut a formali causa* conditional, not
+    the eternity of the third kind or of the love; note also that
+    `prop_531`'s conclusion is itself a conditional on `eternal m`, so its
+    conclusion is not a free-standing "the third kind is eternal").
+    **VOCABULARY (L4/L7/L8)**: two new fields — `amorDeiIntellectualis`
+    (binary over (mind, God); *Amor Dei intellectualis*, named in the
+    deferred 5p32c corollary and here; reconciled with Pars III's `Amor`,
+    NOT identified with it — the 5p32c differential *quatenus Deum
+    æternum esse intelligimus* is not asserted by the bare field) and
+    `amorDeiIntellectualisEstAeternus` (binary; reconciled with Pars I's
+    `eternal : Thing → Prop`, which cannot carry this predication because
+    the love is a `Prop`-level relation and not an element — `eternal` is
+    NOT type-shifted, L8). **NAME VS CONCLUSION (flagged, L11)**: the name
+    states that the intellectual love of God is eternal; the conclusion is
+    the eternity field at `(m, g)`. The Scholium 5p33n (*Quamvis hic erga
+    Deum amor principium non habuerit …*) is deferred (row 5p33n);
+    registry row 5p33. -/
+theorem prop_533_amorDeiIntellectualisEstAeternus
+    (m g : Thing) (hm : Mens m) (hg : IsGod g) (hamor : amorDeiIntellectualis m g)
+    (haeternus : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      amorDeiIntellectualisEstAeternus m' g') :
+    amorDeiIntellectualisEstAeternus m g :=
+  haeternus m g hm hg hamor
+
+/-- **Prop. V.34** — the mind is, only while the body endures, subject to
+    those emotions which are attributable to passions (registry row
+    5p34).
+
+    LA: *Mens non nisi durante corpore obnoxia est affectibus qui ad
+    passiones referuntur.*
+    EN (Elwes): "The mind is, only while the body endures, subject to
+    those emotions which are attributable to passions."
+
+    Demonstratio (quoted, close): *Imaginatio est idea qua mens rem
+    aliquam ut præsentem contemplatur (vide ejus definitionem in scholio
+    propositionis 17 partis II) quæ tamen magis corporis humani præsentem
+    constitutionem quam rei externæ naturam indicat (per II corollarium
+    propositionis 16 partis II). Est igitur affectus (per generalem
+    affectuum definitionem) imaginatio quatenus corporis præsentem
+    constitutionem indicat atque adeo (per propositionem 21 hujus) mens
+    non nisi durante corpore obnoxia est affectibus qui ad passiones
+    referuntur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the conditional
+    `passionibusObnoxius m → duranteCorpore m`, with one §5 bridge
+    `hobnoxius` pricing 2p17s (the definition of imagination), 2p16c2, the
+    general definition of the affects and 5p21. **NO NEW VOCABULARY (L4,
+    disclosed)**: both limbs reuse existing fields UNCHANGED —
+    `passionibusObnoxius m` (Pars IV, P4p32's *homines passionibus sunt
+    obnoxii*) and `duranteCorpore m` (P5p21). The role of
+    `passionibusObnoxius` is disclosed: P4p32's subject is *homines* and
+    its own antecedent (the *conflictatur* clause) is NOT re-asserted
+    here — the subject of 5p34 is *Mens*, and the *affectibus qui ad
+    passiones referuntur* clause is carried by the field's reading, not by
+    a new field; `Passio`, `affectibusPassionumConflictatur` and
+    `Patitur` are reconciled and not used. **Disclosed (L7)**: the *non
+    nisi* ("only while") is the implication `passionibusObnoxius m →
+    duranteCorpore m`, not a temporal operator; *obnoxia* is the field's
+    word. **No CONSUMED claim (L5, disclosed)**: 5p21 (`prop_521`) is
+    mechanised and NOT called — its conclusion is the pair of
+    `imaginatur`/`recordatur` conditionals, not the passion-liability
+    step, which is priced in `hobnoxius`; 2p17s, 2p16c2 and the general
+    affect definition are not mechanised propositions (a scholium, a
+    corollary and a definition). **NAME VS CONCLUSION (flagged, L11)**:
+    the name states the during-the-body restriction of the passions; the
+    conclusion is the implication at `m`. The Corollary 5p34c (*Hinc
+    sequitur nullum amorem præter amorem intellectualem esse æternum*)
+    and the Scholium 5p34n (*Si ad hominum communem opinionem
+    attendamus …*) are deferred (rows 5p34c, 5p34n). Registry row 5p34. -/
+theorem prop_534_mensNonNisiDuranteCorporePassionibusObnoxia
+    (m : Thing) (hm : Mens m)
+    (hobnoxius : ∀ (m' : Thing), Mens m' → passionibusObnoxius m' → duranteCorpore m') :
+    passionibusObnoxius m → duranteCorpore m :=
+  fun h => hobnoxius m hm h
+
+/-- **Prop. V.35** — God loves himself with an infinite intellectual love
+    (registry row 5p35).
+
+    LA: *Deus se ipsum amore intellectuali infinito amat.*
+    EN (Elwes): "God loves himself with an infinite intellectual love."
+
+    Demonstratio (quoted, close): *Deus est absolute infinitus (per
+    definitionem 6 partis I) hoc est (per definitionem 6 partis II) Dei
+    natura gaudet infinita perfectione idque (per propositionem 3 partis
+    II) concomitante idea sui hoc est (per propositionem 11 et
+    definitionem 1 partis I) idea suæ causæ et hoc est quod in corollario
+    propositionis 32 hujus amorem intellectualem esse diximus.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hamat` from `IsGod g` to the
+    unary `deusSeIpsumAmatAmoreIntellectualiInfinito g`. The bridge prices
+    1d6 (*absolute infinitus*), 2d6 (*natura gaudet infinita
+    perfectione*), 2p3 (*concomitante idea sui*), 1p11 and 1d1, and the
+    5p32c corollary (deferred row 5p32c — the text's own pointer for
+    *hoc est quod … amorem intellectualem esse diximus*). **VOCABULARY
+    (L4/L7/L8)**: one new unary field
+    `deusSeIpsumAmatAmoreIntellectualiInfinito` (over God; reconciled with
+    `Amor`, Pars I D6's *absolute infinitus*, `amorDeiIntellectualis`
+    (the mind's love: distinct — this one is God's own, self-directed) and
+    `expersPassionum` (the P5p17 unary-over-God pattern); the reflexive
+    *se ipsum* and *amore intellectuali* folded into the name).
+    **Disclosed (L7)**: *infinito* has NO degree/infinity measure
+    (GAP-47 family) — and the text's *absolute infinitus* (1d6) is NOT
+    re-asserted as `absolutelyInfinite`; *gaudet* (rejoices) is priced in
+    `hamat`, not encoded.    **No CONSUMED claim (L5, disclosed)**: 1d6, 2d6 and 1d1 are `def`s,
+    not propositions; 2p3 (`prop_23_ideasOfFollowers`, conclusion `∃ i,
+    Idea i ∧ ideaOf i x ∧ InGod hexists i`) and 1p11 (`prop_11_conditional`)
+    are mechanised and NOT called — both are cited only for the
+    *concomitante idea sui* / *idea suæ causæ* clause, which is priced in
+    `hamat`, and neither conclusion is that clause; the 5p32c corollary
+    (*hoc est quod in corollario propositionis 32 hujus amorem
+    intellectualem esse diximus*) is DEFERRED (row 5p32c) and not
+    mechanised.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states God's infinite
+    intellectual love of himself; the conclusion is the field at `g`. No
+    scholium or corollary at P5p35 (verified). Registry row 5p35. -/
+theorem prop_535_deusSeIpsumAmatAmoreIntellectualiInfinito
+    (g : Thing) (hg : IsGod g)
+    (hamat : ∀ (g' : Thing), IsGod g' → deusSeIpsumAmatAmoreIntellectualiInfinito g') :
+    deusSeIpsumAmatAmoreIntellectualiInfinito g :=
+  hamat g hg
+
+/-- **Prop. V.36** — the intellectual love of the mind towards God is
+    that very love of God whereby God loves himself, not in so far as he
+    is infinite, but in so far as he can be explained through the essence
+    of the human mind regarded under the form of eternity; in other words,
+    the intellectual love of the mind towards God is part of the infinite
+    love wherewith God loves himself (registry row 5p36).
+
+    LA: *Mentis amor intellectualis erga Deum est ipse Dei amor quo Deus
+    se ipsum amat, non quatenus infinitus est sed quatenus per essentiam
+    humanæ mentis sub specie æternitatis consideratam explicari potest
+    hoc est mentis erga Deum amor intellectualis pars est infiniti amoris
+    quo Deus se ipsum amat.*
+    EN (Elwes): "The intellectual love of the mind towards God is that
+    very love of God whereby God loves himself, not in so far as he is
+    infinite, but in so far as he can be explained through the essence of
+    the human mind regarded under the form of eternity; in other words,
+    the intellectual love of the mind towards God is part of the infinite
+    love wherewith God loves himself."
+
+    Demonstratio (quoted, close): *Hic mentis amor ad mentis actiones
+    referri debet (per corollarium propositionis 32 hujus et per
+    propositionem 3 partis III) qui proinde actio est qua mens se ipsam
+    contemplatur concomitante idea Dei tanquam causa (per propositionem 32
+    hujus et ejus corollarium) hoc est (per corollarium propositionis 25
+    partis I et corollarium propositionis 11 partis II) actio qua Deus
+    quatenus per mentem humanam explicari potest, seipsum contemplatur
+    concomitante idea sui atque adeo (per propositionem præcedentem) hic
+    mentis amor pars est infiniti amoris quo Deus seipsum amat. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_535_deusSeIpsumAmatAmoreIntellectualiInfinito` (real call,
+    *per propositionem præcedentem*)**: the demonstration's last step is
+    the preceding proposition; `prop_535` is called on `g` with its
+    bridge `hamat` to yield `deusSeIpsumAmatAmoreIntellectualiInfinito g`,
+    which both §5 bridges `hidem` and `hpars` take as an argument. **DUAL
+    label PACKAGING+CONSUMES** (the 4p56 / P5p7 / P5p23 precedent).
+    **VOCABULARY (L4/L7/L8)**: two new binary fields —
+    `amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat` and
+    `amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat` (the *hoc
+    est* restatement: distinct fields, neither defined from the other);
+    the subject reuses `amorDeiIntellectualis m g` (P5p33) UNCHANGED. Both
+    are reconciled with `Amor`, `amorDeiIntellectualis`,
+    `deusSeIpsumAmatAmoreIntellectualiInfinito`. **Disclosed (L7)**: the
+    restriction *"non quatenus infinitus est sed quatenus per essentiam
+    humanæ mentis sub specie æternitatis consideratam explicari potest"*
+    is DROPPED from the formal content — it is not a field, not a premise,
+    and is not encoded; it is priced in `hidem` (plainly stated here: the
+    identity predicate carries no *quatenus* restriction). *pars* has NO
+    part/whole mereology; *infiniti* has no degree measure (GAP-47
+    family); the identity is a field, not an equation `amorDeiIntellectualis
+    = …` (L8). **No other CONSUMED claim (L5)**: 5p32 (`prop_532`) is
+    mechanised and NOT called — its conclusion `delectaturTertioCognitionisGenere
+    m ∧ concomitanteIdeaDeiTanquamCausa m` is not the identity/part step;
+    the 5p32c corollary is DEFERRED (row 5p32c); 3p3 (`prop_33_actionesExIdeisAdequatis`),
+    1p25c (`prop_25c`) and 2p11c (`prop_211c_mindWithinInfiniteIntellect`)
+    are mechanised and NOT called — their conclusions (the adequate-ideas
+    action claim, the mode/expression classification, the mind-within-the-
+    infinite-intellect corollary) are not the step, which is priced in
+    `hidem`/`hpars`. **NAME VS CONCLUSION (flagged, L11)**: the
+    name states the identity of the mind's love with God's love of
+    himself; the conclusion conjoins the two fields at `(m, g)`. The
+    Corollary 5p36c (*Hinc sequitur quod Deus quatenus seipsum amat,
+    homines amat …*) and the Scholium 5p36n (*Ex his clare intelligimus
+    qua in re nostra salus seu beatitudo seu libertas consistit …*) — the
+    latter containing the *sacris codicibus gloria* passage — are deferred
+    (rows 5p36c, 5p36n). Registry row 5p36. -/
+theorem prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat
+    (m g : Thing) (hm : Mens m) (hg : IsGod g) (hamor : amorDeiIntellectualis m g)
+    (hamat : ∀ (g' : Thing), IsGod g' → deusSeIpsumAmatAmoreIntellectualiInfinito g')
+    (hidem : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      deusSeIpsumAmatAmoreIntellectualiInfinito g' →
+      amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat m' g')
+    (hpars : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      deusSeIpsumAmatAmoreIntellectualiInfinito g' →
+      amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat m' g') :
+    amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat m g ∧
+      amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat m g := by
+  have h535 := prop_535_deusSeIpsumAmatAmoreIntellectualiInfinito g hg hamat
+  exact ⟨hidem m g hm hg hamor h535, hpars m g hm hg hamor h535⟩
+
+/-- **Prop. V.37** — there is nothing in nature which is contrary to this
+    intellectual love, or which can take it away (registry row 5p37).
+
+    LA: *Nihil in natura datur quod huic amori intellectuali sit
+    contrarium sive quod ipsum possit tollere.*
+    EN (Elwes): "There is nothing in nature, which is contrary to this
+    intellectual love, or which can take it away."
+
+    Demonstratio (quoted, close): *Hic intellectualis amor ex mentis
+    natura necessario sequitur quatenus ipsa ut æterna veritas per Dei
+    naturam consideratur (per propositiones 33 et 29 hujus). Si quid ergo
+    daretur quod huic amori esset contrarium, id contrarium esset vero et
+    consequenter id quod hunc amorem posset tollere, efficeret ut id quod
+    verum est, falsum esset, quod (ut per se notum) est absurdum. Ergo
+    nihil in natura datur etc. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_533_amorDeiIntellectualisEstAeternus` (real call, *per
+    propositiones 33 et 29 hujus*)**: `prop_533` is called on `(m, g)`
+    with its bridge `haeternus` passed through, to yield the eternity of
+    the intellectual love, which both §5 bridges `hcontra` and `htollere`
+    take as an argument (the demonstration's *æterna veritas*). **DUAL
+    label PACKAGING+CONSUMES**. **VOCABULARY (L4/L7/L8)**: two new
+    three-place fields — `contrariusAmoriIntellectuali m g x` and
+    `potestTollereAmoremIntellectualem m g x` (binary (mind, God) plus the
+    item `x`; reconciled with Pars III's symmetric `contrarius a b`,
+    `opponitur`, `destruit e x`, `Amor` and `amorDeiIntellectualis`; the
+    love is NOT reified as an argument — `contrarius a b` is not reused
+    (L8)). **Disclosed (L7)**: *in natura* is NOT a predicate — `Thing` is
+    the domain; *nihil* is the theorem's `∀`/`¬`; *sive* pairs two
+    formulations (`contrarius` / `tollere`), neither a negation of the
+    other; the modal *possit* is carried by the field name `potest`, not a
+    modality operator; the reductio (*id contrarium esset vero … falsum
+    esset*) is priced in the two bridges. **No other CONSUMED claim (L5,
+    disclosed)**: 5p29 (`prop_529`) is mechanised and cited (*per
+    propositiones 33 et 29 hujus*) and NOT called here — its conclusion
+    (the understanding-source conjunction) is not an argument of this
+    proposition's reductio; the *æterna veritas* step is priced in
+    `hcontra`/`htollere`. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states that nothing in nature is contrary to the intellectual love;
+    the conclusion conjoins the two universal negations. The Scholium
+    5p37n (*Partis quartæ axioma res singulares respicit …*) is deferred
+    (row 5p37n). Registry row 5p37. -/
+theorem prop_537_nihilContrariumAmoriIntellectuali
+    (m g : Thing) (hm : Mens m) (hg : IsGod g) (hamor : amorDeiIntellectualis m g)
+    (haeternus : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      amorDeiIntellectualisEstAeternus m' g')
+    (hcontra : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      amorDeiIntellectualisEstAeternus m' g' →
+      ∀ x : Thing, ¬ contrariusAmoriIntellectuali m' g' x)
+    (htollere : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      amorDeiIntellectualisEstAeternus m' g' →
+      ∀ x : Thing, ¬ potestTollereAmoremIntellectualem m' g' x) :
+    (∀ x : Thing, ¬ contrariusAmoriIntellectuali m g x) ∧
+      (∀ x : Thing, ¬ potestTollereAmoremIntellectualem m g x) := by
+  have h533 := prop_533_amorDeiIntellectualisEstAeternus m g hm hg hamor haeternus
+  exact ⟨hcontra m g hm hg hamor h533, htollere m g hm hg hamor h533⟩
+
+/-- **Prop. V.38** — in proportion as the mind understands more things by
+    the second and third kind of knowledge, it is less subject to those
+    emotions which are evil, and stands in less fear of death (registry row
+    5p38).
+
+    LA: *Quo plures res secundo et tertio cognitionis genere mens
+    intelligit, eo minus ipsa ab affectibus qui mali sunt, patitur et
+    mortem minus timet.*
+    EN (Elwes): "In proportion as the mind understands more things by the
+    second and third kind of knowledge, it is less subject to those
+    emotions which are evil, and stands in less fear of death."
+
+    Demonstratio (quoted, close): *Mentis essentia in cognitione consistit
+    (per propositionem 11 partis II); quo igitur mens plures res cognoscit
+    secundo et tertio cognitionis genere, eo major ejus pars remanet (per
+    propositiones 23 et 29 hujus) et consequenter (per propositionem
+    præcedentem) eo major ejus pars non tangitur ab affectibus qui nostræ
+    naturæ sunt contrarii hoc est (per propositionem 30 partis IV) qui
+    mali sunt. Quo itaque mens plures res secundo et tertio cognitionis
+    genere intelligit, eo major ejus pars illæsa manet et consequenter
+    minus ab affectibus patitur etc. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the *quo … eo* conditional
+    from the proportional field to the conjunction of the two comparatives,
+    via two §5 bridges (`hpatitur`, `htimet`) which price 2p11 (the mind's
+    essence is knowledge — the demonstration's opening), 5p23, 5p29, 5p37,
+    4p30 (*affectibus qui nostræ naturæ sunt contrarii … qui mali sunt*)
+    and 5p21. **VOCABULARY (L4/L7/L8)**: three new unary fields —
+    `quoPluresResSecundoEtTertioGenereIntelligit` (the proportional and the
+    *res* universal folded into the name with NO counting/degree, GAP-47
+    family; both kinds named; reconciled with
+    `quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (P5p24),
+    `cognitioSecundiGeneris`/`cognitioTertiiGeneris`, `intelligit`),
+    `minusPatiturAbAffectibusMalis` (reconciled with `Patitur`, `Malum`,
+    `Affectus` and P5p6's `minusAbAffectibusPatitur` — distinct) and
+    `mortemMinusTimet` (reconciled with `deNullaReMinusQuamDeMorteCogitat`
+    (P4p67) — distinct: thinking of nothing less than death ≠ fearing death
+    less). **Disclosed (L7)**: the *eo minus … eo major pars* proportions
+    are folded into the names with no measure; *mortem* is folded into
+    `mortemMinusTimet` (no death-item); the *mali sunt* clause is a
+    condition inside each field, not a call to `Malum`. **No CONSUMED
+    claim (L5, disclosed)**: 5p37 (`prop_537`), 5p23 (`prop_523`), 5p29
+    (`prop_529`) and 4p30 (`prop_430`-family) are mechanised and NOT called
+    — 5p37's conclusion (the two negated universals over a three-place
+    field) is about contrariety to the intellectual love, 5p23's the
+    destruction/remainder pair, 5p29's the understanding-source
+    conjunction; none is the *minus patitur* / *mortem minus timet* step,
+    which is priced in `hpatitur`/`htimet`; 2p11 is unmechanised and priced
+    there. **NAME VS CONCLUSION (flagged, L11)**: the name states the three
+    comparatives; the conclusion is the conditional to the conjunction of
+    the two affective ones. The Scholium 5p38n (*Hinc intelligimus id quod
+    in scholio propositionis 39 partis IV attigi …*) is deferred (row
+    5p38n). Registry row 5p38. -/
+theorem prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur
+    (m : Thing) (hm : Mens m)
+    (hpatitur : ∀ (m' : Thing), Mens m' → quoPluresResSecundoEtTertioGenereIntelligit m' →
+      minusPatiturAbAffectibusMalis m')
+    (htimet : ∀ (m' : Thing), Mens m' → quoPluresResSecundoEtTertioGenereIntelligit m' →
+      mortemMinusTimet m') :
+    quoPluresResSecundoEtTertioGenereIntelligit m →
+      minusPatiturAbAffectibusMalis m ∧ mortemMinusTimet m :=
+  fun hq => ⟨hpatitur m hm hq, htimet m hm hq⟩
 
 end Ethica.Pars5
