@@ -43,6 +43,7 @@ import Ethica.Pars3.Propositions
 import Ethica.Pars3.Models.Witness
 import Ethica.Pars3.Models.ExpressionWitness
 import Ethica.Pars3.Models.AversioWitness
+import Ethica.Pars3.Models.AffectusWitness
 import Ethica.Pars3.Models.ImitatioWitness
 import Ethica.Pars3.Models.UltimaWitness
 

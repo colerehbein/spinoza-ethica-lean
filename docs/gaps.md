@@ -3824,8 +3824,10 @@ thing expresses God's power), and from `augetPotentiam` /
 register statement ties them, no same-stem field for *potentiam ponere*
 existed. `spes` / `metus` are **not** added as fields: their definitions
 are affect definitions XII–XV of the text's list after P3p59 and row
-`3p18n2` quotes them unformalised (future-direction plus a degree of doubt,
-absent at this layer); P3p50 is stated at the joy/sadness level the
+`3p18n2` quoted them unformalised at the time (future-direction plus a
+degree of doubt, absent at this layer); they are now encoded as the defs
+`Spes` / `Metus` / `Securitas` / `Desperatio` at rows 3ad12–3ad15 (GAP-55),
+still not as `spes`/`metus` fields; P3p50 is stated at the joy/sadness level the
 scholium itself gives it (*per definitionem spei et metus … lætitiæ aut
 tristitiæ sunt causa*). The fresh witness world `Uw` (nine elements) is
 needed because P3p58/P3p59 require a joy action and a desire action
@@ -3890,6 +3892,102 @@ introduced; P3p51's two bridge hypotheses are the two demonstratio claims
 **Status**: ⏳ open (§5 hypotheses; GAP-54). Registry rows `3p50`–`3p59`
 (partial), one `ont3-*` row (proved — vocabulary), eleven deferred
 scholium/corollary rows, eleven model rows (rows 512 → 545).
+
+---
+
+## GAP-55 — the affect definitions after IV (AFFECTUUM DEFINITIONES V–XXIV): the new vocabulary and its disclosed clauses
+
+**Location**: `Ethica/Pars3/Definitions.lean` — the affect definitions
+`Contemptus`, `Propensio`, `Aversio`, `Devotio`, `Irrisio`, `Spes`, `Metus`,
+`Securitas`, `Desperatio`, `Gaudium`, `ConscientiaeMorsus`, `Commiseratio`,
+`Favor`, `Indignatio`, `Existimatio`, `Despectus`, `Invidia`, `Misericordia`
+(VI *Amor* and VII *Odium* are the existing primitives, not redefined);
+registry rows `3ad5`–`3ad24` (partial) and the seventeen new vocabulary rows
+`ont3-imaginatioParumTangens` / `ont3-imaginaturInesse` / `ont3-inconstans` /
+`ont3-dubitatDeEventu` / `ont3-causaDubitandiSublata` /
+`ont3-imagoReiPraeteritae` / `ont3-praeterSpemEvenit` / `ont3-Malum` /
+`ont3-evenit` / `ont3-benefecit` / `ont3-malefecit` / `ont3-plusJustoSentit` /
+`ont3-minusJustoSentit` / `ont3-contristaturExAlteriusFelicitate` /
+`ont3-gaudetExAlteriusMalo` / `ont3-gaudetExAlteriusBono` /
+`ont3-contristaturExAlteriusMalo` (proved — vocabulary). `docs/auxiliary_axioms.md`
+is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
+Every field added to `Pars3World` is unconstrained vocabulary, not an axiom;
+the class's satisfiability witness (`Ethica/Pars3/Models/Witness.lean`) sets
+all seventy fields to `False`, so the extension is consistent and no §6(d)
+migration is owed. The new vocabulary is also INHABITED on a fresh witness
+`Ethica/Pars3/Models/AffectusWitness.lean`: `affectusDefinitionesInhabited`
+(row `cm3ad_definitionsInhabited`) proves all seventeen definitions hold on
+the eleven-element world `Fw` (narrow graphs; vocabulary class only, no
+axiom stack — disclosed in the file). Each new field carries its Latin anchor and its
+reconciliation in the field doc and the `ont3-*` row. The reconciliations:
+
+- `imaginatioParumTangens` (V) **distinct from `imaginatioDefixa`**
+  (`Admiratio`, IV): both are imagination predicates; the text sets wonder
+  and contempt opposed (3p52s) and no register statement ties them.
+- `imaginaturInesse m q x` (XI) **distinct from `imaginatur m x`** and
+  **`imaginaturAlterumAffectum m x a`**: the *inesse* construction is
+  three-place; no register statement ties the three.
+- `inconstans` (XII/XIII) has no same-stem field; it is not derived from
+  the transition primitives, and the EXPLICATIO's *non dari spem sine metu
+  neque metum sine spe* is **not** a consequence of it.
+- `dubitatDeEventu m x` (XII/XIII) and `causaDubitandiSublata m x` (XIV/XV)
+  are **distinct and unrelated**: the XV EXPLICATIO itself distinguishes
+  *de re non dubitare* from *certitudinem habere* (*"Aliud enim esse
+  ostendimus … de re non dubitare, aliud rei certitudinem habere"*).
+- `imagoReiPraeteritae i` (XVI/XVII) is **distinct from
+  `junctaImaginiTemporis`** (P3p18 holds past-or-future as ONE unanalysed
+  junction, so it cannot state *præteritæ*) and from `imagoRei i x`.
+- `praeterSpemEvenit x` (XVI/XVII) is **distinct from `evenit e y`**
+  (XVIII — a different valency) and from the affect def `Spes`.
+- `Malum e` (XVIII) has no Pars I–II counterpart; `evenit e y` (XVIII) is
+  **distinct from `oriturEx`** (dependence, not occurrence).
+- `benefecit x y` (XIX) and `malefecit x y` (XX) are **distinct from each
+  other, from `destruit`, and from `augetPotentiam`/`minuitPotentiam`**; no
+  benefit field existed before (P3p42's *beneficium* had been priced in the
+  `hcontristatur` bridge, GAP-52).
+- `plusJustoSentit m x` (XXI) and `minusJustoSentit m x` (XXII) are
+  **distinct from each other** and from `Existimatio`/`Despectus` (the defs
+  built on them).
+- the four reaction fields (XXIII/XXIV) are **distinct from each other,
+  from `Tristitia`/`Laetitia`, and from `invidet m x`**.
+- `Aversio` (IX, a def over `Tristitia` + `causaPerAccidens`) is
+  **reconciled with `aversatur m x`** (Pars II–III field, row
+  `ont-aversatur`, P3p13c): same stem, different vocabulary — a mind's
+  shrinking from a thing vs the affect definition over an affect-instance;
+  no register statement ties them.
+- `Invidia` (XXIII, a def over `Odium` + the two reaction fields) is
+  **reconciled with `invidet m x`** (P3p35 field, row `ont3-invidet`):
+  same stem, different vocabulary; no register statement ties them.
+
+**What is a def over existing vocabulary, what needed a field.** *Over
+existing vocabulary only*: X `Devotio` (`Amor m x ∧ Admiratio x`). *Over
+existing + new vocabulary*: the rest. *Already existing, row points at the
+field*: VI `Amor`, VII `Odium` (the `Amor`/`Odium` positional disclosure).
+*New fields*: the seventeen `ont3-*` fields listed above.
+
+**Encoding disclosures (NOT encoded; carried by a field name or def doc,
+not priced as hypotheses).** The *concomitante idea* clause of VIII/IX (no
+accompaniment / idea-of-a-cause relation — the same price paid at
+`causaExternaAffectus` for VI/VII); the *mentem adeo parum tangit* degree
+and *magis … quam* comparison of V; the *aliquatenus* degree of XII/XIII;
+the *alteri*/*alterius* non-identity in XVIII–XX, XXIII, XXIV (the second
+argument is the other; no distinctness conjunct is added); the
+*quatenus … ita afficit ut* of XXIII/XXIV, which is a conjunction of the
+genus with the reaction fields (*et contra* = ∧, the Latin's connective
+preserved — L7); the EXPLICATIOs' notes (XII/XIII's *non dari spem sine
+metu*, XIV/XV's *non dubitare* vs *certitudinem habere*, XVIII's
+*commiseratio* vs *misericordia*, XXIII's opposition of envy and
+misericordia) are recorded, not derived. The text's own passing-over of
+*veneratio* and *dedignatio* (*"Definitiones venerationis et dedignationis
+missas hic facio"*) is recorded and is not a row. **No definition is
+forced against the Latin**: where a clause has no vocabulary, the def says
+so; no def asserts its negation.
+
+**Status**: ⏳ open (encoding disclosures; GAP-55). Registry rows
+`3ad5`–`3ad24` (partial), seventeen `ont3-*` rows (proved — vocabulary).
+Registry 545 → 583 rows (20 definition rows 3ad5–3ad24 + 17 `ont3-*` vocabulary rows + the `cm3ad_definitionsInhabited` model row).
 
 ---
 

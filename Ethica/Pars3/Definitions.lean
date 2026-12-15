@@ -2,7 +2,8 @@
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars III — De origine et natura affectuum
   Definitiones (the opening D1–D3, D3's action/passion note, and the
-  affect definitions I–IV: Cupiditas, Lætitia, Tristitia, Admiratio)
+  affect definitions I–XXIV: Cupiditas, Lætitia, Tristitia, Admiratio,
+  Contemptus … Misericordia)
 
   Public-domain sources used throughout this project:
     Latin   : The Latin Library (public domain), texts/ethica3_la.txt
@@ -37,19 +38,22 @@
   is recorded as D18 in `docs/DECISIONS.md` and priced as GAP-45 in
   `docs/gaps.md`.
 
-  -- Positional disclosure (affect definitions I–IV) ------------------
-  The affect definitions I–IV encoded at the end of this file
-  (*Cupiditas*, *Lætitia*, *Tristitia*, *Admiratio*) stand in the
-  TEXT after P3p59, not at the part's opening: the Latin puts them
-  under *AFFECTUUM DEFINITIONES* only after the last proposition of
-  Part III, and their EXPLICATIONES cite P3p9's scholium, P3p11's
-  scholium and P3p52. They are encoded HERE, at the opening, for
-  vocabulary-first reasons — P3p1–P3p13 already use the affect
-  vocabulary, and a register that introduced the words after their
-  first consumers would have to forward-declare them. The jump is
-  disclosed, not hidden: no registry row claims the text places these
-  definitions before P3p1 (rows 3ad1–3ad4 carry the text's own
-  position in their notes).
+  -- Positional disclosure (affect definitions I–XXIV) ------------------
+  The affect definitions I–XXIV encoded at the end of this file
+  (*Cupiditas*, *Lætitia*, *Tristitia*, *Admiratio*, then *Contemptus*
+  through *Misericordia*) stand in the TEXT after P3p59, not at the
+  part's opening: the Latin puts them under *AFFECTUUM DEFINITIONES*
+  only after the last proposition of Part III, and their EXPLICATIONES
+  cite P3p9's scholium, P3p11's scholium and P3p52. They are encoded
+  HERE, at the opening, for vocabulary-first reasons — P3p1–P3p13
+  already use the affect vocabulary, and a register that introduced the
+  words after their first consumers would have to forward-declare them.
+  The jump is disclosed, not hidden: no registry row claims the text
+  places these definitions before P3p1 (rows 3ad1–3ad24 carry the
+  text's own position in their notes). Definitions V–XXIV are encoded
+  in the text's own order after IV; the two definitions the text itself
+  passes over (*veneratio*, *dedignatio*: *"Definitiones venerationis
+  et dedignationis missas hic facio"*) are not rows.
 -/
 
 import Ethica.Pars2.Ontology
@@ -73,7 +77,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all fifty-three fields to `False` — nothing here can make the
+    setting all seventy fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -818,6 +822,212 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       ont3-ponitPotentiam. -/
   ponitPotentiam : Thing → Thing → Prop
 
+  /- ## Affect definitions V–XXIV — the *affectuum definitiones* vocabulary
+      (rows `ont3-*`; reconciliation per the standing lesson L4, Latin anchor
+      in every doc comment). The definitions themselves are at the end of the
+      file; these are the primitives the register did not already have.
+      `Amor` and `Odium` (VI/VII) and `Laetitia` / `Tristitia` (II/III) exist
+      above and are NOT duplicated. -/
+
+  /-- `imaginatioParumTangens x` : "`x` is an imagination of a thing that
+      touches the mind so little that the mind, from the thing's presence, is
+      more moved to imagine what is not in it than what is in it" — affect
+      definition V's core (*"Contemptus est rei alicujus imaginatio quæ mentem
+      adeo parum tangit ut ipsa mens ex rei præsentia magis moveatur ad ea
+      imaginandum quæ in ipsa re non sunt quam quæ in ipsa sunt"*; Elwes: "the
+      conception of anything which touches the mind so little").
+
+      **Reconciled (L4) with `imaginatioDefixa`** (affect def. IV, `Admiratio`):
+      both are predicates of an imagination, but the text sets wonder and
+      contempt opposed (3p52s *"Admirationi opponitur contemptus"*), and no
+      register statement ties the two fields; no same-stem field existed.
+      **Disclosed, not encoded**: the comparison *magis … quam* and the
+      *in ipsa re non sunt / in ipsa sunt* contrast are carried by the name
+      (no degree or content-of-imagination relation at this layer, GAP-46).
+      Vocabulary, no constraint. Registry row ont3-imaginatioParumTangens. -/
+  imaginatioParumTangens : Thing → Prop
+
+  /-- `imaginaturInesse m q x` : "mind `m` imagines quality `q` to be in thing
+      `x`" — affect definition XI's clause (*"aliquid quod contemnimus in re
+      quam odimus inesse imaginamur"*).
+
+      **Reconciled (L4)**: distinct from `imaginatur m x` (two-place: `m`
+      imagines image `x`) and from `imaginaturAlterumAffectum m x a` (`m`
+      imagines `x` affected by affect `a`); the *inesse* (to be in) construction
+      has no three-place field, and no register statement ties the three.
+      Vocabulary, no constraint. Registry row ont3-imaginaturInesse. -/
+  imaginaturInesse : Thing → Thing → Thing → Prop
+
+  /-- `inconstans a` : "affect `a` is inconstant" — affect definitions XII and
+      XIII (*"Spes est inconstans lætitia orta ex idea rei futuræ vel
+      præteritæ de cujus eventu aliquatenus dubitamus"*, *"Metus est inconstans
+      tristitia …"*).
+
+      **Reconciled (L4)**: no same-stem field existed; distinct from the
+      transition and power-change primitives (an affect's constancy is not its
+      direction or degree). **Not derived**: the EXPLICATIO's *"non dari spem
+      sine metu neque metum sine spe"* is not a consequence of this predicate
+      — nothing in the register ties an `inconstans` joy to an `inconstans`
+      sadness. Vocabulary, no constraint. Registry row ont3-inconstans. -/
+  inconstans : Thing → Prop
+
+  /-- `dubitatDeEventu m x` : "mind `m` doubts the outcome (*eventus*) of `x`"
+      — affect definitions XII and XIII (*"de cujus eventu aliquatenus
+      dubitamus"*).
+
+      **Disclosed**: the degree hedge *aliquatenus* is carried by the name —
+      no degree/measure vocabulary exists at this layer (GAP-46 / GAP-47
+      families). **Reconciled (L4) with `causaDubitandiSublata`**: distinct
+      fields, no register statement ties them; the XIV/XV EXPLICATIO itself
+      distinguishes *de re non dubitare* from *certitudinem habere* (*"Aliud
+      enim esse ostendimus … de re non dubitare, aliud rei certitudinem
+      habere"*). No same-stem field existed. Vocabulary, no constraint.
+      Registry row ont3-dubitatDeEventu. -/
+  dubitatDeEventu : Thing → Thing → Prop
+
+  /-- `causaDubitandiSublata m x` : "the cause of mind `m`'s doubting the
+      outcome of `x` has been removed" — affect definitions XIV and XV (*"de
+      qua dubitandi causa sublata est"*).
+
+      **Reconciled (L4) with `dubitatDeEventu`**: distinct fields, related by
+      nothing in the register (the XV EXPLICATIO's own *"aliud … de re non
+      dubitare, aliud rei certitudinem habere"* is why the two are not one
+      predicative negation); no same-stem field existed. Vocabulary, no
+      constraint. Registry row ont3-causaDubitandiSublata. -/
+  causaDubitandiSublata : Thing → Thing → Prop
+
+  /-- `imagoReiPraeteritae i` : "image `i` is an image of a past thing" —
+      affect definitions XVI and XVII (*"concomitante idea rei præteritæ"*),
+      anchored on P3p18's *"imago rei præteritæ aut futuræ"*.
+
+      **Reconciled (L4) with `junctaImaginiTemporis` and `imagoRei`**:
+      `junctaImaginiTemporis i` (P3p18) holds past-or-future as ONE
+      unanalysed junction (its doc), so it cannot state XVI/XVII's
+      *præteritæ*; `imagoRei i x` is the image-to-thing arrow. This field is
+      the past-specific image predicate those two definitions need; no
+      register statement ties it to either; no same-stem field existed.
+      Vocabulary, no constraint. Registry row ont3-imagoReiPraeteritae. -/
+  imagoReiPraeteritae : Thing → Prop
+
+  /-- `praeterSpemEvenit x` : "`x` turns out beyond hope" (*præter spem
+      evenit*) — affect definitions XVI and XVII (*"lætitia / tristitia
+      concomitante idea rei præteritæ quæ præter spem evenit"*).
+
+      **Reconciled (L4)**: distinct from `evenit e y` (XVIII: an evil befalls
+      another — a different valency and construction), from the affect
+      definition `Spes` (whose *spem* is only the stem), and from
+      `imaginatur` / `affectusExImagine`; no register statement ties any of
+      them; no same-stem field existed. Vocabulary, no constraint. Registry
+      row ont3-praeterSpemEvenit. -/
+  praeterSpemEvenit : Thing → Prop
+
+  /-- `Malum e` : "`e` is an evil (*malum*)" — affect definition XVIII
+      (*"idea mali quod alteri quem nobis similem esse imaginamur, evenit"*),
+      and the *malo* of XXIII/XXIV (*"ex alterius malo"*).
+
+      **Reconciled (L4)**: the Pars I–II register has no good/evil predicate
+      (checked), so no same-stem field existed; distinct from `destruit` and
+      from the affect predicates (an evil is not itself an affect).
+      Vocabulary, no constraint. Registry row ont3-Malum. -/
+  Malum : Thing → Prop
+
+  /-- `evenit e y` : "evil `e` befalls `y`" — affect definition XVIII (*"mali
+      … quod alteri quem nobis similem esse imaginamur, evenit"*, the dative
+      *alteri* is the second argument).
+
+      **Reconciled (L4)**: distinct from `oriturEx k i` (P3p3's dependence
+      relation: arises from, not happens to) and from `praeterSpemEvenit`
+      (XVI/XVII, same verb, different valency); no register statement ties
+      them; no same-stem field existed. Vocabulary, no constraint. Registry
+      row ont3-evenit. -/
+  evenit : Thing → Thing → Prop
+
+  /-- `benefecit x y` : "`x` has done good (*beneficium*) to `y`" — affect
+      definition XIX (*"amor erga aliquem qui alteri benefecit"*); the stem of
+      P3p42's *"beneficium contulit"* and P3p43's *beneficium*.
+
+      **Reconciled (L4)**: distinct from `malefecit x y` (XX), from `destruit
+      e x` (destruction), and from `augetPotentiam f c` (an affection's power
+      increase, not a person's deed); no register statement ties them; no
+      same-stem field existed (P3p42's *beneficium* was priced in the
+      `hcontristatur` bridge, GAP-52, precisely because the register had no
+      benefit field). Vocabulary, no constraint. Registry row
+      ont3-benefecit. -/
+  benefecit : Thing → Thing → Prop
+
+  /-- `malefecit x y` : "`x` has done evil to `y`" — affect definition XX
+      (*"odium erga aliquem qui alteri malefecit"*).
+
+      **Reconciled (L4)**: distinct from `benefecit x y` (XIX), `destruit e x`
+      and `minuitPotentiam f c`; no register statement ties them (the *contra*
+      of the two deeds is the text's, not the register's); no same-stem field
+      existed. Vocabulary, no constraint. Registry row ont3-malefecit. -/
+  malefecit : Thing → Thing → Prop
+
+  /-- `plusJustoSentit m x` : "mind `m` thinks too highly of `x`" (*de aliquo
+      plus justo sentire*) — affect definition XXI (*"Existimatio est de
+      aliquo præ amore plus justo sentire"*); also XXVIII's *superbia* (*"de se
+      præ amore sui plus justo sentire"*).
+
+      **Reconciled (L4)**: distinct from `minusJustoSentit m x` (XXII) — the
+      text contrasts the two and no register statement ties them — and from
+      `Existimatio` (the affect definition built on it); no same-stem field
+      existed. Vocabulary, no constraint. Registry row ont3-plusJustoSentit. -/
+  plusJustoSentit : Thing → Thing → Prop
+
+  /-- `minusJustoSentit m x` : "mind `m` thinks too meanly of `x`" (*de aliquo
+      minus justo sentire*) — affect definition XXII (*"Despectus est de
+      aliquo præ odio minus justo sentire"*); also XXIX's *abjectio* (*"de se
+      præ tristitia minus justo sentire"*).
+
+      **Reconciled (L4)**: distinct from `plusJustoSentit m x` (XXI) and from
+      `Despectus` (the affect definition built on it); no register statement
+      ties them; no same-stem field existed. Vocabulary, no constraint.
+      Registry row ont3-minusJustoSentit. -/
+  minusJustoSentit : Thing → Thing → Prop
+
+  /-- `contristaturExAlteriusFelicitate m x` : "mind `m` is saddened by another
+      `x`'s good fortune (*felicitas*)" — affect definition XXIII (*"odium
+      quatenus hominem ita afficit ut ex alterius felicitate contristetur"*).
+
+      **Reconciled (L4)**: distinct from `Tristitia a` (the unary affect
+      predicate), from the other three reaction fields
+      (`gaudetExAlteriusMalo`, `gaudetExAlteriusBono`,
+      `contristaturExAlteriusMalo`), and from the P3p35 field `invidet m x`;
+      no register statement ties any of them; no same-stem field existed.
+      Vocabulary, no constraint. Registry row
+      ont3-contristaturExAlteriusFelicitate. -/
+  contristaturExAlteriusFelicitate : Thing → Thing → Prop
+
+  /-- `gaudetExAlteriusMalo m x` : "mind `m` rejoices at another `x`'s evil" —
+      affect definition XXIII (*"et contra ut ex alterius malo gaudeat"*).
+
+      **Reconciled (L4)**: distinct from `Laetitia a`, from the other reaction
+      fields and from `invidet m x`; no register statement ties them; no
+      same-stem field existed. Vocabulary, no constraint. Registry row
+      ont3-gaudetExAlteriusMalo. -/
+  gaudetExAlteriusMalo : Thing → Thing → Prop
+
+  /-- `gaudetExAlteriusBono m x` : "mind `m` rejoices at another `x`'s good" —
+      affect definition XXIV (*"amor quatenus hominem ita afficit ut ex bono
+      alterius gaudeat"*).
+
+      **Reconciled (L4)**: distinct from `Laetitia a`, from the other reaction
+      fields and from `Amor m x`; no register statement ties them; no
+      same-stem field existed. Vocabulary, no constraint. Registry row
+      ont3-gaudetExAlteriusBono. -/
+  gaudetExAlteriusBono : Thing → Thing → Prop
+
+  /-- `contristaturExAlteriusMalo m x` : "mind `m` is saddened by another `x`'s
+      evil" — affect definition XXIV (*"et contra ut ex alterius malo
+      contristetur"*).
+
+      **Reconciled (L4)**: distinct from `Tristitia a`, from the other reaction
+      fields and from `Amor m x`; no register statement ties them; no
+      same-stem field existed. Vocabulary, no constraint. Registry row
+      ont3-contristaturExAlteriusMalo. -/
+  contristaturExAlteriusMalo : Thing → Thing → Prop
+
 open EthicaWorld Pars2World Pars3World
 
 variable {Thing : Type u} [Pars3World Thing]
@@ -979,5 +1189,306 @@ def Tristitia (x : Thing) : Prop :=
     text's own demotion. Registry row 3ad4. -/
 def Admiratio (x : Thing) : Prop :=
   imaginatioDefixa x
+
+/-! ## Pars III, affect definitions V–XXIV (*affectuum definitiones*)
+
+  VI *Amor* and VII *Odium* are not redefined: the words are the primitives
+  `Amor` / `Odium` above (positional disclosure on those fields); rows 3ad6 /
+  3ad7 point at them. The remaining definitions are `def`s over the existing
+  vocabulary where it suffices and over the new unconstrained fields added to
+  `Pars3World` above where the text's own words had no field (reconciled per
+  L4 in each field's doc; Latin anchor in each def's doc). -/
+
+/-- **Pars III, affect definition V — *Contemptus* (contempt).**
+    *"Contemptus est rei alicujus imaginatio quæ mentem adeo parum tangit ut
+    ipsa mens ex rei præsentia magis moveatur ad ea imaginandum quæ in ipsa re
+    non sunt quam quæ in ipsa sunt"* (Elwes: "''Contempt'' is the conception of
+    anything which touches the mind so little, that its presence leads the
+    mind to imagine those qualities which are not in it rather than such as
+    are in it").
+
+    `Contemptus x` := `imaginatioParumTangens x` — thin alias over the
+    primitive of the same reading (the `Admiratio` precedent, 3ad4). The
+    *imaginatio* genus and the *mentem adeo parum tangit* differentia are
+    carried by the field's name and doc; the comparison *magis … quam* and the
+    *in ipsa re non sunt / in ipsa sunt* contrast are not separately encoded
+    (disclosed at the field). The text's own passing-over of *veneratio* and
+    *dedignatio* (*"Definitiones venerationis et dedignationis missas hic
+    facio"*) is recorded, not a row. Registry row 3ad5. -/
+def Contemptus (x : Thing) : Prop :=
+  imaginatioParumTangens x
+
+/-- **Pars III, affect definition VIII — *Propensio* (inclination).**
+    *"Propensio est lætitia concomitante idea alicujus rei quæ per accidens
+    causa est lætitiæ"* (Elwes: "''Inclination'' is pleasure, accompanied by
+    the idea of something which is accidentally a cause of pleasure").
+
+    `Propensio a` := `Laetitia a ∧ ∃ y : Thing, causaPerAccidens y a` — the
+    genus (*lætitia*) is the register's joy predicate and the differentia's
+    *alicujus rei quæ per accidens causa est lætitiæ* is P3p15's
+    `causaPerAccidens y a` with the thing existential. **NOT encoded**: the
+    *concomitante idea* clause — no accompaniment / idea-of-a-cause relation
+    exists at this layer (the same price paid at `causaExternaAffectus` for
+    VI/VII and disclosed there). Registry row 3ad8. -/
+def Propensio (a : Thing) : Prop :=
+  Laetitia a ∧ ∃ y : Thing, causaPerAccidens y a
+
+/-- **Pars III, affect definition IX — *Aversio* (aversion).**
+    *"Aversio est tristitia concomitante idea alicujus rei quæ per accidens
+    causa est tristitiæ"* (Elwes: "''Aversion'' is pain, accompanied by the
+    idea of something which is accidentally the cause of pain").
+
+    `Aversio a` := `Tristitia a ∧ ∃ y : Thing, causaPerAccidens y a` — same
+    shape as `Propensio` with the sadness genus. **NOT encoded**: the
+    *concomitante idea* clause. **Reconciled (L4) with `aversatur m x`**
+    (Pars II–III field, row `ont-aversatur`, P3p13c's "the mind shrinks from
+    `x`"): same stem, DIFFERENT vocabulary — `aversatur` is a mind-to-thing
+    relation, `Aversio` is this affect definition over an affect-instance; no
+    register statement ties them (no definition, no bridge). Registry row
+    3ad9. -/
+def Aversio (a : Thing) : Prop :=
+  Tristitia a ∧ ∃ y : Thing, causaPerAccidens y a
+
+/-- **Pars III, affect definition X — *Devotio* (devotion).**
+    *"Devotio est amor erga eum quem admiramur"* (Elwes: "''Devotion'' is love
+    towards one whom we admire").
+
+    `Devotio m x` := `Amor m x ∧ Admiratio x` — a genus + differentia def over
+    two existing fields: love (`Amor`, VI's field) toward the admired one
+    (`Admiratio`, IV's def, itself `imaginatioDefixa`). Binary (lover, object)
+    because `Amor` is. Disclosed: the Latin's *admiramus* (we admire) is the
+    same mind as the lover, but `Admiratio` is the register's unary
+    object-predicate. Registry row 3ad10. -/
+def Devotio (m x : Thing) : Prop :=
+  Amor m x ∧ Admiratio x
+
+/-- **Pars III, affect definition XI — *Irrisio* (derision).**
+    *"Irrisio est lætitia orta ex eo quod aliquid quod contemnimus in re quam
+    odimus inesse imaginamur"* (Elwes: "''Derision'' is pleasure arising from
+    our conceiving the presence of a quality, which we despise, in an object
+    which we hate").
+
+    `Irrisio a` := `Laetitia a ∧ ∃ (m x q : Thing), afficiturMente m a ∧
+    Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x` — the genus (*lætitia*)
+    is the register's joy; the differentia is spelled out with the mind `m`
+    whose joy `a` is (`afficiturMente`), the hated thing `x` (`Odium`, VII),
+    the despised quality `q` (`Contemptus`, V) and the inesse-imagination
+    (`imaginaturInesse`, XI's new field). *orta ex eo quod* is the existential
+    conjunction. Registry row 3ad11. -/
+def Irrisio (a : Thing) : Prop :=
+  Laetitia a ∧ ∃ (m x q : Thing),
+    afficiturMente m a ∧ Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x
+
+/-- **Pars III, affect definition XII — *Spes* (hope).**
+    *"Spes est inconstans lætitia orta ex idea rei futuræ vel præteritæ de
+    cujus eventu aliquatenus dubitamus"* (Elwes: "''Hope'' is an inconstant
+    pleasure, arising from the idea of something past or future, whereof we to
+    a certain extent doubt the issue").
+
+    `Spes a` := `Laetitia a ∧ inconstans a ∧ ∃ (m x i : Thing),
+    afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧
+    junctaImaginiTemporis i ∧ dubitatDeEventu m x`.
+
+    Encoding notes. (i) The genus *inconstans lætitia* is `Laetitia a ∧
+    inconstans a` (XII's own *inconstans*, new field). (ii) *orta ex idea rei
+    futuræ vel præteritæ*: `affectusExImagine m a i` (the register's
+    affect-from-image relation, 3p18) + `imagoRei i x` + `junctaImaginiTemporis
+    i`; the last holds past-or-future as ONE junction (its doc), which is
+    exactly the Latin's *futuræ vel præteritæ* here — the definition does not
+    distinguish the two directions. (iii) *de cujus eventu aliquatenus
+    dubitamus* is `dubitatDeEventu m x`; the degree *aliquatenus* is carried
+    by the name. **Not abbreviation**: with `inconstans` and
+    `dubitatDeEventu` unconstrained, the EXPLICATIO's *"non dari spem sine
+    metu neque metum sine spe"* follows from nothing here. Registry row 3ad12.
+    -/
+def Spes (a : Thing) : Prop :=
+  Laetitia a ∧ inconstans a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ junctaImaginiTemporis i ∧ dubitatDeEventu m x
+
+/-- **Pars III, affect definition XIII — *Metus* (fear).**
+    *"Metus est inconstans tristitia orta ex idea rei futuræ vel præteritæ de
+    cujus eventu aliquatenus dubitamus"* (Elwes: "''Fear'' is an inconstant
+    pain arising from the idea of something past or future, whereof we to a
+    certain extent doubt the issue").
+
+    `Metus a` := `Tristitia a ∧ inconstans a ∧ ∃ (m x i : Thing),
+    afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧
+    junctaImaginiTemporis i ∧ dubitatDeEventu m x`. Same encoding notes as
+    `Spes`, with the sadness genus; kept a separate def (not a sign) as
+    `Laetitia`/`Tristitia` are kept separate primitives. Registry row 3ad13.
+    -/
+def Metus (a : Thing) : Prop :=
+  Tristitia a ∧ inconstans a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ junctaImaginiTemporis i ∧ dubitatDeEventu m x
+
+/-- **Pars III, affect definition XIV — *Securitas* (confidence).**
+    *"Securitas est lætitia orta ex idea rei futuræ vel præteritæ de qua
+    dubitandi causa sublata est"* (Elwes: "''Confidence'' is pleasure arising
+    from the idea of something past or future, wherefrom all cause of doubt
+    has been removed").
+
+    `Securitas a` := `Laetitia a ∧ ∃ (m x i : Thing), afficiturMente m a ∧
+    affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧
+    causaDubitandiSublata m x`. The year marks: the Latin does **not** say
+    *inconstans* here (nor at XV) — no `inconstans` conjunct is added (L7).
+    *dubitandi causa sublata est* is `causaDubitandiSublata m x` (new field;
+    reconciled with `dubitatDeEventu` at the field). Registry row 3ad14. -/
+def Securitas (a : Thing) : Prop :=
+  Laetitia a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ junctaImaginiTemporis i ∧ causaDubitandiSublata m x
+
+/-- **Pars III, affect definition XV — *Desperatio* (despair).**
+    *"Desperatio est tristitia orta ex idea rei futuræ vel præteritæ de qua
+    dubitandi causa sublata est"* (Elwes: "''Despair'' is pain arising from
+    the idea of something past or future, wherefrom all cause of doubt has
+    been removed").
+
+    `Desperatio a` := `Tristitia a ∧ ∃ (m x i : Thing), afficiturMente m a ∧
+    affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧
+    causaDubitandiSublata m x`. Same notes as `Securitas` with the sadness
+    genus; no *inconstans* conjunct (L7). Registry row 3ad15. -/
+def Desperatio (a : Thing) : Prop :=
+  Tristitia a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ junctaImaginiTemporis i ∧ causaDubitandiSublata m x
+
+/-- **Pars III, affect definition XVI — *Gaudium* (joy).**
+    *"Gaudium est lætitia concomitante idea rei præteritæ quæ præter spem
+    evenit"* (Elwes: "''Joy'' is pleasure accompanied by the idea of something
+    past, which has had an issue beyond our hope").
+
+    `Gaudium a` := `Laetitia a ∧ ∃ (m x i : Thing), afficiturMente m a ∧
+    affectusExImagine m a i ∧ imagoRei i x ∧ imagoReiPraeteritae i ∧
+    praeterSpemEvenit x`. The past-specific *rei præteritæ* is
+    `imagoReiPraeteritae i` (new field; `junctaImaginiTemporis` cannot state
+    *præteritæ*, disclosed at the field) and *præter spem evenit* is
+    `praeterSpemEvenit x`. **Not derived**: the EXPLICATIO's *non dubitare* /
+    *certitudinem habere* contrast is not encoded. Registry row 3ad16. -/
+def Gaudium (a : Thing) : Prop :=
+  Laetitia a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ imagoReiPraeteritae i ∧ praeterSpemEvenit x
+
+/-- **Pars III, affect definition XVII — *Conscientiæ morsus* (remorse).**
+    *"Conscientiæ morsus est tristitia concomitante idea rei præteritæ quæ
+    præter spem evenit"* (Elwes: "''Disappointment'' is pain accompanied by
+    the idea of something past, which has had an issue contrary to our
+    hope").
+
+    Elwes renders *conscientiæ morsus* "Disappointment"; the Latin's *morsus*
+    is literally the bite/pang of conscience. `ConscientiaeMorsus a` :=
+    `Tristitia a ∧ ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine
+    m a i ∧ imagoRei i x ∧ imagoReiPraeteritae i ∧ praeterSpemEvenit x`.
+    Same encoding notes as `Gaudium` with the sadness genus. Registry row
+    3ad17. -/
+def ConscientiaeMorsus (a : Thing) : Prop :=
+  Tristitia a ∧
+    ∃ (m x i : Thing), afficiturMente m a ∧ affectusExImagine m a i ∧
+      imagoRei i x ∧ imagoReiPraeteritae i ∧ praeterSpemEvenit x
+
+/-- **Pars III, affect definition XVIII — *Commiseratio* (pity).**
+    *"Commiseratio est tristitia concomitante idea mali quod alteri quem nobis
+    similem esse imaginamur, evenit"* (Elwes: "''Pity'' is pain accompanied by
+    the idea of evil, which has befallen someone else whom we conceive to be
+    like ourselves").
+
+    `Commiseratio a` := `Tristitia a ∧ ∃ (m y e : Thing), afficiturMente m a ∧
+    imaginatur m y ∧ similis y m ∧ imaginatur m e ∧ Malum e ∧ evenit e y` —
+    the other `y` is imagined (`imaginatur m y`), imagined like us
+    (`similis y m`, P3p16's partial resemblance), and the evil `e` (`Malum e`)
+    is imagined (`imaginatur m e`) and befalls `y` (`evenit e y`). **NOT
+    encoded**: the *alteri*'s non-identity with the pitying mind (no
+    distinctness constraint is added); the EXPLICATIO's *commiseratio*
+    (singular affect) vs *misericordia* (habit) distinction is recorded, and
+    XXIV's def is a separate def with no register statement tying the two.
+    Registry row 3ad18. -/
+def Commiseratio (a : Thing) : Prop :=
+  Tristitia a ∧
+    ∃ (m y e : Thing), afficiturMente m a ∧ imaginatur m y ∧ similis y m ∧
+      imaginatur m e ∧ Malum e ∧ evenit e y
+
+/-- **Pars III, affect definition XIX — *Favor* (approval).**
+    *"Favor est amor erga aliquem qui alteri benefecit"* (Elwes:
+    "''Approval'' is love towards one who has done good to another").
+
+    `Favor m x` := `Amor m x ∧ ∃ y : Thing, benefecit x y` — love toward `x`
+    who did good to `y`. **Disclosed**: *alteri* (to another) is the
+    existential witness `y`; no non-identity constraint is imposed (the
+    register does not type "another"). `benefecit` is a new field (no benefit
+    field existed; P3p42's *beneficium* had been priced in a §5 bridge).
+    Registry row 3ad19. -/
+def Favor (m x : Thing) : Prop :=
+  Amor m x ∧ ∃ y : Thing, benefecit x y
+
+/-- **Pars III, affect definition XX — *Indignatio* (indignation).**
+    *"Indignatio est odium erga aliquem qui alteri malefecit"* (Elwes:
+    "''Indignation'' is hatred towards one who has done evil to another").
+
+    `Indignatio m x` := `Odium m x ∧ ∃ y : Thing, malefecit x y` — same shape
+    as `Favor` with the hatred genus and `malefecit`. Disclosed: *alteri* is
+    the existential witness, no non-identity constraint. Registry row 3ad20.
+    -/
+def Indignatio (m x : Thing) : Prop :=
+  Odium m x ∧ ∃ y : Thing, malefecit x y
+
+/-- **Pars III, affect definition XXI — *Existimatio* (partiality).**
+    *"Existimatio est de aliquo præ amore plus justo sentire"* (Elwes:
+    "''Partiality'' is thinking too highly of anyone because of the love we
+    bear him").
+
+    `Existimatio m x` := `Amor m x ∧ plusJustoSentit m x` — a genus +
+    differentia def: love (`Amor`) and the *de aliquo … plus justo sentire*
+    (new field). This is the EXPLICATIO's own alternative wording
+    (*"sit amor quatenus hominem ita afficit ut de re amata plus justo
+    sentiat"*). Registry row 3ad21. -/
+def Existimatio (m x : Thing) : Prop :=
+  Amor m x ∧ plusJustoSentit m x
+
+/-- **Pars III, affect definition XXII — *Despectus* (disparagement).**
+    *"Despectus est de aliquo præ odio minus justo sentire"* (Elwes:
+    "''Disparagement'' is thinking too meanly of anyone because we hate him").
+
+    `Despectus m x` := `Odium m x ∧ minusJustoSentit m x` — love's counterpart
+    with hatred and *minus justo sentire* (new field). Registry row 3ad22. -/
+def Despectus (m x : Thing) : Prop :=
+  Odium m x ∧ minusJustoSentit m x
+
+/-- **Pars III, affect definition XXIII — *Invidia* (envy).**
+    *"Invidia est odium quatenus hominem ita afficit ut ex alterius felicitate
+    contristetur et contra ut ex alterius malo gaudeat"* (Elwes: "''Envy'' is
+    hatred, in so far as it induces a man to be pained by another's good
+    fortune, and to rejoice in another's evil fortune").
+
+    `Invidia m x` := `Odium m x ∧ contristaturExAlteriusFelicitate m x ∧
+    gaudetExAlteriusMalo m x` — the genus *odium* is `Odium`, the differentia
+    the two reaction fields; the *et contra* is the conjunction (L7).
+    **Reconciled (L4) with `invidet m x`** (P3p35's field, row `ont3-invidet`):
+    same stem, DIFFERENT vocabulary — `invidet` is the primitive "m envies x"
+    consumed by P3p35, `Invidia` is this affect definition; no register
+    statement ties them (no definition, no bridge). XXIV's *misericordia* is
+    said by XXIII's EXPLICATIO to be opposed to envy; no register statement
+    ties the defs. Registry row 3ad23. -/
+def Invidia (m x : Thing) : Prop :=
+  Odium m x ∧ contristaturExAlteriusFelicitate m x ∧ gaudetExAlteriusMalo m x
+
+/-- **Pars III, affect definition XXIV — *Misericordia* (sympathy).**
+    *"Misericordia est amor quatenus hominem ita afficit ut ex bono alterius
+    gaudeat et contra ut ex alterius malo contristetur"* (Elwes:
+    "''Sympathy'' (''misericordia'') is love, in so far as it induces a man to
+    feel pleasure at another's good fortune, and pain at another's evil
+    fortune").
+
+    `Misericordia m x` := `Amor m x ∧ gaudetExAlteriusBono m x ∧
+    contristaturExAlteriusMalo m x` — the genus *amor* is `Amor`, the
+    differentia the two reaction fields; the *et contra* is the conjunction
+    (L7). **Reconciled (L4)**: a separate def from XVIII's `Commiseratio`
+    (whose EXPLICATIO says *commiseratio* is the singular affect,
+    *misericordia* its habit) — no register statement ties the two; distinct
+    from the four reaction fields and from `Amor`. Registry row 3ad24. -/
+def Misericordia (m x : Thing) : Prop :=
+  Amor m x ∧ gaudetExAlteriusBono m x ∧ contristaturExAlteriusMalo m x
 
 end Ethica.Pars3

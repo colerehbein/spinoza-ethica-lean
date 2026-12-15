@@ -160,6 +160,23 @@ instance pars3WorldE : Pars3World Ew where
   conatusAdPotiendum _ _ _         := False
   eiusdemClassis _ _               := False
   ponitPotentiam _ _               := False
+  imaginatioParumTangens _ := False
+  imaginaturInesse _ _ _ := False
+  inconstans _ := False
+  dubitatDeEventu _ _ := False
+  causaDubitandiSublata _ _ := False
+  imagoReiPraeteritae _ := False
+  praeterSpemEvenit _ := False
+  Malum _ := False
+  evenit _ _ := False
+  benefecit _ _ := False
+  malefecit _ _ := False
+  plusJustoSentit _ _ := False
+  minusJustoSentit _ _ := False
+  contristaturExAlteriusFelicitate _ _ := False
+  gaudetExAlteriusMalo _ _ := False
+  gaudetExAlteriusBono _ _ := False
+  contristaturExAlteriusMalo _ _ := False
 
 /-! ## The kernel-checked facts -/
 

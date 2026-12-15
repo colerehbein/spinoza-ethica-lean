@@ -880,9 +880,11 @@ theorem prop_313_mensRecordariConatur (m c : Thing) (_hm : Mens m) (_hc : Corpus
     (D3: *"minuitur … coercetur"*), not a second predicate. The text's
     own definition of the noun (AFFECTUUM DEFINITIONES IX, *"Aversio est
     tristitia concomitante idea alicujus rei quæ per accidens causa est
-    tristitiæ"*) is quoted, not encoded: a sadness-of-a-mind relation and
-    an accompanying-idea relation do not exist at this layer (the
-    `Amor`/`Odium` positional disclosure). Registry row 3p13c. -/
+    tristitiæ"*) is now encoded as `Aversio a := Tristitia a ∧ ∃ y,
+    causaPerAccidens y a` (row 3ad9) — an affect-instance predicate, NOT
+    the relation `aversatur m x`, and no register statement ties the two
+    (the *concomitante idea* side is not encoded; disclosed at GAP-55).
+    Registry row 3p13c. -/
 theorem prop_313c_mensAversatur (m c : Thing) (_hm : Mens m) (_hc : Corpus c)
     (hconatus : ∃ k : Thing, conatus k m)
     (hdirectio : ∀ k : Thing, conatus k m → ∀ x : Thing, minuitPotentiam x c →

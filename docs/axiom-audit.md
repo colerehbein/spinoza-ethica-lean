@@ -181,6 +181,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_28_ideasOfSingularThings` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_29c_objectCognition` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars3.Models.AffectusWitness.affectusDefinitionesInhabited` | (none) |
 | `Ethica.Pars3.Models.AversioWitness.aversaturAbsentAt` | (none) |
 | `Ethica.Pars3.Models.AversioWitness.aversaturInhabited` | (none) |
 | `Ethica.Pars3.Models.AversioWitness.aversaturNotTotal` | (none) |

@@ -4975,6 +4975,386 @@
       "notes": "Pars III affect definition IV — `Admiratio x` := `imaginatioDefixa x`, thin alias over the primitive. NOT encoded: the *quia*-clause (the singular imagination's lack of connexion with the rest) — no imagination-connexion relation at this layer (2p18's association machinery, GAP-40's family); disclosed on the field. Note the register follows Spinoza's own demotion of wonder ('ego admirationem inter affectus non numero', the D4 EXPLICATIO): the def carries no `Affectus` conjunct."
     },
     {
+      "id": "3ad5",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Contemptus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Contemptus est rei alicujus imaginatio quæ mentem adeo parum tangit ut ipsa mens ex rei præsentia magis moveatur ad ea imaginandum quæ in ipsa re non sunt quam quæ in ipsa sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Contempt'' is the conception of anything which touches the mind so little, that its presence leads the mind to imagine those qualities which are not in it rather than such as are in it"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition V — `Contemptus x` := `imaginatioParumTangens x`, thin alias over the new unconstrained field (row ont3-imaginatioParumTangens), the `Admiratio` precedent. NOT encoded: the comparison *magis … quam* and the *in ipsa re non sunt / in ipsa sunt* contrast (carried by the field's name/doc). Reconciled (L4): `imaginatioParumTangens` distinct from `imaginatioDefixa`; the text sets contempt opposed to wonder (3p52s) and no register statement ties them. The text's passing over of *veneratio*/*dedignatio* (*'Definitiones venerationis et dedignationis missas hic facio'*) is recorded, no row."
+    },
+    {
+      "id": "3ad6",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Amor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Amor est lætitia concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Love'' is pleasure, accompanied by the idea of an external cause."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition VI — The definition's word is already the register's primitive `Amor m x` (row ont3-Amor; P3p16's positional disclosure, doc at the field): the row points at the existing field and no duplicate def is created. NOT a def over `Laetitia`: the D18 refusal of define-by-abbreviation (no idea-of-a-cause relation at this layer; the def-VI content is bought at `prop_322`'s `hamorExCausa`)."
+    },
+    {
+      "id": "3ad7",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Odium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Odium est tristitia concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Hatred'' is pain, accompanied by the idea of an external cause."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition VII — Already the register's primitive `Odium m x` (row ont3-Odium; P3p20's positional disclosure, doc at the field): the row points at the existing field and no duplicate def is created. NOT defined as 'tristitia + idea of an external cause' (the D18 refusal; the def-VII content travels in `prop_322`'s bridge family)."
+    },
+    {
+      "id": "3ad8",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Propensio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Propensio est lætitia concomitante idea alicujus rei quæ per accidens causa est lætitiæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Inclination'' is pleasure, accompanied by the idea of something which is accidentally a cause of pleasure."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition VIII — `Propensio a` := `Laetitia a ∧ ∃ y, causaPerAccidens y a`. Genus *lætitia* = `Laetitia`; differentia *alicujus rei quæ per accidens causa est lætitiæ* = P3p15's `causaPerAccidens y a` (row ont3-causaPerAccidens) with the thing existential. NOT encoded: the *concomitante idea* clause (no accompaniment / idea-of-a-cause relation; the price disclosed at `causaExternaAffectus` for VI/VII)."
+    },
+    {
+      "id": "3ad9",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Aversio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Aversio est tristitia concomitante idea alicujus rei quæ per accidens causa est tristitiæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Aversion'' is pain, accompanied by the idea of something which is accidentally the cause of pain"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition IX — `Aversio a` := `Tristitia a ∧ ∃ y, causaPerAccidens y a`. Same shape as `Propensio` (3ad8) with the sadness genus. **Reconciled (L4) with `aversatur m x`** (Pars II–III field, row ont-aversatur, P3p13c): same stem, DIFFERENT vocabulary — `aversatur` is a mind-to-thing shrinking relation, `Aversio` is this affect definition over an affect-instance; no register statement ties them (no def, no bridge). NOT encoded: the *concomitante idea* clause."
+    },
+    {
+      "id": "3ad10",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Devotio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Devotio est amor erga eum quem admiramur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Devotion'' is love towards one whom we admire."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition X — `Devotio m x` := `Amor m x ∧ Admiratio x` — genus + differentia over existing fields: `Amor` (VI's field) and `Admiratio` (IV's def = `imaginatioDefixa`). Binary (lover, object); the Latin's *admiramus* is the same mind as the lover, but `Admiratio` is the register's unary object-predicate (disclosed)."
+    },
+    {
+      "id": "3ad11",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Irrisio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Irrisio est lætitia orta ex eo quod aliquid quod contemnimus in re quam odimus inesse imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Derision'' is pleasure arising from our conceiving the presence of a quality, which we despise, in an object which we hate."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XI — `Irrisio a` := `Laetitia a ∧ ∃ m x q, afficiturMente m a ∧ Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x`. Genus `lætitia`; differentia spelled out: mind `m` whose joy `a` is (`afficiturMente`), the hated thing `x` (`Odium`, VII), the despised quality `q` (`Contemptus`, V) and the inesse-imagination (`imaginaturInesse`, new field row ont3-imaginaturInesse; *'aliquid quod contemnimus in re quam odimus inesse imaginamur'*)."
+    },
+    {
+      "id": "3ad12",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Spes",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Spes est inconstans lætitia orta ex idea rei futuræ vel præteritæ de cujus eventu aliquatenus dubitamus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Hope'' is an inconstant pleasure, arising from the idea of something past or future, whereof we to a certain extent doubt the issue."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XII — `Spes a` := `Laetitia a ∧ inconstans a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧ dubitatDeEventu m x`. Genus *inconstans lætitia* = `Laetitia` + new `inconstans` (ont3-inconstans); *orta ex idea rei futuræ vel præteritæ* = `affectusExImagine` + `imagoRei` + `junctaImaginiTemporis` (the last holds past-or-future as ONE junction, exactly the Latin's *futuræ vel præteritæ* here); *de cujus eventu aliquatenus dubitamus* = `dubitatDeEventu m x` (ont3-dubitatDeEventu; the *aliquatenus* degree carried by the name). **Not abbreviation**: with the fields unconstrained, the EXPLICATIO's *'non dari spem sine metu neque metum sine spe'* follows from nothing here. This supersedes the 'owed' note at 3p18n2."
+    },
+    {
+      "id": "3ad13",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Metus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Metus est inconstans tristitia orta ex idea rei futuræ vel præteritæ de cujus eventu aliquatenus dubitamus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Fear'' is an inconstant pain arising from the idea of something past or future, whereof we to a certain extent doubt the issue"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XIII — `Metus a` := `Tristitia a ∧ inconstans a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧ dubitatDeEventu m x`. Same encoding notes as `Spes` with the sadness genus; kept a separate def (not a sign) as `Laetitia`/`Tristitia` are kept separate primitives. **Not abbreviation**: the EXPLICATIO's *'non dari spem sine metu neque metum sine spe'* follows from nothing here."
+    },
+    {
+      "id": "3ad14",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Securitas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Securitas est lætitia orta ex idea rei futuræ vel præteritæ de qua dubitandi causa sublata est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Confidence'' is pleasure arising from the idea of something past or future, wherefrom all cause of doubt has been removed."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XIV — `Securitas a` := `Laetitia a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧ causaDubitandiSublata m x`. The Latin does **not** say *inconstans* (nor at XV) — no `inconstans` conjunct is added (L7). *dubitandi causa sublata est* = `causaDubitandiSublata m x` (ont3-causaDubitandiSublata), reconciled with `dubitatDeEventu` as DISTINCT (the XV EXPLICATIO's *'aliud … de re non dubitare, aliud rei certitudinem habere'*); no register statement ties them."
+    },
+    {
+      "id": "3ad15",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Desperatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Desperatio est tristitia orta ex idea rei futuræ vel præteritæ de qua dubitandi causa sublata est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Despair'' is pain arising from the idea of something past or future, wherefrom all cause of doubt has been removed."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XV — `Desperatio a` := `Tristitia a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ junctaImaginiTemporis i ∧ causaDubitandiSublata m x`. Same notes as `Securitas` with the sadness genus; no *inconstans* conjunct (L7)."
+    },
+    {
+      "id": "3ad16",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Gaudium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Gaudium est lætitia concomitante idea rei præteritæ quæ præter spem evenit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Joy'' is pleasure accompanied by the idea of something past, which has had an issue beyond our hope."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XVI — `Gaudium a` := `Laetitia a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ imagoReiPraeteritae i ∧ praeterSpemEvenit x`. The past-specific *rei præteritæ* needs `imagoReiPraeteritae i` (ont3-imagoReiPraeteritae; `junctaImaginiTemporis` cannot state past — its doc) and *præter spem evenit* is `praeterSpemEvenit x` (ont3-praeterSpemEvenit)."
+    },
+    {
+      "id": "3ad17",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.ConscientiaeMorsus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Conscientiæ morsus est tristitia concomitante idea rei præteritæ quæ præter spem evenit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Disappointment'' is pain accompanied by the idea of something past, which has had an issue contrary to our hope."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XVII — `ConscientiaeMorsus a` := `Tristitia a ∧ ∃ m x i, afficiturMente m a ∧ affectusExImagine m a i ∧ imagoRei i x ∧ imagoReiPraeteritae i ∧ praeterSpemEvenit x`. Elwes renders *conscientiæ morsus* 'Disappointment'; the Latin *morsus* is literally the bite/pang of conscience. Same encoding notes as `Gaudium` with the sadness genus."
+    },
+    {
+      "id": "3ad18",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Commiseratio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Commiseratio est tristitia concomitante idea mali quod alteri quem nobis similem esse imaginamur, evenit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Pity'' is pain accompanied by the idea of evil, which has befallen someone else whom we conceive to be like ourselves"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XVIII — `Commiseratio a` := `Tristitia a ∧ ∃ m y e, afficiturMente m a ∧ imaginatur m y ∧ similis y m ∧ imaginatur m e ∧ Malum e ∧ evenit e y`. *alteri quem nobis similem esse imaginamur* = `imaginatur m y ∧ similis y m`; *mali … evenit* = `Malum e ∧ evenit e y` (new fields ont3-Malum / ont3-evenit). NOT encoded: the *alteri*'s non-identity with the pitying mind (disclosed). The EXPLICATIO's *commiseratio* (singular affect) vs *misericordia* (habit) distinction is recorded; XXIV is a separate def and no register statement ties the two."
+    },
+    {
+      "id": "3ad19",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Favor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Favor est amor erga aliquem qui alteri benefecit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Approval'' is love towards one who has done good to another."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XIX — `Favor m x` := `Amor m x ∧ ∃ y, benefecit x y` (new field ont3-benefecit; *'qui alteri benefecit'*). *alteri* is the existential witness `y`; no non-identity constraint is imposed (disclosed). No benefit field existed before (P3p42's *beneficium* had been priced in the `hcontristatur` bridge, GAP-52)."
+    },
+    {
+      "id": "3ad20",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Indignatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Indignatio est odium erga aliquem qui alteri malefecit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Indignation'' is hatred towards one who has done evil to another."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XX — `Indignatio m x` := `Odium m x ∧ ∃ y, malefecit x y` (new field ont3-malefecit; *'qui alteri malefecit'*). Same shape as `Favor` with the hatred genus; *alteri* is the existential witness, no non-identity constraint (disclosed). No register statement ties `benefecit` and `malefecit`."
+    },
+    {
+      "id": "3ad21",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Existimatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Existimatio est de aliquo præ amore plus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Partiality'' is thinking too highly of anyone because of the love we bear him."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXI — `Existimatio m x` := `Amor m x ∧ plusJustoSentit m x` (new field ont3-plusJustoSentit; *'de aliquo præ amore plus justo sentire'*). Matches the EXPLICATIO's alternative wording *'sit amor quatenus hominem ita afficit ut de re amata plus justo sentiat'*."
+    },
+    {
+      "id": "3ad22",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Despectus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Despectus est de aliquo præ odio minus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Disparagement'' is thinking too meanly of anyone because we hate him."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXII — `Despectus m x` := `Odium m x ∧ minusJustoSentit m x` (new field ont3-minusJustoSentit; *'de aliquo præ odio minus justo sentire'*). Love's counterpart with hatred; no register statement ties `plusJustoSentit` and `minusJustoSentit`."
+    },
+    {
+      "id": "3ad23",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Invidia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Invidia est odium quatenus hominem ita afficit ut ex alterius felicitate contristetur et contra ut ex alterius malo gaudeat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Envy'' is hatred, in so far as it induces a man to be pained by another's good fortune, and to rejoice in another's evil fortune."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXIII — `Invidia m x` := `Odium m x ∧ contristaturExAlteriusFelicitate m x ∧ gaudetExAlteriusMalo m x` — genus *odium* = `Odium`; differentia = two reaction fields (ont3-contristaturExAlteriusFelicitate, ont3-gaudetExAlteriusMalo); the *et contra* is the conjunction (L7). **Reconciled (L4) with `invidet m x`** (P3p35 field, row ont3-invidet): same stem, DIFFERENT vocabulary — `invidet` is the primitive 'm envies x' consumed by P3p35, `Invidia` is this affect definition; no register statement ties them (no def, no bridge)."
+    },
+    {
+      "id": "3ad24",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Misericordia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Misericordia est amor quatenus hominem ita afficit ut ex bono alterius gaudeat et contra ut ex alterius malo contristetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Sympathy'' (''misericordia'') is love, in so far as it induces a man to feel pleasure at another's good fortune, and pain at another's evil fortune."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-55"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXIV — `Misericordia m x` := `Amor m x ∧ gaudetExAlteriusBono m x ∧ contristaturExAlteriusMalo m x` — genus `Amor`; two reaction fields (ont3-gaudetExAlteriusBono, ont3-contristaturExAlteriusMalo); the *et contra* conjunction (L7). Elwes renders *misericordia* 'Sympathy'. **Reconciled (L4)**: a separate def from XVIII's `Commiseratio` (XVIII's EXPLICATIO: commiseratio = singular affect, misericordia = its habit) — no register statement ties them; distinct from the reaction fields and `Amor`."
+    },
+    {
       "id": "ont3-CausaAdequata",
       "kind": "vocabulary",
       "lean": "Ethica.Pars3.CausaAdequata",
@@ -5703,7 +6083,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_313c_mensAversatur` (`Ethica/Pars3/Propositions.lean`) is a 3-line application of the §5 bridge `haversio` — for a mind `m` with body `c`, `∀ x, minuitPotentiam x c → aversatur m x`. The bridge is strictly STRONGER than needed: `haversio` yields `aversatur m x` for ANY `x` once some excluder `y` and recall-conatus `k` exist, independently of `minuitPotentiam`, so the corollary's conclusion is a near-immediate instance, not a derivation from the register. The corollary CONSUMES `prop_313_mensRecordariConatur` (the text's 'Hinc sequitur') and adds ONE §5 bridge `haversio` (GAP-46): the mind's endeavour to recall what excludes `x`'s existence is its shrinking from `x` — P3p13 states the recall side, the corollary the aversion side, and the register relates `conatusAdRecordandum` and `aversatur` by nothing. The missing relation was added at D26: `aversatur : Thing → Thing → Prop` in `Pars2World` (row ont-aversatur). NOT encoded (disclosed): the *imaginari* complement (the mind shrinks from imagining `x` — folded into the field's reading); the noun's own definition (affect def. IX, quoted — the `Amor`/`Odium` positional disclosure); *vel coercent* is `minuitPotentiam`'s own reading (D3). Witness: `Ethica/Pars3/Models/AversioWitness.lean` (rows `cm3p13c_*`).",
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_313c_mensAversatur` (`Ethica/Pars3/Propositions.lean`) is a 3-line application of the §5 bridge `haversio` — for a mind `m` with body `c`, `∀ x, minuitPotentiam x c → aversatur m x`. The bridge is strictly STRONGER than needed: `haversio` yields `aversatur m x` for ANY `x` once some excluder `y` and recall-conatus `k` exist, independently of `minuitPotentiam`, so the corollary's conclusion is a near-immediate instance, not a derivation from the register. The corollary CONSUMES `prop_313_mensRecordariConatur` (the text's 'Hinc sequitur') and adds ONE §5 bridge `haversio` (GAP-46): the mind's endeavour to recall what excludes `x`'s existence is its shrinking from `x` — P3p13 states the recall side, the corollary the aversion side, and the register relates `conatusAdRecordandum` and `aversatur` by nothing. The missing relation was added at D26: `aversatur : Thing → Thing → Prop` in `Pars2World` (row ont-aversatur). NOT encoded (disclosed): the *imaginari* complement (the mind shrinks from imagining `x` — folded into the field's reading); the noun's own definition (affect def. IX — now encoded as `Aversio a := Tristitia a ∧ ∃ y, causaPerAccidens y a`, row 3ad9, an affect-instance predicate; it is NOT the relation `aversatur m x`, and no register statement ties them); *vel coercent* is `minuitPotentiam`'s own reading (D3). Witness: `Ethica/Pars3/Models/AversioWitness.lean` (rows `cm3p13c_*`).",
       "lean": "Ethica.Pars3.prop_313c_mensAversatur"
     },
     {
@@ -6266,7 +6646,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium II of Prop. III.18 — quoted, not formalised: *spes*, *metus*, *securitas*, *desperatio*, *gaudium*, *conscientiæ morsus*, all as *inconstans lætitia/tristitia orta ex imagine rei futuræ vel præteritæ de cujus eventu dubitamus*. **This is the priced insufficiency the brief asked about, stated in one place**: hope and fear require (i) a FUTURE-directed imagination relation separable from the past-directed one — `junctaImaginiTemporis` holds them as one unanalysed junction — and (ii) a degree of doubt (*aliquatenus dubitamus*), i.e. something the register has neither a measure nor an operator for (no time ordering; D16 deferred the modal hub, so no graded possibility either). Encoding them as affect definitions here would be define-by-abbreviation (the D18 refusal) AND would make the derived *'non dari spem sine metu neque metum sine spe'* (affect defs XII/XIII's EXPLICATIO) true by construction — the exact defect the D18 refusals exist to prevent. Registered with its verbatim anchor; affect definitions XII–XV remain owed at the text's own position."
+      "notes": "Scholium II of Prop. III.18 — quoted, not formalised: *spes*, *metus*, *securitas*, *desperatio*, *gaudium*, *conscientiæ morsus*, all as *inconstans lætitia/tristitia orta ex imagine rei futuræ vel præteritæ de cujus eventu dubitamus*. **This is the priced insufficiency the brief asked about, stated in one place**: hope and fear require (i) a FUTURE-directed imagination relation separable from the past-directed one — `junctaImaginiTemporis` holds them as one unanalysed junction — and (ii) a degree of doubt (*aliquatenus dubitamus*), i.e. something the register has neither a measure nor an operator for (no time ordering; D16 deferred the modal hub, so no graded possibility either). Encoding them as affect definitions here would be define-by-abbreviation (the D18 refusal) AND would make the derived *'non dari spem sine metu neque metum sine spe'* (affect defs XII/XIII's EXPLICATIO) true by construction — the exact defect the D18 refusals exist to prevent. Registered with its verbatim anchor. **Update (affect definitions V–XXIV, GAP-55)**: affect definitions XII–XV are now encoded at the text's own position as rows 3ad12–3ad15 over the new unconstrained fields `inconstans`, `dubitatDeEventu`, `causaDubitandiSublata` — NOT by abbreviation, so the EXPLICATIO's *'non dari spem sine metu neque metum sine spe'* is not true by construction."
     },
     {
       "id": "3p22n",
@@ -8038,7 +8418,7 @@
         "GAP-54"
       ],
       "pars": 3,
-      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_350_resPerAccidensSpeiMetus` is one instantiation of the §5 bridge `hspeiMetus`; conclusion `∃ a, (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x a` — the Latin's *spei aut metus* disjunction carried at the joy/sadness level (`spes`/`metus` are NOT fields; their definitions are affect definitions XII–XV of the text's list after P3p59, quoted unformalised at 3p18n2 — the scholium's own reduction *per definitionem spei et metus … lætitiæ aut tristitiæ sunt causa* licenses the reading). Derived: none (P3p15/P3p18s2 priced in the bridge; the demonstratio's *eadem via* — does not reference `prop_315`). NOT carried (disclosed): *spes*/*metus* as fields; *bona aut mala omina* (3p50n deferred). Scholium 3p50n deferred."
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_350_resPerAccidensSpeiMetus` is one instantiation of the §5 bridge `hspeiMetus`; conclusion `∃ a, (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x a` — the Latin's *spei aut metus* disjunction carried at the joy/sadness level (`spes`/`metus` are NOT fields; their definitions are affect definitions XII–XV of the text's list after P3p59, now encoded as the defs `Spes`/`Metus`/`Securitas`/`Desperatio`, rows 3ad12–3ad15; quoted at 3p18n2 — the scholium's own reduction *per definitionem spei et metus … lætitiæ aut tristitiæ sunt causa* licenses the reading). Derived: none (P3p15/P3p18s2 priced in the bridge; the demonstratio's *eadem via* — does not reference `prop_315`). NOT carried (disclosed): *spes*/*metus* as fields; *bona aut mala omina* (3p50n deferred). Scholium 3p50n deferred."
     },
     {
       "id": "3p51",
@@ -8328,7 +8708,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium of Prop. III.50 — quoted, not formalised. *bona aut mala omina*; the reduction of hope/fear to joy/sadness by their definitions (affect definitions XII–XV, row 3p18n2); love/hate and the means/obstacle endeavour; the superstition remark. Cross-refs as the scholium gives them: P3p15, 3p18s2, P3p28, P3p25. Anchor verbatim."
+      "notes": "Scholium of Prop. III.50 — quoted, not formalised. *bona aut mala omina*; the reduction of hope/fear to joy/sadness by their definitions (affect definitions XII–XV, rows 3ad12–3ad15; quoted at 3p18n2); love/hate and the means/obstacle endeavour; the superstition remark. Cross-refs as the scholium gives them: P3p15, 3p18s2, P3p28, P3p25. Anchor verbatim."
     },
     {
       "id": "3p51n",
@@ -8498,7 +8878,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium of Prop. III.59 — quoted, not formalised. *fortitudo* divided into *animositas* (courage) and *generositas* (highmindedness); their species (*temperantia*, *sobrietas*, *animi in periculis præsentia*; *modestia*, *clementia*); the waves-of-the-sea image; the *fastidium / tædium* example; bodily affections (tremor, livor, singultus, risus) left aside. The AFFECTUUM DEFINITIONES I–XLVIII follow this scholium in the text and are the next task's; rows 3ad1–3ad4 cover definitions I–IV only. Anchor verbatim."
+      "notes": "Scholium of Prop. III.59 — quoted, not formalised. *fortitudo* divided into *animositas* (courage) and *generositas* (highmindedness); their species (*temperantia*, *sobrietas*, *animi in periculis præsentia*; *modestia*, *clementia*); the waves-of-the-sea image; the *fastidium / tædium* example; bodily affections (tremor, livor, singultus, risus) left aside. The AFFECTUUM DEFINITIONES I–XLVIII follow this scholium in the text; definitions I–XXIV are encoded (rows 3ad1–3ad24), XXV–XLVIII remain. Anchor verbatim."
     },
     {
       "id": "ont3-eiusdemClassis",
@@ -8533,6 +8913,295 @@
       "gaps": [],
       "pars": 3,
       "notes": "`ponitPotentiam x m` — 'x posits (affirms) mind m's power of acting' (P3p54; demonst. *quod ipsius agendi potentiam affirmat sive ponit*; P3p55 *quæ ipsius agendi potentiam ponit*). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled (L4): distinct from `ponitExistentiam` (P3p19 — an image posits a thing's EXISTENCE), from `exprimitPotentiam` (unary, x expresses God's power), from `augetPotentiam` / `minuitPotentiam` (an affection increases/diminishes a BODY's power); no register statement ties them; no same-stem field for *potentiam ponere* existed. Latin anchor: P3p54 *\"Mens ea tantum imaginari conatur quæ ipsius agendi potentiam ponunt\"*. Consumed by `prop_354` (and `prop_355` via it); inhabited (`ponitPotentiamInhabited`, `witness_354`)."
+    },
+    {
+      "id": "ont3-imaginatioParumTangens",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginatioParumTangens",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Contemptus est rei alicujus imaginatio quæ mentem adeo parum tangit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is the conception of anything which touches the mind so little"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginatioParumTangens x` — 'x is an imagination of a thing that touches the mind so little that the mind, from the thing's presence, is more moved to imagine what is not in it than what is in it'. **Vocabulary, not an axiom.** Reconciled (L4): distinct from `imaginatioDefixa` (Admiratio, def. IV); the text sets wonder and contempt opposed at 3p52s and no register statement ties them. Disclosed: the comparison *magis … quam* and the *in ipsa re non sunt / in ipsa sunt* contrast are carried by the name. Consumed by `Contemptus` (row 3ad5)."
+    },
+    {
+      "id": "ont3-imaginaturInesse",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginaturInesse",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "aliquid quod contemnimus in re quam odimus inesse imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "our conceiving the presence of a quality, which we despise, in an object which we hate"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginaturInesse m q x` — 'mind m imagines quality q to be in thing x' (affect def. XI's *aliquid quod contemnimus in re quam odimus inesse imaginamur*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `imaginatur m x` (two-place) and `imaginaturAlterumAffectum m x a`; no register statement ties them. Consumed by `Irrisio` (row 3ad11)."
+    },
+    {
+      "id": "ont3-inconstans",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.inconstans",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Spes est inconstans lætitia"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is an inconstant pleasure"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`inconstans a` — 'affect a is inconstant' (affect defs XII/XIII: *inconstans lætitia / tristitia*). **Vocabulary, not an axiom.** Reconciled (L4): no same-stem field; distinct from the transition/power-change primitives. The EXPLICATIO's *non dari spem sine metu neque metum sine spe* is NOT a consequence of this field (nothing ties an inconstant joy to an inconstant sadness). Consumed by `Spes` (3ad12), `Metus` (3ad13)."
+    },
+    {
+      "id": "ont3-dubitatDeEventu",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.dubitatDeEventu",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "de cujus eventu aliquatenus dubitamus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "whereof we to a certain extent doubt the issue"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`dubitatDeEventu m x` — 'mind m doubts the outcome (eventus) of x' (affect defs XII/XIII). **Vocabulary, not an axiom.** Reconciled (L4) with `causaDubitandiSublata`: distinct fields, no register statement ties them (XIV/XV EXPLICATIO: *aliud est de re non dubitare, aliud rei certitudinem habere*). Disclosed: the degree *aliquatenus* is carried by the name. Consumed by `Spes` (3ad12), `Metus` (3ad13)."
+    },
+    {
+      "id": "ont3-causaDubitandiSublata",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaDubitandiSublata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "de qua dubitandi causa sublata est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "wherefrom all cause of doubt has been removed"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`causaDubitandiSublata m x` — 'the cause of mind m's doubting the outcome of x has been removed' (affect defs XIV/XV *de qua dubitandi causa sublata est*). **Vocabulary, not an axiom.** Reconciled (L4) with `dubitatDeEventu`: distinct fields, related by nothing in the register. Consumed by `Securitas` (3ad14), `Desperatio` (3ad15)."
+    },
+    {
+      "id": "ont3-imagoReiPraeteritae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imagoReiPraeteritae",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "concomitante idea rei præteritæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "accompanied by the idea of something past"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imagoReiPraeteritae i` — 'image i is an image of a past thing' (affect defs XVI/XVII *concomitante idea rei præteritæ*; P3p18's *imago rei præteritæ aut futuræ*). **Vocabulary, not an axiom.** Reconciled (L4): `junctaImaginiTemporis` (P3p18) holds past-or-future as ONE unanalysed junction and cannot state *præteritæ*; `imagoRei i x` is the image-to-thing arrow; no register statement ties this past-specific field to either. Consumed by `Gaudium` (3ad16), `ConscientiaeMorsus` (3ad17)."
+    },
+    {
+      "id": "ont3-praeterSpemEvenit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.praeterSpemEvenit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quæ præter spem evenit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which has had an issue beyond our hope"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`praeterSpemEvenit x` — 'x turns out beyond hope' (*præter spem evenit*, affect defs XVI/XVII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `evenit e y` (XVIII, different valency), from the def `Spes` (only the stem), and from `imaginatur`/`affectusExImagine`; no register statement ties them. Consumed by `Gaudium` (3ad16), `ConscientiaeMorsus` (3ad17)."
+    },
+    {
+      "id": "ont3-Malum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.Malum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "mali quod alteri quem nobis similem esse imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "accompanied by the idea of evil"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`Malum e` — 'e is an evil (malum)' (affect def. XVIII *idea mali*; XXIII/XXIV *ex alterius malo*). **Vocabulary, not an axiom.** Reconciled (L4): the Pars I–II register has no good/evil predicate; distinct from `destruit` and from the affect predicates. Consumed by `Commiseratio` (3ad18)."
+    },
+    {
+      "id": "ont3-evenit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.evenit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quod alteri quem nobis similem esse imaginamur, evenit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which has befallen someone else whom we conceive to be like ourselves"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`evenit e y` — 'evil e befalls y' (affect def. XVIII *mali quod alteri … evenit*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `oriturEx k i` (dependence, not occurrence) and from `praeterSpemEvenit` (same verb, different valency); no register statement ties them. Consumed by `Commiseratio` (3ad18)."
+    },
+    {
+      "id": "ont3-benefecit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.benefecit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "qui alteri benefecit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is love towards one who has done good to another"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`benefecit x y` — 'x has done good (beneficium) to y' (affect def. XIX *qui alteri benefecit*; P3p42's *beneficium contulit*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `malefecit`, `destruit`, `augetPotentiam`; no register statement ties them; no benefit field existed before (P3p42's *beneficium* was priced in the `hcontristatur` bridge, GAP-52). Consumed by `Favor` (3ad19)."
+    },
+    {
+      "id": "ont3-malefecit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.malefecit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "qui alteri malefecit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is hatred towards one who has done evil to another"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`malefecit x y` — 'x has done evil to y' (affect def. XX *qui alteri malefecit*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `benefecit`, `destruit`, `minuitPotentiam`; no register statement ties them. Consumed by `Indignatio` (3ad20)."
+    },
+    {
+      "id": "ont3-plusJustoSentit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.plusJustoSentit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "de aliquo præ amore plus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is thinking too highly of anyone because of the love we bear him"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`plusJustoSentit m x` — 'mind m thinks too highly of x' (*de aliquo plus justo sentire*, affect def. XXI; also XXVIII's *superbia*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `minusJustoSentit` (XXII, no register relation between them) and from `Existimatio` (the def built on it); no same-stem field. Consumed by `Existimatio` (3ad21)."
+    },
+    {
+      "id": "ont3-minusJustoSentit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.minusJustoSentit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "de aliquo præ odio minus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is thinking too meanly of anyone because we hate him"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`minusJustoSentit m x` — 'mind m thinks too meanly of x' (*de aliquo minus justo sentire*, affect def. XXII; also XXIX's *abjectio*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `plusJustoSentit` and from `Despectus`; no same-stem field. Consumed by `Despectus` (3ad22)."
+    },
+    {
+      "id": "ont3-contristaturExAlteriusFelicitate",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.contristaturExAlteriusFelicitate",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ex alterius felicitate contristetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to be pained by another's good fortune"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`contristaturExAlteriusFelicitate m x` — 'mind m is saddened by another x's good fortune (felicitas)' (affect def. XXIII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Tristitia a`, from the other three reaction fields, and from `invidet m x`; no register statement ties them. Consumed by `Invidia` (3ad23)."
+    },
+    {
+      "id": "ont3-gaudetExAlteriusMalo",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.gaudetExAlteriusMalo",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ex alterius malo gaudeat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to rejoice in another's evil fortune"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`gaudetExAlteriusMalo m x` — 'mind m rejoices at another x's evil' (affect def. XXIII *et contra ut ex alterius malo gaudeat*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Laetitia a`, from the other reaction fields and from `invidet m x`. Consumed by `Invidia` (3ad23)."
+    },
+    {
+      "id": "ont3-gaudetExAlteriusBono",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.gaudetExAlteriusBono",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ex bono alterius gaudeat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to feel pleasure at another's good fortune"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`gaudetExAlteriusBono m x` — 'mind m rejoices at another x's good' (affect def. XXIV *ex bono alterius gaudeat*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Laetitia a`, from the other reaction fields and from `Amor m x`. Consumed by `Misericordia` (3ad24)."
+    },
+    {
+      "id": "ont3-contristaturExAlteriusMalo",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.contristaturExAlteriusMalo",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ex alterius malo contristetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "pain at another's evil fortune"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`contristaturExAlteriusMalo m x` — 'mind m is saddened by another x's evil' (affect def. XXIV *ut ex alterius malo contristetur*). **Vocabulary, not a axiom.** Reconciled (L4): distinct from `Tristitia a`, from the other reaction fields and from `Amor m x`. Consumed by `Misericordia` (3ad24)."
     },
     {
       "id": "cm3p41_vocabInhabited",
@@ -8764,6 +9433,17 @@
       "gaps": [],
       "pars": 3,
       "notes": "P3p59 (which consumes `prop_358`) fires non-vacuously on `Uw`: the only active affects of `mindW` are joy or desire, and `sadW` is not an action."
+    },
+    {
+      "id": "cm3ad_definitionsInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AffectusWitness.affectusDefinitionesInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "All seventeen affect definitions V–XXIV are inhabited on `Fw` (eleven elements): `Contemptus` at `qualW`; `Propensio` at `joyW`; `Aversio` at `sadW`; `Devotio` at `(mindW, thingW)`; `Irrisio` at `joyW`; `Spes`/`Securitas`/`Gaudium` at `joyW`; `Metus`/`Desperatio`/`ConscientiaeMorsus`/`Commiseratio` at `sadW`; `Favor`/`Existimatio`/`Misericordia` at `(mindW, thingW)`; `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`. Disclosed: `Fw` instantiates only the vocabulary class (`Pars3World` + parents), not the axiom stack; the fields are narrow graphs, not textual adequacy claims; no proposition consumes the new fields (definitional vocabulary)."
     }
   ],
   "static": {

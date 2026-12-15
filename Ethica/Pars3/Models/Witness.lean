@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica* Pars III — satisfiability witness for `Pars3World`.
 
-  The finding (kernel-checked): the fifty-two Pars III vocabulary fields
+  The finding (kernel-checked): the seventy Pars III vocabulary fields
   are simultaneously satisfiable over the existing seven-element
   witness world `Pw` (`Ethica/Pars2/Models/PostulateWitness.lean`),
   which already carries the full committed register (every
@@ -30,7 +30,7 @@ namespace Ethica.Pars3.Models.Witness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars2.Models.PostulateWitness
 
 /-- `Pars3World` over the seven-element witness world: every Part III
-    field is unconstrained, so all fifty-two are `False`. -/
+    field is unconstrained, so all seventy are `False`. -/
 instance pars3WorldW : Pars3World Pw where
   toPars2World := pars2HubW.toPars2World
   CausaAdequata := fun _ _ => False
@@ -86,6 +86,23 @@ instance pars3WorldW : Pars3World Pw where
   conatusAdPotiendum := fun _ _ _ => False
   eiusdemClassis := fun _ _ => False
   ponitPotentiam := fun _ _ => False
+  imaginatioParumTangens := fun _ => False
+  imaginaturInesse := fun _ _ _ => False
+  inconstans := fun _ => False
+  dubitatDeEventu := fun _ _ => False
+  causaDubitandiSublata := fun _ _ => False
+  imagoReiPraeteritae := fun _ => False
+  praeterSpemEvenit := fun _ => False
+  Malum := fun _ => False
+  evenit := fun _ _ => False
+  benefecit := fun _ _ => False
+  malefecit := fun _ _ => False
+  plusJustoSentit := fun _ _ => False
+  minusJustoSentit := fun _ _ => False
+  contristaturExAlteriusFelicitate := fun _ _ => False
+  gaudetExAlteriusMalo := fun _ _ => False
+  gaudetExAlteriusBono := fun _ _ => False
+  contristaturExAlteriusMalo := fun _ _ => False
 
 /-- Instance resolution: the witness world is a `Pars3World`, and hence
     (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/
