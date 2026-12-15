@@ -818,8 +818,16 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       "`x` posits `m`'s power of acting"), the direction of P3p54's *quæ …
       ipsius agendi potentiam ponunt*. The *affirmare* of the demonstratio is
       folded into *ponere* by the text's own *affirmat sive ponit* (the
-      `oriturEx` sive-precedent). Vocabulary, no constraint. Registry row
-      ont3-ponitPotentiam. -/
+      `oriturEx` sive-precedent). **Reconciled (L4) with the other
+      *affirmare* vocabulary it folds**: `conatusAdAffirmandum k x`
+      (P3p25's *"affirmare conamur"*, a two-place endeavour-target
+      relation) and Pars II's `Affirmatio` / `Negatio` (2p49's unary
+      vocabulary of modes of thinking) share the *affirmare* stem with
+      the demonstratio's *affirmat*, but this field is *potentiam ponere*
+      — distinct from all three and related to none of them by any
+      register statement (no definition, no bridge); the *affirmat* is
+      read through *ponere* only, as the text's *sive* says. Vocabulary,
+      no constraint. Registry row ont3-ponitPotentiam. -/
   ponitPotentiam : Thing → Thing → Prop
 
   /- ## Affect definitions V–XXIV — the *affectuum definitiones* vocabulary

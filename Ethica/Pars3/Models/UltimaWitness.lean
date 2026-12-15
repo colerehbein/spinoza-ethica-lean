@@ -305,7 +305,7 @@ theorem witness_353 : ∃ j : Uw, Laetitia j :=
 theorem witness_354 :
     ∃ k : Uw, conatus k Uw.mindW ∧
       ∀ x' : Uw, conatusAdImaginandum k x' → ponitPotentiam x' Uw.mindW :=
-  prop_354_mensPotentiamImaginatur Uw.mindW rfl
+  prop_354_mensPotentiamImaginatur Uw.mindW
     ⟨Uw.conW, rfl, rfl⟩
     (fun _ _ _ hci => by
       rcases hci with ⟨_, hx⟩

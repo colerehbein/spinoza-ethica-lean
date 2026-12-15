@@ -3136,8 +3136,13 @@ theorem prop_353_mensSeContemplatur (m : Thing) (_hm : Mens m)
     potentiam ponunt"*; the demonstratio's *affirmat sive ponit* is folded by
     the text's own *sive* (the `oriturEx` precedent). *conatusAdImaginandum*
     is the existing P3p12 field. P3p7 is priced in `hpotentia`; the theorem
-    does not reference `prop_37`. -/
-theorem prop_354_mensPotentiamImaginatur (m : Thing) (_hm : Mens m)
+    does not reference `prop_37`. **No `Mens m` hypothesis**: the statement's
+    `m` is the subject the text calls *mens*, but the registered content
+    (conatus + `ponitPotentiam`) does not need the typing premise, and an
+    unused premise would be inert (L3) — the review of P3p50–59 dropped it
+    from the signature (the consumer `prop_355` still carries `_hm` for its
+    own `hcoercetur`). -/
+theorem prop_354_mensPotentiamImaginatur (m : Thing)
     (hconatus : ∃ k : Thing, conatus k m)
     (hpotentia : ∀ (k' : Thing) (x' : Thing), conatus k' m →
       conatusAdImaginandum k' x' → ponitPotentiam x' m) :
@@ -3187,7 +3192,7 @@ theorem prop_355_impotentiaTristitia (m : Thing) (_hm : Mens m)
       imaginatur m' m' → ∃ s : Thing, Tristitia s) :
     ∃ s : Thing, Tristitia s := by
   obtain ⟨k', hk', hprinc⟩ :=
-    prop_354_mensPotentiamImaginatur m _hm hconatus hpotentia
+    prop_354_mensPotentiamImaginatur m hconatus hpotentia
   exact hcoercetur m k' _hm hk' hprinc himag
 
 /-- **Prop. III.56** — there are as many species of joy, sadness and desire,
