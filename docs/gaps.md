@@ -5066,8 +5066,9 @@ encoded; conclusion conjoins the two negations with `impotens m`), 4p55
 from the disjunction).
 
 **Witness.** `Ethica/Pars4/Models/Witness.lean` gains the thirteen narrow
-field graphs (listed in its header) and **widens eighteen existing Pars III
-/Pars IV graphs from `False`** for the defs this block consumes: `Amor`
+field graphs (listed in its header) and **widens nineteen existing graphs — fifteen from `False`, four from an
+already-inhabited narrow graph (`Amor`, `Odium`, `excessumHabetAmor`,
+`conaturDestruere`)** — for the defs this block consumes: `Amor`
 (three pairs), `Odium` (`(mindW, badW)` and `(mind2W, mindW)`),
 `plusJustoSentit`, `minusJustoSentit`, `benefecit`, `afficiturMente`,
 `inconstans`, `dubitatDeEventu`, `affectusExImagine`, `imagoRei`,

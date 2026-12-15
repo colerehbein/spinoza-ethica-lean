@@ -209,8 +209,10 @@
   `favorRationiRepugnat` at `(mind2W, thingW)`, `favorCumRationeConvenit`
   and `favorExRationeOritur` at `(mindW, thingW)`, `exRationeOritur` and
   `summaAcquiescentia` at `affW1`, `virtusEst` at `cupW`, and
-  `maximaSuiIgnorantia` at `mindW`. Nine EXISTING Pars III graphs were
-  widened from `False` for the defs this block consumes: `Amor` to the
+  `maximaSuiIgnorantia` at `mindW`. Nineteen EXISTING graphs were widened for
+  the defs this block consumes — FIFTEEN from `False` and FOUR from an
+  already-inhabited narrow graph (`Amor`, `Odium`, `excessumHabetAmor`,
+  `conaturDestruere`): `Amor` to the
   three pairs `(mindW, thingW)`, `(mindW, mindW)`, `(mindW, badW)`;
   `Odium` to `(mindW, badW)` and `(mind2W, mindW)` (a hater who is NOT a
   `Homo`, used by `witness_446`); `plusJustoSentit` to `(mindW, mindW)` and
@@ -225,7 +227,9 @@
   `mindW`; `creditFecisseLiberoDecreto` to `(mindW, thingW)`; and (Pars IV)
   `excessumHabetAmor` to the same three pairs as `Amor`, `conaturDestruere`
   to `(mindW, badW)` and `(mind2W, mindW)` — the last two keep
-  `witness_444`/`witness_445` firing (their bridge lambdas were adjusted).
+  `witness_444`/`witness_445` firing (their bridge lambdas were adjusted);
+  the four non-`False` widenings are the two `Pars IV` fields plus `Amor`
+  and `Odium`.  (Count re-stated after review: 'nine' was an undercount.)
   Every theorem `witness_446`–`witness_455` fires with its premises and
   conclusion inhabited (P4p46 at `mindW`/`mind2W`; P4p47 at
   `(affW1, affW2)`; P4p48 at `(mindW, badW)`; P4p49 at `(mindW, mindW)`;

@@ -3335,7 +3335,8 @@ theorem prop_453_humilitasNonVirtusNecExRatione
 
     Mechanisation — **PACKAGING (near-trivial, labelled as such per
     TRANSPARENCY rule 8)**: the conclusion conjoins the Latin's three
-    limbs — `¬ virtusEst p` and `¬ exRationeOritur p` for the repentance
+    limbs (the *sive* read as a CONJUNCTION, as at P4p53; contrast P4p40's ∨
+    — disclosed, Elwes 'or') — `¬ virtusEst p` and `¬ exRationeOritur p` for the repentance
     `p` (`Poenitentia p`, affect def. XXVII), and `impotens m` for the man
     `m` whom the deed repents (3p9's `afficiturMente m p`, the register's
     relation tying the affect to the mind) — from three §5 bridges:
