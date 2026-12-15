@@ -1,8 +1,9 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars IV — De servitute humana
-  Propositions P4p1–P4p55 (the opening of Part IV through the free
-  man's love-returning and the humility/repentance clauses)
+  Propositions P4p1–P4p65 (the opening of Part IV through the free
+  man's love-returning, humility/repentance, the greatest pride/abjection
+  and the good/evil comparisons)
 
   Sources: texts/ethica4_la.txt (Latin Library, public domain);
   texts/en_part4_elwes.txt (Elwes 1883, public domain). Citation
@@ -87,6 +88,32 @@
            paired by the text's *seu* with `impotens` and is prose-only.
            Deferred rows: 4p46n, 4p47n, 4p50c, 4p50n, 4p51n, 4p52n,
            4p54n.
+    P4p56–P4p65 — priced (18 new fields: `maximamAnimiImpotentiamIndicat`,
+           `parasitorumSeuAdulatorumPraesentiamAmat`/`generosorumPraesentiamOdit`,
+           `gloriaRationiRepugnat`, `cupiditasExRatione`,
+           `exAffectuPassionisDeterminatur`/
+           `rationeDeterminariPotest`, `adUnamVelAliquotNecOmnesPartesRefertur`/
+           `rationemUtilitatisTotiusHominisHabet`, `exRationisDictamineConcipit`/
+           `aequeAfficiturDeReFuturaPraeteritaPraesenti`, `metuDucitur`/
+           `bonumTimoreMaliAgit`, `cognitioMali`/`inadaequataCognitio`,
+           `majusBonum`/`minusMalum`/`exRationisDuctuSequitur`); P4p56
+           CONSUMES `prop_455_maximaSuperbiaMaximaIgnorantia` (real call:
+           the demonstration's *per propositionem præcedentem*) and every
+           other cited step is priced in the bridges. EXISTING-vocabulary
+           use: P4p58 reuses the unary `exRationeOritur` (P4p52) for
+           *ab ea oriri potest*; P4p61 reuses `excessumHabet` (P4p43) and
+           adds the compound-subject field `cupiditasExRatione`; P4p63's conclusion
+           negates P4p24's `exDuctuRationisAgit`; P4p56/P4p57 premise the
+           existing `Superbia`/`Abjectio`/`Gloria` affect defs. Disclosed:
+           P4p56's *vel* (∨ subject), P4p57's *seu* (explanatory synonymy,
+           not ∨/∧), P4p58's *non … sed … potest*, P4p60's *non autem ad
+           omnes* folded into a field name, P4p62's *sive … sive* equal-
+           affection result, P4p63's *metu* vs *timore*, P4p65's *appetere
+           seu sequi* not identifying `cupit` with `exRationisDuctuSequitur`;
+           the superlatives/gradings are prose-only (GAP-47 family); the
+           modal words `potest`/`nequit` are bridge licences (GAP-33
+           family). Deferred rows: 4p56c, 4p56n, 4p57n, 4p58n, 4p59n,
+           4p60n, 4p62n, 4p63n1, 4p63c, 4p63n2, 4p64c, 4p65c.
 -/
 
 import Ethica.Pars4.Definitions
@@ -3409,6 +3436,515 @@ theorem prop_455_maximaSuperbiaMaximaIgnorantia
     (hpatet : ∀ m' : Thing, Superbia m' ∨ Abjectio m' → maximaSuiIgnorantia m') :
     maximaSuiIgnorantia m :=
   hpatet m hsup
+
+
+/-! ## P4p56–P4p65 -/
+
+/-- **Prop. IV.56** — the greatest pride or self-abasement indicates the
+    greatest impotence of mind (registry row 4p56).
+
+    LA: *Maxima superbia vel abjectio maximam animi impotentiam indicat.*
+    EN (Elwes): "Extreme pride or dejection indicates extreme infirmity of
+    spirit."
+
+    Demonstratio (quoted, close): *Primum virtutis fundamentum est suum
+    esse conservare (per corollarium propositionis 22 hujus) idque ex
+    ductu rationis (per propositionem 24 hujus). Qui igitur se ipsum
+    ignorat, omnium virtutum fundamentum et consequenter omnes virtutes
+    ignorat. Deinde ex virtute agere nihil aliud est quam ex ductu
+    rationis agere (per propositionem 24 hujus) et qui ex ductu rationis
+    agit, scire necessario debet se ex ductu rationis agere (per
+    propositionem 43 partis II); qui itaque se ipsum et consequenter (ut
+    jam jam ostendimus) omnes virtutes maxime ignorat, is minime ex
+    virtute agit hoc est (ut ex definitione 8 hujus patet) maxime animo
+    est impotens atque adeo (per propositionem præcedentem) maxima
+    superbia vel abjectio maximam animi impotentiam indicat. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary field
+    `maximamAnimiImpotentiamIndicat m` from the disjunctive subject
+    `Superbia m ∨ Abjectio m` (the Latin's *vel* as ∨, as at P4p55 —
+    disclosed, L7). **CONSUMES `prop_455_maximaSuperbiaMaximaIgnorantia`
+    (real call)**: the demonstration's own *per propositionem præcedentem*
+    yields its conclusion `maximaSuiIgnorantia m`; the consumer re-supplies
+    P4p55's bridge `hpatet` (as P4p14/P4p15 re-supply prop_48's bridges),
+    and `prop_455` is called. The further §5 bridge
+    `hindicat` takes `maximaSuiIgnorantia m` as antecedent. The bridges
+    price the rest of the
+    demonstration: P4p22c (the *corollarium* — a DEFERRED row, 4p22c),
+    P4p24 (the *ex ductu rationis* identity), 2p43 (the agent knows he acts
+    from reason), and D8 (the *virtus* definition) — none of their
+    register statements yields `maximamAnimiImpotentiamIndicat`, and
+    `prop_424`'s conclusion is the *ex virtute* / *ex ductu rationis*
+    equivalence, not the impotence indication; those steps are priced (L5
+    disclosed). **VOCABULARY (L4/L11)**: `maximamAnimiImpotentiamIndicat`
+    is a new unary field, distinct from P4p20's `impotens m` (a predication
+    of the man, not the *animi impotentia* that the greatest pride/abjection
+    *indicat*) and from P4p55's `maximaSuiIgnorantia m`; no register
+    statement ties them; the superlative *maxima* has no degree measure
+    (GAP-47 family, disclosed). **NAME VS CONCLUSION (flagged, L11)**: the
+    name states the subject/predicate pair; the conclusion is
+    `maximamAnimiImpotentiamIndicat m` from the disjunction at `m`.
+    **Corollary 4p56c** (*Hinc clare sequitur superbos et abjectos maxime
+    affectibus esse obnoxios.*) and **Scholium 4p56n** (*Abjectio tamen
+    facilius corrigi potest quam superbia …*) are deferred — rows 4p56c,
+    4p56n. Registry row 4p56. -/
+theorem prop_456_maximaSuperbiaMaximaImpotentia
+    (m : Thing) (hsup : Superbia m ∨ Abjectio m)
+    (hpatet : ∀ m' : Thing, Superbia m' ∨ Abjectio m' → maximaSuiIgnorantia m')
+    (hindicat : ∀ m' : Thing, maximaSuiIgnorantia m' →
+      maximamAnimiImpotentiamIndicat m') :
+    maximamAnimiImpotentiamIndicat m :=
+  hindicat m (prop_455_maximaSuperbiaMaximaIgnorantia m hsup hpatet)
+
+/-- **Prop. IV.57** — the proud man loves the presence of parasites or
+    flatterers, but hates that of the generous (registry row 4p57).
+
+    LA: *Superbus parasitorum seu adulatorum præsentiam amat, generosorum
+    autem odit.*
+    EN (Elwes): "The proud man delights in the company of flatterers and
+    parasites, but hates the company of the high-minded."
+
+    Demonstratio (quoted, close): *Superbia est lætitia orta ex eo quod
+    homo de se plus justo sentit (per definitiones 28 et 6 affectuum) quam
+    opinionem homo superbus quantum potest fovere conabitur (vide
+    scholium propositionis 13 partis III) adeoque superbi parasitorum vel
+    adulatorum (horum definitiones omisi quia nimis noti sunt) præsentiam
+    amabunt et generosorum qui de ipsis ut par est, sentiunt, fugient.
+    Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the two new unary
+    fields `parasitorumSeuAdulatorumPraesentiamAmat m` and
+    `generosorumPraesentiamOdit m`, from the existing def subject
+    `Superbus m` (3ad28) via two §5 bridges (`hamat`, `hodit`). The bridges
+    price the demonstration's chain: D28 (pride is joy from thinking too
+    much of oneself), D6 (joy), 3p13s (the proud man fosters the opinion
+    as much as he can), and the *generosi qui de ipsis ut par est
+    sentiunt* clause. **VOCABULARY (L4/L7/L8)**: two new unary fields; the
+    *seu* joining *parasitorum* and *adulatorum* is read as explanatory
+    synonymy (one class under two names, both kept in the field name), NOT
+    as ∨ or ∧ (disclosed); *autem* is the contrastive conjunction pairing
+    the two asserted limbs (∧); the objects are the *presence* (company) of
+    a class, not individuals, so `Amor`/`Odium` (Pars III relations over
+    individuals) are NOT reused and no register statement ties them; the
+    two fields are not each other's negation. **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites 3ad28, 3ad6 and 3p13s — no
+    proposition of this Part. **Not carried (disclosed)**: *quantum
+    potest* (capability/licence, GAP-33 family); *horum definitiones
+    omisi quia nimis noti sunt* is a remark, not a claim; *generosi* has no
+    register class. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    both limbs; the conclusion conjoins them at `m`. **Scholium 4p57n**
+    (*Nimis longum foret hic omnia superbiæ mala enumerare …*, including
+    the *Abjectio* paragraph) is deferred — row 4p57n. Registry row 4p57.
+    -/
+theorem prop_457_superbusParasitosAmatGenerososOdit
+    (m : Thing) (hsup : Superbia m)
+    (hamat : ∀ m' : Thing, Superbia m' →
+      parasitorumSeuAdulatorumPraesentiamAmat m')
+    (hodit : ∀ m' : Thing, Superbia m' → generosorumPraesentiamOdit m') :
+    parasitorumSeuAdulatorumPraesentiamAmat m ∧ generosorumPraesentiamOdit m :=
+  ⟨hamat m hsup, hodit m hsup⟩
+
+/-- **Prop. IV.58** — honour (*gloria*) is not repugnant to reason, but
+    can arise therefrom (registry row 4p58).
+
+    LA: *Gloria rationi non repugnat sed ab ea oriri potest.*
+    EN (Elwes): "Honour (gloria) is not repugnant to reason, but may arise
+    therefrom."
+
+    Demonstratio (whole): *Patet ex 30 affectuum definitione et ex
+    definitione honesti, quam vide in scholio I propositionis 37 hujus.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's *non … sed …
+    et … potest* as two limbs (L7) — `¬ gloriaRationiRepugnat g` and
+    `exRationeOritur g` for the honour `g` (`Gloria g`, 3ad30) — from two
+    §5 bridges (`hrep`, `horitur`). The bridges price the whole
+    demonstration: affect definition XXX (glory is joy accompanied by the
+    idea of a praised act) and the definition of the *honestum* in 4p37s1
+    (a DEFERRED row, 4p37n1 — the Latin's *quam vide in scholio I
+    propositionis 37 hujus*). **EXISTING-vocabulary use (L4)**: the second
+    limb reuses the unary `exRationeOritur` (P4p52's field over affect
+    elements — `Gloria g` is an affect element, the same type, so no new
+    field); the first limb needs the new unary `gloriaRationiRepugnat g`
+    because P4p51's `favorRationiRepugnat m x` is TWO-PLACE over the
+    `Favor` relation (no silent type-shift, L8; no register statement ties
+    them). **No CONSUMED claim (L5, disclosed)**: the demonstration cites
+    only 3ad30 and 4p37s1; `prop_451_favorRationiNonRepugnat` has subject
+    `Favor m x`, not `Gloria g`, and nothing ties the two. **Not carried
+    (disclosed)**: *potest* is the bridges' capability licence (no modal
+    operator, GAP-33 family); *ratio* has no element in the register (as at
+    P4p51). **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    first limb; the conclusion conjoins both. **Scholium 4p58n** (*Vana
+    quæ dicitur gloria est acquiescentia in se ipso …*, including the
+    *pudor* paragraph) is deferred — row 4p58n. Registry row 4p58. -/
+theorem prop_458_gloriaRationiNonRepugnat
+    (g : Thing) (hg : Gloria g)
+    (hrep : ∀ g' : Thing, Gloria g' → ¬ gloriaRationiRepugnat g')
+    (horitur : ∀ g' : Thing, Gloria g' → exRationeOritur g') :
+    ¬ gloriaRationiRepugnat g ∧ exRationeOritur g :=
+  ⟨hrep g hg, horitur g hg⟩
+
+/-- **Prop. IV.59** — to all the actions to which we are determined by an
+    affect that is a passion, we can be determined by reason without it
+    (registry row 4p59).
+
+    LA: *Ad omnes actiones ad quas ex affectu qui passio est, determinamur,
+    possumus absque eo a ratione determinari.*
+    EN (Elwes): "To all the actions, whereto we are determined by emotion
+    wherein the mind is passive; we can be determined without emotion by
+    reason."
+
+    Demonstratio (quoted, close): *Ex ratione agere nihil aliud est (per
+    propositionem 3 et definitionem 2 partis III) quam ea agere quæ ex
+    necessitate nostræ naturæ in se sola consideratæ sequuntur. At
+    tristitia eatenus mala est quatenus hanc agendi potentiam minuit vel
+    coercet (per propositionem 41 hujus); ergo ex hoc affectu ad nullam
+    actionem possumus determinari quam non possemus agere si ratione
+    duceremur. Præterea lætitia eatenus mala est quatenus impedit quominus
+    homo ad agendum sit aptus (per propositiones 41 et 43 hujus) atque
+    adeo eatenus etiam ad nullam actionem determinari possumus quam non
+    possemus agere si ratione duceremur. Denique quatenus lætitia bona est
+    eatenus cum ratione convenit … atque adeo … ergo ad omnes actiones ad
+    quas ex affectu qui passio est, determinamur, possumus absque eo sola
+    ratione duci. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new two-place
+    predication `rationeDeterminariPotest m a` from the new two-place
+    premise `exAffectuPassionisDeterminatur m a`, via one §5 bridge
+    (`hratione`). The bridge prices the whole demonstration: P4p3 (acting
+    from reason = what follows from our nature alone), 3d2, P4p41/P4p43
+    (sadness/joy bad insofar as they diminish or check the power of
+    acting), 3p3 with its scholium, the *explicationem quartæ affectuum
+    definitionis* (all affects reduce to joy, sadness, desire) and 3ad1
+    (desire is the conatus itself); the ALITER's 4p45c1 (a DEFERRED
+    corollary) and P4p19 steps are also priced. **VOCABULARY (L4/L7/L8)**:
+    two new two-place fields; *ex affectu qui passio est* is folded into
+    the name of `exAffectuPassionisDeterminatur` (no separate `Passio`
+    conjunct); *actiones* here is the wide "doings", NOT the technical
+    `Actio m x` (disclosed); *potest* ("can") is the bridge's capability
+    licence (GAP-33 family); the two fields are not each other's negation.
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites P4p3,
+    P4p41, P4p43, P4p19 (and the DEFERRED 4p45c1) — none of their register
+    statements yields the two-place determination result; `prop_441` is
+    the *directe* pair on affect elements, `prop_443` is the *excessum*
+    pair, `prop_419` is judging good/bad ⇒ desiring/avoiding, and 4p45c1 is
+    deferred; all priced. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states the action-determination; the conclusion is
+    `rationeDeterminariPotest m a` from `exAffectuPassionisDeterminatur m a`.
+    **Scholium 4p59n** (*Explicantur hæc clarius exemplo …*) is deferred —
+    row 4p59n. Registry row 4p59. -/
+theorem prop_459_actusExPassioneRationeDeterminabiles
+    (m a : Thing) (hdet : exAffectuPassionisDeterminatur m a)
+    (hratione : ∀ (m' a' : Thing), exAffectuPassionisDeterminatur m' a' →
+      rationeDeterminariPotest m' a') :
+    rationeDeterminariPotest m a :=
+  hratione m a hdet
+
+/-- **Prop. IV.60** — a desire arising from joy or sadness referred to one
+    or some, but not all, parts of the body, has no regard to the utility
+    of the whole man (registry row 4p60).
+
+    LA: *Cupiditas quæ oritur ex lætitia vel tristitia quæ ad unam vel ad
+    aliquot, non autem ad omnes corporis partes refertur, rationem
+    utilitatis totius hominis non habet.*
+    EN (Elwes): "Desire arising from a pleasure or pain, that is not
+    attributable to the whole body, but only to one or certain parts
+    thereof, is without utility in respect to a man as a whole."
+
+    Demonstratio (quoted, close): *Ponatur exempli gratia corporis pars A
+    vi alicujus causæ externæ ita corroborari ut reliquis prævaleat (per
+    propositionem 6 hujus); hæc pars vires suas amittere propterea non
+    conabitur ut reliquæ corporis partes suo fungantur officio. … Conabitur
+    itaque illa pars et consequenter (per propositiones 7 et 12 partis
+    III) mens etiam illum statum conservare adeoque cupiditas quæ ex tali
+    affectu lætitiæ oritur, rationem totius non habet. Quod si contra
+    supponatur pars A coerceri ut reliquæ prævaleant, eodem modo
+    demonstratur quod nec cupiditas quæ ex tristitia oritur, rationem
+    totius habeat. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the negation
+    `¬ rationemUtilitatisTotiusHominisHabet c` from the premises
+    `Cupiditas c`, `oriturEx c s`, `Laetitia s ∨ Tristitia s` and the new
+    unary field `adUnamVelAliquotNecOmnesPartesRefertur s`, via one §5
+    bridge (`hnon`). The bridge prices the whole demonstration: P4p6 (a
+    part strengthened by an external cause prevailing over the rest), 3p6
+    (absurd that it should have the power of losing its own powers), 3p7
+    and 3p12 (the part and consequently the mind endeavour to preserve
+    that state), and the symmetric sadness case. **VOCABULARY (L4/L7)**:
+    two new unary fields; the *non autem ad omnes* clause is folded into
+    `adUnamVelAliquotNecOmnesPartesRefertur`'s name (not dropped); *vel*
+    in *lætitia vel tristitia* is the disjunction (`Laetitia s ∨ Tristitia
+    s`, L7); *ratio* in *rationem utilitatis … habet* is "regard/account",
+    NOT the rational faculty — disclosed at the field and not tied to
+    `exRationeOritur`/`exDuctuRationisAgit` (L4/L8); `utilitas` is not
+    identified with D1 `Bonum`. **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites P4p6, 3p6, 3p7, 3p12; `prop_46`'s conclusion
+    (`superatReliquasActiones`/`adhaeretPertinaciter`) is about an affect's
+    victory over the man, not a body part's prevailing, and no register
+    statement ties any of them to the utility-regard field — priced.
+    **Not carried (disclosed)**: the *pars A* example is illustrative
+    (priced in the bridge); no individual body-part term exists. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states the particular-part
+    condition and the utility-regard; the conclusion is the negation at
+    `c`. **Scholium 4p60n** (*Cum itaque lætitia plerumque …*) is deferred
+    — row 4p60n. Registry row 4p60. -/
+theorem prop_460_cupiditasParticularisUtilitatisTotiusImmemor
+    (c s : Thing) (hc : Cupiditas c) (hor : oriturEx c s)
+    (hls : Laetitia s ∨ Tristitia s)
+    (hpart : adUnamVelAliquotNecOmnesPartesRefertur s)
+    (hnon : ∀ (c' s' : Thing), Cupiditas c' → oriturEx c' s' →
+      (Laetitia s' ∨ Tristitia s') → adUnamVelAliquotNecOmnesPartesRefertur s' →
+      ¬ rationemUtilitatisTotiusHominisHabet c') :
+    ¬ rationemUtilitatisTotiusHominisHabet c :=
+  hnon c s hc hor hls hpart
+
+/-- **Prop. IV.61** — desire which arises from reason cannot be excessive
+    (registry row 4p61).
+
+    LA: *Cupiditas quæ ex ratione oritur, excessum habere nequit.*
+    EN (Elwes): "Desire which springs from reason cannot be excessive."
+
+    Demonstratio (whole): *Cupiditas (per 1 affectuum definitionem) absolute
+    considerata est ipsa hominis essentia quatenus quocunque modo
+    determinata concipitur ad aliquid agendum adeoque cupiditas quæ ex
+    ratione oritur hoc est (per propositionem 3 partis III) quæ in nobis
+    ingeneratur quatenus agimus, est ipsa hominis essentia seu natura
+    quatenus determinata concipitur ad agendum ea quæ per solam hominis
+    essentiam adæquate concipiuntur (per definitionem 2 partis III): si
+    itaque hæc cupiditas excessum habere posset, posset ergo humana natura
+    in se sola considerata se ipsam excedere sive plus posset quam potest,
+    quod manifesta est contradictio ac proinde hæc cupiditas excessum
+    habere nequit. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is `¬ excessumHabet c` from
+    the new compound-subject premise `cupiditasExRatione c`, via one §5
+    bridge (`hnequit`). The bridge prices the demonstration: 3ad1 (desire
+    is the man's essence insofar as determined to act), 3p3 (desire arising
+    from reason is engendered in us insofar as we act), 3d2 (adequate
+    conception through man's essence alone), and the reductio *se ipsam
+    excedere sive plus posset quam potest* (a manifest contradiction).
+    **EXISTING vocabulary (L4)**: *excessum habere* is the existing
+    `excessumHabet` (P4p42/P4p43, over affect elements) — homed with a
+    disclosure that P4p42/P4p43 predicated it of joy/sadness species while
+    here it is predicated of desire; same Latin word and same element type,
+    no type-shift (L8). The subject *Cupiditas quæ ex ratione oritur* is
+    the new unary field `cupiditasExRatione c` — reconciled with
+    `Cupiditas c` (3ad1) and `exRationeOritur c` (P4p52) but NOT their
+    conjunction and tied by no register statement (disclosed; see the
+    witness header for why the two are kept apart from P4p44's
+    `Cupiditas`). *nequit* ("cannot") is the bridge's modality licence
+    (GAP-33 family, disclosed). **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites 3ad1, 3p3, 3d2 — none a proposition of this Part.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    desire-from-reason and non-excess; the conclusion is the negation at
+    `c`. No scholium or corollary at P4p61 (verified). Registry row 4p61. -/
+theorem prop_461_cupiditasExRationeExcessumNequit
+    (c : Thing) (hc : cupiditasExRatione c)
+    (hnequit : ∀ c' : Thing, cupiditasExRatione c' → ¬ excessumHabet c') :
+    ¬ excessumHabet c :=
+  hnequit c hc
+
+/-- **Prop. IV.62** — in so far as the mind conceives a thing from the
+    dictate of reason, it is affected equally whether the idea be of a
+    future, past, or present thing (registry row 4p62).
+
+    LA: *Quatenus mens ex rationis dictamine res concipit, æque afficitur
+    sive idea sit rei futuræ vel præteritæ sive præsentis.*
+    EN (Elwes): "In so far as the mind conceives a thing under the dictates
+    of reason, it is affected equally, whether the idea be of a thing
+    future, past, or present."
+
+    Demonstratio (quoted, close): *Quicquid mens ducente ratione concipit,
+    id omne sub eadem æternitatis seu necessitatis specie concipit (per
+    corollarium II propositionis 44 partis II) eademque certitudine
+    afficitur (per propositionem 43 partis II et ejus scholium). Quare sive
+    idea sit rei futuræ vel præteritæ sive præsentis, mens eadem
+    necessitate rem concipit eademque certitudine afficitur et sive idea
+    sit rei futuræ vel præteritæ sive præsentis, erit nihilominus æque
+    vera (per propositionem 41 partis II) hoc est (per definitionem 4
+    partis II) habebit nihilominus semper easdem ideæ adæquatæ
+    proprietates atque adeo quatenus mens ex rationis dictamine res
+    concipit, eodem modo afficitur sive idea sit rei futuræ vel præteritæ
+    sive præsentis. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new two-place field
+    `aequeAfficiturDeReFuturaPraeteritaPraesenti m x` from the new two-place
+    premise `exRationisDictamineConcipit m x`, via one §5 bridge (`haeque`).
+    The bridge prices the whole demonstration: 2p44c2 (conceiving under the
+    form of eternity/necessity), 2p43 with its scholium (same certitude),
+    2p41 (truth/adequacy), and 2d4 (adequate idea). **VOCABULARY
+    (L4/L7/L11)**: two new two-place fields; the *sive … sive* of the
+    sentence is the equal-affection claim across the three alternative
+    cases (not three conjuncts and not a disjunction to distribute),
+    disclosed; *æque* ("equally") has no degree measure (GAP-47 family)
+    and travels in the name; the register has no temporal layer, so
+    *futuræ/præteritæ/præsentis* are folded into the name (disclosed);
+    `exRationisDictamineConcipit` is distinct from `intelligit` (P4p26) and
+    `exDuctuRationisAgit` (a man-level predicate; `m` here is a mind —
+    disclosed). **No CONSUMED claim (L5, disclosed)**: the demonstration
+    cites 2p44c2, 2p43, 2p41, 2d4 — none a proposition of this Part.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the equal
+    affection across time; the conclusion is that field at `(m, x)`.
+    **Scholium 4p62n** (*Si nos de rerum duratione adæquatam cognitionem
+    habere …*) is deferred — row 4p62n. Registry row 4p62. -/
+theorem prop_462_aequeAfficiturDeReFuturaPraeteritaPraesenti
+    (m x : Thing) (hconc : exRationisDictamineConcipit m x)
+    (haeque : ∀ (m' x' : Thing), exRationisDictamineConcipit m' x' →
+      aequeAfficiturDeReFuturaPraeteritaPraesenti m' x') :
+    aequeAfficiturDeReFuturaPraeteritaPraesenti m x :=
+  haeque m x hconc
+
+/-- **Prop. IV.63** — he who is led by fear, and does good in order to
+    escape evil, is not led by reason (registry row 4p63).
+
+    LA: *Qui metu ducitur et bonum ut malum vitet, agit, is ratione non
+    ducitur.*
+    EN (Elwes): "He who is led by fear, and does good in order to escape
+    evil, is not led by reason."
+
+    Demonstratio (whole): *Omnes affectus qui ad mentem quatenus agit hoc
+    est (per propositionem 3 partis III) qui ad rationem referuntur, nulli
+    alii sunt quam affectus lætitiæ et cupiditatis (per propositionem 59
+    partis III) atque adeo (per 13 affectuum definitionem) qui metu
+    ducitur et bonum timore mali agit, is ratione non ducitur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is `¬ exDuctuRationisAgit m`
+    (homing the Latin's *ratione non ducitur* to the existing P4p24 field,
+    disclosed L4) from the two new unary premises `metuDucitur m` and
+    `bonumTimoreMaliAgit m` (the *et* of the subject is the conjunction of
+    the two conditions, L7), via one §5 bridge (`hnon`). The bridge prices
+    the whole demonstration: 3p3 (what belongs to the mind insofar as it
+    acts), 3p59 (the affects attributable to reason are only joy and
+    desire), and 3ad13 (fear is sadness). **VOCABULARY (L4/L7)**: two new
+    unary fields; *metus* (the sentence's word, 3ad13) is kept apart from
+    *timor* (3ad40, `Timor`) — distinct, no tie; *bonum* in the name is the
+    text's word and is NOT tied to D1 `Bonum`; *ut malum vitet* and *timore
+    mali* are folded into `bonumTimoreMaliAgit`'s name. **No CONSUMED
+    claim (L5, disclosed)**: the demonstration cites 3p3, 3p59 and 3ad13 —
+    none a proposition of this Part. **Not carried (disclosed)**: the
+    final clause's *ratione non ducitur* is asserted as the negation of
+    `exDuctuRationisAgit`, not via `exRationeConatur`; no modal operator.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the fear-led
+    doing of good; the conclusion is the negation of the reason-guidance at
+    `m`. **Scholium 4p63n1** (*Superstitiosi qui vitia exprobrare …*),
+    **Corollary 4p63c** (*Cupiditate quæ ex ratione oritur, bonum directe
+    sequimur et malum indirecte fugimus.*) and **Scholium 4p63n2**
+    (*Explicatur hoc corollarium exemplo ægri et sani …*) are deferred —
+    rows 4p63n1, 4p63c, 4p63n2. Registry row 4p63. -/
+theorem prop_463_metuDuctusRationeNonDucitur
+    (m : Thing) (hmetu : metuDucitur m) (hagit : bonumTimoreMaliAgit m)
+    (hnon : ∀ m' : Thing, metuDucitur m' → bonumTimoreMaliAgit m' →
+      ¬ exDuctuRationisAgit m') :
+    ¬ exDuctuRationisAgit m :=
+  hnon m hmetu hagit
+
+/-- **Prop. IV.64** — the knowledge of evil is an inadequate knowledge
+    (registry row 4p64).
+
+    LA: *Cognitio mali cognitio est inadæquata.*
+    EN (Elwes): "The knowledge of evil is an inadequate knowledge."
+
+    Demonstratio (whole): *Cognitio mali (per propositionem 8 hujus) est
+    ipsa tristitia quatenus ejusdem sumus conscii. Tristitia autem est
+    transitio ad minorem perfectionem (per 3 affectuum definitionem) quæ
+    propterea per ipsam hominis essentiam intelligi nequit (per
+    propositiones 6 et 7 partis III) ac proinde (per definitionem 2 partis
+    III) passio est quæ (per propositionem 3 partis III) ab ideis
+    inadæquatis pendet et consequenter (per propositionem 29 partis II)
+    ejus cognitio nempe mali cognitio est inadæquata. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary field
+    `inadaequataCognitio c` from the new unary premise `cognitioMali c`,
+    via one §5 bridge (`hinaeq`). The bridge prices the whole
+    demonstration: P4p8 (knowledge of evil is sadness insofar as we are
+    conscious of it), 3ad3 (sadness is the transition to a lesser
+    perfection), 3p6 and 3p7 (it cannot be understood through man's
+    nature), 3d2 (passion), 3p3 (depends on inadequate ideas), and 2p29
+    (the knowledge thereof is inadequate). **VOCABULARY (L4/L9)**: two new
+    unary fields; `cognitioMali` is distinct from P4p8's
+    `cognitioBoniEtMali` (the sentence names only evil; no register
+    statement ties the two) and from `MalumIV`/`Malum`; `inadaequataCognitio`
+    is distinct from Pars II's `IdeaAdequata` (not its negation as a field,
+    L8) and from P4p23's `determinaturExIdeisInadaequatis`; the EPISTEMIC
+    word *cognitio* is carried in both names (L9). **No CONSUMED claim
+    (L5, disclosed)**: the demonstration cites P4p8 and Pars III/II items;
+    `prop_48_cognitioBoniEtMaliEstAffectus`'s conclusion is the
+    biconditional over `cognitioBoniEtMali`, not over `cognitioMali`, so it
+    is not called; the P4p8 step is priced. **Not carried (disclosed)**: no
+    *conscientia* operator here; the *ejusdem sumus conscii* clause is
+    priced in the bridge. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states the knowledge of evil and the inadequacy; the conclusion is
+    `inadaequataCognitio c`. **Corollary 4p64c** (*Hinc sequitur quod si
+    mens humana non nisi adæquatas haberet ideas, nullam mali formaret
+    notionem.*) is deferred — row 4p64c. No scholium at P4p64 (verified).
+    Registry row 4p64. -/
+theorem prop_464_cognitioMaliInadaequata
+    (c : Thing) (hc : cognitioMali c)
+    (hinaeq : ∀ c' : Thing, cognitioMali c' → inadaequataCognitio c') :
+    inadaequataCognitio c :=
+  hinaeq c hc
+
+/-- **Prop. IV.65** — of two goods we follow the greater, and of two evils
+    the lesser, under the guidance of reason (registry row 4p65).
+
+    LA: *De duobus bonis majus et de duobus malis minus ex rationis ductu
+    sequemur.*
+    EN (Elwes): "Under the guidance of reason we should pursue the greater
+    of two goods and the lesser of two evils."
+
+    Demonstratio (whole): *Bonum quod impedit quominus majore bono fruamur,
+    est revera malum; malum enim et bonum (ut in præfatione hujus
+    ostendimus) de rebus dicitur quatenus easdem ad invicem comparamus et
+    (per eandem rationem) malum minus revera bonum est; quare (per
+    corollarium propositionis 63 hujus) ex rationis ductu bonum tantum
+    majus et malum minus appetemus seu sequemur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the two two-place
+    predications `exRationisDuctuSequitur m g1` and
+    `exRationisDuctuSequitur m e1` from the premises `Homo m` (the subject
+    is a man), `Bonum g1`,
+    `Bonum g2`, `majusBonum g1 g2`, `MalumIV e1`, `MalumIV e2`,
+    `minusMalum e1 e2`, via one §5 bridge (`hsequitur`). The bridge prices
+    the demonstration: the Preface's good/evil comparison (that a good
+    preventing a greater good is really an evil, and evil is said of
+    things as we compare them, so the lesser evil is really a good), and
+    **the DEFERRED corollary 4p63c** (*Cupiditate quæ ex ratione oritur,
+    bonum directe sequimur et malum indirecte fugimus.*) as the cited
+    step. **VOCABULARY (L4/L8)**: three new fields — the two comparisons
+    `majusBonum`/`minusMalum` (distinct from `potentior`, `intensior`, not
+    each other's converse, no order axioms posited, disclosed) and the
+    pursuit field `exRationisDuctuSequitur` (two-place; the demonstration's
+    *appetemus seu sequemur* pairs *appetere* and *sequi* — `cupit` is NOT
+    identified with this field, disclosed; *ductus rationis* travels in
+    the name). **No CONSUMED claim (L5, disclosed)**: the demonstration
+    cites only the Preface and the DEFERRED corollary 4p63c; 4p63c is not a
+    theorem, so the step is priced in the bridge. **Not carried
+    (disclosed)**: *de duobus* is the two-place arity; no degree measure
+    (GAP-47 family); the *revera* of the demonstration is prose/priced.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the two
+    comparatives; the conclusion conjoins the two pursuit predications at
+    the greater good and the lesser evil. **Corollary 4p65c** (*Malum
+    minus pro majore bono ex rationis ductu sequemur et bonum minus quod
+    causa est majoris mali, negligemus.*) is deferred — row 4p65c. No
+    scholium at P4p65 (verified). Registry row 4p65. -/
+theorem prop_465_deDuobusBonisMajusMinusMalum
+    (m g1 g2 e1 e2 : Thing) (hm : Homo m)
+    (hg1 : Bonum g1) (hg2 : Bonum g2) (hmaj : majusBonum g1 g2)
+    (he1 : MalumIV e1) (he2 : MalumIV e2) (hmin : minusMalum e1 e2)
+    (hsequitur : ∀ (m' g1' g2' e1' e2' : Thing), Homo m' → Bonum g1' → Bonum g2' →
+      majusBonum g1' g2' → MalumIV e1' → MalumIV e2' → minusMalum e1' e2' →
+      exRationisDuctuSequitur m' g1' ∧ exRationisDuctuSequitur m' e1') :
+    exRationisDuctuSequitur m g1 ∧ exRationisDuctuSequitur m e1 :=
+  hsequitur m g1 g2 e1 e2 hm hg1 hg2 hmaj he1 he2 hmin
 
 
 end Ethica.Pars4

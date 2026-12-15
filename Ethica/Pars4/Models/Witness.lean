@@ -250,7 +250,45 @@
   `witness_455` fires through its `Superbia` disjunct only. `virtusEst`
   is inhabited at `cupW` (so P4p53/P4p54's negations are not vacuous), and
   `favorRationiRepugnat` at `(mind2W, thingW)` (so P4p51's negation is not
-  vacuous). -/
+  vacuous).
+
+  **Graphs added or widened for the P4p56–P4p65 witnesses (all disclosed,
+  none a claim about Spinoza).** The eighteen new vocabulary fields are
+  narrow graphs: `maximamAnimiImpotentiamIndicat` at `mindW`,
+  `parasitorumSeuAdulatorumPraesentiamAmat` and `generosorumPraesentiamOdit`
+  at `mindW`, `gloriaRationiRepugnat` at `goodW` (so P4p58's negation at
+  `affW1` is non-vacuous), `cupiditasExRatione` at `affW1`,
+  `exAffectuPassionisDeterminatur` and `rationeDeterminariPotest` at
+  `(mindW, thingW)`, `adUnamVelAliquotNecOmnesPartesRefertur` at `affW1`,
+  `rationemUtilitatisTotiusHominisHabet` at `goodW` (so P4p60's negation at
+  `cupW` is non-vacuous), `exRationisDictamineConcipit` and
+  `aequeAfficiturDeReFuturaPraeteritaPraesenti` at `(mindW, thingW)`,
+  `metuDucitur` and `bonumTimoreMaliAgit` at `mind2W` (not a `Homo`, and
+  `¬ exDuctuRationisAgit mind2W` holds), `cognitioMali` and
+  `inadaequataCognitio` at `affW2`, `majusBonum` at `(goodW, mindW)`,
+  `minusMalum` at `(badW, badW)`, and `exRationisDuctuSequitur` at
+  `mindW` with objects `goodW ∨ badW`. ONE EXISTING graph was widened from
+  `False` for these witnesses: `imaginaturLaudari` to `(mindW, thingW)`
+  (for P4p58's `Gloria affW1`). No other existing graph changed. Every
+  theorem `witness_456`–`witness_465` fires with its premises and
+  conclusion inhabited (P4p56 at `mindW`; P4p57 at `mindW`; P4p58 at
+  `affW1`; P4p59 at `(mindW, thingW)`; P4p60 at `cupW`/`affW1`; P4p61 at
+  `affW1`; P4p62 at `(mindW, thingW)`; P4p63 at `mind2W`; P4p64 at
+  `affW2`; P4p65 at `mindW`/`goodW`/`badW`).
+
+  **Disclosed diagonal/reflexive trivialities (P4p56–P4p65).** There is
+  still ONE `Homo` (`mindW`) and ONE `MalumIV` element (`badW`), so
+  `witness_465` instantiates the two evils on the DIAGONAL `e1 = e2 =
+  badW` (and `minusMalum` is inhabited only at that diagonal pair), while
+  the two goods are off-diagonal (`goodW`, `mindW`); `majusBonum` has no
+  order axioms and holds only at `(goodW, mindW)`. `witness_463`'s subject
+  is `mind2W` (not a `Homo`, disclosed, because `metuDucitur` must hold
+  where `exDuctuRationisAgit` is false); `witness_461`'s `cupiditasExRatione`
+  is at `affW1`, kept apart from `Cupiditas` (`cupW`/`thingW`) precisely
+  because P4p44's `excessumHabet` graph covers the `Cupiditas` elements and
+  P4p61 asserts non-excess; `witness_458`'s `Gloria affW1` uses the widened
+  `imaginaturLaudari mindW thingW`; `witness_456` calls `prop_455` and
+  `witness_452`'s `affW1` still doubles as joy/self-approval. -/
 
 import Ethica.Pars4.Propositions
 
@@ -459,7 +497,7 @@ instance pars3WorldP4 : Pars3World P4w where
   contemplaturSeSuamquePotentiam m := m = P4w.mindW
   contemplaturSuamImpotentiam m    := m = P4w.mindW
   creditFecisseLiberoDecreto m f   := m = P4w.mindW ∧ f = P4w.thingW
-  imaginaturLaudari _ _            := False
+  imaginaturLaudari m x            := m = P4w.mindW ∧ x = P4w.thingW
   imaginaturVituperari _ _         := False
   cupit m x                        := m = P4w.mindW ∧
     (x = P4w.goodW ∨ x = P4w.thingW)
@@ -634,6 +672,24 @@ instance pars4WorldP4 : Pars4World P4w where
   virtusEst a := a = P4w.cupW
   inutilis a := a = P4w.affW2
   maximaSuiIgnorantia m := m = P4w.mindW
+  maximamAnimiImpotentiamIndicat m := m = P4w.mindW
+  parasitorumSeuAdulatorumPraesentiamAmat m := m = P4w.mindW
+  generosorumPraesentiamOdit m := m = P4w.mindW
+  gloriaRationiRepugnat a := a = P4w.goodW
+  cupiditasExRatione c := c = P4w.affW1
+  exAffectuPassionisDeterminatur m a := m = P4w.mindW ∧ a = P4w.thingW
+  rationeDeterminariPotest m a := m = P4w.mindW ∧ a = P4w.thingW
+  adUnamVelAliquotNecOmnesPartesRefertur a := a = P4w.affW1
+  rationemUtilitatisTotiusHominisHabet a := a = P4w.goodW
+  exRationisDictamineConcipit m x := m = P4w.mindW ∧ x = P4w.thingW
+  aequeAfficiturDeReFuturaPraeteritaPraesenti m x := m = P4w.mindW ∧ x = P4w.thingW
+  metuDucitur m := m = P4w.mind2W
+  bonumTimoreMaliAgit m := m = P4w.mind2W
+  cognitioMali c := c = P4w.affW2
+  inadaequataCognitio c := c = P4w.affW2
+  majusBonum x y := x = P4w.goodW ∧ y = P4w.mindW
+  minusMalum x y := x = P4w.badW ∧ y = P4w.badW
+  exRationisDuctuSequitur m x := m = P4w.mindW ∧ (x = P4w.goodW ∨ x = P4w.badW)
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -1625,5 +1681,119 @@ theorem witness_455 : maximaSuiIgnorantia P4w.mindW :=
       rcases h with hs | hab
       · exact hs.2.1
       · exact hab.1.1)
+
+/-! ## P4p56–P4p65 witnesses -/
+
+/-- **P4p56 fires on `P4w`**: `mindW` is proud (`Superbia mindW`) and its
+    greatest pride/abjection indicates the greatest impotence of mind;
+    `prop_455` is genuinely called for `maximaSuiIgnorantia mindW`. -/
+theorem witness_456 : maximamAnimiImpotentiamIndicat P4w.mindW :=
+  prop_456_maximaSuperbiaMaximaImpotentia P4w.mindW
+    (Or.inl ⟨⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inl rfl⟩⟩)
+    (fun m' h => by
+      rcases h with hs | hab
+      · exact hs.2.1
+      · exact hab.1.1)
+    (fun m' h => h)
+
+/-- **P4p57 fires on `P4w`**: the proud man `mindW` loves the presence of
+    parasites/flatterers and hates that of the generous (both new graphs
+    hold at `mindW`). -/
+theorem witness_457 :
+    parasitorumSeuAdulatorumPraesentiamAmat P4w.mindW ∧
+      generosorumPraesentiamOdit P4w.mindW :=
+  prop_457_superbusParasitosAmatGenerososOdit P4w.mindW
+    ⟨⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inl rfl⟩⟩
+    (fun _ hs' => hs'.2.1)
+    (fun _ hs' => hs'.2.1)
+
+/-- **P4p58 fires on `P4w`**: `affW1` is honour (`Gloria affW1`: joy with
+    `mindW` imagining his act praised — `imaginaturLaudari mindW thingW`
+    widened from `False`), is not repugnant to reason (`gloriaRationiRepugnat`
+    holds only at `goodW`) and arises from reason (`exRationeOritur affW1`). -/
+theorem witness_458 :
+    ¬ gloriaRationiRepugnat P4w.affW1 ∧ exRationeOritur P4w.affW1 :=
+  prop_458_gloriaRationiNonRepugnat P4w.affW1
+    ⟨rfl, P4w.mindW, P4w.thingW, ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩⟩
+    (fun _ hg' h => P4w.noConfusion (hg'.1.symm.trans h))
+    (fun _ hg' => hg'.1)
+
+/-- **P4p59 fires on `P4w`**: at `(mindW, thingW)` the man is determined to
+    the action by a passion-affect and can be determined to it by reason. -/
+theorem witness_459 : rationeDeterminariPotest P4w.mindW P4w.thingW :=
+  prop_459_actusExPassioneRationeDeterminabiles P4w.mindW P4w.thingW
+    ⟨rfl, rfl⟩
+    (fun _ _ h => h)
+
+/-- **P4p60 fires on `P4w`**: the desire `cupW` arises from the joy `affW1`
+    (which is `adUnamVelAliquotNecOmnesPartesRefertur`), and has no regard
+    to the utility of the whole man (`rationemUtilitatisTotiusHominisHabet`
+    holds only at `goodW`). -/
+theorem witness_460 : ¬ rationemUtilitatisTotiusHominisHabet P4w.cupW :=
+  prop_460_cupiditasParticularisUtilitatisTotiusImmemor P4w.cupW P4w.affW1
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩
+    ⟨Or.inl rfl, Or.inl rfl⟩
+    (Or.inl rfl)
+    rfl
+    (fun c' s' hc' _hor' _hls' _hpart' h => by
+      obtain ⟨h, hh, hx, _⟩ := hc'
+      rcases hh with rfl
+      rcases hx with rfl | rfl
+      · exact P4w.noConfusion h
+      · exact P4w.noConfusion h)
+
+/-- **P4p61 fires on `P4w`**: `affW1` is a desire arising from reason and
+    does not admit of excess (`excessumHabet` holds only at `badW`, `cupW`,
+    `thingW`, not at `affW1`). DISCLOSED: `cupiditasExRatione` is kept
+    apart from `Cupiditas` (`cupW`/`thingW`) so P4p44's excess graph and
+    P4p61's non-excess are not conflated. -/
+theorem witness_461 : ¬ excessumHabet P4w.affW1 :=
+  prop_461_cupiditasExRationeExcessumNequit P4w.affW1 rfl
+    (fun c' hc' => by
+      rcases hc' with rfl
+      intro h
+      rcases h with h | h | h
+      · exact P4w.noConfusion h
+      · exact P4w.noConfusion h
+      · exact P4w.noConfusion h)
+
+/-- **P4p62 fires on `P4w`**: at `(mindW, thingW)` the mind conceives the
+    thing from reason's dictate and is affected equally across the
+    temporal cases. -/
+theorem witness_462 :
+    aequeAfficiturDeReFuturaPraeteritaPraesenti P4w.mindW P4w.thingW :=
+  prop_462_aequeAfficiturDeReFuturaPraeteritaPraesenti P4w.mindW P4w.thingW
+    ⟨rfl, rfl⟩
+    (fun _ _ h => h)
+
+/-- **P4p63 fires on `P4w`**: `mind2W` is led by fear and does good out of
+    fear of evil, and is NOT led by reason (`exDuctuRationisAgit` holds
+    only at `mindW`). DISCLOSED: `mind2W` is not a `Homo`. -/
+theorem witness_463 : ¬ exDuctuRationisAgit P4w.mind2W :=
+  prop_463_metuDuctusRationeNonDucitur P4w.mind2W rfl rfl
+    (fun m' hmetu' _hagit' hrat => by
+      rw [hmetu'] at hrat
+      exact mind2W_ne_mindW hrat)
+
+/-- **P4p64 fires on `P4w`**: `affW2` is a knowledge of evil (the sadness
+    element) and is an inadequate knowledge. -/
+theorem witness_464 : inadaequataCognitio P4w.affW2 :=
+  prop_464_cognitioMaliInadaequata P4w.affW2 rfl (fun _ hc' => hc')
+
+/-- **P4p65 fires on `P4w`**: under the guidance of reason `mindW` pursues
+    the greater good `goodW` (of `goodW`, `mindW`) and the lesser evil
+    `badW`. DISCLOSED: the two evils are DIAGONAL (`e1 = e2 = badW`, the
+    only `MalumIV` element); `minusMalum` holds only at that pair. -/
+theorem witness_465 :
+    exRationisDuctuSequitur P4w.mindW P4w.goodW ∧
+      exRationisDuctuSequitur P4w.mindW P4w.badW :=
+  prop_465_deDuobusBonisMajusMinusMalum P4w.mindW P4w.goodW P4w.mindW
+    P4w.badW P4w.badW rfl (Or.inl rfl) (Or.inr rfl)
+    ⟨rfl, rfl⟩ rfl rfl ⟨rfl, rfl⟩
+    (fun m' g1' g2' e1' e2' hm' _ _ hmaj' _ _ hmin' => by
+      rcases hm' with rfl
+      rcases hmaj' with ⟨rfl, rfl⟩
+      rcases hmin' with ⟨rfl, rfl⟩
+      exact ⟨⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inr rfl⟩⟩)
 
 end Ethica.Pars4.Models.Witness

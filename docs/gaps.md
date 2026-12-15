@@ -5096,6 +5096,139 @@ textual adequacy; no Pars I/II axiom stack is instantiated.
 
 ---
 
+## GAP-63 — P4p56–P4p65: the pride/glory/fear/evil-knowledge vocabulary, the comparisons, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions LVI–LXV (rows `4p56`–`4p65`),
+with **18 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p56c`, `4p56n`, `4p57n`, `4p58n`, `4p59n`,
+`4p60n`, `4p62n`, `4p63n1`, `4p63c`, `4p63n2`, `4p64c`, `4p65c`, and ten
+model rows `cm4_witness456`–`cm4_witness465`.
+Theorems `prop_456_maximaSuperbiaMaximaImpotentia`,
+`prop_457_superbusParasitosAmatGenerososOdit`,
+`prop_458_gloriaRationiNonRepugnat`,
+`prop_459_actusExPassioneRationeDeterminabiles`,
+`prop_460_cupiditasParticularisUtilitatisTotiusImmemor`,
+`prop_461_cupiditasExRationeExcessumNequit`,
+`prop_462_aequeAfficiturDeReFuturaPraeteritaPraesenti`,
+`prop_463_metuDuctusRationeNonDucitur`,
+`prop_464_cognitioMaliInadaequata`,
+`prop_465_deDuobusBonisMajusMinusMalum`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as such
+per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**Consumed (real calls).** P4p56 **CONSUMES
+`prop_455_maximaSuperbiaMaximaIgnorantia`**: its demonstration's *per
+propositionem præcedentem* names it, the consumer re-supplies P4p55's
+bridge `hpatet` (D28/D29), and the returned `maximaSuiIgnorantia m` feeds
+the bridge `hindicat`. No other CONSUMED claim. Disclosed
+non-consumption:
+- `prop_456`: cites P4p22c (DEFERRED row `4p22c`), P4p24 (`prop_424` is
+  the *ex virtute*/*ex ductu rationis* equivalence, not the indication),
+  2p43 and D8 — priced in `hindicat`.
+- `prop_458`: cites 3ad30 and 4p37s1 (definition of *honestum*, DEFERRED
+  row `4p37n1`); `prop_451`'s subject is `Favor m x`, not `Gloria g`.
+- `prop_459`: cites P4p3, P4p41, P4p43, P4p19 and DEFERRED 4p45c1;
+  `prop_441` is the *directe* pair, `prop_443` the *excessum* pair,
+  `prop_419` judging-good/bad ⇒ desiring/avoiding — none yields the
+  two-place determination result.
+- `prop_460`: cites P4p6, 3p6, 3p7, 3p12; `prop_46` is about an affect's
+  victory over the man, not a body part's prevailing.
+- `prop_461`: cites 3ad1, 3p3, 3d2.
+- `prop_462`: cites 2p44c2, 2p43+scholium, 2p41, 2d4.
+- `prop_463`: cites 3p3, 3p59, 3ad13.
+- `prop_464`: cites P4p8 and Pars III/II items; `prop_48` states the
+  biconditional over `cognitioBoniEtMali`, not `cognitioMali`.
+- `prop_465`: cites only the Preface and the DEFERRED corollary `4p63c`.
+
+**The new vocabulary (18 fields, each L4-reconciled, anchor at the field
+and row).** P4p56 `maximamAnimiImpotentiamIndicat` (unary; distinct from
+`impotens m` and `maximaSuiIgnorantia`). P4p57
+`parasitorumSeuAdulatorumPraesentiamAmat` and `generosorumPraesentiamOdit`
+(two unary; distinct from `Amor`/`Odium` over individuals; the *seu* read
+as explanatory synonymy, *autem* as the contrastive conjunction).
+P4p58 `gloriaRationiRepugnat` (unary over affect elements; distinct from
+P4p51's two-place `favorRationiRepugnat m x`; second limb reuses
+`exRationeOritur`). P4p59 `exAffectuPassionisDeterminatur` and
+`rationeDeterminariPotest` (two two-place; *actiones* wide, not `Actio`).
+P4p60 `adUnamVelAliquotNecOmnesPartesRefertur` (the *non autem ad omnes*
+clause folded in) and `rationemUtilitatisTotiusHominisHabet` (the *ratio*
+here is "regard/account", NOT the rational faculty — disclosed, not tied
+to the reason-fields). P4p61 `cupiditasExRatione` (the compound subject;
+reconciled with `Cupiditas` + `exRationeOritur` but NOT their conjunction;
+`excessumHabet` is reused). P4p62 `exRationisDictamineConcipit` and
+`aequeAfficiturDeReFuturaPraeteritaPraesenti` (two two-place; temporal
+alternatives folded into the name). P4p63 `metuDucitur` and
+`bonumTimoreMaliAgit` (two unary; *metus* vs *timor* disclosed; *bonum*
+not D1 `Bonum`; conclusion negates existing `exDuctuRationisAgit`).
+P4p64 `cognitioMali` and `inadaequataCognitio` (two unary; distinct from
+`cognitioBoniEtMali`, `IdeaAdequata`, `determinaturExIdeisInadaequatis`).
+P4p65 `majusBonum`, `minusMalum` (two-place comparisons, no order axioms),
+`exRationisDuctuSequitur` (two-place; *appetere seu sequi* disclosed, NOT
+identified with `cupit`).
+
+**The connectives and disclosed clauses (L7).** P4p56's *vel* is ∨ (the
+disjunctive subject, as at P4p55); P4p57's *seu* is explanatory synonymy
+(one class under two names, neither ∨ nor ∧) and *autem* is ∧; P4p58's
+*non … sed … potest* is two conjoined limbs; P4p59's *ex affectu qui
+passio est* is folded into a field name; P4p60's *vel* (`lætitia vel
+tristitia`) is ∨ and *non autem ad omnes* is folded into the field name;
+P4p62's *sive … sive* is the equal-affection claim across the three
+alternative cases (not three conjuncts, not a disjunction to distribute);
+P4p63's *et* is the conjunction of the two conditions and *metu* is kept
+apart from *timore*; P4p65's *appetemus seu sequemur* is disclosed, not
+used to identify `cupit` with `exRationisDuctuSequitur`.
+
+**Superlatives, degrees and modal words (GAP-47/GAP-33 families).** No
+degree, limit, count or measure operator exists at this layer. P4p56's
+*maximam animi impotentiam* keeps *maxima* in the name only; P4p62's
+*æque* ("equally") has no measure; P4p65 has no degrees; *potest*
+(P4p58, P4p59) and *nequit* (P4p61) are bridge capability/modality
+licences, not modal operators. No temporal layer exists (P4p62's
+*futuræ/præteritæ/præsentis* folded into the name).
+
+**L11 name-vs-conclusion flags (docs and rows).** 4p56 (name states
+subject/predicate pair; conclusion is the indication from the disjunction),
+4p57 (name states both limbs; conclusion conjoins them), 4p58 (name
+states the first limb; conclusion conjoins both), 4p59 (name states the
+action-determination; conclusion is `rationeDeterminariPotest m a`),
+4p60 (name states the particular-part condition and utility-regard;
+conclusion is the negation), 4p61 (name states desire-from-reason and
+non-excess; conclusion is the negation), 4p62 (name states equal affection
+across time; conclusion is that field at `(m, x)`), 4p63 (name states the
+fear-led doing of good; conclusion is the negation of reason-guidance),
+4p64 (name states the knowledge and the inadequacy; conclusion is
+`inadaequataCognitio c`), 4p65 (name states the two comparatives;
+conclusion conjoins the two pursuit predications).
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` gains **18 new narrow
+field graphs** and **1 existing graph widened from `False`**
+(`imaginaturLaudari` to `(mindW, thingW)`, for P4p58's `Gloria affW1`);
+**0 widened from an already-inhabited graph**; no graph narrowed. All ten
+theorems (`witness_456`–`witness_465`, rows `cm4_*`) fire with premises
+and conclusions inhabited (no `False → False` witness limb): P4p56 at
+`mindW` (calls `prop_455`), P4p57 at `mindW`, P4p58 at `affW1`, P4p59 at
+`(mindW, thingW)`, P4p60 at `cupW`/`affW1`, P4p61 at `affW1` (separate
+`cupiditasExRatione` so P4p44's excess graph is untouched), P4p62 at
+`(mindW, thingW)`, P4p63 at `mind2W` (not a `Homo`), P4p64 at `affW2`,
+P4p65 at `mindW`/`goodW`/`badW`. Disclosed diagonals: `witness_465` puts
+the two evils on the diagonal `e1 = e2 = badW` (the only `MalumIV`
+element; `minusMalum` inhabited only there), while the two goods are
+off-diagonal (`goodW`, `mindW`); `majusBonum` has no order axioms; there
+is still one `Homo` and one `MalumIV`. Non-vacuous negations:
+`gloriaRationiRepugnat` at `goodW`, `rationemUtilitatisTotiusHominisHabet`
+at `goodW`, `excessumHabet` at `badW`/`cupW`/`thingW`,
+`exDuctuRationisAgit` at `mindW`. The graphs are narrow and not textual
+adequacy; no Pars I/II axiom stack is instantiated.
+
+**Status**: ⏳ open (encoding disclosures; GAP-63). Registry rows
+`4p56`–`4p65` (partial), `4p56c`/`4p56n`/`4p57n`/`4p58n`/`4p59n`/`4p60n`/
+`4p62n`/`4p63n1`/`4p63c`/`4p63n2`/`4p64c`/`4p65c` (deferred),
+eighteen `ont4-*` rows (proved — vocabulary), ten `cm4_*` model rows
+(proved). Registry 913 → 963 rows (18 vocabulary rows + 10 proposition
+rows + 12 deferred rows + 10 model rows).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 
