@@ -288,3 +288,16 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars3.prop_37_conatusEstEssentia` | (none) |
 | `Ethica.Pars3.prop_38_conatusTempusIndefinitum` | (none) |
 | `Ethica.Pars3.prop_39_mensConaturIndefinite` | (none) |
+| `Ethica.Pars4.Models.Witness.pars4DefinitionsInhabited` | (none) |
+| `Ethica.Pars4.Models.Witness.witness_41` | (none) |
+| `Ethica.Pars4.Models.Witness.witness_42` | (none) |
+| `Ethica.Pars4.Models.Witness.witness_43` | propext |
+| `Ethica.Pars4.Models.Witness.witness_44` | propext |
+| `Ethica.Pars4.Models.Witness.witness_45` | (none) |
+| `Ethica.Pars4.Models.Witness.witness_46` | propext |
+| `Ethica.Pars4.prop_41_falsaeIdeaePositivum` | (none) |
+| `Ethica.Pars4.prop_42_patimurQuatenusNaturaePars` | (none) |
+| `Ethica.Pars4.prop_43_visHominisLimitata` | (none) |
+| `Ethica.Pars4.prop_44_homoParsNaturae` | (none) |
+| `Ethica.Pars4.prop_45_visPassionisExCausaExterna` | (none) |
+| `Ethica.Pars4.prop_46_affectusPertinaciterAdhaeret` | (none) |
