@@ -31,9 +31,10 @@
     delivers ideas of every thing; the essence half is not statable
     (essences are not Things — GAP-30's machinery note); the
     possibility/actuality step is inside the bridge (GAP-37's family).
-  - 2p4: uniqueness of the divine idea — priced by the
-    idea-individuation bridge `hideaObj` (GAP-34's family); the in-God
-    halves are provable (P15) and stated alongside.
+  - 2p4: uniqueness of the divine idea — the former §5 bridge
+    `hideaObj` is now the Section III principle A46
+    (`Pars2Individuation.ideaIndividuatur`, row `aux46`: one idea per
+    ideatum); the in-God halves are provable (P15) and stated alongside.
   - 2p5 / 2p6: the caused-by-God half of the "quatenus" causal
     attribution, delivered by consuming the P29 machinery
     (`prop_29_allDeterminedByDivineNature`) THROUGH the hub — the
@@ -351,6 +352,7 @@ end prop_23
 
 section prop_24
 variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
+  [Pars2Individuation Thing]
 
 /-- **Prop. II.4** — God's idea, from which infinitely many things
     follow in infinitely many ways, can only be one (registry row 2p4).
@@ -371,31 +373,34 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     the in-God halves (P15, provable) so the theorem is more than its
     hypothesis' restatement in the Object half.
 
-    §5 hypothesis `hideaObj` (GAP-38, pricing GAP-34's family): the
-    *individuation bridge* — ideas are individuated by their ideata
-    ("ideas of the same object coincide"). This is exactly the A6
-    territory (row 1a6 is the blocked placeholder; Pars II's idea/
-    ideatum machinery), and nothing in the committed register forces
-    two ideas of one object to be one idea. The demonstratio's own
-    route (1p30's comprehension classification + 1p14c1's uniqueness)
-    supplies context — both of its cited steps ARE mechanised (row
-    1p30's `prop_30_nothingButGod`; `prop_14_onlyGodIsSubstance`) —
-    but neither distinguishes *ideas*, which is why the individuation
-    bridge must travel as a hypothesis.
+    **Principle (A46, replacing the old §5 hypothesis `hideaObj`)**:
+    the former per-theorem bridge is now the Section III principle
+    `Pars2Individuation.ideaIndividuatur` (row `aux46`): if two ideas
+    have the same ideatum they coincide. Its anchors are 2p4's own
+    *"unica tantum esse potest"* and 2p8s's *"quo fit ut a reliquis
+    reliquorum rectangulorum ideis distinguantur"* — the text has no
+    verb *individuat*, so no binary "individuates" relation is claimed.
+    The demonstratio's own route (1p30's comprehension classification +
+    1p14c1's uniqueness) supplies context — both of its cited steps ARE
+    mechanised (row 1p30's `prop_30_nothingButGod`;
+    `prop_14_onlyGodIsSubstance`) — but neither distinguishes *ideas*;
+    the uniqueness step is carried by A46, now a named class instance
+    rather than an anonymous hypothesis argument, and witnessed in
+    `Ethica/Pars2/Models/IndividuationWitness.lean`.
 
-    **Honest labelling**: the uniqueness content rides `hideaObj`; the
-    theorem is its packaging under the 2p4 vocabulary plus the provable
-    in-God halves. The "ex qua infinita infinitis modis sequuntur"
-    functional characterisation is carried by the object-tying
-    (the divine idea is the idea *of God*); the cardinality clause is
-    GAP-18's family and is not encoded. -/
+    **Honest labelling**: the uniqueness content still rests on a
+    committed principle (A46), not on the prior register's theorems;
+    what changed is that it is a named, witnessed Section III field
+    instead of a §5 hypothesis. The theorem packages A46 under the 2p4
+    vocabulary plus the provable in-God halves. The "ex qua infinita
+    infinitis modis sequuntur" functional characterisation is carried
+    by the object-tying (the divine idea is the idea *of God*); the
+    cardinality clause is GAP-18's family and is not encoded. -/
 theorem prop_24_divineIdeaUnique (hexists : ∃ g : Thing, IsGod g)
-    (hideaObj : ∀ i j : Thing, Idea i → Idea j →
-      ideaOf i (god hexists) → ideaOf j (god hexists) → i = j)
     (i j : Thing) (hi : Idea i) (hj : Idea j)
     (hoi : ideaOf i (god hexists)) (hoj : ideaOf j (god hexists)) :
     i = j ∧ InGod hexists i ∧ InGod hexists j :=
-  ⟨hideaObj i j hi hj hoi hoj,
+  ⟨Pars2Individuation.ideaIndividuatur i j (god hexists) hi hj hoi hoj,
    prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists j⟩
 
 end prop_24

@@ -117,9 +117,11 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       of the idea with its ideatum is A6's territory (Pars I row 1a6,
       GAP-34) and is deliberately NOT encoded here — `ideaOf` carries
       only the of-relation; (ii) the relation is *unconstrained*: two
-      ideas of the same object are not forced to coincide — that
-      individuation step is exactly the §5 pricing of 2p4
-      (`prop_24_divineIdeaUnique`'s `hideaObj`, GAP-34's family). -/
+      ideas of the same object are not forced to coincide by this field
+      — that principle is the separate Section III class field A46
+      (`Pars2Individuation.ideaIndividuatur`, row `aux46`, D25),
+      which replaced 2p4's old §5 hypothesis `hideaObj` (GAP-34's
+      family). -/
   ideaOf : Thing → Thing → Prop
 
   /-- `intrinsecasVeraeIdeae x` : "x has all the intrinsic
@@ -772,5 +774,54 @@ class Pars2Comprehension (Thing : Type u) [Pars2World Thing] : Prop where
       *Idea vera debet cum suo ideato convenire.* -/
   ax6_ideaAgreesWithIdeatum :
     ∀ i x : Thing, Idea i → (objContinetur i x ↔ ideaOf i x)
+
+/-! ## The individuation principle (Section III commitment, A46)
+
+  **Text finding (recorded, not glossed over).** The Latin text of the
+  *Ethica* contains **no verb** *individuat* — the relation inventory's
+  regex `individu` matched the noun *individuum / individua* (the
+  composite individual: 1p8s, 2d7, 2p11–2p27, 2p49, 3p17s, 3p57), not a
+  verb "individuates". No passage states a binary relation "x
+  individuates y", so none is invented here. What 2p4's uniqueness
+  content presupposes is a **principle**, and that principle has two
+  textual anchors: 2p4's own *"Idea Dei ex qua infinita infinitis modis
+  sequuntur, unica tantum esse potest"* (one divine idea) and 2p8's
+  scholium — *"Concipiantur jam ex infinitis illis duo tantum nempe E
+  et D existere … quo fit ut a reliquis reliquorum rectangulorum ideis
+  distinguantur"* (ideas are distinguished by their ideata: distinct
+  ideata yield distinct ideas, the contrapositive of one idea per
+  ideatum). The principle is therefore encoded as a field, not a
+  relation, and is NOT a `def` over `ideaOf` (a definitional
+  functionality would make 2p4 true by abbreviation).
+
+  **Why a separate class**: `Pars2World`'s fields are vocabulary, not
+  axioms; this is a substantive constraint on `ideaOf`, so it follows
+  the `Pars2Comprehension`/A45 pattern as a sibling `Prop` class over
+  `Pars2World`. It is Section III commitment **A46**
+  (`docs/auxiliary_axioms.md` §III.G), row `aux46`. -/
+
+/-- **A46 — the one-idea-per-ideatum principle (Pars II, 2p4 / 2p8s).**
+    `ideaIndividuatur i j x` says: if `i` and `j` are both ideas of the
+    same ideatum `x`, then `i = j`.
+
+    Textual anchors (verbatim): 2p4 — *"Idea Dei ex qua infinita
+    infinitis modis sequuntur, unica tantum esse potest"*; 2p8s —
+    *"quo fit ut a reliquis reliquorum rectangulorum ideis
+    distinguantur"* (Elwes: "wherefore they are distinguished from the
+    remaining ideas of the remaining rectangles").
+
+    **Disclosure**: the text has no verb *individuat* and no binary
+    "x individuates y" relation; this principle is the reading that
+    discharges 2p4's `hideaObj` bridge, and it is a committed principle,
+    not a theorem of the prior register. It is independent of `ideaOf`
+    (no definition ties them), so it cannot make the principle true by
+    abbreviation; a world may assign `ideaOf` non-functionally only by
+    failing this instance. The witness
+    `Ethica/Pars2/Models/IndividuationWitness.lean` inhabits it with
+    two distinct ideas of two distinct ideata and fires 2p4 with it. -/
+class Pars2Individuation (Thing : Type u) [Pars2World Thing] : Prop where
+  /-- One idea per ideatum: co-ideata ideas coincide. -/
+  ideaIndividuatur :
+    ∀ i j x : Thing, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j
 
 end Ethica.Pars2

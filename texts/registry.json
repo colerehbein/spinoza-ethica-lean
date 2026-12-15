@@ -3146,7 +3146,7 @@
         "GAP-38",
         "GAP-34"
       ],
-      "notes": "`prop_24_divineIdeaUnique` (`Propositions.lean`, on the D10 hub): two ideas whose object is God (`ideaOf i (god hexists)`) coincide, plus the in-God halves (P15, provable). §5 hypothesis `hideaObj` prices the individuation bridge — ideas are individuated by their ideata (A6 territory, GAP-34's family; row 1a6 is the blocked placeholder). The demonstratio's cited steps ARE mechanised (1p30's classification, row 1p30; 1p14c1) but neither distinguishes ideas. Honest labelling: the uniqueness content rides `hideaObj`; the theorem is its packaging plus the provable halves. The 'infinita infinitis modis' cardinality clause is GAP-18's family, not encoded.",
+      "notes": "`prop_24_divineIdeaUnique` (`Propositions.lean`, on the D10 hub): two ideas whose object is God (`ideaOf i (god hexists)`) coincide, plus the in-God halves (P15, provable). **M3 individuation build (D25)**: the former §5 hypothesis `hideaObj` is GONE from the signature — replaced by the Section III principle A46 `Pars2Individuation.ideaIndividuatur` (row `aux46`: one idea per ideatum), consumed as a typeclass instance `[Pars2Individuation Thing]`. The uniqueness content is now DERIVED from A46 (by `Pars2Individuation.ideaIndividuatur`), not assumed per theorem, but it still rests on a committed principle rather than on prior-register theorems — disclosed. **Text finding**: the Latin has no verb *individuat*; the inventory regex matched noun *individuum*; A46 is anchored in this proposition's *unica tantum esse potest* and 2p8s's *distinguantur* (see row aux46). Witness: `Ethica/Pars2/Models/IndividuationWitness.lean` (rows `cm2p4_*`). The demonstratio's cited steps ARE mechanised (1p30's classification, row 1p30; 1p14c1) but neither distinguishes ideas; the theorem remains `partial` because the cited route is not the uniqueness route and the 'infinita infinitis modis' cardinality clause is GAP-18's family, not encoded.",
       "pars": 2
     },
     {
@@ -3935,7 +3935,7 @@
       "gaps": [
         "GAP-34"
       ],
-      "notes": "`ideaOf i x` — 'i is the idea of x' (the ideatum relation; new `Pars2World` field, `Ethica/Pars2/Ontology.lean`). **Vocabulary, not an axiom** — no constraint committed. Two disclosed boundaries: the *agreement* of idea with ideatum is A6's territory (row 1a6, GAP-34) and is deliberately NOT encoded; the relation is unconstrained — two ideas of one object are not forced to coincide, which is exactly 2p4's §5 pricing (`hideaObj`, GAP-34's family). Anchor: 2p3/2p4 ('idea Dei'); 2p8 onward ('idea rei singularis').",
+      "notes": "`ideaOf i x` — 'i is the idea of x' (the ideatum relation; new `Pars2World` field, `Ethica/Pars2/Ontology.lean`). **Vocabulary, not an axiom** — no constraint committed by the field itself. Two disclosed boundaries: (i) the *agreement* of idea with ideatum is A6's territory (row 1a6, GAP-34) and is deliberately NOT encoded; (ii) the relation is unconstrained AS A FIELD — two ideas of one object are not forced to coincide BY `ideaOf`; that principle is now the separate Section III class field A46 `Pars2Individuation.ideaIndividuatur` (row `aux46`, D25), which replaced 2p4's old §5 hypothesis `hideaObj`. Anchor: 2p3/2p4 ('idea Dei'); 2p8 onward ('idea rei singularis').",
       "pars": 2
     },
     {
@@ -6686,6 +6686,69 @@
       ],
       "notes": "`∃ x : Bool, ¬ ∃ s : Bool, Attribute x s` on the `AttributeCycle` world: A8's hypothesis is inhabited (at `false`), so the restricted biconditional is not discharged at every point by an empty hypothesis — at `false` it carries the real content `inItself false ↔ perSeConceived false`. Disclosed: at `true` the field IS vacuous (the hypothesis fails there, since `true` is an attribute of `false`), so the axiom is exercised non-vacuously at one point of this two-element world and vacuously at the other.",
       "pars": 1
+    },
+    {
+      "id": "aux46",
+      "kind": "auxiliary",
+      "lean": "Ethica.Pars2.ideaIndividuatur",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "quo fit ut a reliquis reliquorum rectangulorum ideis distinguantur"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "wherefore they are distinguished from the remaining ideas of the remaining rectangles"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-34",
+        "GAP-38"
+      ],
+      "notes": "**A46 — the one-idea-per-ideatum principle (Pars II, 2p4 / 2p8s)** — `Pars2Individuation.ideaIndividuatur : ∀ i j x, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j` (`Ethica/Pars2/Ontology.lean`, class `Pars2Individuation`, sibling of `Pars2Comprehension`/A45; Section III register entry A46, `docs/auxiliary_axioms.md` §III.G; D25). **Text finding**: the Latin *Ethica* contains NO verb *individuat* and no binary 'x individuates y' relation — the relation-inventory regex `individu` matched the NOUN *individuum / individua* (the composite individual: 1p8s, 2d7, 2p11–2p27, 2p49, 3p17s, 3p57). No relation was invented; what 2p4 presupposes is a principle, anchored in 2p4's own *'Idea Dei ex qua infinita infinitis modis sequuntur, unica tantum esse potest'* and 2p8s's *'Concipiantur jam ex infinitis illis duo tantum nempe E et D existere … quo fit ut a reliquis reliquorum rectangulorum ideis distinguantur'* (distinct ideata → distinct ideas; contrapositive = one idea per ideatum). NOT a `def` over `ideaOf` (definitional functionality would make 2p4 true by abbreviation); independent vocabulary `ideaOf` + a class-field constraint. It REPLACES `prop_24_divineIdeaUnique`'s §5 hypothesis `hideaObj`: the theorem's signature now takes `[Pars2Individuation Thing]` and derives the uniqueness conjunct from A46. Witness: `Ethica/Pars2/Models/IndividuationWitness.lean` (rows `cm2p4_*`) — `Idea` has two distinct members `ideaA`, `ideaB`, `ideaOf` has two distinct fibres (`ideaA ↦ god`, `ideaB ↦ thing`), the principle holds by case analysis (no `False.elim`), and 2p4 fires at an arbitrary idea of God. Disclosed: the principle is a Section III commitment, not derived from the prior register; the text anchors it but does not state the general field as an axiom."
+    },
+    {
+      "id": "model-pars2IndividuationWitness",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.IndividuationWitness.individuaturInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Non-vacuity witness for A46 (`Pars2Individuation.ideaIndividuatur`, row aux46) and for 2p4 (`prop_24_divineIdeaUnique`). `Ethica/Pars2/Models/IndividuationWitness.lean`: a FOUR-element world `Iw = {god, ideaA, ideaB, thing}` over the full committed register (`Pars1Axioms` + `CausalAxioms` + `Pars2Axioms` + `Pars2Comprehension` + `Pars2Individuation` on the D10 hub). `Idea x := x = ideaA ∨ x = ideaB`; `ideaOf` is the two-fibre function `ideaOfI` (`ideaA ↦ god`, `ideaB ↦ thing`), so the principle holds because each fibre is a singleton and does NOT collapse `Idea` to one member. `individuaturInhabited`: `∃ i x, Idea i ∧ ideaOf i x` (`⟨ideaA, god, Or.inl rfl, trivial⟩`). Disclosed: finite model; does not show the text states the general principle (it is A46, anchored at 2p4/2p8s), nor extension to modes/bodies.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p4_twoDistinctIdeata",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.IndividuationWitness.twoDistinctIdeata",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ i j x y, Idea i ∧ Idea j ∧ ideaOf i x ∧ ideaOf j y ∧ i ≠ j ∧ x ≠ y` — `ideaA` and `ideaB` are two distinct ideas of two distinct ideata (`god`, `thing`). Shows the A46 witness is not the collapse of `Idea` to a singleton or an empty `ideaOf`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p4_witness24",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.IndividuationWitness.witness_24",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_24_divineIdeaUnique` FIRES on `Iw` with an ARBITRARY idea `i` of God (`Idea i`, `ideaOf i (god hexists)`) and the conclusion `i = ideaA ∧ InGod hexists i ∧ InGod hexists ideaA` is inhabited; the uniqueness conjunct is derived from A46 (`Pars2Individuation.ideaIndividuatur`), not by `False.elim`. The theorem's old `hideaObj` hypothesis is discharged by the `pars2IndividuationI` instance.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p4_witnessFullStack",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.IndividuationWitness.witness_fullStack",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: the full committed register holds on `Iw` — `Pars1Axioms Iw ∧ CausalAxioms Iw ∧ Pars2Axioms Iw ∧ Pars2Comprehension Iw ∧ Pars2Individuation Iw` (the D10 hub over one shared `EthicaWorld`).",
+      "pars": 2
     }
   ],
   "static": {

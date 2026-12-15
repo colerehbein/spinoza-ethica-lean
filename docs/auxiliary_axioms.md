@@ -912,10 +912,7 @@ strength, on the shared `Thing` universe.
   `docs/gaps.md` (GAP-43, GAP-44).
 
 **What is NOT committed**: no truth predicate at Pars I (the Pars II `Vera`, D24, is Pars II-only and is not adequacy); no adequacy rule; no
-individuation of ideas by their ideata (2p4's `hideaObj` stays §5 —
-`convenire` is not identity, and the A6 field says nothing about two
-ideas of one object coinciding); no converse of `ideaOf` beyond the
-content-agreement stated.
+individuation of ideas by their ideata *by A6* (A6's `convenire` is not identity, and the A6 field says nothing about two ideas of one object coinciding — individuation is now committed separately as the Section III principle A46, `Pars2Individuation.ideaIndividuatur`, §III.G below, which replaced 2p4's `hideaObj` §5 hypothesis); no converse of `ideaOf` beyond the content-agreement stated.
 
 **Used by**: `prop_238_commonNotionsAdequate`,
 `prop_243_trueIdeaKnowsItself` (both now), and (as the vocabulary
@@ -1435,3 +1432,79 @@ A12–A15; it is a Spinoza-internal bridge (1p25c + 1p34 + the *sed contra*
 clause). Nobody in the commentary contests that P3p6 needs it — the
 contest is over whether the *demonstratio* supplies it, which on the
 present register it does not.
+
+---
+
+## §III.G — Individuation principle (`Pars2Individuation`)
+
+## A46 — One idea per ideatum (2p4 / 2p8s)
+
+**Status**: ✅ committed (M3 individuation build, 2026-12-15; D25). A
+`Pars2Individuation` field (`ideaIndividuatur`, `Ethica/Pars2/Ontology.lean`),
+sibling of `Pars2Comprehension`/A45. Registry row `aux46`.
+
+**Text finding first** (the brief's lemma name was a misnomer): the Latin
+*Ethica* contains **no verb** *individuat* and no binary relation "x
+individuates y". The relation-inventory regex `individu` matched the
+**noun** *individuum / individua* — the composite individual (1p8s, 2d7,
+2p11–2p27, 2p49, 3p17s, 3p57). No relation is invented to satisfy the
+checklist. What 2p4's uniqueness content presupposes is a *principle*, and
+it has two verbatim anchors:
+
+- 2p4 (`texts/ethica2_la.txt`): *"Idea Dei ex qua infinita infinitis modis
+  sequuntur, unica tantum esse potest."*
+- 2p8's scholium (`texts/ethica2_la.txt`): *"Concipiantur jam ex infinitis
+  illis duo tantum nempe E et D existere. Sane eorum etiam ideæ jam non
+  tantum existunt quatenus solummodo in circuli idea comprehenduntur sed
+  etiam quatenus illorum rectangulorum existentiam involvunt, quo fit ut a
+  reliquis reliquorum rectangulorum ideis distinguantur."* Elwes 1883
+  (`texts/en_part2_elwes.txt`): "wherefore they are distinguished from the
+  remaining ideas of the remaining rectangles." Distinct ideata yield
+  distinct ideas; the contrapositive is one idea per ideatum.
+
+**Lean signature** (in `Pars2Individuation`):
+```lean
+class Pars2Individuation (Thing : Type u) [Pars2World Thing] : Prop where
+  ideaIndividuatur :
+    ∀ i j x : Thing, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j
+```
+
+**Why we add it**: `prop_24_divineIdeaUnique` carried `hideaObj` as a §5
+hypothesis. Per GAP-46's first standing rule this had hidden a modelling
+commitment as an anonymous hypothesis: the uniqueness step had no named
+home. Moving it to a class field (the A45 pattern) gives it a row, a
+signature, a witness, and a visible section-III price. It is **not** a `def`
+over `ideaOf` — definitional functionality would make 2p4 true by
+abbreviation; the field is an independent constraint on a world.
+
+**Consequences** (built): `prop_24_divineIdeaUnique` loses the `hideaObj`
+parameter and gains `[Pars2Individuation Thing]`; its uniqueness conjunct is
+derived from A46. The theorem remains `partial` (the demonstratio's own
+cited route — 1p30 classification + 1p14c1 uniqueness — does not distinguish
+ideas, and the cardinality clause *infinita infinitis modis* is GAP-18's).
+
+**Witness**: `Ethica/Pars2/Models/IndividuationWitness.lean` — a four-element
+world `Iw = {god, ideaA, ideaB, thing}`, `Idea x := x = ideaA ∨ x = ideaB`,
+`ideaOf` the two-fibre function `ideaA ↦ god`, `ideaB ↦ thing`. The
+principle holds by exhaustive case analysis (singleton fibres), is not a
+collapse (`twoDistinctIdeata`), and 2p4 fires at an arbitrary idea of God
+(`witness_24`) with the full register holding (`witness_fullStack`).
+**Disclosed**: finite model; the text anchors the principle but does not
+state the general field as an axiom; the principle is a Section III
+commitment, not derived from the prior register; it does not extend to
+modes/bodies.
+
+**Used by**: `prop_24_divineIdeaUnique`.
+
+**Closes**: the §5 hypothesis `hideaObj` on 2p4 (relocated into A46, not
+eliminated); relation-inventory hole `individuat` (the entry was a
+mislabelled noun-regex hit — see the text finding above).
+
+**Related GAPs**: GAP-34 (residual: adequacy transfer, Pars I consumers);
+GAP-38 (2p4's remaining cardinality/route disclosures).
+
+**Demote-path note**: no weaker register form was found. Dropping the field
+would restore `hideaObj`, i.e. the very anonymous §5 hypothesis this entry
+replaces; deriving it from A45 fails because `convenire` (agreement) is not
+identity (GAP-34's negative result). No modal translation exists — the
+modal layer has no `Idea`/`ideaOf` vocabulary.

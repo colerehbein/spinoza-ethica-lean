@@ -1754,13 +1754,18 @@ targets (2p38's adequate idea of a
 common property, 2p43's adequate idea-of-idea) keep their adequacy
 steps priced, now as single narrow hypotheses named at their theorem
 docs (GAP-43's `hcommIntrinseca`, GAP-44's `htransfer`), with the
-existence/ideatum/containment halves DERIVED. Also open: idea
-individuation by ideatum (2p4's `hideaObj`) — `convenire` is not
-identity; and the Pars I consumers (1p30, 2p11n) still do not route
-through the relation (P30's antecedent is dead under P15).
+existence/ideatum/containment halves DERIVED. **Idea individuation by
+ideatum** (2p4's old `hideaObj`) is now committed separately as the
+Section III principle **A46** (`Pars2Individuation.ideaIndividuatur`,
+row `aux46`, D25; anchored 2p4/2p8s, witnessed in
+`Ethica/Pars2/Models/IndividuationWitness.lean`) — relocated, not
+derived from A6 (`convenire` is not identity). Also open: the Pars I
+consumers (1p30, 2p11n) still do not route through the relation (P30's
+antecedent is dead under P15).
 
-**Status**: 🟡 **partial** — agreement half committed (A45); adequacy
-transfer and individuation remain priced (GAP-43, GAP-44, GAP-38).
+**Status**: 🟡 **partial** — agreement half committed (A45);
+individuation relocated to A46 (D25); adequacy transfer remains priced
+(GAP-43, GAP-44, GAP-38).
 Registry rows: 1a6 (partial), 1p30 (partial, GAP-16 + GAP-34), 2p38 /
 2p43 (partial; notes updated).
 
@@ -1980,14 +1985,29 @@ where the committed register has no machinery:
   dead under P15 + A31 and absorbed per the P27/P30 precedent
   (disclosed in the theorem's doc comment).
 - **2p4** — the uniqueness content (*"unica tantum esse potest"*)
-  rides the §5 individuation bridge `hideaObj` (ideas are individuated
-  by their ideata — A6 territory, GAP-34's family). The
-  demonstratio's own cited steps are mechanised (row 1p30's
-  classification; 1p14c1 via `prop_14_onlyGodIsSubstance`), but
-  neither distinguishes *ideas*, so the bridge must travel as a
-  hypothesis; the in-God halves are provable (P15) and stated
-  alongside. Honest labelling: the theorem is the packaging of
-  `hideaObj` plus the provable halves.
+  was priced as the §5 individuation bridge `hideaObj` (ideas are
+  individuated by their ideata — A6 territory, GAP-34's family).
+  **M3 individuation build (D25)**: the Latin has **no verb**
+  *individuat* (the relation-inventory regex matched the noun
+  *individuum*; see `docs/relation-inventory.md` and A46's text
+  finding); what 2p4 presupposes is a principle, now the Section III
+  class field **A46** `Pars2Individuation.ideaIndividuatur`
+  (`∀ i j x, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j`; row
+  `aux46`), anchored in 2p4's *unica* and 2p8s's *distinguantur*. The
+  `hideaObj` hypothesis is **gone from the signature** — the theorem
+  now takes `[Pars2Individuation Thing]` and DERIVES the uniqueness
+  conjunct from A46. It is NOT derived from the prior register
+  (`ideaOf` is unconstrained; `convenire` is not identity), so the
+  content still rests on a named commitment, now visible and
+  witnessed instead of anonymous. The demonstratio's own cited steps
+  are mechanised (row 1p30's classification; 1p14c1 via
+  `prop_14_onlyGodIsSubstance`), but neither distinguishes *ideas*;
+  the in-God halves are provable (P15) and stated alongside. Witness:
+  `Ethica/Pars2/Models/IndividuationWitness.lean` (`Idea` has two
+  distinct members, `ideaOf` two distinct fibres, the principle holds,
+  2p4 fires at an arbitrary idea of God; rows `cm2p4_*`). The theorem
+  remains `partial` (route/difference and the cardinality clause
+  *infinita infinitis modis*, GAP-18's family, not encoded).
 - **2p5 / 2p6** — the *"quatenus"* causal attribution (*"Deum quatenus
   tantum ut res cogitans … pro causa agnoscit"* / *"quatenus tantum
   sub illo attributo … pro causa habent"*) needs attribute-indexed
@@ -2004,10 +2024,12 @@ where the committed register has no machinery:
 
 **Resolution path**: the hasAttribute machinery (GAP-16's) closes the
 2p1/2p2 expressibility pricing and the 2p5/2p6 attribution halves; the
-idea/ideatum machinery (GAP-34) closes 2p3's formability and 2p4's
-individuation; the parameterised causal attribution (GAP-18(b)) closes
-the quatenus halves. Each is a relocation into named machinery, not an
-elimination.
+idea/ideatum machinery (GAP-34) closes 2p3's formability; 2p4's
+individuation is now the Section III principle A46 (D25, row `aux46`)
+— relocated from a §5 hypothesis into a named witnessed field, not
+derived from the prior register; the parameterised causal attribution
+(GAP-18(b)) closes the quatenus halves. Each is a relocation into named
+machinery, not an elimination.
 
 **Status**: ⏳ open (§5 hypotheses; GAP-38). Registry rows 2p1–2p6
 (partial, GAP-38; 2p4 additionally GAP-34; 2p3 additionally GAP-30);

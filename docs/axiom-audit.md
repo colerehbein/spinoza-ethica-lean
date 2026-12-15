@@ -125,6 +125,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.wf_chain_refutes_acc` | (none) |
 | `Ethica.Pars1.wf_descent_chain` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.wf_notwf_of_chain` | (none) |
+| `Ethica.Pars2.Models.IndividuationWitness.individuaturInhabited` | (none) |
+| `Ethica.Pars2.Models.IndividuationWitness.twoDistinctIdeata` | (none) |
+| `Ethica.Pars2.Models.IndividuationWitness.witness_24` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.IndividuationWitness.witness_fullStack` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.Models.ParallelismBench.parallelismInstance` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.Models.ParallelismBench.pointwiseIdentityFails` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.postulateWitness_holds` | (none) |
