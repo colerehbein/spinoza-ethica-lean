@@ -13793,6 +13793,227 @@
       "notes": "`conaturDestruere m x` — 'm endeavours to destroy x' (P4p45 *Hominem quem odimus destruere conamur*, citing 3p39). Reconciled (L4) with `conatus f m` (no object slot), `destruit e x` (P3p4), `conatusAdMalumInferendum` (P3 affect def. XXXI, a desire-element first argument), `Odium`: distinct, no register tie. DISCLOSED: the object x is the person hated (P4p45's *hominem*; no `Homo` conjunct required). Consumed by `prop_445`."
     },
     {
+      "id": "ont4-compensatOdiumAmore",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.compensatOdiumAmore",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "alterius in ipsum odium, iram, contemptum etc. amore contra sive generositate compensare"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "to render back love, or kindness, for other men's hatred, anger, contempt, &c., towards him"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`compensatOdiumAmore m x` - 'mind m compensates the hatred of x toward him with love' (P4p46). Two places, reading the EXISTING `Odium x m` (P3 affect def. VII) as the *alterius in ipsum odium*. Reconciled (L4) with `Odium`/`Amor`, `Gratia` (3ad34), `Vindicta` (3ad37), `Ira` (3ad36) and `Contemptus` (3a4): distinct, no register tie. DISCLOSED: *iram, contemptum etc.* prose-only (only *odium* is read off the field name); the sentence's *hoc est generositate* (3p59s cross-reference) is priced in the bridge, NOT a synonym field; *quantum potest* and the *sive* pairing prose-only. Consumed by `prop_446`."
+    },
+    {
+      "id": "ont4-perSeBonus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.perSeBonus",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Spei et metus affectus non possunt esse per se boni."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Emotions of hope and fear cannot be in themselves good."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`perSeBonus a` - 'affect a is good in itself' (P4p47 *per se boni*). Reconciled (L4/L8) with `Bonum` (D1), `directeBona`/`directeMala` (P4p41's *directe* - a DIFFERENT Latin word: no register statement ties *per se* to *directe*, so the P4p41 step is priced in the bridge) and `perSeMala` (P4p50 - a separate field, NOT its negation). DISCLOSED: *per se* in the name only; *non possunt* is the bridge's modality licence (GAP-33 family). Consumed by `prop_447`."
+    },
+    {
+      "id": "ont4-perSeMala",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.perSeMala",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Commiseratio in homine qui ex ductu rationis vivit, per se mala et inutilis est."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Pity, in a man who lives under the guidance of reason, is in itself bad and useless."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`perSeMala a` - 'affect a is bad in itself' (P4p50 *per se mala*). Kept apart from `perSeBonus` (NOT its negation, L8) and from `directeMala` (P4p41's *directe*: different word, no tie); distinct from `MalumIV` (D2). DISCLOSED: *per se* in the name only. Consumed by `prop_450`."
+    },
+    {
+      "id": "ont4-malumEstExistimatio",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.malumEstExistimatio",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Affectus existimationis et despectus semper mali sunt."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The emotions of over-esteem and disparagement are always bad."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`malumEstExistimatio m x` - 'the partiality of m toward x is bad' (P4p48). TWO-PLACE because `Existimatio m x` (3ad21) is a person-relation (a unary element predicate would be a silent type-shift, L8). Reconciled (L4/L8) with `Existimatio`, `bonumEstOdium` (P4p45's two-place goodness-of-an-affect field, distinct), `MalumIV` (D2 - NOT identified) and `malumEstDespectus` (its twin, NOT its negation). DISCLOSED: *semper* is unconditional predication, not a temporal operator. Consumed by `prop_448`."
+    },
+    {
+      "id": "ont4-malumEstDespectus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.malumEstDespectus",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Affectus existimationis et despectus semper mali sunt."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The emotions of over-esteem and disparagement are always bad."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`malumEstDespectus m x` - 'the disparagement of m toward x is bad' (P4p48), over `Despectus m x` (3ad22: `Odium m x ∧ minusJustoSentit m x`). Same shape as `malumEstExistimatio`; reconciled (L4/L8) with `Despectus`, `malumEstExistimatio` (distinct, no tie) and `MalumIV` (not identified); *semper* as at the twin. Consumed by `prop_448`."
+    },
+    {
+      "id": "ont4-favorRationiRepugnat",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.favorRationiRepugnat",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Favor rationi non repugnat sed cum eadem convenire et ab eadem oriri potest."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Approval is not repugnant to reason, but can agree therewith and arise therefrom."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`favorRationiRepugnat m x` - 'm's approval of x is repugnant to reason' (P4p51 *Favor rationi non repugnat*). TWO-PLACE because `Favor m x` (3ad19) is a relation. Reconciled (L4/L8) with `Favor`, with `favorCumRationeConvenit` and `favorExRationeOritur` (distinct, no tie) and with `naturaDiscrepat`/`exDuctuRationisAgit` (different vocabulary); 'ratio' has no element in the register, so the respect travels in the name. DISCLOSED: the sentence's negation is the theorem's `¬ favorRationiRepugnat`. Consumed by `prop_451`."
+    },
+    {
+      "id": "ont4-favorCumRationeConvenit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.favorCumRationeConvenit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Favor rationi non repugnat sed cum eadem convenire et ab eadem oriri potest."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Approval is not repugnant to reason, but can agree therewith and arise therefrom."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`favorCumRationeConvenit m x` - 'm's approval of x agrees with reason' (P4p51 *cum eadem convenire*; demo *cum ratione convenit*). Distinct from `favorRationiRepugnat` (NOT its negation, L8), from `favorExRationeOritur`, and from `naturaConvenit`/`communeHabetCumNatura` (no register tie); reconciled (L4) with `exDuctuRationisAgit` (a predicate of a man). DISCLOSED: *potest* is the bridge's capability licence (GAP-33 family); *ratio* in the name only. Consumed by `prop_451`."
+    },
+    {
+      "id": "ont4-favorExRationeOritur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.favorExRationeOritur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Favor rationi non repugnat sed cum eadem convenire et ab eadem oriri potest."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Approval is not repugnant to reason, but can agree therewith and arise therefrom."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`favorExRationeOritur m x` - 'm's approval of x arises from reason' (P4p51 *ab eadem oriri potest*). Distinct from `favorCumRationeConvenit`, `favorRationiRepugnat` and from the UNARY `exRationeOritur` (P4p52-54, affect elements - no register tie, L8); reconciled (L4) with `oriturEx k i` (whose source slot is a Thing, not a 'ratio') and `exRationeConatur` (P4p26). DISCLOSED: *potest*; the ALITER (P4p37 route) priced in the bridge. Consumed by `prop_451`."
+    },
+    {
+      "id": "ont4-exRationeOritur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.exRationeOritur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Acquiescentia in se ipso ex ratione oriri potest et ea sola acquiescentia quæ ex ratione oritur, summa est quæ potest dari."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Self-approval may arise from reason, and that which arises from reason is the highest possible."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`exRationeOritur a` - 'affect a arises from reason' (P4p52; P4p53/P4p54 *sive ex ratione non oritur*). UNARY over affect elements (the three subjects are the affect-element defs `AcquiescentiaInSeIpso`/`Humilitas`/`Poenitentia`). Reconciled (L4) with `oriturEx k i` (its source slot would need a 'ratio' element, which the register has not), `exRationeConatur` (P4p26), `exDuctuRationisAgit` (P4p24) and `favorExRationeOritur` (P4p51, two-place: no tie). DISCLOSED: *potest*; the word *ratio* has no element. Consumed by `prop_452`, `prop_453`, `prop_454`."
+    },
+    {
+      "id": "ont4-summaAcquiescentia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.summaAcquiescentia",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Acquiescentia in se ipso ex ratione oriri potest et ea sola acquiescentia quæ ex ratione oritur, summa est quæ potest dari."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Self-approval may arise from reason, and that which arises from reason is the highest possible."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`summaAcquiescentia a` - 'a is the greatest self-approval that can be given' (P4p52 *ea sola acquiescentia ... summa est quæ potest dari*). Reconciled (L4) with `AcquiescentiaInSeIpso` (3ad25) and with the superlative fields `summaMentisVirtus`/`summumMentisBonum` (P4p28), `summumBonumVirtutemSectantium` (P4p36): distinct, no register tie. DISCLOSED (L7/L11): superlative in the name only - NO degree measure and NO uniqueness/exclusivity operator; the sentence's *ea sola* and *quæ potest dari* are prose-only (GAP-47 family). Consumed by `prop_452`."
+    },
+    {
+      "id": "ont4-virtusEst",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.virtusEst",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Humilitas virtus non est sive ex ratione non oritur."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Humility is not a virtue, or does not arise from reason."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`virtusEst a` - 'affect a is a virtue' (P4p53 *Humilitas virtus non est*; P4p54 *Pœnitentia virtus non est*). Reconciled (L4/L8) with D8's `Virtus h` (the man's essence/power, predicated of a MAN) - DISTINCT and deliberately a new field: the sentence predicates 'is a virtue' of an AFFECT, and applying `Virtus` to an affect element would be a silent type-shift; also distinct from `exVirtuteAgit`/`exVirtuteAbsoluteAgit`. DISCLOSED: no register statement ties `virtusEst` to `Virtus`. Consumed by `prop_453`, `prop_454`."
+    },
+    {
+      "id": "ont4-inutilis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.inutilis",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Commiseratio in homine qui ex ductu rationis vivit, per se mala et inutilis est."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Pity, in a man who lives under the guidance of reason, is in itself bad and useless."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`inutilis a` - 'affect a is useless' (P4p50 *inutilis est*). Reconciled (L4/L8) with `utileHomini` (P4p38 - NOT tied to `¬ utileHomini`: a field of its own, the `noxiumHomini` pattern), `noxiumHomini`, `MalumIV` (D2) and `perSeMala` (the same sentence's other limb); no object slot (the Latin's *inutilis* is absolute). Consumed by `prop_450`."
+    },
+    {
+      "id": "ont4-maximaSuiIgnorantia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.maximaSuiIgnorantia",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Maxima superbia vel abjectio est maxima sui ignorantia."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Extreme pride or dejection indicates extreme ignorance of self."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`maximaSuiIgnorantia m` - 'm has the greatest ignorance of himself' (P4p55). Reconciled (L4/L9) with `intelligit m x` (P4p26 - distinct, NOT its negation as a field, L8) and `nescimusAnCausaDeterminata` (D4): distinct, no register tie; the EPISTEMIC word *ignorantia* is carried by the name. DISCLOSED: the superlative *maxima* kept in the name with NO degree measure (GAP-47 family); *sui* built into the name. Consumed by `prop_455`."
+    },
+    {
       "id": "4p36",
       "kind": "proposition",
       "lean": "Ethica.Pars4.prop_436_summumBonumOmnibusCommune",
@@ -13983,6 +14204,196 @@
       "notes": "`prop_445_odiumNunquamBonum` (Pars4/Propositions.lean): `¬ bonumEstOdium m x` from `Odium m x` via `hdestruit` (3p39: hate ⇒ endeavour to destroy) and `hmalum` (P4p37: endeavouring against a man is endeavouring something bad). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **No CONSUMED claim (L5, disclosed)**: 3p39 priced; *per propositionem 37 hujus* priced — `prop_437` concludes the desire for another's good, not a claim about what one endeavours against a man; `prop_437` NOT called. **Vocabulary (L4/L8)**: `bonumEstOdium` two-place, NOT `Bonum` (no silent equation); `conaturDestruere` two-place (P3p6 `conatus f m` has no object slot; reconciled with `destruit`, `conatusAdMalumInferendum`). **Not carried (disclosed)**: *nunquam* is the negation stated, not a temporal operator; *potest* the bridge's licence; the scholium's *per odium … erga homines* restriction is NOT a conjunct (no `Homo` premise; recorded at row 4p45n1). **L11 flagged**: name states the sentence's claim; conclusion is its negation at the pair. **Deferred: 4p45n1, 4p45c1, 4p45c2, 4p45n2.** New fields rows ont4-bonumEstOdium, ont4-conaturDestruere."
     },
     {
+      "id": "4p46",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_446_odiumAmoreCompensat",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Qui ex ductu rationis vivit, quantum potest conatur alterius in ipsum odium, iram, contemptum etc. amore contra sive generositate compensare."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "He, who lives under the guidance of reason, endeavours, as far as possible, to render back love, or kindness, for other men's hatred, anger, contempt, &c., towards him."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_446_odiumAmoreCompensat` (Pars4/Propositions.lean): `compensatOdiumAmore m x` from `Homo m`, `exDuctuRationisAgit m` and `Odium x m` via `hcompensat` (4p45c1 DEFERRED, P4p19, P4p37, 3p43, 3p44, 3p59s). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **No CONSUMED claim (L5, disclosed)**: `prop_419` and `prop_437` not called (their conclusions do not yield the refusal to be conflicted by hatred nor the compensation); 4p45c1 is deferred; 3p43/3p44 are Pars III theorems whose conclusions (`Odium m o ∧ Amor m o`; `∃ j, Laetitia j`) do not state the transition - all priced in the bridge. **Homing (L4)**: *alterius in ipsum odium* is the EXISTING `Odium x m` (P3 affect def. VII, arguments x=hater, m=hated). **Vocabulary (L4)**: `compensatOdiumAmore` two-place new; *iram, contemptum etc.* prose-only; *hoc est generositate* priced, not a field. **Not carried (disclosed)**: *quantum potest* (no degree/limit operator, GAP-47 family); the *etc.*; *generositas* has no field. **L11 flagged**: name states the compensation; conclusion is that predication at `(m, x)`. **Deferred: 4p46n.** New field row ont4-compensatOdiumAmore."
+    },
+    {
+      "id": "4p47",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_447_spesMetusNonPerSeBoni",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Spei et metus affectus non possunt esse per se boni."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Emotions of hope and fear cannot be in themselves good."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_447_spesMetusNonPerSeBoni` (Pars4/Propositions.lean): `¬ perSeBonus s ∧ ¬ perSeBonus t` from `Spes s`, `Metus t` (3ad12/3ad13) via `hnon` (affect def. XIII/XII's EXPLICATIO, P4p41, P4p43). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **The *per se* is a NEW FIELD**: `perSeBonus` keeps the text's word and is distinct from `directeBona` (P4p41) and D1 `Bonum` - no register tie (L8), so the *per propositionem 41* step is priced in the bridge. **No CONSUMED claim (L5, disclosed)**: `prop_441` (the *directe* pair) and `prop_443` (*excessum*/*MalumIV*) do not yield `perSeBonus`. **Not carried (disclosed, L7)**: the *sed tantum quatenus lætitiæ excessum coercere possunt* restriction is priced in the bridge and is NOT a conjunct - the sentence's claim is the negation, and `perSeBonus` is tied to nothing by the register; *non possunt* is the bridge's modality licence (GAP-33 family); the *sine tristitia non dantur* intermediate priced, not a limb. **L11 flagged**: name states the two negations; conclusion is those at `(s, t)`. **Deferred: 4p47n.** New field row ont4-perSeBonus."
+    },
+    {
+      "id": "4p48",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_448_existimatioDespectusMali",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Affectus existimationis et despectus semper mali sunt."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The emotions of over-esteem and disparagement are always bad."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_448_existimatioDespectusMali` (Pars4/Propositions.lean): `malumEstExistimatio m x ∧ malumEstDespectus m x` from the defs `Existimatio m x` (3ad21), `Despectus m x` (3ad22) via `hexist`/`hdesp` (affect defs XXI/XXII, the *rationi repugnant* step, P4p26/P4p27). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L8)**: two new TWO-PLACE fields matching the two defs (a unary element predicate would be a silent type-shift; the P4p45 `bonumEstOdium` precedent); NOT `MalumIV` and NOT negations of each other. **No CONSUMED claim (L5, disclosed)**: `prop_426` (the *ex ratione* biconditional) and `prop_427` (the guarded *intelligere* disjunction) yield neither predicate. **Not carried (disclosed, L7)**: *semper* is unconditional predication, not a temporal operator; the *rationi repugnant* intermediate is priced in the bridges (no field for these affections; P4p51's `favorRationiRepugnat` is about `Favor` only and not tied). **L11 flagged**: name states both limbs; conclusion conjoins the two predications at `(m, x)`. **Deferred: none (verified).** New field rows ont4-malumEstExistimatio, ont4-malumEstDespectus."
+    },
+    {
+      "id": "4p49",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_449_existimatioSuperbiamFacit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Existimatio facile hominem qui existimatur superbum reddit."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Over-esteem is apt to render its object proud."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_449_existimatioSuperbiamFacit` (Pars4/Propositions.lean): `Superbia x` from `Existimatio m x` and `Homo x` via `hsuperbit` (3p41s, 3ad30, 3p25, 3ad28). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Existing vocabulary**: the conclusion is the EXISTING Pars III def `Superbia x` (`Amor x x ∧ plusJustoSentit x x`) - NO new field. **No CONSUMED claim (L5, disclosed)**: the demonstration cites 3p41s, 3ad30, 3p25, 3ad28 - none is a proposition of this Part. **Not carried (disclosed, L7)**: *facile* ('apt to') is a mode/ease word carried by the bridge and the name, NOT a modality or degree in the conclusion (GAP-33 family); P4p16/P4p17's `facilius*` fields are about coercion and not tied; the demo's first-person *videmus ... de nobis* is the generic mind `m` esteeming `x`. **L11 flagged**: name states the effect; conclusion is `Superbia x` at `(m, x)`. **Deferred: none (verified).** No new field rows."
+    },
+    {
+      "id": "4p50",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_450_commiseratioPerSeMalaInutilis",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Commiseratio in homine qui ex ductu rationis vivit, per se mala et inutilis est."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Pity, in a man who lives under the guidance of reason, is in itself bad and useless."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_450_commiseratioPerSeMalaInutilis` (Pars4/Propositions.lean): `perSeMala a ∧ inutilis a` from `Homo m`, `exDuctuRationisAgit m`, `Commiseratio a` (3ad18) and `afficiturMente m a` via `hmala`/`hinutilis` (3ad18, P4p41, 3p27c3, P4p37, P4p27). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Homing (L4)**: *ex ductu rationis vivit* is the existing `exDuctuRationisAgit m` (P4p24, the P4p35 homing); *in homine* is the register's `afficiturMente m a`. **Vocabulary (L4/L8)**: `perSeMala` (matched to `perSeBonus`, NOT its negation) and `inutilis` (NOT `¬ utileHomini`, NOT `noxiumHomini`) new unary fields. **No CONSUMED claim (L5, disclosed)**: `prop_441` (*directe* pair), `prop_437` (desire for another's good) and `prop_427` (guarded *intelligere* disjunction) yield neither predicate. **Not carried (disclosed, L7)**: *nisi ex solo rationis dictamine* and *certo scimus bonum esse* priced in `hinutilis`; the *bonum quod ex ea sequitur* concession priced, not a field. **L11 flagged**: name states both limbs; conclusion is the two predications at `a`. **Deferred: 4p50c, 4p50n.** New field rows ont4-perSeMala, ont4-inutilis."
+    },
+    {
+      "id": "4p51",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_451_favorRationiNonRepugnat",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Favor rationi non repugnat sed cum eadem convenire et ab eadem oriri potest."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Approval is not repugnant to reason, but can agree therewith and arise therefrom."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_451_favorRationiNonRepugnat` (Pars4/Propositions.lean): `¬ favorRationiRepugnat m x ∧ favorCumRationeConvenit m x ∧ favorExRationeOritur m x` - the *non ... sed ... et* as three conjoined limbs (L7) - from the def `Favor m x` (3ad19) via `hnon`, `hconv`, `horitur` (D19, 3p59, 3p3; the ALITER: P4p37, 3p11s, D19). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L8)**: three new TWO-PLACE fields matching the relational def; `favorRationiRepugnat` and `favorCumRationeConvenit` distinct, neither the other's negation; `favorExRationeOritur` distinct from the unary `exRationeOritur`; none tied to `naturaConvenit`; 'ratio' has no element, the respect travels in the names. **No CONSUMED claim (L5, disclosed)**: `prop_437`'s conclusion is the desire for another's good, not the arising of approval from reason - not called; the ALITER priced in the bridge. **Not carried (disclosed, L7)**: *potest* is the bridges' capability licence (GAP-33 family); the main demonstration's *etc.* is prose; D19's *alteri* is the existential witness of `Favor`'s def. **L11 flagged**: name states limb 1; conclusion conjoins all three. **Deferred: 4p51n.** New field rows ont4-favorRationiRepugnat, ont4-favorCumRationeConvenit, ont4-favorExRationeOritur."
+    },
+    {
+      "id": "4p52",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_452_acquiescentiaExRationeSumma",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Acquiescentia in se ipso ex ratione oriri potest et ea sola acquiescentia quæ ex ratione oritur, summa est quæ potest dari."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Self-approval may arise from reason, and that which arises from reason is the highest possible."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_452_acquiescentiaExRationeSumma` (Pars4/Propositions.lean): `exRationeOritur a ∧ summaAcquiescentia a` from `AcquiescentiaInSeIpso a` (3ad25) via `hex` (D25, 3p3, 2p40, 2p43) and `hsumma` (3d2, 3p3) - the second bridge takes the first limb's result. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4)**: `exRationeOritur` (unary over affect elements - no 'ratio' element for `oriturEx`'s source slot) and `summaAcquiescentia` (superlative kept in the name, distinct from `AcquiescentiaInSeIpso`, `summaMentisVirtus`, `summumBonumVirtutemSectantium`; no tie). **No CONSUMED claim (L5, disclosed)**: the demonstration cites 3ad25, 3p3, 2p40, 2p43, 3d2 - none a proposition of this Part. **Not carried (disclosed, L7/L11)**: *ea sola* NOT encoded (no uniqueness/exclusivity operator; the theorem asserts the predication, not uniqueness); *quæ potest dari* and *potest* are the bridges' licence (GAP-33/GAP-47 families). **L11 flagged**: name states both limbs; conclusion conjoins them at `a`. **Deferred: 4p52n.** New field rows ont4-exRationeOritur, ont4-summaAcquiescentia."
+    },
+    {
+      "id": "4p53",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_453_humilitasNonVirtusNecExRatione",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Humilitas virtus non est sive ex ratione non oritur."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Humility is not a virtue, or does not arise from reason."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_453_humilitasNonVirtusNecExRatione` (Pars4/Propositions.lean): `¬ virtusEst a ∧ ¬ exRationeOritur a` - the *sive* pair as two conjoined negations (L7) - from `Humilitas a` (3ad26) via `hvirtus`, `horitur` (3ad26, 3p7, 3p55, P4p26). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L8)**: `virtusEst a` is a NEW unary field - the sentence predicates 'is a virtue' of an AFFECT while D8's `Virtus h` is the man's essence/power; a new field avoids a silent type-shift and is NOT tied to `Virtus` (disclosed); `exRationeOritur` is P4p52's field. **No CONSUMED claim (L5, disclosed)**: the demonstration cites 3ad26, 3p7, 3p55 and *per propositionem 26 hujus* - `prop_426` yields neither predicate. **Not carried (disclosed, L7)**: the demonstration's final *nec virtus sed passio est* is priced in `hvirtus` - `Passio m a` is NOT a conjunct (the sentence's claim is the *sive* pair). **L11 flagged**: name states both limbs; conclusion conjoins the two negations at `a`. **Deferred: none (verified).** New field row ont4-virtusEst."
+    },
+    {
+      "id": "4p54",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_454_poenitentiaNonVirtusImpotens",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Pœnitentia virtus non est sive ex ratione non oritur sed is quem facti pœnitet, bis miser seu impotens est."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Repentance is not a virtue, or does not arise from reason ; but he who repents of an action is doubly wretched or infirm."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_454_poenitentiaNonVirtusImpotens` (Pars4/Propositions.lean): `(¬ virtusEst p ∧ ¬ exRationeOritur p) ∧ impotens m` from `Poenitentia p` (3ad27), `Homo m` and `afficiturMente m p` via `hvirtus`, `horitur` (D27, the P4p53 3p7/3p55/3p26 chain) and `himpotens` (D27; *primo prava cupiditate, dein tristitia*). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Disclosed (L7)**: the sentence's *bis miser seu impotens* pairs *bis miser* and `impotens` by the text's *seu*; the register keeps P4p20's EXISTING `impotens` and treats *bis miser* as prose ('twice' is a count with no encoder, the P4p43 *seu lætitia* precedent); the *primo ... dein* is priced in `himpotens`. **No CONSUMED claim (L5, disclosed)**: the first part is 'proved like the foregoing proposition', but `prop_453`'s subject is `Humilitas a` while this one's is `Poenitentia p` and the register ties the two defs by nothing - nothing called. **L11 flagged**: name covers the repentance limbs (*bis* not encoded); conclusion conjoins the two negations with `impotens m`. **Deferred: 4p54n.** No new field rows."
+    },
+    {
+      "id": "4p55",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_455_maximaSuperbiaMaximaIgnorantia",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Maxima superbia vel abjectio est maxima sui ignorantia."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Extreme pride or dejection indicates extreme ignorance of self."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-62"
+      ],
+      "pars": 4,
+      "notes": "`prop_455_maximaSuperbiaMaximaIgnorantia` (Pars4/Propositions.lean): `maximaSuiIgnorantia m` from the disjunctive subject `Superbia m ∨ Abjectio m` (D28/D29, the Latin's *vel* as ∨, L7) via `hpatet` (*Patet ex definitionibus 28 et 29 affectuum*). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L9)**: `maximaSuiIgnorantia m` new unary field - the superlative and the EPISTEMIC word *ignorantia* kept in the name; distinct from `intelligit m x` (NOT its negation as a field, L8) and `nescimusAnCausaDeterminata`; no tie. **No CONSUMED claim (L5)**: the demonstration cites only the two affect definitions. **Not carried (disclosed, L7/L11)**: the *maxima* of *maxima superbia* and of *maxima sui ignorantia* are superlatives with NO degree measure (GAP-47 family); the *est* is read in the direction the demonstration gives (the converse is not asserted). **L11 flagged**: name states both subjects and the ignorance; conclusion is the implication from the disjunction at `m`. **Deferred: none (verified).** New field row ont4-maximaSuiIgnorantia."
+    },
+    {
       "id": "4p36n",
       "kind": "corollary",
       "lean": null,
@@ -14136,6 +14547,122 @@
       "notes": "Scholium (second) of Prop. IV.45 — quoted, not formalised. Between derision (said bad in Corollary I) and laughter there is a great difference: laughter, like jest, is pure pleasure and therefore good in itself so long as it has no excess (per propositionem 41 hujus); nothing but gloomy and sad superstition forbids enjoyment; the argument that cheerfulness conduces to greater perfection and participation in the divine nature, and the wise man's moderate use of food, drink, odours, greenery, ornament, music, games, theatre and the like to which each can turn without injury to another, with the body composed of many parts of different natures needing varied nourishment. NOT mechanised: the laughter/excess contrast, the superstition critique and the leisure list have no fields; anchor verbatim, cross-references P4p41, 3p57s as given."
     },
     {
+      "id": "4p46n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Qui injurias reciproco odio vindicare vult, misere profecto vivit."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "He who chooses to avenge wrongs with hatred is assuredly wretched."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.46 - quoted, not formalised. He who would avenge injuries with reciprocal hatred lives wretchedly; he who strives to conquer hatred with love fights joyfully and securely, withstands many as easily as one, and needs fortune's aid as little as possible; those he vanquishes yield joyfully, not from lack of power but from increase of power; all follow so plainly from the definitions of love and understanding that there is no need to prove them in detail. NOT mechanised: the *injuriae*/*vindicta* vocabulary, the fortune-independence claim and the *incrementum virium* clause have no fields; anchor verbatim, no cross-reference in the Latin (the sentence referring to the mere definitions of love and understanding - *ex solis amoris et intellectus definitionibus*)."
+    },
+    {
+      "id": "4p47n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Huc accedit quod hi affectus cognitionis defectum et mentis impotentiam indicant et hac de causa etiam securitas, desperatio, gaudium et conscientiæ morsus animi impotentis sunt signa."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "We may add, that these emotions show defective knowledge and an absence of power in the mind ; for the same reason confidence, despair, joy, and disappointment are signs of a want of mental power."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.47 - quoted, not formalised. Hope and fear indicate defective knowledge and the mind's impotence; hence confidence (*securitas*), despair, joy and remorse of conscience are signs of an impotent mind; for though confidence and joy are pleasures they presuppose sadness, namely hope and fear; the more we strive to live under the guidance of reason the less we depend on hope and the more we free ourselves from fear and command fortune, directing our actions by the sure counsel of reason. NOT mechanised: the *signa* claim, the *conscientiæ morsus* and the *fortunæ imperare* clause have no fields; anchor verbatim, cross-references 3ad14/3ad15 named in the text."
+    },
+    {
+      "id": "4p50c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Hinc sequitur quod homo qui ex dictamine rationis vivit, conatur quantum potest efficere ne commiseratione tangatur."
+      },
+      "elwes": null,
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Corollary of Prop. IV.50 - quoted, not formalised. From P4p50 it follows that the man living under the dictate of reason endeavours as far as possible to ensure that he is not touched by pity. NOT mechanised: the corollary's *conatur ... efficere ne ... tangatur* has no field (a distinct volitional predicate from `compensatOdiumAmore`), and no derivation from `prop_450` is claimed (the register ties nothing to `perSeMala`/`inutilis`); anchor verbatim (the Latin has no Elwes counterpart in the source file - Elwes prints no corollary here, so the Elwes incipit is null); cross-reference *Hinc* = P4p50."
+    },
+    {
+      "id": "4p50n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Qui recte novit omnia ex naturæ divinæ necessitate sequi et secundum æternas naturæ leges et regulas fieri, is sane nihil reperiet quod odio, risu aut contemptu dignum sit nec cujusquam miserebitur sed quantum humana fert virtus, conabitur bene agere ut aiunt et lætari."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "He who rightly realizes, that all things follow from the necessity of the divine nature, and come to pass in accordance with the eternal laws and rules of nature, will not find anything worthy of hatred, derision, or contempt, nor will he bestow pity on anything, but to the utmost extent of human virtue he will endeavour to do well, as the saying is, and to rejoice."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.50 - quoted, not formalised. He who rightly knows that all things follow from the necessity of the divine nature, and come to pass according to the eternal laws and rules of nature, finds nothing worthy of hatred, derision or contempt, and pities no one; to the utmost of human virtue he endeavours to do well and to rejoice; he who is easily touched by pity often does something he afterwards regrets, partly because nothing done from an affect is certain to be good, partly because we are easily deceived by false tears; he speaks expressly of the man living under the guidance of reason; he who is moved neither by reason nor by pity is rightly called inhuman (3p27). NOT mechanised: the *naturæ divinæ necessitas* (L7 modality), the *risus*/*contemptus* list, the *falsæ lacrimæ* and the *inhumanus* claim have no fields; anchor verbatim, cross-reference *per propositionem 27 partis III* as given."
+    },
+    {
+      "id": "4p51n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Indignatio prout ipsa a nobis definitur (vide 20 affectuum definitionem) est necessario mala (per propositionem 45 hujus) sed notandum quod quando summa potestas desiderio quo tenetur tutandæ pacis, civem punit qui alteri injuriam fecit, eandem civi indignari non dico quia non odio percita ad perdendum civem sed pietate mota eundem punit."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Indignation as we defined it (Def. of the Emotions, xx.) is necessarily evil (IV. xlv.) ; we may, however, remark that, when the sovereign power for the sake of preserving peace punishes a citizen who has injured another, it should not be said to be indignant with the criminal, for it is not incited by hatred to ruin him, it is led by a sense of duty to punish him."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.51 - quoted, not formalised. Indignation as defined (3ad20) is necessarily bad (P4p45); but when the sovereign power, in its desire to preserve peace, punishes a citizen who has injured another, it should not be called indignant, because it is not incited by hatred to ruin the citizen but moved by piety to punish him. NOT mechanised: *summa potestas*, *civis*, *injuriam facere*, *pietas* and the sovereign's non-indignation have no fields (the political vocabulary is not in the register); anchor verbatim, cross-references 3ad20 and *per propositionem 45 hujus* as given."
+    },
+    {
+      "id": "4p52n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Est revera acquiescentia in se ipso summum quod sperare possumus."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Self-approval is in reality the highest object for which we can hope."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.52 - quoted, not formalised. Self-approval is in reality the highest object for which we can hope; for (as P4p25 showed) no one endeavours to preserve his being for the sake of any end, and because this approval is fostered and strengthened by praise (3p53c) and disturbed by blame (3p55c), glory is the greatest incitement and life under disgrace almost unendurable. NOT mechanised: the *summum quod sperare possumus* superlative, the praise/blame fostering and the *gloria*/*probrum* claims have no fields; anchor verbatim, cross-references 3p53c, 3p55c and *ut propositione 25 hujus ostendimus* as given."
+    },
+    {
+      "id": "4p54n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Quia homines raro ex dictamine rationis vivunt, ideo hi duo affectus nempe humilitas et pœnitentia et præter hos spes et metus plus utilitatis quam damni afferunt atque adeo quandoquidem peccandum est, in istam partem potius peccandum."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "As men seldom live under the guidance of reason, these two emotions, namely, Humility and Repentance, as also Hope and Fear, bring more good than harm ; hence, as we must sin, we had better sin in that direction."
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.54 - quoted, not formalised. Because men seldom live under the dictate of reason, humility and repentance, and besides them hope and fear, bring more utility than harm, so that where we must sin it is better to sin that way; if all impotent minds were equally proud they would be ashamed of nothing and fear nothing, and could not be joined in bonds; the crowd is restrained only by fear; hence the prophets, consulting common utility, recommended humility, repentance and reverence; those subject to these affections can more easily be led to live under the guidance of reason, i.e. to be free and enjoy the life of the blessed. NOT mechanised: the *utilitas*/*damnum* comparison, *peccare*, *vincula* and the political/religious claim have no fields; anchor verbatim, no cross-reference given in the sentence."
+    },
+    {
       "id": "cm4_witness436",
       "kind": "model",
       "lean": "Ethica.Pars4.Models.Witness.witness_436",
@@ -14244,6 +14771,116 @@
       "gaps": [],
       "pars": 4,
       "notes": "P4p45 fires on `P4w`: `mindW` hates `badW` (`Odium mindW badW`, widened from `False`), endeavours to destroy it (`conaturDestruere mindW badW`), and that hatred is NOT good — `bonumEstOdium` is inhabited off-instance at `(mindW, goodW)`, so the negation is non-vacuous."
+    },
+    {
+      "id": "cm4_witness446",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_446",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p46 fires on `P4w`: `mindW` (a `Homo`, living from reason) and `mind2W` hating him (`Odium mind2W mindW`, added to the `Odium` graph for this theorem) - the man compensates that hatred with love. DISCLOSED: `mind2W` is NOT a `Homo` (only `mindW` is), so the hater is `mind2W`."
+    },
+    {
+      "id": "cm4_witness447",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_447",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p47 fires on `P4w`: `affW1` is a hope (`Spes`, 3ad12) and `affW2` a fear (`Metus`, 3ad13); neither is `perSeBonus` (the predicate is inhabited at `goodW`), so both negations are non-vacuous. DISCLOSED: the Pars III fields the two defs need (`inconstans`, `dubitatDeEventu`, `affectusExImagine`, `imagoRei`, `junctaImaginiTemporis`, `afficiturMente`) were widened from `False` to narrow graphs."
+    },
+    {
+      "id": "cm4_witness448",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_448",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p48 fires on `P4w`: at the single pair `(mindW, badW)` both affects are inhabited (`Existimatio mindW badW`, `Despectus mindW badW`) and both are bad. DISCLOSED: `Amor` widened to three pairs `(mindW, thingW)`, `(mindW, mindW)`, `(mindW, badW)` and `plusJustoSentit` to `(mindW, mindW)`, `(mindW, badW)` so that ONE pair carries both affects; `minusJustoSentit` at `(mindW, badW)`."
+    },
+    {
+      "id": "cm4_witness449",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_449",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p49 fires on `P4w`: `Existimatio mindW mindW` (the REFLEXIVE instance - `mindW` esteeming himself, disclosed diagonal) and `Homo mindW` yield `Superbia mindW` (`Amor mindW mindW ∧ plusJustoSentit mindW mindW`). DISCLOSED: only `mindW` is a `Homo`, so the sentence's existential fires on the diagonal."
+    },
+    {
+      "id": "cm4_witness450",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_450",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p50 fires on `P4w`: `mindW` (a `Homo`, living from reason) is affected by the pity `affW2` (`Commiseratio affW2`, 3ad18), and that pity is `perSeMala` and `inutilis`. DISCLOSED: `affW2` is the world's one sadness element and doubles as the P4p47 fear, the P4p53 humility and the P4p54 repentance."
+    },
+    {
+      "id": "cm4_witness451",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_451",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p51 fires on `P4w`: `Favor mindW thingW` (`Amor mindW thingW` and `benefecit thingW bodyW`, widened from `False`); the approval is not repugnant to reason (`favorRationiRepugnat` holds only at `(mind2W, thingW)`, so the negation is non-vacuous), agrees with reason and arises from it. DISCLOSED: the benefactor is `thingW`, not a `Homo`."
+    },
+    {
+      "id": "cm4_witness452",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_452",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p52 fires on `P4w`: `affW1` is a self-approval (`AcquiescentiaInSeIpso affW1`, 3ad25: joy with `mindW` contemplating himself and his power - `contemplaturSeSuamquePotentiam mindW` widened from `False`), and it is `exRationeOritur` and `summaAcquiescentia`. DISCLOSED: `affW1` doubles as joy, hope and the truth-cognition of P4p14."
+    },
+    {
+      "id": "cm4_witness453",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_453",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p53 fires on `P4w`: `affW2` is humility (`Humilitas affW2`, 3ad26: `contemplaturSuamImpotentiam mindW` widened from `False`) and is neither a virtue (`virtusEst` holds only at `cupW`) nor from reason (`exRationeOritur` holds only at `affW1`) - both negations non-vacuous."
+    },
+    {
+      "id": "cm4_witness454",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_454",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p54 fires on `P4w`: `affW2` is repentance (`Poenitentia affW2`, 3ad27, with `creditFecisseLiberoDecreto mindW thingW` widened from `False`), it is neither a virtue nor from reason, and the repenting man `mindW` is `impotens` (P4p20's field). DISCLOSED: *bis miser* is not a field (the text's *seu* pairs it with `impotens`)."
+    },
+    {
+      "id": "cm4_witness455",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_455",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p55 fires on `P4w`: `mindW` is proud (`Superbia mindW`, the reflexive instance from `witness_449`) and has the greatest ignorance of himself (`maximaSuiIgnorantia mindW`). DISCLOSED: only the `Superbia` disjunct of the Latin's *vel* is inhabited - `Abjectio` is EMPTY on this world (`minusJustoSentit mindW mindW` is false)."
     }
   ],
   "static": {

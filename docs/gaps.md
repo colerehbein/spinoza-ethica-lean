@@ -4929,6 +4929,170 @@ textual adequacy; no Pars I/II axiom stack is instantiated.
 vocabulary), ten `cm4_*` model rows (proved). Registry 820 → 873 rows (24
 vocabulary rows + 10 proposition rows + 9 deferred rows + 10 model rows).
 
+## GAP-62 — P4p46–P4p55: the love-returning, *favor*, *per se*, humility/repentance vocabulary, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions XLVI–LV (rows `4p46`–`4p55`),
+with **13 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p46n`, `4p47n`, `4p50c`, `4p50n`, `4p51n`,
+`4p52n`, `4p54n`, and ten model rows `cm4_witness446`–`cm4_witness455`.
+Theorems: `prop_446_odiumAmoreCompensat`, `prop_447_spesMetusNonPerSeBoni`,
+`prop_448_existimatioDespectusMali`, `prop_449_existimatioSuperbiamFacit`,
+`prop_450_commiseratioPerSeMalaInutilis`, `prop_451_favorRationiNonRepugnat`,
+`prop_452_acquiescentiaExRationeSumma`,
+`prop_453_humilitasNonVirtusNecExRatione`,
+`prop_454_poenitentiaNonVirtusImpotens`,
+`prop_455_maximaSuperbiaMaximaIgnorantia`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as such
+per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**Consumed (real calls).** None: every demonstration step is priced in
+the named §5 bridges on the consuming theorem and repeated at its row
+(L5). Disclosed non-consumption:
+- `prop_446`: cites the DEFERRED corollary 4p45c1 (all affects of hatred
+  are bad), P4p19, P4p37, 3p43 and 3p44. `prop_419`'s conclusion (judging
+  good/bad ⇒ desiring/avoiding) does not yield the refusal to be
+  conflicted by hatred; `prop_437`'s (the desire for another's good) does
+  not yield the compensation; 3p43's conclusion (`Odium m o ∧ Amor m o`)
+  and 3p44's (`∃ j, Laetitia j`) do not state the transition *odium in
+  amorem*; no register statement ties any of them to
+  `compensatOdiumAmore`.
+- `prop_447`: cites P4p41 and P4p43; `prop_441`'s conclusion is the pair
+  of *directe* predicates and `prop_443`'s the *excessum* / `MalumIV`
+  pair — neither yields `perSeBonus`.
+- `prop_448`: cites affect definitions XXI/XXII and P4p26/P4p27;
+  `prop_426`'s conclusion is the *ex ratione* biconditional and
+  `prop_427`'s the guarded `reveraConducitAdIntelligendum ∨
+  impeditIntelligere` disjunction; neither yields
+  `malumEstExistimatio`/`malumEstDespectus`.
+- `prop_450`: cites P4p41, 3p27c3, P4p37 and P4p27; `prop_441`
+  (*directe* pair), `prop_437` (desire for another's good) and `prop_427`
+  (guarded *intelligere* disjunction) yield neither `perSeMala` nor
+  `inutilis`.
+- `prop_451`: cites 3ad19, 3p59, 3p3 and (ALITER) P4p37, 3p11s;
+  `prop_437`'s conclusion is the desire for another's good, not the
+  arising of approval from reason — not called.
+- `prop_452`: cites 3ad25, 3p3, 2p40, 2p43, 3d2 — none a proposition of
+  this Part.
+- `prop_453`: cites 3ad26, 3p7, 3p55 and P4p26; `prop_426`'s conclusion
+  is the *ex ratione* biconditional over `intelligit`, not the non-arising
+  of this affect — not called.
+- `prop_454`: the first part is said to be proved "like the foregoing
+  proposition", but `prop_453`'s subject is `Humilitas a` while this one's
+  is `Poenitentia p`, and the register ties the two defs by nothing —
+  nothing called.
+- `prop_455`: cites only affect definitions XXVIII/XXIX.
+
+**The *per se* / *directe* question (L4/L7, P4p41 vs P4p47/P4p50).**
+*two different Latin qualifications* are kept apart: P4p41's *directe*
+(`directeBona`/`directeMala`) and P4p47/P4p50's *per se* (new
+`perSeBonus`/`perSeMala`, a separate pair, NOT each other's negation, L8).
+The register has no directness or "considered in itself" operator — both
+travel in the field names only, and no register statement ties the two
+pairs (which is why P4p47's *per propositionem 41 hujus* step is priced in
+its bridge rather than derived).
+
+**The affect-badness and approval-predication fields (L4/L8).** P4p48's
+*Affectus existimationis et despectus semper mali sunt* is encoded as TWO
+two-place predicates (`malumEstExistimatio m x`, `malumEstDespectus m x`)
+matching the person-relations `Existimatio` (3ad21) and `Despectus`
+(3ad22) — a unary element predicate would be a silent type-shift; neither
+is `MalumIV` (D2), and the two are kept distinct (the P4p45 `bonumEstOdium`
+precedent). P4p51 is encoded as three two-place predicates over `Favor`
+(3ad19): `favorRationiRepugnat` (negated in the theorem),
+`favorCumRationeConvenit`, `favorExRationeOritur`; neither the first nor
+the second is the other's negation, and none is tied to `naturaConvenit`.
+The word `ratio` has no element in the register, so the respect travels in
+the names (disclosed at the fields); `favorExRationeOritur` (two-place, on
+the relation) is NOT tied to the unary `exRationeOritur` (P4p52–54, on
+affect elements).
+
+**The affect-virtue and uselessness fields (L4/L8).** P4p53/P4p54's
+*virtus non est* is predicated of AN AFFECT; D8's `Virtus h` is the man's
+essence/power, so a new unary `virtusEst a` is added and deliberately NOT
+tied to `Virtus` (a silent type-shift avoided, disclosed). `inutilis a`
+(P4p50) is a field of its own, NOT `¬ utileHomini` (P4p38) and NOT
+`noxiumHomini`.
+
+**The superlatives and degree claims (GAP-47/GAP-33 families).** No
+degree, limit, count or measure operator exists at this layer.
+- P4p52's *ea sola* ("that one alone") is NOT encoded: no
+  uniqueness/exclusivity operator; `summaAcquiescentia` keeps the
+  superlative in the name and the theorem asserts the predication, not
+  uniqueness. *quæ potest dari* and *potest* are the bridges' licence.
+- P4p55's *maxima superbia* and *maxima sui ignorantia*: the superlative
+  is kept in `maximaSuiIgnorantia`'s name; the grading of pride/abjection
+  is prose-only; the *est* is read in the direction the demonstration
+  (*patet ex definitionibus 28 et 29*) gives, and the converse is NOT
+  asserted.
+- P4p49's *facile* ("apt to") and P4p46's *quantum potest* are mode/ease
+  words carried by the bridges and the names (no modality operator);
+  P4p49's *facile* is NOT tied to P4p16/P4p17's `facilius*` fields.
+- P4p54's *bis miser* is paired by the text's own *seu* with *impotens*;
+  the register keeps P4p20's EXISTING `impotens` and treats *bis miser* as
+  prose ("twice" is a count with no encoder; the P4p43 *seu lætitia*
+  precedent).
+
+**The remaining new fields (each L4-reconciled, anchor at the field and
+row).** P4p46: `compensatOdiumAmore m x` (two-place; *iram, contemptum
+etc.* prose-only; *hoc est generositate* — the sentence's 3p59s
+cross-reference — priced in the bridge, no `generositas` field).
+P4p47/P4p50: `perSeBonus`, `perSeMala`. P4p48: `malumEstExistimatio`,
+`malumEstDespectus`. P4p50: `inutilis`. P4p51: `favorRationiRepugnat`,
+`favorCumRationeConvenit`, `favorExRationeOritur`. P4p52–54:
+`exRationeOritur` (unary), `summaAcquiescentia`, `virtusEst`. P4p55:
+`maximaSuiIgnorantia`.
+
+**The *vel* / *sive* / *seu* connectives (L7).** P4p51's *non … sed … et*
+is the three conjoined limbs; P4p53's *sive* is the two conjoined
+negations; P4p55's *vel* is the disjunction `Superbia m ∨ Abjectio m` as
+the subject (the demo's *patet ex definitionibus 28 et 29*); P4p54's
+*seu* pairs *bis miser* with `impotens` (recorded, one field).
+**Restrictions dropped from the conclusion (disclosed):** P4p47's *sed
+tantum quatenus lætitiæ excessum coercere possunt*, P4p53's *sed passio
+est*, P4p50's *bonum quod ex ea sequitur* concession, and P4p46's *etc.*
+are all priced in the bridges and are NOT conjuncts.
+
+**L11 name-vs-conclusion flags (docs and rows).** 4p46 (name states the
+compensation; conclusion is that predication at `(m, x)`), 4p47 (name
+states the two negations; conclusion is those at `(s, t)`), 4p48 (name
+states both limbs; conclusion conjoins them at `(m, x)`), 4p49 (name states
+the effect; conclusion is `Superbia x`), 4p50 (name states both limbs;
+conclusion is the two predications at `a`), 4p51 (name states limb 1;
+conclusion conjoins all three), 4p52 (name states both limbs; conclusion
+conjoins them at `a`), 4p53 (name states both limbs; conclusion conjoins
+the two negations), 4p54 (name covers the repentance limbs — *bis* not
+encoded; conclusion conjoins the two negations with `impotens m`), 4p55
+(name states both subjects and the ignorance; conclusion is the implication
+from the disjunction).
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` gains the thirteen narrow
+field graphs (listed in its header) and **widens eighteen existing Pars III
+/Pars IV graphs from `False`** for the defs this block consumes: `Amor`
+(three pairs), `Odium` (`(mindW, badW)` and `(mind2W, mindW)`),
+`plusJustoSentit`, `minusJustoSentit`, `benefecit`, `afficiturMente`,
+`inconstans`, `dubitatDeEventu`, `affectusExImagine`, `imagoRei`,
+`junctaImaginiTemporis`, `imaginatur`, `similis`, `evenit`,
+`contemplaturSeSuamquePotentiam`, `contemplaturSuamImpotentiam`,
+`creditFecisseLiberoDecreto`, `excessumHabetAmor`, `conaturDestruere`; the
+bridge lambdas of `witness_444`/`witness_445` were adjusted for the widened
+graphs. All ten theorems (`witness_446`–`witness_455`, rows `cm4_*`) fire
+with premises and conclusions inhabited (no `False → False` witness limb).
+Disclosed diagonal/reflexive items: only one `Homo` exists (`mindW`), so
+P4p49's partiality is REFLEXIVE (`Existimatio mindW mindW`), P4p46's hater
+is `mind2W` (NOT a `Homo`), P4p51's benefactor is `thingW` (NOT a `Homo`),
+`affW1` doubles as joy/hope/self-approval and `affW2` as
+sadness/fear/pity/humility/repentance, and `Abjectio` is EMPTY on this
+world (P4p55 fires through its `Superbia` disjunct only). `virtusEst` is
+inhabited at `cupW` and `favorRationiRepugnat` at `(mind2W, thingW)`, so
+the negated conclusions are not vacuous; the graphs are narrow and not
+textual adequacy; no Pars I/II axiom stack is instantiated.
+
+**Status**: ⏳ open (encoding disclosures; GAP-62). Registry rows
+`4p46`–`4p55` (partial), `4p46n`/`4p47n`/`4p50c`/`4p50n`/`4p51n`/`4p52n`/
+`4p54n` (deferred), thirteen `ont4-*` rows (proved — vocabulary), ten
+`cm4_*` model rows (proved). Registry 873 → 913 rows (13 vocabulary rows +
+10 proposition rows + 7 deferred rows + 10 model rows).
+
 ---
 
 ## The counting-framework family — consolidated assessment

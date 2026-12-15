@@ -68,8 +68,8 @@
   Theorems registered (kind `model`, Pars IV): `pars4DefinitionsInhabited`,
   `witness_41`–`witness_46` (the opening), `witness_47`–`witness_415`
   (P4p7–P4p15), `witness_416`–`witness_425` (P4p16–P4p25),
-  `witness_426`–`witness_435` (P4p26–P4p35) and `witness_436`–`witness_445`
-  (P4p36–P4p45).
+  `witness_426`–`witness_435` (P4p26–P4p35), `witness_436`–`witness_445`
+  (P4p36–P4p45) and `witness_446`–`witness_455` (P4p46–P4p55).
 
   Graphs widened or added for the P4p16–P4p25 witnesses (all disclosed,
   none a claim about Spinoza): `aversatur` (`mindW`/`badW`) and `cupit`
@@ -199,7 +199,54 @@
   `(mindW, goodW)`; `witness_445` fires at `(mindW, badW)`, where the
   predicate is FALSE, and the falsity is kernel-checked by the disjointness
   of `goodW` and `badW` (no vacuous falsity elimination). `conaturDestruere
-  mindW badW` is inhabited, so both bridges fire. -/
+  mindW badW` is inhabited, so both bridges fire.
+
+  **Graphs widened or added for the P4p46–P4p55 witnesses (all disclosed,
+  none a claim about Spinoza).** The thirteen new vocabulary fields are
+  narrow graphs: `compensatOdiumAmore` at `(mindW, mind2W)`, `perSeBonus`
+  at `goodW`, `perSeMala`/`inutilis` at `affW2`, `malumEstExistimatio` at
+  `(mindW, mindW|badW)`, `malumEstDespectus` at `(mindW, badW)`,
+  `favorRationiRepugnat` at `(mind2W, thingW)`, `favorCumRationeConvenit`
+  and `favorExRationeOritur` at `(mindW, thingW)`, `exRationeOritur` and
+  `summaAcquiescentia` at `affW1`, `virtusEst` at `cupW`, and
+  `maximaSuiIgnorantia` at `mindW`. Nine EXISTING Pars III graphs were
+  widened from `False` for the defs this block consumes: `Amor` to the
+  three pairs `(mindW, thingW)`, `(mindW, mindW)`, `(mindW, badW)`;
+  `Odium` to `(mindW, badW)` and `(mind2W, mindW)` (a hater who is NOT a
+  `Homo`, used by `witness_446`); `plusJustoSentit` to `(mindW, mindW)` and
+  `(mindW, badW)`; `minusJustoSentit` to `(mindW, badW)`; `benefecit` to
+  `(thingW, bodyW)`; `afficiturMente` to `mindW` at `affW1|affW2`;
+  `inconstans` to `affW1|affW2`; `dubitatDeEventu` to `(mindW, thingW)`;
+  `affectusExImagine` to `mindW` at `affW1|affW2` with image `thingW`;
+  `imagoRei` to `(thingW, thingW)`; `junctaImaginiTemporis` to `thingW`;
+  `imaginatur` to `mindW` at `thingW|badW`; `similis` to
+  `(thingW, mindW)`; `evenit` to `(badW, thingW)`;
+  `contemplaturSeSuamquePotentiam` and `contemplaturSuamImpotentiam` to
+  `mindW`; `creditFecisseLiberoDecreto` to `(mindW, thingW)`; and (Pars IV)
+  `excessumHabetAmor` to the same three pairs as `Amor`, `conaturDestruere`
+  to `(mindW, badW)` and `(mind2W, mindW)` — the last two keep
+  `witness_444`/`witness_445` firing (their bridge lambdas were adjusted).
+  Every theorem `witness_446`–`witness_455` fires with its premises and
+  conclusion inhabited (P4p46 at `mindW`/`mind2W`; P4p47 at
+  `(affW1, affW2)`; P4p48 at `(mindW, badW)`; P4p49 at `(mindW, mindW)`;
+  P4p50 at `mindW`/`affW2`; P4p51 at `(mindW, thingW)`; P4p52 at `affW1`;
+  P4p53 at `affW2`; P4p54 at `affW2`/`mindW`; P4p55 at `mindW`).
+
+  **Disclosed diagonal/reflexive trivialities (P4p46–P4p55).** There is
+  ONE `Homo` (`mindW`), so: `witness_448`'s pair is `(mindW, badW)` and
+  `Existimatio` also holds at `(mindW, mindW)` — the P4p49 partiality is
+  REFLEXIVE (`mindW` esteeming himself, `witness_449` fires on the
+  diagonal); `witness_446`'s hater is `mind2W`, who is NOT a `Homo`;
+  `witness_451`'s benefactor is `thingW`, NOT a `Homo` (`benefecit
+  thingW bodyW`); `affW1` doubles as joy, hope and self-approval, and
+  `affW2` doubles as sadness, fear, pity, humility and repentance (one
+  element for five affects defined by five Pars III definitions); the
+  P4p48 and P4p49 premises share the `plusJustoSentit` graph; and `Abjectio`
+  is EMPTY on this world (`minusJustoSentit mindW mindW` is false), so
+  `witness_455` fires through its `Superbia` disjunct only. `virtusEst`
+  is inhabited at `cupW` (so P4p53/P4p54's negations are not vacuous), and
+  `favorRationiRepugnat` at `(mind2W, thingW)` (so P4p51's negation is not
+  vacuous). -/
 
 import Ethica.Pars4.Propositions
 
@@ -351,18 +398,23 @@ instance pars3WorldP4 : Pars3World P4w where
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
-  afficiturMente _ _               := False
+  afficiturMente m a               := m = P4w.mindW ∧
+    (a = P4w.affW1 ∨ a = P4w.affW2)
   recordatur _ _                   := False
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
-  similis _ _                      := False
-  Amor m x                         := m = P4w.mindW ∧ x = P4w.thingW
-  Odium m x                        := m = P4w.mindW ∧ x = P4w.badW
-  imagoRei _ _                     := False
-  junctaImaginiTemporis _          := False
-  affectusExImagine _ _ _          := False
+  similis y m                      := y = P4w.thingW ∧ m = P4w.mindW
+  Amor m x                         := (m = P4w.mindW ∧
+    (x = P4w.thingW ∨ x = P4w.mindW ∨ x = P4w.badW))
+  Odium m x                        := (m = P4w.mindW ∧ x = P4w.badW) ∨
+    (m = P4w.mind2W ∧ x = P4w.mindW)
+  imagoRei i x                     := i = P4w.thingW ∧ x = P4w.thingW
+  junctaImaginiTemporis i          := i = P4w.thingW
+  affectusExImagine m a i          := m = P4w.mindW ∧
+    (a = P4w.affW1 ∨ a = P4w.affW2) ∧ i = P4w.thingW
   idemImagoEtConstitutio _ _       := False
-  imaginatur _ _                   := False
+  imaginatur m y                   := m = P4w.mindW ∧
+    (y = P4w.thingW ∨ y = P4w.badW)
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
   causaExternaAffectus x p         := (p = P4w.affW1 ∨ p = P4w.affW2) ∧ x = P4w.bodyW
@@ -384,24 +436,25 @@ instance pars3WorldP4 : Pars3World P4w where
   ponitPotentiam _ _               := False
   imaginatioParumTangens _         := False
   imaginaturInesse _ _ _           := False
-  inconstans _                     := False
-  dubitatDeEventu _ _              := False
+  inconstans a                     := a = P4w.affW1 ∨ a = P4w.affW2
+  dubitatDeEventu m x              := m = P4w.mindW ∧ x = P4w.thingW
   causaDubitandiSublata _ _        := False
   imagoReiPraeteritae _            := False
   praeterSpemEvenit _              := False
   Malum e                          := e = P4w.badW
-  evenit _ _                       := False
-  benefecit _ _                    := False
+  evenit e y                       := e = P4w.badW ∧ y = P4w.thingW
+  benefecit x y                    := x = P4w.thingW ∧ y = P4w.bodyW
   malefecit _ _                    := False
-  plusJustoSentit _ _              := False
-  minusJustoSentit _ _             := False
+  plusJustoSentit m x              := m = P4w.mindW ∧
+    (x = P4w.mindW ∨ x = P4w.badW)
+  minusJustoSentit m x             := m = P4w.mindW ∧ x = P4w.badW
   contristaturExAlteriusFelicitate _ _ := False
   gaudetExAlteriusMalo _ _         := False
   gaudetExAlteriusBono _ _         := False
   contristaturExAlteriusMalo _ _   := False
-  contemplaturSeSuamquePotentiam _ := False
-  contemplaturSuamImpotentiam _    := False
-  creditFecisseLiberoDecreto _ _   := False
+  contemplaturSeSuamquePotentiam m := m = P4w.mindW
+  contemplaturSuamImpotentiam m    := m = P4w.mindW
+  creditFecisseLiberoDecreto m f   := m = P4w.mindW ∧ f = P4w.thingW
   imaginaturLaudari _ _            := False
   imaginaturVituperari _ _         := False
   cupit m x                        := m = P4w.mindW ∧
@@ -558,9 +611,25 @@ instance pars4WorldP4 : Pars4World P4w where
   excessumHabet a := a = P4w.badW ∨ a = P4w.cupW ∨ a = P4w.thingW
   Titillatio ti := ti = P4w.badW
   Dolor d := d = P4w.goodW
-  excessumHabetAmor m x := m = P4w.mindW ∧ x = P4w.thingW
+  excessumHabetAmor m x := m = P4w.mindW ∧
+    (x = P4w.thingW ∨ x = P4w.mindW ∨ x = P4w.badW)
   bonumEstOdium m x := m = P4w.mindW ∧ x = P4w.goodW
-  conaturDestruere m x := m = P4w.mindW ∧ x = P4w.badW
+  conaturDestruere m x := (m = P4w.mindW ∧ x = P4w.badW) ∨
+    (m = P4w.mind2W ∧ x = P4w.mindW)
+  compensatOdiumAmore m x := m = P4w.mindW ∧ x = P4w.mind2W
+  perSeBonus a := a = P4w.goodW
+  perSeMala a := a = P4w.affW2
+  malumEstExistimatio m x := m = P4w.mindW ∧
+    (x = P4w.mindW ∨ x = P4w.badW)
+  malumEstDespectus m x := m = P4w.mindW ∧ x = P4w.badW
+  favorRationiRepugnat m x := m = P4w.mind2W ∧ x = P4w.thingW
+  favorCumRationeConvenit m x := m = P4w.mindW ∧ x = P4w.thingW
+  favorExRationeOritur m x := m = P4w.mindW ∧ x = P4w.thingW
+  exRationeOritur a := a = P4w.affW1
+  summaAcquiescentia a := a = P4w.affW1
+  virtusEst a := a = P4w.cupW
+  inutilis a := a = P4w.affW2
+  maximaSuiIgnorantia m := m = P4w.mindW
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -1364,8 +1433,10 @@ theorem witness_443 :
 theorem witness_444 :
     excessumHabetAmor P4w.mindW P4w.thingW ∧ excessumHabet P4w.cupW :=
   prop_444_amorCupiditasExcessumHaberePossunt P4w.mindW P4w.thingW P4w.cupW
-    ⟨rfl, rfl⟩ ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩
-    (fun m' x' hm' => hm')
+    ⟨rfl, Or.inl rfl⟩ ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩
+    (fun m' x' hm' => by
+      rcases hm' with ⟨h1, h2⟩
+      exact ⟨h1, h2⟩)
     (fun c' hc' => by
       obtain ⟨h, hh, hx⟩ := hc'
       rcases hh with rfl
@@ -1379,12 +1450,176 @@ theorem witness_444 :
     `bonumEstOdium` is inhabited elsewhere (`(mindW, goodW)`), so the
     negated conclusion is non-vacuous. -/
 theorem witness_445 : ¬ bonumEstOdium P4w.mindW P4w.badW :=
-  prop_445_odiumNunquamBonum P4w.mindW P4w.badW ⟨rfl, rfl⟩
-    (fun m' x' hm' => hm')
+  prop_445_odiumNunquamBonum P4w.mindW P4w.badW (Or.inl ⟨rfl, rfl⟩)
+    (fun m' x' hm' => by
+      rcases hm' with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · exact Or.inl ⟨h1, h2⟩
+      · exact Or.inr ⟨h1, h2⟩)
     (fun m' x' hm' hg => by
-      rcases hm' with ⟨_, hx1⟩
-      rcases hg with ⟨_, hx2⟩
-      exact goodW_ne_badW (hx2.symm.trans hx1))
+      rcases hm' with ⟨_, h2⟩ | ⟨h1, _⟩
+      · rcases hg with ⟨_, hx2⟩
+        exact goodW_ne_badW (hx2.symm.trans h2)
+      · rcases hg with ⟨hx1, _⟩
+        exact mind2W_ne_mindW (h1.symm.trans hx1))
 
+
+/-! ## P4p46–P4p55 witnesses -/
+
+/-- **P4p46 fires on `P4w`**: `mindW` (a `Homo`, living from reason) and
+    the other person `mind2W` who hates him (`Odium mind2W mindW`) — the
+    man compensates that hatred with love. DISCLOSED: `mind2W` is not a
+    `Homo` on this world (`Homo` has only `mindW`), so the hater is
+    `mind2W`; the pair `(mind2W, mindW)` was added to the `Odium` graph
+    for this theorem (and `conaturDestruere` carried the same pair for
+    the P4p45 witness). -/
+theorem witness_446 : compensatOdiumAmore P4w.mindW P4w.mind2W :=
+  prop_446_odiumAmoreCompensat P4w.mindW P4w.mind2W rfl rfl
+    (Or.inr ⟨rfl, rfl⟩)
+    (fun m' x' hm' _hduc' hod' => by
+      rcases hm' with rfl
+      rcases hod' with ⟨_, h2⟩ | ⟨h1, _⟩
+      · exact absurd h2 mindW_ne_badW
+      · exact ⟨rfl, h1⟩)
+
+/-- **P4p47 fires on `P4w`**: `affW1` is a hope (`Spes`, 3ad12: joy with
+    an inconstant image of a future/past thing whose outcome we doubt)
+    and `affW2` is a fear (`Metus`, 3ad13: the same with the sadness
+    genus); neither is `perSeBonus` (the graph holds only at `goodW`).
+    DISCLOSED: the world's Pars III fields needed for the two defs
+    (`inconstans`, `dubitatDeEventu`, the imagining/recollection
+    predicates) were widened from `False` to narrow graphs for this
+    block; they are not a claim about the text. -/
+theorem witness_447 : ¬ perSeBonus P4w.affW1 ∧ ¬ perSeBonus P4w.affW2 :=
+  prop_447_spesMetusNonPerSeBoni P4w.affW1 P4w.affW2
+    ⟨rfl, Or.inl rfl, P4w.mindW, P4w.thingW, P4w.thingW,
+      ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
+      ⟨rfl, rfl⟩⟩
+    ⟨rfl, Or.inr rfl, P4w.mindW, P4w.thingW, P4w.thingW,
+      ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
+      ⟨rfl, rfl⟩⟩
+    (fun _ _ hs' ht' =>
+      ⟨fun h => P4w.noConfusion (hs'.1.symm.trans h),
+       fun h => P4w.noConfusion (ht'.1.symm.trans h)⟩)
+
+/-- **P4p48 fires on `P4w`**: at the single pair `(mindW, badW)` BOTH
+    affects are inhabited — `Existimatio mindW badW` (`Amor mindW badW`
+    and `plusJustoSentit mindW badW`) and `Despectus mindW badW`
+    (`Odium mindW badW` and `minusJustoSentit mindW badW`) — and both
+    are bad. DISCLOSED: the P4p46–P4p55 block widened `Amor` to the three
+    pairs `(mindW, thingW)`, `(mindW, mindW)`, `(mindW, badW)` and
+    `plusJustoSentit` to `(mindW, mindW)`, `(mindW, badW)` (so that the
+    SAME pair carries both affects); the graphs are narrow and not a
+    claim about the text. -/
+theorem witness_448 :
+    malumEstExistimatio P4w.mindW P4w.badW ∧
+      malumEstDespectus P4w.mindW P4w.badW :=
+  prop_448_existimatioDespectusMali P4w.mindW P4w.badW
+    ⟨⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, Or.inr rfl⟩⟩
+    ⟨Or.inl ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+    (fun _ _ hex' => hex'.2)
+    (fun _ _ hdes' => hdes'.2)
+
+/-- **P4p49 fires on `P4w`**: `mindW`'s partiality toward himself
+    (`Existimatio mindW mindW`, the reflexive instance disclosed at
+    `witness_448`) and `mindW` as the man esteemed (`Homo mindW`) yield
+    `Superbia mindW` (`Amor mindW mindW ∧ plusJustoSentit mindW mindW`).
+    DISCLOSED: the existential of the sentence (`m` esteems `x`) is read
+    on the DIAGONAL — only `mindW` is a `Homo`. -/
+theorem witness_449 : Superbia P4w.mindW :=
+  prop_449_existimatioSuperbiamFacit P4w.mindW P4w.mindW
+    ⟨⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inl rfl⟩⟩ rfl
+    (fun m' x' hex' hx' => by
+      rcases hx' with rfl
+      exact ⟨⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inl rfl⟩⟩)
+
+/-- **P4p50 fires on `P4w`**: `mindW` (a `Homo`, living from reason) is
+    affected by the pity `affW2` (`Commiseratio affW2`, 3ad18: sadness
+    at the imagined evil of a similar other), and that pity is `perSeMala`
+    and `inutilis`. DISCLOSED: `affW2` is the world's ONE sadness
+    element, so it is simultaneously the P4p47 fear, the P4p50 pity, the
+    P4p53 humility and the P4p54 repentance — the four affect definitions
+    share an element here. -/
+theorem witness_450 : perSeMala P4w.affW2 ∧ inutilis P4w.affW2 :=
+  prop_450_commiseratioPerSeMalaInutilis P4w.mindW P4w.affW2 rfl rfl
+    ⟨rfl, P4w.mindW, P4w.thingW, P4w.badW, ⟨rfl, Or.inr rfl⟩,
+      ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, Or.inr rfl⟩, rfl,
+      ⟨rfl, rfl⟩⟩
+    ⟨rfl, Or.inr rfl⟩
+    (fun _ _ _ _ hc' _ => hc'.1)
+    (fun _ _ _ _ hc' _ => hc'.1)
+
+/-- **P4p51 fires on `P4w`**: `mindW` approves of `thingW` (`Favor mindW
+    thingW`: `Amor mindW thingW` and `benefecit thingW bodyW`); the
+    approval is not repugnant to reason (`favorRationiRepugnat` holds only
+    at `(mind2W, thingW)`), agrees with reason and arises from it.
+    DISCLOSED: `benefecit` was widened from `False` to `(thingW, bodyW)`
+    for this def; the `benefactor` is `thingW`, not a `Homo`. -/
+theorem witness_451 :
+    ¬ favorRationiRepugnat P4w.mindW P4w.thingW ∧
+      favorCumRationeConvenit P4w.mindW P4w.thingW ∧
+      favorExRationeOritur P4w.mindW P4w.thingW :=
+  prop_451_favorRationiNonRepugnat P4w.mindW P4w.thingW
+    ⟨⟨rfl, Or.inl rfl⟩, P4w.bodyW, rfl, rfl⟩
+    (fun m' x' hfav' => by
+      obtain ⟨ham, y, _, _⟩ := hfav'
+      intro h
+      exact mind2W_ne_mindW (h.1.symm.trans ham.1))
+    (fun m' x' hfav' => by
+      obtain ⟨ham, y, hben, _⟩ := hfav'
+      exact ⟨ham.1, hben⟩)
+    (fun m' x' hfav' => by
+      obtain ⟨ham, y, hben, _⟩ := hfav'
+      exact ⟨ham.1, hben⟩)
+
+/-- **P4p52 fires on `P4w`**: `affW1` is a self-approval
+    (`AcquiescentiaInSeIpso affW1`, 3ad25: joy with a man contemplating
+    himself and his power of acting), and it is `exRationeOritur` and
+    `summaAcquiescentia`. DISCLOSED: `affW1` doubles as `Laetitia`, the
+    Spes/hope of `witness_447` and the truth-cognition of P4p14; the
+    world's `contemplaturSeSuamquePotentiam` graph is `mindW` alone. -/
+theorem witness_452 : exRationeOritur P4w.affW1 ∧ summaAcquiescentia P4w.affW1 :=
+  prop_452_acquiescentiaExRationeSumma P4w.affW1
+    ⟨rfl, P4w.mindW, rfl, ⟨rfl, Or.inl rfl⟩, rfl⟩
+    (fun _ ha' => ha'.1)
+    (fun _ ha' _ => ha'.1)
+
+/-- **P4p53 fires on `P4w`**: `affW2` is humility (`Humilitas affW2`,
+    3ad26: sadness with a man contemplating his own impotence) and is
+    neither a virtue (`virtusEst` holds only at `cupW`) nor from reason
+    (`exRationeOritur` holds only at `affW1`). -/
+theorem witness_453 : ¬ virtusEst P4w.affW2 ∧ ¬ exRationeOritur P4w.affW2 :=
+  prop_453_humilitasNonVirtusNecExRatione P4w.affW2
+    ⟨rfl, P4w.mindW, rfl, ⟨rfl, Or.inr rfl⟩, rfl⟩
+    (fun _ ha' h => P4w.noConfusion (ha'.1.symm.trans h))
+    (fun _ ha' h => P4w.noConfusion (ha'.1.symm.trans h))
+
+/-- **P4p54 fires on `P4w`**: `affW2` is repentance (`Poenitentia affW2`,
+    3ad27: sadness with the belief of having done something by a free
+    decree of the mind, at `(mindW, thingW)`), it is neither a virtue nor
+    from reason, and the repenting man `mindW` is `impotens` (P4p20's
+    field, true at `mindW`). DISCLOSED: the *bis miser* of the sentence
+    is not a field (it is paired by the text's *seu* with `impotens`). -/
+theorem witness_454 :
+    (¬ virtusEst P4w.affW2 ∧ ¬ exRationeOritur P4w.affW2) ∧
+      impotens P4w.mindW :=
+  prop_454_poenitentiaNonVirtusImpotens P4w.affW2 P4w.mindW
+    ⟨rfl, P4w.mindW, P4w.thingW, ⟨rfl, Or.inr rfl⟩, ⟨rfl, rfl⟩⟩
+    rfl ⟨rfl, Or.inr rfl⟩
+    (fun _ hp' h => P4w.noConfusion (hp'.1.symm.trans h))
+    (fun _ hp' h => P4w.noConfusion (hp'.1.symm.trans h))
+    (fun _ _ _ hm' _ => hm')
+
+/-- **P4p55 fires on `P4w`**: `mindW` is proud (`Superbia mindW`, the
+    reflexive instance from `witness_449`) and has the greatest ignorance
+    of himself (`maximaSuiIgnorantia mindW`). DISCLOSED: only the
+    `Superbia` disjunct of the Latin's *vel* is inhabited — `Abjectio` is
+    empty on this world (`minusJustoSentit mindW mindW` is false). -/
+theorem witness_455 : maximaSuiIgnorantia P4w.mindW :=
+  prop_455_maximaSuperbiaMaximaIgnorantia P4w.mindW
+    (Or.inl ⟨⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inl rfl⟩⟩)
+    (fun m' h => by
+      rcases h with hs | hab
+      · exact hs.2.1
+      · exact hab.1.1)
 
 end Ethica.Pars4.Models.Witness

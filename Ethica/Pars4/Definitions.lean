@@ -1603,6 +1603,201 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       Vocabulary, no constraint. Registry row ont4-conaturDestruere. -/
   conaturDestruere : Thing → Thing → Prop
 
+  /- ## The P4p46–P4p55 proposition vocabulary (rows ont4-*; L4
+      reconciliations and Latin anchors at each field). -/
+
+  /-- `compensatOdiumAmore m x` : "mind `m` compensates the hatred of `x`
+      toward him with love" — P4p46's *"alterius in ipsum odium, iram,
+      contemptum etc. amore contra sive generositate compensare"* (Elwes:
+      "to render back love, or kindness, for other men's hatred, anger,
+      contempt, &c., towards him"). Two places (`m` the compensator, `x`
+      the hater) because the field reads the EXISTING `Odium x m` (P3
+      affect def. VII's relation, the *alterius in ipsum odium*) as its
+      antecedent. **Reconciled (L4)** with `Odium` / `Amor` (the text's
+      own *odium* / *amore contra*), `Gratia` (3ad34, *gratitudo*: a
+      desire to benefit one who benefited us — a different affect, no
+      tie), `Vindicta` (3ad37), `Ira` (3ad36) and `Contemptus` (3a4):
+      distinct field, no register statement ties them. **Disclosed**:
+      *iram, contemptum etc.* of the sentence are prose-only (only
+      *odium* is carried by the field's reading; the register's `Ira`
+      and `Contemptus` are affect definitions, not folded in); the
+      sentence's *hoc est generositate* (its own 3p59s cross-reference)
+      is priced in the bridge, NOT encoded as a synonym — `generositas`
+      has no field here; *quantum potest* and the *sive* pairing are
+      prose-only. Vocabulary, no constraint. Registry row
+      ont4-compensatOdiumAmore. -/
+  compensatOdiumAmore : Thing → Thing → Prop
+
+  /-- `perSeBonus a` : "affect `a` is good in itself (*per se* good)" —
+      P4p47's *"Spei et metus affectus non possunt esse per se boni"*
+      (Elwes: "Emotions of hope and fear cannot be in themselves good").
+      **Reconciled (L4/L8)** with `Bonum` (D1's certainty-of-usefulness
+      def, predicated of things — the register does NOT identify the
+      two), `directeBona` / `directeMala` (P4p41's *directe*, a DIFFERENT
+      Latin word: no register statement ties *per se* to *directe*, so
+      the two pairs are kept apart and the demonstration's *per
+      propositionem 41 hujus* step is priced in the bridge), and with
+      `perSeMala` (P4p50 — a separate field, NOT its negation, L8).
+      **Disclosed**: *per se* is the text's own qualification and
+      travels in the field name (no "considered in itself" operator);
+      *non possunt* is the bridge's modality licence (no modal operator,
+      GAP-33 family). Vocabulary, no constraint. Registry row
+      ont4-perSeBonus. -/
+  perSeBonus : Thing → Prop
+
+  /-- `perSeMala a` : "affect `a` is bad in itself (*per se* bad)" —
+      P4p50's *"Commiseratio … per se mala et inutilis est"*. Kept apart
+      from `perSeBonus` (NOT its negation — a distinct field, the
+      `bonumEstOdium` / `noxiumHomini` pattern, L8) and from
+      `directeMala` (P4p41's *directe*, a different word, no register
+      tie); distinct from `MalumIV` (D2). **Disclosed**: *per se* in the
+      name only. Vocabulary, no constraint. Registry row
+      ont4-perSeMala. -/
+  perSeMala : Thing → Prop
+
+  /-- `malumEstExistimatio m x` : "the partiality of `m` toward `x` is
+      bad" — P4p48's *"Affectus existimationis et despectus semper mali
+      sunt"* (Elwes: "The emotions of over-esteem and disparagement are
+      always bad"). TWO-PLACE because `Existimatio m x` (3ad21's def) is
+      the person-relation; a unary element predicate would be a silent
+      type-shift (L8). **Reconciled (L4/L8)** with `Existimatio` (the
+      def whose badness this is), `bonumEstOdium` (P4p45's two-place
+      goodness-of-an-affect field — a different field, no tie),
+      `MalumIV` (D2 — NOT identified: the badness of a relation is not
+      the certainty-def over things), `malumEstDespectus` (the twin;
+      kept separate, NOT its negation). **Disclosed**: *semper* is the
+      unconditional predication, not a temporal operator (the P4p42 /
+      P4p45 precedent). Vocabulary, no constraint. Registry row
+      ont4-malumEstExistimatio. -/
+  malumEstExistimatio : Thing → Thing → Prop
+
+  /-- `malumEstDespectus m x` : "the disparagement of `m` toward `x` is
+      bad" — P4p48's *"Affectus existimationis et despectus semper mali
+      sunt"*. Same shape and anchor as `malumEstExistimatio`, over
+      `Despectus m x` (3ad22's def: `Odium m x ∧ minusJustoSentit m x`);
+      **reconciled (L4/L8)** with `Despectus`, `malumEstExistimatio`
+      (distinct, no tie) and `MalumIV` (not identified); *semper* as at
+      the twin. Vocabulary, no constraint. Registry row
+      ont4-malumEstDespectus. -/
+  malumEstDespectus : Thing → Thing → Prop
+
+  /-- `favorRationiRepugnat m x` : "`m`'s approval of `x` is repugnant to
+      reason" — P4p51's *"Favor rationi non repugnat"* (Elwes: "Approval
+      is not repugnant to reason"). TWO-PLACE because `Favor m x` (3ad19:
+      `Amor m x ∧ ∃ y, benefecit x y`) is a relation. **Reconciled
+      (L4/L8)** with `Favor` (the def whose repugnance this is),
+      `favorCumRationeConvenit` and `favorExRationeOritur` (distinct
+      fields, no register statement ties the three), `naturaDiscrepat`
+      (P4p33, a different relation) and `exDuctuRationisAgit` (a
+      predicate of a man, not of an approval). **Disclosed**: `ratio`
+      has no element in the register (no `ratio` thing and no
+      "x repugns reason" relation exists), so the respect travels in
+      the field name; the sentence's negation is the theorem's
+      `¬ favorRationiRepugnat`. Vocabulary, no constraint. Registry row
+      ont4-favorRationiRepugnat. -/
+  favorRationiRepugnat : Thing → Thing → Prop
+
+  /-- `favorCumRationeConvenit m x` : "`m`'s approval of `x` agrees with
+      reason" — P4p51's *"cum eadem convenire"* (demonstratio: *"cum
+      ratione convenit"*). Distinct from `favorRationiRepugnat` (NOT its
+      negation, L8), from `favorExRationeOritur`, and from
+      `naturaConvenit` (P4p31–35's *natura convenire*, a different
+      relation with no register tie) and `communeHabetCumNatura`;
+      reconciled (L4) with `exDuctuRationisAgit` (P4p24's predicate of a
+      man). **Disclosed**: the Latin's *potest* ("can agree") is the
+      bridge's capability licence (no modal operator, GAP-33 family);
+      *ratio* travels in the name only. Vocabulary, no constraint.
+      Registry row ont4-favorCumRationeConvenit. -/
+  favorCumRationeConvenit : Thing → Thing → Prop
+
+  /-- `favorExRationeOritur m x` : "`m`'s approval of `x` arises from
+      reason" — P4p51's *"ab eadem oriri potest"* (Elwes: "can … arise
+      therefrom"). Distinct from `favorCumRationeConvenit`, from
+      `favorRationiRepugnat` and from the unary `exRationeOritur`
+      (P4p52–P4p54's field over affect ELEMENTS — `Favor m x` is a
+      relation, L8; no register statement ties the two); reconciled (L4)
+      with `oriturEx k i` (P3p3/P3p18's dependence relation, whose
+      source slot is a Thing and not a `ratio`) and `exRationeConatur`
+      (P4p26). **Disclosed**: *potest* as at the twin; the demonstration's
+      ALITER (P4p37 route) is priced in the bridge. Vocabulary, no
+      constraint. Registry row ont4-favorExRationeOritur. -/
+  favorExRationeOritur : Thing → Thing → Prop
+
+  /-- `exRationeOritur a` : "affect `a` arises from reason" — P4p52's
+      *"acquiescentia in se ipso ex ratione oriri potest"*, P4p53's and
+      P4p54's *"sive ex ratione non oritur"*. UNARY over affect
+      elements, because the three subjects (`AcquiescentiaInSeIpso a`,
+      `Humilitas a`, `Poenitentia a`) are affect-element definitions.
+      **Reconciled (L4)** with `oriturEx k i` (P3p3/P3p18: the source
+      slot would need a `ratio` element and the register has none, so
+      the relation is restated as a unary predicate and the `ratio`
+      respect travels in the name), `exRationeConatur` (P4p26, "strives
+      from reason", a field of a thing/man, distinct),
+      `exDuctuRationisAgit` (P4p24, a predicate of a man) and
+      `favorExRationeOritur` (P4p51, the two-place approval twin: no
+      register statement ties them). **Disclosed**: *potest* (P4p52) is
+      the bridge's capability licence; the word *ratio* itself has no
+      element. Vocabulary, no constraint. Registry row ont4-exRationeOritur. -/
+  exRationeOritur : Thing → Prop
+
+  /-- `summaAcquiescentia a` : "`a` is the greatest self-approval that
+      can be given" — P4p52's *"ea sola acquiescentia quæ ex ratione
+      oritur, summa est quæ potest dari"* (Elwes: "that which arises
+      from reason is the highest possible"). **Reconciled (L4)** with
+      `AcquiescentiaInSeIpso` (3ad25, the def it grades) and with the
+      register's other superlative fields `summaMentisVirtus` /
+      `summumMentisBonum` (P4p28) and `summumBonumVirtutemSectantium`
+      (P4p36): distinct fields, no register statement ties them.
+      **Disclosed (L7/L11)**: the superlative is kept in the name, but
+      there is NO degree measure and NO uniqueness/exclusivity operator
+      — the sentence's *ea sola* ("that one alone") and *quæ potest dari*
+      are prose-only; the theorem asserts the predication of the
+      reason-arising self-approval, not a uniqueness claim (GAP-47
+      family). Vocabulary, no constraint. Registry row
+      ont4-summaAcquiescentia. -/
+  summaAcquiescentia : Thing → Prop
+
+  /-- `virtusEst a` : "affect `a` is a virtue" — P4p53's *"Humilitas
+      virtus non est"*, P4p54's *"Pœnitentia virtus non est"* (Elwes:
+      "Humility is not a virtue"; "Repentance is not a virtue").
+      **Reconciled (L4/L8)** with D8's `Virtus h` (the man's essence/power
+      def, predicated of a man) — DISTINCT and deliberately a new field:
+      the sentence predicates "is a virtue" of an AFFECT, and applying
+      D8's `Virtus` to an affect element would be a silent type-shift
+      (L8); also distinct from `exVirtuteAgit` / `exVirtuteAbsoluteAgit`
+      (P4p23/P4p24). **Disclosed**: the noun's indeclinable Latin
+      *virtus non est* is carried by the field name; no register
+      statement ties `virtusEst` to `Virtus`. Vocabulary, no constraint.
+      Registry row ont4-virtusEst. -/
+  virtusEst : Thing → Prop
+
+  /-- `inutilis a` : "affect `a` is useless" — P4p50's *"per se mala et
+      inutilis est"* (Elwes: "is in itself bad and useless").
+      **Reconciled (L4/L8)** with `utileHomini` (P4p38's usefulness
+      predication — the register does NOT tie `inutilis` to
+      `¬ utileHomini`: the text's word is *inutilis*, a field of its own,
+      the `noxiumHomini` pattern), `noxiumHomini` (P4p38's *noxium*, a
+      different word), `MalumIV` (D2) and `perSeMala` (the same
+      sentence's other limb, a separate field). **Disclosed**: no object
+      slot (the Latin's *inutilis* is absolute; the demonstration's
+      "the good that follows is done only from reason's dictate" is
+      priced in the bridge). Vocabulary, no constraint. Registry row
+      ont4-inutilis. -/
+  inutilis : Thing → Prop
+
+  /-- `maximaSuiIgnorantia m` : "`m` has the greatest ignorance of
+      himself" — P4p55's *"Maxima superbia vel abjectio est maxima sui
+      ignorantia"* (Elwes: "Extreme pride or dejection indicates extreme
+      ignorance of self"). **Reconciled (L4)** with `intelligit m x`
+      (P4p26's understanding relation — distinct, no tie; the ignorance
+      is not its negation as a field, L8) and with `nescimusAnCausaDeterminata`
+      (D4's epistemic field): distinct; the EPISTEMIC word *ignorantia*
+      is carried by the name (L9). **Disclosed**: the superlative *maxima*
+      is kept in the name but there is no degree measure (GAP-47 family);
+      *sui* (of himself) is built into the name (no reflexive argument).
+      Vocabulary, no constraint. Registry row ont4-maximaSuiIgnorantia. -/
+  maximaSuiIgnorantia : Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]
