@@ -1,0 +1,669 @@
+/-
+  Spinoza, *Ethica* Pars V — satisfiability witness for `Pars5World`,
+  `Pars5Axioms` and the Part V opening (P5p1–P5p8).
+
+  The finding (kernel-checked): the Pars V vocabulary fields, the two
+  stated axioms and the eight opening propositions are simultaneously
+  satisfiable on one finite sixteen-element world `P5w` (the same
+  constructor shape as `P4w`), with all eight propositions fired
+  non-vacuously.
+
+  What this witness does NOT show (disclosed): it instantiates
+  `Pars5World` (with `Pars4World` / `Pars3World` / `Pars2World` /
+  `EthicaWorld`) and `Pars5Axioms` only — NO Pars I/II axiom stack is
+  instantiated; the graphs are deliberately narrow and coarse, not
+  claims about the text.
+
+  `P5w` re-states the sixteen constructors of `P4w`; the Pars
+  I/II/III/IV instances are the Pars IV witness graphs re-instanted on
+  the fresh type `P5w` (disclosed), with THREE differences (all
+  disclosed): (i) `affectioCorporis` was `False` on `P4w` and is here
+  the narrow graph `x = changeW ∧ c = bodyW` (new graph, was False) —
+  P5p4; (ii) `inEodemSubjecto` was `False` on `P4w` and is here the
+  two-pair graph `(affW1, affW2)` / `(affW2, affW1)` (new graph, was
+  False) — the Axioma I witness (P5p7); (iii) `contrarius` gains the
+  pair `(affW1, affW2)` (WIDENED FROM AN INHABITED GRAPH — the P4 graph
+  is kept and the one pair added) — the Axioma I / P5p7 witness. No
+  graph is narrowed; no other Pars I–IV graph is altered.
+
+  The 24 new Pars V fields are narrow graphs (all new graphs, listed in
+  the Pars V layer below).
+
+  Exact witness counts (relative to the Pars IV witness graphs):
+    * new Pars V field graphs: 24 (all `Pars5World` fields);
+    * existing graphs widened from `False`: 2 (`affectioCorporis`,
+      `inEodemSubjecto`);
+    * existing graphs widened from an inhabited graph: 1 (`contrarius`);
+    * narrowed: 0.
+
+  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_508`
+  and `pars5AxiomsInhabited`.
+-/
+import Ethica.Pars5.Propositions
+
+namespace Ethica.Pars5.Models.Witness
+
+open Ethica.Pars1 Ethica.Pars2 Ethica.Pars3 Ethica.Pars4 Ethica.Pars5
+open EthicaWorld Pars2World Pars3World Pars4World Pars5World
+
+/-! ## The sixteen-element world -/
+
+/-- The witness universe: `godW` (the substance), `mindW` (the human
+    mind/person), `bodyW` (its body / the other singular thing in the
+    axiom cycle), `thingW`, `changeW` (a change), `goodW`, `badW`,
+    `falseW` / `trueW` (ideas), `posW` / `badPosW` (positive contents),
+    `affW1` / `affW2` (two affects/emotions), `cupW` (a desire, for
+    `Finis`/`Cupiditas`), `essW` (man's actual essence / conatus /
+    power) and `mind2W` (a second person, the P4p32 passion witness). -/
+inductive P5w
+  | godW | mindW | bodyW | thingW | changeW | goodW | badW
+  | falseW | trueW | posW | badPosW | affW1 | affW2 | cupW | essW | mind2W
+  deriving DecidableEq
+
+/-! ## Distinctness plumbing (kernel-checked constructor injection) -/
+
+def mindW_ne_god : P5w.mindW ≠ P5w.godW := fun h => P5w.noConfusion h
+def bodyW_ne_god : P5w.bodyW ≠ P5w.godW := fun h => P5w.noConfusion h
+def bodyW_ne_mindW : P5w.bodyW ≠ P5w.mindW := fun h => P5w.noConfusion h
+def affW1_ne_affW2 : P5w.affW1 ≠ P5w.affW2 := fun h => P5w.noConfusion h
+def changeW_ne_affW2 : P5w.changeW ≠ P5w.affW2 := fun h => P5w.noConfusion h
+def posW_ne_badPosW : P5w.posW ≠ P5w.badPosW := fun h => P5w.noConfusion h
+def thingW_ne_god : P5w.thingW ≠ P5w.godW := fun h => P5w.noConfusion h
+def thingW_ne_cupW : P5w.thingW ≠ P5w.cupW := fun h => P5w.noConfusion h
+def affW2_ne_falseW : P5w.affW2 ≠ P5w.falseW := fun h => P5w.noConfusion h
+def goodW_ne_mindW : P5w.goodW ≠ P5w.mindW := fun h => P5w.noConfusion h
+def goodW_ne_thingW : P5w.goodW ≠ P5w.thingW := fun h => P5w.noConfusion h
+def thingW_ne_mindW : P5w.thingW ≠ P5w.mindW := fun h => P5w.noConfusion h
+def mind2W_ne_mindW : P5w.mind2W ≠ P5w.mindW := fun h => P5w.noConfusion h
+def mind2W_ne_god : P5w.mind2W ≠ P5w.godW := fun h => P5w.noConfusion h
+def goodW_ne_badW : P5w.goodW ≠ P5w.badW := fun h => P5w.noConfusion h
+def mindW_ne_badW : P5w.mindW ≠ P5w.badW := fun h => P5w.noConfusion h
+def goodW_ne_mind2W : P5w.goodW ≠ P5w.mind2W := fun h => P5w.noConfusion h
+def mindW_ne_mind2W : P5w.mindW ≠ P5w.mind2W := fun h => P5w.noConfusion h
+
+/-! ## The base layer (`EthicaWorld`) -/
+
+/-- The base `EthicaWorld` on `P5w`; mirrors the other witnesses (only
+    `godW` is in itself / free / eternal). -/
+instance ethicaWorldP5 : EthicaWorld P5w where
+  inItself a                    := a = P5w.godW
+  perSeConceived a              := a = P5w.godW
+  involvesExistence a           := a = P5w.godW
+  natureRequiresExistence a     := a = P5w.godW
+  inAnother a                   := a ≠ P5w.godW
+  conceivedThroughAnother a     := a ≠ P5w.godW
+  limitedBy _ _                 := False
+  intellectPerceivesAsEssence _ a := a = P5w.godW
+  absolutelyInfinite a          := a = P5w.godW
+  expressesEternalEssence _     := True
+  exprimit _ _                  := False
+  freelyExistent a              := a = P5w.godW
+  constrained a                 := a ≠ P5w.godW
+  eternal a                     := a = P5w.godW
+  objContinetur _ _             := False
+  refertur _ _                  := False
+
+/-! ## The Pars II layer -/
+
+/-- `Pars2World` on `P5w`: `Mens`/`Homo` at `mindW`, `Corpus` at
+    `bodyW`; `Affectus` at `affW1`/`affW2`; `Vera` at `trueW`; `Idea`
+    at the two ideas; `Amor` at `(mindW, thingW)` and `Odium` at
+    `(mindW, badW)` (widened for the P4p44/P4p45 witnesses — see the
+    P4p36–P4p45 paragraph); the other Pars III fields `False`. -/
+instance pars2WorldP5 : Pars2World P5w where
+  toEthicaWorld            := ethicaWorldP5
+  Cogitatio _              := True
+  Extensio _               := True
+  Corpus a                 := a = P5w.bodyW
+  pertinetEssentiae _ _    := False
+  Idea a                   := a = P5w.falseW ∨ a = P5w.trueW
+  ideaOf _ _               := False
+  intrinsecasVeraeIdeae _  := False
+  Vera a                   := a = P5w.trueW ∨ a = P5w.affW1
+  duratioIndefinita _      := False
+  Perfectio _              := False
+  ResSingularis a          := a ≠ P5w.godW
+  Homo a                   := a = P5w.mindW
+  ModusCogitandi _         := False
+  Affectus a               := a = P5w.affW1 ∨ a = P5w.affW2 ∨ a = P5w.falseW ∨
+    a = P5w.cupW ∨ a = P5w.thingW
+  inEodemIndividuo _ _     := False
+  afficitur _ _            := False
+  percipitur _             := False
+  Mens a                   := a = P5w.mindW
+  CorpusHumanum _          := False
+  parsCorporis _ _         := False
+  Fluidum _                := False
+  Molle _                  := False
+  Durum _                  := False
+  afficiturExterno _ _     := False
+  indigetAdConservandum _ _ := False
+  ExternumAd _ _           := False
+  impingit _ _             := False
+  movetPotest _ _          := False
+  disponitPotest _ _       := False
+  communeOmnibusPartiToti _ := False
+  communeHumanoExterno _   := False
+  sequiturExIdea _ _       := False
+  cognitioPrimiGeneris _   := False
+  cognitioSecundiGeneris _ := False
+  cognitioTertiiGeneris _  := False
+  necessarioContemplatur _ _ := False
+  contingenterContemplatur _ _ := False
+  subSpecieAeternitatis _ _ := False
+  involvitEssentiamDei _   := False
+  cognitioEssentiaeDei _   := False
+  Affirmatio _             := False
+  Negatio _                := False
+  involvitAffirmationem _ _ := False
+  aversatur m x            := m = P5w.mindW ∧ x = P5w.badW
+
+/-! ## The Pars III layer -/
+
+/-- `Pars3World` on `P5w`: the fields P4p2–P4p6 consume are inhabited
+    with the narrow graphs listed below; everything else is `False`. -/
+instance pars3WorldP5 : Pars3World P5w where
+  toPars2World := pars2WorldP5
+  CausaAdequata _ _                := False
+  CausaInadaequata m e             := m = P5w.mindW ∧
+    (e = P5w.changeW ∨ e = P5w.affW1)
+  affectioCorporis x c             := x = P5w.changeW ∧ c = P5w.bodyW
+  augetPotentiam _ _               := False
+  minuitPotentiam _ _              := False
+  transitioAdMajoremPerfectionem a := a = P5w.affW1
+  transitioAdMinoremPerfectionem a := a = P5w.affW2
+  imaginatioDefixa _               := False
+  determinat _ _                   := False
+  oriturEx k i                     := (k = P5w.cupW ∨ k = P5w.thingW) ∧
+    (i = P5w.affW1 ∨ i = P5w.affW2)
+  essentiaDeterminataAdAgendum x h := (x = P5w.cupW ∨ x = P5w.thingW) ∧ h = P5w.mindW
+  destruit e x                     := x ≠ P5w.godW ∧
+    e = (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
+  causaExterna _ _                 := False
+  inEodemSubjecto a b              := (a = P5w.affW1 ∧ b = P5w.affW2) ∨
+    (a = P5w.affW2 ∧ b = P5w.affW1)
+  conatus c x                      := c = P5w.essW ∧ x = P5w.mindW
+  estActualisEssentia e h          := e = P5w.essW ∧ h = P5w.mindW
+  tempusFinitumInvolvit _          := False
+  conscius _ c                     := c = P5w.affW1
+  secluditExistentiam _ _          := False
+  conatusAdImaginandum _ _         := False
+  conatusAdRecordandum _ _         := False
+  simulAffecta _ _ _               := False
+  afficiturMente m a               := m = P5w.mindW ∧
+    (a = P5w.affW1 ∨ a = P5w.affW2)
+  recordatur _ _                   := False
+  causaPerAccidens _ _             := False
+  causaPerSe _ _                   := False
+  similis y m                      := y = P5w.thingW ∧ m = P5w.mindW
+  Amor m x                         := (m = P5w.mindW ∧
+    (x = P5w.thingW ∨ x = P5w.mindW ∨ x = P5w.badW))
+  Odium m x                        := (m = P5w.mindW ∧ x = P5w.badW) ∨
+    (m = P5w.mind2W ∧ x = P5w.mindW)
+  imagoRei i x                     := i = P5w.thingW ∧ x = P5w.thingW
+  junctaImaginiTemporis i          := i = P5w.thingW
+  affectusExImagine m a i          := m = P5w.mindW ∧
+    (a = P5w.affW1 ∨ a = P5w.affW2) ∧ i = P5w.thingW
+  idemImagoEtConstitutio _ _       := False
+  imaginatur m y                   := m = P5w.mindW ∧
+    (y = P5w.thingW ∨ y = P5w.badW)
+  ponitExistentiam _ _             := False
+  imaginaturAlterumAffectum _ _ _  := False
+  causaExternaAffectus x p         := (p = P5w.affW1 ∨ p = P5w.affW2) ∧ x = P5w.bodyW
+  opponitur _ _                    := False
+  exprimitPotentiam _              := False
+  conatusAdAffirmandum _ _         := False
+  conatusAdNegandum _ _            := False
+  conducitAdLaetitiam _            := False
+  conducitAdTristitiam _           := False
+  conatusAdPromovendum _ _         := False
+  conatusAdAmovendum _ _           := False
+  aspicitCumLaetitia _ _           := False
+  conatusAdAgendum _ _             := False
+  causaInternaAffectus _ _         := False
+  potitur _ _                      := False
+  invidet _ _                      := False
+  conatusAdPotiendum _ _ _         := False
+  eiusdemClassis _ _               := False
+  ponitPotentiam _ _               := False
+  imaginatioParumTangens _         := False
+  imaginaturInesse _ _ _           := False
+  inconstans a                     := a = P5w.affW1 ∨ a = P5w.affW2
+  dubitatDeEventu m x              := m = P5w.mindW ∧ x = P5w.thingW
+  causaDubitandiSublata _ _        := False
+  imagoReiPraeteritae _            := False
+  praeterSpemEvenit _              := False
+  Malum e                          := e = P5w.badW
+  evenit e y                       := e = P5w.badW ∧ y = P5w.thingW
+  benefecit x y                    := x = P5w.thingW ∧ y = P5w.bodyW
+  malefecit _ _                    := False
+  plusJustoSentit m x              := m = P5w.mindW ∧
+    (x = P5w.mindW ∨ x = P5w.badW)
+  minusJustoSentit m x             := m = P5w.mindW ∧ x = P5w.badW
+  contristaturExAlteriusFelicitate _ _ := False
+  gaudetExAlteriusMalo _ _         := False
+  gaudetExAlteriusBono _ _         := False
+  contristaturExAlteriusMalo _ _   := False
+  contemplaturSeSuamquePotentiam m := m = P5w.mindW
+  contemplaturSuamImpotentiam m    := m = P5w.mindW
+  creditFecisseLiberoDecreto m f   := m = P5w.mindW ∧ f = P5w.thingW
+  imaginaturLaudari m x            := m = P5w.mindW ∧ x = P5w.thingW
+  imaginaturVituperari _ _         := False
+  cupit m x                        := m = P5w.mindW ∧
+    (x = P5w.goodW ∨ x = P5w.thingW)
+  cupitPotiri _ _                  := False
+  memoriaFovet _ _ _               := False
+  memoriaCoercet _ _               := False
+  conatusAdBenefaciendum _ _       := False
+  miseret _ _                      := False
+  conatusAdMalumInferendum _ _     := False
+  metuit _ _                       := False
+  conatusAdVitandumMalum _ _       := False
+  cumPericuloQuodAequalesMetuunt _ _ := False
+  coerceturTimorePericuliQuodAequalesAudent _ _ := False
+  coerceturAdmiratione _ _         := False
+  conatusAdFaciendum _ _           := False
+  conatusAdOmittendum _ _          := False
+  placetHominibus _                := False
+  displicetHominibus _             := False
+  immoderata _                     := False
+  convivium _                      := False
+  potatio _                        := False
+  divitiae _                       := False
+  commixtioCorporum _              := False
+  ideaConfusa _                    := False
+  affirmatVimExistendi _ _         := False
+  determinatAdHocPotiusQuamAdIllud _ _ := False
+
+/-! ## The Pars IV layer -/
+
+/-- `Pars4World` on `P5w`: every new field is a narrow graph; the
+    definitional fields are inhabited at the elements used by
+    `pars4DefinitionsInhabited`, and the proposition fields at the
+    elements used by `witness_41`–`witness_46`. -/
+instance pars4WorldP5 : Pars4World P5w where
+  toPars3World := pars3WorldP5
+  certoScimusUtile a              := a = P5w.goodW ∨ a = P5w.mindW
+  certoScimusImpedireQuominusBonumCompotes a := a = P5w.badW
+  necessarioPonitExistentiam _ _  := False
+  necessarioSecluditExistentiam _ _ := False
+  causaDeterminataAdProduci _ _   := False
+  nescimusAnCausaDeterminata _ _  := True
+  diversumTrahunt a b             := a = P5w.affW1 ∧ b = P5w.affW2
+  ejusdemGeneris a b              := a = P5w.affW1 ∧ b = P5w.affW2
+  affectusErgaRemTemporalem m a x := m = P5w.mindW ∧ a = P5w.affW1 ∧
+    x = P5w.thingW
+  potestasEfficiendiPerLegesSuaeNaturae a := a = P5w.essW
+  ideaFalsa a                     := a = P5w.falseW ∨ a = P5w.affW1 ∨ a = P5w.affW2 ∨
+    a = P5w.cupW ∨ a = P5w.thingW
+  positivumIdeae i p              := (i = P5w.falseW ∨ i = P5w.affW2) ∧ p = P5w.posW
+  tolliturPraesentiaVeri p t      := p = P5w.badPosW ∧ t = P5w.trueW
+  parsNaturae a                   := a = P5w.mindW
+  absqueAliisConcipiNonPotest a   := a = P5w.mindW
+  potentior x y                   := (y ≠ P5w.godW ∧
+    x = (if y = P5w.mindW then P5w.bodyW else P5w.mindW)) ∨
+    (x = P5w.affW1 ∧ y = P5w.affW2) ∨ (x = P5w.cupW ∨ x = P5w.thingW)
+  limitataPotentia a              := a = P5w.essW
+  infiniteSuperaturPotentiaExternorum a := a = P5w.essW
+  mutationemPatitur h c           := h = P5w.mindW ∧ c = P5w.changeW
+  intelligiturPerSolamNaturam _ _ := False
+  definiturPotentiaNostra p f     := p = P5w.affW2 ∧ f = P5w.essW
+  definiturPotentiaCausaeExternae p x := (p = P5w.affW1 ∨ p = P5w.affW2) ∧ x = P5w.bodyW
+  superatReliquasActiones p m     := p = P5w.affW1 ∧ m = P5w.mindW
+  adhaeretPertinaciter p m        := p = P5w.affW1 ∧ m = P5w.mindW
+  coerceturPer a b                := a = P5w.affW2 ∧ b = P5w.affW1
+  tolliturPer a b                 := a = P5w.affW2 ∧ b = P5w.affW1
+  cognitioBoniEtMali c            := c = P5w.affW1
+  intensior a b                   := (a = P5w.affW1 ∨ a = P5w.affW2 ∨ a = P5w.falseW ∨
+    a = P5w.cupW ∨ a = P5w.thingW) ∧ (b = P5w.affW1 ∨ b = P5w.affW2 ∨
+    b = P5w.falseW ∨ b = P5w.cupW ∨ b = P5w.thingW)
+  causamInPraesentiAdesseImaginatur m x := m = P5w.mindW ∧ x = P5w.bodyW
+  causamNonAdesseImaginatur m x   := m = P5w.mindW ∧ x = P5w.bodyW
+  remCitoAffuturamImaginatur m x  := m = P5w.mindW ∧ x = P5w.thingW
+  remLongeFuturamImaginatur m x   := m = P5w.mindW ∧ x = P5w.thingW
+  remNonDiuPraeteritamImaginatur m x := m = P5w.mindW ∧ x = P5w.thingW
+  remDiuPraeteritamImaginatur m x := m = P5w.mindW ∧ x = P5w.thingW
+  remUtNecessariamImaginatur m x  := m = P5w.mindW ∧ x = P5w.thingW
+  scimusInPraesentiNonExistere x  := x = P5w.thingW
+  remPraeteritamImaginatur m x    := m = P5w.mindW ∧ x = P5w.thingW
+  affectusErgaRem m a x           := m = P5w.mindW ∧
+    (a = P5w.affW1 ∨ a = P5w.affW2) ∧ x = P5w.thingW
+  restinguiturPer a b             := (a = P5w.cupW ∨ a = P5w.thingW) ∧
+    (b = P5w.cupW ∨ b = P5w.thingW)
+  respicitFuturum i               := i = P5w.affW1
+  cupiditasPraesentiumSuavium d   := d = P5w.thingW
+  faciliusCoercetur c d           := (c = P5w.cupW ∨ c = P5w.thingW) ∧
+    d = P5w.thingW
+  faciliusRestinguitur c d        := (c = P5w.cupW ∨ c = P5w.thingW) ∧
+    d = P5w.thingW
+  versaturCirca i x               := i = P5w.affW1 ∧ x = P5w.thingW
+  cupiditasPraesentium d          := d = P5w.thingW
+  judicatBonum m x                := m = P5w.mindW ∧ x = P5w.goodW
+  judicatMalum m x                := m = P5w.mindW ∧ x = P5w.badW
+  suumUtileQuaerit m              := m = P5w.mindW
+  neglegitSuumUtile m             := m = P5w.mindW
+  impotens m                      := m = P5w.mindW
+  cupitBeateVivere m              := m = P5w.mindW
+  cupitExistere m                 := m = P5w.mindW
+  priusConcipiPotest x y          := x = P5w.goodW ∧ y = P5w.badW
+  determinaturExIdeisInadaequatis m := m = P5w.mindW
+  determinaturExEoQuodIntelligit m  := m = P5w.thingW
+  exVirtuteAgit m                   := m = P5w.thingW
+  exVirtuteAbsoluteAgit m           := m = P5w.mindW
+  exDuctuRationisAgit m             := m = P5w.mindW
+  exFundamentoSuumUtileQuaerendi m  := m = P5w.mindW
+  alteriusReiCausaConservareConatur m x := m = P5w.goodW ∧ x = P5w.badW
+  exRationeConatur x m := x = P5w.thingW ∧ m = P5w.mindW
+  intelligit m x := m = P5w.mindW ∧ x = P5w.thingW
+  adIntelligendumConducit x := x = P5w.thingW
+  judicatUtileSibi m x := m = P5w.mindW ∧ x = P5w.thingW
+  rationeUtitur m := m = P5w.mindW
+  certoScimusBonumAutMalum x := x = P5w.goodW ∨ x = P5w.badW
+  reveraConducitAdIntelligendum x := x = P5w.goodW
+  impeditIntelligere x := x = P5w.badW
+  summumMentisBonum b := b = P5w.trueW
+  deiCognitio c := c = P5w.trueW
+  summaMentisVirtus m := m = P5w.mindW
+  deumCognoscit m := m = P5w.mindW
+  naturaDiversa x m := x = P5w.thingW ∧ m = P5w.mindW
+  juvatAgendiPotentiam x m := x = P5w.goodW ∧ m = P5w.mindW
+  coercetAgendiPotentiam x m := x = P5w.badW ∧ m = P5w.mindW
+  communeHabetCumNatura x m :=
+    (x = P5w.goodW ∨ x = P5w.mindW ∨ x = P5w.badW) ∧ m = P5w.mindW
+  malumPerCommune x m := x = P5w.badW ∧ m = P5w.bodyW
+  contrarius x m :=
+    (x = P5w.badW ∧ m = P5w.mindW) ∨
+    ((x = P5w.mindW ∨ x = P5w.mind2W) ∧ (m = P5w.mindW ∨ m = P5w.mind2W)) ∨
+    (x = P5w.affW1 ∧ m = P5w.affW2)
+  naturaConvenit x m :=
+    (x = P5w.goodW ∧ m = P5w.mindW) ∨ (x = P5w.mindW ∧ m = P5w.mindW)
+  passionibusObnoxius m := m = P5w.mind2W
+  naturaDiscrepat x m :=
+    (x = P5w.mindW ∨ x = P5w.mind2W) ∧ (m = P5w.mindW ∨ m = P5w.mind2W)
+  affectibusPassionumConflictatur m := m = P5w.mindW ∨ m = P5w.mind2W
+  homoVarius m := m = P5w.mindW ∨ m = P5w.mind2W
+  homoInconstans m := m = P5w.mindW ∨ m = P5w.mind2W
+  summumBonumVirtutemSectantium b := b = P5w.goodW
+  aequeGaudetDeSummoBono m b := m = P5w.mindW ∧ b = P5w.goodW
+  sectaturVirtutem m := m = P5w.mindW
+  cupitBonumAlteri m b n := m = P5w.mindW ∧ (b = P5w.goodW ∨ b = P5w.thingW) ∧ n = P5w.mindW
+  disponitCorpusHumanumPluribusModisAffici x := x = P5w.thingW
+  aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda x := x = P5w.thingW
+  corpusMinusAptumReddit y := y = P5w.badW
+  utileHomini x := x = P5w.goodW ∨ x = P5w.thingW
+  noxiumHomini y := y = P5w.badW
+  conservatMotusQuietisRationem x := x = P5w.goodW
+  aliamMotusQuietisRationemInducit y := y = P5w.badW
+  conducitAdCommunemSocietatem x := x = P5w.goodW ∨ x = P5w.thingW
+  efficitUtHominesConcorditerVivant x := x = P5w.goodW
+  inducitDiscordiamInCivitatem y := y = P5w.badW
+  directeBona a := a = P5w.affW1
+  directeMala a := a = P5w.affW2
+  Hilaritas h := h = P5w.goodW
+  Melancholia m := m = P5w.badW
+  excessumHabet a := a = P5w.badW ∨ a = P5w.cupW ∨ a = P5w.thingW
+  Titillatio ti := ti = P5w.badW
+  Dolor d := d = P5w.goodW
+  excessumHabetAmor m x := m = P5w.mindW ∧
+    (x = P5w.thingW ∨ x = P5w.mindW ∨ x = P5w.badW)
+  bonumEstOdium m x := m = P5w.mindW ∧ x = P5w.goodW
+  conaturDestruere m x := (m = P5w.mindW ∧ x = P5w.badW) ∨
+    (m = P5w.mind2W ∧ x = P5w.mindW)
+  compensatOdiumAmore m x := m = P5w.mindW ∧ x = P5w.mind2W
+  perSeBonus a := a = P5w.goodW
+  perSeMala a := a = P5w.affW2
+  malumEstExistimatio m x := m = P5w.mindW ∧
+    (x = P5w.mindW ∨ x = P5w.badW)
+  malumEstDespectus m x := m = P5w.mindW ∧ x = P5w.badW
+  favorRationiRepugnat m x := m = P5w.mind2W ∧ x = P5w.thingW
+  favorCumRationeConvenit m x := m = P5w.mindW ∧ x = P5w.thingW
+  favorExRationeOritur m x := m = P5w.mindW ∧ x = P5w.thingW
+  exRationeOritur a := a = P5w.affW1
+  summaAcquiescentia a := a = P5w.affW1
+  virtusEst a := a = P5w.cupW
+  inutilis a := a = P5w.affW2
+  maximaSuiIgnorantia m := m = P5w.mindW
+  maximamAnimiImpotentiamIndicat m := m = P5w.mindW
+  parasitorumSeuAdulatorumPraesentiamAmat m := m = P5w.mindW
+  generosorumPraesentiamOdit m := m = P5w.mindW
+  gloriaRationiRepugnat a := a = P5w.goodW
+  cupiditasExRatione c := c = P5w.affW1
+  exAffectuPassionisDeterminatur m a := m = P5w.mindW ∧ a = P5w.thingW
+  rationeDeterminariPotest m a := m = P5w.mindW ∧ a = P5w.thingW
+  adUnamVelAliquotNecOmnesPartesRefertur a := a = P5w.affW1
+  rationemUtilitatisTotiusHominisHabet a := a = P5w.goodW
+  exRationisDictamineConcipit m x := m = P5w.mindW ∧ x = P5w.thingW
+  aequeAfficiturDeReFuturaPraeteritaPraesenti m x := m = P5w.mindW ∧ x = P5w.thingW
+  metuDucitur m := m = P5w.mind2W
+  bonumTimoreMaliAgit m := m = P5w.mind2W
+  cognitioMali c := c = P5w.affW2
+  inadaequataCognitio c := c = P5w.affW2
+  majusBonum x y := x = P5w.goodW ∧ y = P5w.mindW
+  minusMalum x y := x = P5w.badW ∧ y = P5w.badW
+  exRationisDuctuSequitur m x := m = P5w.mindW ∧ (x = P5w.goodW ∨ x = P5w.badW)
+  bonumFuturumMajusQuamPraesens x y := x = P5w.goodW ∧ y = P5w.mindW
+  malumPraesensMinusQuamFuturum x y := x = P5w.badW ∧ y = P5w.badW
+  deNullaReMinusQuamDeMorteCogitat m := m = P5w.mindW
+  sapientiaNonMortisSedVitaeMeditatioEst m := m = P5w.mindW
+  liberNascitur m := m = P5w.mindW
+  nullumBoniEtMaliConceptumFormat m := m = P5w.mindW
+  aequeMagnaVirtusInDeclinandisSuperandisPericulis m := m = P5w.mindW
+  vivitInterIgnaros m := m = P5w.mindW
+  beneficiaIgnarorumDeclinareStudet m := m = P5w.mindW
+  gratissimusErgaInvicem m n := m = P5w.mindW ∧ n = P5w.mindW
+  doloMaloAgit m := m = P5w.mind2W
+  cumFideAgit m := m = P5w.mindW
+  magisLiberInCivitateQuamInSolitudine m := m = P5w.mindW
+
+/-! ## The stated axiom on `P5w` (a finite 2-cycle witness) -/
+
+/-- `Pars4Axioms` on `P5w`: every singular `x` (`x ≠ godW`) has another
+    singular `y` with `y ≠ x`, `potentior y x`, `destruit y x` — the
+    cycle `x = mindW ↦ bodyW`, otherwise `↦ mindW`. Disclosed: the
+    finite cycle satisfies the axiom only because the encoding commits
+    no irreflexivity/transitivity/well-foundedness of `potentior`. -/
+instance pars4AxiomsP5 : Pars4Axioms P5w where
+  ax41_nullaResSingularisPotentissima x hx := by
+    have hxng : x ≠ P5w.godW := hx
+    by_cases hxm : x = P5w.mindW
+    · refine ⟨P5w.bodyW, bodyW_ne_god, ?_, ?_, ?_⟩
+      · rw [hxm]
+        exact bodyW_ne_mindW
+      · exact Or.inl (by
+          show x ≠ P5w.godW ∧ P5w.bodyW =
+            (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
+          simp [hxm, hxng])
+      · show x ≠ P5w.godW ∧ P5w.bodyW =
+          (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
+        simp [hxm, hxng]
+    · refine ⟨P5w.mindW, mindW_ne_god, ?_, ?_, ?_⟩
+      · intro h
+        exact hxm h.symm
+      · exact Or.inl (by
+          show x ≠ P5w.godW ∧ P5w.mindW =
+            (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
+          simp [hxm, hxng])
+      · show x ≠ P5w.godW ∧ P5w.mindW =
+          (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
+        simp [hxm, hxng]
+
+
+/-! ## The Pars V layer -/
+
+instance pars5WorldP5 : Pars5World P5w where
+  toPars4World := pars4WorldP5
+  ordoEtConnexioIdearumInMente m := m = P5w.mindW
+  ordoEtConnexioAffectionumCorporis b := b = P5w.bodyW
+  causaeExternaeCogitatio m c := m = P5w.mindW ∧ c = P5w.thingW
+  affectusAliisCogitationibusJunctus a i :=
+    (a = P5w.affW1 ∨ a = P5w.affW2) ∧ i = P5w.thingW
+  animiFluctuatio m := m = P5w.mind2W
+  claramDistinctamIdeamFormat m a :=
+    m = P5w.mindW ∧ (a = P5w.affW1 ∨ a = P5w.affW2)
+  desinitEssePassio m a := m = P5w.mindW ∧ a = P5w.affW1
+  clarumDistinctumConceptumFormat m x := m = P5w.mindW ∧ x = P5w.changeW
+  simpliciterImaginatur m x := m = P5w.mindW ∧ x = P5w.thingW
+  maximusAffectus a := a = P5w.affW1 ∨ a = P5w.affW2
+  omnesResUtNecessariasIntelligit m := m = P5w.mindW
+  majoremInAffectusPotentiamHabet m := m = P5w.mindW
+  minusAbAffectibusPatitur m := m = P5w.mindW
+  utAbsentemContemplatur m x := m = P5w.mindW ∧ x = P5w.thingW
+  idemSemperManet a := a = P5w.affW1
+  aCausisExternisNonFovetur b := b = P5w.affW1 ∨ b = P5w.affW2
+  pluribusCausisSimulConcurrentibusExcitatur a := a = P5w.affW1
+  paucioribusCausisExcitatur b := b = P5w.affW2
+  actio a := a = P5w.affW1 ∨ a = P5w.affW2
+  mutatioFieri a := a = P5w.affW1
+  desinuntContrariaeEsse a b := a = P5w.affW1 ∧ b = P5w.affW2
+  effectus e c := e = P5w.bodyW ∧ c = P5w.thingW
+  essentiaPerCausaeEssentiamExplicatur e c := e = P5w.bodyW ∧ c = P5w.thingW
+  effectusPotentiaDefiniturPotentiaCausae e c := e = P5w.bodyW ∧ c = P5w.thingW
+
+/-- The two stated Pars V axioms hold on `P5w`. `ax51` is carried by the
+    single pair `(affW1, affW2)` (the `inEodemSubjecto` graph); `ax52`
+    by `(bodyW, thingW)`. Disclosed: finite/narrow graphs, a
+    satisfiability witness only (no order/measure added). -/
+instance pars5AxiomsP5 : Pars5Axioms P5w where
+  ax51_duaeContrariaeActionesInEodemSubjecto a b ha hb hind hcon := by
+    rcases hind with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact ⟨Or.inl rfl, rfl, rfl⟩
+    · exfalso
+      rcases hcon with ⟨h1, _⟩ | ⟨h1, _⟩ | ⟨h1, _⟩
+      · exact P5w.noConfusion h1
+      · rcases h1 with h1 | h1 <;> exact P5w.noConfusion h1
+      · exact P5w.noConfusion h1
+  ax52_effectusPotentiaDefiniturPotentiaCausae e c he hx := by
+    rcases he with ⟨rfl, rfl⟩
+    exact ⟨rfl, rfl⟩
+
+/-! ## Witness theorems (all eight propositions fire non-vacuously) -/
+
+/-- **P5p1 fires on `P5w`**: mind `mindW`, body `bodyW`, both order
+    predicates inhabited; the biconditional holds with both directions
+    discharged by the bridges. -/
+theorem witness_501 :
+    ordoEtConnexioIdearumInMente P5w.mindW ↔
+      ordoEtConnexioAffectionumCorporis P5w.bodyW :=
+  prop_501_ordoEtConnexioAdAmussim P5w.mindW P5w.bodyW rfl rfl
+    (fun m' b' hm _ _ => by show m' = P5w.mindW; exact hm)
+    (fun m' b' _ hb _ => by show b' = P5w.bodyW; exact hb)
+
+/-- **P5p2 fires on `P5w`**: joy `affW1`, sadness `affW2`, the external
+    cause `goodW` (where `causaeExternaeCogitatio` is false, so the
+    thought is "removed"), both affects joined to `thingW`. The
+    conclusion `¬ Amor mindW goodW ∧ ¬ Odium mindW goodW ∧ ¬ animiFluctuatio
+    mindW` holds; `animiFluctuatio` is inhabited at `mind2W` (non-vacuous). -/
+theorem witness_502 :
+    ¬ Amor P5w.mindW P5w.goodW ∧ ¬ Odium P5w.mindW P5w.goodW ∧
+      ¬ animiFluctuatio P5w.mindW :=
+  prop_502_amorOdiumErgaCausamExternamDestruitur P5w.mindW P5w.goodW
+    P5w.affW1 P5w.affW2 P5w.thingW rfl rfl rfl
+    (fun h => goodW_ne_thingW h.2)
+    ⟨Or.inl rfl, rfl⟩ ⟨Or.inr rfl, rfl⟩
+    (fun m' l' i' hmens _ _ _hjun => by
+      show ¬ Amor m' P5w.goodW
+      intro hamor
+      have hm' : m' = P5w.mindW := hmens
+      subst hm'
+      rcases hamor with ⟨_, hx | hx | hx⟩
+      · exact goodW_ne_thingW hx
+      · exact goodW_ne_mindW hx
+      · exact goodW_ne_badW hx)
+    (fun m' t' i' hmens _ _ _hjun => by
+      show ¬ Odium m' P5w.goodW
+      intro hod
+      have hm' : m' = P5w.mindW := hmens
+      subst hm'
+      rcases hod with ⟨_, hx⟩ | ⟨hx, _⟩
+      · exact goodW_ne_badW hx
+      · exact mindW_ne_mind2W hx)
+    (fun m' hmens _ => by
+      have hm' : m' = P5w.mindW := hmens
+      subst hm'
+      intro hf
+      exact mindW_ne_mind2W hf)
+
+/-- **P5p3 fires on `P5w`**: the affect `affW1` is a passion of `mindW`
+    (`Passio mindW affW1` inhabited through the D3-EXPLICATIO fields),
+    the clear and distinct idea is formed, and the conclusion
+    `desinitEssePassio mindW affW1` holds. -/
+theorem witness_503 :
+    desinitEssePassio P5w.mindW P5w.affW1 :=
+  prop_503_affectusPassioDesinitEssePassio P5w.mindW P5w.affW1 rfl
+    ⟨Or.inl rfl, rfl, Or.inr rfl⟩ ⟨rfl, Or.inl rfl⟩
+    (fun m' a' hmens hpass hfmt => by
+      rcases hfmt with ⟨hm', ha'⟩
+      subst m'
+      rcases ha' with rfl | rfl
+      · exact ⟨rfl, rfl⟩
+      · exfalso
+        have hc := hpass.2.2
+        rcases hc with hc | hc
+        · exact changeW_ne_affW2 hc.symm
+        · exact affW1_ne_affW2 hc.symm)
+
+/-- **P5p4 fires on `P5w`**: the body-affection `changeW` of `bodyW`
+    (`affectioCorporis changeW bodyW` is the new graph) and the concept
+    `clarumDistinctumConceptumFormat mindW changeW`. -/
+theorem witness_504 :
+    clarumDistinctumConceptumFormat P5w.mindW P5w.changeW :=
+  prop_504_affectioniCorporisConceptumFormat P5w.mindW P5w.changeW
+    P5w.bodyW rfl ⟨rfl, rfl⟩
+    (fun m' x' c' hmens haff => by
+      rcases haff with ⟨hx, _⟩
+      exact ⟨hmens, hx⟩)
+
+/-- **P5p5 fires on `P5w`**: mind `mindW`, `thingW` imagined simply,
+    affect `affW1` towards it; `maximusAffectus affW1` holds. -/
+theorem witness_505 :
+    maximusAffectus P5w.affW1 :=
+  prop_505_affectusErgaRemSimpliciterImaginatamMaximus P5w.mindW
+    P5w.thingW P5w.affW1 (Or.inl rfl) ⟨rfl, rfl⟩ ⟨rfl, Or.inl rfl, rfl⟩
+    (fun _ _ _ _ _ herga => herga.2.1)
+
+/-- **P5p6 fires on `P5w`**: the mind `mindW` understands all things as
+    necessary and the two conclusions both hold. -/
+theorem witness_506 :
+    majoremInAffectusPotentiamHabet P5w.mindW ∧
+      minusAbAffectibusPatitur P5w.mindW :=
+  prop_506_mensResNecessariasIntelligitPotentiam P5w.mindW rfl rfl
+    (fun m' hmens _ => by show m' = P5w.mindW; exact hmens)
+    (fun m' hmens _ => by show m' = P5w.mindW; exact hmens)
+
+/-- **P5p7 fires on `P5w`** (CONSUMING Axioma I): reason-affect
+    `affW1`, contrary absent-thing affect `affW2`, `contrarius affW1
+    affW2` (the added pair) and `inEodemSubjecto affW1 affW2` give the
+    axiom's cessation `desinuntContrariaeEsse affW1 affW2`, and the
+    bridge yields `intensior affW1 affW2`. -/
+theorem witness_507 :
+    intensior P5w.affW1 P5w.affW2 :=
+  prop_507_affectusExRationePotentior P5w.mindW P5w.thingW P5w.affW1
+    P5w.affW2 (Or.inl rfl) (Or.inr (Or.inl rfl)) rfl ⟨rfl, rfl⟩
+    ⟨rfl, Or.inr rfl, rfl⟩
+    (Or.inr (Or.inr ⟨rfl, rfl⟩))
+    (Or.inl ⟨rfl, rfl⟩)
+    (Or.inl rfl) (Or.inr rfl)
+    (fun a' _ h => h)
+    (fun _ _ _ _ _ herga => herga.2.1)
+    (fun a' b' _ _ _ _ hdes => by
+      rcases hdes with ⟨h1, h2⟩
+      subst h1
+      subst h2
+      exact ⟨Or.inl rfl, Or.inr (Or.inl rfl)⟩)
+
+/-- **P5p8 fires on `P5w`**: `affW1` excited by several simultaneous
+    causes, `affW2` by fewer; `intensior affW1 affW2` holds. -/
+theorem witness_508 :
+    intensior P5w.affW1 P5w.affW2 :=
+  prop_508_affectusAPluribusCausisIntensior P5w.affW1 P5w.affW2
+    (Or.inl rfl) (Or.inr (Or.inl rfl)) rfl rfl
+    (fun a' b' _ _ hp hq => by
+      subst hp
+      subst hq
+      exact ⟨Or.inl rfl, Or.inr (Or.inl rfl)⟩)
+
+/-- The two stated Pars V axioms are jointly satisfied on `P5w`
+    (`pars5AxiomsP5`), kernel-checked. -/
+theorem pars5AxiomsInhabited : Pars5Axioms P5w := inferInstance
+
+end Ethica.Pars5.Models.Witness

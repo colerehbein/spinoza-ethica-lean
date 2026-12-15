@@ -52,5 +52,7 @@ import Ethica.Pars4.Definitions
 import Ethica.Pars4.Propositions
 import Ethica.Pars4.Models.Witness
 
--- Future Pars (stubs):
--- import Ethica.Pars5.Definitions   -- De potentia intellectus
+-- Pars V — De potentia intellectus seu de libertate humana
+import Ethica.Pars5.Definitions
+import Ethica.Pars5.Propositions
+import Ethica.Pars5.Models.Witness

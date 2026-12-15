@@ -74,31 +74,36 @@ SECTION_BY_KIND = [
     ("axiom", {
         1: "Axioms (I–VII)",
         2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)",
-        4: "Pars IV axiom (AXIOMA)"}),
+        4: "Pars IV axiom (AXIOMA)",
+        5: "Pars V axioms (AXIOMATA I–II)"}),
     ("auxiliary", {
         1: "Auxiliary axioms (A1ₑ, A4ₛ, A5ₛ, A8–A31)"}),
     ("proposition", {
         1: "Propositions (I–XXXVI)",
         2: "Pars II propositions (P2p1\u2013P2p49)",
         3: "Pars III propositions (P3p1\u2013P3p59)",
-        4: "Pars IV propositions (P4p1\u2013P4p73)"}),
+        4: "Pars IV propositions (P4p1–P4p73)",
+        5: "Pars V propositions (P5p1–P5p8)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia",
         3: "Pars III corollaries & scholia (quoted, not formalised)",
-        4: "Pars IV corollaries & scholia (quoted, not formalised)"}),
+        4: "Pars IV corollaries & scholia (quoted, not formalised)",
+        5: "Pars V corollaries & scholia (quoted, not formalised)"}),
     ("vocabulary", {
         1: "Ontology extensions (P15–P36 arc)",
         2: "Pars II ontology extensions",
         3: "Pars III ontology extensions",
-        4: "Pars IV ontology extensions"}),
+        4: "Pars IV ontology extensions",
+        5: "Pars V ontology extensions"}),
     ("modal", {
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
         1: "Models (`Ethica/Pars1/Models/`)",
         2: "Pars II composition models",
         3: "Pars III models",
-        4: "Pars IV models"}),
+        4: "Pars IV models",
+        5: "Pars V models"}),
 ]
 
 # Axiom-class field scan paths per pars (check (d)): every `ax<Name> :`
@@ -108,6 +113,7 @@ AXIOM_FIELD_FILES = [
     REPO / "Ethica" / "Pars1" / "Causation.lean",
     REPO / "Ethica" / "Pars2" / "Ontology.lean",
     REPO / "Ethica" / "Pars4" / "Definitions.lean",
+    REPO / "Ethica" / "Pars5" / "Definitions.lean",
 ]
 
 # Definition scan paths per pars (check (d)): every column-0 `def` in
