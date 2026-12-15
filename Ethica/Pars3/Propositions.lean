@@ -2890,30 +2890,38 @@ theorem prop_348_amorOdiumPerCausam (m x c j s : Thing)
     cum aliis ejusdem affectus causam esse imaginabimur atque adeo (per
     propositionem præcedentem) amor et odium erga ipsam minor erit. Q.E.D.*
 
-    Mechanisation: `Free x` is the existing Pars I `Free`/`freelyExistent`
-    vocabulary (1def7), `imaginatur m x` the de-re imagining, and the joy/
-    sadness with `causaExternaAffectus x _` feed the two bridges `hamor`
-    and `hodium` (pricing P3p13s and P3p48) to return `Amor m x ∧ Odium m x`.
-    NOT carried (disclosed): the comparative *major … quam erga necessariam*
-    (ungraded, GAP-47 family) and the necessary/*coacta* side (`Constrained`)
-    are not stated; *summo amore vel odio* (P3p48 consequence) is not a
-    degree; *liberam esse imaginamur* is represented by `Free x` +
-    `imaginatur m x`, not a separate imagining-a-mode field. P3p48 is priced
-    in the bridges; the theorem does not reference `prop_348`. Scholium
-    3p49n deferred. -/
-theorem prop_349_amorOdiumLiberum (m x j s : Thing)
+    Mechanisation: the demonstration **distributes** — *eandem amabimus vel
+    odio habebimus* — so the conclusion is the disjunction `Amor m x ∨
+    Odium m x`, NOT a conjunction: whichever affect (joy or sadness) the
+    thing is imagined to be an external cause of, that affect follows. The
+    hypothesis `haffect` supplies whichever cause is present; the two
+    bridges `hamor`/`hodium` (pricing P3p13s and P3p48) are conditional on
+    that affect, and `Free x` + `imaginatur m x` supply the freedom premise.
+    No simultaneous love-and-hatred state is asserted.
+
+    GAP-9 caveat: `Free x` is the existing Pars I `Free`/`freelyExistent`
+    thin alias (1def7), capturing only Def. VII's existence clause over the
+    unconstrained `freelyExistent` primitive; the action clause is missing,
+    `causa libera` is not available at this layer, and even `Free (god)`
+    needs a bridge (compare row 1p17c2 / GAP-9). NOT carried (disclosed):
+    the comparative *major … quam erga necessariam* (ungraded, GAP-47
+    family) and the necessary/*coacta* side (`Constrained`) are not stated;
+    *summo amore vel odio* (P3p48 consequence) is not a degree; *liberam
+    esse imaginamur* is represented by `Free x` + `imaginatur m x`, not a
+    separate imagining-a-mode field. P3p48 is priced in the bridges; the
+    theorem does not reference `prop_348`. Scholium 3p49n deferred. -/
+theorem prop_349_amorOdiumLiberum (m x : Thing)
     (hliber : Free x)
     (himag : imaginatur m x)
-    (hlaetitia : Laetitia j)
-    (hcausaJ : causaExternaAffectus x j)
-    (htristitia : Tristitia s)
-    (hcausaS : causaExternaAffectus x s)
+    (haffect : (∃ j : Thing, Laetitia j ∧ causaExternaAffectus x j) ∨
+      (∃ s : Thing, Tristitia s ∧ causaExternaAffectus x s))
     (hamor : ∀ (m' x' : Thing) (j' : Thing), Free x' → imaginatur m' x' →
       Laetitia j' → causaExternaAffectus x' j' → Amor m' x')
     (hodium : ∀ (m' x' : Thing) (s' : Thing), Free x' → imaginatur m' x' →
       Tristitia s' → causaExternaAffectus x' s' → Odium m' x') :
-    Amor m x ∧ Odium m x :=
-  ⟨hamor m x j hliber himag hlaetitia hcausaJ,
-   hodium m x s hliber himag htristitia hcausaS⟩
+    Amor m x ∨ Odium m x := by
+  rcases haffect with ⟨j, hj, hcj⟩ | ⟨s, hs, hcs⟩
+  · exact Or.inl (hamor m x j hliber himag hj hcj)
+  · exact Or.inr (hodium m x s hliber himag hs hcs)
 
 end Ethica.Pars3

@@ -3723,11 +3723,12 @@ scholium/corollary rows, ten model rows (rows 455 → 486).
 `prop_343_odiumReciprocoAmore`, `prop_344_odiumInAmorem`,
 `prop_345_odiumInAmata`, `prop_346_classisAmorOdium`,
 `prop_347_laetitiaCumTristitia`, `prop_348_amorOdiumPerCausam`,
-`prop_349_amorOdiumLiberum`; one new `Pars3World` vocabulary field (row
+`prop_349_amorOdiumLiberum` (distributive `Amor m x ∨ Odium m x`); one new
+`Pars3World` vocabulary field (row
 `ont3-eiusdemClassis`): `eiusdemClassis`; registry rows `3p41`–`3p49`
 (partial), `3p41n1` / `3p41c` / `3p41n2` / `3p44n` / `3p47n` / `3p49n`
 (deferred), and the witness `Ethica/Pars3/Models/ImitatioWitness.lean`
-(rows `cm3p41_vocabInhabited`, `cm3p41_witness341`–`cm3p49_witness349`).
+(rows `cm3p41_vocabInhabited`, `cm3p41_witness_341`–`cm3p49_witness_349`).
 `docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
 
 **GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
@@ -3771,9 +3772,18 @@ disclosed as one representative witness, no textual-adequacy claim).
   (P3p13s definitional reading priced); only the whole-destruction limb
   *prorsus* stated, *ex parte* diminution disclosed unencoded; second cause
   premise + `c ≠ x`.
-- `prop_349`: two one-line instantiations `hamor`/`hodium` (P3p13s/P3p48
-  priced); `Free x` existing Pars I vocabulary; comparative and
-  `Constrained` side disclosed. Does not reference `prop_348`.
+- `prop_349`: the demonstration **distributes** (*eandem amabimus vel odio
+  habebimus*), so the conclusion is the disjunction `Amor m x ∨ Odium m x`
+  (whichever affect the joy/sadness cause supplies), NOT a conjunction of
+  both; two conditional instantiations `hamor`/`hodium` (P3p13s/P3p48
+  priced) over `haffect`; `Free x` existing Pars I vocabulary, with the
+  GAP-9 caveat (`Free` is a thin alias over the unconstrained
+  `freelyExistent` primitive capturing only Def. VII's existence clause —
+  `causa libera` unavailable at this layer, even `Free (god)` needs a
+  bridge); comparative and `Constrained` side disclosed. Does not reference
+  `prop_348`. Witness `witness_349` exercises the distributive disjunction
+  (joy branch left disjunct); `witness_348` re-instantiated at the non-self
+  pair `(thingW, otherW; c = mindW)`.
 
 **Not priced, disclosed as unencoded**: all comparative/degree claims
 (*augetur*, *major … quam*, *summo*, *ex parte*) — GAP-47's

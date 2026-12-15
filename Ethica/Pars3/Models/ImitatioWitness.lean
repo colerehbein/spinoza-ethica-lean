@@ -37,7 +37,11 @@
   axiom class is instantiated, so it shows the propositions' signatures are
   jointly satisfiable with inhabited vocabulary, not that the world satisfies
   the committed axiom register; the bridges hold by the graph chosen, not by
-  content; one pair per relation only.
+  content; one pair per relation only. One specific internal clash is
+  disclosed: `freelyExistent a := a = godW ∨ a = otherW` while
+  `constrained a := a ≠ godW`, so `otherW` is BOTH free and constrained in
+  this world (a deliberate graph choice on the witness, not a content
+  claim).
 -/
 import Ethica.Pars3.Propositions
 
@@ -505,11 +509,12 @@ theorem witness_347 :
     (Or.inl rfl)
     (fun _ _ _ _ _ _ _ => ⟨Iw.affectW, Or.inl rfl⟩)
 
-/-- **P3p48 fires non-vacuously**: two distinct causes (`otherW` and
-    `mindW`) destroy the affects toward `otherW`. -/
+/-- **P3p48 fires non-vacuously** at the non-self pair `(m = thingW,
+    x = otherW, c = mindW)`: two distinct candidate causes (`otherW` and
+    `mindW`) destroy love and hatred toward `otherW`. -/
 theorem witness_348 :
-    ¬ Amor Iw.otherW Iw.otherW ∧ ¬ Odium Iw.otherW Iw.otherW :=
-  prop_348_amorOdiumPerCausam Iw.otherW Iw.otherW Iw.mindW Iw.affectW
+    ¬ Amor Iw.thingW Iw.otherW ∧ ¬ Odium Iw.thingW Iw.otherW :=
+  prop_348_amorOdiumPerCausam Iw.thingW Iw.otherW Iw.mindW Iw.affectW
     Iw.affectW
     (Or.inl rfl)
     ⟨Or.inr rfl, Or.inl rfl⟩
@@ -527,17 +532,16 @@ theorem witness_348 :
       rcases h with ⟨h, _⟩ | ⟨h, _⟩ | ⟨_, h⟩ | ⟨_, h⟩
       all_goals cases h)
 
-/-- **P3p49 fires non-vacuously**: `otherW` is free, imagined, and the
-    joy/sadness causes return `Amor mindW otherW ∧ Odium mindW otherW`. -/
+/-- **P3p49 (distributive) fires non-vacuously**: `otherW` is free,
+    imagined by `mindW`, and the joy cause `affectW` returns the left
+    disjunct `Amor mindW otherW` (the hatred branch is the same call with
+    a sadness cause and the right disjunct). -/
 theorem witness_349 :
-    Amor Iw.mindW Iw.otherW ∧ Odium Iw.mindW Iw.otherW :=
-  prop_349_amorOdiumLiberum Iw.mindW Iw.otherW Iw.affectW Iw.affectW
+    Amor Iw.mindW Iw.otherW ∨ Odium Iw.mindW Iw.otherW :=
+  prop_349_amorOdiumLiberum Iw.mindW Iw.otherW
     (Or.inr rfl)
     ⟨rfl, Or.inr rfl⟩
-    (Or.inl rfl)
-    ⟨Or.inr rfl, Or.inl rfl⟩
-    (Or.inl rfl)
-    ⟨Or.inr rfl, Or.inl rfl⟩
+    (Or.inl ⟨Iw.affectW, Or.inl rfl, ⟨Or.inr rfl, Or.inl rfl⟩⟩)
     (fun m' x' j' hfree him _ _ => by
       rcases him with ⟨hm, hx⟩
       rcases hx with hx | hx
