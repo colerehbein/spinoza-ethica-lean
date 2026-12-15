@@ -40,6 +40,12 @@
       `Amor`);
     * narrowed: 0.
 
+  Diagonal / coarse instances (itemised): `witness_512` fires with all
+  three image slots at `thingW` (`faciliusImaginiJungitur thingW thingW
+  thingW`); `witness_515` uses the reflexive
+  `clareEtDistincteIntelligit mindW mindW`. Both disclosed in the
+  witness docstrings and cm5 rows as well.
+
   Theorems registered (kind `model`, Pars V): `witness_501`–`witness_518`
   and `pars5AxiomsInhabited`.
 -/

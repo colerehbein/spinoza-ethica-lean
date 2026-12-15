@@ -681,10 +681,18 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       adæquata et perfecta"*. **Reconciled (L4)** with `deiCognitio`
       (P4p28: cognition of God), `deumCognoscit` (P4p28),
       `IdeaAdequata` (Pars II D4) and `Vera` (2p32): distinct field, no
-      register tie. **Disclosed (L7/L8)**: *in nobis* is carried by the
-      unary predicate over the person `m`; *perfecta* is folded into
-      the name with *adaequata*; the idea itself is not a separate
-      element here. Consumed by `prop_518`. Vocabulary, no constraint.
+      register tie. **Reconciled also with Pars II's `cognitioEssentiaeDei`**
+      (2p46's subject term; mechanised `prop_246_cognitionOfDeiEssentiaAdequate`,
+      `prop_247_mindKnowsDeiEssentiam`) — which 5p18's own demonstratio cites
+      as ground; distinct: a MIND-INDEXED unary predicate `ideaDeiInNobisAdequata m`
+      vs the existential cognition-of-God's-essence idiom. **Disclosed
+      (L7/L8)**: *in nobis* is carried by the unary predicate over the
+      person `m`; *perfecta* is folded into the name with *adaequata* —
+      NOTE the 2p46 precedent deliberately left *et perfecta* UNENCODED
+      ('NOT faked', since no adequacy→perfection bridge exists): here
+      *perfecta* is folded into this field's name as a label for the
+      composite phrase, NOT a separate perfection predicate; the idea
+      itself is not a separate element here. Consumed by `prop_518`. Vocabulary, no constraint.
       Registry row ont5-ideaDeiInNobisAdequata. -/
   ideaDeiInNobisAdequata : Thing → Prop
 

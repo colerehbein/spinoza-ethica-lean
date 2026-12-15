@@ -46,10 +46,10 @@
            scholium's Axioma 2 hujus is deferred at 5p8n).
     P5p9 — priced (three §5 bridges `hnox`/`hpat`/`haffic`; cites 4p26,
            4p27, 3p7, 2p11, 3p48; six new vocabulary fields).
-    P5p10 — DERIVED, consuming `prop_501_ordoEtConnexioAdAmussim` (real
-           call, *per propositionem 1 hujus*) plus two §5 bridges
-           `hideo`/`hpotestas` (cites 4p30, 4p27, 4p26, 2p40s2, 2p47s);
-           DUAL label PACKAGING+CONSUMES. Scholium 5p10n deferred.
+    P5p10 — PACKAGING+CONSUMES (DUAL label): consumes
+           `prop_501_ordoEtConnexioAdAmussim` (real call, *per
+           propositionem 1 hujus*) plus two §5 bridges `hideo`/`hpotestas`
+           (cites 4p30, 4p27, 4p26, 2p40s2, 2p47s). Scholium 5p10n deferred.
     P5p11 — priced (two §5 bridges `hfreq`/`hocc`; cites P5p8 — conclusion
            `intensior` does NOT match *mentem magis occupat*, disclosed —
            four new fields). `causasCumAffectuSimulContemplatur` reused.
@@ -57,9 +57,10 @@
            2p18; two new fields). `imagoRei` existing.
     P5p13 — priced (one §5 bridge `hviget`; cites 2p18; two new fields;
            `frequentiorSeuSaepiusViget` reused from P5p11).
-    P5p14 — DERIVED, consuming `prop_504_affectioniCorporisConceptumFormat`
-           (real call, *per propositionem 4 hujus*) plus `hrefer` (pricing
-           1p15); DUAL label PACKAGING+CONSUMES; one new field.
+    P5p14 — PACKAGING+CONSUMES (DUAL label): consumes
+           `prop_504_affectioniCorporisConceptumFormat` (real call, *per
+           propositionem 4 hujus*) plus `hrefer` (pricing 1p15); one new
+           field.
     P5p15 — priced (two §5 bridges `hamat`/`hmagi`; cites 3p53, P5p14,
            affect def 6; `Amor` existing, one new field).
     P5p16 — priced (one §5 bridge `hocc`; cites P5p14, P5p15, P5p11;
