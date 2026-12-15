@@ -2081,6 +2081,220 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       ont4-exRationisDuctuSequitur. -/
   exRationisDuctuSequitur : Thing → Thing → Prop
 
+  /- ## The P4p66–P4p73 proposition vocabulary (the free-man block; rows
+      ont4-*; L4 reconciliations and Latin anchors at each field). -/
+
+  /-- `bonumFuturumMajusQuamPraesens x y` : "`x` is a future good greater
+      than the present good `y`" — P4p66's *"Bonum majus futurum præ
+      minore præsenti"* (Elwes: "a greater good in the future in
+      preference to a lesser good in the present"). TWO-PLACE comparison
+      (first slot = future greater good, second = present lesser good).
+      **Reconciled (L4/L8)** with `majusBonum x y` (P4p65's comparison
+      without a temporal qualification — distinct, no register tie; the
+      *futurum/præsenti* qualification is folded into the name), `Bonum`
+      (D1, predicated of each comparatum) and `exRationisDuctuSequitur`
+      (the pursuit predicated in the conclusion). No order axioms on the
+      comparison are posited (disclosed, like `majusBonum`/`intensior`).
+      **Disclosed (L7)**: no degree measure (GAP-47 family); the register
+      has no temporal layer, so *futurum*/*præsenti* travel in the name
+      (GAP-25 family); the Latin *præ* (in preference to) is the
+      orientation of the two-place relation. Vocabulary, no constraint.
+      Registry row ont4-bonumFuturumMajusQuamPraesens. -/
+  bonumFuturumMajusQuamPraesens : Thing → Thing → Prop
+
+  /-- `malumPraesensMinusQuamFuturum x y` : "`x` is a present evil lesser
+      than the future evil `y`" — P4p66's *"malum præsens minus præ
+      majore futuro"* (Elwes: "a lesser evil in the present in
+      preference to a greater evil in the future"). TWO-PLACE comparison
+      (first slot = present lesser evil, second = future greater evil),
+      matching `bonumFuturumMajusQuamPraesens`. **Reconciled (L4/L8)**
+      with `minusMalum x y` (P4p65's timeless comparison — distinct, no
+      register tie), `MalumIV` (D2, predicated of each comparatum) and
+      `Malum` (Pars III affect-level evil — distinct). **Disclosed
+      (L7)**: no order axioms; no degree measure (GAP-47 family);
+      *præsens*/*futuro* folded into the name (no temporal layer,
+      GAP-25 family); the *præ* orientation is in the argument order.
+      Distinct from `bonumFuturumMajusQuamPraesens` (neither is the
+      other's negation, L8). Vocabulary, no constraint. Registry row
+      ont4-malumPraesensMinusQuamFuturum. -/
+  malumPraesensMinusQuamFuturum : Thing → Thing → Prop
+
+  /-- `deNullaReMinusQuamDeMorteCogitat m` : "`m` thinks of nothing less
+      than of death" — P4p67's *"Homo liber de nulla re minus quam de
+      morte cogitat"* (Elwes: "A free man thinks of death least of all
+      things"). UNARY (a cognition predicate of the man, L9).
+      **Reconciled (L4/L9)** with `metuDucitur m` (P4p63's fear-led
+      predicate — distinct, no tie), `Metus` (3ad13) and `Timor`
+      (3ad39, the *timor* family — distinct; the free man is not
+      fear-led, and this field is about thinking, not fearing), and the
+      P3 contemplation predicates (`contemplaturSeSuamquePotentiam`,
+      `contemplaturSuamImpotentiam` — distinct). No `Mors` element
+      exists; *de morte* is folded into the name. **Disclosed (L7/L9)**:
+      the comparative *minus quam* has no degree measure (GAP-47
+      family); `cogitat` is carried as a vocabulary predicate, not a
+      separate cognition relation. Vocabulary, no constraint. Registry
+      row ont4-deNullaReMinusQuamDeMorteCogitat. -/
+  deNullaReMinusQuamDeMorteCogitat : Thing → Prop
+
+  /-- `sapientiaNonMortisSedVitaeMeditatioEst m` : "`m`'s wisdom is a
+      meditation not of death but of life" — P4p67's *"ejus sapientia
+      non mortis sed vitae meditatio est"* (Elwes: "his wisdom is a
+      meditation not of death but of life"). UNARY. **Reconciled
+      (L4/L7)** with `deNullaReMinusQuamDeMorteCogitat m` (the other
+      limb of P4p67 — distinct, neither is the other's negation, no
+      register tie) and `contemplaturSeSuamquePotentiam`/`sapientia`
+      (no `Sapientia`/`Vita`/`Mors` element exists; the text's
+      *non mortis sed vitae* is folded into the name with its contrast
+      preserved — not a bare life-meditation that would drop the
+      negation). **Disclosed**: no degree measure; no cognition relation
+      wired in. Vocabulary, no constraint. Registry row
+      ont4-sapientiaNonMortisSedVitaeMeditatioEst. -/
+  sapientiaNonMortisSedVitaeMeditatioEst : Thing → Prop
+
+  /-- `liberNascitur m` : "`m` is born free" — P4p68's *"Si homines
+      liberi nascerentur"* (Elwes: "If men were born free").
+      **Reconciled (L4/L8)** with `Homo m` and `exDuctuRationisAgit m`
+      (the register's homing of *homo liber*: 4p68's demonstration
+      defines *liber* as *qui sola ducitur ratione*, and 4p67's as *qui
+      ex solo rationis dictamine vivit* — the free man is represented by
+      `Homo m` + `exDuctuRationisAgit m`, no separate `liber` predicate
+      is introduced; see the witness header and GAP-64). Birth is not
+      encoded by that homing, so this new field carries the counterfactual
+      birth hypothesis. **Disclosed (L7/L9)**: the Latin's *si ...
+      nascerentur* is the theorem's implication, not a counterfactual
+      or modal operator (no such operator exists, GAP-33 family); the
+      *liber* qualification is the free-man homing (the condition that
+      he remains free is `exDuctuRationisAgit m`, disclosed in the
+      theorem doc). Vocabulary, no constraint. Registry row
+      ont4-liberNascitur. -/
+  liberNascitur : Thing → Prop
+
+  /-- `nullumBoniEtMaliConceptumFormat m` : "`m` forms no concept of good
+      and evil" — P4p68's *"nullum boni et mali formarent conceptum"*
+      (Elwes: "form no conception of good and evil"). UNARY; the
+      EPISTEMIC word *conceptum formare* is carried in the name (L9).
+      **Reconciled (L4/L9)** with `cognitioBoniEtMali` (P4p8's field —
+      distinct, no register tie), `cognitioMali` and `inadaequataCognitio`
+      (P4p64 — distinct), `Bonum` (D1) and `MalumIV` (D2) (the text's
+      *boni et mali* is a coordinated pair both folded into the name,
+      not identified with the D1/D2 predicates). **Disclosed**: the
+      negation *nullum* is in the name; no separate concept-formation
+      relation exists. Vocabulary, no constraint. Registry row
+      ont4-nullumBoniEtMaliConceptumFormat. -/
+  nullumBoniEtMaliConceptumFormat : Thing → Prop
+
+  /-- `aequeMagnaVirtusInDeclinandisSuperandisPericulis m` : "`m`'s
+      virtue is seen to be equally great in declining as in overcoming
+      dangers" — P4p69's *"Hominis liberi virtus æque magna cernitur in
+      declinandis quam in superandis periculis"* (Elwes: "The virtue of
+      a free man is seen to be as great, when it declines dangers, as
+      when it overcomes them"). UNARY. **Reconciled (L4/L8)** with
+      `Virtus h` (D8's definition of a man's virtue — distinct predicate
+      of equal greatness in two modes, no register tie), `metuDucitur m`
+      and `deNullaReMinusQuamDeMorteCogitat m` (distinct), and the P3
+      affect definitions `Audacia` (3ad40) and `Pusillanimitas` (3ad41)
+      (priced in the bridge; no register tie). No `fortitudo`,
+      `animositas`, `generositas` or `victoria sui` field exists (3p59s
+      is priced), disclosed. **Disclosed (L7)**: *æque magna* ("equally
+      great") has no degree measure (GAP-47 family); *declinandis* /
+      *superandis periculis* are folded into the name; no `Periculum`
+      element exists. Vocabulary, no constraint. Registry row
+      ont4-aequeMagnaVirtusInDeclinandisSuperandisPericulis. -/
+  aequeMagnaVirtusInDeclinandisSuperandisPericulis : Thing → Prop
+
+  /-- `vivitInterIgnaros m` : "`m` lives among the ignorant" — P4p70's
+      *"Homo liber qui inter ignaros vivit"* (Elwes: "The free man, who
+      lives among the ignorant"). UNARY. **Reconciled (L4)** with
+      `Homo m` and `exDuctuRationisAgit m` (the free-man homing, kept
+      apart from this situational predicate) and `affectibusPassionumConflictatur`
+      / `homoVarius` (distinct). No `Ignarus` element exists; the class
+      is folded into the name. **Disclosed**: no social-location relation
+      exists. Vocabulary, no constraint. Registry row
+      ont4-vivitInterIgnaros. -/
+  vivitInterIgnaros : Thing → Prop
+
+  /-- `beneficiaIgnarorumDeclinareStudet m` : "`m` strives to avoid the
+      favours of the ignorant" — P4p70's *"eorum ... beneficia declinare
+      studet"* (Elwes: "strives ... to avoid receiving favours from
+      them"). UNARY. **Reconciled (L4)** with `benefecit` and
+      `conatusAdBenefaciendum` (P3 relations over a benefactor and a
+      beneficiary — distinct; here no individual benefactor or
+      beneficiary is an argument), `conatusAdFaciendum` /
+      `conatusAdOmittendum` (P3 conatus fields — distinct), and
+      `exRationisDuctuSequitur m x` / `cupit m x` (distinct; the object
+      is a class's favours folded into the name). **Disclosed (L7/L11)**:
+      *studet* ("strives") is in the name; *quantum potest* ("as far as
+      he can") is the bridge's capability licence (no modal operator,
+      GAP-33 family; cf. P4p57's disclosure), NOT a field; *eorum*
+      refers to the *ignari* of the subject clause. Vocabulary, no
+      constraint. Registry row ont4-beneficiaIgnarorumDeclinareStudet. -/
+  beneficiaIgnarorumDeclinareStudet : Thing → Prop
+
+  /-- `gratissimusErgaInvicem m n` : "`m` is thoroughly grateful to `n`"
+      — P4p71's *"Soli homines liberi erga invicem gratissimi sunt"*
+      (Elwes: "Only free men are thoroughly grateful one to another").
+      TWO-PLACE (grateful man, person thanked). **Reconciled (L4/L8)**
+      with `Gratia` (3ad34's affect definition — the desire to do good
+      to one from whom we have received a like benefit; distinct from
+      this person-level relational predicate, no register tie),
+      `benefecit` (P3 relation — distinct) and
+      `beneficiaIgnarorumDeclinareStudet m` (P4p70 — distinct). **Disclosed
+      (L7/L11)**: *soli* ("only") is the subject restriction (free men
+      are the grateful ones); the theorem asserts the sufficiency for
+      free men and does not encode an exclusivity claim over non-free
+      men — disclosed at the theorem; *erga invicem* is the mutual
+      two-place relation; *gratissimi* superlative has no degree measure
+      (GAP-47 family). Vocabulary, no constraint. Registry row
+      ont4-gratissimusErgaInvicem. -/
+  gratissimusErgaInvicem : Thing → Thing → Prop
+
+  /-- `doloMaloAgit m` : "`m` acts with deceit (*dolo malo*)" — P4p72's
+      *"Homo liber nunquam dolo malo ... agit"* (Elwes: "The free man
+      never acts fraudulently"). UNARY. **Reconciled (L4/L7)** with
+      `cumFideAgit m` (the other limb of P4p72 — distinct, neither is
+      the other's negation, no register tie), `bonumTimoreMaliAgit m`
+      (P4p63 — distinct), `creditFecisseLiberoDecreto` (P3 relation —
+      distinct) and `Homo m`/`exDuctuRationisAgit m` (the free-man
+      homing). No `Dolus` element exists; *dolo malo* is folded into the
+      name. **Disclosed (L7)**: *nunquam* is the theorem's negation
+      `¬ doloMaloAgit m`, NOT a temporal operator; no modality (GAP-33
+      family). Vocabulary, no constraint. Registry row ont4-doloMaloAgit.
+      -/
+  doloMaloAgit : Thing → Prop
+
+  /-- `cumFideAgit m` : "`m` acts in good faith (*cum fide*)" — P4p72's
+      *"sed semper cum fide agit"* (Elwes: "but always in good faith").
+      UNARY. **Reconciled (L4/L7)** with `doloMaloAgit m` (the other limb
+      of P4p72 — distinct field, NOT its negation, L8; the theorem
+      asserts both `¬ doloMaloAgit m` and `cumFideAgit m`) and
+      `bonumTimoreMaliAgit m` (distinct). No `Fides` element exists;
+      *cum fide* is folded into the name. **Disclosed (L7)**: *semper*
+      is asserted as the field, NOT a temporal operator (cf. P4p42's
+      disclosure). Vocabulary, no constraint. Registry row
+      ont4-cumFideAgit. -/
+  cumFideAgit : Thing → Prop
+
+  /-- `magisLiberInCivitateQuamInSolitudine m` : "`m` is more free in a
+      state (where he lives by common decree) than in solitude (where he
+      obeys himself alone)" — P4p73's *"Homo qui ratione ducitur magis
+      in civitate ubi ex communi decreto vivit quam in solitudine ubi
+      sibi soli obtemperat, liber est"* (Elwes: "The man, who is guided
+      by reason, is more free in a State, where he lives under a general
+      system of law, than in solitude, where he is independent").
+      UNARY. **Reconciled (L4/L8)** with `Homo m` and
+      `exDuctuRationisAgit m` (the free-man homing of the subject
+      *Homo qui ratione ducitur* — the conclusion's comparative freedom
+      is a SEPARATE predicate, NOT identified with `exDuctuRationisAgit`),
+      `Virtus h` (D8 — distinct) and `naturaConvenit`/`communeHabetCumNatura`
+      (distinct; no `Civitas`/`Solitudo` element exists). **Disclosed
+      (L7/L11)**: the two *ubi* clauses (living by common decree / obeying
+      oneself alone) are the descriptions of the two relata and are
+      folded into the doc/name (the field carries the comparative
+      freedom); *magis* has no degree measure (GAP-47 family); no
+      political-community relation exists. Vocabulary, no constraint.
+      Registry row ont4-magisLiberInCivitateQuamInSolitudine. -/
+  magisLiberInCivitateQuamInSolitudine : Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]

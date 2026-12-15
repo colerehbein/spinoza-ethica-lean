@@ -69,7 +69,9 @@
   `witness_41`–`witness_46` (the opening), `witness_47`–`witness_415`
   (P4p7–P4p15), `witness_416`–`witness_425` (P4p16–P4p25),
   `witness_426`–`witness_435` (P4p26–P4p35), `witness_436`–`witness_445`
-  (P4p36–P4p45) and `witness_446`–`witness_455` (P4p46–P4p55).
+  (P4p36–P4p45), `witness_446`–`witness_455` (P4p46–P4p55),
+  `witness_456`–`witness_465` (P4p56–P4p65) and `witness_466`–`witness_473`
+  (P4p66–P4p73).
 
   Graphs widened or added for the P4p16–P4p25 witnesses (all disclosed,
   none a claim about Spinoza): `aversatur` (`mindW`/`badW`) and `cupit`
@@ -287,8 +289,38 @@
   is at `affW1`, kept apart from `Cupiditas` (`cupW`/`thingW`) precisely
   because P4p44's `excessumHabet` graph covers the `Cupiditas` elements and
   P4p61 asserts non-excess; `witness_458`'s `Gloria affW1` uses the widened
-  `imaginaturLaudari mindW thingW`; `witness_456` calls `prop_455` and
-  `witness_452`'s `affW1` still doubles as joy/self-approval. -/
+  `imaginaturLaudari mindW thingW`;  `witness_456` calls `prop_455` and
+  `witness_452`'s `affW1` still doubles as joy/self-approval.
+
+  **Graphs added or widened for the P4p66–P4p73 witnesses (all disclosed,
+  none a claim about Spinoza).** The thirteen new vocabulary fields are
+  narrow graphs: `bonumFuturumMajusQuamPraesens` at `(goodW, mindW)`,
+  `malumPraesensMinusQuamFuturum` at `(badW, badW)`,
+  `deNullaReMinusQuamDeMorteCogitat`, `sapientiaNonMortisSedVitaeMeditatioEst`,
+  `liberNascitur`, `nullumBoniEtMaliConceptumFormat`,
+  `aequeMagnaVirtusInDeclinandisSuperandisPericulis`, `vivitInterIgnaros`,
+  `beneficiaIgnarorumDeclinareStudet`, `cumFideAgit` and
+  `magisLiberInCivitateQuamInSolitudine` at `mindW`,
+  `gratissimusErgaInvicem` at `(mindW, mindW)`, and `doloMaloAgit` at
+  `mind2W` (so P4p72's negation at `mindW` is non-vacuous). **No existing
+  graph was widened or narrowed** (0 widened from `False`, 0 widened from
+  an inhabited graph). Every theorem `witness_466`–`witness_473` fires with
+  its premises and conclusion inhabited (P4p66 at `mindW`; P4p67 at `mindW`;
+  P4p68 at `mindW`; P4p69 at `mindW`; P4p70 at `mindW`; P4p71 at
+  `(mindW, mindW)`; P4p72 at `mindW`; P4p73 at `mindW`).
+
+  **Disclosed diagonal/reflexive trivialities (P4p66–P4p73).**
+  `witness_466` instantiates the two evils on the DIAGONAL `u = v = badW`
+  (the only `MalumIV` element) while the two goods are off-diagonal
+  (`goodW`, `mindW`); `witness_471` fires on the DIAGONAL `(mindW, mindW)`
+  because only `mindW` is a `Homo` on this world (no second free man);
+  `witness_472`'s non-vacuity for `¬ doloMaloAgit mindW` uses `mind2W`
+  (not a `Homo`) as the sole deceit element. The free man *homo liber* is
+  represented by `Homo m` + `exDuctuRationisAgit m` (the text's own
+  definition in 4p67/4p68); no separate `liber` predicate is introduced,
+  while `liberNascitur` and `magisLiberInCivitateQuamInSolitudine` are the
+  two places where the text's *liber* vocabulary is itself a field.
+  -/
 
 import Ethica.Pars4.Propositions
 
@@ -690,6 +722,19 @@ instance pars4WorldP4 : Pars4World P4w where
   majusBonum x y := x = P4w.goodW ∧ y = P4w.mindW
   minusMalum x y := x = P4w.badW ∧ y = P4w.badW
   exRationisDuctuSequitur m x := m = P4w.mindW ∧ (x = P4w.goodW ∨ x = P4w.badW)
+  bonumFuturumMajusQuamPraesens x y := x = P4w.goodW ∧ y = P4w.mindW
+  malumPraesensMinusQuamFuturum x y := x = P4w.badW ∧ y = P4w.badW
+  deNullaReMinusQuamDeMorteCogitat m := m = P4w.mindW
+  sapientiaNonMortisSedVitaeMeditatioEst m := m = P4w.mindW
+  liberNascitur m := m = P4w.mindW
+  nullumBoniEtMaliConceptumFormat m := m = P4w.mindW
+  aequeMagnaVirtusInDeclinandisSuperandisPericulis m := m = P4w.mindW
+  vivitInterIgnaros m := m = P4w.mindW
+  beneficiaIgnarorumDeclinareStudet m := m = P4w.mindW
+  gratissimusErgaInvicem m n := m = P4w.mindW ∧ n = P4w.mindW
+  doloMaloAgit m := m = P4w.mind2W
+  cumFideAgit m := m = P4w.mindW
+  magisLiberInCivitateQuamInSolitudine m := m = P4w.mindW
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -1795,5 +1840,83 @@ theorem witness_465 :
       rcases hmaj' with ⟨rfl, rfl⟩
       rcases hmin' with ⟨rfl, rfl⟩
       exact ⟨⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inr rfl⟩⟩)
+
+
+/-! ## P4p66–P4p73 witnesses (the free-man block closing Part IV) -/
+
+/-- **P4p66 fires on `P4w`**: `mindW` (a `Homo`) pursues the future greater
+    good `goodW` before the present lesser good `mindW`, and the present
+    lesser evil `badW` before the future greater evil `badW`. DISCLOSED: the
+    two evils are DIAGONAL (`u = v = badW`, the only `MalumIV` element);
+    `malumPraesensMinusQuamFuturum` holds only at that pair, while the two
+    goods are off-diagonal (`goodW`, `mindW`). -/
+theorem witness_466 :
+    exRationisDuctuSequitur P4w.mindW P4w.goodW ∧
+      exRationisDuctuSequitur P4w.mindW P4w.badW :=
+  prop_466_futurumBonumMajusPraesensMalumMinus P4w.mindW P4w.goodW P4w.mindW
+    P4w.badW P4w.badW rfl (Or.inl rfl) (Or.inr rfl) rfl rfl
+    ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
+    (fun m' x' y' u' v' hm' _ _ _ _ hbmaj' hhmin' => by
+      rcases hm' with rfl
+      rcases hbmaj' with ⟨rfl, rfl⟩
+      rcases hhmin' with ⟨rfl, rfl⟩
+      exact ⟨⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inr rfl⟩⟩)
+
+/-- **P4p67 fires on `P4w`**: the free man `mindW` (`Homo` + reason-led)
+    thinks of nothing less than death and his wisdom is a meditation not of
+    death but of life. -/
+theorem witness_467 :
+    deNullaReMinusQuamDeMorteCogitat P4w.mindW ∧
+      sapientiaNonMortisSedVitaeMeditatioEst P4w.mindW :=
+  prop_467_homoLiberDeMorteMinusCogitat P4w.mindW rfl rfl
+    (fun m' hm' _ => by rcases hm' with rfl; rfl)
+    (fun m' hm' _ => by rcases hm' with rfl; rfl)
+
+/-- **P4p68 fires on `P4w`**: `mindW` (a `Homo`) is born free and remains
+    free (reason-led), and therefore forms no concept of good and evil. -/
+theorem witness_468 : nullumBoniEtMaliConceptumFormat P4w.mindW :=
+  prop_468_siLiberNascereturNullumBoniMaliConceptum P4w.mindW rfl rfl rfl
+    (fun m' hm' _ _ => by rcases hm' with rfl; rfl)
+
+/-- **P4p69 fires on `P4w`**: the free man `mindW`'s virtue is equally great
+    in declining as in overcoming dangers. -/
+theorem witness_469 :
+    aequeMagnaVirtusInDeclinandisSuperandisPericulis P4w.mindW :=
+  prop_469_hominisLiberiVirtusAequeMagna P4w.mindW rfl rfl
+    (fun m' hm' _ => by rcases hm' with rfl; rfl)
+
+/-- **P4p70 fires on `P4w`**: the free man `mindW` who lives among the
+    ignorant strives to avoid their favours. -/
+theorem witness_470 : beneficiaIgnarorumDeclinareStudet P4w.mindW :=
+  prop_470_homoLiberInterIgnarosBeneficiaDeclinat P4w.mindW rfl rfl rfl
+    (fun m' hm' _ _ => by rcases hm' with rfl; rfl)
+
+/-- **P4p71 fires on `P4w`**: the free man `mindW` is grateful to `mindW`.
+    DISCLOSED: only `mindW` is a `Homo` on this world, so the mutual
+    gratitude fires on the DIAGONAL `(mindW, mindW)`. -/
+theorem witness_471 : gratissimusErgaInvicem P4w.mindW P4w.mindW :=
+  prop_471_soliHominesLiberiGratissimiInvicem P4w.mindW P4w.mindW rfl rfl rfl rfl
+    (fun m' n' hm' hn' _ _ => by
+      rcases hm' with rfl
+      rcases hn' with rfl
+      exact ⟨rfl, rfl⟩)
+
+/-- **P4p72 fires on `P4w`**: the free man `mindW` does NOT act deceitfully
+    (`doloMaloAgit` holds only at `mind2W`, so the negation is non-vacuous)
+    and acts in good faith. -/
+theorem witness_472 : ¬ doloMaloAgit P4w.mindW ∧ cumFideAgit P4w.mindW :=
+  prop_472_homoLiberNunquamDoloMaloSedCumFideAgit P4w.mindW rfl rfl
+    (fun m' hm' _ h => by
+      rcases hm' with rfl
+      exact P4w.noConfusion h)
+    (fun m' hm' _ => by rcases hm' with rfl; rfl)
+
+/-- **P4p73 fires on `P4w`**: `mindW`, guided by reason, is more free in the
+    state (living by common decree) than in solitude (obeying himself
+    alone). -/
+theorem witness_473 :
+    magisLiberInCivitateQuamInSolitudine P4w.mindW :=
+  prop_473_ratioDuctusInCivitateMagisLiber P4w.mindW rfl rfl
+    (fun m' hm' _ => by rcases hm' with rfl; rfl)
 
 end Ethica.Pars4.Models.Witness

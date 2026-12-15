@@ -1,9 +1,9 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars IV — De servitute humana
-  Propositions P4p1–P4p65 (the opening of Part IV through the free
-  man's love-returning, humility/repentance, the greatest pride/abjection
-  and the good/evil comparisons)
+  Propositions P4p1–P4p73 (the opening of Part IV through the free
+  man's love-returning, humility/repentance, the greatest pride/abjection,
+  the good/evil comparisons, and the free-man block closing Part IV)
 
   Sources: texts/ethica4_la.txt (Latin Library, public domain);
   texts/en_part4_elwes.txt (Elwes 1883, public domain). Citation
@@ -114,6 +114,43 @@
            modal words `potest`/`nequit` are bridge licences (GAP-33
            family). Deferred rows: 4p56c, 4p56n, 4p57n, 4p58n, 4p59n,
            4p60n, 4p62n, 4p63n1, 4p63c, 4p63n2, 4p64c, 4p65c.
+    P4p66–P4p73 — priced (13 new fields: the future/present comparisons
+           `bonumFuturumMajusQuamPraesens`/`malumPraesensMinusQuamFuturum`,
+           the death-meditation pair `deNullaReMinusQuamDeMorteCogitat`/
+           `sapientiaNonMortisSedVitaeMeditatioEst`, `liberNascitur`/
+           `nullumBoniEtMaliConceptumFormat`, the virtue claim
+           `aequeMagnaVirtusInDeclinandisSuperandisPericulis`, the
+           ignorant-society pair `vivitInterIgnaros`/
+           `beneficiaIgnarorumDeclinareStudet`, `gratissimusErgaInvicem`,
+           the fidelity pair `doloMaloAgit`/`cumFideAgit`, and the
+           comparative freedom field `magisLiberInCivitateQuamInSolitudine`);
+           no CONSUMED claims (each demonstration's cited step is priced
+           in the named bridges, including deferred 4p63c, 4p64c, 4p31c,
+           4p35c1, 4p37n2, 4p66n — see the per-theorem docs). The free man
+           *homo liber* is represented by `Homo m` + `exDuctuRationisAgit m`
+           (the text's own definition: 4p67 *qui ex solo rationis dictamine
+           vivit*, 4p68 *qui sola ducitur ratione*); no separate `liber`
+           predicate is introduced (L4/L8, disclosed); P4p68's *liber
+           nascitur* adds `liberNascitur` and P4p73's comparative *magis
+           liber* is its own field. EXISTING-vocabulary use: P4p66 reuses
+           `Bonum`/`MalumIV` and `exRationisDuctuSequitur` (P4p65); P4p69
+           reconciles with D8 `Virtus` (not identified); P4p71 reconciles
+           with 3ad34 `Gratia` (not identified). Disclosed: P4p66's
+           *appetemus* carried by `exRationisDuctuSequitur` (not `cupit`),
+           *præ* orientation in the comparisons, temporal layer absent
+           (GAP-25 family); P4p67's *mortis metu* / *timor* family and
+           *cogitat* as vocabulary; P4p68's *si ... nascerentur* as
+           implication not modal operator, *quamdiu liberi* as
+           `exDuctuRationisAgit`; P4p69's *æque magna* no degree measure
+           (GAP-47 family), no `fortitudo`/`animositas`/`victoria sui`
+           field (3p59s priced); P4p70's *quantum potest* a bridge licence
+           (GAP-33 family); P4p71's *soli* a subject restriction (no
+           exclusivity claim); P4p72's *nunquam* = negation, *semper* =
+           assertion, not temporal operators; P4p73's comparative *magis*
+           and *ubi* descriptions folded. Deferred rows: 4p66c, 4p66n,
+           4p68n, 4p69c, 4p69n, 4p70n, 4p71n, 4p72n, 4p73n, and the Part IV
+           APPENDIX (Capita I–XXXII, row 4app; the part closes with *Finis
+           quartæ partis*).
 -/
 
 import Ethica.Pars4.Definitions
@@ -3945,6 +3982,403 @@ theorem prop_465_deDuobusBonisMajusMinusMalum
       exRationisDuctuSequitur m' g1' ∧ exRationisDuctuSequitur m' e1') :
     exRationisDuctuSequitur m g1 ∧ exRationisDuctuSequitur m e1 :=
   hsequitur m g1 g2 e1 e2 hm hg1 hg2 hmaj he1 he2 hmin
+
+/-- **Prop. IV.66** — of two goods we pursue the greater future before the
+    lesser present, and of two evils the lesser present before the greater
+    future, under the guidance of reason (registry row 4p66).
+
+    LA: *Bonum majus futurum præ minore præsenti et malum præsens minus præ
+    majore futuro ex rationis ductu appetemus.*
+    EN (Elwes): "We may, under the guidance of reason, seek a greater good
+    in the future in preference to a lesser good in the present, and we may
+    seek a lesser evil in the present in preference to a greater evil in the
+    future."
+
+    Demonstratio (quoted, close): *Si mens rei futuræ adæquatam posset
+    habere cognitionem, eodem affectu erga rem futuram ac erga præsentem
+    afficeretur (per propositionem 62 hujus); quare quatenus ad ipsam
+    rationem attendimus, ut in hac propositione nos facere supponimus, res
+    eadem est sive majus bonum vel malum futurum sive præsens supponatur ac
+    proinde (per propositionem 65 hujus) bonum futurum majus præ minore
+    præsenti etc. appetemus. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the two existing
+    `exRationisDuctuSequitur m x` and `exRationisDuctuSequitur m u`
+    predications (the P4p65 pursuit field, reused) from `Homo m`, `Bonum x`,
+    `Bonum y`, `MalumIV u`, `MalumIV v`, the two new temporal comparisons
+    `bonumFuturumMajusQuamPraesens x y` and `malumPraesensMinusQuamFuturum
+    u v`, via one §5 bridge (`hex`). The bridge prices the demonstration:
+    P4p62 (equal affection towards future and present; `prop_462` is NOT
+    called — its subject is a mind conceiving a thing, not the
+    future/present comparison of goods and evils), P4p65 (`prop_465` is NOT
+    called — its comparisons `majusBonum`/`minusMalum` are timeless and its
+    conclusion does not carry *futurum*/*præsens*), the *sive … sive*
+    equal-case step, and the *etc.* **VOCABULARY (L4/L7/L8)**: two new
+    two-place comparisons carrying *futurum*/*præsenti* (the register has no
+    temporal layer, GAP-25 family; distinct from `majusBonum`/`minusMalum`,
+    no order axioms, no degree measure, GAP-47 family); the *præ* preference
+    is the orientation of the two-place fields. `exRationisDuctuSequitur`
+    is reused for *appetemus* (disclosed: the P4p19 *appetere* homing `cupit
+    m x` is NOT used here; P4p65's own *appetemus seu sequemur* tied the two
+    words, but this block keeps the pursuit-from-reason field, not `cupit`).
+    **No CONSUMED claim (L5, disclosed)**: both cited propositions (P4p62,
+    P4p65) are priced in `hex`. **Not carried (disclosed)**: the *etc.* of
+    the demonstration. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states the future/present comparison pair; the conclusion conjoins the
+    two pursuits at the future greater good and the present lesser evil.
+    **Corollary 4p66c** (*Malum præsens minus quod est causa majoris futuri
+    boni …*) and **Scholium 4p66n** (*Si igitur hæc cum iis conferantur quæ
+    in hac parte usque ad propositionem 18 de affectuum viribus ostendimus
+    …* — where the free/slave vocabulary is introduced) are deferred — rows
+    4p66c, 4p66n. Registry row 4p66. -/
+theorem prop_466_futurumBonumMajusPraesensMalumMinus
+    (m x y u v : Thing) (hm : Homo m)
+    (hx : Bonum x) (hy : Bonum y) (hu : MalumIV u) (hv : MalumIV v)
+    (hbmaj : bonumFuturumMajusQuamPraesens x y)
+    (hhmin : malumPraesensMinusQuamFuturum u v)
+    (hex : ∀ (m' x' y' u' v' : Thing), Homo m' → Bonum x' → Bonum y' →
+      MalumIV u' → MalumIV v' → bonumFuturumMajusQuamPraesens x' y' →
+      malumPraesensMinusQuamFuturum u' v' →
+      exRationisDuctuSequitur m' x' ∧ exRationisDuctuSequitur m' u') :
+    exRationisDuctuSequitur m x ∧ exRationisDuctuSequitur m u :=
+  hex m x y u v hm hx hy hu hv hbmaj hhmin
+
+/-- **Prop. IV.67** — a free man thinks of death least of all things, and
+    his wisdom is a meditation not of death but of life (registry row 4p67).
+
+    LA: *Homo liber de nulla re minus quam de morte cogitat et ejus sapientia
+    non mortis sed vitæ meditatio est.*
+    EN (Elwes): "A free man thinks of death least of all things ; and his
+    wisdom is a meditation not of death but of life."
+
+    Demonstratio (quoted, close): *Homo liber hoc est qui ex solo rationis
+    dictamine vivit, mortis metu non ducitur (per propositionem 63 hujus)
+    sed bonum directe cupit (per corollarium ejusdem propositionis) hoc est
+    (per propositionem 24 hujus) agere, vivere, suum esse conservare ex
+    fundamento proprium utile quærendi atque adeo nihil minus quam de morte
+    cogitat sed ejus sapientia vitæ est meditatio. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins the two new unary
+    fields `deNullaReMinusQuamDeMorteCogitat m` and
+    `sapientiaNonMortisSedVitaeMeditatioEst m` from `Homo m` and
+    `exDuctuRationisAgit m` (the free-man homing: the demonstration's *Homo
+    liber hoc est qui ex solo rationis dictamine vivit*), via two §5 bridges
+    (`hcogitat`, `hsapientia`). The bridges price the demonstration: P4p63
+    (*mortis metu non ducitur* — `prop_463` is NOT called: its conclusion is
+    `¬ exDuctuRationisAgit m` from `metuDucitur m` and `bonumTimoreMaliAgit
+    m`, and P4p67's subject is the reason-led man, so the contrapositive
+    cannot be obtained without an extra premise; priced), the DEFERRED
+    corollary 4p63c (*bonum directe cupit*), P4p24 (*agere, vivere, suum
+    esse conservare ex fundamento proprium utile quærendi*), and *Cupiditas*
+    D1. **VOCABULARY (L4/L7/L9)**: two new unary fields; the *timor mortis*
+    vocabulary is reconciled — `Metus` (3ad13) and `Timor` (3ad39) are
+    distinct Pars III affect defs, `metuDucitur` (P4p63) is the fear-led
+    predicate; none is identified with *cogitat* (L8/L9), and no `Mors`
+    element exists; *non mortis sed vitæ* is folded into the second field's
+    name preserving the contrast; *minus quam* has no degree measure
+    (GAP-47 family); `cogitat` is a vocabulary predicate, not a cognition
+    relation. **No CONSUMED claim (L5, disclosed)**: P4p63, 4p63c
+    (deferred), P4p24 and D1 are all priced. **NAME VS CONCLUSION (flagged,
+    L11)**: the name states the first limb only; the conclusion conjoins
+    both limbs at `m`. No corollary and no scholium at P4p67 (verified).
+    Registry row 4p67. -/
+theorem prop_467_homoLiberDeMorteMinusCogitat
+    (m : Thing) (hm : Homo m) (hl : exDuctuRationisAgit m)
+    (hcogitat : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      deNullaReMinusQuamDeMorteCogitat m')
+    (hsapientia : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      sapientiaNonMortisSedVitaeMeditatioEst m') :
+    deNullaReMinusQuamDeMorteCogitat m ∧
+      sapientiaNonMortisSedVitaeMeditatioEst m :=
+  ⟨hcogitat m hm hl, hsapientia m hm hl⟩
+
+/-- **Prop. IV.68** — if men were born free, they would, so long as they
+    remained free, form no conception of good and evil (registry row 4p68).
+
+    LA: *Si homines liberi nascerentur, nullum boni et mali formarent
+    conceptum quamdiu liberi essent.*
+    EN (Elwes): "If men were born free, they would, so long as they remained
+    free, form no conception of good and evil."
+
+    Demonstratio (quoted, close): *Illum liberum esse dixi qui sola ducitur
+    ratione; qui itaque liber nascitur et liber manet, non nisi adæquatas
+    ideas habet ac proinde mali conceptum habet nullum (per corollarium
+    propositionis 64 hujus) et consequenter (nam bonum et malum correlata
+    sunt) neque boni. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary
+    `nullumBoniEtMaliConceptumFormat m` from `Homo m`, the new hypothesis
+    field `liberNascitur m`, and `exDuctuRationisAgit m` (the *liber manet*
+    / *quamdiu liberi essent* condition, the free-man homing), via one §5
+    bridge (`hnullum`). The bridge prices the demonstration: the definition
+    *Illum liberum esse dixi qui sola ducitur ratione*, the *non nisi
+    adæquatas ideas habet* step, the DEFERRED corollary 4p64c (*mali
+    conceptum habet nullum*), and the *bonum et malum correlata sunt* step.
+    **VOCABULARY (L4/L7/L9)**: two new unary fields; `liberNascitur` carries
+    the counterfactual birth hypothesis (birth is not encoded by the
+    free-man homing; the *si ... nascerentur* is the theorem's implication,
+    not a modal/counterfactual operator, GAP-33 family); the
+    EPISTEMIC *conceptum formare* is in the field name (L9) and distinct
+    from `cognitioBoniEtMali` (P4p8), `cognitioMali`/`inadaequataCognitio`
+    (P4p64), `Bonum` (D1), `MalumIV` (D2) — no register tie. **No CONSUMED
+    claim (L5, disclosed)**: the demonstration cites 4p64c (DEFERRED row
+    4p64c) and the *correlata* step — priced in `hnullum`. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states the conditional; the
+    conclusion is the unary field at `m` from the hypothesis fields.
+    **Scholium 4p68n** (*Hujus propositionis hypothesin falsam esse …*,
+    including the Moses / first-man passage) is deferred — row 4p68n.
+    Registry row 4p68. -/
+theorem prop_468_siLiberNascereturNullumBoniMaliConceptum
+    (m : Thing) (hm : Homo m) (hln : liberNascitur m)
+    (hliber : exDuctuRationisAgit m)
+    (hnullum : ∀ m' : Thing, Homo m' → liberNascitur m' →
+      exDuctuRationisAgit m' → nullumBoniEtMaliConceptumFormat m') :
+    nullumBoniEtMaliConceptumFormat m :=
+  hnullum m hm hln hliber
+
+/-- **Prop. IV.69** — the virtue of a free man is seen to be as great when
+    it declines dangers as when it overcomes them (registry row 4p69).
+
+    LA: *Hominis liberi virtus æque magna cernitur in declinandis quam in
+    superandis periculis.*
+    EN (Elwes): "The virtue of a free man is seen to be as great, when it
+    declines dangers, as when it overcomes them."
+
+    Demonstratio (quoted, close): *Affectus coerceri nec tolli potest nisi
+    affectu contrario et fortiore affectu coercendo (per propositionem 7
+    hujus). At cæca audacia et metus affectus sunt qui æque magni possunt
+    concipi (per propositiones 5 et 3 hujus). Ergo æque magna animi virtus
+    seu fortitudo (hujus definitionem vide in scholio propositionis 59
+    partis III) requiritur ad audaciam quam ad metum coercendum hoc est (per
+    definitiones 40 et 41 affectuum) homo liber eadem animi virtute
+    pericula declinat qua eadem superare tentat. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary
+    `aequeMagnaVirtusInDeclinandisSuperandisPericulis m` from `Homo m` and
+    `exDuctuRationisAgit m` (the free-man homing), via one §5 bridge
+    (`haeque`). The bridge prices the whole demonstration: P4p7 (an affect is
+    checked only by a contrary stronger affect — `prop_47` is NOT called:
+    its conclusion `coerceturPer` is over affect elements, not the free
+    man's virtue), P4p5 and P4p3 (blind daring and fear are affects that can
+    be conceived equally great — priced), 3p59s (the definition of *animi
+    virtus seu fortitudo* — no `fortitudo`/`animositas` field exists), and
+    affect defs 40 and 41 (audacity, pusillanimity — `Audacia` 3ad40 and
+    `Pusillanimitas` 3ad41 exist as affect defs, distinct, no register tie
+    to this predicate). **VOCABULARY (L4/L7/L8)**: one new unary field; it
+    is NOT D8's `Virtus` (a man's virtue; this is the equal-greatness claim
+    about its two modes, no tie); *æque magna* has no degree measure
+    (GAP-47 family); *declinandis*/*superandis periculis* are folded into
+    the name; no `victoria sui` / `animi virtus` term exists (disclosed).
+    **No CONSUMED claim (L5, disclosed)**: P4p7, P4p5, P4p3, 3p59s and
+    affect defs 40/41 are priced in `haeque`. **NAME VS CONCLUSION
+    (flagged, L11)**: the name states the equal greatness of virtue in the
+    two modes; the conclusion is the field at `m`. **Corollary 4p69c**
+    (*Homini igitur libero æque magnæ animositati fuga in tempore ac pugna
+    ducitur …*) and **Scholium 4p69n** (*Quid animositas sit vel quid per
+    ipsam intelligam … Per periculum autem id omne intelligo …*) are
+    deferred — rows 4p69c, 4p69n. Registry row 4p69. -/
+theorem prop_469_hominisLiberiVirtusAequeMagna
+    (m : Thing) (hm : Homo m) (hl : exDuctuRationisAgit m)
+    (haeque : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      aequeMagnaVirtusInDeclinandisSuperandisPericulis m') :
+    aequeMagnaVirtusInDeclinandisSuperandisPericulis m :=
+  haeque m hm hl
+
+/-- **Prop. IV.70** — a free man living among the ignorant strives, as far
+    as he can, to avoid their favours (registry row 4p70).
+
+    LA: *Homo liber qui inter ignaros vivit, eorum quantum potest beneficia
+    declinare studet.*
+    EN (Elwes): "The free man, who lives among the ignorant, strives, as far
+    as he can, to avoid receiving favours from them."
+
+    Demonstratio (quoted, close): *Unusquisque ex suo ingenio judicat quid
+    bonum sit (vide scholium propositionis 39 partis III); ignarus igitur
+    qui in aliquem beneficium contulit, id ex suo ingenio æstimabit et si
+    minoris ab eo cui datum est æstimari videt, contristabitur (per
+    propositionem 42 partis III). At homo liber reliquos homines amicitia
+    sibi jungere (per propositionem 37 hujus) nec paria hominibus beneficia
+    ex eorum affectu referre sed se et reliquos libero rationis judicio
+    ducere et ea tantum agere studet quæ ipse prima esse novit: ergo homo
+    liber ne ignaris odio sit et ne eorum appetitui sed soli rationi
+    obsequatur, eorum beneficia quantum potest declinare conabitur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary
+    `beneficiaIgnarorumDeclinareStudet m` from `Homo m`,
+    `exDuctuRationisAgit m` (the free-man homing) and the new situational
+    field `vivitInterIgnaros m` (the subject's *qui inter ignaros vivit*),
+    via one §5 bridge (`hdec`). The bridge prices the whole demonstration:
+    3p39s (*quisque ex suo ingenio judicat quid bonum sit*), 3p42 (the
+    ignorant benefactor's sadness at under-estimation), P4p37 (the free man
+    joins others in friendship — `prop_437` is NOT called: its conclusion is
+    `cupitBonumAlteri`, not avoidance of favours), and the *ne ignaris odio
+    sit* / *ne eorum appetitui sed soli rationi obsequatur* clauses.
+    **VOCABULARY (L4/L7)**: two new unary fields; `vivitInterIgnaros` is a
+    situational predicate kept apart from the free-man homing; the *eorum*
+    refers to the *ignari* (no `Ignarus` element); *quantum potest* is the
+    bridge's capability licence (GAP-33 family), NOT a field; *studet* is
+    in the name. **No CONSUMED claim (L5, disclosed)**: 3p39s, 3p42 and
+    P4p37 are priced. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    the avoidance-striving; the conclusion is the unary field at `m` from
+    the subject conditions. **Scholium 4p70n** (*Dico "quantum potest" …*,
+    with the caution about accepting and declining favours) is deferred —
+    row 4p70n. Registry row 4p70. -/
+theorem prop_470_homoLiberInterIgnarosBeneficiaDeclinat
+    (m : Thing) (hm : Homo m) (hl : exDuctuRationisAgit m)
+    (hign : vivitInterIgnaros m)
+    (hdec : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      vivitInterIgnaros m' → beneficiaIgnarorumDeclinareStudet m') :
+    beneficiaIgnarorumDeclinareStudet m :=
+  hdec m hm hl hign
+
+/-- **Prop. IV.71** — only free men are thoroughly grateful one to another
+    (registry row 4p71).
+
+    LA: *Soli homines liberi erga invicem gratissimi sunt.*
+    EN (Elwes): "Only free men are thoroughly grateful one to another."
+
+    Demonstratio (quoted, close): *Soli homines liberi sibi invicem
+    utilissimi sunt et maxima amicitiæ necessitudine invicem junguntur (per
+    propositionem 35 hujus et I ejus corollarium) parique amoris studio
+    sibi invicem benefacere conantur (per propositionem 37 hujus) adeoque
+    (per 34 affectuum definitionem) soli homines liberi erga se invicem
+    gratissimi sunt. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new two-place
+    `gratissimusErgaInvicem m n` from `Homo m`, `Homo n`,
+    `exDuctuRationisAgit m` and `exDuctuRationisAgit n` (the free-man
+    homing for both *homines liberi*), via one §5 bridge (`hgrat`). The
+    bridge prices the whole demonstration: P4p35 and its corollary 1
+    (`prop_435` states `naturaConvenit m n`, NOT mutual usefulness or
+    gratitude; 4p35c1 is a DEFERRED row), P4p37 (mutual love-benefaction —
+    `prop_437` states `cupitBonumAlteri`, not gratitude), and affect def 34
+    (`Gratia` 3ad34). **VOCABULARY (L4/L7/L11)**: one new two-place field;
+    `gratissimusErgaInvicem` is a person-level relational predicate, NOT
+    `Gratia` (the affect def, distinct, no tie); *soli* is read as the
+    subject restriction (free men are the grateful ones) and the theorem
+    does not encode an exclusivity claim that non-free men cannot be
+    grateful — disclosed (L7/L11); *erga invicem* is the mutual relation;
+    *gratissimi* superlative has no degree measure (GAP-47 family). **No
+    CONSUMED claim (L5, disclosed)**: P4p35, 4p35c1 (deferred), P4p37 and
+    3ad34 are priced. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    the mutual gratitude of free men; the conclusion is the two-place field
+    at the pair `(m, n)`. **Scholium 4p71n** (*Gratia quam homines qui cæca
+    cupiditate ducuntur …*, on ingratitude) is deferred — row 4p71n.
+    Registry row 4p71. -/
+theorem prop_471_soliHominesLiberiGratissimiInvicem
+    (m n : Thing) (hm : Homo m) (hn : Homo n)
+    (hlm : exDuctuRationisAgit m) (hln : exDuctuRationisAgit n)
+    (hgrat : ∀ (m' n' : Thing), Homo m' → Homo n' →
+      exDuctuRationisAgit m' → exDuctuRationisAgit n' →
+      gratissimusErgaInvicem m' n') :
+    gratissimusErgaInvicem m n :=
+  hgrat m n hm hn hlm hln
+
+/-- **Prop. IV.72** — a free man never acts with deceit, but always in good
+    faith (registry row 4p72).
+
+    LA: *Homo liber nunquam dolo malo sed semper cum fide agit.*
+    EN (Elwes): "The free man never acts fraudulently, but always in good
+    faith."
+
+    Demonstratio (quoted, close): *Si liber homo quicquam dolo malo
+    quatenus liber est, ageret, id ex dictamine rationis ageret (nam
+    eatenus tantum liber a nobis appellatur) atque adeo dolo malo agere
+    virtus esset (per propositionem 24 hujus) et consequenter (per eandem
+    propositionem) unicuique ad suum esse conservandum consultius esset
+    dolo malo agere hoc est (ut per se notum) hominibus consultius esset
+    verbis solummodo convenire, re autem invicem esse contrarios, quod (per
+    corollarium propositionis 31 hujus) est absurdum. Ergo homo liber etc.
+    Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion conjoins `¬ doloMaloAgit m` and
+    `cumFideAgit m` (two new unary fields) from `Homo m` and
+    `exDuctuRationisAgit m` (the free-man homing), via two §5 bridges
+    (`hnon`, `hfide`). The bridges price the whole reductio: P4p24 (*ex
+    dictamine rationis ageret* / *dolo malo agere virtus esset* — `prop_424`
+    is NOT called: its conclusion is the *ex virtute*/*ex ductu rationis*
+    equivalence, not the deceit-virtue step), the *per se notum* absurdity,
+    and the DEFERRED corollary 4p31c (men who agree only in words and are
+    opposed in deed). **VOCABULARY (L4/L7/L8)**: two new unary fields;
+    `doloMaloAgit` and `cumFideAgit` are distinct and NOT each other's
+    negation (the theorem asserts both limbs; `¬ doloMaloAgit` is not a
+    definitional unfolding of `cumFideAgit`); *nunquam* is read as the
+    negation of `doloMaloAgit` (not a temporal operator), *semper* as the
+    assertion of `cumFideAgit` (not a temporal operator) — disclosed (L7);
+    no `Dolus`/`Fides` element exists. **No CONSUMED claim (L5, disclosed)**:
+    P4p24 and 4p31c (deferred) are priced in the bridges. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states both limbs (*nunquam dolo
+    malo*, *semper cum fide*); the conclusion conjoins the negated deceit
+    and the good-faith action at `m`. **Scholium 4p72n** (*Si jam quæratur
+    quid si homo se perfidia a præsenti mortis periculo posset liberare …*)
+    is deferred — row 4p72n. Registry row 4p72. -/
+theorem prop_472_homoLiberNunquamDoloMaloSedCumFideAgit
+    (m : Thing) (hm : Homo m) (hl : exDuctuRationisAgit m)
+    (hnon : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      ¬ doloMaloAgit m')
+    (hfide : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      cumFideAgit m') :
+    ¬ doloMaloAgit m ∧ cumFideAgit m :=
+  ⟨hnon m hm hl, hfide m hm hl⟩
+
+/-- **Prop. IV.73** — the man who is guided by reason is more free in a
+    state where he lives under a common decree than in solitude where he
+    obeys himself alone (registry row 4p73).
+
+    LA: *Homo qui ratione ducitur magis in civitate ubi ex communi decreto
+    vivit quam in solitudine ubi sibi soli obtemperat, liber est.*
+    EN (Elwes): "The man, who is guided by reason, is more free in a State,
+    where he lives under a general system of law, than in solitude, where he
+    is independent."
+
+    Demonstratio (quoted, close): *Homo qui ratione ducitur, non ducitur
+    metu ad obtemperandum (per propositionem 63 hujus) sed quatenus suum
+    esse ex rationis dictamine conservare conatur hoc est (per scholium
+    propositionis 66 hujus) quatenus libere vivere conatur, communis vitæ
+    et utilitatis rationem tenere (per propositionem 37 hujus) et
+    consequenter (ut in scholio II propositionis 37 hujus ostendimus) ex
+    communi civitatis decreto vivere cupit. Cupit ergo homo qui ratione
+    ducitur, ut liberius vivat, communia civitatis jura tenere. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the new unary
+    `magisLiberInCivitateQuamInSolitudine m` from `Homo m` and
+    `exDuctuRationisAgit m` (the subject *Homo qui ratione ducitur*), via
+    one §5 bridge (`hliber`). The bridge prices the whole demonstration:
+    P4p63 (*non ducitur metu ad obtemperandum* — `prop_463` is NOT called:
+    its conclusion is `¬ exDuctuRationisAgit m`, while this subject has
+    `exDuctuRationisAgit m`; priced), the DEFERRED scholarship of 4p66n
+    (*quatenus libere vivere conatur*), P4p37 (*communis vitæ et utilitatis
+    rationem tenere* — `prop_437` states `cupitBonumAlteri`, not the civil
+    decree), and the DEFERRED scholium II of P4p37 (4p37n2, *ex communi
+    civitatis decreto vivere cupit*). **VOCABULARY (L4/L7/L8)**: one new
+    unary field; it is a comparative freedom predicate, NOT identified with
+    `exDuctuRationisAgit m` (the free-man homing of the subject) or D8
+    `Virtus`; *magis* has no degree measure (GAP-47 family); the two *ubi*
+    descriptions (*ex communi decreto vivit* / *sibi soli obtemperat*) are
+    folded into the doc; no `Civitas`/`Solitudo` element exists.
+    **No CONSUMED claim (L5, disclosed)**: P4p63, 4p66n (deferred), P4p37 and
+    4p37n2 (deferred) are priced in `hliber`. **NAME VS CONCLUSION (flagged,
+    L11)**: the name states the comparative freedom in state over solitude;
+    the conclusion is the field at `m` from the reason-led subject.
+    **Scholium 4p73n** (*Hæc et similia quæ de vera hominis libertate
+    ostendimus …*, closing remarks of Part IV and the forward reference to
+    Part V) is deferred — row 4p73n. **Part IV APPENDIX** (*Quæ in hac
+    parte de recta vivendi ratione tradidi …*, Capita I–XXXII, ending *Finis
+    quartæ partis*) is deferred — row 4app. Registry row 4p73. -/
+theorem prop_473_ratioDuctusInCivitateMagisLiber
+    (m : Thing) (hm : Homo m) (hl : exDuctuRationisAgit m)
+    (hliber : ∀ m' : Thing, Homo m' → exDuctuRationisAgit m' →
+      magisLiberInCivitateQuamInSolitudine m') :
+    magisLiberInCivitateQuamInSolitudine m :=
+  hliber m hm hl
 
 
 end Ethica.Pars4

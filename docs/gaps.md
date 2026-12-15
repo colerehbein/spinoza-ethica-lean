@@ -5229,6 +5229,114 @@ rows + 12 deferred rows + 10 model rows).
 
 ---
 
+## GAP-64 — P4p66–P4p73: the free-man vocabulary, the future/present comparisons, and the Part IV appendix
+
+**What is encoded.** Pars IV propositions LXVI–LXXIII (rows `4p66`–`4p73`),
+with **13 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p66c`, `4p66n`, `4p68n`, `4p69c`, `4p69n`,
+`4p70n`, `4p71n`, `4p72n`, `4p73n`, and `4app` (the Part IV Appendix,
+Capita I–XXXII, ending *Finis quartæ partis*), and eight model rows
+`cm4_witness466`–`cm4_witness473`.
+Theorems `prop_466_futurumBonumMajusPraesensMalumMinus`,
+`prop_467_homoLiberDeMorteMinusCogitat`,
+`prop_468_siLiberNascereturNullumBoniMaliConceptum`,
+`prop_469_hominisLiberiVirtusAequeMagna`,
+`prop_470_homoLiberInterIgnarosBeneficiaDeclinat`,
+`prop_471_soliHominesLiberiGratissimiInvicem`,
+`prop_472_homoLiberNunquamDoloMaloSedCumFideAgit`,
+`prop_473_ratioDuctusInCivitateMagisLiber`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as such
+per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**The free man (*homo liber*).** No separate `liber` predicate is
+introduced: the text's own demonstrations define *liber* as the
+reason-led man (4p67 *Homo liber hoc est qui ex solo rationis dictamine
+vivit*; 4p68 *Illum liberum esse dixi qui sola ducitur ratione*), so the
+free man is represented by `Homo m` + `exDuctuRationisAgit m` (the
+P4p24 field), disclosed at the fields, theorems and witness header (L4/L8).
+Two places where the text's *liber* vocabulary is itself asserted use new
+fields: `liberNascitur m` (4p68's counterfactual birth hypothesis, birth
+not being in the homing; *si ... nascerentur* is the theorem implication,
+not a modal operator) and `magisLiberInCivitateQuamInSolitudine m`
+(4p73's comparative freedom, deliberately not identified with
+`exDuctuRationisAgit`). *Soli* in 4p71 is read as the subject restriction
+(no exclusivity claim over non-free men encoded), disclosed.
+
+**Consumed (real calls).** None. Every demonstration's cited proposition
+is priced in its named §5 bridge, and the non-consumption is disclosed
+at each row and theorem:
+- `prop_466`: cites P4p62 (`prop_462` is about a mind conceiving a thing,
+  not a future/present comparison of goods/evils) and P4p65 (`prop_465`'s
+  `majusBonum`/`minusMalum` are timeless) — priced.
+- `prop_467`: cites P4p63 (`prop_463` concludes `¬ exDuctuRationisAgit m`
+  from `metuDucitur` + `bonumTimoreMaliAgit`, not contrapositively
+  obtainable here without an extra premise), DEFERRED 4p63c, P4p24 and
+  D1 — priced.
+- `prop_468`: cites DEFERRED 4p64c and the *bonum et malum correlata*
+  step — priced.
+- `prop_469`: cites P4p7 (`prop_47`'s `coerceturPer` is over affect
+  elements, not the free man's virtue), P4p5, P4p3, 3p59s and affect defs
+  40/41 (`Audacia`/`Pusillanimitas`) — priced.
+- `prop_470`: cites 3p39s, 3p42 and P4p37 (`prop_437` concludes
+  `cupitBonumAlteri`, not avoidance of favours) — priced.
+- `prop_471`: cites P4p35 (`prop_435` states `naturaConvenit`), DEFERRED
+  4p35c1, P4p37 and 3ad34 (`Gratia`) — priced.
+- `prop_472`: cites P4p24 (`prop_424` is the *ex virtute*/*ex ductu
+  rationis* equivalence, not the deceit-virtue reductio), DEFERRED 4p31c
+  and the *per se notum* absurdity — priced.
+- `prop_473`: cites P4p63 (`prop_463` concludes the negation of
+  `exDuctuRationisAgit`, while this subject has it), DEFERRED 4p66n,
+  P4p37 and DEFERRED 4p37n2 — priced.
+
+**The new vocabulary (13 fields, each L4-reconciled, anchor at the field
+and row).** P4p66 `bonumFuturumMajusQuamPraesens` and
+`malumPraesensMinusQuamFuturum` (two-place temporal comparisons, distinct
+from P4p65's timeless `majusBonum`/`minusMalum`; no order axioms, no
+degree measure, temporal layer absent — GAP-25/GAP-47). P4p67
+`deNullaReMinusQuamDeMorteCogitat` and
+`sapientiaNonMortisSedVitaeMeditatioEst` (death/life meditation; no `Mors`
+element; *timor mortis* family `Metus`/`Timor`/`metuDucitur` kept distinct;
+the *non mortis sed vitæ* contrast preserved). P4p68 `liberNascitur` and
+`nullumBoniEtMaliConceptumFormat` (epistemic, distinct from P4p8
+`cognitioBoniEtMali` and P4p64 `cognitioMali`/`inadaequataCognitio`).
+P4p69 `aequeMagnaVirtusInDeclinandisSuperandisPericulis` (not D8 `Virtus`;
+no `fortitudo`/`animositas`/`victoria sui` field — 3p59s priced). P4p70
+`vivitInterIgnaros` and `beneficiaIgnarorumDeclinareStudet` (*quantum
+potest* a capability licence, not a field). P4p71 `gratissimusErgaInvicem`
+(two-place; not 3ad34 `Gratia`). P4p72 `doloMaloAgit` and `cumFideAgit`
+(distinct; neither the other's negation; *nunquam* = negation, *semper* =
+assertion, not temporal operators). P4p73
+`magisLiberInCivitateQuamInSolitudine` (comparative freedom; the two *ubi*
+descriptions folded).
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` gains **13 new narrow
+field graphs**, **0 existing graphs widened from `False`**, **0 widened
+from an inhabited graph**, no narrowing. All eight theorems
+(`witness_466`–`witness_473`, rows `cm4_*`) fire with premises and
+conclusions inhabited: P4p66 at `mindW`, P4p67 at `mindW`, P4p68 at
+`mindW`, P4p69 at `mindW`, P4p70 at `mindW`, P4p71 at `(mindW, mindW)`,
+P4p72 at `mindW`, P4p73 at `mindW`. Disclosed diagonals:
+`witness_466` puts the two evils on `u = v = badW` (the only `MalumIV`
+element) while the goods are off-diagonal (`goodW`, `mindW`);
+`witness_471` fires on the diagonal `(mindW, mindW)` (only `mindW` is a
+`Homo`); `witness_472`'s `¬ doloMaloAgit mindW` is non-vacuous via
+`mind2W` (not a `Homo`).
+
+**Part IV appendix.** The Latin text of Part IV has an APPENDIX after
+PROPOSITIO LXXIII (Capita I–XXXII, ending *Finis quartæ partis*): a
+recapitulation of the right way of life, not one of the 73 propositions.
+It is recorded verbatim as deferred row `4app` (kind `corollary`, status
+`deferred`) with its cross-references as the Latin gives, not silently
+omitted.
+
+**Status**: ⏳ open (encoding disclosures; GAP-64). Registry rows
+`4p66`–`4p73` (partial), `4p66c`/`4p66n`/`4p68n`/`4p69c`/`4p69n`/`4p70n`/
+`4p71n`/`4p72n`/`4p73n`/`4app` (deferred), thirteen `ont4-*` rows (proved
+— vocabulary), eight `cm4_*` model rows (proved). Registry 963 → 1002 rows
+(13 vocabulary rows + 8 proposition rows + 10 deferred rows + 8 model rows).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 
