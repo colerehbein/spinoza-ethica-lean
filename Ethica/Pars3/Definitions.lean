@@ -250,6 +250,22 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       Registry row ont3-conatus. -/
   conatus : Thing → Thing → Prop
 
+  /- Inventory note (D26): `perseverare` is HOMED here, not a second
+      relation. The relation-inventory entry `perseverare` was an open
+      hole only because no field carries that name; the clause
+      *"in suo esse perseverare"* is the content clause of `conatus`
+      above, whose anchor sentence is P3p6 and whose doc already records
+      that the clause is carried by the name. There is no object slot to
+      fill: *in suo esse* names the thing's own being, and essences are
+      not Things in this universe (the GAP-30 machinery note). The
+      stem's other occurrences are NOT this clause: 1p24c's *"ut in
+      existendo perseverent"* and 2p45s's *"in existendo perseverat"*
+      say a thing perseveres in existing (duration; GAP-25 family — no
+      temporal layer here), and 3p59's *"perseverandi in ipsius
+      præsentia"* is the lover's remaining in the beloved's presence.
+      All three are disclosed as unencoded persistence, not as a missing
+      relation. -/
+
   /-- `estActualisEssentia c x` : "`c` is the actual essence of `x`" —
       P3p7's *"nihil est præter ipsius rei actualem essentiam"*. Named
       apart from Pars II's `pertinetEssentiae i x` (essence-*belonging*

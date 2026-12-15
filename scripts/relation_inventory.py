@@ -92,8 +92,15 @@ LEMMAS = [
      "substituted: objContinetur <-> ideaOf, so bench witnesses are Iff.rfl"),
     # ---- Part III ----
     ("conatur / conatus", r"conatur|conatus", "conatus", ""),
-    ("perseverare", r"perseverare|perseveret", None,
-     "object of conatus; 'in suo esse' unrepresented"),
+    ("perseverare", r"perseverare|perseveret", "conatus",
+     "CLOSED — HOMED in `conatus` (D26). 'in suo esse perseverare' is the CONTENT CLAUSE of "
+     "the conatus relation, not a second relation: P3p6's sentence is `conatus`'s own anchor "
+     "and its doc discloses the clause is carried by the name. `in suo esse` names the "
+     "thing's own being — essences are not Things, so there is no object slot a binary field "
+     "could fill. The narrow regex counts the III infinitive (6 blocks); the STEM `persever-` "
+     "also occurs at 3p57 and 3p59 ('perseverandi'), and in I/II at 1p24c ('in existendo "
+     "perseverent') and 2p45s ('in existendo perseverat') — ordinary persistence/remaining "
+     "(duration, GAP-25 family), disclosed at row 1p24c"),
     ("opponitur", r"opponitur|opponi", "opponitur",
      "P3p6 step 4 — ADDED in e9458c5; still asserted by the demonstratio, "
      "not derived from anything"),

@@ -5468,7 +5468,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`conatus c x` — 'c is the conatus (endeavour) of x' (P3p6–P3p13). **Vocabulary, not an axiom**; it is the added primitive whose tie to the causal layer is P3p6's whole price (GAP-46). A relation, not a one-place predicate, so P3p7's identity can be stated as a biconditional over `conatus`/`estActualisEssentia`. *Quantum in se est* is ungraded — no degree-of-power measure at this layer. Consumed by 3p6–3p13's theorems."
+      "notes": "`conatus c x` — 'c is the conatus (endeavour) of x' (P3p6–P3p13). **Vocabulary, not an axiom**; it is the added primitive whose tie to the causal layer is P3p6's whole price (GAP-46). A relation, not a one-place predicate, so P3p7's identity can be stated as a biconditional over `conatus`/`estActualisEssentia`. *Quantum in se est* is ungraded — no degree-of-power measure at this layer. Consumed by 3p6–3p13's theorems. Relation-inventory note (D26): the entry `perseverare` is HOMED here, not a missing field — 'in suo esse perseverare' is this relation's content clause (P3p6 is the field's anchor sentence; the clause is carried by the name, disclosed in the field doc). The stem's non-*in suo esse* occurrences (1p24c 'in existendo perseverent', 2p45s 'in existendo perseverat', 3p59 'perseverandi in ipsius præsentia') are persistence/remaining — duration, GAP-25 family — and stay disclosed, not a relation."
     },
     {
       "id": "ont3-estActualisEssentia",
