@@ -4661,7 +4661,8 @@ conclusion does not yield `¬ MalumIV` for the agree-in-nature case);
 `prop_434` prices P4p30's *invicem contrarii* step; `prop_435` prices
 P4p33/P4p34 (mechanised as `prop_433`/`prop_434`, but their conclusions
 are about `naturaDiscrepat`/`contrarius`, not `naturaConvenit`);
-`prop_428`, `prop_429` price the cited P4p23/P4p26/P4p27/P4p8 steps.
+`prop_428`, `prop_429` price the cited P4p23/P4p26/P4p27 and
+1p28/2p10c/2p6/P4p8/3p11s steps (P4p29 cites 4p8 and 3p11s, not P4p28).
 
 **The *natura convenire* problem (L4, central).** 4p31–4p35's *natura
 convenire* (agreement/consonance of natures) is **NOT** the A6
@@ -4678,8 +4679,11 @@ fields are distinct in the same way: `naturaDiversa` (P4p29's *prorsus
 diversa*), `naturaDiscrepat` (P4p33, NOT defined as `¬ naturaConvenit`),
 and `communeHabetCumNatura` (P4p29/30's *commune aliquid nobiscum
 habere*). Disclosed: the *quatenus … eatenus* respect (GAP-18(b) family)
-and *semper/necessario* (P4p35) are not operators; the guarded
-implication is the reading and the necessity is priced in the bridges.
+and *semper/necessario* (P4p35) are not operators. At P4p31 the guarded
+implication is the reading; at P4p32 (as at P4p30) the respect is
+dropped/reified away, not guarded — the conclusion is unconditional. The
+necessity at P4p31/P4p35 is not carried: the bridges
+(`hnonmalum`/`hnecessary`, `hconv`) have no modal content.
 
 **The epistemic and superlative fields.** P4p27's *certo scimus bonum aut
 malum esse* is `certoScimusBonumAutMalum x` — an EPISTEMIC predicate (L9),
@@ -4702,7 +4706,9 @@ P4p30: `malumPerCommune` (the *per id quod* respect reified — the register
 has no *per*-operator, disclosed), `contrarius` (distinct from `opponitur`,
 D5 `ContrariiAffectus`, `aversatur`). P4p32: `passionibusObnoxius`
 (person-level, distinct from P3 `Passio`); its theorem takes no `Homo`
-premise (the predicate carries the human subject; L11 disclosed).
+premise — the subject class is unrestricted and `passionibusObnoxius` does
+NOT carry the human subject (the witness inhabits it at `mind2W`, not a
+`Homo`; L11 disclosed).
 P4p33: `naturaDiscrepat`, `affectibusPassionumConflictatur` (person-level;
 3p17n *animi fluctuatio* is deferred and NOT identified), `homoVarius`,
 `homoInconstans` (man-level, distinct from P3 affect-level `inconstans`
@@ -4716,8 +4722,8 @@ disjunction), 4p28 (predication-level biconditionals, not uniqueness of a
 definite highest good), 4p29 (name covers limb 1; conclusion conjoins
 both), 4p30 (name covers limb 1; conclusion adds *contraria*; limb 2 is
 a direct bridge instantiation, disclosed under L2), 4p31 (predication at
-pair; not *sameNature*), 4p32 (no `Homo` premise; predicate is
-person-level), 4p33 (name covers limb 1; conclusion adds *varius et
+pair; not *sameNature*), 4p32 (no `Homo` premise; subject class
+unrestricted — predicate does not carry Homo), 4p33 (name covers limb 1; conclusion adds *varius et
 inconstans*), 4p34 (`contrarius m n` under premises), 4p35 (predication
 at pair; *semper/necessario* not modalities).
 
@@ -4730,9 +4736,17 @@ theorems (`witness_426`–`witness_435`, rows `cm4_*`) with their
 hypothesised predicates inhabited and conclusions inhabited
 non-vacuously (no `False → False` witness limb). Disclosed:
 `malumPerCommune` is inhabited off-subject at `(badW, bodyW)` and empty
-at `mindW` (the content of P4p30); `passionibusObnoxius` at `mind2W` is
-not a `Homo`; the graphs are narrow and not textual adequacy; no Pars
-I/II axiom stack is instantiated.
+at `mindW` (the content of P4p30), so P4p30's limb 1 is vacuous at the
+subject; `contrarius` and `naturaDiscrepat` are reflexive on
+`{mindW, mind2W}²` and `naturaConvenit` is reflexive at `mindW`, so
+`witness_432`–`witness_435` fire on the diagonal (`¬ naturaConvenit
+mind2W mind2W`, `naturaDiscrepat mindW mindW`, `contrarius mindW mindW`,
+`naturaConvenit mindW mindW`) — `mindW` agrees with, differs from and is
+contrary to itself at once, and no off-diagonal pair of `Homo` elements
+exists (only `mindW` is a `Homo`); `passionibusObnoxius` at `mind2W` is
+not a `Homo` (P4p32's subject class is unrestricted); the graphs are
+narrow and not textual adequacy; no Pars I/II axiom stack is
+instantiated.
 
 **Status**: ⏳ open (encoding disclosures; GAP-60). Registry rows
 `4p26`–`4p35` (partial), `4p31c`/`4p32n`/`4p34n`/`4p35c1`/`4p35c2`/`4p35n`

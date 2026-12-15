@@ -12999,7 +12999,7 @@
         "GAP-60"
       ],
       "pars": 4,
-      "notes": "`prop_426_exRationeNihilAliudQuamIntelligere` (Pars4/Propositions.lean): `(∀ x, exRationeConatur x m ↔ intelligit m x) ∧ (rationeUtitur m → ∀ x, judicatUtileSibi m x → adIntelligendumConducit x)` — the Latin's *nihil aliud est quam intelligere* as a biconditional (`hident`), the *nisi* as a guarded universal (`hutil`). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: two bridge instantiations; bridges price 3p7/3p6, 3p9s, 2p40s2/2p40, 4p22c (DEFERRED row 4p22c), 4p25 and D1. **No CONSUMED claim (L5)**: the demonstatio cites 4p25 and 4p22c and 2p40 but none is called; steps are priced. **L11 flagged**: name takes the first clause; conclusion carries both limbs. **Not carried**: *quatenus* respects are in the field names (`exRationeConatur`, `rationeUtitur`), no respect operator; `intelligere`'s object place disclosed at `intelligit`. New fields rows ont4-exRationeConatur, ont4-intelligit, ont4-adIntelligendumConducit, ont4-judicatUtileSibi, ont4-rationeUtitur."
+      "notes": "`prop_426_exRationeNihilAliudQuamIntelligere` (Pars4/Propositions.lean): `(∀ x, exRationeConatur x m ↔ intelligit m x) ∧ (rationeUtitur m → ∀ x, judicatUtileSibi m x → adIntelligendumConducit x)` — the Latin's *nihil aliud est quam intelligere* as a biconditional (`hident`), the *nisi* as a guarded universal (`hutil`). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: two bridge instantiations; bridges price 3p7/3p6, 3p9s, 2p40s2/2p40, 4p22c (DEFERRED row 4p22c), 4p25 and D1. **No CONSUMED claim (L5)**: the demonstratio cites 4p25 and 4p22c and 2p40 but none is called; steps are priced. **L11 flagged**: name takes the first clause; conclusion carries both limbs. **Not carried**: *quatenus* respects are in the field names (`exRationeConatur`, `rationeUtitur`), no respect operator; `intelligere`'s object place disclosed at `intelligit`. New fields rows ont4-exRationeConatur, ont4-intelligit, ont4-adIntelligendumConducit, ont4-judicatUtileSibi, ont4-rationeUtitur."
     },
     {
       "id": "4p27",
@@ -13056,7 +13056,7 @@
         "GAP-60"
       ],
       "pars": 4,
-      "notes": "`prop_429_naturaDiversaNecJuvatNecCoercet` (Pars4/Propositions.lean): two limbs — `(∀ x, ResSingularis x → naturaDiversa x m → ¬ juvatAgendiPotentiam x m ∧ ¬ coercetAgendiPotentiam x m)` and `(∀ x, (Bonum x ∨ MalumIV x) → communeHabetCumNatura x m)`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: bridges `hnoCommune` (different nature has nothing common), `hnoJuvat` (no commonality ⇒ neither aid nor check, 3p11s), `hcommune` (P4p8 contrapositive). *nec … nec* as two negated conjuncts (L7); *absolute* prose-only; *potest* the bridge's licence (no modality). **No CONSUMED claim (L5)**: P4p28/P4p8 not called; priced. **L11 flagged**: name takes limb 1; conclusion conjoins both. New fields rows ont4-naturaDiversa, ont4-juvatAgendiPotentiam, ont4-coercetAgendiPotentiam, ont4-communeHabetCumNatura."
+      "notes": "`prop_429_naturaDiversaNecJuvatNecCoercet` (Pars4/Propositions.lean): two limbs — `(∀ x, ResSingularis x → naturaDiversa x m → ¬ juvatAgendiPotentiam x m ∧ ¬ coercetAgendiPotentiam x m)` and `(∀ x, (Bonum x ∨ MalumIV x) → communeHabetCumNatura x m)`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: bridges `hnoCommune` (different nature has nothing common), `hnoJuvat` (no commonality ⇒ neither aid nor check, 3p11s), `hcommune` (P4p8 contrapositive). *nec … nec* as two negated conjuncts (L7); *absolute* prose-only; *potest* the bridge's licence (no modality). **No CONSUMED claim (L5)**: the demonstration cites 1p28, 2p10c, 2p6, 4p8 and 3p11s (not P4p28); none is called, priced. **L11 flagged**: name takes limb 1; conclusion conjoins both. New fields rows ont4-naturaDiversa, ont4-juvatAgendiPotentiam, ont4-coercetAgendiPotentiam, ont4-communeHabetCumNatura."
     },
     {
       "id": "4p30",
@@ -13094,7 +13094,7 @@
         "GAP-60"
       ],
       "pars": 4,
-      "notes": "`prop_431_naturaConvenitNecessarioBonum` (Pars4/Propositions.lean): `Bonum x` from `naturaConvenit x m` via `hnonmalum` (P4p30 cited, priced not called) and `hnecessary` (the *bona aut indifferens* dilemma, D1, 3p6). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **natura convenire vocabulary (L4)**: `naturaConvenit` is a distinct field, NOT Pars I `sameNature`, NOT the A6 idea–ideate *convenire* (`objContinetur`/`ideaOf`), NOT `similis`/`eiusdemClassis`/`communeHabetCumNatura`; reconciliation at ont4-naturaConvenit. **No CONSUMED claim (L5)**: P4p30 not called. **Not carried**: *quatenus/eatenus* respect and *necessario* are not operators. **L11 flagged**: conclusion is the predication at the pair. **Corollary 4p31c deferred** row 4p31c."
+      "notes": "`prop_431_naturaConvenitNecessarioBonum` (Pars4/Propositions.lean): `Bonum x` from `naturaConvenit x m` via `hnonmalum` (P4p30 cited, priced not called) and `hnecessary` (the *bona aut indifferens* dilemma, D1, 3p6). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **natura convenire vocabulary (L4)**: `naturaConvenit` is a distinct field, NOT Pars I `sameNature`, NOT the A6 idea–ideate *convenire* (`objContinetur`/`ideaOf`), NOT `similis`/`eiusdemClassis`/`communeHabetCumNatura`; reconciliation at ont4-naturaConvenit. **No CONSUMED claim (L5)**: P4p30 not called. **Not carried**: *quatenus/eatenus* respect and *necessario* are not operators (`hnonmalum`/`hnecessary` carry no modal content; necessity not carried). **L11 flagged**: conclusion is the predication at the pair. **Corollary 4p31c deferred** row 4p31c."
     },
     {
       "id": "4p32",
@@ -13113,7 +13113,7 @@
         "GAP-60"
       ],
       "pars": 4,
-      "notes": "`prop_432_passioneObnoxiiNonConveniunt` (Pars4/Propositions.lean): `¬ naturaConvenit m n` from `passionibusObnoxius m`, `passionibusObnoxius n` via `hno` (3p7 power-vs-impotence, 3p3s passion as impotence). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **L11/L2 flagged**: no `Homo` premise is taken — `passionibusObnoxius` is person-level and carries the human subject (disclosed); the bridge has the conclusion's pointwise shape. **No CONSUMED claim (L5)**: 3p7/3p3s priced, not called. **Vocabulary (L4)**: `naturaConvenit` distinct from A6 `objContinetur` etc.; `passionibusObnoxius` distinct from P3 `Passio`. **Scholium 4p32n deferred** row 4p32n."
+      "notes": "`prop_432_passioneObnoxiiNonConveniunt` (Pars4/Propositions.lean): `¬ naturaConvenit m n` from `passionibusObnoxius m`, `passionibusObnoxius n` via `hno` (3p7 power-vs-impotence, 3p3s passion as impotence). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **L11/L2 flagged**: no `Homo` premise is taken — the subject class is unrestricted, and `passionibusObnoxius` is person-level but does NOT carry the human subject (it is inhabited at `mind2W`, which is not a `Homo`; disclosed); the *quatenus … eatenus* respect is dropped/reified away — the conclusion `¬ naturaConvenit m n` is unconditional, NOT a guarded implication (as at P4p30/P4p31; contrast the guarded form kept at P4p31); the bridge has the conclusion's pointwise shape. **No CONSUMED claim (L5)**: 3p7/3p3s priced, not called. **Vocabulary (L4)**: `naturaConvenit` distinct from A6 `objContinetur` etc.; `passionibusObnoxius` distinct from P3 `Passio`. **Scholium 4p32n deferred** row 4p32n."
     },
     {
       "id": "4p33",
@@ -13170,7 +13170,7 @@
         "GAP-60"
       ],
       "pars": 4,
-      "notes": "`prop_435_exDuctuRationisConveniunt` (Pars4/Propositions.lean): `naturaConvenit m n` from Homo and `exDuctuRationisAgit` premises via one §5 bridge `hconv` (P4p33/P4p34 contrasted, 3p3/3d2, P4p19, 2p41, corollary 4p31c DEFERRED). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **`exDuctuRationisAgit` homes *ex ductu rationis vivunt*** (D35, P4p24's text's *hæc tria idem significant*; disclosed). **No CONSUMED claim (L5)**: P4p33/P4p34 mechanised as prop_433/434 but their conclusions are about `naturaDiscrepat`/`contrarius`; P4p33/34 not called, priced in `hconv`. **Not carried**: *tantum*/*quatenus/eatenus* respects; *semper*/*necessario* not operators (unconditional universal; necessity priced). **L11 flagged**: conclusion is predication at pair. **Corollary 4p35c1, 4p35c2 and Scholium 4p35n deferred** rows 4p35c1/4p35c2/4p35n."
+      "notes": "`prop_435_exDuctuRationisConveniunt` (Pars4/Propositions.lean): `naturaConvenit m n` from Homo and `exDuctuRationisAgit` premises via one §5 bridge `hconv` (P4p33/P4p34 contrasted, 3p3/3d2, P4p19, 2p41, corollary 4p31c DEFERRED). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **`exDuctuRationisAgit` homes *ex ductu rationis vivunt*** (D35, P4p24's text's *hæc tria idem significant*; disclosed). **No CONSUMED claim (L5)**: P4p33/P4p34 mechanised as prop_433/434 but their conclusions are about `naturaDiscrepat`/`contrarius`; P4p33/34 not called, priced in `hconv`. **Not carried**: *tantum*/*quatenus/eatenus* respects; *semper*/*necessario* not operators (unconditional universal; necessity not carried — `hconv` has no modal content). **L11 flagged**: conclusion is predication at pair. **Corollary 4p35c1, 4p35c2 and Scholium 4p35n deferred** rows 4p35c1/4p35c2/4p35n."
     },
     {
       "id": "4p31c",
@@ -13187,7 +13187,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 4,
-      "notes": "Corollary of Prop. IV.31 — quoted, not formalised. *Quo res aliqua magis cum nostra natura convenit, eo nobis est est utilior seu magis bona et contra*: the comparative utility/goodness follows the degree of agreement in nature; converse too. NOT mechanised: the comparative *magis* degree and the *utilior* comparative have no fields/order axioms (`naturaConvenit` is non-graded, `intensior` is the affect comparative); cited by P4p35 and its corollaries; anchor verbatim, cross-references P4p31, P4p29, P4p30 as given."
+      "notes": "Corollary of Prop. IV.31 — quoted, not formalised. *Quo res aliqua magis cum nostra natura convenit, eo nobis est utilior seu magis bona et contra*: the comparative utility/goodness follows the degree of agreement in nature; converse too. NOT mechanised: the comparative *magis* degree and the *utilior* comparative have no fields/order axioms (`naturaConvenit` is non-graded, `intensior` is the affect comparative); cited by P4p35 and its corollaries; anchor verbatim, cross-references P4p31, P4p29, P4p30 as given."
     },
     {
       "id": "4p32n",
@@ -13221,7 +13221,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 4,
-      "notes": "Scholium of Prop. IV.34 — quoted, not formalised. Paul hates Peter because he imagines Peter possesses what Paul loves; prima facie this seems to make P4p30/P4p31 false (those who love the same thing and so agree in nature harm each other); but they harm each other only insofar as they differ (*natura discrepant*), not insofar as they agree (*uterque idem amat*); the cause is that Peter imagines the loved thing possessed and Paul the loved thing lost; remaining causes of hatred depend only on difference in nature. NOT mechanised: the imagination-of-possession/loss machinery (P3p16/P3p32/P3p55s family, deferred rows) and the *æqua lance* examination are unencoded; anchor verbatim, cross-references P4p30/P4p31/P4p33/P4p34 as given."
+      "notes": "Scholium of Prop. IV.34 — quoted, not formalised. Paul hates Peter because he imagines Peter possesses what Paul loves; prima facie this seems to make P4p30/P4p31 false (those who love the same thing and so agree in nature harm each other); but they harm each other only insofar as they differ (*natura discrepant*), not insofar as they agree (*uterque idem amat*); the cause is that Peter imagines the loved thing possessed and Paul the loved thing lost; remaining causes of hatred depend only on difference in nature. NOT mechanised: the imagination-of-possession/loss machinery (P3p16/P3p32/P3p55s family, deferred rows) and the *æqua lance* examination are unencoded; anchor verbatim, cross-references P4p30 and P4p31 (plus 3p31, def. 6) as given."
     },
     {
       "id": "4p35c1",
@@ -13327,7 +13327,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p30 fires on `P4w`: `malumPerCommune` is empty at `mindW` (inhabited off-subject at `(badW, bodyW)`, disclosed); `badW` is `MalumIV` and contrary to `mindW`."
+      "notes": "P4p30 fires on `P4w`: `malumPerCommune` is empty at `mindW` (inhabited off-subject at `(badW, bodyW)`, disclosed), so limb 1 is VACUOUS at `mindW`; `badW` is `MalumIV` and contrary to `mindW` (limb 2 inhabited)."
     },
     {
       "id": "cm4_witness431",
@@ -13349,7 +13349,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p32 fires on `P4w`: the passion-subject `mind2W` does not agree in nature with itself (`naturaConvenit` holds only for `(goodW, mindW)` and `(mindW, mindW)`) — negative conclusion inhabited non-vacuously."
+      "notes": "P4p32 fires on `P4w`: the passion-subject `mind2W` does not agree in nature with itself (`naturaConvenit` holds only for `(goodW, mindW)` and `(mindW, mindW)`) — negative conclusion inhabited non-vacuously. DISCLOSED: fires on the DIAGONAL `(mind2W, mind2W)`; `passionibusObnoxius mind2W` is not a `Homo` and P4p32's subject class is unrestricted."
     },
     {
       "id": "cm4_witness433",
@@ -13360,7 +13360,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p33 fires on `P4w`: the conflicted man `mindW` differs in nature (discrepat graph covers conflicted pairs) and is variable and inconstant — both limbs inhabited."
+      "notes": "P4p33 fires on `P4w`: the conflicted man `mindW` differs in nature (discrepat graph covers conflicted pairs) and is variable and inconstant — both limbs inhabited. DISCLOSED: `naturaDiscrepat mindW mindW` fires on the DIAGONAL (`naturaDiscrepat` is a reflexive square on `{mindW, mind2W}`) — coarse graph artefact; no non-diagonal `Homo` pair exists."
     },
     {
       "id": "cm4_witness434",
@@ -13371,7 +13371,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p34 fires on `P4w`: the conflicted man `mindW` is contrary (contrarius graph covers conflicted pairs) — conclusion inhabited."
+      "notes": "P4p34 fires on `P4w`: the conflicted man `mindW` is contrary (contrarius graph covers conflicted pairs) — conclusion inhabited. DISCLOSED: `contrarius mindW mindW` fires on the DIAGONAL (`contrarius` is a reflexive square on `{mindW, mind2W}`) — coarse graph artefact; no non-diagonal `Homo` pair exists."
     },
     {
       "id": "cm4_witness435",
@@ -13382,7 +13382,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p35 fires on `P4w`: the reason-governed man `mindW` agrees in nature with himself (`naturaConvenit mindW mindW`) — conclusion inhabited."
+      "notes": "P4p35 fires on `P4w`: the reason-governed man `mindW` agrees in nature with himself (`naturaConvenit mindW mindW`) — conclusion inhabited. DISCLOSED: fires on the DIAGONAL `(mindW, mindW)` (`naturaConvenit` is reflexive at `mindW`) — coarse graph artefact; no non-diagonal `Homo` pair exists."
     }
   ],
   "static": {

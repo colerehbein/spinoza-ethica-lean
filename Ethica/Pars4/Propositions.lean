@@ -1839,8 +1839,9 @@ theorem prop_428_summumBonumSummaVirtus
     nulla* is prose (the universal's unrestricted form is the quantifier over
     all `x`, no separate operator); the *quomodocunque* and *prorsus* are
     carried by the fields' names; *nobis* is the generic second argument `m`.
-    **No CONSUMED claim (L5)**: P4p28/P4p8 are not called; their steps are
-    priced in the bridges. **NAME VS CONCLUSION (flagged)**: the name covers
+    **No CONSUMED claim (L5)**: the demonstration cites 1p28, 2p10c, 2p6,
+    4p8 and 3p11s (not P4p28); none is called — their steps are priced in
+    the bridges. **NAME VS CONCLUSION (flagged)**: the name covers
     the first limb; the conclusion conjoins both limbs. No scholium or
     corollary at P4p29 (verified). Registry row 4p29. -/
 theorem prop_429_naturaDiversaNecJuvatNecCoercet
@@ -1940,8 +1941,9 @@ theorem prop_430_nullaResPerCommuneMala
     (`objContinetur`/`ideaOf`), not P3p16 `similis` or `eiusdemClassis` or
     `communeHabetCumNatura` — reconciliation recorded at the field and row.
     **Not carried (disclosed)**: the *quatenus* respect and *necessario* are
-    not operators (the necessity lives in the bridge); *indifferens* is the
-    dilemma's excluded middle priced in `hnecessary`. **NAME VS CONCLUSION
+    not operators; `hnonmalum`/`hnecessary` carry no modal content (the
+    necessity is not carried, not localised in a bridge); *indifferens* is
+    the dilemma's excluded middle priced in `hnecessary`. **NAME VS CONCLUSION
     (flagged)**: the name states *natura convenire ⇒ bonum*; the conclusion
     is the predication at the given pair. **Corollary 4p31c** (*quo res
     aliqua magis cum nostra natura convenit, eo nobis est utilior seu magis
@@ -1971,22 +1973,30 @@ theorem prop_431_naturaConvenitNecessarioBonum
 
     Mechanisation — **PACKAGING (near-trivial, labelled as such per
     TRANSPARENCY rule 8)**: the conclusion is `¬ naturaConvenit m n` for two
-    men under the person-level `passionibusObnoxius` premises; one §5 bridge
-    `hno` prices the demonstration's chain: 3p7 (agreement in nature is
-    agreement in power, not in impotence/negation), 3p3s (passion is
-    impotence). **THE VOCABULARY IS DISTINCT (L4)**: `naturaConvenit` vs
-    Pars I `sameNature` / A6 `objContinetur` / `similis` / `eiusdemClassis`
-    / `communeHabetCumNatura`; `passionibusObnoxius` is a person-level
-    predicate distinct from P3 `Passio` — reconciliation at fields and rows.
-    **Not carried (disclosed)**: *dici* ("be said") has no operator (the
-    conclusion is the negation directly); the *quatenus* respect is the
-    implication's guard; the plural *homines* is the pair `m n`; `passionibusObnoxius` is a person-level predicate, so no separate `Homo` premise is taken (disclosed, L11). **L2
+    elements under the person-level `passionibusObnoxius` premises (the
+    subject class is unrestricted — no `Homo` premise); one §5 bridge `hno`
+    prices the demonstration's chain: 3p7 (agreement in nature is agreement
+    in power, not in impotence/negation), 3p3s (passion is impotence).
+    **THE VOCABULARY IS DISTINCT (L4)**: `naturaConvenit` vs Pars I
+    `sameNature` / A6 `objContinetur` / `similis` / `eiusdemClassis` /
+    `communeHabetCumNatura`; `passionibusObnoxius` is a person-level
+    predicate (not restricted to `Homo`) distinct from P3 `Passio` —
+    reconciliation at fields and rows. **Not carried (disclosed)**: *dici*
+    ("be said") has no operator (the conclusion is the negation directly);
+    the *quatenus … eatenus* respect is dropped/reified away — `¬
+    naturaConvenit m n` is unconditional, NOT a guarded implication (as at
+    P4p30/P4p31; contrast the guarded form kept at P4p31); the plural
+    *homines* is the pair `m n`; the subject class is unrestricted — no
+    `Homo` premise is taken, and `passionibusObnoxius` does NOT carry the
+    human subject (the witness inhabits it at `mind2W`, which is not a
+    `Homo`; disclosed, L11). **L2
     DISCLOSURE**: the bridge `hno` has the conclusion's pointwise shape at
     the given pair (single-bridge packaging; no limb repeats a premise as a
     conjunct). **No CONSUMED claim (L5)**: 3p7/3p3s are not mechanised calls
     here; priced. **NAME VS CONCLUSION (flagged)**: the name says
     *passionibus obnoxii non conveniunt*; the conclusion is that same
-    negation at the pair, under Homo premises. **Scholium 4p32n** (*qui enim
+    negation at the pair, over an unrestricted subject class (no `Homo`
+    premise). **Scholium 4p32n** (*qui enim
     ait album et nigrum in eo solummodo convenire quod neutrum sit rubrum …*)
     is deferred — row 4p32n. Registry row 4p32. -/
 theorem prop_432_passioneObnoxiiNonConveniunt
@@ -2150,8 +2160,8 @@ theorem prop_434_hominesInvicemContrarii
     *quatenus … eatenus* respect are not operators (the guarded implication
     is the text's form; no converse committed); *semper* (always) and
     *necessario* (necessarily) are no temporal/modal operators, the
-    unconditional universal is the reading and the necessity is priced in the
-    bridge. **NAME VS CONCLUSION (flagged)**: the name states *ex ductu
+    unconditional universal is the reading and the necessity is not carried
+    (`hconv` has no modal content). **NAME VS CONCLUSION (flagged)**: the name states *ex ductu
     rationis conveniunt*; the conclusion is that predication at the pair
     under Homo and reason premises (the *semper necessario* not a modal).
     **Corollary 4p35c1** (*Nihil singulare in rerum natura datur quod homini

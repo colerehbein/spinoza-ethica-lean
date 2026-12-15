@@ -99,8 +99,7 @@
   none a claim about Spinoza): the world gains a second element `mind2W`
   (not a `Homo`; it is the subject of the P4p32 passion witness, so the
   P4p32 disagreement is at `mind2W` while the P4p35 agreement is at
-  `mindW` — this avoids asking one element to agree and not agree in
-  nature); `certoScimusUtile` is widened from `goodW` to `goodW ∨ mindW`
+  `mindW`); `certoScimusUtile` is widened from `goodW` to `goodW ∨ mindW`
   (so `Bonum mindW` holds for the P4p31/P4p35 witness; disclosed coarse);
   all twenty-four new fields are narrow graphs around `mindW`:
   `exRationeConatur`/`intelligit` on `(thingW, mindW)`,
@@ -111,20 +110,43 @@
   `trueW`, `summaMentisVirtus`/`deumCognoscit` at `mindW`, `naturaDiversa`
   on `(thingW, mindW)`, `juvatAgendiPotentiam goodW mindW`,
   `coercetAgendiPotentiam badW mindW`, `communeHabetCumNatura` on
-  `{goodW, mindW, badW} × {mindW}`, `malumPerCommune` on `(badW, bodyW)`
-  (inhabited OFF-SUBJECT — it is empty at `mindW`, which is the content of
-  P4p30; disclosed), `contrarius` on `(badW, mindW)` and the four
+  `{goodW, mindW, badW} × {mindW}`, `malumPerCommune` on `(badW, bodyW)`,
+  `contrarius` on `(badW, mindW)` and the four
   `{mindW, mind2W} × {mindW, mind2W}` pairs, `naturaConvenit` on
   `(goodW, mindW)` and `(mindW, mindW)`, `passionibusObnoxius mind2W`,
   `naturaDiscrepat` on the four `{mindW, mind2W} × {mindW, mind2W}` pairs,
   `affectibusPassionumConflictatur`/`homoVarius`/`homoInconstans` on
   `mindW ∨ mind2W`. Every theorem `witness_426`–`witness_435` fires with
   its hypothesised predicates inhabited (P4p27 at `goodW`; P4p31 at
-  `(goodW, mindW)`; P4p33/34 at `mindW`; P4p35 at `(mindW, mindW)`).
-  Disclosed: `passionibusObnoxius` at `mind2W` is inhabited while
-  `mind2W` is not a `Homo` and P4p32 carries no `Homo` premise (the
-  person-level predicate itself is the subject); `malumPerCommune` is
-  inhabited only off-subject. -/
+  `(goodW, mindW)`; P4p32 at `(mind2W, mind2W)`; P4p33 at `(mindW, mindW)`;
+  P4p34 at `(mindW, mindW)`; P4p35 at `(mindW, mindW)`).
+
+  **Disclosed diagonal/reflexive triviality (P4p33–P4p35).** `contrarius`
+  and `naturaDiscrepat` are full reflexive squares on
+  `{mindW, mind2W} × {mindW, mind2W}`, and `naturaConvenit` is reflexive at
+  `mindW` (`(mindW, mindW)`). Consequently `witness_433`, `witness_434` and
+  `witness_435` fire on the diagonal: `naturaDiscrepat mindW mindW`,
+  `contrarius mindW mindW`, and `naturaConvenit mindW mindW`. So `mindW`
+  agrees with itself, differs from itself and is contrary to itself at
+  once. `witness_432` is also diagonal: `¬ naturaConvenit mind2W mind2W`
+  (because `naturaConvenit` is inhabited only at `(goodW, mindW)` and
+  `(mindW, mindW)`, not because `mind2W` is excluded by a nontrivial
+  relation). These are coarse graph artefacts, not claims about the text.
+  No off-diagonal pair of `Homo` elements is available, because only
+  `mindW` is a `Homo`; off-diagonal instantiations of P4p33–P4p35 would
+  require widening `Homo` (and are not done).
+
+  **Disclosed P4p30 vacuous limb.** `malumPerCommune` is inhabited ONLY at
+  `(badW, bodyW)` (inhabited off-subject) and is empty at `mindW`;
+  therefore P4p30's limb 1 (`∀ x, ¬ malumPerCommune x mindW`) holds
+  VACUOUSLY at the theorem's subject — no `x` satisfies its predicate, so
+  the negative limb cannot fire non-vacuously. Limb 2 (`badW` is `MalumIV`
+  and contrary to `mindW`) is inhabited.
+
+  **Disclosed P4p32 subject class.** `passionibusObnoxius` is inhabited at
+  `mind2W`, which is NOT a `Homo`. P4p32 carries no `Homo` premise: the
+  subject class is unrestricted, and `passionibusObnoxius` does NOT carry
+  the human subject. -/
 
 import Ethica.Pars4.Propositions
 
@@ -1050,10 +1072,12 @@ theorem witness_431 : Bonum P4w.goodW :=
       · exact Or.inl rfl
       · exact Or.inr rfl)
 
-/-- **P4p32 fires on `P4w`**: the second man `mind2W` is subject to
-    passions and does not agree in nature with himself (`naturaConvenit`
-    holds only for `(goodW,mindW)` and `(mindW,mindW)`) — the negative
-    conclusion inhabited. -/
+/-- **P4p32 fires on `P4w`**: `mind2W` is subject to passions and does not
+    agree in nature with himself (`naturaConvenit` holds only for
+    `(goodW,mindW)` and `(mindW,mindW)`) — the negative conclusion
+    inhabited. DISCLOSED: this fires on the DIAGONAL `(mind2W, mind2W)`,
+    and `passionibusObnoxius mind2W` is not a `Homo` premise (P4p32's
+    subject class is unrestricted). -/
 theorem witness_432 :
     ¬ naturaConvenit P4w.mind2W P4w.mind2W :=
   prop_432_passioneObnoxiiNonConveniunt P4w.mind2W P4w.mind2W rfl rfl
@@ -1067,7 +1091,10 @@ theorem witness_432 :
 
 /-- **P4p33 fires on `P4w`**: the conflicted man `mindW` differs in
     nature (the discrepat graph covers the conflicted pair), and `mindW`
-    is variable and inconstant — both limbs inhabited. -/
+    is variable and inconstant — both limbs inhabited. DISCLOSED: the
+    relation conclusion fires on the DIAGONAL `(mindW, mindW)`;
+    `naturaDiscrepat` is a reflexive square on `{mindW, mind2W}`, so
+    `mindW` differs from itself (coarse graph artefact). -/
 theorem witness_433 :
     naturaDiscrepat P4w.mindW P4w.mindW ∧
       (homoVarius P4w.mindW ∧ homoInconstans P4w.mindW) :=
@@ -1086,7 +1113,10 @@ theorem witness_433 :
 
 /-- **P4p34 fires on `P4w`**: the conflicted man `mindW` is contrary
     (the contrarius graph covers the conflicted pairs) — conclusion
-    inhabited. -/
+    inhabited. DISCLOSED: `contrarius mindW mindW` fires on the DIAGONAL
+    (`contrarius` is a reflexive square on `{mindW, mind2W}`), so `mindW`
+    is contrary to itself (coarse graph artefact); no non-diagonal `Homo`
+    pair exists. -/
 theorem witness_434 : contrarius P4w.mindW P4w.mindW :=
   prop_434_hominesInvicemContrarii P4w.mindW P4w.mindW
     rfl rfl (Or.inl rfl) (Or.inl rfl)
@@ -1099,7 +1129,9 @@ theorem witness_434 : contrarius P4w.mindW P4w.mindW :=
 
 /-- **P4p35 fires on `P4w`**: the reason-governed man `mindW` agrees in
     nature with himself (`naturaConvenit mindW mindW`) — conclusion
-    inhabited. -/
+    inhabited. DISCLOSED: this fires on the DIAGONAL `(mindW, mindW)`;
+    `naturaConvenit` is reflexive at `mindW` (coarse graph artefact), and
+    no non-diagonal `Homo` pair exists. -/
 theorem witness_435 : naturaConvenit P4w.mindW P4w.mindW :=
   prop_435_exDuctuRationisConveniunt P4w.mindW P4w.mindW
     rfl rfl rfl rfl
