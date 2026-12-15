@@ -7575,7 +7575,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`invidet x y` — 'x envies y' (P3p35; also 3p32s, 3p35n). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: **distinct from `Odium`** — P3p35 names hatred of the loved thing and envy of the rival separately, the scholium joins them only as *zelotypia*; no register statement ties `invidet` to `Odium`/`Tristitia`; no same-stem field existed. Consumed by `prop_335`; inhabited (`newVocabularyInhabited`, `witness_335`).",
+      "notes": "`invidet x y` — 'x envies y' (P3p35; also 3p32n, 3p35n). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: **distinct from `Odium`** — P3p35 names hatred of the loved thing and envy of the rival separately, the scholium joins them only as *zelotypia*; no register statement ties `invidet` to `Odium`/`Tristitia`; no same-stem field existed. Consumed by `prop_335`; inhabited (`newVocabularyInhabited`, `witness_335`).",
       "pars": 3
     },
     {
@@ -7608,7 +7608,7 @@
       },
       "status": "deferred",
       "gaps": [],
-      "notes": "Scholium of Prop. III.32 — quoted, not formalised. *invidia* / *ambitio* / the children's imitation observation; consumes P3p27c1 and P3p28. Anchor verbatim.",
+      "notes": "Scholium of Prop. III.32 — quoted, not formalised. *invidia* / *ambitio* / the children's imitation observation; the scholium itself cites only *per propositionem præcedentem* (= P3p31) — the P3p27c1/P3p28 references belong to the proposition's Demonstratio, not the scholium; covers *invidia* (affect def. XXIII) and *ambitio* (def. XLIV). Anchor verbatim.",
       "pars": 3
     },
     {
@@ -7656,7 +7656,7 @@
       },
       "status": "deferred",
       "gaps": [],
-      "notes": "Scholium of Prop. III.36 — quoted, not formalised. *desiderium* (Regret) defined as pain regarding absence; consumes P3p36c. Anchor verbatim.",
+      "notes": "Scholium of Prop. III.36 — quoted, not formalised. *desiderium* (Regret, affect def. XXXII) defined as pain regarding absence; consumes P3p36c. Anchor verbatim.",
       "pars": 3
     },
     {
@@ -7672,7 +7672,7 @@
       },
       "status": "deferred",
       "gaps": [],
-      "notes": "Scholium of Prop. III.39 — quoted, not formalised. *bonum*/*malum* as pleasure/pain and what conduces/frustrates desire; *timor*, *verecundia*, *consternatio* named; consumes P3p9s and P3p28. Anchor verbatim.",
+      "notes": "Scholium of Prop. III.39 — quoted, not formalised. *bonum*/*malum* as pleasure/pain and what conduces/frustrates desire; *timor* (affect def. XXXIX), *verecundia* (defined verbally in XXXI's explication, unnumbered), *consternatio* (def. XLII) named; consumes P3p9s and P3p28. Anchor verbatim.",
       "pars": 3
     },
     {
@@ -7688,7 +7688,7 @@
       },
       "status": "deferred",
       "gaps": [],
-      "notes": "Scholium of Prop. III.40 — quoted, not formalised. *pudor* (3p30) and the reciprocation-from-P3p39 route. Anchor verbatim.",
+      "notes": "Scholium of Prop. III.40 — quoted, not formalised. *pudor* (3p30), the P3p25 *raro contingit* caveat, and the reciprocation-from-P3p39 route. Anchor verbatim.",
       "pars": 3
     },
     {
@@ -7736,7 +7736,7 @@
       },
       "status": "deferred",
       "gaps": [],
-      "notes": "Scholium of Prop. III.40 Corollary II — quoted, not formalised. *ira* (Anger) and *vindicta* (Revenge). Anchor verbatim.",
+      "notes": "Scholium of Prop. III.40 Corollary II — quoted, not formalised. *ira* (Anger, affect def. XXXVI) and *vindicta* (Revenge, def. XXXVII). Anchor verbatim.",
       "pars": 3
     },
     {

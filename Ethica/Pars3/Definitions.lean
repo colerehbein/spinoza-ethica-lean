@@ -758,7 +758,7 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
   potitur : Thing → Thing → Prop
 
   /-- `invidet x y` : "`x` envies `y`" — P3p35's *\"illi alteri invidebit\"*
-      (and the scholium's *\"cui invidetur\"*, 3p32s's *\"invideant\"*).
+      (and the scholium's *\"cui invidetur\"*, 3p32n's *\"invideant\"*).
       **Distinct from `Odium`** (hatred of a thing): P3p35 itself distinguishes
       the hatred toward the loved object from the envy toward the rival
       (*\"... odio erga ipsam rem amatam afficietur et illi alteri invidebit\"*),
@@ -777,7 +777,10 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       whose target is that state under `c`; the two are anchored on the same
       Latin verb *potiri* but are **related by nothing in the register** (no
       definition, no bridge — the `conatusAdImaginandum`/`imaginatur`
-      precedent). Vocabulary, no constraint. Registry row
+      precedent). It is also a separate conatus target from the sibling
+      `conatusAd-*` fields (`conatusAdPromovendum`, `conatusAdAmovendum`,
+      `conatusAdAgendum`, `conatusAdRecordandum`, `conatusAdAffirmandum`/
+      `Negandum`): related by nothing to any of them. Vocabulary, no constraint. Registry row
       ont3-conatusAdPotiendum. -/
   conatusAdPotiendum : Thing → Thing → Thing → Prop
 
