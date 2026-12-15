@@ -675,6 +675,306 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       Vocabulary, no constraint. Registry row ont4-restinguiturPer. -/
   restinguiturPer : Thing → Thing → Prop
 
+  /- ## The P4p16–P4p25 proposition vocabulary (rows ont4-*; L4
+      reconciliations and Latin anchors at each field). -/
+
+  /-- `respicitFuturum i` : "cognition `i` regards the future" — P4p16's
+      *"Cupiditas quæ ex cognitione boni et mali quatenus hæc cognitio
+      futurum respicit, oritur"*. **EPISTEMIC (L9)**: a property of the
+      cognition `i`, not of any thing imagined; the future is the
+      cognition's respect, not an ontic tense. **Reconciled (L4)** with
+      `remCitoAffuturamImaginatur` / `remLongeFuturamImaginatur`
+      (P4p10's imagining predicates on a mind and a thing),
+      `affectusErgaRemTemporalem` (D6's placeholder for 3p18's temporal
+      affect vocabulary) and `cognitioBoniEtMali` (the cognition's
+      content): this is the cognition-side future-respect, a different
+      layer and a different argument (no mind, no thing); no register
+      statement ties them. **Disclosed**: no temporal ordering or future
+      operator exists at this layer (GAP-25 / GAP-47 family) — the field
+      names the respect and nothing more. Consumed by
+      `prop_416_cupiditasFuturaFaciliusCoercetur`. Vocabulary, no
+      constraint. Registry row ont4-respicitFuturum. -/
+  respicitFuturum : Thing → Prop
+
+  /-- `cupiditasPraesentiumSuavium d` : "`d` is a desire for things that
+      are pleasant at present" — P4p16's *"rerum cupiditate quæ in
+      præsentia suaves sunt"*. **Reconciled (L4)** with `Cupiditas d`
+      (affect def. I, the genus: the desire-state), `cupit m x` (P3
+      affect def. XXXIII, the mind's desiring of a thing),
+      `cupiditasPraesentium` (P4p17's *rerum quæ præsentes sunt* — kept
+      separate: the Latin predicates differ and no register statement
+      ties them) and `suumUtileQuaerit` (P4p20): distinct fields. The
+      *præsentia* and *suaves* are carried by the name; no time predicate
+      and no pleasantness relation exist at this layer (disclosed).
+      Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur`.
+      Vocabulary, no constraint. Registry row
+      ont4-cupiditasPraesentiumSuavium. -/
+  cupiditasPraesentiumSuavium : Thing → Prop
+
+  /-- `faciliusCoercetur c d` : "desire `c` is more easily restrained
+      (coerced) than desire `d`" — P4p16's *"facilius … coerceri vel
+      restingui potest"* and P4p17's *"multo adhuc facilius coerceri
+      potest"*. **New field, textually forced (L4)**: the propositions'
+      differentia is the comparative ease of coercion, and without a
+      comparative field the statement would be a bare assertion. **The
+      comparison IS carried by the field**. **Reconciled (L4/L8)** with
+      `coerceturPer a b` (P4p7 — the OCCURRENCE of coercion, not the
+      comparative), its paired `faciliusRestinguitur`, `intensior` /
+      `potentior` (different comparisons — affect intensity and power;
+      not tied), `limitataPotentia`: distinct, no register statement ties
+      them. **Disclosed**: (i) the comparatum `d` (the present-case
+      desire the demonstration's *per propositionem præcedentem* /
+      *ex corollario propositionis 12* supplies) is an explicit argument
+      here, whereas the Latin leaves it in the *facilius* alone; (ii) the
+      *multo* of P4p17 and any degree are prose-only; (iii) no order
+      axioms are committed. Consumed by
+      `prop_416_cupiditasFuturaFaciliusCoercetur` and
+      `prop_417_cupiditasContingentiaFaciliusCoercetur`. Vocabulary, no
+      constraint. Registry row ont4-faciliusCoercetur. -/
+  faciliusCoercetur : Thing → Thing → Prop
+
+  /-- `faciliusRestinguitur c d` : "desire `c` is more easily
+      extinguished than desire `d`" — P4p16's *"facilius
+      … restingui"*. Kept apart from `faciliusCoercetur` because the
+      Latin names the two verbs separately (L7's *vel*, L10's name carries
+      only *restingui*); **reconciled (L4)** with `restinguiturPer a b`
+      (P4p15 — the OCCURRENCE) and its paired `faciliusCoercetur`;
+      distinct, no register statement ties them. Same disclosures as
+      `faciliusCoercetur` (*multo* / degrees prose-only). Consumed by
+      `prop_416_cupiditasFuturaFaciliusCoercetur`. Vocabulary, no
+      constraint. Registry row ont4-faciliusRestinguitur. -/
+  faciliusRestinguitur : Thing → Thing → Prop
+
+  /-- `versaturCirca i x` : "cognition `i` is concerned with thing `x`" —
+      P4p17's *"quatenus hæc circa res contingentes versatur"*.
+      **EPISTEMIC (L9)**: the cognition's concern, not a property of `x`.
+      **Reconciled (L4)** with `affectusErgaRem m a x` (P4p10–P4p13, an
+      AFFECT's directedness, not a cognition's), `respicitFuturum i` (the
+      future-respect, unary) and `ideaOf i x` (Pars II's idea-of
+      relation, a different owner): distinct fields, no register statement
+      ties them. **Disclosed**: *circa* is carried by the name only;
+      there is no separate object relation. Consumed by
+      `prop_417_cupiditasContingentiaFaciliusCoercetur`. Vocabulary, no
+      constraint. Registry row ont4-versaturCirca. -/
+  versaturCirca : Thing → Thing → Prop
+
+  /-- `cupiditasPraesentium d` : "`d` is a desire for things that are
+      present" — P4p17's *"cupiditate rerum quæ præsentes sunt"*.
+      **Reconciled (L4)** with `cupiditasPraesentiumSuavium` (P4p16's
+      *in præsentia suaves*, a different predication) and `Cupiditas d`:
+      distinct fields, no register statement ties them. Consumed by
+      `prop_417_cupiditasContingentiaFaciliusCoercetur`. Vocabulary, no
+      constraint. Registry row ont4-cupiditasPraesentium. -/
+  cupiditasPraesentium : Thing → Prop
+
+  /-- `judicatBonum m x` : "`m` judges thing `x` to be good" — P4p19's
+      *"quod bonum vel malum esse judicat"*. **EPISTEMIC (L9)**: the
+      JUDGMENT is the field — *judicat*, not "x is good"; `Bonum` (D1,
+      row 4d1) is the good so judged and the field is NOT a `def` over it
+      (identifying judgment with D1's certainty-of-usefulness would
+      assert an unmechanised claim). **Reconciled (L4)** with `Bonum`
+      (D1), `MalumIV` (D2), `cognitioBoniEtMali` (P4p8's cognition
+      predicate — a cognition, not a judgment of a thing),
+      `remUtNecessariamImaginatur` (imagining, a different attitude) and
+      `certoScimusUtile`: distinct fields, no register statement ties
+      them. **Disclosed**: no judgment operator or true/false value for
+      the judgment exists at this layer. Consumed by
+      `prop_419_quodBonumJudicatAppetitQuodMalumAversatur`. Vocabulary, no
+      constraint. Registry row ont4-judicatBonum. -/
+  judicatBonum : Thing → Thing → Prop
+
+  /-- `judicatMalum m x` : "`m` judges thing `x` to be bad" — P4p19's
+      *"vel malum esse judicat"*. **EPISTEMIC (L9)**: the judgment, not
+      an ontic badness. Kept apart from `judicatBonum` (the Latin's *vel*
+      pairs the two judgments) and from `MalumIV` (D2) — **reconciled
+      (L4/L8)** with both, no register statement ties them. Consumed by
+      `prop_419_quodBonumJudicatAppetitQuodMalumAversatur`. Vocabulary, no
+      constraint. Registry row ont4-judicatMalum. -/
+  judicatMalum : Thing → Thing → Prop
+
+  /-- `suumUtileQuaerit m` : "`m` seeks what is useful to himself" —
+      P4p20's *"suum utile quærere"*. **Reconciled (L4)** with
+      `Cupiditas` (affect def. I: the desire-state, no object/act slot),
+      `cupit m x` (P3 affect def. XXXIII: a mind's desiring of a thing),
+      `conatus f m` (P3p6's persistence force — the text's own gloss
+      *"hoc est suum esse conservare conatur et potest"*; the field is
+      kept separate because the gloss adds *potest* and because no
+      register statement ties them), `potitur` (possessing) and
+      `neglegitSuumUtile` (its contrasted partner below, NOT its
+      negation): distinct, no tie. **Disclosed**: *potest* ("and is
+      able") is prose-only (no modal operator at this layer, GAP-33
+      family); *suum* is carried by the name. Consumed by
+      `prop_420_suumUtileQuaerensVirtutePraeditus`. Vocabulary, no
+      constraint. Registry row ont4-suumUtileQuaerit. -/
+  suumUtileQuaerit : Thing → Prop
+
+  /-- `neglegitSuumUtile m` : "`m` neglects what is useful to himself" —
+      P4p20's *"suum utile hoc est suum esse conservare negligit"*. Kept
+      as its own field, NOT as the negation of `suumUtileQuaerit`: the
+      Latin uses a different verb (*neglegit*) and pairs the two with
+      *et contra* (the `causamNonAdesseImaginatur` precedent — a distinct
+      state, not the absence of the other). **Reconciled (L4)** with
+      `suumUtileQuaerit`, `Cupiditas`, `aversatur`; distinct, no register
+      statement ties them. Consumed by
+      `prop_420_suumUtileQuaerensVirtutePraeditus`. Vocabulary, no
+      constraint. Registry row ont4-neglegitSuumUtile. -/
+  neglegitSuumUtile : Thing → Prop
+
+  /-- `impotens m` : "`m` is impotent, wanting in power" — P4p20's
+      *"eatenus est impotens"*. **Reconciled (L4/L8)** with
+      `limitataPotentia f` (P4p3, a unary predicate on the force, not on
+      the man), `infiniteSuperaturPotentiaExternorum f`,
+      `potentior x y`, and `Virtus m` (D8, the contrary pole): distinct
+      fields; the register does NOT define `impotens m` as `¬ Virtus m`
+      (no silent equation, L8) and no register statement ties them. The
+      Preface's *impotentia in moderandis affectibus* (`servitus`) is a
+      different, affect-specific sense — disclosed, not conflated.
+      Consumed by `prop_420_suumUtileQuaerensVirtutePraeditus`.
+      Vocabulary, no constraint. Registry row ont4-impotens. -/
+  impotens : Thing → Prop
+
+  /-- `cupitBeateVivere m` : "`m` desires to be blessed, to act well, and
+      to live well" — P4p21's *"cupere beatum esse, bene agere et bene
+      vivere"*. **Reconciled (L4)** with `Cupiditas` (affect def. I, the
+      desire-state), `cupit m x` (the mind's desiring of a thing — no
+      thing is named here) and `Finis` (D7): distinct fields; no register
+      statement ties them. **Disclosed**: the three infinitives
+      (*beatum esse, bene agere, bene vivere*) are folded into the one
+      unary field (the text states them as one object of *cupere*); the
+      degree words *bene*/*beate* are carried by the name; no modal
+      operator for *potest* (GAP-33 family). Consumed by
+      `prop_421_cupitBeatumEsseCupitExistere`. Vocabulary, no constraint.
+      Registry row ont4-cupitBeateVivere. -/
+  cupitBeateVivere : Thing → Prop
+
+  /-- `cupitExistere m` : "`m` desires to be, to act, and to live — i.e.
+      actually to exist" — P4p21's *"cupere esse, agere et vivere hoc est
+      actu existere"*. **Reconciled (L4)** with `cupitBeateVivere` (the
+      paired field), `Cupiditas` and `existit`-family / `actu`-vocabulary
+      (none exists at this layer — GAP family disclosed): distinct, no
+      register statement ties them. **Disclosed**: *esse, agere, vivere*
+      are folded into the one field (the proposition's own *hoc est actu
+      existere* gives the common content); *actu* (actually) is carried
+      by the name, no actuality operator exists. Consumed by
+      `prop_421_cupitBeatumEsseCupitExistere`. Vocabulary, no constraint.
+      Registry row ont4-cupitExistere. -/
+  cupitExistere : Thing → Prop
+
+  /-- `priusConcipiPotest x y` : "`x` can be conceived prior to `y`" —
+      P4p22's *"Nulla virtus potest prior hac (nempe conatu sese
+      conservandi) concipi"*. **New field, textually forced (L4)**: the
+      proposition is an ORDERING claim (no virtue is prior to this
+      conatus) and the register had no priority notion; without the field
+      the *prior* would be silently dropped (L10). The *potest … concipi*
+      is in the name (the `absqueAliisConcipiNonPotest` precedent).
+      **Reconciled (L4)** with `perSeConceived` (Pars I Def. III, the
+      strong substance-side predicate), `absqueAliisConcipiNonPotest`
+      (P4p2 — inability to be conceived apart from others, not an
+      ordering), `limitedBy` (Pars I Def. II) and `potentior` (P4p3's
+      power comparison): distinct fields, no register statement ties
+      them. **Disclosed**: no order axioms (irreflexivity, transitivity,
+      asymmetry) are committed on `priusConcipiPotest`. Consumed by
+      `prop_422_nullaVirtusPriorConatu`. Vocabulary, no constraint.
+      Registry row ont4-priusConcipiPotest. -/
+  priusConcipiPotest : Thing → Thing → Prop
+
+  /-- `determinaturExIdeisInadaequatis m` : "`m` is determined to act
+      from the fact that he has inadequate ideas" — P4p23's *"quatenus ad
+      aliquid agendum determinatur ex eo quod ideas habet inadæquatas"*.
+      **Reconciled (L4)** with `determinat x y` (P3p2's bare
+      determination, two-place), `determinatAdHocPotiusQuamAdIllud`
+      (the affect-general-def determination of thinking),
+      `essentiaDeterminataAdAgendum x h` (3ad1's essence-so-determined)
+      and `determinaturExEoQuodIntelligit` (the contrasted field):
+      distinct, no register statement ties them. **Disclosed**: the
+      adequate/inadequate IDEA machinery (2p40s's partition) is not
+      re-derived here — the field carries the determination in its name.
+      Consumed by `prop_423_exIdeisInadaequatisNonExVirtute`. Vocabulary,
+      no constraint. Registry row ont4-determinaturExIdeisInadaequatis.
+      -/
+  determinaturExIdeisInadaequatis : Thing → Prop
+
+  /-- `determinaturExEoQuodIntelligit m` : "`m` is determined to act from
+      the fact that he understands" — P4p23's *"quatenus determinatur ex
+      eo quod intelligit"*. **EPISTEMIC (L9)**: the determination is
+      stated as arising from understanding, not from an ontic
+      mechanism. **Reconciled (L4)** with `determinaturExIdeisInadaequatis`
+      (its paired field), `intelligiturPerSolamNaturam c h` (P4p4's
+      intelligibility of a change) and `IdeaAdequata`: distinct fields, no
+      register statement ties them. **Disclosed**: *intelligit* has no
+      verb field at this layer; the field carries it. Consumed by
+      `prop_423_exIdeisInadaequatisNonExVirtute`. Vocabulary, no
+      constraint. Registry row ont4-determinaturExEoQuodIntelligit. -/
+  determinaturExEoQuodIntelligit : Thing → Prop
+
+  /-- `exVirtuteAgit m` : "`m` acts from virtue" — P4p23's *"non potest
+      absolute dici ex virtute agere"*. **Reconciled (L4)** with `Agit m`
+      (P3 def. D2: `∃ e, CausaAdequata m e`, acting at all), `Virtus m`
+      (D8 of this Part, the virtue), `potestasEfficiendiPerLegesSuaeNaturae`
+      and `exVirtuteAbsoluteAgit` (P4p24's *ex virtute absolute agere* —
+      kept separate: the Latin adds *absolute*, and P4p24 is the
+      modal-qualified claim; no register statement ties them): distinct
+      fields, no tie. **Disclosed**: the demonstration's *"quod ex ipsius
+      virtute adæquate sequitur"* (adequate following from virtue) is
+      priced in the bridge, not encoded as a relation. Consumed by
+      `prop_423_exIdeisInadaequatisNonExVirtute`. Vocabulary, no
+      constraint. Registry row ont4-exVirtuteAgit. -/
+  exVirtuteAgit : Thing → Prop
+
+  /-- `exVirtuteAbsoluteAgit m` : "`m` acts absolutely from virtue" —
+      P4p24's *"Ex virtute absolute agere"*. **Reconciled (L4)** with
+      `exVirtuteAgit` (P4p23, no *absolute*), `Virtus m` (D8) and
+      `exDuctuRationisAgit` (the equation's right side): distinct, no
+      register statement ties them. **Disclosed**: *absolute* is carried
+      by the name; no absolute/simpliciter qualification exists at this
+      layer. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`.
+      Vocabulary, no constraint. Registry row ont4-exVirtuteAbsoluteAgit.
+      -/
+  exVirtuteAbsoluteAgit : Thing → Prop
+
+  /-- `exDuctuRationisAgit m` : "`m` acts under the guidance (ductus) of
+      reason" — P4p24's *"ex ductu rationis agere, vivere, suum esse
+      conservare (hæc tria idem significant)"*. **Reconciled (L4)** with
+      `exVirtuteAbsoluteAgit` (the equation's left side), `exVirtuteAgit`
+      (P4p23), `ratio`-vocabulary (none exists as a predicate at this
+      layer — *ratio* is carried by the name) and `intelligere`-fields
+      (`determinaturExEoQuodIntelligit`): distinct, no register statement
+      ties them. **Disclosed**: the three verbs *agere, vivere, suum esse
+      conservare* are folded into the one field on the text's own
+      authority (*hæc tria idem significant*); no *ratio* or *ductus*
+      relation exists as a separate term. Consumed by
+      `prop_424_exVirtuteAbsoluteExDuctuRationis`. Vocabulary, no
+      constraint. Registry row ont4-exDuctuRationisAgit. -/
+  exDuctuRationisAgit : Thing → Prop
+
+  /-- `exFundamentoSuumUtileQuaerendi m` : "`m` acts on the foundation of
+      seeking what is useful to himself" — P4p24's *"idque ex fundamento
+      proprium utile quærendi"*. **Reconciled (L4)** with
+      `suumUtileQuaerit` (P4p20 — the seeking itself), `exDuctuRationisAgit`
+      (the field it qualifies) and `suumEsseConservare`-vocabulary
+      (`conatus f m`): distinct, no register statement ties them.
+      **Disclosed**: *fundamentum* is carried by the name; the
+      demonstration's *per corollarium propositionis 22* (4p22c) is
+      deferred (row 4p22c) and priced in the bridge. Consumed by
+      `prop_424_exVirtuteAbsoluteExDuctuRationis`. Vocabulary, no
+      constraint. Registry row ont4-exFundamentoSuumUtileQuaerendi. -/
+  exFundamentoSuumUtileQuaerendi : Thing → Prop
+
+  /-- `alteriusReiCausaConservareConatur m x` : "`m` strives to preserve
+      his being for the sake of another thing `x`" — P4p25's *"Nemo suum
+      esse alterius rei causa conservare conatur"*. **Reconciled (L4)**
+      with `conatus f m` (P3p6–P3p7: the striving to persist itself — the
+      field is the STRIVING-FOR-ANOTHER'S-SAKE, which has an extra
+      *causa* argument the conatus relation lacks), `suumUtileQuaerit`
+      (P4p20), `aversatur`/`cupit` and `alterius`-vocabulary (none):
+      distinct, no register statement ties them. **Disclosed**: the
+      *causa* ("for the sake of") slot is the second argument; no
+      teleology or *finis* operator exists at this layer (`Finis` is D7's
+      def of *finis*, not a for-the-sake-of relation). Consumed by
+      `prop_425_nemoSuumEsseAlteriusReiCausaConservat`. Vocabulary, no
+      constraint. Registry row ont4-alteriusReiCausaConservareConatur. -/
+  alteriusReiCausaConservareConatur : Thing → Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]

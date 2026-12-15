@@ -11085,6 +11085,363 @@
       "notes": "`restinguiturPer a b` — 'desire/affect a is extinguished by b' (P4p15's *restingui*). **Vocabulary.** Kept apart from `tolliturPer` (P4p7's *tollere*) and `coerceturPer` (P4p15's *vel*-partner): the text names distinct verbs of removal and folding them would make *restingui vel coerceri* true by abbreviation (L10); the `vel` is the Latin's own pair (L7). Reconciled (L4) with `coerceturPer`, `tolliturPer`, `destruit`; no register statement ties them. Consumed by `prop_415_cupiditasExVeraCognitioneRestinguiPotest`."
     },
     {
+      "id": "ont4-respicitFuturum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.respicitFuturum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quatenus hæc cognitio futurum respicit"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the knowledge of good and evil, in so far as such knowledge regards what is future, may be more easily controlled or quenched, than the desire for what is agreeable at the present moment."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`respicitFuturum i` — 'cognition i regards the future' (P4p16's *quatenus hæc cognitio futurum respicit*). **EPISTEMIC (L9)**: a property of the cognition `i`, not of any thing imagined; the future is the cognition's respect. Reconciled (L4) with `remCitoAffuturamImaginatur`/`remLongeFuturamImaginatur` (P4p10's imagining predicates on a mind and a thing), `affectusErgaRemTemporalem` (D6's placeholder) and `cognitioBoniEtMali`: this is the cognition-side future-respect, a different layer and arguments; no register statement ties them. Disclosed: no temporal ordering or future operator (GAP-25/47 family). Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-cupiditasPraesentiumSuavium",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.cupiditasPraesentiumSuavium",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "rerum cupiditate quæ in præsentia suaves sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the knowledge of good and evil, in so far as such knowledge regards what is future, may be more easily controlled or quenched, than the desire for what is agreeable at the present moment."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`cupiditasPraesentiumSuavium d` — 'd is a desire for things pleasant at present' (P4p16's *rerum cupiditate quæ in præsentia suaves sunt*). Reconciled (L4) with `Cupiditas d` (affect def. I), `cupit m x` (P3 affect def. XXXIII), `cupiditasPraesentium` (P4p17's *rerum quæ præsentes sunt* — kept separate, no tie) and `suumUtileQuaerit`: distinct fields. Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-faciliusCoercetur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.faciliusCoercetur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "facilius rerum cupiditate quæ in præsentia suaves sunt, coerceri"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the knowledge of good and evil, in so far as such knowledge regards what is future, may be more easily controlled or quenched, than the desire for what is agreeable at the present moment."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`faciliusCoercetur c d` — 'desire c is more easily restrained than desire d' (P4p16's *facilius … coerceri vel restingui potest*; P4p17's *multo adhuc facilius coerceri potest*). **New field, textually forced (L4)**: the differentia is comparative ease; the comparison IS carried by the field. Reconciled (L4/L8) with `coerceturPer` (P4p7 — the OCCURRENCE), `faciliusRestinguitur`, `intensior`/`potentior` (different comparisons, not tied) and `limitataPotentia`: distinct, no register statement ties them. Disclosed: the comparatum `d` is an explicit argument (the Latin leaves it in *facilius*; Elwes 'than the desire for what is agreeable at the present moment'); *multo* and degrees prose-only; no order axioms. Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur` and `prop_417_cupiditasContingentiaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-faciliusRestinguitur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.faciliusRestinguitur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "coerceri vel restingui potest"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the knowledge of good and evil, in so far as such knowledge regards what is future, may be more easily controlled or quenched, than the desire for what is agreeable at the present moment."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`faciliusRestinguitur c d` — 'desire c is more easily extinguished than desire d' (P4p16's *facilius … restingui*). Kept apart from `faciliusCoercetur` (the Latin names two verbs, L7/L10); reconciled (L4) with `restinguiturPer` (P4p15 — the OCCURRENCE) and `faciliusCoercetur`; distinct, no register statement ties them. Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-versaturCirca",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.versaturCirca",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quatenus hæc circa res contingentes versatur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the true knowledge of good and evil, in so far as such knowledge is concerned with what is contingent, can be controlled far more easily still, than desire for things that are present."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`versaturCirca i x` — 'cognition i is concerned with thing x' (P4p17's *quatenus hæc circa res contingentes versatur*). **EPISTEMIC (L9)**: the cognition's concern, not a property of `x`. Reconciled (L4) with `affectusErgaRem m a x` (an AFFECT's directedness), `respicitFuturum i` (unary) and `ideaOf i x` (Pars II): distinct, no register statement ties them. Consumed by `prop_417_cupiditasContingentiaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-cupiditasPraesentium",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.cupiditasPraesentium",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "cupiditate rerum quæ præsentes sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the true knowledge of good and evil, in so far as such knowledge is concerned with what is contingent, can be controlled far more easily still, than desire for things that are present."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`cupiditasPraesentium d` — 'd is a desire for things that are present' (P4p17's *cupiditate rerum quæ præsentes sunt*). Reconciled (L4) with `cupiditasPraesentiumSuavium` (P4p16's *in præsentia suaves* — a different predication, no tie) and `Cupiditas d`: distinct. Consumed by `prop_417_cupiditasContingentiaFaciliusCoercetur`."
+    },
+    {
+      "id": "ont4-judicatBonum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.judicatBonum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quod bonum vel malum esse judicat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Every man, by the laws of his nature, necessarily desires or shrinks from that which he deems to be good or bad."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`judicatBonum m x` — 'm judges thing x to be good' (P4p19's *quod bonum vel malum esse judicat*). **EPISTEMIC (L9)**: the JUDGMENT is the field, not an ontic good; `Bonum` (D1, row 4d1) is the good judged and the field is NOT a def over it. Reconciled (L4) with `Bonum`, `MalumIV`, `cognitioBoniEtMali`, `remUtNecessariamImaginatur`, `certoScimusUtile`: distinct, no register statement ties them. Consumed by `prop_419_quodBonumJudicatAppetitQuodMalumAversatur`."
+    },
+    {
+      "id": "ont4-judicatMalum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.judicatMalum",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quod bonum vel malum esse judicat"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Every man, by the laws of his nature, necessarily desires or shrinks from that which he deems to be good or bad."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`judicatMalum m x` — 'm judges thing x to be bad' (P4p19's *vel malum esse judicat*). **EPISTEMIC (L9)**: the judgment, not an ontic badness. Kept apart from `judicatBonum` (the Latin's *vel* pairs them) and reconciled (L4/L8) with it and `MalumIV` (D2); no register statement ties them. Consumed by `prop_419_quodBonumJudicatAppetitQuodMalumAversatur`."
+    },
+    {
+      "id": "ont4-suumUtileQuaerit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.suumUtileQuaerit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "suum utile quærere hoc est suum esse conservare conatur et potest"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The more every man endeavours, and is able to seek what is useful to him—in other words, to preserve his own being-the more is he endowed with virtue; on the contrary, in proportion as a man neglects to seek what is useful to him, that is, to preserve his own being, he is wanting in power."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`suumUtileQuaerit m` — 'm seeks what is useful to himself' (P4p20's *suum utile quærere*). Reconciled (L4) with `Cupiditas` (affect def. I), `cupit m x`, `conatus f m` (the text's own gloss *hoc est suum esse conservare conatur et potest*; kept separate because the gloss adds *potest*), `potitur` and `neglegitSuumUtile` (the contrasted field, NOT its negation): distinct, no tie. Disclosed: *potest* prose-only (GAP-33 family). Consumed by `prop_420_suumUtileQuaerensVirtutePraeditus`."
+    },
+    {
+      "id": "ont4-neglegitSuumUtile",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.neglegitSuumUtile",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "suum utile hoc est suum esse conservare negligit"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The more every man endeavours, and is able to seek what is useful to him—in other words, to preserve his own being-the more is he endowed with virtue; on the contrary, in proportion as a man neglects to seek what is useful to him, that is, to preserve his own being, he is wanting in power."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`neglegitSuumUtile m` — 'm neglects what is useful to himself' (P4p20's *suum utile … negligit*). Kept as its own field, NOT as the negation of `suumUtileQuaerit`: a different verb (*neglegit*), paired with *et contra* (the `causamNonAdesseImaginatur` precedent). Reconciled (L4) with `suumUtileQuaerit`, `Cupiditas`, `aversatur`; distinct, no tie. Consumed by `prop_420_suumUtileQuaerensVirtutePraeditus`."
+    },
+    {
+      "id": "ont4-impotens",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.impotens",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "eatenus est impotens"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The more every man endeavours, and is able to seek what is useful to him—in other words, to preserve his own being-the more is he endowed with virtue; on the contrary, in proportion as a man neglects to seek what is useful to him, that is, to preserve his own being, he is wanting in power."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`impotens m` — 'm is impotent, wanting in power' (P4p20's *eatenus est impotens*). Reconciled (L4/L8) with `limitataPotentia f` (P4p3 — on the force, not the man), `infiniteSuperaturPotentiaExternorum`, `potentior` and `Virtus m` (D8, the contrary pole): NOT defined as `¬ Virtus m` (no silent equation, L8), no register statement ties them; the Preface's affect-specific *impotentia* (`servitus`) is a different sense (disclosed). Consumed by `prop_420_suumUtileQuaerensVirtutePraeditus`."
+    },
+    {
+      "id": "ont4-cupitBeateVivere",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.cupitBeateVivere",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "cupere beatum esse, bene agere et bene vivere"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one can desire to be blessed, to act rightly, and to live rightly, without at the same time wishing to be, act, and to live—in other words, to actually exist."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`cupitBeateVivere m` — 'm desires to be blessed, to act well, to live well' (P4p21's *cupere beatum esse, bene agere et bene vivere*). Reconciled (L4) with `Cupiditas`, `cupit m x` and `Finis` (D7): distinct, no register statement ties them. Disclosed: the three infinitives folded into the one unary field (the text's one object of *cupere*); *bene*/*beate* carried by the name; no modal for *potest* (GAP-33 family). Consumed by `prop_421_cupitBeatumEsseCupitExistere`."
+    },
+    {
+      "id": "ont4-cupitExistere",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.cupitExistere",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "esse, agere et vivere hoc est actu existere"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one can desire to be blessed, to act rightly, and to live rightly, without at the same time wishing to be, act, and to live—in other words, to actually exist."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`cupitExistere m` — 'm desires to be, act, and live, i.e. actually to exist' (P4p21's *cupere esse, agere et vivere hoc est actu existere*). Reconciled (L4) with `cupitBeateVivere` (the paired field) and `Cupiditas`: distinct, no register statement ties them. Disclosed: *esse, agere, vivere* folded (the proposition's own *hoc est actu existere*); *actu* carried by the name, no actuality operator. Consumed by `prop_421_cupitBeatumEsseCupitExistere`."
+    },
+    {
+      "id": "ont4-priusConcipiPotest",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.priusConcipiPotest",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nulla virtus potest prior hac (nempe conatu sese conservandi) concipi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No virtue can be conceived as prior to this endeavour to preserve one's own being."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`priusConcipiPotest x y` — 'x can be conceived prior to y' (P4p22's *Nulla virtus potest prior hac (nempe conatu sese conservandi) concipi*). **New field, textually forced (L4)**: the proposition is an ORDERING claim and the register had no priority notion; without it the *prior* would be silently dropped (L10). *potest … concipi* is in the name (`absqueAliisConcipiNonPotest` precedent). Reconciled (L4) with `perSeConceived`, `absqueAliisConcipiNonPotest` (P4p2 — no ordering there), `limitedBy`, `potentior`: distinct, no register statement ties them. Disclosed: no order axioms committed. Consumed by `prop_422_nullaVirtusPriorConatu`."
+    },
+    {
+      "id": "ont4-determinaturExIdeisInadaequatis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.determinaturExIdeisInadaequatis",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quatenus ad aliquid agendum determinatur ex eo quod ideas habet inadæquatas"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Man, in so far as he is determined to a particular action because he has inadequate ideas, cannot be absolutely said to act in obedience to virtue; he can only be so described, in so far as he is determined for the action because he understands."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`determinaturExIdeisInadaequatis m` — 'm is determined to act from having inadequate ideas' (P4p23's *quatenus ad aliquid agendum determinatur ex eo quod ideas habet inadæquatas*). Reconciled (L4) with `determinat x y` (P3p2), `determinatAdHocPotiusQuamAdIllud`, `essentiaDeterminataAdAgendum x h` (3ad1) and `determinaturExEoQuodIntelligit` (the contrasted field): distinct, no register statement ties them. Disclosed: the adequate/inadequate-idea machinery (2p40s partition) not re-derived; the field carries it. Consumed by `prop_423_exIdeisInadaequatisNonExVirtute`."
+    },
+    {
+      "id": "ont4-determinaturExEoQuodIntelligit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.determinaturExEoQuodIntelligit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "quatenus determinatur ex eo quod intelligit"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Man, in so far as he is determined to a particular action because he has inadequate ideas, cannot be absolutely said to act in obedience to virtue; he can only be so described, in so far as he is determined for the action because he understands."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`determinaturExEoQuodIntelligit m` — 'm is determined to act from the fact that he understands' (P4p23's *quatenus determinatur ex eo quod intelligit*). **EPISTEMIC (L9)**: the determination from understanding, not an ontic mechanism. Reconciled (L4) with `determinaturExIdeisInadaequatis` (paired field), `intelligiturPerSolamNaturam c h` (P4p4) and `IdeaAdequata`: distinct, no tie. Disclosed: *intelligit* has no verb field at this layer. Consumed by `prop_423_exIdeisInadaequatisNonExVirtute`."
+    },
+    {
+      "id": "ont4-exVirtuteAgit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.exVirtuteAgit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "non potest absolute dici ex virtute agere"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Man, in so far as he is determined to a particular action because he has inadequate ideas, cannot be absolutely said to act in obedience to virtue; he can only be so described, in so far as he is determined for the action because he understands."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`exVirtuteAgit m` — 'm acts from virtue' (P4p23's *non potest absolute dici ex virtute agere*). Reconciled (L4) with `Agit m` (P3 D2: `∃ e, CausaAdequata m e`), `Virtus m` (D8), `potestasEfficiendiPerLegesSuaeNaturae` and `exVirtuteAbsoluteAgit` (P4p24's *ex virtute absolute agere* — kept separate, the Latin adds *absolute*): distinct, no register statement ties them. Disclosed: *quod ex ipsius virtute adæquate sequitur* priced in the bridge, not a relation. Consumed by `prop_423_exIdeisInadaequatisNonExVirtute`."
+    },
+    {
+      "id": "ont4-exVirtuteAbsoluteAgit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.exVirtuteAbsoluteAgit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Ex virtute absolute agere nihil aliud in nobis est quam ex ductu rationis agere"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "To act absolutely in obedience to virtue is in us the same thing as to act, to live, or to preserve one's being (these three terms are identical in meaning) in accordance with the dictates of reason on the basis of seeking what is useful to one's self."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`exVirtuteAbsoluteAgit m` — 'm acts absolutely from virtue' (P4p24's *Ex virtute absolute agere*). Reconciled (L4) with `exVirtuteAgit` (P4p23, no *absolute*), `Virtus m` (D8) and `exDuctuRationisAgit` (the equation's right side): distinct, no tie. Disclosed: *absolute* carried by the name. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`."
+    },
+    {
+      "id": "ont4-exDuctuRationisAgit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.exDuctuRationisAgit",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "ex ductu rationis agere, vivere, suum esse conservare"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "To act absolutely in obedience to virtue is in us the same thing as to act, to live, or to preserve one's being (these three terms are identical in meaning) in accordance with the dictates of reason on the basis of seeking what is useful to one's self."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`exDuctuRationisAgit m` — 'm acts under the guidance (ductus) of reason' (P4p24's *ex ductu rationis agere, vivere, suum esse conservare (hæc tria idem significant)*). Reconciled (L4) with `exVirtuteAbsoluteAgit` (left side), `exVirtuteAgit` (P4p23), `determinaturExEoQuodIntelligit`: distinct, no register statement ties them. Disclosed: the three verbs *agere, vivere, suum esse conservare* folded on the text's own *hæc tria idem significant*; no `ratio`/`ductus` relation exists as a separate term. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`."
+    },
+    {
+      "id": "ont4-exFundamentoSuumUtileQuaerendi",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.exFundamentoSuumUtileQuaerendi",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "idque ex fundamento proprium utile quærendi"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "To act absolutely in obedience to virtue is in us the same thing as to act, to live, or to preserve one's being (these three terms are identical in meaning) in accordance with the dictates of reason on the basis of seeking what is useful to one's self."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`exFundamentoSuumUtileQuaerendi m` — 'm [acts] on the foundation of seeking what is useful to himself' (P4p24's *idque ex fundamento proprium utile quærendi*). Reconciled (L4) with `suumUtileQuaerit` (P4p20 — the seeking itself), `exDuctuRationisAgit` (the field it qualifies) and `conatus f m`: distinct, no tie. Disclosed: *fundamentum* carried by the name; the demonstration's *per corollarium propositionis 22* (4p22c) is deferred and priced in the bridge. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`."
+    },
+    {
+      "id": "ont4-alteriusReiCausaConservareConatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars4.alteriusReiCausaConservareConatur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nemo suum esse alterius rei causa conservare conatur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one wishes to preserve his being for the sake of anything else."
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "`alteriusReiCausaConservareConatur m x` — 'm strives to preserve his being for the sake of another thing x' (P4p25's *Nemo suum esse alterius rei causa conservare conatur*). Reconciled (L4) with `conatus f m` (P3p6–P3p7 — the striving itself; this field adds the *causa* argument the conatus relation lacks), `suumUtileQuaerit`, `aversatur`/`cupit`: distinct, no register statement ties them. Disclosed: the *causa* slot is the second argument; no teleology/*finis* operator at this layer (`Finis` is D7's def of *finis*). Consumed by `prop_425_nemoSuumEsseAlteriusReiCausaConservat`."
+    },
+    {
       "id": "4d1",
       "kind": "definition",
       "lean": "Ethica.Pars4.Bonum",
@@ -11541,6 +11898,196 @@
       "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** — conclusion assembled from consumed theorems + §5 bridges. `prop_415_cupiditasExVeraCognitioneRestinguiPotest` (Pars4/Propositions.lean, `[Pars4Axioms Thing]`): `∃ d, Cupiditas d ∧ d ≠ c ∧ (restinguiturPer c d ∨ coerceturPer c d)` — one witness for *multis aliis* (disclosed: no plurality/sets; `d ≠ c` is *aliis*). **CONSUMES `prop_48_cognitioBoniEtMaliEstAffectus`, `prop_45_visPassionisExCausaExterna` and `prop_43_visHominisLimitata`** (three real calls: *per propositionem 8 hujus*, *per propositionem 5 hujus*, *per propositionem 3 hujus*). `prop_48` yields that the true cognition is joy/sadness as conscious; `prop_45`'s two limbs and `prop_43`'s two limbs are all passed in full to `hvehementior` (no inert premise, L3), which prices 3ad1/3p37, 3p3/3d2/3p7 and P4p5/P4p3 and yields `potentior d c`; `henable` carries the final *ac proinde (per propositionem 7 hujus) … coercere vel restinguere poterunt* giving the Latin's *vel* pair (L7). **Disclosed (direction gap, L5)**: `prop_47` is NOT claimed CONSUMED — its theorem states P4p7's *nisi* (necessary condition) while this demo uses P4p7 in the enabling direction (a more vehement desire can coerce); also the demo does not assert contrarity of `d`. The step is priced in `henable`, the citation recorded as the text's. **EPISTEMIC (L9)**: `cognitioBoniEtMali i` with `Vera i` is the *vera boni et mali cognitio*; *oritur* is the register's `oriturEx`. **Disclosed**: *affectibus quibus conflictamur* = `Affectus a ∧ Passio m a` (the *conflictamur* prose-only); *vehementior* is `potentior` here (no separate desire-intensity field; `intensior` not tied, L8). New fields `affectusErgaRem` (for P4p10–13) and `restinguiturPer` (row ont4-*; L4-reconciled). No scholium/corollary at P4p15 (verified)."
     },
     {
+      "id": "4p16",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_416_cupiditasFuturaFaciliusCoercetur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Cupiditas quæ ex cognitione boni et mali quatenus hæc cognitio futurum respicit, oritur, facilius rerum cupiditate quæ in præsentia suaves sunt, coerceri vel restingui potest."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the knowledge of good and evil, in so far as such knowledge regards what is future, may be more easily controlled or quenched, than the desire for what is agreeable at the present moment."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_416_cupiditasFuturaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d ∨ faciliusRestinguitur c d` from `cognitioBoniEtMali i`, `respicitFuturum i`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentiumSuavium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the Latin's *coerceri vel restingui* is ∨ (L7). **THE COMPARATIVE IS CARRIED BY TWO FIELDS** (`faciliusCoercetur` c d / `faciliusRestinguitur` c d, rows ont4-*); comparatum `d` = Elwes's 'than the desire for what is agreeable at the present moment' (disclosed: the Latin leaves it in *facilius*, the register makes it an argument). Bridge prices 4p9c (deferred row 4p9c), P4p15 (*per propositionem præcedentem cujus demonstratio universalis est*) and the *ergo*. **No CONSUMED claim (L5)**: `prop_415_cupiditasExVeraCognitioneRestinguiPotest` is NOT called — its conclusion is an existence (`∃ d … restinguiturPer ∨ coerceturPer`) for a desire from a TRUE cognition, not the comparative; the P4p15 step travels inside `hfacilius`. **Sentence vs demonstratio (flagged)**: the sentence reads *cognitione boni et mali* (no *vera*), the demonstration *vera boni et mali cognitione*; premises follow the sentence (no `Vera i`). **NAME VS CONCLUSION (flagged)**: the name takes the first verb of *coerceri vel restingui*; the conclusion is the disjunction. New fields `respicitFuturum`, `cupiditasPraesentiumSuavium`, `faciliusCoercetur`, `faciliusRestinguitur` (rows ont4-*; L4-reconciled). Disclosed not carried: degrees of ease, *temeraria*."
+    },
+    {
+      "id": "4p17",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_417_cupiditasContingentiaFaciliusCoercetur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Cupiditas quæ oritur ex vera boni et mali cognitione quatenus hæc circa res contingentes versatur, multo adhuc facilius coerceri potest cupiditate rerum quæ præsentes sunt."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from the true knowledge of good and evil, in so far as such knowledge is concerned with what is contingent, can be controlled far more easily still, than desire for things that are present."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_417_cupiditasContingentiaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d` from `cognitioBoniEtMali i`, `Vera i`, `Contingens x`, `versaturCirca i x`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the sentence's verb is *coerceri* alone, so the conclusion is NOT the 4p16 disjunction (L7). **THE COMPARATIVE IS CARRIED BY THE FIELD** `faciliusCoercetur` (row ont4-faciliusCoercetur); *multo adhuc* and any degree prose-only. Bridge prices the demonstration's *eodem modo ac propositio præcedens … ex corollario propositionis 12 hujus* (4p12c DEFERRED, row 4p12c; the 4p9c step as at 4p16). **EPISTEMIC/L9**: `versaturCirca i x` is the cognition's concern, not a property of `x`; `Contingens x` is D3. **No CONSUMED claim (L5)**: the corollary is deferred, and `prop_412` (imagined-possible over contingent) is not called — no relation in the register derives this comparison from it. New fields `versaturCirca`, `cupiditasPraesentium` (rows ont4-*)."
+    },
+    {
+      "id": "4p18",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_418_cupiditasExLaetitiaFortior",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Cupiditas quæ ex lætitia oritur, cæteris paribus fortior est cupiditate quæ ex tristitia oritur."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Desire arising from pleasure is, other conditions being equal, stronger than desire arising from pain."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_418_cupiditasExLaetitiaFortior` (Pars4/Propositions.lean): `potentior c d` from `Laetitia l`, `Tristitia t`, `Cupiditas c`, `Cupiditas d`, `oriturEx c l`, `oriturEx d t` and one §5 bridge `hfortior`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation. Bridge prices 3ad1 (cupiditas is the man's essence), 3p7 (conatus), 3p11s's joy/sadness definitions (*juvatur vel augetur* / *minuitur vel coercetur*) and the *vis cupiditatis* comparison (*potentia humana simul et potentia causæ externæ* vs *sola humana potentia*) — P4p5's definer contrast (`definiturPotentiaNostra`/`definiturPotentiaCausaeExternae`), priced, not derived (the demonstration cites no proposition). **THE COMPARATIVE IS CARRIED BY AN EXISTING FIELD**: `potentior` (row ont4-potentior folds the AXIOMA's *potentior et fortior*); no `fortior` field (L8). **NAME VS CONCLUSION (flagged)**: the name uses the Latin's *fortior*, the conclusion the register's `potentior` — flagged, not a silent type-shift. *cæteris paribus* prose-only. No new fields."
+    },
+    {
+      "id": "4p19",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_419_quodBonumJudicatAppetitQuodMalumAversatur",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Id unusquisque ex legibus suæ naturæ necessario appetit vel aversatur quod bonum vel malum esse judicat."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Every man, by the laws of his nature, necessarily desires or shrinks from that which he deems to be good or bad."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_419_quodBonumJudicatAppetitQuodMalumAversatur` (Pars4/Propositions.lean): `(∀ x, judicatBonum m x → cupit m x) ∧ (∀ y, judicatMalum m y → aversatur m y)`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** — **CONSUMES `prop_48_cognitioBoniEtMaliEstAffectus`** (two real calls, the demonstration's *per propositionem 8 hujus*, one per limb): the §5 bridge `hjudicat` supplies a cognition `i` (`cognitioBoniEtMali i`) from the judgment; `prop_48` on `(m, i)` (its bridges `hquare`/`hunde` re-declared) yields `(Laetitia i ∨ Tristitia i) ∧ conscius m i`; the §5 bridges `happetit`/`haversatur` carry the 3p28 step with that content. The Latin's *vel* of *appetit vel aversatur* is resolved by the *quod bonum vel malum* (good judged → desire, bad judged → aversion; L7). **HOMING OF `appetere` (L4)**: *appetit* is `cupit m x` (P3 affect def. XXXIII; the register's own D1 EXPLICATIO anchor *inter appetitum et cupiditatem nulla est differentia*, 3p9s — the 4d7 `Finis` precedent; no `appetit` field added, and the demonstration itself homes *appetitus* to the essence/Cupiditas); *aversatur* is the register's `aversatur m x` (row ont-aversatur). New fields `judicatBonum`, `judicatMalum` (EPISTEMIC, L9: the judgment, not an ontic good/bad; reconciled with D1 `Bonum`/D2 `MalumIV`). Disclosed: *ex legibus suæ naturæ* and *necessario* priced in the bridges (no law-of-nature or modal operator, GAP-33 family); *unusquisque* is the man `m` (`Homo m`)."
+    },
+    {
+      "id": "4p20",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_420_suumUtileQuaerensVirtutePraeditus",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Quo magis unusquisque suum utile quærere hoc est suum esse conservare conatur et potest eo magis virtute præditus est et contra quatenus unusquisque suum utile hoc est suum esse conservare negligit eatenus est impotens."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The more every man endeavours, and is able to seek what is useful to him—in other words, to preserve his own being-the more is he endowed with virtue; on the contrary, in proportion as a man neglects to seek what is useful to him, that is, to preserve his own being, he is wanting in power."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_420_suumUtileQuaerensVirtutePraeditus` (Pars4/Propositions.lean): `(suumUtileQuaerit m → Virtus m) ∧ (neglegitSuumUtile m → impotens m)` from `Homo m`, `conatus f m` and two §5 bridges `hvirtus`/`himpotens`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: the Latin's two limbs conjoined (*et contra* = second limb, L7); bridges price D8 (row 4d8), 3p7 and 3p4/3p6. `Virtus m` is D8's own def; `impotens m` is a separate field (row ont4-impotens), NOT `¬ Virtus m` (L8). **NAME VS CONCLUSION (flagged)**: the Latin is a proportionality (*quo magis … eo magis*); no degree or ratio operator exists for conatus/virtue (GAP-46/47 family), so the conclusion is the two implications the demonstration's *eatenus* yields; the name states the correlate of limb 1 only. New fields `suumUtileQuaerit`, `neglegitSuumUtile` (a distinct verb, NOT the negation of the first), `impotens`. Disclosed not carried: degrees, *potest* ('and is able') prose-only."
+    },
+    {
+      "id": "4p21",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_421_cupitBeatumEsseCupitExistere",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nemo potest cupere beatum esse, bene agere et bene vivere qui simul non cupiat esse, agere et vivere hoc est actu existere."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one can desire to be blessed, to act rightly, and to live rightly, without at the same time wishing to be, act, and to live—in other words, to actually exist."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_421_cupitBeatumEsseCupitExistere` (Pars4/Propositions.lean): `cupitBeateVivere m → cupitExistere m` from `Homo m` and one §5 bridge `hcupit`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the *nemo potest … qui simul non cupiat …* is read as the implication it states (L7). Bridge prices *per se patet*, 3ad1 (cupiditas is the man's essence), 3p7 (conatus), and the equivalence of *beate seu bene vivendi* with *suum esse conservare*. New fields `cupitBeateVivere`, `cupitExistere` (rows ont4-*). **No CONSUMED claim**: the demonstration cites affect def. I and 3p7 only. Disclosed: *potest* modal (GAP-33 family), *simul* prose-only, the three infinitives folded per field."
+    },
+    {
+      "id": "4p22",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_422_nullaVirtusPriorConatu",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nulla virtus potest prior hac (nempe conatu sese conservandi) concipi."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No virtue can be conceived as prior to this endeavour to preserve one's own being."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_422_nullaVirtusPriorConatu` (Pars4/Propositions.lean): `∀ f, conatus f h → ¬ priusConcipiPotest h f` under `Virtus h`, from one §5 reductio bridge `habsurdum` (conclusion the negation of the assumption, P4p1's shape). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge application. Bridge prices 3p7 (the conatus is the thing's essence), D8 (virtue referred to a man IS that essence/nature insofar as it has power) and *ut per se notum* (the essence prior to itself absurd). **THE ORDERING IS CARRIED BY A FIELD**: `priusConcipiPotest` (row ont4-priusConcipiPotest) — the *prior* is kept (L10), not dropped; no order axioms committed. **READING (disclosed)**: *nulla virtus* is read through D8's `Virtus` (predicated of the man, row 4d8); the Latin's *hac* is the conatus `f`. **NAME VS CONCLUSION (flagged)**: the name is the sentence's shorthand; the conclusion is its universal form over the conatus at the given virtuous man (the same under the D8 reading). Corollary 4p22c deferred (row 4p22c). New field `priusConcipiPotest`."
+    },
+    {
+      "id": "4p23",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_423_exIdeisInadaequatisNonExVirtute",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Homo quatenus ad aliquid agendum determinatur ex eo quod ideas habet inadæquatas, non potest absolute dici ex virtute agere sed tantum quatenus determinatur ex eo quod intelligit."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "Man, in so far as he is determined to a particular action because he has inadequate ideas, cannot be absolutely said to act in obedience to virtue; he can only be so described, in so far as he is determined for the action because he understands."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_423_exIdeisInadaequatisNonExVirtute` (Pars4/Propositions.lean): `¬ exVirtuteAgit m ∧ (determinaturExEoQuodIntelligit m → exVirtuteAgit m)` from `determinaturExIdeisInadaequatis m` and two §5 bridges `hnon`/`haff`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: the Latin's *non … sed* as two conjoined limbs (L7); bridges price 3p1 (passive from inadequate ideas), 3d1/3d2, D8, and the *eandem propositionem 1* step. **NAME VS CONCLUSION (flagged)**: the name covers limb 1; the Latin's *absolute* ('cannot be ABSOLUTELY said to act from virtue') is NOT encoded (the negation is unconditional); *tantum quatenus* read as the contrast of the two limbs. **No CONSUMED claim (L5)**: *per propositionem 1 partis III* is mechanised as `prop_31_mensAgitEtPatitur` but NOT called — its premises include adequate/inadequate-idea existentials P4p23 does not have (they would be inert) and the register ties `Patitur` to `¬ exVirtuteAgit` by nothing; the P3p1 step is priced in the bridges. New fields `determinaturExIdeisInadaequatis`, `determinaturExEoQuodIntelligit`, `exVirtuteAgit` (rows ont4-*). Disclosed not carried: the *quatenus … eatenus* respect (GAP-18(b) family), *adæquate sequitur*."
+    },
+    {
+      "id": "4p24",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_424_exVirtuteAbsoluteExDuctuRationis",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Ex virtute absolute agere nihil aliud in nobis est quam ex ductu rationis agere, vivere, suum esse conservare (hæc tria idem significant) idque ex fundamento proprium utile quærendi."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "To act absolutely in obedience to virtue is in us the same thing as to act, to live, or to preserve one's being (these three terms are identical in meaning) in accordance with the dictates of reason on the basis of seeking what is useful to one's self."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_424_exVirtuteAbsoluteExDuctuRationis` (Pars4/Propositions.lean): `exVirtuteAbsoluteAgit m ↔ (exDuctuRationisAgit m ∧ exFundamentoSuumUtileQuaerendi m)` — the Latin's *nihil aliud … est quam* as a biconditional (`hquare`/`hunde`), as at P4p8. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: two bridge instantiations; bridges price D8 (*ex virtute absolute agere* = *ex legibus propriæ naturæ agere*), 3p3 (*nos eatenus tantummodo agimus quatenus intelligimus* — `prop_33_actionesExIdeisAdequatis` NOT called, its four hypotheses would be inert here), the *ergo* to the triple, and the *per corollarium propositionis 22* (*ex fundamento suum utile quærendi*; corollary 4p22c DEFERRED, row 4p22c). **THE TRIPLE IS FOLDED ON THE TEXT'S OWN AUTHORITY**: *agere, vivere, suum esse conservare* are one field `exDuctuRationisAgit` because the sentence says *hæc tria idem significant* (L4, disclosed); *idque* is the conjunct `exFundamentoSuumUtileQuaerendi` (L7). New fields `exVirtuteAbsoluteAgit`, `exDuctuRationisAgit`, `exFundamentoSuumUtileQuaerendi` (rows ont4-*). Disclosed: *ratio*/*ductus* carried by the field name only."
+    },
+    {
+      "id": "4p25",
+      "kind": "proposition",
+      "lean": "Ethica.Pars4.prop_425_nemoSuumEsseAlteriusReiCausaConservat",
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nemo suum esse alterius rei causa conservare conatur."
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one wishes to preserve his being for the sake of anything else."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-59"
+      ],
+      "pars": 4,
+      "notes": "`prop_425_nemoSuumEsseAlteriusReiCausaConservat` (Pars4/Propositions.lean): `∀ x, ¬ alteriusReiCausaConservareConatur m x` from `Homo m`, `conatus f m` and one §5 reductio bridge `habsurdum` (P4p1's negation shape). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge application. Bridge prices the demonstration's two routes: 3p7 (the conatus is defined by the thing's own essence alone) with 3p6 (from that alone, not from another thing's essence, follows everyone's striving), and *per corollarium propositionis 22 hujus partis* (4p22c: the conatus is the first and only foundation of virtue — if another thing were the *causa* it would be the foundation of virtue, absurd; corollary DEFERRED, row 4p22c). New field `alteriusReiCausaConservareConatur m x` (the *causa* slot is the second argument; row ont4-alteriusReiCausaConservareConatur). Disclosed: no teleology operator. **No CONSUMED claim**: P4p25 cites 3p7, 3p6 and the deferred corollary only."
+    },
+    {
       "id": "4p1n",
       "kind": "corollary",
       "latin": {
@@ -11672,6 +12219,74 @@
       "gaps": [],
       "pars": 4,
       "notes": "Corollary of Prop. IV.12 (with its demonstratio, which invokes 4p9c, 4p10 and 4p11) — quoted, not formalised. NOT mechanised: it chains the corollary 4p9c (deferred), P4p10 (mechanised: `prop_410`) and P4p11 (mechanised: `prop_411`) into a *multo remissior* comparison relative to an imagined-present case, and *multo* is ungraded (the comparison of an affect toward a present thing and the counterfactual 'as if present' is not a field); anchor verbatim, cross-references as given (4p9c, 4p10, 4p11)."
+    },
+    {
+      "id": "4p17n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "His me causam ostendisse credo cur homines opinione magis quam vera ratione commoveantur"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "I think I have now shown the reason, why men are moved by opinion more readily than by true reason"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.17 — quoted, not formalised. Content: the reason why men are moved by opinion more readily than by true reason, why the true knowledge of good and evil stirs up conflicts of the soul (*animi commotiones*) and often yields to every kind of passion (*saepe omni libidinis generi cedat*); the poet's *video meliora proboque, deteriora sequor* and Ecclesiastes' *qui auget scientiam, auget dolorem*; the disclaimer that ignorance is not more excellent than knowledge nor the wise man on a par with the fool, but that our nature's power and impotence must be known to determine what reason can do in moderating the affects (*quid ratio in moderandis affectibus possit et quid non possit*). NOT mechanised: the opinion/reason contrast and the affect-moderation power have no fields (GAP-46/47 family); anchor verbatim, cross-references as given (3p9s's definition of appetite, the modesty about reason's power reserved for a separate treatment)."
+    },
+    {
+      "id": "4p18n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "His paucis humanæ impotentiæ et inconstantiæ causas et cur homines rationis præcepta non servent, explicui"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "In these few remarks I have explained the causes of human infirmity and inconstancy"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.18 (the long *rationis dictamina* passage) — quoted, not formalised. Content: the causes of human impotence and inconstancy explained; reason demands nothing against nature, so it demands that each love himself, seek his own utility (*quod revera utile est*) and strive to preserve his being *quantum in se est*; virtue is to act from the laws of one's own nature, its foundation is the conatus of self-preservation, happiness consists in being able to preserve one's being; virtue is to be sought for its own sake; those who kill themselves are impotent; from Post. 4 of Pars II we never lack things outside us; *nihil homine utilius* — men led by reason seek nothing for themselves that they do not desire for others, hence they are just, faithful and honest. NOT mechanised: the *dictamina rationis* and the social consequence depend on vocabulary not in the register (GAP-46/47 family); anchor verbatim, cross-references as given (vide propositionem 4 partis III, definitionem 8 hujus, propositionem 7 partis III, postulatum 4 partis II)."
+    },
+    {
+      "id": "4p20n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Nemo igitur nisi a causis externis et suæ naturæ contrariis victus suum utile appetere sive suum esse conservare negligit"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "No one, therefore, neglects seeking his own good, or preserving his own being, unless he be overcome by causes external and foreign to his nature"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Scholium of Prop. IV.20 — quoted, not formalised. Content: no one neglects his own good or the preservation of his being except overcome by external causes contrary to his nature; no one, from the necessity of his own nature, shrinks from food or kills himself (the examples: another's hand guiding the sword to the heart; Seneca compelled by a tyrant to open his veins — *majus malum minore vitare cupiat*; latent external causes disposing the imagination and affecting the body so that it takes on another nature, 3p10); that a man from the necessity of his nature should strive not to exist or be changed into another form is as impossible as something from nothing. NOT mechanised: the external-cause compulsion and the self-killing examples have no fields (GAP-46/47 family); anchor verbatim, cross-references as given (propositionem 10 partis III)."
+    },
+    {
+      "id": "4p22c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica4_la.txt",
+        "incipit": "Conatus sese conservandi primum et unicum virtutis est fundamentum"
+      },
+      "elwes": {
+        "file": "texts/en_part4_elwes.txt",
+        "incipit": "The effort for self-preservation is the first and only foundation of virtue"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 4,
+      "notes": "Corollary of Prop. IV.22 — quoted, not formalised. *Conatus sese conservandi primum et unicum virtutis est fundamentum*: prior to this principle nothing can be conceived (*per propositionem præcedentem*, P4p22) and without it no virtue can be conceived (*per propositionem 21 hujus*, P4p21). NOT mechanised: the priority side of *primum … fundamentum* has the field `priusConcipiPotest` (used at P4p22), but the *unicum* (uniqueness of the foundation) and the *absque ipso … nulla virtus potest concipi* (P4p21's *concipi* apparatus) have no field of their own; the corollary is cited by P4p24 and P4p25 and those steps are priced in their bridges (rows 4p24/4p25); anchor verbatim, cross-references P4p22 and P4p21 recorded."
     },
     {
       "id": "cm4_definitionsInhabited",
@@ -11848,6 +12463,116 @@
       "gaps": [],
       "pars": 4,
       "notes": "P4p15 fires on `P4w` (consuming `prop_48`, `prop_45`, `prop_43`): `∃ d, Cupiditas d ∧ d ≠ cupW ∧ (restinguiturPer cupW d ∨ coerceturPer cupW d)` with `d = thingW` — the desire `cupW` arising from the true cognition `affW1` is extinguished/coerced by the other desire `thingW`. Disclosed: coarse graphs; two desires exist in the witness (`cupW`, `thingW`)."
+    },
+    {
+      "id": "cm4_witness416",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_416",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p16 fires on `P4w`: `faciliusCoercetur cupW thingW ∨ faciliusRestinguitur cupW thingW` — the future-regarding cognition `affW1`, the desire `cupW` arising from it, the desire `thingW` for present pleasant things. Disclosed: the two comparative graphs are the same narrow pair."
+    },
+    {
+      "id": "cm4_witness417",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_417",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p17 fires on `P4w`: `faciliusCoercetur cupW thingW` — the true cognition `affW1` concerned with the contingent `thingW`; the desire `cupW` more easily coerced than the desire `thingW` for present things. Disclosed: narrow graphs."
+    },
+    {
+      "id": "cm4_witness418",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_418",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p18 fires on `P4w`: `potentior cupW thingW` — the desire `cupW` from the joy `affW1` over the desire `thingW` from the sadness `affW1` (the witness's one affect is both a joy and a sadness transition, disclosed)."
+    },
+    {
+      "id": "cm4_witness419",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_419",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p19 fires on `P4w` (consuming `prop_48` twice): the man `mindW` judges `goodW` good and `badW` bad; by `prop_48`'s identity the judgment's cognition is a joy/sadness as conscious, and the two bridges yield `cupit mindW goodW` and `aversatur mindW badW`. Disclosed: `cupit` and `aversatur` graphs widened for this witness (previously `False`)."
+    },
+    {
+      "id": "cm4_witness420",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_420",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p20 fires on `P4w`: both limbs at `mindW` — `suumUtileQuaerit mindW → Virtus mindW` (D8 holds at `essW`) and `neglegitSuumUtile mindW → impotens mindW`. Disclosed: narrow graphs."
+    },
+    {
+      "id": "cm4_witness421",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_421",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p21 fires on `P4w`: `cupitExistere mindW` inhabited (from `cupitBeateVivere mindW`). Disclosed: both fields are the single graph `mindW`."
+    },
+    {
+      "id": "cm4_witness422",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_422",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p22 fires on `P4w`: `∀ f, conatus f mindW → ¬ priusConcipiPotest mindW f` under `Virtus mindW`. Disclosed: the ordering graph is the pair `(goodW, badW)`, disjoint from `Virtus`'s `mindW`; the reductio bridge's hypothesis is therefore not satisfiable on this world (disclosed, not hidden)."
+    },
+    {
+      "id": "cm4_witness423",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_423",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p23 fires on `P4w`: at `mindW` (determined from inadequate ideas) `¬ exVirtuteAgit mindW`; the understanding side is witnessed at `thingW` (`determinaturExEoQuodIntelligit` and `exVirtuteAgit` share that graph). Disclosed: the two determination graphs are disjoint."
+    },
+    {
+      "id": "cm4_witness424",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_424",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p24 fires on `P4w`: both sides of the *nihil aliud … quam* biconditional at `mindW` (the three fields share the graph `mindW`, disclosed)."
+    },
+    {
+      "id": "cm4_witness425",
+      "kind": "model",
+      "lean": "Ethica.Pars4.Models.Witness.witness_425",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 4,
+      "notes": "P4p25 fires on `P4w`: `∀ x, ¬ alteriusReiCausaConservareConatur mindW x` — the for-another's-sake graph is the pair `(goodW, badW)`, disjoint from `mindW`. Disclosed."
     }
   ],
   "static": {

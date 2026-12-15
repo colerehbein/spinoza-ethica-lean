@@ -4487,6 +4487,139 @@ proposition rows + 5 deferred rows + 9 model rows).
 
 ---
 
+## GAP-59 — P4p16–P4p25: the comparative-ease fields, the priority field, the `appetit` homing, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions XVI–XXV (rows `4p16`–`4p25`),
+with **21 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p17n`, `4p18n`, `4p20n`, `4p22c`, and ten
+model rows `cm4_witness416`–`cm4_witness425`. Theorems:
+`prop_416_cupiditasFuturaFaciliusCoercetur`,
+`prop_417_cupiditasContingentiaFaciliusCoercetur`,
+`prop_418_cupiditasExLaetitiaFortior`,
+`prop_419_quodBonumJudicatAppetitQuodMalumAversatur`,
+`prop_420_suumUtileQuaerensVirtutePraeditus`,
+`prop_421_cupitBeatumEsseCupitExistere`,
+`prop_422_nullaVirtusPriorConatu`,
+`prop_423_exIdeisInadaequatisNonExVirtute`,
+`prop_424_exVirtuteAbsoluteExDuctuRationis`,
+`prop_425_nemoSuumEsseAlteriusReiCausaConservat`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as
+such per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**Consumed (real calls).** `prop_419` calls
+`prop_48_cognitioBoniEtMaliEstAffectus` twice (one per limb), the
+demonstration's *per propositionem 8 hujus*; the call's conclusion
+`(Laetitia i ∨ Tristitia i) ∧ conscius m i` is passed in full into the
+two §5 bridges `happetit` / `haversatur`. **Disclosed non-consumption**
+(no CONSUMED claim, L5):
+- `prop_416`: the demonstration cites *per propositionem præcedentem*
+  (P4p15, mechanised as `prop_415`), whose conclusion is an existence
+  (`∃ d … restinguiturPer ∨ coerceturPer`) for a desire from a TRUE
+  cognition; P4p16's conclusion is the comparative ease over two cases
+  and the register has no relation deriving it from that existence — the
+  P4p15 step is priced in `hfacilius`.
+- `prop_417`: cites the corollary 4p12c (DEFERRED, row `4p12c`).
+- `prop_423`: cites *per propositionem 1 partis III* (mechanised as
+  `prop_31_mensAgitEtPatitur`); prop_31's premises include
+  adequate/inadequate-idea existentials P4p23 does not have (they would
+  be inert) and no register statement ties `Patitur` to
+  `¬ exVirtuteAgit` — priced in the bridges.
+- `prop_424`: cites *per propositionem 3 partis III* (`prop_33`, four
+  hypotheses inert here) and *per corollarium propositionis 22*
+  (`4p22c`, DEFERRED) — both priced in `hquare`/`hunde`.
+- `prop_425`: cites 3p7, 3p6 and the deferred corollary `4p22c`.
+
+**The comparative-ease claims (P4p16–P4p17).** The differentia is the
+comparative ease of coercion, so the comparison is NOT dropped: two new
+fields `faciliusCoercetur c d` and `faciliusRestinguitur c d` (rows
+`ont4-faciliusCoercetur` / `ont4-faciliusRestinguitur`), anchored on
+P4p16's *"facilius … coerceri vel restingui potest"* and P4p17's
+*"multo adhuc facilius coerceri potest"*. Disclosed at the fields and the
+rows: the comparatum `d` is an explicit argument (the Latin leaves it in
+*facilius*; Elwes's "than the desire for what is agreeable at the present
+moment" and the demonstration's *per propositionem præcedentem* supply
+it); *multo*, *adhuc* and any degree are prose-only; no order axioms are
+committed. P4p16's *coerceri vel restingui* is the disjunction ∨ (L7);
+P4p17's sentence has *coerceri* alone, so its conclusion is NOT the
+disjunction.
+
+**The ordering claim (P4p22).** *Nulla virtus potest prior hac … concipi*
+is an ordering claim, so a new field `priusConcipiPotest x y` (row
+`ont4-priusConcipiPotest`) carries the *prior* (L10 — not dropped). No
+order axioms are committed. `nulla virtus` is read through D8's `Virtus`
+(predicated of the man, row `4d8`); the theorem states, for a man `h`
+with `Virtus h`, `∀ f, conatus f h → ¬ priusConcipiPotest h f` (disclosed
+at the theorem and the row).
+
+**The `appetere` homing (L4).** P4p19's *appetit* is `cupit m x` (P3
+affect def. XXXIII) — the register's own D1 EXPLICATIO anchor *"inter
+appetitum et cupiditatem nulla est differentia"* (3p9s; recorded at
+`Cupiditas`, row `ont3-cupit`, and used at D7 `Finis`, row `4d7`)
+licenses the fold, and P4p19's own demonstration homes *appetitus* to
+the essence. **No `appetit` field is added.** `aversatur` is the existing
+`Pars2World` field (row `ont-aversatur`).
+
+**`fortior` (P4p18) and `virtus` (P4p20) use existing vocabulary.**
+P4p18's *fortior* is `potentior` (row `ont4-potentior` folds *potentior
+et fortior*); no `fortior` field (L8). P4p20's *virtute præditus est* is
+D8's `Virtus` (row `4d8`); `impotens` is a separate field (row
+`ont4-impotens`), NOT `¬ Virtus m`.
+
+**NAME VS CONCLUSION (L11, flagged in the the docs and rows).**
+- `prop_416` — the name takes the first verb of *coerceri vel restingui*;
+  the conclusion is the disjunction; the sentence reads *cognitione boni
+  et mali* (no *vera*) while the demonstration reads *vera boni et mali
+  cognitione* — premises follow the sentence, flagged.
+- `prop_418` — the name uses the Latin's *fortior*; the conclusion is
+  `potentior`.
+- `prop_420` — the Latin is a proportionality (*quo magis … eo magis*);
+  no degree/ratio operator exists (GAP-46/47 family), so the conclusion
+  is the two implications the demonstration's *eatenus* yields.
+- `prop_422` — the name is the sentence's shorthand; the conclusion is
+  its universal form over the conatus at the given virtuous man.
+- `prop_423` — the name covers limb 1; the Latin's *absolute* is NOT
+  encoded, and *tantum quatenus* is read as the contrast of the limbs.
+
+**L9 — epistemic vs ontic.** `judicatBonum` / `judicatMalum` are
+JUDGMENT predicates (not D1/D2's good/evil); `respicitFuturum` is a
+property of the cognition, `versaturCirca i x` the cognition's concern
+with a thing; `determinaturExEoQuodIntelligit` states the determination
+as arising from understanding. None is flattened into an ontic claim.
+
+**Disclosed clauses.** (i) *ex legibus suæ naturæ* and *necessario*
+(P4p19), *potest* (P4p20/P4p21), *simul* (P4p21), *absolute* (P4p23) are
+carried by the readings/bridges, not by modal or law-of-nature operators
+(GAP-33 family); (ii) *cæteris paribus* (P4p18) prose-only; (iii) the
+triple *agere, vivere, suum esse conservare* (P4p24) is folded into
+`exDuctuRationisAgit` on the text's own *"hæc tria idem significant"*;
+(iv) the *quatenus … eatenus* respect (P4p19, P4p23; GAP-18(b) family)
+and *adæquate sequitur* (P4p23) are priced in the bridges; (v)
+*neglegitSuumUtile* is a distinct field, not the negation of
+`suumUtileQuaerit`; (vi) the *fundamentum* (P4p24) and the *causa*
+("for the sake of", P4p25) are carried by their field names, no
+teleology operator; (vii) the *potest* of P4p22's *potest … concipi* is
+carried by `priusConcipiPotest`'s name.
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` fires all ten new
+propositions (`witness_416`–`witness_425`, rows `cm4_*`), no
+`False.elim`. Graphs widened/added (listed in the witness header):
+`aversatur` (`mindW`/`badW`) and `cupit` (`mindW` at `goodW`/`thingW`)
+were `False` and are now narrow graphs (for P4p19); the twenty-one new
+fields are narrow graphs, disclosed in the witness header; the P4p22
+ordering graph and the P4p25 for-another's-sake graph are the pair
+`(goodW, badW)`, disjoint from `Homo`'s `mindW` (so the reductio
+bridges' hypotheses are not satisfiable on this world — disclosed);
+P4p19 consumes `prop_48` twice, non-vacuously. No Pars I/II axiom stack
+is instantiated; narrow graphs are not textual adequacy.
+
+**Status**: ⏳ open (encoding disclosures; GAP-59). Registry rows
+`4p16`–`4p25` (partial), `4p17n`, `4p18n`, `4p20n`, `4p22c` (deferred),
+twenty-one `ont4-*` rows (proved — vocabulary), ten `cm4_*` model rows
+(proved). Registry 725 → 770 rows (21 vocabulary rows + 10 proposition
+rows + 4 deferred rows + 10 model rows).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

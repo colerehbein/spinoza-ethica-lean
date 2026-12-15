@@ -59,8 +59,28 @@
   not hidden.
 
   Theorems registered (kind `model`, Pars IV): `pars4DefinitionsInhabited`,
-  `witness_41`–`witness_46` (the opening) and `witness_47`–`witness_415`
-  (P4p7–P4p15).
+  `witness_41`–`witness_46` (the opening), `witness_47`–`witness_415`
+  (P4p7–P4p15) and `witness_416`–`witness_425` (P4p16–P4p25).
+
+  Graphs widened or added for the P4p16–P4p25 witnesses (all disclosed,
+  none a claim about Spinoza): `aversatur` (`mindW`/`badW`) and `cupit`
+  (`mindW` at `goodW`/`thingW`) were `False` on this world and are now
+  narrow graphs (P4p19); the twenty-one new Pars4World fields are narrow
+  graphs — `respicitFuturum` at `affW1`, `cupiditasPraesentiumSuavium` and
+  `cupiditasPraesentium` at `thingW`, `faciliusCoercetur`/
+  `faciliusRestinguitur` at `(cupW|thingW, thingW)`, `versaturCirca` at
+  `(affW1, thingW)`, `judicatBonum`/`judicatMalum` at `(mindW, goodW|badW)`,
+  `suumUtileQuaerit`/`neglegitSuumUtile`/`impotens`/`cupitBeateVivere`/
+  `cupitExistere`/`determinaturExIdeisInadaequatis` at `mindW`,
+  `determinaturExEoQuodIntelligit`/`exVirtuteAgit` at `thingW`,
+  `exVirtuteAbsoluteAgit`/`exDuctuRationisAgit`/`exFundamentoSuumUtileQuaerendi`
+  at `mindW`; `priusConcipiPotest` and `alteriusReiCausaConservareConatur`
+  are the pair `(goodW, badW)` — disjoint from `Homo`'s `mindW`, so the
+  P4p22 and P4p25 reductio bridges' hypotheses are NOT satisfiable on this
+  world (disclosed, not hidden: the theorems still fire, their
+  negated-conclusion limbs hold because the graph's first slot is never a
+  `Virtus`/`Homo` member). `determinaturExIdeisInadaequatis` (`mindW`) and
+  `determinaturExEoQuodIntelligit` (`thingW`) are disjoint (disclosed).
 -/
 import Ethica.Pars4.Propositions
 
@@ -94,6 +114,8 @@ def posW_ne_badPosW : P4w.posW ≠ P4w.badPosW := fun h => P4w.noConfusion h
 def thingW_ne_god : P4w.thingW ≠ P4w.godW := fun h => P4w.noConfusion h
 def thingW_ne_cupW : P4w.thingW ≠ P4w.cupW := fun h => P4w.noConfusion h
 def affW2_ne_falseW : P4w.affW2 ≠ P4w.falseW := fun h => P4w.noConfusion h
+def goodW_ne_mindW : P4w.goodW ≠ P4w.mindW := fun h => P4w.noConfusion h
+def thingW_ne_mindW : P4w.thingW ≠ P4w.mindW := fun h => P4w.noConfusion h
 
 /-! ## The base layer (`EthicaWorld`) -/
 
@@ -168,7 +190,7 @@ instance pars2WorldP4 : Pars2World P4w where
   Affirmatio _             := False
   Negatio _                := False
   involvitAffirmationem _ _ := False
-  aversatur _ _            := False
+  aversatur m x            := m = P4w.mindW ∧ x = P4w.badW
 
 /-! ## The Pars III layer -/
 
@@ -253,7 +275,8 @@ instance pars3WorldP4 : Pars3World P4w where
   creditFecisseLiberoDecreto _ _   := False
   imaginaturLaudari _ _            := False
   imaginaturVituperari _ _         := False
-  cupit _ _                        := False
+  cupit m x                        := m = P4w.mindW ∧
+    (x = P4w.goodW ∨ x = P4w.thingW)
   cupitPotiri _ _                  := False
   memoriaFovet _ _ _               := False
   memoriaCoercet _ _               := False
@@ -333,6 +356,29 @@ instance pars4WorldP4 : Pars4World P4w where
     (a = P4w.affW1 ∨ a = P4w.affW2) ∧ x = P4w.thingW
   restinguiturPer a b             := (a = P4w.cupW ∨ a = P4w.thingW) ∧
     (b = P4w.cupW ∨ b = P4w.thingW)
+  respicitFuturum i               := i = P4w.affW1
+  cupiditasPraesentiumSuavium d   := d = P4w.thingW
+  faciliusCoercetur c d           := (c = P4w.cupW ∨ c = P4w.thingW) ∧
+    d = P4w.thingW
+  faciliusRestinguitur c d        := (c = P4w.cupW ∨ c = P4w.thingW) ∧
+    d = P4w.thingW
+  versaturCirca i x               := i = P4w.affW1 ∧ x = P4w.thingW
+  cupiditasPraesentium d          := d = P4w.thingW
+  judicatBonum m x                := m = P4w.mindW ∧ x = P4w.goodW
+  judicatMalum m x                := m = P4w.mindW ∧ x = P4w.badW
+  suumUtileQuaerit m              := m = P4w.mindW
+  neglegitSuumUtile m             := m = P4w.mindW
+  impotens m                      := m = P4w.mindW
+  cupitBeateVivere m              := m = P4w.mindW
+  cupitExistere m                 := m = P4w.mindW
+  priusConcipiPotest x y          := x = P4w.goodW ∧ y = P4w.badW
+  determinaturExIdeisInadaequatis m := m = P4w.mindW
+  determinaturExEoQuodIntelligit m  := m = P4w.thingW
+  exVirtuteAgit m                   := m = P4w.thingW
+  exVirtuteAbsoluteAgit m           := m = P4w.mindW
+  exDuctuRationisAgit m             := m = P4w.mindW
+  exFundamentoSuumUtileQuaerendi m  := m = P4w.mindW
+  alteriusReiCausaConservareConatur m x := m = P4w.goodW ∧ x = P4w.badW
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -692,5 +738,122 @@ theorem witness_415 :
       rcases hc with ⟨_, _, hx, _⟩
       rcases hd with ⟨_, _, hy, _⟩
       exact Or.inl ⟨hx, hy⟩)
+
+
+/-! ## P4p16–P4p25 witnesses -/
+
+/-- **P4p16 fires on `P4w`**: the future-regarding cognition `affW1`, the
+    desire `cupW` arising from it, and the desire `thingW` for present
+    pleasant things; the comparative-ease disjunction `faciliusCoercetur
+    cupW thingW ∨ faciliusRestinguitur cupW thingW` holds (the witness's
+    two graphs are the same narrow pair, disclosed). -/
+theorem witness_416 :
+    faciliusCoercetur P4w.cupW P4w.thingW ∨
+      faciliusRestinguitur P4w.cupW P4w.thingW :=
+  prop_416_cupiditasFuturaFaciliusCoercetur P4w.affW1 P4w.cupW P4w.thingW
+    rfl rfl
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
+    (fun _i _c _d _hc _hf hcup' _hor _hd hs => by
+      rcases hcup' with ⟨h, hh, hEss⟩
+      exact Or.inl ⟨hEss.1, hs⟩)
+
+/-- **P4p17 fires on `P4w`**: the true cognition `affW1` concerned with the
+    contingent `thingW`; the desire `cupW` is more easily coerced than the
+    desire `thingW` for present things. -/
+theorem witness_417 :
+    faciliusCoercetur P4w.cupW P4w.thingW :=
+  prop_417_cupiditasContingentiaFaciliusCoercetur P4w.affW1 P4w.cupW
+    P4w.thingW P4w.thingW
+    rfl (Or.inr rfl)
+    ⟨thingW_ne_god, fun ⟨_, hp⟩ => hp.1, fun ⟨_, hp⟩ => hp.1⟩ ⟨rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
+    (fun _i _c _d _x _hc _hv _hcont _hvers hcup' _hor _hd hpres => by
+      rcases hcup' with ⟨h, hh, hEss⟩
+      exact ⟨hEss.1, hpres⟩)
+
+/-- **P4p18 fires on `P4w`**: the desire `cupW` arising from the joy
+    `affW1` is stronger (`potentior`) than the desire `thingW` arising
+    from the sadness `affW1` (the witness's one affect is both a joy and
+    a sadness transition, disclosed). -/
+theorem witness_418 : potentior P4w.cupW P4w.thingW :=
+  prop_418_cupiditasExLaetitiaFortior P4w.affW1 P4w.affW1 P4w.cupW P4w.thingW
+    rfl rfl
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩
+    ⟨Or.inl rfl, rfl⟩ ⟨Or.inr rfl, rfl⟩
+    (fun _l _t _c _d _hl _ht _hc _hd horc _hord =>
+      Or.inr (Or.inr horc.1))
+
+/-- **P4p19 fires on `P4w`** (consuming `prop_48` twice): the man `mindW`
+    judges `goodW` good and `badW` bad; by `prop_48`'s identity the
+    judgment's cognition is a joy/sadness as conscious, and the two
+    bridges yield `cupit mindW goodW` and `aversatur mindW badW`. -/
+theorem witness_419 :
+    (∀ x : P4w, judicatBonum P4w.mindW x → cupit P4w.mindW x) ∧
+      (∀ y : P4w, judicatMalum P4w.mindW y → aversatur P4w.mindW y) :=
+  prop_419_quodBonumJudicatAppetitQuodMalumAversatur P4w.mindW rfl
+    (fun _m _x _hh _hj => ⟨P4w.affW1, rfl⟩)
+    (fun _m c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
+    (fun _m c' hcons _h => hcons)
+    (fun m' x' _i hh hj _hc _h => ⟨hh, Or.inl hj.2⟩)
+    (fun m' y' _i hh hj _hc _h => ⟨hh, hj.2⟩)
+
+/-- **P4p20 fires on `P4w`**: both limbs hold at `mindW` — seeking one's
+    own utility yields `Virtus mindW` (D8 holds: the actual essence
+    `essW` has the power), and neglecting it yields `impotens mindW`. -/
+theorem witness_420 :
+    (suumUtileQuaerit P4w.mindW → Virtus P4w.mindW) ∧
+      (neglegitSuumUtile P4w.mindW → impotens P4w.mindW) :=
+  prop_420_suumUtileQuaerensVirtutePraeditus P4w.mindW P4w.essW rfl ⟨rfl, rfl⟩
+    (fun m' f' hh hf _hq => ⟨hh, P4w.essW, ⟨rfl, hf.2⟩, rfl⟩)
+    (fun m' hh _hneg => hh)
+
+/-- **P4p21 fires on `P4w`**: `cupitBeateVivere mindW` holds (`mindW`),
+    so the consequent `cupitExistere mindW` is inhabited. -/
+theorem witness_421 : cupitExistere P4w.mindW :=
+  prop_421_cupitBeatumEsseCupitExistere P4w.mindW rfl
+    (fun _m _hh h => h) rfl
+
+/-- **P4p22 fires on `P4w`**: no conatus of the virtuous man `mindW`
+    admits `priusConcipiPotest` (the witness's ordering graph is the
+    pair `(goodW, badW)`, disjoint from `Virtus`'s `mindW` — disclosed). -/
+theorem witness_422 :
+    ∀ f : P4w, conatus f P4w.mindW → ¬ priusConcipiPotest P4w.mindW f :=
+  prop_422_nullaVirtusPriorConatu P4w.mindW
+    ⟨rfl, P4w.essW, ⟨rfl, rfl⟩, rfl⟩
+    (fun h' _f hv' _hf' hp => goodW_ne_mindW (hp.1.symm.trans hv'.1))
+
+/-- **P4p23 fires on `P4w`**: at the man `mindW` (determined from
+    inadequate ideas) the from-virtue limb is denied; the understanding
+    side is witnessed at `thingW` (disclosed: `detInad` and `detInt` are
+    disjoint graphs). -/
+theorem witness_423 :
+    ¬ exVirtuteAgit P4w.mindW ∧
+      (determinaturExEoQuodIntelligit P4w.mindW → exVirtuteAgit P4w.mindW) :=
+  prop_423_exIdeisInadaequatisNonExVirtute P4w.mindW rfl
+    (fun m' hi hv => thingW_ne_mindW (hv.symm.trans hi))
+    (fun _m h => h)
+
+/-- **P4p24 fires on `P4w`**: both sides of the *nihil aliud … quam*
+    biconditional hold at `mindW` (the three fields share the graph
+    `mindW`, disclosed). -/
+theorem witness_424 :
+    exVirtuteAbsoluteAgit P4w.mindW ↔
+      exDuctuRationisAgit P4w.mindW ∧
+        exFundamentoSuumUtileQuaerendi P4w.mindW :=
+  prop_424_exVirtuteAbsoluteExDuctuRationis P4w.mindW
+    (fun _m h => ⟨h, h⟩)
+    (fun _m h _h2 => h)
+
+/-- **P4p25 fires on `P4w`**: no other thing `x` is such that `mindW`
+    strives to preserve his being for its sake (the witness's
+    for-another's-sake graph is the pair `(goodW, badW)`, disjoint from
+    `mindW` — disclosed). -/
+theorem witness_425 :
+    ∀ x : P4w, ¬ alteriusReiCausaConservareConatur P4w.mindW x :=
+  prop_425_nemoSuumEsseAlteriusReiCausaConservat P4w.mindW P4w.essW rfl
+    ⟨rfl, rfl⟩
+    (fun m' _f _x hh' _hf' hx => goodW_ne_mindW (hx.1.symm.trans hh'))
 
 end Ethica.Pars4.Models.Witness

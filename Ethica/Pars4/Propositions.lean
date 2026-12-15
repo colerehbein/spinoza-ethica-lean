@@ -1,7 +1,8 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars IV — De servitute humana
-  Propositions P4p1–P4p6 (the opening of Part IV)
+  Propositions P4p1–P4p25 (the opening of Part IV through the freedom
+  arc's first block)
 
   Sources: texts/ethica4_la.txt (Latin Library, public domain);
   texts/en_part4_elwes.txt (Elwes 1883, public domain). Citation
@@ -33,6 +34,14 @@
     P4p6 — CONSUMES `prop_45_visPassionisExCausaExterna` and
            `prop_43_visHominisLimitata` (both real calls) plus two
            bridges.
+    P4p7–15 — see D34 and the per-theorem docs; P4p8 consumes nothing,
+           P4p14 and P4p15 consume earlier propositions of the part.
+    P4p16–25 — priced (two comparative-ease fields added: `faciliusCoercetur`,
+           `faciliusRestinguitur`; one ordering added: `priusConcipiPotest`),
+           except P4p19 which CONSUMES `prop_48_cognitioBoniEtMaliEstAffectus`
+           (two real calls). `appetere` is homed to `cupit` (3p9s D1
+           EXPLICATIO, the 4d7 precedent). `potentior` carries 4p18's
+           *fortior*. Deferred rows: 4p17n, 4p18n, 4p20n, 4p22c.
 -/
 
 import Ethica.Pars4.Definitions
@@ -1047,5 +1056,570 @@ theorem prop_415_cupiditasExVeraCognitioneRestinguiPotest
   exact ⟨d, hd, hne, henable c d hcup hd haffc haffd hveh⟩
 
 end prop_415
+
+
+/-! ## P4p16–P4p25 -/
+
+/-- **Prop. IV.16** — a desire which arises from the knowledge of good and
+    evil in so far as that knowledge regards the future can more easily
+    be restrained or extinguished by the desire for things pleasant at
+    present (registry row 4p16).
+
+    LA: *Cupiditas quæ ex cognitione boni et mali quatenus hæc cognitio
+    futurum respicit, oritur, facilius rerum cupiditate quæ in præsentia
+    suaves sunt, coerceri vel restingui potest.*
+    EN (Elwes): "Desire arising from the knowledge of good and evil, in
+    so far as such knowledge regards what is future, may be more easily
+    controlled or quenched, than the desire for what is agreeable at the
+    present moment."
+
+    Demonstratio (quoted, close): *Affectus erga rem quam futuram
+    imaginamur, remissior est quam erga præsentem (per corollarium
+    propositionis 9 hujus). At cupiditas quæ ex vera boni et mali
+    cognitione oritur, tametsi hæc cognitio circa res quæ in præsentia
+    bonæ sunt, versetur, restingui vel coerceri potest aliqua temeraria
+    cupiditate (per propositionem præcedentem cujus demonstratio
+    universalis est); ergo cupiditas quæ ex eadem cognitione quatenus
+    hæc futurum respicit, oritur, facilius coerceri vel restingui
+    poterit etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hfacilius`) on
+    the cognition `i`, the desire `c` arising from it, and the desire `d`
+    for things pleasant at present. The bridge prices the demonstratio's
+    chain: 4p9c (*affectus erga rem quam futuram imaginamur remissior …*
+    — a DEFERRED row, 4p9c, so its step is priced here), the *per
+    propositionem præcedentem cujus demonstratio universalis est* (P4p15)
+    and the *ergo*. **THE COMPARATIVE IS CARRIED BY TWO FIELDS** (not
+    dropped): `faciliusCoercetur c d` and `faciliusRestinguitur c d`
+    (rows ont4-faciliusCoercetur / ont4-faciliusRestinguitur); the
+    Latin's *coerceri vel restingui* is the disjunction ∨ (L7). The
+    comparatum `d` is Elwes's "than the desire for what is agreeable at
+    the present moment" and the demonstration's *per propositionem
+    præcedentem*; the Latin leaves it inside *facilius*, the register
+    makes it an argument (disclosed at the two fields).
+    **NAME VS CONCLUSION (flagged)**: the name takes the first verb of
+    the Latin's *coerceri vel restingui*; the conclusion is the
+    disjunction ∨ — the name is the proposition's short handle, not a
+    reading of one limb as the whole.
+
+    **EPISTEMIC (L9)**: `respicitFuturum i` is a predicate of the
+    COGNITION (its future-respect), not of any thing; `cognitioBoniEtMali
+    i` is P4p8's cognition predicate. **The proposition's sentence reads
+    *cognitione boni et mali* (no *vera*), the demonstratio reads *vera
+    boni et mali cognitione*: the theorem's premises follow the sentence
+    and do NOT assume `Vera i` (flagged, not silent) — the *vera* of the
+    demonstration is recorded here and in the bridge's reading.**
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites
+    *per propositionem præcedentem* (P4p15, mechanised as
+    `prop_415_cupiditasExVeraCognitioneRestinguiPotest`), but prop_415's
+    conclusion is an EXISTENCE (`∃ d, Cupiditas d ∧ d ≠ c ∧
+    (restinguiturPer c d ∨ coerceturPer c d)`) for a desire from a TRUE
+    cognition, not the comparative ease over the two cases; the register
+    has no relation deriving the comparison from that existence and
+    prop_415 does not carry the *facilius*, so the P4p15 step travels
+    inside `hfacilius` and `prop_415` is NOT called. **Not carried
+    (disclosed)**: degrees of ease (*facilius* is a bare ordering, no
+    measure); the *temeraria* of the demonstration ("headstrong") and
+    *in præsentia suaves* beyond the field name. No scholium or
+    corollary at P4p16 (verified). Registry row 4p16. -/
+theorem prop_416_cupiditasFuturaFaciliusCoercetur
+    (i c d : Thing)
+    (hcog : cognitioBoniEtMali i) (hfut : respicitFuturum i)
+    (hcup : Cupiditas c) (hor : oriturEx c i)
+    (hd : Cupiditas d) (hsuav : cupiditasPraesentiumSuavium d)
+    (hfacilius : ∀ (i' c' d' : Thing), cognitioBoniEtMali i' →
+      respicitFuturum i' → Cupiditas c' → oriturEx c' i' → Cupiditas d' →
+      cupiditasPraesentiumSuavium d' →
+      faciliusCoercetur c' d' ∨ faciliusRestinguitur c' d') :
+    faciliusCoercetur c d ∨ faciliusRestinguitur c d :=
+  hfacilius i c d hcog hfut hcup hor hd hsuav
+
+/-- **Prop. IV.17** — a desire arising from the true knowledge of good and
+    evil in so far as that knowledge is concerned with contingent things
+    can be restrained far more easily still by the desire for things that
+    are present (registry row 4p17).
+
+    LA: *Cupiditas quæ oritur ex vera boni et mali cognitione quatenus
+    hæc circa res contingentes versatur, multo adhuc facilius coerceri
+    potest cupiditate rerum quæ præsentes sunt.*
+    EN (Elwes): "Desire arising from the true knowledge of good and evil,
+    in so far as such knowledge is concerned with what is contingent, can
+    be controlled far more easily still, than desire for things that are
+    present."
+
+    Demonstratio (whole): *Propositio hæc eodem modo ac propositio
+    præcedens demonstratur ex corollario propositionis 12 hujus.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hfacilius`)
+    on the cognition `i`, the contingent thing `x` it concerns, the
+    desire `c` arising from it and the desire `d` for present things. The
+    bridge prices the demonstration's *eodem modo ac propositio
+    præcedens … ex corollario propositionis 12 hujus*: 4p12c is a
+    DEFERRED row (4p12c), so the corollary's *multo remissior* step is
+    priced here; the *eodem modo* carries 4p9c's step (also deferred, as
+    at 4p16). **THE COMPARATIVE IS CARRIED BY THE FIELD**
+    `faciliusCoercetur c d` (row ont4-faciliusCoercetur) — the sentence's
+    verb is *coerceri* alone, so the conclusion is NOT the 4p16
+    disjunction (L7: the Latin has no *vel restingui* here). **Disclosed**:
+    *multo adhuc* ("far more easily still") and any degree are
+    prose-only; the comparatum `d` is the sentence's own *cupiditate
+    rerum quæ præsentes sunt*. **EPISTEMIC (L9)**: `versaturCirca i x` is
+    the COGNITION's concern with `x`, not a property of `x`;
+    `cognitioBoniEtMali i` with `Vera i` is the *vera boni et mali
+    cognitio*; `Contingens x` is D3 (row 4d3). **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites the corollary 4p12c, not a
+    proposition; 4p12c is deferred, and `prop_412` (stated for the
+    imagined possible over the contingent) is not called — the register
+    has no relation deriving this comparison from it. No scholium or
+    corollary at the proposition itself (the SCHOLIUM 4p17n — opinion
+    vs. true reason, *video meliora proboque*, Ecclesiastes — is
+    deferred, row 4p17n). Registry row 4p17. -/
+theorem prop_417_cupiditasContingentiaFaciliusCoercetur
+    (i c d x : Thing)
+    (hcog : cognitioBoniEtMali i) (hvera : Vera i)
+    (hcont : Contingens x) (hvers : versaturCirca i x)
+    (hcup : Cupiditas c) (hor : oriturEx c i)
+    (hd : Cupiditas d) (hpres : cupiditasPraesentium d)
+    (hfacilius : ∀ (i' c' d' x' : Thing), cognitioBoniEtMali i' → Vera i' →
+      Contingens x' → versaturCirca i' x' → Cupiditas c' → oriturEx c' i' →
+      Cupiditas d' → cupiditasPraesentium d' → faciliusCoercetur c' d') :
+    faciliusCoercetur c d :=
+  hfacilius i c d x hcog hvera hcont hvers hcup hor hd hpres
+
+/-- **Prop. IV.18** — a desire arising from joy is, other things equal,
+    stronger than a desire arising from sadness (registry row 4p18).
+
+    LA: *Cupiditas quæ ex lætitia oritur, cæteris paribus fortior est
+    cupiditate quæ ex tristitia oritur.*
+    EN (Elwes): "Desire arising from pleasure is, other conditions being
+    equal, stronger than desire arising from pain."
+
+    Demonstratio (quoted, close): *Cupiditas est ipsa hominis essentia
+    (per 1 affectuum definitionem) hoc est (per propositionem 7 partis
+    III) conatus quo homo in suo esse perseverare conatur. Quare
+    cupiditas quæ ex lætitia oritur, ipso lætitiæ affectu (per
+    definitionem lætitiæ, quam vide in scholio propositionis 11 partis
+    III) juvatur vel augetur; quæ autem contra ex tristitia oritur, ipso
+    tristitiæ affectu (per idem scholium) minuitur vel coercetur atque
+    adeo vis cupiditatis quæ ex lætitia oritur, potentia humana simul et
+    potentia causæ externæ, quæ autem ex tristitia sola humana potentia
+    definiri debet ac proinde hac illa fortior est.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hfortior`) on
+    the joy `l`, the sadness `t`, the desire `c` arising from the joy and
+    the desire `d` arising from the sadness. The bridge prices the
+    demonstration's chain: 3ad1 (cupiditas is the man's essence), 3p7 (the
+    conatus), 3p11s's definitions of joy/sadness (*juvatur vel augetur* /
+    *minuitur vel coercetur*), and the *vis cupiditatis* comparison —
+    *potentia humana simul et potentia causæ externæ* vs *sola humana
+    potentia*, which is P4p5's definer contrast (`definiturPotentiaNostra`
+    / `definiturPotentiaCausaeExternae`), NOT derived here (disclosed: the
+    demonstration cites no proposition; the contrast is priced in the
+    bridge). **THE COMPARATIVE IS CARRIED BY AN EXISTING FIELD**:
+    `potentior c d` — row ont4-potentior folds the AXIOMA's *potentior et
+    fortior*, and the demonstration's word *fortior* / *vis* is that
+    comparison; no separate `fortior` field is created (L8). **NAME VS
+    CONCLUSION (flagged)**: the name uses the Latin's *fortior*; the
+    conclusion is the register's `potentior` (the *fortior* half of the
+    row ont4-potentior pair) — pronounced and disclosed, not a silent
+    type-shift. **Disclosed**: *cæteris paribus* is prose-only (as at
+    `intensior`); no degree of strength; *juvatur vel augetur* /
+    *minuitur vel coercetur* is not separately stated in the conclusion
+    (priced in the bridge). No scholium or corollary at P4p18 (the
+    SCHOLIUM 4p18n — *Cum ratio nihil contra naturam postulat …*, the
+    *rationis dictamina*, the *hæc tria idem significant* aside, the
+    *nihil homine utilius* passage — is deferred, row 4p18n). Registry
+    row 4p18. -/
+theorem prop_418_cupiditasExLaetitiaFortior
+    (l t c d : Thing)
+    (hl : Laetitia l) (ht : Tristitia t)
+    (hc : Cupiditas c) (hd : Cupiditas d)
+    (horc : oriturEx c l) (hord : oriturEx d t)
+    (hfortior : ∀ (l' t' c' d' : Thing), Laetitia l' → Tristitia t' →
+      Cupiditas c' → Cupiditas d' → oriturEx c' l' → oriturEx d' t' →
+      potentior c' d') :
+    potentior c d :=
+  hfortior l t c d hl ht hc hd horc hord
+
+/-- **Prop. IV.19** — everyone, by the laws of his own nature, necessarily
+    desires or shrinks from that which he judges to be good or bad
+    (registry row 4p19).
+
+    LA: *Id unusquisque ex legibus suæ naturæ necessario appetit vel
+    aversatur quod bonum vel malum esse judicat.*
+    EN (Elwes): "Every man, by the laws of his nature, necessarily desires
+    or shrinks from that which he deems to be good or bad."
+
+    Demonstratio (quoted, close): *Boni et mali cognitio est (per
+    propositionem 8 hujus) ipse lætitiæ vel tristitiæ affectus quatenus
+    ejusdem sumus conscii ac proinde (per propositionem 28 partis III) id
+    unusquisque necessario appetit quod bonum et contra id aversatur
+    quod malum esse judicat. Sed hic appetitus nihil aliud est quam ipsa
+    hominis essentia seu natura (per definitionem appetitus, quam vide in
+    scholio propositionis 9 partis III et 1 affectuum definitionem). Ergo
+    unusquisque ex solis suæ naturæ legibus id necessario appetit vel
+    aversatur etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: **CONSUMES
+    `prop_48_cognitioBoniEtMaliEstAffectus`** (two real calls, the
+    demonstration's *per propositionem 8 hujus*, once per limb): for each
+    judged thing the §5 bridge `hjudicat` supplies a cognition `i`
+    (`cognitioBoniEtMali i`), prop_48's call on `(m, i)` yields
+    `(Laetitia i ∨ Tristitia i) ∧ conscius m i` (its two bridge
+    arguments `hquare`/`hunde` are re-declared and passed), and the two
+    §5 bridges `happetit`/`haversatur` carry the 3p28 step (*id
+    unusquisque necessario appetit quod bonum …*) with that content as
+    antecedent; the conclusion is the Latin's two paired limbs conjoined
+    (the *vel* of *appetit vel aversatur* is resolved by the *quod bonum
+    vel malum* — good judged → desire, bad judged → aversion, L7).
+    **HOMING OF `appetere` (L4)**: *appetit* is `cupit m x` (P3 affect
+    def. XXXIII's "mind `m` desires thing `x`") — the register's own
+    anchor `inter appetitum et cupiditatem nulla est differentia`
+    (3p9s, recorded at `Cupiditas` row ont3-cupit and used at D7 `Finis`,
+    row 4d7) licenses the fold; no `appetit` field is added (the
+    demonstration itself homes *appetitus* to the essence/Cupiditas:
+    *hic appetitus nihil aliud est quam ipsa hominis essentia*), and the
+    register's `aversatur m x` (row ont-aversatur) supplies *aversatur*.
+    **Disclosed**: *ex legibus suæ naturæ* and the *necessario* are
+    carried by the sentence's reading and priced in the bridges (no
+    law-of-nature operator and no modal operator at this layer — GAP-33
+    family; 4p7's *potest* precedent); *unusquisque* is the man `m`
+    (`Homo m`, used in both limbs and both bridges); the *boni et mali
+    cognitio* of the demonstration is the cognition `i` prop_48 speaks
+    of, related to the judgment only by the bridge `hjudicat` (L9: the
+    judgment and the cognition are never identified by a def). No
+    scholium or corollary at P4p19 (verified). Registry row 4p19. -/
+theorem prop_419_quodBonumJudicatAppetitQuodMalumAversatur
+    (m : Thing) (hh : Homo m)
+    (hjudicat : ∀ (m' x' : Thing), Homo m' →
+      (judicatBonum m' x' ∨ judicatMalum m' x') →
+      ∃ i : Thing, cognitioBoniEtMali i)
+    (hquare : ∀ (m' c' : Thing), cognitioBoniEtMali c' →
+      (Laetitia c' ∨ Tristitia c') ∧ conscius m' c')
+    (hunde : ∀ (m' c' : Thing), conscius m' c' → (Laetitia c' ∨ Tristitia c') →
+      cognitioBoniEtMali c')
+    (happetit : ∀ (m' x' i' : Thing), Homo m' → judicatBonum m' x' →
+      cognitioBoniEtMali i' → (Laetitia i' ∨ Tristitia i') ∧ conscius m' i' →
+      cupit m' x')
+    (haversatur : ∀ (m' y' i' : Thing), Homo m' → judicatMalum m' y' →
+      cognitioBoniEtMali i' → (Laetitia i' ∨ Tristitia i') ∧ conscius m' i' →
+      aversatur m' y') :
+    (∀ x : Thing, judicatBonum m x → cupit m x) ∧
+      (∀ y : Thing, judicatMalum m y → aversatur m y) := by
+  constructor
+  · intro x hj
+    obtain ⟨i, hcogi⟩ := hjudicat m x hh (Or.inl hj)
+    have h48 := prop_48_cognitioBoniEtMaliEstAffectus m i hquare hunde
+    exact happetit m x i hh hj hcogi (h48.mp hcogi)
+  · intro y hj
+    obtain ⟨i, hcogi⟩ := hjudicat m y hh (Or.inr hj)
+    have h48 := prop_48_cognitioBoniEtMaliEstAffectus m i hquare hunde
+    exact haversatur m y i hh hj hcogi (h48.mp hcogi)
+
+/-- **Prop. IV.20** — the more each man strives and is able to seek what
+    is useful to himself, i.e. to preserve his own being, the more he is
+    endowed with virtue; and conversely, in so far as he neglects to
+    preserve his being, he is wanting in power (registry row 4p20).
+
+    LA: *Quo magis unusquisque suum utile quærere hoc est suum esse
+    conservare conatur et potest eo magis virtute præditus est et contra
+    quatenus unusquisque suum utile hoc est suum esse conservare negligit
+    eatenus est impotens.*
+    EN (Elwes): "The more every man endeavours, and is able to seek what
+    is useful to him—in other words, to preserve his own being-the more
+    is he endowed with virtue; on the contrary, in proportion as a man
+    neglects to seek what is useful to him, that is, to preserve his own
+    being, he is wanting in power."
+
+    Demonstratio (quoted, close): *Virtus est ipsa humana potentia quæ
+    sola hominis essentia definitur (per definitionem 8 hujus) hoc est
+    (per propositionem 7 partis III) quæ solo conatu quo homo in suo esse
+    perseverare conatur, definitur. Quo ergo unusquisque magis suum esse
+    conservare conatur et potest eo magis virtute præditus est et
+    consequenter (per propositiones 4 et 6 partis III) quatenus aliquis
+    suum esse conservare negligit eatenus est impotens.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two limbs
+    conjoined (the *et contra* of the sentence is the second limb, L7):
+    `suumUtileQuaerit m → Virtus m` (via `hvirtus`) and
+    `neglegitSuumUtile m → impotens m` (via `himpotens`); each bridge
+    prices its half of the demonstration (D8 row 4d8: virtue is the
+    human power defined by the man's essence alone; 3p7: by the conatus
+    alone; 3p4/3p6 for the *neglegit* consequence). `Virtus m` is D8's
+    own def (no synonym field; the *virtute præditus est* is read through
+    row 4d8) and `impotens m` is the separate field (row ont4-impotens),
+    NOT `¬ Virtus m` (L8). **NAME VS CONCLUSION (flagged)**: the Latin is
+    a PROPORTIONALITY (*quo magis … eo magis*); the register has no
+    degree or ratio operator for conatus or virtue (GAP-46/47 family), so
+    the conclusion is the two implications the demonstration's *eatenus*
+    yields, not a graded comparison; the name states the correlate of
+    limb 1 only. **Not carried (disclosed)**: the degrees and the
+    *quo … eo …* scale; *potest* ("and is able") is prose-only. No
+    scholium or corollary at P4p20 (the SCHOLIUM 4p20n — *Nemo igitur
+    nisi a causis externis … victus*, the self-killing / Seneca example
+    — is deferred, row 4p20n). Registry row 4p20. -/
+theorem prop_420_suumUtileQuaerensVirtutePraeditus
+    (m f : Thing) (hh : Homo m) (hf : conatus f m)
+    (hvirtus : ∀ (m' f' : Thing), Homo m' → conatus f' m' →
+      suumUtileQuaerit m' → Virtus m')
+    (himpotens : ∀ (m' : Thing), Homo m' → neglegitSuumUtile m' →
+      impotens m') :
+    (suumUtileQuaerit m → Virtus m) ∧ (neglegitSuumUtile m → impotens m) :=
+  ⟨fun hq => hvirtus m f hh hf hq, fun hneg => himpotens m hh hneg⟩
+
+/-- **Prop. IV.21** — no one can desire to be blessed, to act well, and
+    to live well without at the same time desiring to be, to act, and to
+    live — that is, actually to exist (registry row 4p21).
+
+    LA: *Nemo potest cupere beatum esse, bene agere et bene vivere qui
+    simul non cupiat esse, agere et vivere hoc est actu existere.*
+    EN (Elwes): "No one can desire to be blessed, to act rightly, and to
+    live rightly, without at the same time wishing to be, act, and to
+    live—in other words, to actually exist."
+
+    Demonstratio (quoted, close): *Hujus propositionis demonstratio seu
+    potius res ipsa per se patet et etiam ex cupiditatis definitione.
+    Est enim cupiditas (per 1 affectuum definitionem) beate seu bene
+    vivendi, agendi etc. ipsa hominis essentia hoc est (per propositionem
+    7 partis III) conatus quo unusquisque suum esse conservare conatur.
+    Ergo nemo potest cupere etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hcupit`); the
+    conclusion is the Latin's *nemo potest … qui simul non cupiat …*
+    read as what it states — the *cupere* of blessed living carries the
+    *cupere* of existing (an implication, L7; the *non … qui* is the
+    denial of the conjunction, i.e. the implication). The bridge prices
+    *per se patet* + 3ad1 (cupiditas is the man's essence) + 3p7 (the
+    conatus) + *beate seu bene vivendi* ↔ *suum esse conservare*. **No
+    CONSUMED claim**: the demonstration cites affect def. I and 3p7, no
+    proposition of this Part. **Not carried (disclosed)**: the *potest*
+    of *nemo potest* (no modal operator at this layer, GAP-33 family);
+    the *simul* ("at the same time") is prose-only (no simultaneity
+    operator); the three infinitives are folded per field. No scholium or
+    corollary at P4p21 (verified). Registry row 4p21. -/
+theorem prop_421_cupitBeatumEsseCupitExistere
+    (m : Thing) (hh : Homo m)
+    (hcupit : ∀ m' : Thing, Homo m' → cupitBeateVivere m' → cupitExistere m') :
+    cupitBeateVivere m → cupitExistere m :=
+  fun h => hcupit m hh h
+
+/-- **Prop. IV.22** — no virtue can be conceived as prior to this
+    endeavour to preserve one's own being (registry row 4p22).
+
+    LA: *Nulla virtus potest prior hac (nempe conatu sese conservandi)
+    concipi.*
+    EN (Elwes): "No virtue can be conceived as prior to this endeavour to
+    preserve one's own being."
+
+    Demonstratio (whole): *Conatus sese conservandi est ipsa rei essentia
+    (per propositionem 7 partis III). Si igitur aliqua virtus posset hac
+    nempe hoc conatu prior concipi, conciperetur ergo (per definitionem 8
+    hujus) ipsa rei essentia se ipsa prior, quod (ut per se notum) est
+    absurdum. Ergo nulla virtus etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the negation of a single
+    §5 reductio application (`habsurdum`), in the shape of P4p1's
+    `¬ tolliturPraesentiaVeri` — the bridge carries the demonstration's
+    reductio (3p7: the conatus is the thing's essence; D8: virtue referred
+    to a man IS that essence/nature insofar as it has the power; *ut per
+    se notum*: the essence prior to itself is absurd), and the
+    conclusion is not the hypothesis repeated. **THE ORDERING IS CARRIED
+    BY A FIELD**: `priusConcipiPotest x y` (row ont4-priusConcipiPotest)
+    — the *prior … concipi* is kept (L10), not dropped; no order axioms
+    committed. **READING (disclosed)**: *nulla virtus* is read through
+    D8's `Virtus` (predicated of the man, row 4d8): the theorem states
+    that for a man `h` with `Virtus h`, no conatus `f` of his has `h`
+    conceived prior to it. The Latin's *hac* ("than this") is `f`.
+    **NAME VS CONCLUSION (flagged)**: the name is the sentence's own
+    shorthand (*nulla virtus prior conatu*); the conclusion is its
+    universal form over the conatus at the given virtuous man —
+    `∀ f, conatus f h → ¬ priusConcipiPotest h f` (the two say the same
+    under the D8 reading, which is why the reading is disclosed here).
+    **No CONSUMED claim**: the demonstration cites 3p7 and D8, no
+    proposition of this Part. **Not carried (disclosed)**: the *potest*
+    of *potest … concipi* is carried by the field's name; *ut per se
+    notum* is priced in the bridge. Corollary 4p22c (*Conatus sese
+    conservandi primum et unicum virtutis est fundamentum …* — citing
+    P4p21 and this proposition) is deferred — row 4p22c. Registry row
+    4p22. -/
+theorem prop_422_nullaVirtusPriorConatu
+    (h : Thing) (hv : Virtus h)
+    (habsurdum : ∀ (h' f' : Thing), Virtus h' → conatus f' h' →
+      priusConcipiPotest h' f' → False) :
+    ∀ f : Thing, conatus f h → ¬ priusConcipiPotest h f := by
+  intro f hf hp
+  exact habsurdum h f hv hf hp
+
+/-- **Prop. IV.23** — a man, in so far as he is determined to act from
+    having inadequate ideas, cannot be absolutely said to act from virtue,
+    but only in so far as he is determined from the fact that he
+    understands (registry row 4p23).
+
+    LA: *Homo quatenus ad aliquid agendum determinatur ex eo quod ideas
+    habet inadæquatas, non potest absolute dici ex virtute agere sed
+    tantum quatenus determinatur ex eo quod intelligit.*
+    EN (Elwes): "Man, in so far as he is determined to a particular action
+    because he has inadequate ideas, cannot be absolutely said to act in
+    obedience to virtue; he can only be so described, in so far as he is
+    determined for the action because he understands."
+
+    Demonstratio (quoted, close): *Quatenus homo ad agendum determinatur
+    ex eo quod inadæquatas habet ideas eatenus (per propositionem 1
+    partis III) patitur hoc est (per definitiones 1 et 2 partis III)
+    aliquid agit quod per solam ejus essentiam non potest percipi hoc est
+    (per definitionem 8 hujus) quod ex ipsius virtute non sequitur. At
+    quatenus ad aliquid agendum determinatur ex eo quod intelligit
+    eatenus (per eandem propositionem 1 partis III) agit hoc est (per
+    definitionem 2 partis III) aliquid agit quod per solam ipsius
+    essentiam percipitur sive (per definitionem 8 hujus) quod ex ipsius
+    virtute adæquate sequitur.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's *non … sed*
+    contrast as two conjoined limbs (L7): the negation `¬ exVirtuteAgit m`
+    under the inadequate-ideas determination (`hnon`), and the
+    understanding-side condition `determinaturExEoQuodIntelligit m →
+    exVirtuteAgit m` (`haff`). Each bridge prices its half of the
+    demonstration: 3p1 (passive from inadequate ideas), 3d1/3d2
+    (a deed not perceivable through his essence alone is not from his
+    virtue), D8 (what follows adequately from his virtue), and the
+    *eandem propositionem 1* step on the understanding side.
+    **NAME VS CONCLUSION (flagged)**: the name covers limb 1 only; the
+    Latin's *absolute* ("cannot be ABSOLUTELY said to act from virtue")
+    is NOT encoded — the negation is unconditional in the conclusion —
+    and *tantum quatenus* is read as the contrast of the two limbs (the
+    "only" is the negation of the other case), not a separate exclusivity
+    operator; disclosed, not hidden. **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites *per propositionem 1 partis
+    III* (mechanised as `prop_31_mensAgitEtPatitur`), but prop_31's
+    conclusion is `Agit m ∧ Patitur m` and its premises include an
+    adequate-idea and an inadequate-idea existential that P4p23 does not
+    have; calling it would add premises whose only use is the call and
+    would still need a bridge from `Patitur` to `¬ exVirtuteAgit` (the
+    register ties them by nothing), so the P3p1 step is priced in the
+    bridges and `prop_31` is NOT called. **Not carried (disclosed)**: the
+    *quatenus … eatenus* respect (GAP-18(b) family); the
+    *adæquate sequitur* relation. No scholium or corollary at P4p23
+    (verified). Registry row 4p23. -/
+theorem prop_423_exIdeisInadaequatisNonExVirtute
+    (m : Thing)
+    (hdetInad : determinaturExIdeisInadaequatis m)
+    (hnon : ∀ m' : Thing, determinaturExIdeisInadaequatis m' →
+      ¬ exVirtuteAgit m')
+    (haff : ∀ m' : Thing, determinaturExEoQuodIntelligit m' →
+      exVirtuteAgit m') :
+    ¬ exVirtuteAgit m ∧
+      (determinaturExEoQuodIntelligit m → exVirtuteAgit m) :=
+  ⟨hnon m hdetInad, fun h => haff m h⟩
+
+/-- **Prop. IV.24** — to act absolutely from virtue is in us nothing else
+    than to act, to live, to preserve one's being (these three signify the
+    same) under the guidance of reason, and on the foundation of seeking
+    what is useful to oneself (registry row 4p24).
+
+    LA: *Ex virtute absolute agere nihil aliud in nobis est quam ex ductu
+    rationis agere, vivere, suum esse conservare (hæc tria idem
+    significant) idque ex fundamento proprium utile quærendi.*
+    EN (Elwes): "To act absolutely in obedience to virtue is in us the
+    same thing as to act, to live, or to preserve one's being (these three
+    terms are identical in meaning) in accordance with the dictates of
+    reason on the basis of seeking what is useful to one's self."
+
+    Demonstratio (whole): *Ex virtute absolute agere nihil aliud est (per
+    definitionem 8 hujus) quam ex legibus propriæ naturæ agere. At nos
+    eatenus tantummodo agimus quatenus intelligimus (per propositionem 3
+    partis III). Ergo ex virtute agere nihil aliud in nobis est quam ex
+    ductu rationis agere, vivere, suum esse conservare idque (per
+    corollarium propositionis 22 hujus) ex fundamento suum utile
+    quærendi.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the Latin's *nihil aliud … est quam* is
+    stated as the biconditional
+    `exVirtuteAbsoluteAgit m ↔ (exDuctuRationisAgit m ∧
+    exFundamentoSuumUtileQuaerendi m)`; each direction is one §5 bridge
+    instantiation (`hquare` for →, `hunde` for ←), as at P4p8. The
+    bridges price the demonstration's chain: D8 (*ex virtute absolute
+    agere* = *ex legibus propriæ naturæ agere*), 3p3 (*nos eatenus
+    tantummodo agimus quatenus intelligimus* — mechanised as `prop_33`,
+    NOT called, see below), the *ergo* to the *ex ductu rationis* triple,
+    and the *per corollarium propositionis 22* (*ex fundamento suum utile
+    quærendi*, corollary 4p22c deferred, row 4p22c). **THE TRIPLE IS
+    FOLDED ON THE TEXT'S OWN AUTHORITY**: *agere, vivere, suum esse
+    conservare* are the one field `exDuctuRationisAgit` because the
+    sentence itself says *hæc tria idem significant* (L4, disclosed);
+    `idque ex fundamento proprium utile quærendi` is the separate field
+    `exFundamentoSuumUtileQuaerendi` (the *idque* is a conjunct on the
+    right side, L7). **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites *per propositionem 3 partis III* and *per
+    corollarium propositionis 22 hujus*; the corollary 4p22c is DEFERRED
+    (row 4p22c) so there is nothing to call, and `prop_33_actionesExIdeisAdequatis`
+    is not called (its subject is the mind's actions from adequate ideas
+    and its four hypotheses would be inert here); both steps are priced
+    in the two bridges. **Not carried (disclosed)**: *ratio* and *ductus*
+    as separate terms (carried by the field name only); no *absolute*
+    operator. No scholium or corollary at P4p24 (verified). Registry row
+    4p24. -/
+theorem prop_424_exVirtuteAbsoluteExDuctuRationis
+    (m : Thing)
+    (hquare : ∀ m' : Thing, exVirtuteAbsoluteAgit m' →
+      exDuctuRationisAgit m' ∧ exFundamentoSuumUtileQuaerendi m')
+    (hunde : ∀ m' : Thing, exDuctuRationisAgit m' →
+      exFundamentoSuumUtileQuaerendi m' → exVirtuteAbsoluteAgit m') :
+    exVirtuteAbsoluteAgit m ↔
+      exDuctuRationisAgit m ∧ exFundamentoSuumUtileQuaerendi m :=
+  ⟨hquare m, fun h => hunde m h.1 h.2⟩
+
+/-- **Prop. IV.25** — no one strives to preserve his being for the sake of
+    anything else (registry row 4p25).
+
+    LA: *Nemo suum esse alterius rei causa conservare conatur.*
+    EN (Elwes): "No one wishes to preserve his being for the sake of
+    anything else."
+
+    Demonstratio (quoted, close): *Conatus quo unaquæque res in suo esse
+    perseverare conatur, sola ipsius rei essentia definitur (per
+    propositionem 7 partis III) eaque sola data, non autem ex alterius
+    rei essentia necessario sequitur (per propositionem 6 partis III) ut
+    unusquisque suum esse conservare conetur. Patet præterea hæc
+    propositio ex corollario propositionis 22 hujus partis. Nam si homo
+    alterius rei causa suum esse conservare conaretur, tum res illa
+    primum esset virtutis fundamentum (ut per se notum) quod (per
+    prædictum corollarium) est absurdum. Ergo nemo suum esse etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the negation of a single
+    §5 reductio application (`habsurdum`) over an arbitrary other thing
+    `x`, in the shape of P4p1's `¬ tolliturPraesentiaVeri`; the bridge
+    prices the demonstration's two routes: 3p7 (the conatus is defined by
+    the thing's own essence alone) with 3p6 (from that alone, not from
+    another thing's essence, follows everyone's striving), and the second
+    route *per corollarium propositionis 22 hujus partis* (4p22c: the
+    conatus is the first and only foundation of virtue — if another thing
+    were the *causa*, it would be the foundation of virtue, absurd;
+    corollary deferred, row 4p22c). **Not carried (disclosed)**: the
+    *alterius rei* is the second argument of
+    `alteriusReiCausaConservareConatur m x` (row
+    ont4-alteriusReiCausaConservareConatur); the *causa* ("for the sake
+    of") slot is built into the field's name; no teleology operator.
+    **No CONSUMED claim**: the demonstration cites 3p7, 3p6 and the
+    deferred corollary 4p22c — no proposition of this Part is mechanised
+    as its object. No scholium or corollary at P4p25 (verified). Registry
+    row 4p25. -/
+theorem prop_425_nemoSuumEsseAlteriusReiCausaConservat
+    (m f : Thing) (hh : Homo m) (hf : conatus f m)
+    (habsurdum : ∀ (m' f' x' : Thing), Homo m' → conatus f' m' →
+      alteriusReiCausaConservareConatur m' x' → False) :
+    ∀ x : Thing, ¬ alteriusReiCausaConservareConatur m x := by
+  intro x hx
+  exact habsurdum m f x hh hf hx
+
 
 end Ethica.Pars4
