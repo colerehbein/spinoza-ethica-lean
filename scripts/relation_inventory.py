@@ -63,8 +63,19 @@ LEMMAS = [
      "Mode is unary; 'mode of' not statable"),
     ("conveniunt", r"conveniunt|convenire|convenit", "sameNature",
      "sameNature is substance-only"),
-    ("comprehendit", r"comprehendit|comprehendunt|comprehendi", None,
-     "likely conflated with ideaOf"),
+    ("comprehendit", r"comprehendit|comprehendunt|comprehendi", "objContinetur",
+     "CLOSED — HOMED, NOT a relation of its own (D26). *Comprehendere* is the register's "
+     "CONTAINMENT vocabulary; the five counted blocks and the wider stem (also "
+     "comprehendere 1p30, comprehendet 2p40s, comprehenderem 3p59) are homed by existing "
+     "fields, domain by domain: 1p30's own demonstratio paraphrases it with 'id quod in "
+     "intellectu objective continetur' -> objContinetur (the A6 field; 2p4's 'intellectus "
+     "infinitus ... comprehendit' cites 1p30); 1p8s 'in alio comprehenditur' -> "
+     "inAnother/conceivedThroughAnother (Mode, Def. V's own words); 1p35 'in ejus essentia "
+     "... comprehendi' and 2p8 'in Dei attributis comprehenduntur' -> InGod; 2p7s 'sub hoc "
+     "iam sub illo attributo comprehenditur' and 2p40s 'sub uno attributo comprehendet' -> "
+     "Attribute; 2p8 'in Dei infinita idea comprehendebantur/comprehendi' -> ideaOf; 2p8s "
+     "'in circuli idea comprehenditur' -> objContinetur. 3p59's 'una comprehenderem' is "
+     "meta-linguistic (the writer including conatus under one name) — false positive"),
     # ---- Part II ----
     ("refertur ad", r"refertur|referuntur|refertur", "refertur",
      "ADDED (D24): `refertur : Thing \u2192 Thing \u2192 Prop` at the base layer; "

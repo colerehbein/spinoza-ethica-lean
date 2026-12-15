@@ -237,8 +237,14 @@ open EthicaWorld
     datur nempe Deus nec ullæ aliæ affectiones quam quæ in Deo
     sunt"). The A6 step is the *comprehension-reality bridge* and
     row 1a6 is a `True` placeholder (Pars II idea/ideatum machinery
-    — GAP-16 family; GAP-34): the register has no comprehension
-    predicate for what an intellect contains. Under P15's monism the
+    — GAP-16 family; GAP-34). The comprehension vocabulary the
+    demonstratio itself uses (*"id quod in intellectu objective
+    continetur"*) is `objContinetur` (base layer since D17/A45):
+    the relation-inventory entry `comprehendit` is HOMED there, not
+    a missing field (D26) — 1p30's own sentence is where the text
+    replaces *comprehendere* with *objective contineri*. The half is
+    still not mechanised, because what it would add is the
+    A6-reality step and under P15's monism the
     nature-side classification holds of *everything*, so a
     comprehension antecedent (e.g. through the P16 gloss
     `caditIntellectumInfinitum`) would be dead — per the P27
