@@ -46,7 +46,7 @@ note). **`individuat` closed by D25 — AND THE ENTRY NAME WAS WRONG**: the
 Latin has no verb *individuat*; the regex matched the noun *individuum /
 individua* (the composite individual). No relation is invented. The
 one-idea-per-ideatum **principle** is now the Section III field A46
-`Pars2Individuation.ideaIndividuatur` (row `aux46`), anchored in 2p4's
+`Pars2Individuation.ax46_ideaIndividuatur` (row `aux46`), anchored in 2p4's
 *"unica tantum esse potest"* and 2p8s's *"a reliquis reliquorum
 rectangulorum ideis distinguantur"*, and witnessed in
 `Ethica/Pars2/Models/IndividuationWitness.lean` (rows `cm2p4_*`); 2p4's
@@ -56,7 +56,7 @@ rectangulorum ideis distinguantur"*, and witnessed in
 |---|---|---|
 | `refertur ad` | **16** (II:8, III:8) | The *quatenus* machinery — every "referred to God insofar as…" step. **CLOSED (D24), and WITNESSED.** Added as `refertur : Thing → Thing → Prop` at the base layer (row `ont-refertur`; occurs in Pars I's 1p31 too), subject-first, reading (A): "referred to God" = in God (2p32's demonstratio substitutes *quæ in Deo sunt*). 2p32 mechanised (`prop_232_omnesIdeaeVerae`), with `hrefertur` (refertur → in-God) and `hveritas` (agreement → `Vera`, a new Pars II truth predicate, row `ont2-Vera`) priced as §5 hypotheses; `Ethica/Pars2/Models/ReferturWitness.lean` makes it inhabited and fires 2p32. Disclosed: the quatenus *respect* (2p11c, 2p43) and "eodem modo" (2p20/2p22/2p43) are not expressible in a binary relation — GAP-18(b) itself stays open; the GAP-18(b) sites re-attempted unchanged. |
 | `juvat / coercet` | **16** (III) | *"auget vel minuit, juvat vel coercet"* — four verbs, two encoded. **RESOLVED by owner ruling D19: synonym-pair**, on the evidence that P3p11's sentence uses both pairs of the same event on both sides. No theorem changes. |
-| `individuat` | 11 (I:1, II:8, III:2) | **CLOSED (D25), and WITNESSED.** The 11 hits are the NOUN *individuum / individua* (not a verb, not a relation — no "x individuates y" occurs). Encoded as the one-idea-per-ideatum **principle** A46 `Pars2Individuation.ideaIndividuatur` (row `aux46`; anchored 2p4/2p8s), not a relation and not a def over `ideaOf`; `Ethica/Pars2/Models/IndividuationWitness.lean` makes it inhabited with two distinct ideas of two distinct ideata and fires 2p4. 2p4 loses `hideaObj`. |
+| `individuat` | 11 (I:1, II:8, III:2) | **CLOSED (D25), and WITNESSED.** The 11 hits are the NOUN *individuum / individua* (not a verb, not a relation — no "x individuates y" occurs). Encoded as the one-idea-per-ideatum **principle** A46 `Pars2Individuation.ax46_ideaIndividuatur` (row `aux46`; anchored 2p4/2p8s), not a relation and not a def over `ideaOf`; `Ethica/Pars2/Models/IndividuationWitness.lean` makes it inhabited with two distinct ideas of two distinct ideata and fires 2p4. 2p4 loses `hideaObj`. |
 | `perseverare` | 6 (III) | The *object* of conatus; `in suo esse` — "in its being" — unrepresented. |
 | `comprehendit` | 5 (I:2, II:3) | 2p4/2p7/2p8's "comprehends"; probably conflated with `ideaOf`. |
 | `opponitur` | 4 (III) | The original finding. **Added** in `e9458c5` (`opponitur : Thing → Thing → Prop`). Still *asserted*, not derived — the demonstratio asserts the opposition rather than proving it. |
@@ -125,7 +125,7 @@ of a structure.
 4. ~~`individuat` (11) — GAP-34's core~~ — **DONE (D25)**: the entry was
    a mislabelled noun hit (no verb *individuat*); encoded as the
    one-idea-per-ideatum **principle** A46
-   (`Pars2Individuation.ideaIndividuatur`, row `aux46`), witnessed in
+   (`Pars2Individuation.ax46_ideaIndividuatur`, row `aux46`), witnessed in
    `Ethica/Pars2/Models/IndividuationWitness.lean`; 2p4 loses `hideaObj`.
 5. Small: `perseverare`, `comprehendit`, `aversatur`, `hasAttribute`.
 

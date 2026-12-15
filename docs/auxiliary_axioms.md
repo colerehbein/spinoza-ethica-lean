@@ -912,7 +912,7 @@ strength, on the shared `Thing` universe.
   `docs/gaps.md` (GAP-43, GAP-44).
 
 **What is NOT committed**: no truth predicate at Pars I (the Pars II `Vera`, D24, is Pars II-only and is not adequacy); no adequacy rule; no
-individuation of ideas by their ideata *by A6* (A6's `convenire` is not identity, and the A6 field says nothing about two ideas of one object coinciding — individuation is now committed separately as the Section III principle A46, `Pars2Individuation.ideaIndividuatur`, §III.G below, which replaced 2p4's `hideaObj` §5 hypothesis); no converse of `ideaOf` beyond the content-agreement stated.
+individuation of ideas by their ideata *by A6* (A6's `convenire` is not identity, and the A6 field says nothing about two ideas of one object coinciding — individuation is now committed separately as the Section III principle A46, `Pars2Individuation.ax46_ideaIndividuatur`, §III.G below, which replaced 2p4's `hideaObj` §5 hypothesis); no converse of `ideaOf` beyond the content-agreement stated.
 
 **Used by**: `prop_238_commonNotionsAdequate`,
 `prop_243_trueIdeaKnowsItself` (both now), and (as the vocabulary
@@ -1440,7 +1440,7 @@ present register it does not.
 ## A46 — One idea per ideatum (2p4 / 2p8s)
 
 **Status**: ✅ committed (M3 individuation build, 2026-12-15; D25). A
-`Pars2Individuation` field (`ideaIndividuatur`, `Ethica/Pars2/Ontology.lean`),
+`Pars2Individuation` field (`ax46_ideaIndividuatur`, `Ethica/Pars2/Ontology.lean`),
 sibling of `Pars2Comprehension`/A45. Registry row `aux46`.
 
 **Text finding first** (the brief's lemma name was a misnomer): the Latin
@@ -1465,7 +1465,7 @@ it has two verbatim anchors:
 **Lean signature** (in `Pars2Individuation`):
 ```lean
 class Pars2Individuation (Thing : Type u) [Pars2World Thing] : Prop where
-  ideaIndividuatur :
+  ax46_ideaIndividuatur :
     ∀ i j x : Thing, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j
 ```
 

@@ -1756,7 +1756,7 @@ steps priced, now as single narrow hypotheses named at their theorem
 docs (GAP-43's `hcommIntrinseca`, GAP-44's `htransfer`), with the
 existence/ideatum/containment halves DERIVED. **Idea individuation by
 ideatum** (2p4's old `hideaObj`) is now committed separately as the
-Section III principle **A46** (`Pars2Individuation.ideaIndividuatur`,
+Section III principle **A46** (`Pars2Individuation.ax46_ideaIndividuatur`,
 row `aux46`, D25; anchored 2p4/2p8s, witnessed in
 `Ethica/Pars2/Models/IndividuationWitness.lean`) — relocated, not
 derived from A6 (`convenire` is not identity). Also open: the Pars I
@@ -1991,7 +1991,7 @@ where the committed register has no machinery:
   *individuat* (the relation-inventory regex matched the noun
   *individuum*; see `docs/relation-inventory.md` and A46's text
   finding); what 2p4 presupposes is a principle, now the Section III
-  class field **A46** `Pars2Individuation.ideaIndividuatur`
+  class field **A46** `Pars2Individuation.ax46_ideaIndividuatur`
   (`∀ i j x, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j`; row
   `aux46`), anchored in 2p4's *unica* and 2p8s's *distinguantur*. The
   `hideaObj` hypothesis is **gone from the signature** — the theorem

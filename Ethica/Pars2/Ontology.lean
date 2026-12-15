@@ -119,7 +119,7 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       only the of-relation; (ii) the relation is *unconstrained*: two
       ideas of the same object are not forced to coincide by this field
       — that principle is the separate Section III class field A46
-      (`Pars2Individuation.ideaIndividuatur`, row `aux46`, D25),
+      (`Pars2Individuation.ax46_ideaIndividuatur`, row `aux46`, D25),
       which replaced 2p4's old §5 hypothesis `hideaObj` (GAP-34's
       family). -/
   ideaOf : Thing → Thing → Prop
@@ -801,7 +801,7 @@ class Pars2Comprehension (Thing : Type u) [Pars2World Thing] : Prop where
   (`docs/auxiliary_axioms.md` §III.G), row `aux46`. -/
 
 /-- **A46 — the one-idea-per-ideatum principle (Pars II, 2p4 / 2p8s).**
-    `ideaIndividuatur i j x` says: if `i` and `j` are both ideas of the
+    `ax46_ideaIndividuatur i j x` says: if `i` and `j` are both ideas of the
     same ideatum `x`, then `i = j`.
 
     Textual anchors (verbatim): 2p4 — *"Idea Dei ex qua infinita
@@ -821,7 +821,7 @@ class Pars2Comprehension (Thing : Type u) [Pars2World Thing] : Prop where
     two distinct ideas of two distinct ideata and fires 2p4 with it. -/
 class Pars2Individuation (Thing : Type u) [Pars2World Thing] : Prop where
   /-- One idea per ideatum: co-ideata ideas coincide. -/
-  ideaIndividuatur :
+  ax46_ideaIndividuatur :
     ∀ i j x : Thing, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j
 
 end Ethica.Pars2

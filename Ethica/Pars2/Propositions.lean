@@ -33,7 +33,7 @@
     possibility/actuality step is inside the bridge (GAP-37's family).
   - 2p4: uniqueness of the divine idea — the former §5 bridge
     `hideaObj` is now the Section III principle A46
-    (`Pars2Individuation.ideaIndividuatur`, row `aux46`: one idea per
+    (`Pars2Individuation.ax46_ideaIndividuatur`, row `aux46`: one idea per
     ideatum); the in-God halves are provable (P15) and stated alongside.
   - 2p5 / 2p6: the caused-by-God half of the "quatenus" causal
     attribution, delivered by consuming the P29 machinery
@@ -375,7 +375,7 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
 
     **Principle (A46, replacing the old §5 hypothesis `hideaObj`)**:
     the former per-theorem bridge is now the Section III principle
-    `Pars2Individuation.ideaIndividuatur` (row `aux46`): if two ideas
+    `Pars2Individuation.ax46_ideaIndividuatur` (row `aux46`): if two ideas
     have the same ideatum they coincide. Its anchors are 2p4's own
     *"unica tantum esse potest"* and 2p8s's *"quo fit ut a reliquis
     reliquorum rectangulorum ideis distinguantur"* — the text has no
@@ -400,7 +400,7 @@ theorem prop_24_divineIdeaUnique (hexists : ∃ g : Thing, IsGod g)
     (i j : Thing) (hi : Idea i) (hj : Idea j)
     (hoi : ideaOf i (god hexists)) (hoj : ideaOf j (god hexists)) :
     i = j ∧ InGod hexists i ∧ InGod hexists j :=
-  ⟨Pars2Individuation.ideaIndividuatur i j (god hexists) hi hj hoi hoj,
+  ⟨Pars2Individuation.ax46_ideaIndividuatur i j (god hexists) hi hj hoi hoj,
    prop_15_omneInDeo hexists i, prop_15_omneInDeo hexists j⟩
 
 end prop_24

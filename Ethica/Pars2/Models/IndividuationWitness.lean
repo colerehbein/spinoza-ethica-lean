@@ -1,6 +1,6 @@
 /-
   Spinoza, *Ethica* Pars II — non-vacuity witness for the one-idea-per-ideatum
-  principle `Pars2Individuation.ideaIndividuatur` (A46, row `aux46`) and for
+  principle `Pars2Individuation.ax46_ideaIndividuatur` (A46, row `aux46`) and for
   `prop_24_divineIdeaUnique`.
 
   GAP-46's second standing process rule requires a newly added commitment to
@@ -19,7 +19,7 @@
   - `thing` — a non-idea with no idea of its own other than `ideaB`.
 
   `Idea x` is `x = ideaA ∨ x = ideaB`; `ideaOf` is the two-fibre function
-  `ideaOfI`. The principle `ideaIndividuatur` holds because each fibre is a
+  `ideaOfI`. The principle `ax46_ideaIndividuatur` holds because each fibre is a
   singleton: `ideaOf i x` and `ideaOf j x` force `i = j`. It is NOT trivial:
   `twoDistinctIdeata` exhibits two distinct ideas of two distinct ideata, so
   the principle does not collapse `Idea` to a singleton; `witness_24` fires
@@ -205,7 +205,7 @@ instance pars2ComprehensionI : Pars2Comprehension Iw where
 /-- **A46 on `Iw`**: each `ideaOfI` fibre is a singleton, so co-ideata ideas
     coincide. Proved by exhaustive case analysis, no `False.elim`. -/
 instance pars2IndividuationI : Pars2Individuation Iw where
-  ideaIndividuatur := by
+  ax46_ideaIndividuatur := by
     intro i j x _hi _hj hoi hoj
     change ideaOfI i x at hoi
     change ideaOfI j x at hoj
@@ -239,9 +239,9 @@ def godAt (hexists : ∃ g : Iw, IsGod g) : Pars1.god hexists = Iw.god :=
   isGodI_unique _ (Pars1.god_isGod hexists)
 
 /-- The principle in the exact shape used by `prop_24_divineIdeaUnique`. -/
-def ideaIndividuaturHolds :
+def ax46_ideaIndividuaturHolds :
     ∀ i j x : Iw, Idea i → Idea j → ideaOf i x → ideaOf j x → i = j :=
-  fun i j x => Pars2Individuation.ideaIndividuatur i j x
+  fun i j x => Pars2Individuation.ax46_ideaIndividuatur i j x
 
 /-- **2p4 FIRES on `Iw`** with an ARBITRARY idea of God: the uniqueness
     conjunct is derived through A46 (the principle), and the conclusion
