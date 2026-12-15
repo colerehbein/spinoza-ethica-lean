@@ -5536,3 +5536,138 @@ the closure must:
     flag this explicitly: the model must either be migrated to a
     weaker typeclass (if one exists) or marked as a non-Spinoza
     "Bennett-line" model with the failure documented.
+
+## GAP-65 — the Pars V opening (AXIOMATA I–II, P5p1–P5p8, the PRAEFATIO): the new vocabulary, the stated axioms, and the disclosed clauses
+
+**What is encoded.** Pars V's opening: the PRAEFATIO quoted in the
+header (see below — NOT rowed), the two AXIOMATA (rows `5a1`, `5a2`),
+and P5p1–P5p8 (rows `5p1`–`5p8`), with deferred rows `5p3c`, `5p4c`,
+`5p4n`, `5p6n`, `5p8n`. Part V **has no DEFINITIONES** (verified against
+`texts/ethica5_la.txt`: the `AXIOMATA` block follows the PREFATIO
+directly, then `PROPOSITIO I`), so there are no `5d*` rows and
+`Ethica/Pars5/Definitions.lean` is scanned by `AXIOM_FIELD_FILES` only
+(no column-0 `def`). `Pars5World (Thing) extends Pars4World Thing` adds
+**24 unconstrained vocabulary fields** (rows `ont5-*`); the two stated
+axioms are the separate `Pars5Axioms` class fields
+`ax51_duaeContrariaeActionesInEodemSubjecto` and
+`ax52_effectusPotentiaDefiniturPotentiaCausae` (the `Pars4Axioms`
+pattern; `ax`-prefixed). Nine model rows `cm5_*`.
+
+**The PRAEFATIO (quoted, not rowed — stated plainly).** The Preface
+(*de modo sive via quæ ad libertatem ducit*) is quoted at the
+`Ethica/Pars5/Definitions.lean` header: Part V treats *de potentia
+rationis*, excluding the perfecting of the intellect and the care of
+the body (*hoc enim ad medicinam, illud autem ad logicam spectat*), and
+rejects the Stoic absolute command and Descartes's pineal-gland account
+(*nulla datur comparatio inter mentis et corporis potentiam*), concluding
+that the affects' remedy is *sola mentis cognitione*. **There is no
+preface row in Parts I–IV** (verified: no registry row with a preface id
+and no `kind` `preface`), so Part V follows that precedent and states
+it plainly here and at the header — not silently omitted. No row `5pref`.
+
+**The two axioms.** `ax51` (`5a1`): `∀ a b, actio a → actio b →
+inEodemSubjecto a b → contrarius a b → (mutatioFieri a ∨ mutatioFieri b)
+∧ desinuntContrariaeEsse a b`. Disclosed: *actiones* typed by the unary
+`actio` (the axiom's own word, NOT Pars III's `Actio` def); *duæ* = two
+items; *in eodem subjecto* = Pars III's binary `inEodemSubjecto a b`;
+the *vel in utraque vel in una sola* alternative is a plain inclusive
+disjunction (NOT exclusive); *donec* is no temporal operator; *necessario*
+is the axiom's own assertion; no order/well-foundedness committed.
+`ax52` (`5a2`): `∀ e c, effectus e c → essentiaPerCausaeEssentiamExplicatur
+e c → effectusPotentiaDefiniturPotentiaCausae e c`. Disclosed: *explicatur
+vel definitur* folded into the single field (the two verbs synonymously
+paired by *vel*, not encoded as alternatives); the text's *Patet hoc
+axioma ex propositione 7 partis III* is recorded at row `5a2` (P3p7 not
+called — the axiom is stated, not derived). **Consumed**: `ax51` by
+`prop_507` (the demonstratio's *per axioma 1 hujus*); `ax52` by no
+P5p1–P5p8 theorem (only the deferred Scholium 5p8n cites it).
+
+**The new vocabulary (24 fields, each L4-reconciled, anchor at the field
+and row).** P5p1 `ordoEtConnexioIdearumInMente`, `ordoEtConnexioAffectionumCorporis`
+(reconciled with `prop_27_parallelism`'s `intelligibleThrough`/`Cause`
+order encoding, `affectioCorporis`, `imagoRei`). P5p2
+`causaeExternaeCogitatio` (the removal is the NEGATION of this field, no
+action field), `affectusAliisCogitationibusJunctus`, `animiFluctuatio`
+(*animi fluctuatio* is 3p17s's word, row `3p17n` DEFERRED, no field
+existed — new, NOT identified with the deferred scholium; unary over the
+mind; *quæ ex his affectibus oriuntur* priced in the bridge). P5p3
+`claramDistinctamIdeamFormat` (NOT identified with `IdeaAdequata`; L8),
+`desinitEssePassio` (the transition claim, NOT `¬ Passio` — setting the
+conclusion as `¬ Passio` on premise `Passio` would be unsatisfiable;
+disclosed). P5p4 `clarumDistinctumConceptumFormat` (the text's *conceptum*
+vs 5p3's *ideam*: fields kept apart, L8). P5p5 `simpliciterImaginatur`
+(the three negations *non ut necessariam neque ut possibilem neque ut
+contingentem* FOLDED into the name — L7; `Possibile`/`Contingens` are
+ontic Part IV definitions, not attitudes), `maximusAffectus` (reconciled
+with `intensior` and the Part IV superlatives; no order/measure, *cæteris
+paribus* and *omnium* unencoded — GAP-47 family). P5p6
+`omnesResUtNecessariasIntelligit`, `majoremInAffectusPotentiamHabet`,
+`minusAbAffectibusPatitur` (*seu* read as one claim under two
+descriptions; the last is NOT the D2 `Patitur` def and NOT `¬ Passio`).
+P5p7 `utAbsentemContemplatur`, `idemSemperManet` (*semper* in the name,
+not a temporal operator — GAP-25 family), `aCausisExternisNonFovetur`.
+P5p8 `pluribusCausisSimulConcurrentibusExcitatur`,
+`paucioribusCausisExcitatur` (no counting — GAP-47 family). Axiom
+vocabulary: `actio`, `mutatioFieri`, `desinuntContrariaeEsse`, `effectus`,
+`essentiaPerCausaeEssentiamExplicatur`, `effectusPotentiaDefiniturPotentiaCausae`
+(each reconciled against `Actio`, the Pars III transition fields,
+`contrarius`/`opponitur`, `causaExterna`/`causaPerSe`, `pertinetEssentiae`/
+`estActualisEssentia`, `definiturPotentiaCausaeExternae`).
+
+**Consumed (real calls).** One: `prop_507` consumes the stated
+`ax51_duaeContrariaeActionesInEodemSubjecto`. Its proof applies the axiom
+to `(a, b)` and takes `desinuntContrariaeEsse a b`; the axiom's
+`mutatioFieri` disjunct is discarded (disclosed). No other CONSUMED claim:
+- `prop_501` prices 2p7/2p6c/2p7c/2p18/3p2 in `h218`/`h32`; none is
+  called.
+- `prop_502` prices affect definitions 6 and 7 and the *hac … sublata*
+  step in `hdestruitAmor`/`hdestruitOdium`/`hfluct`.
+- `prop_503` prices the general definition, 2p21+s and 3p3 in `hdesinit`.
+- `prop_504` prices 2p38, 2p12 and lemma 2 after 2p13s in `hconcept`.
+- `prop_505` prices 3p49, 4p11 and 2p35s in `hmax`.
+- `prop_506` prices 1p29, 1p28, P5p5 and 3p48 in `hpotentia`/`hminus`.
+  P5p5 is mechanised as `prop_505` but is NOT called — its conclusion
+  `maximusAffectus` is not the step priced (disclosed).
+- `prop_507` prices 2p17, 4p6, 4p9, 4p40s2 and 2p38 in
+  `hcommunes`/`hnonfov`/`hadapt` (besides the `ax51` consumption).
+- `prop_508` prices 3p7 and 4p5 in `hintensior`.
+
+**Type-shift and homing disclosures.** The comparison *potentiores*
+(P5p7) and *fortior/major* (P5p8) are carried by the existing Pars IV
+affect-strength comparative `intensior a b` (the 4p9–4p13 homing of
+*intensior/fortior/vehementior*), no new field (disclosed, no type shift —
+both compare affects). `affectusErgaRem` (P4p10) is reused at P5p5/P5p7
+(the same three-place shape). `exRationeOritur` (P4p52), `contrarius`
+(P4p33–35), `inEodemSubjecto` (P3p5) are reused. `Amor`/`Odium` are not
+premises of `prop_502` (following `prop_348`).
+
+**Witness.** `Ethica/Pars5/Models/Witness.lean` defines the fresh
+sixteen-element `P5w` (the `P4w` constructor shape; the Pars I–IV
+instances re-instanted on `P5w`) with **exact counts**: 24 new Pars V
+field graphs; 2 existing graphs widened from `False` (`affectioCorporis`,
+`inEodemSubjecto`); 1 existing graph widened from an inhabited graph
+(`contrarius`, the pair `(affW1, affW2)` added); 0 narrowed. All eight
+`witness_501`–`witness_508` and `pars5AxiomsInhabited` fire non-vacuously
+(rows `cm5_*`). Disclosed: `animiFluctuatio` is inhabited at `mind2W` (so
+`witness_502`'s `¬ animiFluctuatio mindW` is not a vacuous negative);
+`P5w` is a satisfiability witness only, with no Pars I/II axiom stack
+instantiated; the graphs are narrow and coarse; `Pars5Axioms` holds by
+the single pairs `(affW1, affW2)` (ax51) and `(bodyW, thingW)` (ax52).
+
+**Not carried (disclosed, plain).** P5p1's *ad amussim* is the exactness
+of the biconditional, not a predicate; *prout … ita* is the bicompositional
+the demonstratio proves, not a causal operator. P5p2's *seu* in
+*commotionem seu affectum* is one subject; the *quæ ex his affectibus
+oriuntur* is in `hfluct` (no `oriturEx` argument). P5p3's *quatenus ad
+solam mentem refertur* and the affect's remaining-an-affect are not
+separate. P5p4's universal is stated instance-wise. P5p5's *cæteris
+paribus* and *omnium* are not quantified. P5p6's *eatenus … eatenus*
+scope and *infinito causarum nexu* are not fields. P5p7's *si ratio
+temporis habeatur* (GAP-25 family), *vel excitantur* (folded into
+`exRationeOritur`) and *magis magisque sese accommodare* (no degree,
+GAP-47 family) are not carried. P5p8's proportional *quo … eo* has no
+degree, and its *simul* is in a field name, not a temporal operator.
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
+— all run. Registry 1002 → 1050 rows.
