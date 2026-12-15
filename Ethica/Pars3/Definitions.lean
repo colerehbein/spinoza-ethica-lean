@@ -73,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all fifty-one fields to `False` — nothing here can make the
+    setting all fifty-two fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -783,6 +783,19 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       `Negandum`): related by nothing to any of them. Vocabulary, no constraint. Registry row
       ont3-conatusAdPotiendum. -/
   conatusAdPotiendum : Thing → Thing → Thing → Prop
+
+  /-- `eiusdemClassis y x` : "`y` is of the same class or nation as `x`" —
+      P3p46's *"ejusdem classis vel nationis"* / *"sub nomine universali
+      classis vel nationis tanquam causa"* / *"omnes ejusdem classis vel
+      nationis"*. **Reconciled with `similis`**: P3p16/P3p27 similarity is a
+      felt likeness of nature or affect; P3p46's class/nation is the generic
+      universal *name* under which a cause is imagined, and the text uses it
+      without any resemblance claim — no register statement ties the two.
+      Distinct from `inEodemIndividuo` (same individual) and no same-stem
+      field exists. Direction second-argument-is-the-class-member:
+      `eiusdemClassis y x` reads "`y` is of `x`'s class/nation". Vocabulary,
+      no constraint. Registry row ont3-eiusdemClassis. -/
+  eiusdemClassis : Thing → Thing → Prop
 
 open EthicaWorld Pars2World Pars3World
 

@@ -20,6 +20,13 @@
   `potitur`, `invidet`, `conatusAdPotiendum` and witnesses `witness_332`–
   `witness_340` (`newVocabularyInhabited`).
 
+  The P3p41–P3p49 arc (GAP-53 / D29) extends it further with
+  `eiusdemClassis` (`eiusdemClassisInhabited`) and witnesses `witness_341`–
+  `witness_349`; `Amor`/`Odium`/`causaExternaAffectus`/`secluditExistentiam`/
+  `freelyExistent`/`conducitAdLaetitiam` were widened on this world so the
+  new bridges are discharged non-vacuously (one representative witness per
+  proposition; no claim of textual adequacy).
+
   The witness universe (`Iw`, seven elements): `godW` (the substance),
   `mindW`, `otherW` (another man), `thingW` (the object/content), `conW`
   (the mind's conatus), `affectW` and `affectSimW` (two affects, the second
@@ -58,7 +65,7 @@ instance ethicaWorldI : EthicaWorld Iw where
   absolutelyInfinite a          := a = Iw.godW
   expressesEternalEssence _     := True
   exprimit _ _                  := False
-  freelyExistent a              := a = Iw.godW
+  freelyExistent a              := a = Iw.godW ∨ a = Iw.otherW
   constrained a                 := a ≠ Iw.godW
   eternal a                     := a = Iw.godW
   objContinetur _ _             := False
@@ -135,7 +142,7 @@ instance pars3WorldI : Pars3World Iw where
   estActualisEssentia _ _          := False
   tempusFinitumInvolvit _          := False
   conscius a b                     := a = Iw.mindW ∧ b = Iw.mindW
-  secluditExistentiam _ _          := False
+  secluditExistentiam a b          := a = Iw.otherW ∧ b = Iw.affectW
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta m a b               := m = Iw.mindW ∧ a = Iw.thingW ∧
@@ -146,9 +153,11 @@ instance pars3WorldI : Pars3World Iw where
   causaPerSe _ _                   := False
   similis a b                      := b = Iw.mindW ∨ b = Iw.affectW ∨
     a = Iw.affectSimW
-  Amor a b                         := a = Iw.mindW ∧ b = Iw.thingW
-  Odium a b                        := (a = Iw.mindW ∧ b = Iw.thingW) ∨
+  Amor a b                         := (a = Iw.mindW ∧ b = Iw.thingW) ∨
     (a = Iw.mindW ∧ b = Iw.otherW) ∨ (a = Iw.otherW ∧ b = Iw.mindW)
+  Odium a b                        := (a = Iw.mindW ∧ b = Iw.thingW) ∨
+    (a = Iw.mindW ∧ b = Iw.otherW) ∨ (a = Iw.otherW ∧ b = Iw.mindW) ∨
+    (a = Iw.otherW ∧ b = Iw.thingW)
   imagoRei _ _                     := False
   junctaImaginiTemporis _          := False
   affectusExImagine _ _ _          := False
@@ -158,13 +167,14 @@ instance pars3WorldI : Pars3World Iw where
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum m x a  := m = Iw.mindW ∧
     (x = Iw.thingW ∨ x = Iw.otherW ∨ x = Iw.mindW) ∧ a = Iw.affectW
-  causaExternaAffectus x a         := x = Iw.mindW ∧
+  causaExternaAffectus x a         := (x = Iw.mindW ∨ x = Iw.otherW) ∧
     (a = Iw.affectW ∨ a = Iw.affectSimW)
   opponitur _ _                    := False
   exprimitPotentiam _              := False
   conatusAdAffirmandum k _         := k = Iw.conW
   conatusAdNegandum k _            := k = Iw.conW
-  conducitAdLaetitiam x            := x = Iw.thingW
+  conducitAdLaetitiam x            := x = Iw.thingW ∨ x = Iw.otherW ∨
+    x = Iw.mindW
   conducitAdTristitiam x           := x = Iw.thingW ∨ x = Iw.otherW ∨
     x = Iw.mindW
   conatusAdPromovendum k _         := k = Iw.conW
@@ -178,6 +188,7 @@ instance pars3WorldI : Pars3World Iw where
     (b = Iw.thingW ∨ b = Iw.otherW ∨ b = Iw.mindW)
   conatusAdPotiendum k x c         := k = Iw.conW ∧ x = Iw.thingW ∧
     c = Iw.affectW
+  eiusdemClassis a b               := a = Iw.thingW ∧ b = Iw.otherW
 
 /-! ## The kernel-checked facts -/
 
@@ -199,6 +210,17 @@ theorem witness_325 :
     (fun _ _ _ _ _ _ => ⟨Iw.conW, rfl⟩)
     (fun _ _ _ _ _ _ => ⟨Iw.conW, rfl⟩)
 
+/-- `mindW` neither loves nor hates itself on `Iw`. -/
+private theorem noAmorOdiumSelf :
+    ¬ Amor Iw.mindW Iw.mindW ∧ ¬ Odium Iw.mindW Iw.mindW := by
+  constructor
+  · intro h
+    rcases h with ⟨_, h⟩ | ⟨_, h⟩ | ⟨h, _⟩
+    all_goals cases h
+  · intro h
+    rcases h with ⟨_, h⟩ | ⟨_, h⟩ | ⟨h, _⟩ | ⟨h, _⟩
+    all_goals cases h
+
 /-- **P3p27 fires non-vacuously**: `similis` and `afficiturMente` are
     inhabited and the imitation bridge returns the real pair
     `(affectSimW, affectSimW)`. -/
@@ -206,11 +228,7 @@ theorem witness_327 :
     ∃ b : Iw, afficiturMente Iw.mindW b ∧ similis b Iw.affectW :=
   prop_327_imitatioAffectuum Iw.mindW Iw.mindW Iw.affectW
     (Or.inl rfl)
-    ⟨fun h => Iw.noConfusion h.2, fun h => by
-      rcases h with ⟨_, h⟩ | ⟨_, h⟩ | ⟨h, _⟩
-      · exact Iw.noConfusion h
-      · exact Iw.noConfusion h
-      · exact Iw.noConfusion h⟩
+    noAmorOdiumSelf
     ⟨rfl, Or.inr (Or.inr rfl), rfl⟩
     (fun _ _ _ _ _ => ⟨Iw.affectSimW, Or.inr rfl, Or.inr (Or.inr rfl)⟩)
 
@@ -219,7 +237,7 @@ theorem witness_328 :
     (∃ k : Iw, conatusAdPromovendum k Iw.thingW) ∧
       (∃ k' : Iw, conatusAdAmovendum k' Iw.thingW) :=
   prop_328_promovereAmovere Iw.mindW Iw.thingW Iw.thingW
-    ⟨rfl, Or.inl rfl⟩ rfl
+    ⟨rfl, Or.inl rfl⟩ (Or.inl rfl)
     ⟨rfl, Or.inl rfl⟩ (Or.inl rfl)
     (fun _ _ _ _ => ⟨Iw.conW, rfl⟩)
     (fun _ _ _ _ => ⟨Iw.conW, rfl⟩)
@@ -276,11 +294,11 @@ theorem witness_332 :
 theorem witness_333 :
     ∃ k : Iw, conatusAdPromovendum k Iw.affectSimW :=
   prop_333_amorReciprocus Iw.mindW Iw.thingW Iw.affectSimW
-    ⟨rfl, rfl⟩
+    (Or.inl ⟨rfl, rfl⟩)
     (Or.inl rfl)
     (Or.inr rfl)
     (Or.inr rfl)
-    ⟨rfl, Or.inr rfl⟩
+    ⟨Or.inl rfl, Or.inr rfl⟩
     (fun _ _ _ _ _ _ _ _ => ⟨Iw.conW, rfl⟩)
 
 /-- **P3p34 consumes P3p33 and fires non-vacuously**: the glory
@@ -289,11 +307,11 @@ theorem witness_334 :
     ∃ c : Iw, Laetitia c ∧ afficiturMente Iw.mindW c ∧
       causaInternaAffectus Iw.mindW c :=
   prop_334_gloriaExAmore Iw.mindW Iw.thingW Iw.affectW
-    ⟨rfl, rfl⟩
+    (Or.inl ⟨rfl, rfl⟩)
     (Or.inl rfl)
     (Or.inl rfl)
     (Or.inl rfl)
-    ⟨rfl, Or.inl rfl⟩
+    ⟨Or.inl rfl, Or.inl rfl⟩
     ⟨rfl, Or.inl rfl, rfl⟩
     (fun _ _ _ _ _ _ _ _ => ⟨Iw.conW, rfl⟩)
     (fun _ _ _ _ _ _ _ _ _ =>
@@ -304,13 +322,17 @@ theorem witness_334 :
 theorem witness_335 :
     Odium Iw.mindW Iw.thingW ∧ invidet Iw.mindW Iw.otherW :=
   prop_335_zelotypiaOdium Iw.mindW Iw.thingW Iw.otherW Iw.affectW
-    ⟨rfl, rfl⟩
+    (Or.inl ⟨rfl, rfl⟩)
     ⟨Or.inl rfl, rfl⟩
     ⟨Or.inr rfl, rfl⟩
     ⟨rfl, Or.inr rfl⟩
     ⟨rfl, Or.inr (Or.inl rfl), rfl⟩
     (Or.inl rfl)
-    (fun _ _ _ ham _ _ _ => Or.inl ham)
+    (fun _ _ _ ham _ _ _ => by
+      rcases ham with ⟨hm, hr⟩ | ⟨hm, hr⟩ | ⟨hm, hr⟩
+      · exact Or.inl ⟨hm, hr⟩
+      · exact Or.inr (Or.inl ⟨hm, hr⟩)
+      · exact Or.inr (Or.inr (Or.inl ⟨hm, hr⟩)))
     (fun _ _ _ _ _ _ him _ =>
       let ⟨hm, ho, _⟩ := him
       ⟨hm, ho⟩)
@@ -345,7 +367,7 @@ theorem witness_337 :
 theorem witness_338 :
     ∃ s : Iw, Tristitia s :=
   prop_338_odiumExAmato Iw.mindW Iw.thingW
-    ⟨rfl, rfl⟩
+    (Or.inl ⟨rfl, rfl⟩)
     (Or.inl ⟨rfl, rfl⟩)
     (fun _ _ _ _ => ⟨Iw.affectW, Or.inl rfl⟩)
 
@@ -356,15 +378,20 @@ theorem witness_339 :
       (∃ k' : Iw, conatusAdPromovendum k' Iw.thingW) :=
   prop_339_odiumAmorBeneficium Iw.mindW Iw.thingW Iw.thingW
     (Or.inl ⟨rfl, rfl⟩)
-    ⟨rfl, rfl⟩
+    (Or.inl ⟨rfl, rfl⟩)
     ⟨rfl, Or.inl rfl⟩
     ⟨rfl, Or.inl rfl⟩
     (fun _ _ ho => by
-      rcases ho with ⟨_, hx⟩ | ⟨_, hx⟩ | ⟨_, hx⟩
+      rcases ho with ⟨_, hx⟩ | ⟨_, hx⟩ | ⟨_, hx⟩ | ⟨_, hx⟩
       · exact Or.inl hx
       · exact Or.inr (Or.inl hx)
-      · exact Or.inr (Or.inr hx))
-    (fun _ _ ham => by rcases ham with ⟨_, hy⟩; exact hy)
+      · exact Or.inr (Or.inr hx)
+      · exact Or.inl hx)
+    (fun _ _ ham => by
+      rcases ham with ⟨_, hy⟩ | ⟨_, hy⟩ | ⟨_, hy⟩
+      · exact Or.inl hy
+      · exact Or.inr (Or.inl hy)
+      · exact Or.inr (Or.inr hy))
     (fun _ _ _ _ => ⟨Iw.conW, rfl⟩)
     (fun _ _ _ _ => ⟨Iw.conW, rfl⟩)
 
@@ -373,6 +400,24 @@ theorem witness_339 :
 theorem witness_340 :
     Odium Iw.mindW Iw.otherW :=
   prop_340_odiumReciprocum Iw.mindW Iw.otherW
+    (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))
+    ⟨rfl, Or.inr rfl⟩
+    (fun m' o' _ him => by
+      rcases him with ⟨hm, ho⟩
+      rcases ho with h1 | h2
+      · exact Or.inl ⟨hm, h1⟩
+      · exact Or.inr (Or.inl ⟨hm, h2⟩))
+
+/-- The new `eiusdemClassis` field is INHABITED on `Iw`. -/
+theorem eiusdemClassisInhabited :
+    ∃ a b : Iw, eiusdemClassis a b :=
+  ⟨Iw.thingW, Iw.otherW, rfl, rfl⟩
+
+/-- **P3p41 fires non-vacuously**: reciprocal love `Amor mindW otherW` is
+    returned from `Amor otherW mindW` + `imaginatur mindW otherW`. -/
+theorem witness_341 :
+    Amor Iw.mindW Iw.otherW :=
+  prop_341_amorContra Iw.mindW Iw.otherW
     (Or.inr (Or.inr ⟨rfl, rfl⟩))
     ⟨rfl, Or.inr rfl⟩
     (fun m' o' _ him => by
@@ -380,5 +425,132 @@ theorem witness_340 :
       rcases ho with h1 | h2
       · exact Or.inl ⟨hm, h1⟩
       · exact Or.inr (Or.inl ⟨hm, h2⟩))
+
+/-- **P3p42 consumes P3p33 and fires non-vacuously**: the reciprocal-love
+    endeavour is `conW`, the imagined excluder `otherW` excludes the
+    glory-cause `affectW`, and the sadness is `affectW`. -/
+theorem witness_342 :
+    ∃ s : Iw, Tristitia s :=
+  prop_342_beneficiumIngratum Iw.mindW Iw.thingW Iw.affectW Iw.otherW
+    (Or.inl ⟨rfl, rfl⟩)
+    (Or.inl rfl)
+    (Or.inl rfl)
+    (Or.inl rfl)
+    ⟨Or.inl rfl, Or.inl rfl⟩
+    (fun _ _ _ _ _ _ _ _ => ⟨Iw.conW, rfl⟩)
+    ⟨rfl, Or.inr rfl⟩
+    ⟨rfl, rfl⟩
+    (fun _ _ _ _ _ _ _ _ => ⟨Iw.affectW, Or.inl rfl⟩)
+
+/-- **P3p43 fires non-vacuously**: reciprocal hatred returns `Odium mindW
+    otherW` and reciprocal love returns `Amor mindW otherW`. -/
+theorem witness_343 :
+    Odium Iw.mindW Iw.otherW ∧ Amor Iw.mindW Iw.otherW :=
+  prop_343_odiumReciprocoAmore Iw.mindW Iw.otherW
+    (Or.inr (Or.inl ⟨rfl, rfl⟩))
+    (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))
+    ⟨rfl, Or.inr rfl⟩
+    (Or.inr (Or.inr ⟨rfl, rfl⟩))
+    (fun _ _ h1 _ _ => h1)
+    (fun _ _ _ him => by
+      rcases him with ⟨hm, ho⟩
+      rcases ho with h1 | h2
+      · exact Or.inl ⟨hm, h1⟩
+      · exact Or.inr (Or.inl ⟨hm, h2⟩))
+
+/-- **P3p44 fires non-vacuously**: from `Amor` + `Odium` the added joy is
+    `affectW`. -/
+theorem witness_344 :
+    ∃ j : Iw, Laetitia j :=
+  prop_344_odiumInAmorem Iw.mindW Iw.thingW
+    (Or.inl ⟨rfl, rfl⟩)
+    (Or.inl ⟨rfl, rfl⟩)
+    (fun _ _ _ _ => ⟨Iw.affectW, Or.inl rfl⟩)
+
+/-- **P3p45 fires non-vacuously**: `Odium mindW otherW` is returned. -/
+theorem witness_345 :
+    Odium Iw.mindW Iw.otherW :=
+  prop_345_odiumInAmata Iw.mindW Iw.otherW Iw.thingW Iw.affectW
+    (Or.inl ⟨rfl, rfl⟩)
+    (Or.inr (Or.inr (Or.inr ⟨rfl, rfl⟩)))
+    (Or.inl rfl)
+    (Or.inl rfl)
+    ⟨rfl, Or.inr rfl⟩
+    ⟨rfl, Or.inl rfl, rfl⟩
+    (Or.inl rfl)
+    (fun _ _ _ _ _ _ _ => Or.inr (Or.inl ⟨rfl, rfl⟩))
+
+/-- **P3p46 fires non-vacuously**: `eiusdemClassis` is inhabited at
+    `(thingW, otherW)` and the generalisation returns love of the class
+    member. -/
+theorem witness_346 :
+    ∀ y : Iw, eiusdemClassis y Iw.otherW →
+      (Amor Iw.mindW y ∨ Odium Iw.mindW y) :=
+  prop_346_classisAmorOdium Iw.mindW Iw.otherW Iw.affectW
+    (Or.inl (Or.inl rfl))
+    (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩
+    (fun _ _ _ y hc => by
+      rcases hc with ⟨hy, _⟩
+      exact Or.inl (Or.inl ⟨rfl, hy⟩))
+
+/-- **P3p47 fires non-vacuously**: the accompanying sadness is `affectW`. -/
+theorem witness_347 :
+    Laetitia Iw.affectW ∧ ∃ s : Iw, Tristitia s :=
+  prop_347_laetitiaCumTristitia Iw.mindW Iw.thingW Iw.affectW Iw.affectW
+    (Or.inl ⟨rfl, rfl⟩)
+    (Or.inl rfl)
+    ⟨rfl, Or.inl rfl, rfl⟩
+    (Or.inl rfl)
+    (Or.inl rfl)
+    (fun _ _ _ _ _ _ _ => ⟨Iw.affectW, Or.inl rfl⟩)
+
+/-- **P3p48 fires non-vacuously**: two distinct causes (`otherW` and
+    `mindW`) destroy the affects toward `otherW`. -/
+theorem witness_348 :
+    ¬ Amor Iw.otherW Iw.otherW ∧ ¬ Odium Iw.otherW Iw.otherW :=
+  prop_348_amorOdiumPerCausam Iw.otherW Iw.otherW Iw.mindW Iw.affectW
+    Iw.affectW
+    (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩
+    ⟨Or.inl rfl, Or.inl rfl⟩
+    (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩
+    ⟨Or.inl rfl, Or.inl rfl⟩
+    (fun h => by cases h)
+    (fun _ _ _ _ => by
+      intro h
+      rcases h with ⟨h, _⟩ | ⟨h, _⟩ | ⟨_, h⟩
+      all_goals cases h)
+    (fun _ _ _ _ => by
+      intro h
+      rcases h with ⟨h, _⟩ | ⟨h, _⟩ | ⟨_, h⟩ | ⟨_, h⟩
+      all_goals cases h)
+
+/-- **P3p49 fires non-vacuously**: `otherW` is free, imagined, and the
+    joy/sadness causes return `Amor mindW otherW ∧ Odium mindW otherW`. -/
+theorem witness_349 :
+    Amor Iw.mindW Iw.otherW ∧ Odium Iw.mindW Iw.otherW :=
+  prop_349_amorOdiumLiberum Iw.mindW Iw.otherW Iw.affectW Iw.affectW
+    (Or.inr rfl)
+    ⟨rfl, Or.inr rfl⟩
+    (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩
+    (Or.inl rfl)
+    ⟨Or.inr rfl, Or.inl rfl⟩
+    (fun m' x' j' hfree him _ _ => by
+      rcases him with ⟨hm, hx⟩
+      rcases hx with hx | hx
+      · rcases hfree with hg | ho
+        · cases hx.symm.trans hg
+        · cases hx.symm.trans ho
+      · exact Or.inr (Or.inl ⟨hm, hx⟩))
+    (fun m' x' s' hfree him _ _ => by
+      rcases him with ⟨hm, hx⟩
+      rcases hx with hx | hx
+      · rcases hfree with hg | ho
+        · cases hx.symm.trans hg
+        · cases hx.symm.trans ho
+      · exact Or.inr (Or.inl ⟨hm, hx⟩))
 
 end Ethica.Pars3.Models.ImitatioWitness

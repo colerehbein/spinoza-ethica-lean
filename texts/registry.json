@@ -7848,6 +7848,406 @@
       "gaps": [],
       "notes": "P3p40 fires non-vacuously on `Iw`: reciprocal hatred `Odium mindW otherW` is returned from `Odium otherW mindW` + `imaginatur mindW otherW`.",
       "pars": 3
+    },
+    {
+      "id": "3p41",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_341_amorContra",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis ab aliquo se amari imaginatur nec se ullam ad id causam dedisse credit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If anyone conceives that he is loved by another, and believes that he has given no cause for such love, he will love that other in return"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_341_amorContra` is one instantiation of the §5 bridge `hreciprocatio`; conclusion `Amor m o` from `Amor o m` + `imaginatur m o`. Derived: none (P3p27/P3p13s priced in `hreciprocatio`, borrowed from P3p40 by the demonstratio's *eadem via ac praecedens*; references neither `prop_327` nor `prop_340`). NOT carried (disclosed): *nec se ullam ad id causam dedisse credit* — belief/cause-attribution dropped, NOT placed as an inert premise; parenthetical (3p15c/3p16 possibility) priced in the bridge; de-dicto scope is de-re. Scholia/corollary 3p41n1 / 3p41c / 3p41n2 deferred."
+    },
+    {
+      "id": "3p42",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_342_beneficiumIngratum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui in aliquem amore aut spe gloriæ motus beneficium contulit, contristabitur si viderit beneficium ingrato animo accipi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who has conferred a benefit on anyone from motives of love or honour will feel pain, if he sees that the benefit is received without gratitude"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_342_beneficiumIngratum` **consumes `prop_333_amorReciprocus`** (real call: `obtain` of the reciprocal-love conatus `k`) and then one §5 bridge `hcontristatur`. Derived: the reciprocal-love conatus from `prop_333`. Priced: `hcontristatur` (P3p34/P3p30s hope-of-glory and P3p12/P3p19 imagined excluder `secluditExistentiam y a` → sadness). NOT carried (disclosed): *beneficium contulit* and *ingrato animo accipi* (no benefit/gratitude field; priced in the bridge); *spe gloriæ* named in the bridge. Corollary/scholium: none (verified)."
+    },
+    {
+      "id": "3p43",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_343_odiumReciprocoAmore",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Odium reciproco odio augetur et amore contra deleri potest"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hatred is increased by being reciprocated, and can on the other hand be destroyed by love"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_343_odiumReciprocoAmore` is two one-line instantiations of the §5 bridges `haugetur` and `hreflexio`; conclusion `Odium m o ∧ Amor m o`. Derived: none (P3p40/P3p30/P3p29/P3p41/P3p37/P3p26 priced in the bridges; references neither `prop_340` nor `prop_341`). HONEST STRENGTH (L2, disclosed): limb 1 **repeats the premise `Odium m o`** — *augetur* is an unmeasured degree (GAP-47 family), not content; *amore … deleri potest* destruction by the prevailing conatus is not carried (no degree comparison, no removal-of-hatred field). Corollary/scholium: none (verified)."
+    },
+    {
+      "id": "3p44",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_344_odiumInAmorem",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Odium quod amore plane vincitur in amorem transit et amor propterea major est quam si odium non præcessisset"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hatred which is completely vanquished by love passes into love"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_344_odiumInAmorem` is one instantiation of the §5 bridge `hlaetitiaAddita`; conclusion `∃ j, Laetitia j` (the added joy only, mirroring `prop_338`'s added-sadness shape). Derived: none (P3p38/P3p37 priced in the bridge; references neither `prop_338` nor `prop_337`). NOT carried (disclosed): *plane vincitur* and *major quam si odium non praecessisset* (ungraded comparisons, GAP-47 family). Scholium 3p44n deferred."
+    },
+    {
+      "id": "3p45",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_345_odiumInAmata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis aliquem sibi similem odio in rem sibi similem quam amat, affectum esse imaginatur, eum odio habebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If a man conceives, that anyone similar to himself hates anything also similar to himself, which he loves, he will hate that person"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_345_odiumInAmata` is one instantiation of the §5 bridge `hodiumConclusio`; conclusion `Odium m o`. Derived: none (P3p40/P3p13s/P3p21 priced in the bridge; references neither `prop_340` nor `prop_321`). Priced: `hodiumConclusio`. NOT carried (disclosed): *sibi similem* reuses existing `similis` (P3p16). Corollary/scholium: none (verified)."
+    },
+    {
+      "id": "3p46",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_346_classisAmorOdium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis ab aliquo cujusdam classis sive nationis a sua diversæ lætitia vel tristitia affectus fuerit concomitante ejus idea sub nomine universali classis vel nationis tanquam causa, is non tantum illum sed omnes ejusdem classis vel nationis amabit vel odio habebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If a man has been affected pleasurably or painfully by anyone, of a class or nation different from his own, and if the pleasure or pain has been accompanied by the idea of the said stranger as cause, under the general category of the class or nation"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_346_classisAmorOdium` is one instantiation of the §5 bridge `hgeneralis` (P3p16 priced); conclusion `∀ y, eiusdemClassis y o → (Amor m y ∨ Odium m y)`. New vocabulary: `eiusdemClassis` (row ont3-eiusdemClassis) consumed; reconciled with `similis` as **distinct** (class/nation universal name vs felt resemblance). Derived: none. NOT carried (disclosed): *a sua diversæ*, *sub nomine universali* (priced in the bridge), reflexivity of `eiusdemClassis` (*non tantum illum* is the `y = o` case only if reflexive — not asserted); *lætitia vel tristitia* disjoined. Corollary/scholium: none (verified)."
+    },
+    {
+      "id": "3p47",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_347_laetitiaCumTristitia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Lætitia quæ ex eo oritur quod scilicet rem quam odimus destrui aut alio malo affici imaginamur, non oritur absque ulla animi tristitia"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Joy arising from the fact, that anything we hate is destroyed, or suffers other injury, is never unaccompanied by a certain pain in us"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_347_laetitiaCumTristitia` is one instantiation of the §5 bridge `hacompaniatio` (P3p27 priced); conclusion `Laetitia j ∧ ∃ s, Tristitia s`. Derived: the accompanying sadness. HONEST STRENGTH (L2, disclosed): limb 1 **repeats the premise `Laetitia j`** — the joy is the proposition's subject; *destrui aut alio malo affici* is priced in the bridge (no injury field). References neither `prop_327` nor `prop_320`. Scholium 3p47n deferred."
+    },
+    {
+      "id": "3p48",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_348_amorOdiumPerCausam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Amor et odium exempli gratia erga Petrum destruitur si tristitia quam hoc et lætitia quam ille involvit, ideæ alterius causæ jungatur et eatenus uterque diminuitur quatenus imaginamur Petrum non solum fuisse alterutrius causam"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Love or hatred towards, for instance, Peter is destroyed, if the pleasure involved in the former, or the pain involved in the latter emotion, be associated with the idea of another cause"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_348_amorOdiumPerCausam` is two one-line instantiations of the §5 bridges `hdestruitAmor`/`hdestruitOdium` (P3p13s definitional reading priced); conclusion `¬ Amor m x ∧ ¬ Odium m x`. Derived: none (no proposition consumed; P3p13s is a scholium). NOT carried (disclosed): the **partial** *ex parte* diminution (ungraded degree, GAP-47 family) — only the whole-destruction limb *prorsus* is stated; *ideæ alterius causæ jungatur* priced via the second `causaExternaAffectus` premise and `c ≠ x`; no idea-of-a-cause field. Corollary/scholium: none (verified)."
+    },
+    {
+      "id": "3p49",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_349_amorOdiumLiberum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Amor et odium erga rem quam liberam esse imaginamur, major ex pari causa uterque debet esse quam erga necessariam"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Love or hatred towards a thing, which we conceive to be free, must, other conditions being similar, be greater than if it were felt towards a thing acting by necessity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-53"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_349_amorOdiumLiberum` is two one-line instantiations of the §5 bridges `hamor`/`hodium` (P3p13s and P3p48 priced); conclusion `Amor m x ∧ Odium m x` from `Free x` (existing Pars I `Free`/`freelyExistent`, 1def7) + joy/sadness causes. Derived: none (references neither `prop_348` nor `prop_313s`). NOT carried (disclosed): the comparative *major … quam erga necessariam* (ungraded, GAP-47 family) and the necessary/*coacta* side (`Constrained`); *summo amore vel odio*; *liberam esse imaginamur* represented by `Free x` + `imaginatur m x`. Scholium 3p49n deferred."
+    },
+    {
+      "id": "3p41n1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quod si se justam amoris causam præbuisse crediderit, gloriabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If he believes that he has given just cause for the love, he will take pride therein"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.41 — quoted, not formalised. *gloria* (affect def. XXX) with *justam amoris causam*; *gratia seu gratitudo* (affect def. XXXIV) named for reciprocal love and the desire to benefit; cross-refs as the scholium itself gives them: P3p30 + 3p30s, P3p25, the scholium of the preceding proposition (3p40n1), P3p39. Anchor verbatim."
+    },
+    {
+      "id": "3p41c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui ab eo quem odio habet, se amari imaginatur, odio et amore simul conflictabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who imagines that he is loved by one whom he hates, will be a prey to conflicting hatred and love"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.41 — quoted, not formalised. Consumes P3p41; its demonstration says it is proved like the first corollary of the preceding proposition (3p40c1). Anchor verbatim."
+    },
+    {
+      "id": "3p41n2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quod si odium prævaluerit, ei a quo amatur malum inferre conabitur, qui quidem affectus crudelitas appellatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If hatred be the prevailing emotion, he will endeavour to injure him who loves him"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.41 Corollary — quoted, not formalised. *crudelitas* (Cruelty, affect def. XXXVIII); consumes P3p41c; the *nullam odii communem causam praebuisse* condition. Anchor verbatim."
+    },
+    {
+      "id": "3p44n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quamvis res ita se habeat, nemo tamen conabitur rem aliquam odio habere vel tristitia affici ut majore hac lætitia fruatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Though this be so, no one will endeavour to hate anything, or to be affected with pain, for the sake of enjoying this greater pleasure"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.44 — quoted, not formalised. No one desires hatred/pain for the sake of the greater pleasure; cites P3p44 and P3p6 (the last line *per propositionem 6 hujus*). Anchor verbatim."
+    },
+    {
+      "id": "3p47n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Potest hæc propositio etiam demonstrari ex corollario propositionis 17 partis II"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This proposition can also be proved from the Corollary to II. xvii"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.47 — quoted, not formalised. Alternate demonstration from 2p17c (memory/image mechanism), plus the repetition of joy at remembered past evils; cites P3p47 and 2p17c. Anchor verbatim."
+    },
+    {
+      "id": "3p49n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc sequitur homines, quia se liberos esse existimant, majore amore vel odio se invicem prosequi quam alia"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence it follows, that men, thinking themselves to be free, feel more love or hatred towards one another than towards anything else"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.49 — quoted, not formalised. Men thinking themselves free feel greater love/hatred toward one another; cites P3p27, P3p34, P3p40, P3p43 (the *affectuum imitatio* cross-refs as the scholium gives them). Anchor verbatim."
+    },
+    {
+      "id": "ont3-eiusdemClassis",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.eiusdemClassis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "omnes ejusdem classis vel nationis amabit vel odio habebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "but also to the whole class or nation whereto he belongs"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`eiusdemClassis y x` — 'y is of the same class or nation as x' (P3p46). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled with `similis`: P3p16/P3p27 similarity is felt likeness of nature/affect; P3p46's class/nation is the generic universal name under which a cause is imagined, with no resemblance claim — **distinct**, no register statement ties them. Distinct from `inEodemIndividuo`; no same-stem field existed. Latin anchor: P3p46 *\"sub nomine universali classis vel nationis tanquam causa … omnes ejusdem classis vel nationis amabit vel odio habebit\"*. Consumed by `prop_346`; inhabited (`eiusdemClassisInhabited`, `witness_346`)."
+    },
+    {
+      "id": "cm3p41_vocabInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.eiusdemClassisInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Real inhabitation of the new `Pars3World` field `eiusdemClassis` on `Iw` at `(thingW, otherW)` (not `False.elim`). Disclosed: `Iw` instantiates only the vocabulary class, not the axiom stack; one representative pair."
+    },
+    {
+      "id": "cm3p41_witness_341",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_341",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p41 fires non-vacuously on `Iw`: reciprocal love `Amor mindW otherW` is returned from `Amor otherW mindW` + `imaginatur mindW otherW`."
+    },
+    {
+      "id": "cm3p42_witness_342",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_342",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p42 (which consumes `prop_333`) fires non-vacuously on `Iw`: the reciprocal-love conatus is `conW`, `secluditExistentiam otherW affectW` holds, and the sadness is `affectW`."
+    },
+    {
+      "id": "cm3p43_witness_343",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_343",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p43 fires non-vacuously on `Iw`: `Odium mindW otherW` and `Amor mindW otherW` are returned."
+    },
+    {
+      "id": "cm3p44_witness_344",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_344",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p44 fires non-vacuously on `Iw`: from `Amor` + `Odium` the added joy is `affectW`."
+    },
+    {
+      "id": "cm3p45_witness_345",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_345",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p45 fires non-vacuously on `Iw`: `Odium mindW otherW` is returned."
+    },
+    {
+      "id": "cm3p46_witness_346",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_346",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p46 fires non-vacuously on `Iw`: `eiusdemClassis thingW otherW` is inhabited and the generalisation returns love of the class member."
+    },
+    {
+      "id": "cm3p47_witness_347",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_347",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p47 fires non-vacuously on `Iw`: the accompanying sadness is `affectW`."
+    },
+    {
+      "id": "cm3p48_witness_348",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_348",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p48 fires non-vacuously on `Iw`: two distinct causes (`mindW`, `otherW`) destroy love and hatred toward `otherW`."
+    },
+    {
+      "id": "cm3p49_witness_349",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_349",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p49 fires non-vacuously on `Iw`: `Free otherW`, `imaginatur mindW otherW`, and the joy/sadness causes return `Amor mindW otherW ∧ Odium mindW otherW`."
     }
   ],
   "static": {

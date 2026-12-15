@@ -206,6 +206,7 @@ instance pars3WorldA : Pars3World Aw where
   potitur _ _                      := False
   invidet _ _                      := False
   conatusAdPotiendum _ _ _         := False
+  eiusdemClassis _ _               := False
 
 /-! ## The kernel-checked facts -/
 

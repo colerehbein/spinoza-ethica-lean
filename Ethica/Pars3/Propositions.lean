@@ -2495,4 +2495,425 @@ theorem prop_340_odiumReciprocum (m o : Thing)
     Odium m o :=
   hreciprocatio m o hodium himag
 
+/-- **Prop. III.41** — if anyone imagines that he is loved by another, and
+    believes that he has given no cause for such love, he will love that
+    other in return (registry row 3p41).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hreciprocatio`;
+    the bridge carries the 3p27/3p13s imitation demonstration the
+    demonstratio borrows from P3p40 (*eadem via ac praecedens*).
+
+    LA: *Si quis ab aliquo se amari imaginatur nec se ullam ad id causam
+    dedisse credit (quod per corollarium propositionis 15 et per
+    propositionem 16 hujus fieri potest) eundem contra amabit.*
+    EN (Elwes): "If anyone conceives that he is loved by another, and
+    believes that he has given no cause for such love, he will love that
+    other in return."
+
+    Demonstratio (whole): *Hæc propositio eadem via demonstratur ac
+    praecedens. Cujus etiam scholium vide.*
+
+    Mechanisation — P3p40's mirror on `Amor` (the demonstratio's own
+    *eadem via*): `Amor o m` is the other's imagined love, `imaginatur m o`
+    the de-re imagining of that other, and the conclusion `Amor m o` is the
+    reciprocal love. NOT encoded (disclosed): *nec se ullam ad id causam
+    dedisse credit* — belief and cause-attribution are **dropped from the
+    signature** (no belief field, no giving-a-cause relation; the premise is
+    NOT placed inert, per TRANSPARENCY rule 8's no-inert-premises
+    discipline, the 3p40 precedent). The parenthetical *(quod per
+    corollarium propositionis 15 et per propositionem 16 hujus fieri
+    potest)* is a possibility remark, priced in the bridge. P3p27/P3p13s
+    are priced in `hreciprocatio`; the theorem does not reference
+    `prop_327`. Scholia and corollary 3p41n1 / 3p41c / 3p41n2 deferred. -/
+theorem prop_341_amorContra (m o : Thing)
+    (hamor : Amor o m)
+    (himag : imaginatur m o)
+    (hreciprocatio : ∀ (m' o' : Thing), Amor o' m' → imaginatur m' o' →
+      Amor m' o') :
+    Amor m o :=
+  hreciprocatio m o hamor himag
+
+/-- **Prop. III.42** — he who, moved by love or hope of glory, has conferred
+    a benefit on anyone, will be grieved if he sees the benefit received
+    with an ungrateful mind (registry row 3p42).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof **consumes `prop_333`** (real reference) for the reciprocal-love
+    endeavour and then one §5 bridge `hcontristatur`; the bridge carries the
+    P3p34/P3p30s/P3p12/P3p19 steps.
+
+    LA: *Qui in aliquem amore aut spe gloriæ motus beneficium contulit,
+    contristabitur si viderit beneficium ingrato animo accipi.*
+    EN (Elwes): "He who has conferred a benefit on anyone from motives of
+    love or honour will feel pain, if he sees that the benefit is received
+    without gratitude."
+
+    Demonstratio (close): *Qui rem aliquam sibi similem amat, conatur
+    quantum potest efficere ut ab ipsa contra ametur (per propositionem 33
+    hujus). Qui igitur præ amore in aliquem beneficium contulit, id facit
+    desiderio quo tenetur ut contra ametur hoc est (per propositionem 34
+    hujus) spe gloriæ sive (per scholium propositionis 30 hujus) lætitiæ
+    adeoque (per propositionem 12 hujus) hanc gloriæ causam quantum potest
+    imaginari sive ut actu existentem contemplari conabitur. At (per
+    hypothesin) aliud imaginatur quod ejusdem causæ existentiam secludit :
+    ergo (per propositionem 19 hujus) eo ipso contristabitur. Q.E.D.*
+
+    Mechanisation — it **consumes `prop_333`** (real reference): the
+    reciprocal-love conatus `k` is obtained by calling
+    `prop_333_amorReciprocus`, then passed to `hcontristatur`, which prices
+    P3p34/P3p30s (hope of glory = joy) and P3p12/P3p19 (the imagined
+    excluder `y` of the glory-cause `a` yields sadness). The *beneficium
+    contulit* and *ingrato animo accipi* clauses are priced into
+    `hcontristatur` (no benefit/gratitude field exists; the imagined
+    exclusion is `imaginatur m y` + `secluditExistentiam y a`, the P3p19
+    vocabulary). NOT carried (disclosed): *spe gloriæ* is named in the
+    bridge, not a separate field; *paciente* gratitude is not a field.
+    Corollary/scholium: none (verified). -/
+theorem prop_342_beneficiumIngratum (m r a y : Thing)
+    (hamor : Amor m r)
+    (hsimilis : similis r m)
+    (hlaetitia : Laetitia a)
+    (hafficitur : afficiturMente r a)
+    (hcausa : causaExternaAffectus m a)
+    (hcontra : ∀ (m' r' a' : Thing), Amor m' r' → similis r' m' →
+      Laetitia a' → afficiturMente r' a' → causaExternaAffectus m' a' →
+      ∃ k : Thing, conatusAdPromovendum k a')
+    (himag : imaginatur m y)
+    (hsecludit : secluditExistentiam y a)
+    (hcontristatur : ∀ (m' y' a' k' : Thing), Laetitia a' →
+      conatusAdPromovendum k' a' → imaginatur m' y' →
+      secluditExistentiam y' a' → ∃ s : Thing, Tristitia s) :
+    ∃ s : Thing, Tristitia s := by
+  obtain ⟨k, hk⟩ :=
+    prop_333_amorReciprocus m r a hamor hsimilis hlaetitia hafficitur hcausa
+      hcontra
+  exact hcontristatur m y a k hlaetitia hk himag hsecludit
+
+/-- **Prop. III.43** — hatred is increased by being reciprocated, and can on
+    the other hand be destroyed by love (registry row 3p43).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations of the §5 bridges `haugetur`
+    and `hreflexio`; the bridges carry the P3p40/P3p30/P3p29/P3p41/P3p37/
+    P3p26 demonstration.
+
+    LA: *Odium reciproco odio augetur et amore contra deleri potest.*
+    EN (Elwes): "Hatred is increased by being reciprocated, and can on the
+    other hand be destroyed by love."
+
+    Demonstratio (close): *Qui eum quem odit, odio contra erga se affectum
+    esse imaginatur, eo ipso (per propositionem 40 hujus) novum odium
+    oritur durante (per hypothesin) adhuc primo. Sed si contra eundem
+    amore erga se affectum esse imaginetur, quatenus hoc imaginatur eatenus
+    (per propositionem 30 hujus) se ipsum cum lætitia contemplatur et
+    eatenus (per propositionem 29 hujus) eidem placere conabitur hoc est
+    (per propositionem 41 hujus) eatenus conatur ipsum odio non habere
+    nullaque tristitia afficere; qui quidem conatus (per propositionem 37
+    hujus) major vel minor erit pro ratione affectus ex quo oritur atque
+    adeo si major fuerit illo qui ex odio oritur et quo rem quam odit (per
+    propositionem 26 hujus) tristitia afficere conatur, ei prævalebit et
+    odium ex animo delebit. Q.E.D.*
+
+    Mechanisation: the hatred limb (`haugetur`, pricing P3p40) returns
+    `Odium m o`; the love limb (`hreflexio`, pricing P3p41/3p30/3p29)
+    returns `Amor m o`. HONEST STRENGTH (disclosed per L2): the first
+    conjunct **repeats the premise `Odium m o`** — the *augetur* increase is
+    an unmeasured degree (GAP-47 family) and is not content; the second
+    conjunct states love arising, while the *deleri potest* destruction by
+    the prevailing conatus (P3p37/P3p26) is NOT carried (no degree
+    comparison, no removal-of-hatred field). P3p40/P3p41 are priced in the
+    bridges; the theorem references neither `prop_340` nor `prop_341`.
+    Scholium/corollary: none (verified). -/
+theorem prop_343_odiumReciprocoAmore (m o : Thing)
+    (hodium : Odium m o)
+    (hodiumO : Odium o m)
+    (himag : imaginatur m o)
+    (hamor : Amor o m)
+    (haugetur : ∀ (m' o' : Thing), Odium m' o' → Odium o' m' →
+      imaginatur m' o' → Odium m' o')
+    (hreflexio : ∀ (m' o' : Thing), Amor o' m' → imaginatur m' o' →
+      Amor m' o') :
+    Odium m o ∧ Amor m o :=
+  ⟨haugetur m o hodium hodiumO himag, hreflexio m o hamor himag⟩
+
+/-- **Prop. III.44** — hatred which is completely vanquished by love passes
+    into love, and love is thereupon greater than if hatred had not preceded
+    it (registry row 3p44).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hlaetitiaAddita`;
+    the bridge carries the P3p38/P3p37 demonstration.
+
+    LA: *Odium quod amore plane vincitur in amorem transit et amor propterea
+    major est quam si odium non præcessisset.*
+    EN (Elwes): "Hatred which is completely vanquished by love passes into
+    love : and love is thereupon greater than if hatred had not preceded
+    it."
+
+    Demonstratio (whole): *Eodem modo procedit ac propositionis 38 hujus.
+    Nam qui rem quam odit sive quam cum tristitia contemplari solebat,
+    amare incipit, eo ipso quod amat, lætatur et huic lætitiæ quam amor
+    involvit (vide ejus definitionem in scholio propositionis 13 hujus)
+    illa etiam accedit quæ ex eo oritur quod conatus amovendi tristitiam
+    quam odium involvit (ut in propositione 37 hujus ostendimus) prorsus
+    juvatur concomitante idea ejus quem odio habuit tanquam causa.*
+
+    Mechanisation — the exact mirror of `prop_338`'s added-sadness shape:
+    from `Amor m x` + prior `Odium m x`, `hlaetitiaAddita` returns
+    `∃ j, Laetitia j` (the added joy from the removal-of-sadness conatus).
+    HONEST STRENGTH (disclosed): the conclusion states the **additional joy
+    only** (it does not repeat the premise `Amor m x`); *plane vincitur* and
+    *major quam si odium non præcessisset* are ungraded comparisons (GAP-47
+    family) not carried, and the P3p38 *eodem modo* borrowing is priced in
+    the bridge (the theorem references neither `prop_338` nor `prop_337`).
+    Scholium 3p44n deferred. -/
+theorem prop_344_odiumInAmorem (m x : Thing)
+    (hamor : Amor m x)
+    (hodium : Odium m x)
+    (hlaetitiaAddita : ∀ (m' x' : Thing), Amor m' x' → Odium m' x' →
+      ∃ j : Thing, Laetitia j) :
+    ∃ j : Thing, Laetitia j :=
+  hlaetitiaAddita m x hamor hodium
+
+/-- **Prop. III.45** — if a man imagines that anyone similar to himself
+    hates anything also similar to himself which he loves, he will hate that
+    person (registry row 3p45).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hodium`; the
+    bridge carries the P3p40/P3p13s/P3p21 demonstration.
+
+    LA: *Si quis aliquem sibi similem odio in rem sibi similem quam amat,
+    affectum esse imaginatur, eum odio habebit.*
+    EN (Elwes): "If a man conceives, that anyone similar to himself hates
+    anything also similar to himself, which he loves, he will hate that
+    person."
+
+    Demonstratio (close): *Nam res amata eum qui ipsam odit, odio contra
+    habet (per propositionem 40 hujus) adeoque amans qui aliquem imaginatur
+    rem amatam odio habere, eo ipso rem amatam odio hoc est (per scholium
+    propositionis 13 hujus) tristitia affectam esse imaginatur et
+    consequenter (per propositionem 21 hujus) contristatur idque
+    concomitante idea ejus qui rem amatam odit tanquam causa hoc est (per
+    scholium propositionis 13 hujus) ipsum odio habebit. Q.E.D.*
+
+    Mechanisation: `Amor m x` + `Odium o x` with the twofold similarity
+    (`similis o m`, `similis x m`), `imaginatur m o` and the imagined
+    beloved-as-saddened `imaginaturAlterumAffectum m x a` + `Tristitia a`
+    feed `hodium`, which returns `Odium m o`. P3p40/P3p13s/P3p21 are priced
+    in the bridge; the theorem does not reference `prop_340`. NOT carried
+    (disclosed): *sibi similem* is the existing `similis` field (P3p16),
+    not a new similarity limb. Scholium/corollary: none (verified). -/
+theorem prop_345_odiumInAmata (m o x a : Thing)
+    (hamor : Amor m x)
+    (hodium : Odium o x)
+    (hsimilisO : similis o m)
+    (hsimilisX : similis x m)
+    (himag : imaginatur m o)
+    (himagTrist : imaginaturAlterumAffectum m x a)
+    (htristitia : Tristitia a)
+    (hodiumConclusio : Amor m x → Odium o x → similis o m → similis x m →
+      imaginatur m o → imaginaturAlterumAffectum m x a → Tristitia a →
+      Odium m o) :
+    Odium m o :=
+  hodiumConclusio hamor hodium hsimilisO hsimilisX himag himagTrist
+    htristitia
+
+/-- **Prop. III.46** — if a man has been affected pleasurably or painfully by
+    anyone of a class or nation different from his own, and the affect was
+    accompanied by the idea of the stranger as cause under the general name
+    of that class or nation, he will love or hate not only that individual
+    but all of his class or nation (registry row 3p46).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hgeneralis`; the
+    bridge carries the P3p16 demonstration.
+
+    LA: *Si quis ab aliquo cujusdam classis sive nationis a sua diversæ
+    lætitia vel tristitia affectus fuerit concomitante ejus idea sub nomine
+    universali classis vel nationis tanquam causa, is non tantum illum sed
+    omnes ejusdem classis vel nationis amabit vel odio habebit.*
+    EN (Elwes): "If a man has been affected pleasurably or painfully by
+    anyone, of a class or nation different from his own, and if the pleasure
+    or pain has been accompanied by the idea of the said stranger as cause,
+    under the general category of the class or nation : the man will feel
+    love or hatred, not only to the individual stranger, but also to the
+    whole class or nation whereto he belongs."
+
+    Demonstratio (whole): *Hujus rei demonstratio patet ex propositione 16
+    hujus partis.*
+
+    Mechanisation: the affect is a disjunction `Laetitia a ∨ Tristitia a`
+    (the text's *lætitia vel tristitia*), accompanied by
+    `afficiturMente m a` and `causaExternaAffectus o a`; `hgeneralis` (pricing
+    P3p16's association) returns the universal conclusion over every `y`
+    with `eiusdemClassis y o`, each `Amor m y ∨ Odium m y`. New vocabulary:
+    `eiusdemClassis y x` (row ont3-eiusdemClassis), reconciled with `similis`
+    as **distinct** (class/nation universal name, not felt resemblance; no
+    register statement ties them). NOT carried (disclosed): *a sua diversæ*
+    (distinctness from the agent's own class is not a field); *sub nomine
+    universali* (the universal-name mechanism is priced in `hgeneralis`);
+    *non tantum illum* is the `y = o` case if `eiusdemClassis` is reflexive
+    (not asserted by the unconstrained vocabulary); *lætitia vel tristitia*
+    is disjoined rather than two separate conjunctions. Scholium/corollary:
+    none (verified). -/
+theorem prop_346_classisAmorOdium (m o a : Thing)
+    (haffectus : Laetitia a ∨ Tristitia a)
+    (hafficitur : afficiturMente m a)
+    (hcausa : causaExternaAffectus o a)
+    (hgeneralis : (Laetitia a ∨ Tristitia a) → afficiturMente m a →
+      causaExternaAffectus o a → ∀ y : Thing, eiusdemClassis y o →
+      (Amor m y ∨ Odium m y)) :
+    ∀ y : Thing, eiusdemClassis y o → (Amor m y ∨ Odium m y) :=
+  hgeneralis haffectus hafficitur hcausa
+
+/-- **Prop. III.47** — joy arising from the fact that anything we hate is
+    destroyed, or suffers other injury, is never unaccompanied by a certain
+    pain in us (registry row 3p47).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hacompaniatio`;
+    the bridge carries the P3p27 imitation step.
+
+    LA: *Lætitia quæ ex eo oritur quod scilicet rem quam odimus destrui aut
+    alio malo affici imaginamur, non oritur absque ulla animi tristitia.*
+    EN (Elwes): "Joy arising from the fact, that anything we hate is
+    destroyed, or suffers other injury, is never unaccompanied by a certain
+    pain in us."
+
+    Demonstratio (whole): *Patet ex propositione 27 hujus. Nam quatenus rem
+    nobis similem tristitia affici imaginamur eatenus contristamur.*
+
+    Mechanisation: from `Odium m x`, the resemblance `similis x m` and the
+    imagined beloved-as-saddened `imaginaturAlterumAffectum m x a` +
+    `Tristitia a`, `hacompaniatio` (pricing P3p27) returns
+    `∃ s, Tristitia s`; the conclusion conjoins it with the joy premise
+    `hlaetitia : Laetitia j`. HONEST STRENGTH (disclosed per L2): the first
+    conjunct **repeats the premise `Laetitia j`** — the joy is the
+    proposition's subject, not a conclusion; the sadness limb is the derived
+    content. The *destrui aut alio malo affici* language is priced in the
+    bridge (the register has no injury field; it is read through the P3p27
+    *tristitia affici imaginamur* route). P3p27 is priced in `hacompaniatio`;
+    the theorem does not reference `prop_327`. Scholium 3p47n deferred. -/
+theorem prop_347_laetitiaCumTristitia (m x a j : Thing)
+    (hodium : Odium m x)
+    (hsimilis : similis x m)
+    (himagTrist : imaginaturAlterumAffectum m x a)
+    (htristitia : Tristitia a)
+    (hlaetitia : Laetitia j)
+    (hacompaniatio : ∀ (m' x' : Thing) (a' : Thing), Odium m' x' →
+      similis x' m' → imaginaturAlterumAffectum m' x' a' → Tristitia a' →
+      ∃ s : Thing, Tristitia s) :
+    Laetitia j ∧ ∃ s : Thing, Tristitia s :=
+  ⟨hlaetitia, hacompaniatio m x a hodium hsimilis himagTrist htristitia⟩
+
+/-- **Prop. III.48** — love or hatred, e.g. towards Peter, is destroyed if
+    the sadness which the one and the joy which the other involves is joined
+    to the idea of another cause, and each is diminished in proportion as we
+    imagine Peter not to have been the sole cause of either (registry row
+    3p48).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations of the §5 bridges
+    `hdestruitAmor` and `hdestruitOdium`; they carry the definitional
+    P3p13s reading (love = joy with idea of an external cause, hate =
+    sadness with idea of an external cause).
+
+    LA: *Amor et odium exempli gratia erga Petrum destruitur si tristitia
+    quam hoc et lætitia quam ille involvit, ideæ alterius causæ jungatur et
+    eatenus uterque diminuitur quatenus imaginamur Petrum non solum fuisse
+    alterutrius causam.*
+    EN (Elwes): "Love or hatred towards, for instance, Peter is destroyed,
+    if the pleasure involved in the former, or the pain involved in the
+    latter emotion, be associated with the idea of another cause : and will
+    be diminished in proportion as we conceive Peter not to have been the
+    sole cause of either emotion."
+
+    Demonstratio (whole): *Patet ex sola amoris et odii definitione, quam
+    vide in scholio propositionis 13 hujus. Nam propter hoc solum lætitia
+    vocatur amor et tristitia odium erga Petrum quia scilicet Petrus hujus
+    vel illius affectus causa esse consideratur. Hoc itaque prorsus vel ex
+    parte sublato affectus quoque erga Petrum prorsus vel ex parte
+    diminuitur. Q.E.D.*
+
+    Mechanisation: joy `j` with `causaExternaAffectus x j` and a distinct
+    other cause `c` (`causaExternaAffectus c j`, `c ≠ x`) feeds
+    `hdestruitAmor`, which prices the P3p13s definition and yields
+    `¬ Amor m x`; sadness `s` with the same cause structure feeds
+    `hdestruitOdium` and yields `¬ Odium m x`. NOT carried (disclosed): the
+    **partial** *ex parte* diminution (an ungraded degree, GAP-47 family) is
+    not encoded — only the whole-destruction limb *prorsus* is stated; *ideæ
+    alterius causæ jungatur* is priced into the two bridges via the second
+    `causaExternaAffectus` premise; there is no idea-of-a-cause field (the
+    `causaExternaAffectus` disclosure). No proposition is
+    consumed (P3p13s is a scholium, priced in the bridges). Scholium/
+    corollary: none (verified). -/
+theorem prop_348_amorOdiumPerCausam (m x c j s : Thing)
+    (hlaetitia : Laetitia j)
+    (hcausaJ : causaExternaAffectus x j)
+    (hcausaCJ : causaExternaAffectus c j)
+    (htristitia : Tristitia s)
+    (hcausaS : causaExternaAffectus x s)
+    (hcausaCS : causaExternaAffectus c s)
+    (hdistinct : c ≠ x)
+    (hdestruitAmor : Laetitia j → causaExternaAffectus x j →
+      causaExternaAffectus c j → c ≠ x → ¬ Amor m x)
+    (hdestruitOdium : Tristitia s → causaExternaAffectus x s →
+      causaExternaAffectus c s → c ≠ x → ¬ Odium m x) :
+    ¬ Amor m x ∧ ¬ Odium m x :=
+  ⟨hdestruitAmor hlaetitia hcausaJ hcausaCJ hdistinct,
+   hdestruitOdium htristitia hcausaS hcausaCS hdistinct⟩
+
+/-- **Prop. III.49** — love or hatred towards a thing which we conceive to
+    be free must, other conditions being similar, be greater than if it were
+    felt towards a thing acting by necessity (registry row 3p49).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations of the §5 bridges `hamor` and
+    `hodium`; they carry the P3p13s definition and the P3p48 comparative
+    step.
+
+    LA: *Amor et odium erga rem quam liberam esse imaginamur, major ex pari
+    causa uterque debet esse quam erga necessariam.*
+    EN (Elwes): "Love or hatred towards a thing, which we conceive to be
+    free, must, other conditions being similar, be greater than if it were
+    felt towards a thing acting by necessity."
+
+    Demonstratio (close): *Res quam liberam esse imaginamur, debet (per
+    definitionem 7 partis I) per se absque aliis percipi. Si igitur eandem
+    lætitiæ vel tristitiæ causam esse imaginemur, eo ipso (per scholium
+    propositionis 13 hujus) eandem amabimus vel odio habebimus idque (per
+    propositionem præcedentem) summo amore vel odio qui ex dato affectu
+    oriri potest. Sed si rem quæ ejusdem affectus est causa ut necessariam
+    imaginemur, tum (per eandem definitionem 7 partis I) ipsam non solam sed
+    cum aliis ejusdem affectus causam esse imaginabimur atque adeo (per
+    propositionem præcedentem) amor et odium erga ipsam minor erit. Q.E.D.*
+
+    Mechanisation: `Free x` is the existing Pars I `Free`/`freelyExistent`
+    vocabulary (1def7), `imaginatur m x` the de-re imagining, and the joy/
+    sadness with `causaExternaAffectus x _` feed the two bridges `hamor`
+    and `hodium` (pricing P3p13s and P3p48) to return `Amor m x ∧ Odium m x`.
+    NOT carried (disclosed): the comparative *major … quam erga necessariam*
+    (ungraded, GAP-47 family) and the necessary/*coacta* side (`Constrained`)
+    are not stated; *summo amore vel odio* (P3p48 consequence) is not a
+    degree; *liberam esse imaginamur* is represented by `Free x` +
+    `imaginatur m x`, not a separate imagining-a-mode field. P3p48 is priced
+    in the bridges; the theorem does not reference `prop_348`. Scholium
+    3p49n deferred. -/
+theorem prop_349_amorOdiumLiberum (m x j s : Thing)
+    (hliber : Free x)
+    (himag : imaginatur m x)
+    (hlaetitia : Laetitia j)
+    (hcausaJ : causaExternaAffectus x j)
+    (htristitia : Tristitia s)
+    (hcausaS : causaExternaAffectus x s)
+    (hamor : ∀ (m' x' : Thing) (j' : Thing), Free x' → imaginatur m' x' →
+      Laetitia j' → causaExternaAffectus x' j' → Amor m' x')
+    (hodium : ∀ (m' x' : Thing) (s' : Thing), Free x' → imaginatur m' x' →
+      Tristitia s' → causaExternaAffectus x' s' → Odium m' x') :
+    Amor m x ∧ Odium m x :=
+  ⟨hamor m x j hliber himag hlaetitia hcausaJ,
+   hodium m x s hliber himag htristitia hcausaS⟩
+
 end Ethica.Pars3

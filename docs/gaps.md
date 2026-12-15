@@ -3716,6 +3716,78 @@ scholium/corollary rows, ten model rows (rows 455 → 486).
 
 ---
 
+## GAP-53 — reciprocal love, benefit/gratitude, hatred's increase, love vanquishing hate, class/nation generalisation, joy-with-pain, cause-reassociation, free vs necessary (P3p41–P3p49)
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_341_amorContra`, `prop_342_beneficiumIngratum`,
+`prop_343_odiumReciprocoAmore`, `prop_344_odiumInAmorem`,
+`prop_345_odiumInAmata`, `prop_346_classisAmorOdium`,
+`prop_347_laetitiaCumTristitia`, `prop_348_amorOdiumPerCausam`,
+`prop_349_amorOdiumLiberum`; one new `Pars3World` vocabulary field (row
+`ont3-eiusdemClassis`): `eiusdemClassis`; registry rows `3p41`–`3p49`
+(partial), `3p41n1` / `3p41c` / `3p41n2` / `3p44n` / `3p47n` / `3p49n`
+(deferred), and the witness `Ethica/Pars3/Models/ImitatioWitness.lean`
+(rows `cm3p41_vocabInhabited`, `cm3p41_witness341`–`cm3p49_witness349`).
+`docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
+`eiusdemClassis y x` ("y is of the same class or nation as x"; P3p46) is
+**distinct from `similis`** — P3p16/P3p27 similarity is a felt likeness of
+nature/affect, while P3p46's class/nation is the generic universal name
+under which a cause is imagined, with no resemblance claim; no register
+statement ties them, no same-stem field exists, distinct from
+`inEodemIndividuo`. Latin anchor: P3p46 *"sub nomine universali classis vel
+nationis tanquam causa … omnes ejusdem classis vel nationis amabit vel odio
+habebit"*. `ImitatioWitness.lean` inhabits `eiusdemClassis` at
+`(thingW, otherW)` (`eiusdemClassisInhabited`) and fires all nine
+propositions non-vacuously (`witness_341`–`witness_349`, with the guessed
+world relations widened so each bridge is discharged by real inhabitants —
+disclosed as one representative witness, no textual-adequacy claim).
+
+**What is derived vs priced (per proposition; every theorem carries
+`**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**`).**
+- `prop_341`: one instantiation of `hreciprocatio` (P3p27/P3p13s priced,
+  borrowed from P3p40 by *eadem via*); *credit* clause **dropped and
+  disclosed** (not an inert premise). Does not reference `prop_327`/`prop_340`.
+- `prop_342`: **consumes `prop_333`** (real call) for the reciprocal-love
+  conatus, then `hcontristatur` (P3p34/P3p30s/P3p12/P3p19 priced);
+  *beneficium contulit* / *ingrato animo accipi* priced in the bridge.
+- `prop_343`: two one-line instantiations `haugetur`/`hreflexio`;
+  limb 1 **repeats the premise `Odium m o`** (L2, *augetur* unmeasured);
+  destruction by the prevailing conatus not carried. Does not reference
+  `prop_340`/`prop_341`.
+- `prop_344`: one instantiation `hlaetitiaAddita`; conclusion is the added
+  joy only (mirror of `prop_338`); *plane vincitur* / comparative disclosed.
+  Does not reference `prop_338`/`prop_337`.
+- `prop_345`: one instantiation `hodiumConclusio` (P3p40/P3p13s/P3p21
+  priced); reuses `similis`. Does not reference `prop_340`.
+- `prop_346`: one instantiation `hgeneralis` (P3p16 priced); `eiusdemClassis`
+  consumed; conclusions universal over the class; *a sua diversæ*, universal
+  name, reflexivity disclosed; joy/sadness disjoined.
+- `prop_347`: one instantiation `hacompaniatio` (P3p27 priced); limb 1
+  **repeats the premise `Laetitia j`** (L2); injury language priced.
+  Does not reference `prop_327`/`prop_320`.
+- `prop_348`: two one-line instantiations `hdestruitAmor`/`hdestruitOdium`
+  (P3p13s definitional reading priced); only the whole-destruction limb
+  *prorsus* stated, *ex parte* diminution disclosed unencoded; second cause
+  premise + `c ≠ x`.
+- `prop_349`: two one-line instantiations `hamor`/`hodium` (P3p13s/P3p48
+  priced); `Free x` existing Pars I vocabulary; comparative and
+  `Constrained` side disclosed. Does not reference `prop_348`.
+
+**Not priced, disclosed as unencoded**: all comparative/degree claims
+(*augetur*, *major … quam*, *summo*, *ex parte*) — GAP-47's
+unmeasured-degree family; *beneficium*/*gratitudo* as fields; *sub nomine
+universali*, *a sua diversæ*, class reflexivity; *destrui aut alio malo
+affici* as an injury field; all scholia/corollaries of the arc (quoted
+rows). No inert premise is introduced; dropped P3p41 *credit* clause recorded.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-53). Registry rows `3p41`–`3p49`
+(partial), one `ont3-*` row (proved — vocabulary), six deferred
+scholium/corollary rows, ten model rows (rows 486 → 512).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 
