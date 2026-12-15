@@ -1459,8 +1459,16 @@ it has two verbatim anchors:
   etiam quatenus illorum rectangulorum existentiam involvunt, quo fit ut a
   reliquis reliquorum rectangulorum ideis distinguantur."* Elwes 1883
   (`texts/en_part2_elwes.txt`): "wherefore they are distinguished from the
-  remaining ideas of the remaining rectangles." Distinct ideata yield
-  distinct ideas; the contrapositive is one idea per ideatum.
+  remaining ideas of the remaining rectangles." 2p8s says the ideas of the two existing rectangles are
+  *distinguished* from the ideas of the remaining rectangles. Read strictly
+  that is the **injective** direction (distinct ideata → distinct ideas).
+  A46 asserts the **functional** direction (co-ideata ideas coincide), which
+  is NOT the contrapositive of 2p8s's remark — A46's own contrapositive is
+  'distinct ideas have no shared ideatum'. So A46 is a **generalisation of
+  2p4's special case** (God's idea is unique, *unica tantum esse potest*) to
+  every ideatum: an assumption beyond the two quoted anchors. 2p7's *ordo et
+  connexio* is the natural textual warrant, but 2p7 is not mechanised and no
+  derivation is claimed.
 
 **Lean signature** (in `Pars2Individuation`):
 ```lean

@@ -788,9 +788,10 @@ class Pars2Comprehension (Thing : Type u) [Pars2World Thing] : Prop where
   sequuntur, unica tantum esse potest"* (one divine idea) and 2p8's
   scholium — *"Concipiantur jam ex infinitis illis duo tantum nempe E
   et D existere … quo fit ut a reliquis reliquorum rectangulorum ideis
-  distinguantur"* (ideas are distinguished by their ideata: distinct
-  ideata yield distinct ideas, the contrapositive of one idea per
-  ideatum). The principle is therefore encoded as a field, not a
+  distinguantur"* (ideas are distinguished by their ideata — distinct
+  ideata yield distinct ideas, the INJECTIVE direction; A46 asserts the
+  FUNCTIONAL direction, a generalisation of 2p4's special case to every
+  ideatum, NOT the contrapositive of 2p8s). The principle is therefore encoded as a field, not a
   relation, and is NOT a `def` over `ideaOf` (a definitional
   functionality would make 2p4 true by abbreviation).
 

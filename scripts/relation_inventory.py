@@ -71,11 +71,11 @@ LEMMAS = [
      "2p32 mechanised as prop_232_omnesIdeaeVerae, witnessed (inhabited) on "
      "Models/ReferturWitness.lean. The quatenus RESPECT remains unstatable "
      "(GAP-18(b) stays open)"),
-    ("individuat", r"individu", "ideaIndividuatur",
+    ("individuat", r"individu", "ax46_ideaIndividuatur",
      "CLOSED (D25): the regex matches the NOUN individu- (individuum/"
      "individua, the composite individual), NOT a verb 'individuat' — no "
      "relation is posited; encoded as the one-idea-per-ideatum PRINCIPLE "
-     "field A46 `Pars2Individuation.ideaIndividuatur` (anchored 2p4/2p8s, "
+     "field A46 `Pars2Individuation.ax46_ideaIndividuatur` (anchored 2p4/2p8s, "
      "witnessed on Models/IndividuationWitness.lean)"),
     ("convenire (A6)", r"conveni|convenit", "objContinetur",
      "substituted: objContinetur <-> ideaOf, so bench witnesses are Iff.rfl"),
