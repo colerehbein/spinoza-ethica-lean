@@ -78,7 +78,7 @@ SECTION_BY_KIND = [
     ("proposition", {
         1: "Propositions (I–XXXVI)",
         2: "Pars II propositions (P2p1\u2013P2p49)",
-        3: "Pars III propositions (P3p1\u2013P3p23)"}),
+        3: "Pars III propositions (P3p1\u2013P3p59)"}),
     ("corollary", {
         1: "Corollaries (proved + planned)",
         2: "Pars II corollaries & scholia",
@@ -91,7 +91,8 @@ SECTION_BY_KIND = [
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
         1: "Models (`Ethica/Pars1/Models/`)",
-        2: "Pars II composition models"}),
+        2: "Pars II composition models",
+        3: "Pars III models"}),
 ]
 
 # Axiom-class field scan paths per pars (check (d)): every `ax<Name> :`
@@ -345,6 +346,20 @@ def run_check(registry):
             n_fields += 1
             if name not in ax_rows:
                 problems.append("(d) axiom field '%s' has no axiom/auxiliary row" % name)
+
+    # --- (e) every (kind, pars) bucket with rows must have a section title ------
+    titles_by_kind = {k: v for k, v in SECTION_BY_KIND}
+    seen_buckets = set()
+    for row in registry["items"]:
+        key = (row.get("kind"), row.get("pars", 1))
+        if key in seen_buckets:
+            continue
+        seen_buckets.add(key)
+        if key[0] not in titles_by_kind or key[1] not in titles_by_kind[key[0]]:
+            problems.append(
+                "(e) rows with kind '%s', pars %s have no section title in "
+                "SECTION_BY_KIND — they would render nowhere in docs/coverage.md"
+                % (key[0], key[1]))
 
     for p in problems:
         print("gen_coverage: %s" % p, file=sys.stderr)

@@ -9064,7 +9064,7 @@
         "GAP-54"
       ],
       "pars": 3,
-      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_359_nulliAliiAffectus` **consumes `prop_358`** (real call: the joy/desire existence conjuncts) and invokes two §5 bridges `htres` (every affect is desire, joy or sadness — the three primitives) and `htristitiaNonActio` (3p11s/3p1: a sad affect is not an action). Conclusion: `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s existence — *ad mentem quatenus agit referri* is `Actio m a`, *ad lætitiam vel cupiditatem referri* is the disjunction (the Latin's *vel*, preserved — L7). Derived: from `prop_358`. NOT carried: the three-primitive reduction priced in `htres`. Scholium 3p59n deferred; affect definitions I–XXIV are encoded (rows 3ad1–3ad24; V–XXIV at 3ad5–3ad24), XXV–XLVIII remain."
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_359_nulliAliiAffectus` **consumes `prop_358`** (real call: the joy/desire existence conjuncts) and invokes two §5 bridges `htres` (every affect is desire, joy or sadness — the three primitives) and `htristitiaNonActio` (3p11s/3p1: a sad affect is not an action). Conclusion: `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s existence — *ad mentem quatenus agit referri* is `Actio m a`, *ad lætitiam vel cupiditatem referri* is the disjunction (the Latin's *vel*, preserved — L7). Derived: from `prop_358`. NOT carried: the three-primitive reduction priced in `htres`. Scholium 3p59n deferred; affect definitions I–XXIV are encoded (rows 3ad1–3ad24; V–XXIV at 3ad5–3ad24), XXV–XLVIII are encoded (rows 3ad25–3ad48 + 3agd)."
     },
     {
       "id": "3p41n1",
@@ -9353,7 +9353,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium of Prop. III.59 — quoted, not formalised. *fortitudo* divided into *animositas* (courage) and *generositas* (highmindedness); their species (*temperantia*, *sobrietas*, *animi in periculis præsentia*; *modestia*, *clementia*); the waves-of-the-sea image; the *fastidium / tædium* example; bodily affections (tremor, livor, singultus, risus) left aside. The AFFECTUUM DEFINITIONES I–XLVIII follow this scholium in the text; definitions I–XXIV are encoded (rows 3ad1–3ad24), XXV–XLVIII remain. Anchor verbatim."
+      "notes": "Scholium of Prop. III.59 — quoted, not formalised. *fortitudo* divided into *animositas* (courage) and *generositas* (highmindedness); their species (*temperantia*, *sobrietas*, *animi in periculis præsentia*; *modestia*, *clementia*); the waves-of-the-sea image; the *fastidium / tædium* example; bodily affections (tremor, livor, singultus, risus) left aside. The AFFECTUUM DEFINITIONES I–XLVIII follow this scholium in the text; definitions I–XXIV are encoded (rows 3ad1–3ad24), XXV–XLVIII are encoded (rows 3ad25–3ad48 + 3agd). Anchor verbatim."
     },
     {
       "id": "ont3-eiusdemClassis",

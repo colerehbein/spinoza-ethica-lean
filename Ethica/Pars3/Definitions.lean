@@ -1114,8 +1114,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       others" — affect definition XXX's clause (*"lætitia concomitante idea
       alicujus nostræ actionis quam alios laudare imaginamur"*; Elwes:
       "pleasure accompanied by the idea of some action of our own, which we
-      believe to be praised by others"). *alios* (others) is carried by the
-      name — the register does not type "another" (the *alteri* disclosure of
+      believe to be praised by others"). *alios* (others, the praising agent) has NO argument slot and is
+      DROPPED — the field name's passive 'to be praised' does not carry it; the
+      register does not type "another" (the *alteri* disclosure of
       XVIII–XX); *nostræ* is not separately encoded (no deed-of relation, and
       `Actio` is D3's technical adequate-cause action).
       **Reconciled (L4)** with `imaginatur m x` (the two-place image/content
@@ -2269,7 +2270,10 @@ def Audacia (a : Thing) : Prop :=
     I do not reckon it among the emotions springing from desire"). The DEFINITION
     is what the `def` states (a desire restrained by fear); the gloss is quoted
     here and no register statement ties `Pusillanimitas` to `Metus` (XIII) or
-    `Timor` (XXXIX). Registry row 3ad41. -/
+    `Timor` (XXXIX). **Flagged tension**: the encoded genus `Cupiditas a` sits
+    against the EXPLICATIO's own remark *quare ipsam ad cupiditatis affectus
+    non refero* (Spinoza reclassifies the affect as a *metus* there).
+    Registry row 3ad41. -/
 def Pusillanimitas (a : Thing) : Prop :=
   Cupiditas a ∧ ∃ m : Thing, afficiturMente m a ∧
     coerceturTimorePericuliQuodAequalesAudent m a
@@ -2352,6 +2356,9 @@ def Ambitio (a : Thing) : Prop :=
     m x) ∨ Amor m x` (the *vel* is `∨` — L7). **Disclosed**: the *amor* limb is
     `Amor m x` (m's love of the object, the `Irrisio` / `Odium m x` pattern),
     not a predication of `a` — the register has no unary love predicate.
+    **Disclosed (scope)**: *immoderata* (an adjective of *cupiditas*) is hoisted
+    OUTSIDE the *vel*: the *amor*-only limb therefore also requires
+    `immoderata a`, a narrower reading of the sentence (L7 scope note).
     Registry row 3ad45. -/
 def Luxuria (a : Thing) : Prop :=
   immoderata a ∧

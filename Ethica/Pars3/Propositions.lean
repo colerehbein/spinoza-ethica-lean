@@ -3391,8 +3391,7 @@ theorem prop_358_laetitiaCupiditasActio (m : Thing) (_hm : Mens m)
     the 3p11s/3p1 step is priced in `htristitiaNonActio`. Scholium 3p59n (the
     *fortitudo* / *animositas* / *generositas* passage, the
     praise/blame and pity/superstition remarks) deferred — the affect
-    definitions I–XXIV are encoded (rows 3ad1–3ad24; definitions V–XXIV at
-    3ad5–3ad24), definitions XXV–XLVIII remain. -/
+    definitions I–XLVIII are encoded (rows 3ad1–3ad48), plus the general definition (row 3agd). -/
 theorem prop_359_nulliAliiAffectus (m : Thing) (_hm : Mens m)
     (himag : imaginatur m m)
     (hlaetitia : ∀ (m' : Thing), Mens m' → imaginatur m' m' →
