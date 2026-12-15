@@ -3636,6 +3636,86 @@ scholium/corollary rows, six model rows.
 
 ---
 
+## GAP-52 — possession, reciprocation, jealousy, recollection, desire, hatred, harm/benefit (P3p32–P3p40)
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_332_gaudiumSolius`, `prop_333_amorReciprocus`,
+`prop_334_gloriaExAmore`, `prop_335_zelotypiaOdium`,
+`prop_336_recordatioPotiri`, `prop_337_cupiditasProAffectu`,
+`prop_338_odiumExAmato`, `prop_339_odiumAmorBeneficium`,
+`prop_340_odiumReciprocum`; three new `Pars3World` vocabulary fields
+(rows `ont3-*`): `potitur`, `invidet`, `conatusAdPotiendum`; registry rows
+`3p32`–`3p40` (partial), `3p32n` / `3p35n` / `3p36c` / `3p36n` / `3p39n` /
+`3p40n1` / `3p40c1` / `3p40c2` / `3p40n2` (deferred), and the witness
+`Ethica/Pars3/Models/ImitatioWitness.lean` (rows `cm3p32_*`–`cm3p40_*`).
+`docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
+`potitur x y` ("x possesses/enjoys y"; P3p32/35/36) is distinct from
+`Amor`/`aspicitCumLaetitia` (affective attitudes) and `Laetitia` (unary affect
+predication); no same-stem field existed. `invidet x y` ("x envies y"; P3p35)
+is **distinct from `Odium`** — P3p35 names hatred of the loved object and envy
+of the rival separately, and the scholium joins them only as *zelotypia*; no
+register statement ties them. `conatusAdPotiendum k x c` ("endeavour k
+directed at possessing x under circumstance c"; P3p36) is reconciled with the
+same-stem `potitur` as **related by nothing in the register** (possession state
+vs possession-directed conatus; no definition, no bridge — the
+`conatusAdImaginandum`/`imaginatur` precedent). Per the second rule,
+`ImitatioWitness.lean` inhabits every new field (`newVocabularyInhabited`)
+and fires all nine propositions non-vacuously (`witness_332`–`witness_340`).
+
+**What is derived vs priced (per proposition; every theorem carries
+`**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**`).**
+- `prop_332`: one instantiation of `hprevent` (P3p27c1/P3p28 priced);
+  `potitur` consumed. *unus solus* exclusivity, *obstare* and *efficere ne*
+  disclosed; *ne potiatur* read through existing `conatusAdAmovendum` (the
+  text's own P3p28 *amovere*). Does **not** reference `prop_327`/`prop_328`.
+- `prop_333`: one instantiation of `hcontra` (P3p12/P3p29/P3p13s priced);
+  *ut nos contra amet* spelled via 3p13s (`Laetitia a`, `afficiturMente r a`,
+  `causaExternaAffectus m a`). Reuses existing `conatusAdPromovendum` with the
+  affect `a` as target. Does **not** reference `prop_329`/`prop_328`.
+- `prop_334`: **consumes `prop_333`** (real call) + `hgloria` (P3p11/P3p30);
+  comparative degree *quo majore … eo magis* disclosed unencoded.
+- `prop_335`: two-line composition of `hodium`/`hinvidia` (P3p34/P3p28/P3p31/
+  P3p15c/P3p23/P3p11s/P3p13s priced); `potitur`, `invidet` consumed.
+  *eodem vel arctiore*, *solus*, *sibi jungere* disclosed. Does **not**
+  reference `prop_334`/`prop_328`.
+- `prop_336`: one instantiation of `hcupit` (P3p15/P3p28 priced);
+  `conatusAdPotiendum` consumed; *semel*/*ac cum primo* and the plural
+  circumstances disclosed. Does **not** reference `prop_328`/`prop_315`.
+- `prop_337`: two one-line instantiations of `hamovere`/`hpromovere`
+  (P3p11s/P3p7/P3p5/P3p9s/affect defs priced); *eo major quo affectus major*
+  and the *prae odio vel amore* limbs disclosed (the text itself reduces them
+  to sadness/pleasure; `Amor`/`Odium` have no `oriturEx` slot).
+- `prop_338`: one instantiation of `htristitia`; conclusion
+  `∃ s, Tristitia s` (additional sadness) does **not** repeat the premise
+  `Odium m x`; all comparisons (*majore odio*, *ex pari causa*, *quam si
+  nunquam amavisset*) disclosed. Does **not** reference `prop_333`/`prop_337`.
+- `prop_339`: **consumes `prop_328`** (real call): `hodioTristitia`/
+  `hamorLaetitia` price the 3p13s reductions and `prop_328` yields removal of
+  the hated `x` + promotion of the loved `y`. Exception *nisi ex eo majus sibi
+  malum oriri timeat* and *malum*/*bonum* disclosed not carried; *malum
+  inferre* / *benefacere* read through the P3p28 targets.
+- `prop_340`: one instantiation of `hreciprocatio` (P3p27/P3p13s priced);
+  *nec se ullam odii causam illi dedisse credit* **dropped and disclosed**
+  (not an inert premise); de-dicto scope de-re. Does **not** reference
+  `prop_327`/`prop_330`.
+
+**Not priced, disclosed as unencoded**: the comparative/degree claims
+throughout (*eo magis*, *majore*, *eo majore quo*) — GAP-47's unmeasured-degree
+family; exclusivity (*unus solus*) and bond comparison (*eodem vel arctiore
+vinculo amicitiae*); *obstare*, *sibi jungere*, *semel*/*ac cum primo*,
+circumstance plurality, belief/cause-attribution (*credit*), the fear exception
+(*nisi … timeat*), *malum*/*bonum* definitions, and all scholia/corollaries of
+the arc (quoted rows). No inert (underscore-prefixed) hypothesis is introduced;
+the dropped P3p40 premise is recorded here and in the row note.
+
+**Status**: ⏳ open (§5 hypotheses; GAP-52). Registry rows `3p32`–`3p40`
+(partial), three `ont3-*` rows (proved — vocabulary), nine deferred
+scholium/corollary rows, ten model rows (rows 455 → 486).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

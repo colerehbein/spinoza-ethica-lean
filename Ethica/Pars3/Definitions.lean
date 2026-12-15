@@ -73,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all forty-eight fields to `False` — nothing here can make the
+    setting all fifty-one fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -743,6 +743,43 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       to glory/shame is `prop_330`'s bridges. Vocabulary, no constraint.
       Registry row ont3-causaInternaAffectus. -/
   causaInternaAffectus : Thing → Thing → Prop
+
+  /-- `potitur x y` : "`x` possesses/enjoys `y`" — P3p32's *\"re aliqua qua unus
+      solus potiri potest\"* / *\"ne ille illa re potiatur\"*, P3p35's *\"quo ipse
+      eadem solus potiebatur\"*, P3p36's *\"potiri circumstantiis\"*.
+      A two-place possession/enjoyment relation, **distinct from** `Amor` and
+      `aspicitCumLaetitia` (affective attitudes, not possession) and from
+      `Laetitia` (a unary affect predication): the text says one can *potiri
+      re* without naming an affect, and no register statement ties `potitur`
+      to any affect. No same-stem field exists. The *unus solus* exclusivity
+      of P3p32 and the *vinculo amicitiae* of P3p35 are not encoded —
+      disclosed at those rows and GAP-52. Vocabulary, no constraint.
+      Registry row ont3-potitur. -/
+  potitur : Thing → Thing → Prop
+
+  /-- `invidet x y` : "`x` envies `y`" — P3p35's *\"illi alteri invidebit\"*
+      (and the scholium's *\"cui invidetur\"*, 3p32s's *\"invideant\"*).
+      **Distinct from `Odium`** (hatred of a thing): P3p35 itself distinguishes
+      the hatred toward the loved object from the envy toward the rival
+      (*\"... odio erga ipsam rem amatam afficietur et illi alteri invidebit\"*),
+      and the scholium joins them only as *zelotypia*. No register statement
+      ties `invidet` to `Odium` or `Tristitia`; no same-stem field exists.
+      Vocabulary, no constraint. Registry row ont3-invidet. -/
+  invidet : Thing → Thing → Prop
+
+  /-- `conatusAdPotiendum k x c` : "endeavour `k` is directed at possessing
+      `x` under circumstance `c`" — P3p36's *\"cupit eadem cum iisdem potiri
+      circumstantiis ac cum primo ipsa delectatus est\"*. Three-place because
+      the text's *cum iisdem circumstantiis* is part of the target; the single
+      circumstance `c` is one representative of the plurality (disclosed at
+      the row). **Reconciled with the same-stem field `potitur`**: `potitur x y`
+      is the possession state, `conatusAdPotiendum k x c` is an endeavour
+      whose target is that state under `c`; the two are anchored on the same
+      Latin verb *potiri* but are **related by nothing in the register** (no
+      definition, no bridge — the `conatusAdImaginandum`/`imaginatur`
+      precedent). Vocabulary, no constraint. Registry row
+      ont3-conatusAdPotiendum. -/
+  conatusAdPotiendum : Thing → Thing → Thing → Prop
 
 open EthicaWorld Pars2World Pars3World
 

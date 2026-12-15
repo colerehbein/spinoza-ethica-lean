@@ -7372,6 +7372,482 @@
       "gaps": [],
       "pars": 3,
       "notes": "P3p30 fires non-vacuously on `Iw`: `causaInternaAffectus` inhabited."
+    },
+    {
+      "id": "3p32",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_332_gaudiumSolius",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem re aliqua qua unus solus potiri potest, gaudere imaginamur, conabimur efficere ne ille illa re potiatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that anyone takes delight in something, which only one person can possess"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_332_gaudiumSolius` is one instantiation of the §5 bridge `hprevent`; the conclusion is `∃ k, conatusAdAmovendum k x`. Derived: none (the P3p27c1/P3p28 argument is priced in the bridge; the theorem references neither `prop_327` nor `prop_328`). Priced: `hprevent`. New vocabulary: `potitur` (row ont3-potitur) consumed. NOT carried (disclosed): *unus solus* exclusivity (no cardinality/exclusivity field); *obstare* (in bridge); *efficere ne* (read through existing `conatusAdAmovendum`, the text's own P3p28 *amovere*). Scholium 3p32n deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p33",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_333_amorReciprocus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum rem nobis similem amamus, conamur quantum possumus efficere ut nos contra amet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "When we love a thing similar to ourselves we endeavour, as far as we can, to bring about that it should love us in return"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_333_amorReciprocus` is one instantiation of the §5 bridge `hcontra`; conclusion `∃ k, conatusAdPromovendum k a`. `similis r m` is the existing P3p16 field; *ut nos contra amet* is spelled out by the demonstratio's own 3p13s substitution (`Laetitia a`, `afficiturMente r a`, `causaExternaAffectus m a`); the conclusion reuses the existing P3p28 `conatusAdPromovendum` field with the reciprocal-love affect `a` as target (name tie carried by `hcontra`, no new field). Derived: none (P3p12/P3p29/P3p13s priced in `hcontra`; references neither `prop_329` nor `prop_328`). NOT carried: *quantum possumus* ungraded; de-dicto scope priced in bridge.",
+      "pars": 3
+    },
+    {
+      "id": "3p34",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_334_gloriaExAmore",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quo majore affectu rem amatam erga nos affectam esse imaginamur, eo magis gloriabimur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The greater the emotion with which we conceive a loved object to be affected towards us, the greater will be our complacency"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_334_gloriaExAmore` **consumes `prop_333_amorReciprocus`** (real reference: it calls `prop_333` on `hamor`/`hsimilis`/`hcontra` and passes the returned conatus `k` to the §5 bridge `hgloria`). Derived: the reciprocal-love conatus from `prop_333`. Priced: `hcontra` (carried from P3p33's signature) and `hgloria` (P3p11/P3p30 → internal-cause joy, existing `causaInternaAffectus`). NOT carried (disclosed): the comparative degree *quo majore … eo magis* (GAP-47 unmeasured-degree family); *imaginamur* is de-re (`imaginaturAlterumAffectum`), de-dicto scope in `hgloria`.",
+      "pars": 3
+    },
+    {
+      "id": "3p35",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_335_zelotypiaOdium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis imaginatur rem amatam eodem vel arctiore vinculo amicitiæ quo ipse eadem solus potiebatur, alium sibi jungere, odio erga ipsam rem amatam afficietur et illi alteri invidebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If anyone conceives, that an object of his love joins itself to another with closer bonds of friendship than he himself has attained to"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_335_zelotypiaOdium` is a two-line composition of the two §5 bridges `hodium` and `hinvidia`; conclusion `Odium m r ∧ invidet m o`. New vocabulary: `potitur` (ont3-potitur) and `invidet` (ont3-invidet; reconciled: distinct from `Odium`, no register statement ties them — P3p35 names both, the scholium joins them only as *zelotypia*). Derived: none (P3p34/P3p28/P3p31/P3p15c/P3p23/P3p11s/P3p13s priced in the bridges; references neither `prop_334` nor `prop_328`). NOT carried: *eodem vel arctiore* comparison, *solus* exclusivity, *sibi jungere* junction. Scholium 3p35n deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p36",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_336_recordatioPotiri",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui rei qua semel delectatus est, recordatur, cupit eadem cum iisdem potiri circumstantiis ac cum primo ipsa delectatus est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who remembers a thing, in which he has once taken delight, desires to possess it under the same circumstances as when he first took delight therein"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_336_recordatioPotiri` is one instantiation of the §5 bridge `hcupit`; conclusion `∃ k, conatusAdPotiendum k x c`. New vocabulary: `conatusAdPotiendum` (ont3-conatusAdPotiendum; reconciled with same-stem `potitur` as **related by nothing in the register** — possession state vs possession-directed conatus, no definition or bridge). Existing fields: `recordatur`, `simulAffecta` (one representative circumstance `c`), `afficiturMente`, `Laetitia`. Derived: none (P3p15/P3p28 priced in `hcupit`; references neither `prop_328` nor `prop_315`). NOT carried: *semel* / *ac cum primo* time/priority markers; plurality of circumstances. Corollary 3p36c and scholium 3p36n deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p37",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_337_cupiditasProAffectu",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cupiditas quæ præ tristitia vel lætitia præque odio vel amore oritur, eo est major quo affectus major est"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Desire arising through pain or pleasure, hatred or love, is greater in proportion as the emotion is greater"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_337_cupiditasProAffectu` is two one-line instantiations of the §5 bridges `hamovere` and `hpromovere`; conclusion `(∃ k, conatusAdAmovendum k s) ∧ (∃ k', conatusAdPromovendum k' j)`. Existing `Cupiditas` (3ad1) + `oriturEx` (ont3-oriturEx) express *cupiditas prae tristitia/laetitia oritur*. Derived: none (P3p11s/P3p7/P3p5/P3p9s and affect definitions priced in the bridges). NOT carried: comparative *eo major quo affectus major* (GAP-47 unmeasured-degree family); *prae odio vel amore* limbs reduced per the text's own *odium et amor sunt ipsi tristitiae vel laetitiae affectus* (no `oriturEx` slot for the relations `Amor`/`Odium`).",
+      "pars": 3
+    },
+    {
+      "id": "3p38",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_338_odiumExAmato",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis rem amatam odio habere inceperit ita ut amor plane aboleatur, eandem majore odio ex pari causa prosequetur quam si ipsam nunquam amavisset et eo majore quo amor antea major fuerat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If a man has begun to hate an object of his love, so that love is thoroughly destroyed, he will, causes being equal, regard it with more hatred than if he had never loved it"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_338_odiumExAmato` is one instantiation of the §5 bridge `htristitia`; conclusion `∃ s, Tristitia s` (the additional sadness from having once loved; it does not repeat the premise `Odium m x`). Derived: none (P3p13s/P3p28/P3p21/P3p37/P3p33/P3p23 priced in `htristitia`; references neither `prop_333` nor `prop_337`). NOT carried: *majore odio*, *ex pari causa*, *quam si ipsam nunquam amavisset*, *eo majore quo amor antea major fuerat* — all ungraded (GAP-47 family).",
+      "pars": 3
+    },
+    {
+      "id": "3p39",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_339_odiumAmorBeneficium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui aliquem odio habet, ei malum inferre conabitur nisi ex eo majus sibi malum oriri timeat et contra qui aliquem amat, ei eadem lege benefacere conabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who hates anyone will endeavour to do him an injury, unless he fears that a greater injury will thereby accrue to himself"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_339_odiumAmorBeneficium` **consumes `prop_328_promovereAmovere`** (real reference: `hodioTristitia`/`hamorLaetitia` price the 3p13s reductions `Odium m x → conducitAdTristitiam x`, `Amor m y → conducitAdLaetitiam y`, then `prop_328` yields removal of `x` and promotion of `y`). Derived: both conatus limbs from `prop_328`. Priced: `hodioTristitia`, `hamorLaetitia`, and `prop_328`'s own `hpromovere`/`hamovere`. *malum inferre* read through P3p28's *amovere vel destruere* (`conatusAdAmovendum`), *benefacere* through `conatusAdPromovendum`. NOT carried: the exception *nisi ex eo majus sibi malum oriri timeat* (fear and greater-harm comparison absent; *timor* an unencoded affect definition); *malum*/*bonum* (3p39n). Scholium 3p39n deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p40",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_340_odiumReciprocum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui se odio haberi ab aliquo imaginatur nec se ullam odii causam illi dedisse credit, eundem odio contra habebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He, who conceives himself to be hated by another, and believes that he has given him no cause for hatred, will hate that other in return"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-52"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_340_odiumReciprocum` is one instantiation of the §5 bridge `hreciprocatio`; conclusion `Odium m o` from `Odium o m` + `imaginatur m o`. Derived: none (P3p27/P3p13s priced in `hreciprocatio`; references neither `prop_327` nor `prop_330`; `prop_327`'s conclusion shape is `∃ b, afficiturMente m b ∧ similis b a`, not `Odium m o`). NOT carried (disclosed): *nec se ullam odii causam illi dedisse credit* — belief/cause-attribution dropped, NOT placed as an inert premise; de-dicto scope is de-re (`imaginatur m o`). Scholia/corollaries 3p40n1 / 3p40c1 / 3p40c2 / 3p40n2 deferred.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-potitur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.potitur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem re aliqua qua unus solus potiri potest"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "that anyone takes delight in something, which only one person can possess"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`potitur x y` — 'x possesses/enjoys y' (P3p32, P3p35, P3p36). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: distinct from `Amor`/`aspicitCumLaetitia` (affective attitudes) and from `Laetitia` (unary affect predication); no register statement ties `potitur` to any affect; no same-stem field existed before. Consumed by `prop_332`, `prop_335`; inhabited on `ImitatioWitness` (`newVocabularyInhabited`, `witness_332`, `witness_335`).",
+      "pars": 3
+    },
+    {
+      "id": "ont3-invidet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.invidet",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "illi alteri invidebit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "with envy towards his rival"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`invidet x y` — 'x envies y' (P3p35; also 3p32s, 3p35n). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: **distinct from `Odium`** — P3p35 names hatred of the loved thing and envy of the rival separately, the scholium joins them only as *zelotypia*; no register statement ties `invidet` to `Odium`/`Tristitia`; no same-stem field existed. Consumed by `prop_335`; inhabited (`newVocabularyInhabited`, `witness_335`).",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdPotiendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdPotiendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cupit eadem cum iisdem potiri circumstantiis"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "desires to possess it under the same circumstances"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdPotiendum k x c` — 'endeavour k is directed at possessing x under circumstance c' (P3p36). **Vocabulary, not an axiom**; unconstrained three-place relation. Reconciled with same-stem `potitur`: `potitur x y` is the possession state, `conatusAdPotiendum k x c` the possession-directed endeavour under circumstance `c`; **related by nothing in the register** (no definition, no bridge — `conatusAdImaginandum`/`imaginatur` precedent). One representative `c` for the plurality. Consumed by `prop_336`; inhabited (`newVocabularyInhabited`, `witness_336`).",
+      "pars": 3
+    },
+    {
+      "id": "3p32n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Videmus itaque cum hominum natura plerumque ita comparatum esse ut eorum quibus male est, misereantur et quibus bene est, invideant"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We thus see that man's nature is generally so constituted, that he takes pity on those who fare ill"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.32 — quoted, not formalised. *invidia* / *ambitio* / the children's imitation observation; consumes P3p27c1 and P3p28. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p35n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hoc odium erga rem amatam invidiæ junctum zelotypia vocatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This hatred towards an object of love joined with envy is called Jealousy"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.35 — quoted, not formalised. *zelotypia* as *animi fluctuatio* from love and hate with idea of the rival; consumes P3p35, P3p24, P3p15c. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p36c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si itaque unam ex iis circumstantiis deficere compererit, amans contristabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "A lover will, therefore, feel pain if one of the aforesaid attendant circumstances be missing"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. III.36 — quoted, not formalised. Consumes P3p36 and P3p19. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p36n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc tristitia quatenus absentiam ejus quod amamus, respicit, desiderium vocatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This pain, in so far as it has reference to the absence of the object of love, is called Regret"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.36 — quoted, not formalised. *desiderium* (Regret) defined as pain regarding absence; consumes P3p36c. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p39n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Per bonum hic intelligo omne genus lætitiæ et quicquid porro ad eandem conducit et præcipue id quod desiderio qualecunque illud sit, satisfacit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By good I here mean every kind of pleasure, and all that conduces thereto"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.39 — quoted, not formalised. *bonum*/*malum* as pleasure/pain and what conduces/frustrates desire; *timor*, *verecundia*, *consternatio* named; consumes P3p9s and P3p28. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p40n1",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quod si se justam odii causam præbuisse imaginatur, tum (per propositionem 30 hujus et ejusdem scholium) pudore afficietur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who thinks that he has given just cause for hatred will"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.40 — quoted, not formalised. *pudor* (3p30) and the reciprocation-from-P3p39 route. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p40c1",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Qui quem amat odio erga se affectum imaginatur, odio et amore simul conflictabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "He who conceives, that one whom he loves hates him, will be a prey to conflicting hatred and love"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary I of Prop. III.40 — quoted, not formalised. Consumes P3p40. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p40c2",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquis imaginatur ab aliquo quem antea nullo affectu prosecutus est, malum aliquod præ odio sibi illatum esse, statim idem malum eidem referre conabitur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If a man conceives that one, whom he has hitherto regarded without emotion, has done him any injury from motives of hatred"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary II of Prop. III.40 — quoted, not formalised. Consumes P3p40, P3p26, P3p39. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p40n2",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Conatus malum inferendi ei quem odimus ira vocatur; conatus autem malum nobis illatum referendi vindicta appellatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The endeavour to injure one whom we hate is called Anger"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.40 Corollary II — quoted, not formalised. *ira* (Anger) and *vindicta* (Revenge). Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p32_vocabInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.newVocabularyInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Real inhabitation of the three new `Pars3World` fields on `Iw`: `potitur`, `invidet`, `conatusAdPotiendum` are each witnessed (not `False.elim`). Disclosed: `Iw` instantiates only the vocabulary class, not the axiom stack; one representative tuple per relation.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p32_witness332",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_332",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p32 fires non-vacuously on `Iw`: `potitur` and `Laetitia` inhabited and the bridge yields a real `conatusAdAmovendum` at `thingW`.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p33_witness333",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_333",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p33 fires non-vacuously on `Iw`: `Amor`, `similis`, `afficiturMente`, `causaExternaAffectus` inhabited and the bridge yields a real `conatusAdPromovendum` at `affectSimW`.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p34_witness334",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_334",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p34 (which consumes `prop_333`) fires non-vacuously on `Iw`; the glory (internal-cause joy) is `affectSimW` (`causaInternaAffectus` inhabited).",
+      "pars": 3
+    },
+    {
+      "id": "cm3p35_witness335",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_335",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p35 fires non-vacuously on `Iw`: `potitur` and `invidet` inhabited; the bridges return `Odium mindW thingW` and `invidet mindW otherW`.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p36_witness336",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_336",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p36 fires non-vacuously on `Iw`: `recordatur`, `simulAffecta` and the new `conatusAdPotiendum` inhabited.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p37_witness337",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_337",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p37 fires non-vacuously on `Iw`: `Cupiditas`, `oriturEx`, sadness and joy inhabited at `affectW`; both conatus limbs return a real witness.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p38_witness338",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_338",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p38 fires non-vacuously on `Iw`: from `Amor` + `Odium` the added sadness is `affectW`.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p39_witness339",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_339",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p39 (which consumes `prop_328`) fires non-vacuously on `Iw`: hatred of `thingW` yields removal, love of `thingW` yields promotion.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p40_witness340",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_340",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "P3p40 fires non-vacuously on `Iw`: reciprocal hatred `Odium mindW otherW` is returned from `Odium otherW mindW` + `imaginatur mindW otherW`.",
+      "pars": 3
     }
   ],
   "static": {
