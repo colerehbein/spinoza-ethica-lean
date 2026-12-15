@@ -11405,7 +11405,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`exDuctuRationisAgit m` — 'm acts under the guidance (ductus) of reason' (P4p24's *ex ductu rationis agere, vivere, suum esse conservare (hæc tria idem significant)*). Reconciled (L4) with `exVirtuteAbsoluteAgit` (left side), `exVirtuteAgit` (P4p23), `determinaturExEoQuodIntelligit`: distinct, no register statement ties them. Disclosed: the three verbs *agere, vivere, suum esse conservare* folded on the text's own *hæc tria idem significant*; no `ratio`/`ductus` relation exists as a separate term. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`."
+      "notes": "`exDuctuRationisAgit m` — 'm acts under the guidance (ductus) of reason' (P4p24's *ex ductu rationis agere, vivere, suum esse conservare (hæc tria idem significant)*). Reconciled (L4) with `exVirtuteAbsoluteAgit` (left side), `exVirtuteAgit` (P4p23), `determinaturExEoQuodIntelligit`: distinct, no register statement ties them. Disclosed: the three verbs *agere, vivere, suum esse conservare* folded on the text's own *hæc tria idem significant*; no `ratio`/`ductus` relation exists as a separate term. Consumed by `prop_424_exVirtuteAbsoluteExDuctuRationis`; negated by `prop_463` (P4p63) and consumed by `prop_446`, `prop_450`."
     },
     {
       "id": "ont4-exFundamentoSuumUtileQuaerendi",
@@ -13705,7 +13705,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`excessumHabet a` — 'affect a admits of excess' (P4p42 *Hilaritas excessum habere nequit*; P4p43 *Titillatio excessum habere potest*; P4p44). Reconciled (L4) with the P3 affect vocabulary and with `excessumHabetAmor` (P4p44's love-side field, kept apart): distinct, no register tie. DISCLOSED (degree, GAP-47 family): *excessus* is a degree/limit notion and the register has NO degree/limit/measure operator — the field is a bare predicate; *nequit*/*potest* are modal words carried by the bridge and the name (no modality operator, GAP-33 family). Consumed by `prop_442`, `prop_443`, `prop_444`."
+      "notes": "`excessumHabet a` — 'affect a admits of excess' (P4p42 *Hilaritas excessum habere nequit*; P4p43 *Titillatio excessum habere potest*; P4p44). Reconciled (L4) with the P3 affect vocabulary and with `excessumHabetAmor` (P4p44's love-side field, kept apart): distinct, no register tie. DISCLOSED (degree, GAP-47 family): *excessus* is a degree/limit notion and the register has NO degree/limit/measure operator — the field is a bare predicate; *nequit*/*potest* are modal words carried by the bridge and the name (no modality operator, GAP-33 family). Consumed by `prop_442`, `prop_443`, `prop_444`, `prop_461` (P4p61)."
     },
     {
       "id": "ont4-Titillatio",
@@ -13943,7 +13943,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`exRationeOritur a` - 'affect a arises from reason' (P4p52; P4p53/P4p54 *sive ex ratione non oritur*). UNARY over affect elements (the three subjects are the affect-element defs `AcquiescentiaInSeIpso`/`Humilitas`/`Poenitentia`). Reconciled (L4) with `oriturEx k i` (its source slot would need a 'ratio' element, which the register has not), `exRationeConatur` (P4p26), `exDuctuRationisAgit` (P4p24) and `favorExRationeOritur` (P4p51, two-place: no tie). DISCLOSED: *potest*; the word *ratio* has no element. Consumed by `prop_452`, `prop_453`, `prop_454`."
+      "notes": "`exRationeOritur a` - 'affect a arises from reason' (P4p52; P4p53/P4p54 *sive ex ratione non oritur*). UNARY over affect elements (the three subjects are the affect-element defs `AcquiescentiaInSeIpso`/`Humilitas`/`Poenitentia`). Reconciled (L4) with `oriturEx k i` (its source slot would need a 'ratio' element, which the register has not), `exRationeConatur` (P4p26), `exDuctuRationisAgit` (P4p24) and `favorExRationeOritur` (P4p51, two-place: no tie). DISCLOSED: *potest*; the word *ratio* has no element. Consumed by `prop_452`, `prop_453`, `prop_454`, `prop_458` (P4p58 *Gloria* — same affect sort)."
     },
     {
       "id": "ont4-summaAcquiescentia",
