@@ -150,8 +150,8 @@ instance pars2WorldA : Pars2World Aw where
 
 /-- `Pars3World` on `Aw`: exactly the five relations 3p13c's signature runs on
     are inhabited — `minuitPotentiam x c`, `conatus k m`, `secluditExistentiam
-    y x`, `conatusAdRecordandum k y` — and `aversatur` is the base-layer field
-    above. It is a `Pars2World` field (D26), so Pars II–III are covered.
+    y x`, `conatusAdRecordandum k y` — and `aversatur` is the `Pars2World`
+    field above (D26: Pars II–III only, so Pars2World, not the base layer).
     Everything else is `False`. -/
 instance pars3WorldA : Pars3World Aw where
   toPars2World := pars2WorldA
