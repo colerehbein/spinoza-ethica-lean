@@ -2831,7 +2831,7 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     propositionis 11 hujus) hæc cognitio est in nostra mente admodum
     inadæquata.*
 
-    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** PRICED: the single
+    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** (The proof calls `prop_15_omneInDeo`, but a P15-only call does not trigger the dual PACKAGING+CONSUMES label — the GAP-66 convention, as at 2p15/2p18/2p26; disclosed.) PRICED: the single
     §5 bridge `hduratio` (GAP-67) — every cognition of the duration of the
     human body is inadequate, the demonstratio's *admodum inadæquata*
     conclusion; the proof is the bridge's instance at a given cognition
@@ -3340,7 +3340,7 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     atqui hoc est contra hypothesin : ergo id ad essentiam B non pertinet
     nec alterius rei singularis essentiam constituit.*
 
-    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** PRICED: the single
+    **PACKAGING (near-trivial, TRANSPARENCY rule 8).** (The proof calls `prop_15_omneInDeo`, but a P15-only call does not trigger the dual PACKAGING+CONSUMES label — the GAP-66 convention, as at 2p15/2p18/2p26; disclosed.) PRICED: the single
     §5 bridge `hD2` (GAP-67) — the D2 step turned to the conflict with the
     hypothesis: if `A` belongs to the essence of the singular thing `B`,
     then (D2, *quo dato res necessario ponitur et quo sublato res

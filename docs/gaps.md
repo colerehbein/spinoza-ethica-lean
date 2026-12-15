@@ -6498,7 +6498,7 @@ mind) ∨ (x = iBody ∧ y = god)` (the two pairs 2p28 and 2p34 need),
 `communeOmnibusPartiToti x := x = ext`, `cognitioSecundiGeneris x := x =
 iBody`. **Exact delta**: 5 new field graphs, all inhabited; 0 widened
 from `False`, 0 widened from an inhabited graph, 0 narrowed across the
-twelve other worlds. Non-vacuity outside the premise's sort: `formaFalsitatis`
+thirteen other worlds. Non-vacuity outside the premise's sort: `formaFalsitatis`
 inhabited only at `body` (not an `Idea`); `involvitCognitionemAdequatam`
 inhabited only at `(mind, god)`; `pertinetEssentiae` only at `(iBody, mind)`
 — outside the `ext`-pair 2p37 negates. All ten theorems fire

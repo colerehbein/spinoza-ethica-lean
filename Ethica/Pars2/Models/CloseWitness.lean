@@ -48,7 +48,7 @@
   `(iBody, god)` (2p34's God-referred adequate idea) and nowhere else.
   `communeOmnibusPartiToti` at `ext` only; `pertinetEssentiae` at
   `(iBody, mind)` only — OUTSIDE the `ext`-pair, so 2p37's negation is not
-  an empty-graph triviality. In the twelve other existing
+  an empty-graph triviality. In the thirteen other existing
   `Pars2World`-instantiating worlds the five new fields read `False`
   (added explicitly to each instance, 0 widened, 0 narrowed); no existing
   graph is touched anywhere.

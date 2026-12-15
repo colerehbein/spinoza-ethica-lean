@@ -754,9 +754,15 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       et distinctæ sed confusæ"* (Pars II anchor, verbatim,
       `texts/ethica2_la.txt`), 2p35's *"ideæ inadæquatæ sive mutilatæ et
       confusæ"* and 2p36's *"Ideæ inadæquatæ et confusæ"*. Held as a
-      primitive because the register has no confusion predicate: the
-      *claræ et distinctæ / confusæ* contrast is 2p28's own conclusion and
-      2p35's description of the ideas whose privation falsity is.
+      Pars II primitive — the *claræ et distinctæ / confusæ* contrast is
+      2p28's own conclusion and 2p35's description of the ideas whose
+      privation falsity is. **RECONCILIATION CORRECTION (L4)**: an earlier
+      draft of this doc said 'the register has no confusion predicate' —
+      FALSE: Pars III declares `ideaConfusa` (ont3-ideaConfusa, 3p59's
+      general affect definition) and Pars V `claramDistinctamIdeamFormat`
+      (ont5-*). `confusa` is a distinct Pars II field: NOT identified with
+      either, no register tie, different layer/anchor (2p28's contrast vs
+      3p59's definition vs 5p3's forming a clear distinct idea).
       **Vocabulary, no constraint**: nothing ties `confusa` to
       `¬ IdeaAdequata` — `IdeaAdequata` is D4's adequate idea, and
       2p36's *"adæquatæ sive claræ ac distinctæ ideæ"* is read as the
@@ -765,7 +771,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `cognitioPrimiGeneris` (2p40s2's classification is 2p41's priced
       bridge). *Mutilatæ* (2p35, 2p29c) is folded into the
       inadequate-and-confused description — no third status field.
-      **Reconciled (L4)**: distinct from `IdeaAdequata` (D4, a def),
+      **Reconciled (L4)**: distinct from `ideaConfusa` (Pars III,
+      ont3-ideaConfusa), `claramDistinctamIdeamFormat` (Pars V),
+      `IdeaAdequata` (D4, a def),
       `intrinsecasVeraeIdeae` (D4's intrinsic denominations), `Vera` /
       `Falsa` (2p32/2p35, truth-side predicates of an idea), and the
       three `cognitio…Generis` kind predicates (2p40s2's items, not
@@ -777,8 +785,10 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
   /-- `Falsa x` : "`x` (an idea) is false" — 2p33's *"propter quod falsæ
       dicuntur"* and 2p35's *"Falsitas consistit in cognitionis
       privatione quam ideæ inadæquatæ … involvunt"* (Pars II anchors).
-      Held as a primitive: the register's truth-side vocabulary was
-      `Vera` (2p32) alone, and **no principle ties them** — identifying
+      Held as a primitive: the register's truth-side vocabulary in Pars II was
+      `Vera` (2p32) alone (note `ideaFalsa` exists LATER, Pars IV,
+      ont4-ideaFalsa — `Falsa` is distinct from it, no register tie), and
+      **no principle ties them** — identifying
       `Falsa` with `¬ Vera`, or with `¬ IdeaAdequata`, would assert 2p35
       by abbreviation. 2p35's equivalence is its own priced §5 bridge;
       2p33's non-positivity claim runs on `formaFalsitatis`.
@@ -786,6 +796,7 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       the CloseWitness world reads `Falsa` and `Vera` independently, and
       discloses that the register has no complementarity between them).
       **Reconciled (L4)**: distinct from `Vera` (2p32, no tie),
+      `ideaFalsa` (Pars IV, ont4-ideaFalsa, no tie),
       `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), and
       `formaFalsitatis` (2p33's constituting predicate of a mode of
       thinking). Registry row ont2-Falsa. Consumed by 2p35's bridge
