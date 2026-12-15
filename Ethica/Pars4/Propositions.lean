@@ -1,8 +1,8 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars IV — De servitute humana
-  Propositions P4p1–P4p25 (the opening of Part IV through the freedom
-  arc's first block)
+  Propositions P4p1–P4p35 (the opening of Part IV through the
+  beginning of the freedom arc)
 
   Sources: texts/ethica4_la.txt (Latin Library, public domain);
   texts/en_part4_elwes.txt (Elwes 1883, public domain). Citation
@@ -10,7 +10,7 @@
 
   Pricing discipline (docs/TRANSPARENCY.md): every step the committed
   register cannot derive travels as a NAMED §5 hypothesis on the
-  consuming theorem, carries its GAP id (GAP-57), and is repeated at
+  consuming theorem, carries its GAP id (GAP-60), and is repeated at
   its registry row. The only Section III-style commitment of the
   opening is the STATED axiom of the part (`Pars4Axioms`,
   `ax41_nullaResSingularisPotentissima`, row 4a1 — a stated axiom, not
@@ -1630,6 +1630,544 @@ theorem prop_425_nemoSuumEsseAlteriusReiCausaConservat
     ∀ x : Thing, ¬ alteriusReiCausaConservareConatur m x := by
   intro x hx
   exact habsurdum m f x hh hf hx
+
+
+
+/-- **Prop. IV.26** — whatsoever we endeavour in obedience to reason is
+    nothing further than to understand; neither does the mind, in so far as
+    it makes use of reason, judge anything to be useful to it, save such
+    things as are conducive to understanding (registry row 4p26).
+
+    LA: *Quicquid ex ratione conamur, nihil aliud est quam intelligere nec
+    mens quatenus ratione utitur, aliud sibi utile esse judicat nisi id
+    quod ad intelligendum conducit.*
+    EN (Elwes): "Whatsoever we endeavour in obedience to reason is nothing
+    further than to understand; neither does the mind, in so far as it makes
+    use of reason, judge anything to be useful to it, save such things as
+    are conducive to understanding."
+
+    Demonstratio (quoted, close): *Conatus sese conservandi nihil est præter
+    ipsius rei essentiam (per propositionem 7 partis III) quæ quatenus talis
+    existit, vim habere concipitur ad perseverandum in existendo (per
+    propositionem 6 partis III) et ea agendum quæ ex data sua natura
+    necessario sequuntur (vide definitionem appetitus in scholio
+    propositionis 9 partis III). At rationis essentia nihil aliud est quam
+    mens nostra quatenus clare et distincte intelligit (vide ejus
+    definitionem in II scholio propositionis 40 partis II). Ergo (per
+    propositionem 40 partis II) quicquid ex ratione conamur, nihil aliud est
+    quam intelligere. Deinde quoniam hic mentis conatus quo mens quatenus
+    ratiocinatur suum esse conatur conservare, nihil aliud est quam
+    intelligere (per primam partem hujus) est ergo hic intelligendi conatus
+    (per corollarium propositionis 22 hujus) primum et unicum virtutis
+    fundamentum nec alicujus finis causa (per propositionem 25 hujus) res
+    intelligere conabimur sed contra mens quatenus ratiocinatur nihil sibi
+    bonum esse concipere poterit nisi id quod ad intelligendum conducit (per
+    definitionem 1 hujus).* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two conjoined limbs preserving the Latin's *nec*
+    (L7): the identity of *quicquid ex ratione conamur* with *intelligere*
+    is stated as a biconditional over the object (`hident`), as at P4p8/24;
+    the mind's *aliud sibi utile esse judicat nisi* is the guarded universal
+    `rationeUtitur m → ∀ x, judicatUtileSibi m x → adIntelligendumConducit x`
+    (`hutil`). Each bridge prices the demonstration's chain: 3p7/3p6
+    (conatus as essence), 3p9s (appetite def.), 2p40s2 (ratio's definition),
+    2p40 (reason's essence is understanding), 4p22c (DEFERRED, row 4p22c)
+    and 4p25 (the *nec alicujus finis causa* step), D1 (the *nihil sibi bonum
+    … concipere* step). **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites 4p25 (*per propositionem 25 hujus*) and 4p22c
+    (deferred, row 4p22c) and 2p40, but none is called: the theorem's shape
+    is the two-limb packaging and the steps are priced in `hident`/`hutil`.
+    **Not carried (disclosed)**: the *quatenus* respects (*ex ratione*,
+    *quatenus ratione utitur*) are built into `exRationeConatur` and
+    `rationeUtitur` rather than a respect operator; *necessario* in the
+    demonstration is priced in the bridges; *nihil aliud … quam* is the
+    biconditional and `intelligere`'s object place is disclosed in
+    `intelligit`. **NAME VS CONCLUSION (flagged)**: the name takes the
+    proposition's first clause (*ex ratione nihil aliud quam intelligere*);
+    the conclusion also carries the second clause (*nec … nisi id quod ad
+    intelligendum conducit*). No scholium or corollary at P4p26 (verified).
+    Registry row 4p26. -/
+theorem prop_426_exRationeNihilAliudQuamIntelligere
+    (m : Thing)
+    (hident : ∀ (m' x' : Thing), exRationeConatur x' m' ↔ intelligit m' x')
+    (hutil : ∀ (m' x' : Thing), rationeUtitur m' → judicatUtileSibi m' x' →
+      adIntelligendumConducit x') :
+    (∀ x : Thing, exRationeConatur x m ↔ intelligit m x) ∧
+      (rationeUtitur m → ∀ x : Thing, judicatUtileSibi m x →
+        adIntelligendumConducit x) :=
+  ⟨fun x => hident m x, fun hr x hx => hutil m x hr hx⟩
+
+/-- **Prop. IV.27** — we know nothing to be certainly good or evil, save
+    such things as really conduce to understanding, or such as are able to
+    hinder us from understanding (registry row 4p27).
+
+    LA: *Nihil certo scimus bonum aut malum esse nisi id quod ad
+    intelligendum revera conducit vel quod impedire potest quominus
+    intelligamus.*
+    EN (Elwes): "We know nothing to be certainly good or evil, save such
+    things as really conduce to understanding, or such as are able to hinder
+    us from understanding."
+
+    Demonstratio (quoted, close): *Mens quatenus ratiocinatur nihil aliud
+    appetit quam intelligere nec aliud sibi utile esse judicat nisi id quod
+    ad intelligendum conducit (per propositionem præcedentem). At mens (per
+    propositiones 41 et 43 partis II, cujus etiam scholium vide) rerum
+    certitudinem non habet nisi quatenus ideas habet adæquatas sive (quod
+    per scholia propositionis 40 partis II idem est) quatenus ratiocinatur;
+    ergo nihil certo scimus bonum esse nisi id quod ad intelligendum revera
+    conducit et contra id malum quod impedire potest quominus intelligamus.*
+    Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the guarded disjunction
+    `reveraConducitAdIntelligendum x ∨ impeditIntelligere x` under the
+    epistemic premise `certoScimusBonumAutMalum x`, derived by one §5 bridge
+    `hstep` that prices the demonstration's chain: P4p26's *nihil aliud
+    appetit quam intelligere* (mechanised as
+    `prop_426_exRationeNihilAliudQuamIntelligere`, NOT called: its
+    two-limb shape does not supply this theorem's premise; disclosed, L5),
+    2p41/2p43 (the mind's certainty only from adequate ideas / reason), and
+    2p40s2 (adequate ideas ≡ reason). **EPISTEMIC (L9)**: the certainty
+    wrapper is `certoScimusBonumAutMalum` and the *revera* is retained in
+    `reveraConducitAdIntelligendum` (L7); the conclusion is a knowledge
+    claim, not an ontic good/evil predicate. **The *nisi* is an implication**
+    (the text's *nihil … nisi* = only if), not a biconditional (L7); the
+    *vel* is the Latin disjunction `∨`. **Not carried (disclosed)**: no
+    epistemic modality operator over propositions; *nobis* is prose-only
+    (as at D1/D2). **NAME VS CONCLUSION (flagged)**: the name uses the
+    text's *nisi ad intelligendum*; the conclusion is the guarded disjunction
+    (with *revera* on the positive limb and *impedit* on the negative limb).
+    No scholium or corollary at P4p27 (verified). Registry row 4p27. -/
+theorem prop_427_certoScimusNisiAdIntelligendum
+    (x : Thing)
+    (hscimus : certoScimusBonumAutMalum x)
+    (hstep : ∀ x' : Thing, certoScimusBonumAutMalum x' →
+      reveraConducitAdIntelligendum x' ∨ impeditIntelligere x') :
+    reveraConducitAdIntelligendum x ∨ impeditIntelligere x :=
+  hstep x hscimus
+
+/-- **Prop. IV.28** — the mind's highest good is the knowledge of God, and
+    the mind's highest virtue is to know God (registry row 4p28).
+
+    LA: *Summum mentis bonum est Dei cognitio et summa mentis virtus Deum
+    cognoscere.*
+    EN (Elwes): "The mind's highest good is the knowledge of God, and the
+    mind's highest virtue is to know God."
+
+    Demonstratio (quoted, close): *Summum quod mens intelligere potest, Deus
+    est hoc est (per definitionem 6 partis I) Ens absolute infinitum et sine
+    quo (per propositionem 15 partis I) nihil esse neque concipi potest
+    adeoque (per propositiones 26 et 27 hujus) summum mentis utile sive (per
+    definitionem 1 hujus) bonum est Dei cognitio. Deinde mens quatenus
+    intelligit eatenus tantum agit (per propositiones 1 et 3 partis III) et
+    eatenus tantum (per propositionem 23 hujus) potest absolute dici quod ex
+    virtute agit. Est igitur mentis absoluta virtus intelligere. At summum
+    quod mens intelligere potest, Deus est (ut jam jam demonstravimus). Ergo
+    mentis summa virtus est Deum intelligere seu cognoscere.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: both clauses are biconditionals between the
+    superlative predicates and the God-cognition predicates
+    (`summumMentisBonum b ↔ deiCognitio b`, `summaMentisVirtus m ↔
+    deumCognoscit m`), each direction priced by a §5 bridge (`hbonum`,
+    `hvirtus`); the bridges carry 1d6/1p15 (God as absolutely infinite being),
+    P4p26/27 (the highest useful/bonum step), D1, 3p1/3p3 (mind acts insofar
+    as it understands) and P4p23 (absolute virtue). **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites P4p26 and P4p27 and P4p23; none is
+    called — P4p26/27 state different forms and P4p23's inadequate-ideas
+    machinery would be inert; all are priced in the bridges. **THE
+    SUPERLATIVES ARE RETAINED (L7/L11)**: *summum* and *summa* are in the field
+    names `summumMentisBonum` / `summaMentisVirtus`, not weakened to a thin
+    good/virtue; the fields are predications, and neither a uniqueness operator
+    nor a definite description is encoded (disclosed). **THE TEXT'S *seu* IS
+    RECORDED**: the demonstration's *Deum intelligere seu cognoscere* is
+    quoted; `deumCognoscit` and `intelligit` are separate fields, not
+    identified (L8, disclosed). **NAME VS CONCLUSION (flagged)**: the name
+    abbreviates the two superlative claims; the conclusion is the pair of
+    predication-level biconditionals, not a uniqueness statement about a
+    definite highest good. No scholium or corollary at P4p28 (verified).
+    Registry row 4p28. -/
+theorem prop_428_summumBonumSummaVirtus
+    (b m : Thing)
+    (hbonum : ∀ b' : Thing, summumMentisBonum b' ↔ deiCognitio b')
+    (hvirtus : ∀ m' : Thing, summaMentisVirtus m' ↔ deumCognoscit m') :
+    (summumMentisBonum b ↔ deiCognitio b) ∧
+      (summaMentisVirtus m ↔ deumCognoscit m) :=
+  ⟨hbonum b, hvirtus m⟩
+
+/-- **Prop. IV.29** — no individual thing, which is entirely different from
+    our own nature, can help or check our power of activity, and absolutely
+    nothing can do us good or harm, unless it has something in common with
+    our nature (registry row 4p29).
+
+    LA: *Res quæcunque singularis cujus natura a nostra prorsus est diversa,
+    nostram agendi potentiam nec juvare nec coercere potest et absolute res
+    nulla potest nobis bona aut mala esse nisi commune aliquid nobiscum
+    habeat.*
+    EN (Elwes): "No individual thing, which is entirely different from our
+    own nature, can help or check our power of activity, and absolutely
+    nothing can do us good or harm, unless it has something in common with
+    our nature."
+
+    Demonstratio (quoted, close): *Cujuscunque rei singularis et consequenter
+    (per corollarium propositionis 10 partis II) hominis potentia qua existit
+    et operatur, non determinatur nisi ab alia re singulari (per
+    propositionem 28 partis I) cujus natura (per propositionem 6 partis II)
+    per idem attributum debet intelligi per quod natura humana concipitur.
+    Nostra igitur agendi potentia quomodocunque ea concipiatur, determinari et
+    consequenter juvari vel coerceri potest potentia alterius rei singularis
+    quæ aliquid commune nobiscum habet et non potentia rei cujus natura a
+    nostra prorsus est diversa et quia id bonum aut malum vocamus quod causa
+    est lætitiæ aut tristitiæ (per propositionem 8 hujus) hoc est (per
+    scholium propositionis 11 partis III) quod nostram agendi potentiam auget
+    vel minuit, juvat vel coercet, ergo res cujus natura a nostra prorsus est
+    diversa nobis neque bona neque mala esse potest.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two conjoined limbs (L7 *et*). Limb 1 is the
+    triply-guarded conjunction `ResSingularis x → naturaDiversa x m → ¬
+    juvatAgendiPotentiam x m ∧ ¬ coercetAgendiPotentiam x m`, the negation
+    of *nec juvare nec coercere potest* (L7: *nec … nec* as two negated
+    conjuncts). Its bridges price the demonstration: `hnoCommune` (a nature
+    wholly different has nothing common — 1p28/2p6) and `hnoJuvat` (what has
+    no commonality can neither aid nor check our power — 3p11s; *potest* is
+    the bridge's licence, no modality field). Limb 2 is the guarded universal
+    `(Bonum x ∨ MalumIV x) → communeHabetCumNatura x m`; `hcommune` prices
+    the contrapositive demonstration (P4p8's bonum/malum through joy/sadness
+    and 3p11s). **Not carried (disclosed)**: *absolute* in *absolute res
+    nulla* is prose (the universal's unrestricted form is the quantifier over
+    all `x`, no separate operator); the *quomodocunque* and *prorsus* are
+    carried by the fields' names; *nobis* is the generic second argument `m`.
+    **No CONSUMED claim (L5)**: P4p28/P4p8 are not called; their steps are
+    priced in the bridges. **NAME VS CONCLUSION (flagged)**: the name covers
+    the first limb; the conclusion conjoins both limbs. No scholium or
+    corollary at P4p29 (verified). Registry row 4p29. -/
+theorem prop_429_naturaDiversaNecJuvatNecCoercet
+    (m : Thing)
+    (hnoCommune : ∀ x : Thing, naturaDiversa x m →
+      ¬ communeHabetCumNatura x m)
+    (hnoJuvat : ∀ x : Thing, ResSingularis x →
+      ¬ communeHabetCumNatura x m →
+      ¬ (juvatAgendiPotentiam x m ∨ coercetAgendiPotentiam x m))
+    (hcommune : ∀ x : Thing, (Bonum x ∨ MalumIV x) →
+      communeHabetCumNatura x m) :
+    (∀ x : Thing, ResSingularis x → naturaDiversa x m →
+      ¬ juvatAgendiPotentiam x m ∧ ¬ coercetAgendiPotentiam x m) ∧
+      (∀ x : Thing, (Bonum x ∨ MalumIV x) → communeHabetCumNatura x m) := by
+  refine ⟨?_, fun x hx => hcommune x hx⟩
+  intro x hs hd
+  have hn := hnoJuvat x hs (hnoCommune x hd)
+  exact ⟨fun hj => hn (Or.inl hj), fun hc => hn (Or.inr hc)⟩
+
+/-- **Prop. IV.30** — a thing cannot be bad for us through the quality which
+    it has in common with our nature, but it is bad for us in so far as it
+    is contrary to our nature (registry row 4p30).
+
+    LA: *Res nulla per id quod cum nostra natura commune habet, potest esse
+    mala sed quatenus nobis mala est eatenus est nobis contraria.*
+    EN (Elwes): "A thing cannot be bad for us through the quality which it
+    has in common with our nature, but it is bad for us in so far as it is
+    contrary to our nature."
+
+    Demonstratio (quoted, close): *Id malum vocamus quod causa est tristitiæ
+    (per propositionem 8 hujus) hoc est (per ejus definitionem, quam vide in
+    scholio propositionis 11 partis III) quod nostram agendi potentiam
+    minuit vel coercet. Si igitur res aliqua per id quod nobiscum habet
+    commune, nobis esset mala, posset ergo res id ipsum quod nobiscum commune
+    habet, minuere vel coercere, quod (per propositionem 4 partis III) est
+    absurdum. Nulla igitur res per id quod nobiscum commune habet, potest
+    nobis esse mala sed contra quatenus mala est hoc est (ut jam jam
+    ostendimus) quatenus nostram agendi potentiam minuere vel coercere potest
+    eatenus (per propositionem 5 partis III) nobis est contraria.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two conjoined limbs (L7 *sed* as the contrast:
+    no evil-through-commonality, and evil→contrary). Limb 1 is
+    `∀ x, ¬ malumPerCommune x m`, the *per id quod … commune habet* respect
+    reified in `malumPerCommune` (disclosed at the field; the register has no
+    *per*-operator); its bridge `hno` is the demonstration's reductio (3p4:
+    the shared nature cannot destroy/check itself; 3p11s/P4p8: evil is
+    power-decrease/coercion) at the given nature `m`. Limb 2 is
+    `∀ x, MalumIV x → contrarius x m`; `hmalumCoercet` (P4p8/3p11s: evil is
+    coercion of our power) and `hcontr` (3p5: what coerces is contrary) price
+    the *eatenus* step. **Disclosed**: `hmalumCoercet`/`hcontr` are stated at
+    the given `m` (our nature), mirroring the text's *nobis*; the
+    *quatenus … eatenus* respect is not a separate operator; the relation
+    `malumPerCommune` is inhabited in the witness off the theorem's subject
+    and empty at it (disclosed in the witness header). **No CONSUMED claim
+    (L5)**: P4p8 is not called; priced. **NAME VS CONCLUSION (flagged)**:
+    the name covers limb 1; the conclusion adds the *contraria* limb, and
+    limb 2 is a direct instantiation of its bridge (packaging disclosed under
+    L2). No scholium or corollary at P4p30 (verified). Registry row 4p30. -/
+theorem prop_430_nullaResPerCommuneMala
+    (m : Thing)
+    (hno : ∀ x : Thing, malumPerCommune x m → False)
+    (hmalumCoercet : ∀ x : Thing, MalumIV x → coercetAgendiPotentiam x m)
+    (hcontr : ∀ x : Thing, coercetAgendiPotentiam x m → contrarius x m) :
+    (∀ x : Thing, ¬ malumPerCommune x m) ∧
+      (∀ x : Thing, MalumIV x → contrarius x m) :=
+  ⟨fun x hx => hno x hx, fun x hx => hcontr x (hmalumCoercet x hx)⟩
+
+/-- **Prop. IV.31** — in so far as a thing is in harmony with our nature,
+    it is necessarily good (registry row 4p31).
+
+    LA: *Quatenus res aliqua cum nostra natura convenit eatenus necessario
+    bona est.*
+    EN (Elwes): "In so far as a thing is in harmony with our nature, it is
+    necessarily good."
+
+    Demonstratio (quoted, close): *Quatenus enim res aliqua cum nostra natura
+    convenit, non potest (per propositionem præcedentem) esse mala. Erit
+    ergo necessario vel bona vel indifferens. Si hoc ponatur nempe quod neque
+    bona sit neque mala, nihil ergo (per definitionem 1 hujus) ex ipsius
+    natura sequetur quod nostræ naturæ conservationi inservit hoc est (per
+    hypothesin) quod ipsius rei naturæ conservationi inservit sed hoc est
+    absurdum (per propositionem 6 partis III); erit ergo quatenus cum nostra
+    natura convenit, necessario bona.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the *quatenus … eatenus* is the implication
+    `naturaConvenit x m → Bonum x`; `hnonmalum` prices the cited P4p30 step
+    (*per propositionem præcedentem*: agrees in nature ⇒ not evil) and
+    `hnecessary` prices the dilemma *bona aut indifferens* with D1 (the
+    *nihil ex ipsius natura …* step) and 3p6 (*absurdum*). **No CONSUMED
+    claim (L5, disclosed)**: P4p30 is not called — its conclusion
+    (`¬ malumPerCommune` and `MalumIV → contrarius`) does not directly yield
+    `¬ MalumIV` for the agree-in-nature case; the step is priced in
+    `hnonmalum`. **THE VOCABULARY IS DISTINCT (L4)**: `naturaConvenit` is a
+    new field, not Pars I `sameNature`, not the A6 idea–ideate *convenire*
+    (`objContinetur`/`ideaOf`), not P3p16 `similis` or `eiusdemClassis` or
+    `communeHabetCumNatura` — reconciliation recorded at the field and row.
+    **Not carried (disclosed)**: the *quatenus* respect and *necessario* are
+    not operators (the necessity lives in the bridge); *indifferens* is the
+    dilemma's excluded middle priced in `hnecessary`. **NAME VS CONCLUSION
+    (flagged)**: the name states *natura convenire ⇒ bonum*; the conclusion
+    is the predication at the given pair. **Corollary 4p31c** (*quo res
+    aliqua magis cum nostra natura convenit, eo nobis est utilior seu magis
+    bona et contra …*) is deferred — row 4p31c. Registry row 4p31. -/
+theorem prop_431_naturaConvenitNecessarioBonum
+    (x m : Thing)
+    (hconv : naturaConvenit x m)
+    (hnonmalum : ∀ x' m' : Thing, naturaConvenit x' m' → ¬ MalumIV x')
+    (hnecessary : ∀ x' m' : Thing, naturaConvenit x' m' → ¬ MalumIV x' →
+      Bonum x') :
+    Bonum x :=
+  hnecessary x m hconv (hnonmalum x m hconv)
+
+/-- **Prop. IV.32** — in so far as men are a prey to passion, they cannot,
+    in that respect, be said to be naturally in harmony (registry row 4p32).
+
+    LA: *Quatenus homines passionibus sunt obnoxii, non possunt eatenus dici
+    quod natura conveniant.*
+    EN (Elwes): "In so far as men are a prey to passion, they cannot, in that
+    respect, be said to be naturally in harmony."
+
+    Demonstratio (quoted, close): *Quæ natura convenire dicuntur, potentia
+    convenire intelliguntur (per propositionem 7 partis III) non autem
+    impotentia seu negatione et consequenter (vide scholium propositionis 3
+    partis III) neque etiam passione; quare homines quatenus passionibus sunt
+    obnoxii, non possunt dici quod natura conveniant.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is `¬ naturaConvenit m n` for two
+    men under the person-level `passionibusObnoxius` premises; one §5 bridge
+    `hno` prices the demonstration's chain: 3p7 (agreement in nature is
+    agreement in power, not in impotence/negation), 3p3s (passion is
+    impotence). **THE VOCABULARY IS DISTINCT (L4)**: `naturaConvenit` vs
+    Pars I `sameNature` / A6 `objContinetur` / `similis` / `eiusdemClassis`
+    / `communeHabetCumNatura`; `passionibusObnoxius` is a person-level
+    predicate distinct from P3 `Passio` — reconciliation at fields and rows.
+    **Not carried (disclosed)**: *dici* ("be said") has no operator (the
+    conclusion is the negation directly); the *quatenus* respect is the
+    implication's guard; the plural *homines* is the pair `m n`; `passionibusObnoxius` is a person-level predicate, so no separate `Homo` premise is taken (disclosed, L11). **L2
+    DISCLOSURE**: the bridge `hno` has the conclusion's pointwise shape at
+    the given pair (single-bridge packaging; no limb repeats a premise as a
+    conjunct). **No CONSUMED claim (L5)**: 3p7/3p3s are not mechanised calls
+    here; priced. **NAME VS CONCLUSION (flagged)**: the name says
+    *passionibus obnoxii non conveniunt*; the conclusion is that same
+    negation at the pair, under Homo premises. **Scholium 4p32n** (*qui enim
+    ait album et nigrum in eo solummodo convenire quod neutrum sit rubrum …*)
+    is deferred — row 4p32n. Registry row 4p32. -/
+theorem prop_432_passioneObnoxiiNonConveniunt
+    (m n : Thing)
+    (hpm : passionibusObnoxius m) (hpn : passionibusObnoxius n)
+    (hno : ∀ m' n' : Thing, passionibusObnoxius m' →
+      passionibusObnoxius n' → ¬ naturaConvenit m' n') :
+    ¬ naturaConvenit m n :=
+  hno m n hpm hpn
+
+/-- **Prop. IV.33** — men can differ in nature, in so far as they are
+    assailed by those emotions, which are passions, or passive states; and
+    to this extent one and the same man is variable and inconstant
+    (registry row 4p33).
+
+    LA: *Homines natura discrepare possunt quatenus affectibus qui passiones
+    sunt, conflictantur et eatenus etiam unus idemque homo varius est et
+    inconstans.*
+    EN (Elwes): "Men can differ in nature, in so far as they are assailed by
+    those emotions, which are passions, or passive states; and to this extent
+    one and the same man is variable and inconstant."
+
+    Demonstratio (quoted, close): *Affectuum natura seu essentia non potest
+    per solam nostram essentiam seu naturam explicari (per definitiones 1 et
+    2 partis III) sed potentia hoc est (per propositionem 7 partis III)
+    natura causarum externarum cum nostra comparata definiri debet; unde fit
+    ut uniuscujusque affectus tot species dentur quot sunt species objectorum
+    a quibus afficimur (vide propositionem 56 partis III) et ut homines ab
+    uno eodemque objecto diversimode afficiantur (vide propositionem 51
+    partis III) atque eatenus natura discrepent et denique ut unus idemque
+    homo (per eandem propositionem 51 partis III) erga idem objectum
+    diversimode afficiatur atque eatenus varius sit etc.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two conjoined limbs (L7 *et eatenus etiam*):
+    limb 1 `naturaDiscrepat m n` from the two conflicted men (`hdiscrepat`
+    prices 3d1/3d2 that an affect's nature is not explained by our essence
+    alone, 3p7 external causes, 3p56 affect-species, 3p51 same object
+    differently affecting men); limb 2 `homoVarius m ∧ homoInconstans m`
+    (`hvarius` prices 3p51's *unus idemque homo … erga idem objectum
+    diversimode afficiatur*). **VOCABULARY (L4)**: `naturaDiscrepat` is a
+    new field distinct from `naturaDiversa` (P4p29's *prorsus diversa*),
+    `naturaConvenit`, `similis` (not defined as the negation of
+    `naturaConvenit`, disclosed); `affectibusPassionumConflictatur` is
+    person-level and distinct from P3 `Passio`/`contrarius`/`opponitur`;
+    *animi fluctuatio* is the deferred 3p17n (not identified, disclosed);
+    `homoVarius`/`homoInconstans` are man-level and distinct from P3's
+    affect-level `inconstans` (no silent type-shift, L8). **Not carried
+    (disclosed)**: *possunt* ("can") is the bridge's conditional licence, no
+    modality operator; the *quatenus* respect is the guard; *unus idemque*
+    is the same variable `m` in both limbs, not an identity operator. **No
+    CONSUMED claim (L5)**: 3p7/3p51/3p56 are priced, not called. **NAME VS
+    CONCLUSION (flagged)**: the name covers limb 1 (*homines natura
+    discrepare possunt*); the conclusion adds the *varius et inconstans*
+    limb at `m`. No scholium or corollary at P4p33 (verified). Registry row
+    4p33. -/
+theorem prop_433_hominesNaturaDiscreparePossunt
+    (m n : Thing) (hm : Homo m) (hn : Homo n)
+    (hcm : affectibusPassionumConflictatur m)
+    (hcn : affectibusPassionumConflictatur n)
+    (hdiscrepat : ∀ m' n' : Thing, Homo m' → Homo n' →
+      affectibusPassionumConflictatur m' → affectibusPassionumConflictatur n' →
+      naturaDiscrepat m' n')
+    (hvarius : ∀ m' : Thing, Homo m' →
+      affectibusPassionumConflictatur m' →
+      homoVarius m' ∧ homoInconstans m') :
+    naturaDiscrepat m n ∧ (homoVarius m ∧ homoInconstans m) :=
+  ⟨hdiscrepat m n hm hn hcm hcn, hvarius m hm hcm⟩
+
+/-- **Prop. IV.34** — in so far as men are assailed by emotions which are
+    passions, they can be contrary one to another (registry row 4p34).
+
+    LA: *Quatenus homines affectibus qui passiones sunt, conflictantur,
+    possunt invicem esse contrarii.*
+    EN (Elwes): "In so far as men are assailed by emotions which are
+    passions, they can be contrary one to another."
+
+    Demonstratio (quoted, close): *Homo exempli gratia Petrus potest esse
+    causa ut Paulus contristetur propterea quod aliquid habet simile rei quam
+    Paulus odit (per propositionem 16 partis III) vel propterea quod Petrus
+    solus re aliqua potitur quam ipse Paulus etiam amat (vide propositionem
+    32 partis III cum ejusdem scholio) vel ob alias causas (harum præcipuas
+    vide in scholio propositionis 55 partis III) atque adeo inde fiet (per
+    definitionem 7 affectuum) ut Paulus Petrum odio habeat et consequenter
+    facile fiet (per propositionem 40 partis III cum ejus scholio) ut Petrus
+    Paulum contra odio habeat atque adeo (per propositionem 39 partis III) ut
+    invicem malum inferre conentur hoc est (per propositionem 30 hujus) ut
+    invicem sint contrarii. At affectus tristitiæ semper passio est (per
+    propositionem 59 partis III); ergo homines quatenus conflictantur
+    affectibus qui passiones sunt, possunt invicem esse contrarii.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is `contrarius m n` for two
+    conflicted men; one §5 bridge `hcontr` prices the demonstration's chain
+    (3p16 similar-object cause of sadness, 3p32/3p55s possession cases,
+    affect def. 7 *odium*, 3p40s mutual hatred, 3p39 reciprocal harm, 3p59
+    sadness always a passion, and the cited P4p30's *invicem contrarii*
+    step). **No CONSUMED claim (L5, disclosed)**: the demonstration cites
+    *per propositionem 30 hujus* (mechanised as
+    `prop_430_nullaResPerCommuneMala`), but that theorem's conclusion
+    (`¬ malumPerCommune` and `MalumIV → contrarius`) does not supply
+    `contrarius m n` for conflicted men; the P4p30 step is priced in
+    `hcontr`. **VOCABULARY (L4)**: `contrarius` is a distinct field (not
+    `opponitur`, not D5 `ContrariiAffectus`, not `aversatur`); the
+    reciprocal *invicem* is the pair argument order (no symmetry committed);
+    *possunt* is the bridge's conditional licence, no modality operator.
+    **NAME VS CONCLUSION (flagged)**: the name states *invicem esse
+    contrarii*; the conclusion is `contrarius m n` under the conflicted-men
+    premises. **Scholium 4p34n** (*Dixi quod Paulus odio Petrum habeat …*)
+    is deferred — row 4p34n. Registry row 4p34. -/
+theorem prop_434_hominesInvicemContrarii
+    (m n : Thing) (hm : Homo m) (hn : Homo n)
+    (hcm : affectibusPassionumConflictatur m)
+    (hcn : affectibusPassionumConflictatur n)
+    (hcontr : ∀ m' n' : Thing, Homo m' → Homo n' →
+      affectibusPassionumConflictatur m' → affectibusPassionumConflictatur n' →
+      contrarius m' n') :
+    contrarius m n :=
+  hcontr m n hm hn hcm hcn
+
+/-- **Prop. IV.35** — in so far only as men live in obedience to reason, do
+    they always necessarily agree in nature (registry row 4p35).
+
+    LA: *Quatenus homines ex ductu rationis vivunt eatenus tantum natura
+    semper necessario conveniunt.*
+    EN (Elwes): "In so far only as men live in obedience to reason, do they
+    always necessarily agree in nature."
+
+    Demonstratio (quoted, close): *Quatenus homines affectibus qui passiones
+    sunt, conflictantur, possunt esse natura diversi (per propositionem 33
+    hujus) et invicem contrarii (per propositionem præcedentem). Sed eatenus
+    homines tantum agere dicuntur quatenus ex ductu rationis vivunt (per
+    propositionem 3 partis III) atque adeo quicquid ex humana natura quatenus
+    ratione definitur, sequitur id (per definitionem 2 partis III) per solam
+    humanam naturam tanquam per proximam suam causam debet intelligi. Sed
+    quia unusquisque ex suæ naturæ legibus id appetit quod bonum et id
+    amovere conatur quod malum esse judicat (per propositionem 19 hujus) et
+    cum præterea id quod ex dictamine rationis bonum aut malum esse
+    judicamus, necessario bonum aut malum sit (per propositionem 41 partis
+    II). Ergo homines quatenus ex ductu rationis vivunt eatenus tantum ea
+    necessario agunt quæ humanæ naturæ et consequenter unicuique homini
+    necessario bona sunt hoc est (per corollarium propositionis 31 hujus) quæ
+    cum natura uniuscujusque hominis conveniunt atque adeo homines etiam
+    inter se quatenus ex ductu rationis vivunt, necessario semper conveniunt.*
+    Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is `naturaConvenit m n` for two
+    men who act from reason; one §5 bridge `hconv` prices the demonstration's
+    chain (P4p33/P4p34 contrasted, 3p3/3d2 acting under reason, P4p19's
+    bonum/malum judgment, 2p41's rational judgment necessary, corollary 4p31c
+    DEFERRED row 4p31c). **`exDuctuRationisAgit` HOMES *ex ductu rationis
+    vivunt***: P4p24's field folds *agere, vivere, suum esse conservare* on
+    the text's own *hæc tria idem significant* (D35, disclosed at the field);
+    no new field for *vivere*. **No CONSUMED claim (L5, disclosed)**: the
+    demonstration cites P4p33 (*per propositionem 33*) and P4p34 (*per
+    propositionem præcedentem*), mechanised as `prop_433_…` and `prop_434_…`,
+    but their conclusions are about `naturaDiscrepat`/`contrarius`, not
+    `naturaConvenit`; their steps are priced in `hconv` (P4p33/34 are NOT
+    called). **Not carried (disclosed)**: *tantum* ("only") and the
+    *quatenus … eatenus* respect are not operators (the guarded implication
+    is the text's form; no converse committed); *semper* (always) and
+    *necessario* (necessarily) are no temporal/modal operators, the
+    unconditional universal is the reading and the necessity is priced in the
+    bridge. **NAME VS CONCLUSION (flagged)**: the name states *ex ductu
+    rationis conveniunt*; the conclusion is that predication at the pair
+    under Homo and reason premises (the *semper necessario* not a modal).
+    **Corollary 4p35c1** (*Nihil singulare in rerum natura datur quod homini
+    sit utilius quam homo qui ex ductu rationis vivit …*), **Corollary
+    4p35c2** (*Cum maxime unusquisque homo suum sibi utile quærit, tum maxime
+    homines sunt sibi invicem utiles …*) and **Scholium 4p35n** (*Quæ modo
+    ostendimus, ipsa etiam experientia quotidie …*) are deferred — rows
+    4p35c1, 4p35c2, 4p35n. Registry row 4p35. -/
+theorem prop_435_exDuctuRationisConveniunt
+    (m n : Thing) (hm : Homo m) (hn : Homo n)
+    (hrm : exDuctuRationisAgit m) (hrn : exDuctuRationisAgit n)
+    (hconv : ∀ m' n' : Thing, Homo m' → Homo n' →
+      exDuctuRationisAgit m' → exDuctuRationisAgit n' →
+      naturaConvenit m' n') :
+    naturaConvenit m n :=
+  hconv m n hm hn hrm hrn
 
 
 end Ethica.Pars4

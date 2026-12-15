@@ -5,7 +5,7 @@
 
   The finding (kernel-checked): the Pars IV vocabulary fields, the
   opening definitions/axiom/propositions and the P4p7–P4p15 vocabulary
-  are simultaneously satisfiable on one finite fifteen-element world
+  are simultaneously satisfiable on one finite sixteen-element world
   `P4w`, with the definitions inhabited and all fifteen propositions
   fired non-vacuously. No vacuous falsity-elimination step is used to
   discharge a conclusion: every proposition witness supplies real
@@ -18,7 +18,7 @@
   `CausalAxioms`, `Pars2Axioms`, `Pars2Comprehension`,
   `Pars2Individuation`) is instantiated; it shows joint satisfiability
   of the vocabulary/definitions/axiom and non-vacuous firing of the
-  fifteen theorems, not textual adequacy; the graphs are deliberately
+  propositions, not textual adequacy; the graphs are deliberately
   narrow and coarse, not claims about the text.
 
   Graphs widened or added for the P4p7–P4p15 witnesses (all disclosed,
@@ -60,7 +60,8 @@
 
   Theorems registered (kind `model`, Pars IV): `pars4DefinitionsInhabited`,
   `witness_41`–`witness_46` (the opening), `witness_47`–`witness_415`
-  (P4p7–P4p15) and `witness_416`–`witness_425` (P4p16–P4p25).
+  (P4p7–P4p15), `witness_416`–`witness_425` (P4p16–P4p25) and
+  `witness_426`–`witness_435` (P4p26–P4p35).
 
   Graphs widened or added for the P4p16–P4p25 witnesses (all disclosed,
   none a claim about Spinoza): `aversatur` (`mindW`/`badW`) and `cupit`
@@ -93,7 +94,38 @@
   `(x = cupW ∨ x = thingW)` ignores its second argument `y`, so
   `witness_418`'s `potentior cupW thingW` fires through that disjunct
   alone (its bridge proof never uses `hl`/`ht`).
--/
+
+  Graphs added or widened for the P4p26–P4p35 witnesses (all disclosed,
+  none a claim about Spinoza): the world gains a second element `mind2W`
+  (not a `Homo`; it is the subject of the P4p32 passion witness, so the
+  P4p32 disagreement is at `mind2W` while the P4p35 agreement is at
+  `mindW` — this avoids asking one element to agree and not agree in
+  nature); `certoScimusUtile` is widened from `goodW` to `goodW ∨ mindW`
+  (so `Bonum mindW` holds for the P4p31/P4p35 witness; disclosed coarse);
+  all twenty-four new fields are narrow graphs around `mindW`:
+  `exRationeConatur`/`intelligit` on `(thingW, mindW)`,
+  `adIntelligendumConducit` at `thingW` and `judicatUtileSibi` at
+  `(mindW, thingW)`, `rationeUtitur mindW`, `certoScimusBonumAutMalum` on
+  `goodW ∨ badW`, `reveraConducitAdIntelligendum goodW`,
+  `impeditIntelligere badW`, `summumMentisBonum`/`deiCognitio` at
+  `trueW`, `summaMentisVirtus`/`deumCognoscit` at `mindW`, `naturaDiversa`
+  on `(thingW, mindW)`, `juvatAgendiPotentiam goodW mindW`,
+  `coercetAgendiPotentiam badW mindW`, `communeHabetCumNatura` on
+  `{goodW, mindW, badW} × {mindW}`, `malumPerCommune` on `(badW, bodyW)`
+  (inhabited OFF-SUBJECT — it is empty at `mindW`, which is the content of
+  P4p30; disclosed), `contrarius` on `(badW, mindW)` and the four
+  `{mindW, mind2W} × {mindW, mind2W}` pairs, `naturaConvenit` on
+  `(goodW, mindW)` and `(mindW, mindW)`, `passionibusObnoxius mind2W`,
+  `naturaDiscrepat` on the four `{mindW, mind2W} × {mindW, mind2W}` pairs,
+  `affectibusPassionumConflictatur`/`homoVarius`/`homoInconstans` on
+  `mindW ∨ mind2W`. Every theorem `witness_426`–`witness_435` fires with
+  its hypothesised predicates inhabited (P4p27 at `goodW`; P4p31 at
+  `(goodW, mindW)`; P4p33/34 at `mindW`; P4p35 at `(mindW, mindW)`).
+  Disclosed: `passionibusObnoxius` at `mind2W` is inhabited while
+  `mind2W` is not a `Homo` and P4p32 carries no `Homo` premise (the
+  person-level predicate itself is the subject); `malumPerCommune` is
+  inhabited only off-subject. -/
+
 import Ethica.Pars4.Propositions
 
 namespace Ethica.Pars4.Models.Witness
@@ -101,18 +133,18 @@ namespace Ethica.Pars4.Models.Witness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars3 Ethica.Pars4
 open EthicaWorld Pars2World Pars3World Pars4World
 
-/-! ## The fifteen-element world -/
+/-! ## The sixteen-element world -/
 
 /-- The witness universe: `godW` (the substance), `mindW` (the human
     mind/person), `bodyW` (its body / the other singular thing in the
     axiom cycle), `thingW`, `changeW` (a change), `goodW`, `badW`,
     `falseW` / `trueW` (ideas), `posW` / `badPosW` (positive contents),
     `affW1` / `affW2` (two affects/emotions), `cupW` (a desire, for
-    `Finis`/`Cupiditas`) and `essW` (man's actual essence / conatus /
-    power). -/
+    `Finis`/`Cupiditas`), `essW` (man's actual essence / conatus /
+    power) and `mind2W` (a second person, the P4p32 passion witness). -/
 inductive P4w
   | godW | mindW | bodyW | thingW | changeW | goodW | badW
-  | falseW | trueW | posW | badPosW | affW1 | affW2 | cupW | essW
+  | falseW | trueW | posW | badPosW | affW1 | affW2 | cupW | essW | mind2W
   deriving DecidableEq
 
 /-! ## Distinctness plumbing (kernel-checked constructor injection) -/
@@ -128,6 +160,12 @@ def thingW_ne_cupW : P4w.thingW ≠ P4w.cupW := fun h => P4w.noConfusion h
 def affW2_ne_falseW : P4w.affW2 ≠ P4w.falseW := fun h => P4w.noConfusion h
 def goodW_ne_mindW : P4w.goodW ≠ P4w.mindW := fun h => P4w.noConfusion h
 def thingW_ne_mindW : P4w.thingW ≠ P4w.mindW := fun h => P4w.noConfusion h
+def mind2W_ne_mindW : P4w.mind2W ≠ P4w.mindW := fun h => P4w.noConfusion h
+def mind2W_ne_god : P4w.mind2W ≠ P4w.godW := fun h => P4w.noConfusion h
+def goodW_ne_badW : P4w.goodW ≠ P4w.badW := fun h => P4w.noConfusion h
+def mindW_ne_badW : P4w.mindW ≠ P4w.badW := fun h => P4w.noConfusion h
+def goodW_ne_mind2W : P4w.goodW ≠ P4w.mind2W := fun h => P4w.noConfusion h
+def mindW_ne_mind2W : P4w.mindW ≠ P4w.mind2W := fun h => P4w.noConfusion h
 
 /-! ## The base layer (`EthicaWorld`) -/
 
@@ -321,7 +359,7 @@ instance pars3WorldP4 : Pars3World P4w where
     elements used by `witness_41`–`witness_46`. -/
 instance pars4WorldP4 : Pars4World P4w where
   toPars3World := pars3WorldP4
-  certoScimusUtile a              := a = P4w.goodW
+  certoScimusUtile a              := a = P4w.goodW ∨ a = P4w.mindW
   certoScimusImpedireQuominusBonumCompotes a := a = P4w.badW
   necessarioPonitExistentiam _ _  := False
   necessarioSecluditExistentiam _ _ := False
@@ -391,6 +429,35 @@ instance pars4WorldP4 : Pars4World P4w where
   exDuctuRationisAgit m             := m = P4w.mindW
   exFundamentoSuumUtileQuaerendi m  := m = P4w.mindW
   alteriusReiCausaConservareConatur m x := m = P4w.goodW ∧ x = P4w.badW
+  exRationeConatur x m := x = P4w.thingW ∧ m = P4w.mindW
+  intelligit m x := m = P4w.mindW ∧ x = P4w.thingW
+  adIntelligendumConducit x := x = P4w.thingW
+  judicatUtileSibi m x := m = P4w.mindW ∧ x = P4w.thingW
+  rationeUtitur m := m = P4w.mindW
+  certoScimusBonumAutMalum x := x = P4w.goodW ∨ x = P4w.badW
+  reveraConducitAdIntelligendum x := x = P4w.goodW
+  impeditIntelligere x := x = P4w.badW
+  summumMentisBonum b := b = P4w.trueW
+  deiCognitio c := c = P4w.trueW
+  summaMentisVirtus m := m = P4w.mindW
+  deumCognoscit m := m = P4w.mindW
+  naturaDiversa x m := x = P4w.thingW ∧ m = P4w.mindW
+  juvatAgendiPotentiam x m := x = P4w.goodW ∧ m = P4w.mindW
+  coercetAgendiPotentiam x m := x = P4w.badW ∧ m = P4w.mindW
+  communeHabetCumNatura x m :=
+    (x = P4w.goodW ∨ x = P4w.mindW ∨ x = P4w.badW) ∧ m = P4w.mindW
+  malumPerCommune x m := x = P4w.badW ∧ m = P4w.bodyW
+  contrarius x m :=
+    (x = P4w.badW ∧ m = P4w.mindW) ∨
+    ((x = P4w.mindW ∨ x = P4w.mind2W) ∧ (m = P4w.mindW ∨ m = P4w.mind2W))
+  naturaConvenit x m :=
+    (x = P4w.goodW ∧ m = P4w.mindW) ∨ (x = P4w.mindW ∧ m = P4w.mindW)
+  passionibusObnoxius m := m = P4w.mind2W
+  naturaDiscrepat x m :=
+    (x = P4w.mindW ∨ x = P4w.mind2W) ∧ (m = P4w.mindW ∨ m = P4w.mind2W)
+  affectibusPassionumConflictatur m := m = P4w.mindW ∨ m = P4w.mind2W
+  homoVarius m := m = P4w.mindW ∨ m = P4w.mind2W
+  homoInconstans m := m = P4w.mindW ∨ m = P4w.mind2W
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -448,7 +515,7 @@ theorem pars4DefinitionsInhabited :
     (∃ m a x : P4w, affectusErgaRemTemporalem m a x) ∧
     (∃ x : P4w, Finis x) ∧
     (∃ h : P4w, Virtus h) := by
-  refine ⟨⟨P4w.goodW, rfl⟩, ⟨P4w.badW, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨P4w.goodW, Or.inl rfl⟩, ⟨P4w.badW, rfl⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨P4w.mindW, mindW_ne_god, fun ⟨_, h1, _⟩ => h1,
       fun ⟨_, h1, _⟩ => h1⟩
   · exact ⟨P4w.mindW, mindW_ne_god, fun _ => trivial⟩
@@ -876,5 +943,170 @@ theorem witness_425 :
   prop_425_nemoSuumEsseAlteriusReiCausaConservat P4w.mindW P4w.essW rfl
     ⟨rfl, rfl⟩
     (fun _m' _f _x hh' _hf' hx => goodW_ne_mindW (hx.1.symm.trans hh'))
+
+
+/-! ## P4p26–P4p35 witnesses -/
+
+/-- **P4p26 fires on `P4w`**: the reason-striving graph and the
+    understanding graph coincide on `(thingW, mindW)` (the biconditional
+    holds both ways); the reason-user `mindW` judges `thingW` useful and
+    `thingW` conduces to understanding — both limbs inhabited. -/
+theorem witness_426 :
+    (∀ x : P4w, exRationeConatur x P4w.mindW ↔ intelligit P4w.mindW x) ∧
+      (rationeUtitur P4w.mindW →
+        ∀ x : P4w, judicatUtileSibi P4w.mindW x →
+          adIntelligendumConducit x) :=
+  prop_426_exRationeNihilAliudQuamIntelligere P4w.mindW
+    (fun m' x' => by
+      constructor
+      · rintro ⟨rfl, rfl⟩; exact ⟨rfl, rfl⟩
+      · rintro ⟨rfl, rfl⟩; exact ⟨rfl, rfl⟩)
+    (fun m' x' _hr hj => by
+      rcases hj with ⟨_, rfl⟩
+      rfl)
+
+/-- **P4p27 fires on `P4w`**: `goodW` is certainly known good (`certoScimus
+    BonumAutMalum goodW` via `goodW`) and really conduces to understanding
+    — the positive disjunct inhabited. -/
+theorem witness_427 :
+    reveraConducitAdIntelligendum P4w.goodW ∨
+      impeditIntelligere P4w.goodW :=
+  prop_427_certoScimusNisiAdIntelligendum P4w.goodW (Or.inl rfl)
+    (fun x' hx => by
+      rcases hx with rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr rfl)
+
+/-- **P4p28 fires on `P4w`**: `trueW` is both the mind's highest good and
+    the cognition of God; `mindW` has the mind's highest virtue and knows
+    God — both biconditionals hold at the witness elements. -/
+theorem witness_428 :
+    (summumMentisBonum P4w.trueW ↔ deiCognitio P4w.trueW) ∧
+      (summaMentisVirtus P4w.mindW ↔ deumCognoscit P4w.mindW) :=
+  prop_428_summumBonumSummaVirtus P4w.trueW P4w.mindW
+    (fun b' => by constructor <;> (rintro h; exact h))
+    (fun m' => by constructor <;> (rintro h; exact h))
+
+/-- **P4p29 fires on `P4w`**: `thingW` has a nature wholly different from
+    `mindW`'s and neither helps nor checks `mindW`'s power; `goodW`
+    (Bonum) and `badW` (MalumIV) both have something in common with
+    `mindW`'s nature — both limbs inhabited non-vacuously. -/
+theorem witness_429 :
+    (∀ x : P4w, ResSingularis x → naturaDiversa x P4w.mindW →
+      ¬ juvatAgendiPotentiam x P4w.mindW ∧
+        ¬ coercetAgendiPotentiam x P4w.mindW) ∧
+      (∀ x : P4w, (Bonum x ∨ MalumIV x) →
+        communeHabetCumNatura x P4w.mindW) :=
+  prop_429_naturaDiversaNecJuvatNecCoercet P4w.mindW
+    (fun x hd => by
+      rcases hd with ⟨rfl, _⟩
+      rintro ⟨hc, _⟩
+      rcases hc with h | h | h <;> exact P4w.noConfusion h)
+    (fun x _hs hnc => by
+      rintro (hj | hc)
+      · rcases hj with ⟨rfl, _⟩
+        exact hnc ⟨Or.inl rfl, rfl⟩
+      · rcases hc with ⟨rfl, _⟩
+        exact hnc ⟨Or.inr (Or.inr rfl), rfl⟩)
+    (fun x hx => by
+      simp only [Bonum, MalumIV, certoScimusUtile,
+        certoScimusImpedireQuominusBonumCompotes] at hx
+      rcases hx with (rfl | rfl) | rfl
+      · exact ⟨Or.inl rfl, rfl⟩
+      · exact ⟨Or.inr (Or.inl rfl), rfl⟩
+      · exact ⟨Or.inr (Or.inr rfl), rfl⟩)
+
+/-- **P4p30 fires on `P4w`**: at `mindW` the evil-through-commonality
+    relation is empty (`malumPerCommune` is inhabited off-subject at
+    `(badW, bodyW)`, disclosed); `badW` is `MalumIV` and contrary to
+    `mindW` — both limbs inhabited. -/
+theorem witness_430 :
+    (∀ x : P4w, ¬ malumPerCommune x P4w.mindW) ∧
+      (∀ x : P4w, MalumIV x → contrarius x P4w.mindW) :=
+  prop_430_nullaResPerCommuneMala P4w.mindW
+    (fun x hx => by
+      rcases hx with ⟨_, hm⟩
+      exact bodyW_ne_mindW hm.symm)
+    (fun x hx => by
+      simp only [MalumIV, certoScimusImpedireQuominusBonumCompotes] at hx
+      rcases hx with rfl
+      exact ⟨rfl, rfl⟩)
+    (fun x hx => by
+      rcases hx with ⟨rfl, _⟩
+      exact Or.inl ⟨rfl, rfl⟩)
+
+/-- **P4p31 fires on `P4w`**: `goodW` agrees in nature with `mindW` and is
+    `Bonum` (the positive conclusion inhabited). -/
+theorem witness_431 : Bonum P4w.goodW :=
+  prop_431_naturaConvenitNecessarioBonum P4w.goodW P4w.mindW
+    (Or.inl ⟨rfl, rfl⟩)
+    (fun x' _m' hc hM => by
+      simp only [MalumIV, certoScimusImpedireQuominusBonumCompotes] at hM
+      rcases hc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact goodW_ne_badW hM
+      · exact mindW_ne_badW hM)
+    (fun x' _m' hc _hM => by
+      rcases hc with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact Or.inl rfl
+      · exact Or.inr rfl)
+
+/-- **P4p32 fires on `P4w`**: the second man `mind2W` is subject to
+    passions and does not agree in nature with himself (`naturaConvenit`
+    holds only for `(goodW,mindW)` and `(mindW,mindW)`) — the negative
+    conclusion inhabited. -/
+theorem witness_432 :
+    ¬ naturaConvenit P4w.mind2W P4w.mind2W :=
+  prop_432_passioneObnoxiiNonConveniunt P4w.mind2W P4w.mind2W rfl rfl
+    (fun m' n' hpm hpn => by
+      rcases hpm with rfl
+      rcases hpn with rfl
+      intro hc
+      rcases hc with ⟨h1, _⟩ | ⟨h1, _⟩
+      · exact P4w.noConfusion h1
+      · exact P4w.noConfusion h1)
+
+/-- **P4p33 fires on `P4w`**: the conflicted man `mindW` differs in
+    nature (the discrepat graph covers the conflicted pair), and `mindW`
+    is variable and inconstant — both limbs inhabited. -/
+theorem witness_433 :
+    naturaDiscrepat P4w.mindW P4w.mindW ∧
+      (homoVarius P4w.mindW ∧ homoInconstans P4w.mindW) :=
+  prop_433_hominesNaturaDiscreparePossunt P4w.mindW P4w.mindW
+    rfl rfl (Or.inl rfl) (Or.inl rfl)
+    (fun m' n' _hm _hn hcm hcn => by
+      rcases hcm with rfl | rfl <;> rcases hcn with rfl | rfl
+      · exact ⟨Or.inl rfl, Or.inl rfl⟩
+      · exact ⟨Or.inl rfl, Or.inr rfl⟩
+      · exact ⟨Or.inr rfl, Or.inl rfl⟩
+      · exact ⟨Or.inr rfl, Or.inr rfl⟩)
+    (fun m' _hm hc => by
+      rcases hc with rfl | rfl
+      · exact ⟨Or.inl rfl, Or.inl rfl⟩
+      · exact ⟨Or.inr rfl, Or.inr rfl⟩)
+
+/-- **P4p34 fires on `P4w`**: the conflicted man `mindW` is contrary
+    (the contrarius graph covers the conflicted pairs) — conclusion
+    inhabited. -/
+theorem witness_434 : contrarius P4w.mindW P4w.mindW :=
+  prop_434_hominesInvicemContrarii P4w.mindW P4w.mindW
+    rfl rfl (Or.inl rfl) (Or.inl rfl)
+    (fun m' n' _hm _hn hcm hcn => by
+      rcases hcm with rfl | rfl <;> rcases hcn with rfl | rfl
+      · exact Or.inr ⟨Or.inl rfl, Or.inl rfl⟩
+      · exact Or.inr ⟨Or.inl rfl, Or.inr rfl⟩
+      · exact Or.inr ⟨Or.inr rfl, Or.inl rfl⟩
+      · exact Or.inr ⟨Or.inr rfl, Or.inr rfl⟩)
+
+/-- **P4p35 fires on `P4w`**: the reason-governed man `mindW` agrees in
+    nature with himself (`naturaConvenit mindW mindW`) — conclusion
+    inhabited. -/
+theorem witness_435 : naturaConvenit P4w.mindW P4w.mindW :=
+  prop_435_exDuctuRationisConveniunt P4w.mindW P4w.mindW
+    rfl rfl rfl rfl
+    (fun m' n' _hm _hn hrm hrn => by
+      rcases hrm with rfl
+      rcases hrn with rfl
+      exact Or.inr ⟨rfl, rfl⟩)
+
 
 end Ethica.Pars4.Models.Witness

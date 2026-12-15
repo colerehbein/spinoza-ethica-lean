@@ -4632,6 +4632,114 @@ twenty-one `ont4-*` rows (proved — vocabulary), ten `cm4_*` model rows
 (proved). Registry 725 → 770 rows (21 vocabulary rows + 10 proposition
 rows + 4 deferred rows + 10 model rows).
 
+## GAP-60 — P4p26–P4p35: the *natura convenire* vocabulary, the epistemic certain-good/evil field, the superlatives, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions XXVI–XXXV (rows `4p26`–`4p35`),
+with **24 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p31c`, `4p32n`, `4p34n`, `4p35c1`, `4p35c2`,
+`4p35n`, and ten model rows `cm4_witness426`–`cm4_witness435`. Theorems:
+`prop_426_exRationeNihilAliudQuamIntelligere`,
+`prop_427_certoScimusNisiAdIntelligendum`,
+`prop_428_summumBonumSummaVirtus`,
+`prop_429_naturaDiversaNecJuvatNecCoercet`,
+`prop_430_nullaResPerCommuneMala`,
+`prop_431_naturaConvenitNecessarioBonum`,
+`prop_432_passioneObnoxiiNonConveniunt`,
+`prop_433_hominesNaturaDiscreparePossunt`,
+`prop_434_hominesInvicemContrarii`,
+`prop_435_exDuctuRationisConveniunt`.
+Every proposition is labelled **PACKAGING (near-trivial, labelled as such
+per TRANSPARENCY rule 8)** at its doc and its registry row.
+
+**Consumed (real calls).** None: every demonstration step is priced in
+the named §5 bridges on the consuming theorem and repeated at its row
+(L5). Disclosed non-consumption: `prop_427` prices P4p26 rather than
+calling `prop_426` (theorem shapes differ: P4p26 is the two-limb
+identity, P4p27 the guarded disjunction over certain good/evil);
+`prop_431` prices P4p30 (its `¬ malumPerCommune`/`MalumIV → contrarius`
+conclusion does not yield `¬ MalumIV` for the agree-in-nature case);
+`prop_434` prices P4p30's *invicem contrarii* step; `prop_435` prices
+P4p33/P4p34 (mechanised as `prop_433`/`prop_434`, but their conclusions
+are about `naturaDiscrepat`/`contrarius`, not `naturaConvenit`);
+`prop_428`, `prop_429` price the cited P4p23/P4p26/P4p27/P4p8 steps.
+
+**The *natura convenire* problem (L4, central).** 4p31–4p35's *natura
+convenire* (agreement/consonance of natures) is **NOT** the A6
+*idea convenit cum ideato* which `docs/relation-inventory.md` maps to
+`objContinetur`/`ideaOf` (a truth/agreement substitution, and a
+different relation). It is also **NOT** Pars I's `sameNature`
+(substance-only attribute-sharing), NOT P3p16's `similis` (partial,
+accidental resemblance), NOT `eiusdemClassis`, and NOT
+`communeHabetCumNatura`. A distinct field is forced:
+`naturaConvenit : Thing → Thing → Prop` (row `ont4-naturaConvenit`,
+subject-first, unconstrained vocabulary), reconciled in its doc and row
+with all five; no register statement ties any of them. The related
+fields are distinct in the same way: `naturaDiversa` (P4p29's *prorsus
+diversa*), `naturaDiscrepat` (P4p33, NOT defined as `¬ naturaConvenit`),
+and `communeHabetCumNatura` (P4p29/30's *commune aliquid nobiscum
+habere*). Disclosed: the *quatenus … eatenus* respect (GAP-18(b) family)
+and *semper/necessario* (P4p35) are not operators; the guarded
+implication is the reading and the necessity is priced in the bridges.
+
+**The epistemic and superlative fields.** P4p27's *certo scimus bonum aut
+malum esse* is `certoScimusBonumAutMalum x` — an EPISTEMIC predicate (L9),
+the certainty wrapper in the name, distinct from D1 `Bonum`/`certoScimusUtile`,
+D2 `MalumIV`/`certoScimusImpedireQuominusBonumCompotes` and `Vera`;
+*revera* is separately retained in `reveraConducitAdIntelligendum`
+(not dropped, L7), reconciled with `adIntelligendumConducit`;
+`impeditIntelligere` carries the *potest* modality by name/reading. P4p28's
+superlatives are retained: `summumMentisBonum`, `summaMentisVirtus` (not
+weakened to a thin good/virtue, L7/L11); the fields are predications and
+no uniqueness operator/definite description is encoded (disclosed); the
+demonstration's *Deum intelligere seu cognoscere* is recorded, not a
+field equation (`deumCognoscit` vs `intelligit`, L8).
+
+**The remaining new fields (each L4-reconciled, anchor at the field and
+row).** P4p26: `exRationeConatur`, `intelligit`, `adIntelligendumConducit`,
+`judicatUtileSibi`, `rationeUtitur`. P4p29: `naturaDiversa`,
+`juvatAgendiPotentiam`, `coercetAgendiPotentiam`, `communeHabetCumNatura`.
+P4p30: `malumPerCommune` (the *per id quod* respect reified — the register
+has no *per*-operator, disclosed), `contrarius` (distinct from `opponitur`,
+D5 `ContrariiAffectus`, `aversatur`). P4p32: `passionibusObnoxius`
+(person-level, distinct from P3 `Passio`); its theorem takes no `Homo`
+premise (the predicate carries the human subject; L11 disclosed).
+P4p33: `naturaDiscrepat`, `affectibusPassionumConflictatur` (person-level;
+3p17n *animi fluctuatio* is deferred and NOT identified), `homoVarius`,
+`homoInconstans` (man-level, distinct from P3 affect-level `inconstans`
+— no silent type-shift, L8). P4p35 homes *ex ductu rationis vivunt* to
+the existing `exDuctuRationisAgit` (P4p24's own *hæc tria idem
+significant*, D35); no new field for *vivere*.
+
+**L11 name-vs-conclusion flags (docs and rows).** 4p26 (name takes
+clause 1; conclusion also carries the *nisi* clause), 4p27 (guarded
+disjunction), 4p28 (predication-level biconditionals, not uniqueness of a
+definite highest good), 4p29 (name covers limb 1; conclusion conjoins
+both), 4p30 (name covers limb 1; conclusion adds *contraria*; limb 2 is
+a direct bridge instantiation, disclosed under L2), 4p31 (predication at
+pair; not *sameNature*), 4p32 (no `Homo` premise; predicate is
+person-level), 4p33 (name covers limb 1; conclusion adds *varius et
+inconstans*), 4p34 (`contrarius m n` under premises), 4p35 (predication
+at pair; *semper/necessario* not modalities).
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` gains a sixteenth element
+`mind2W` (not a `Homo`; the P4p32 passion-subject, so P4p32's
+disagreement sits at `mind2W` while P4p35's agreement sits at `mindW`),
+widens `certoScimusUtile` from `goodW` to `goodW ∨ mindW` (for
+`Bonum mindW` at P4p31/P4p35, disclosed coarse), and fires all ten
+theorems (`witness_426`–`witness_435`, rows `cm4_*`) with their
+hypothesised predicates inhabited and conclusions inhabited
+non-vacuously (no `False → False` witness limb). Disclosed:
+`malumPerCommune` is inhabited off-subject at `(badW, bodyW)` and empty
+at `mindW` (the content of P4p30); `passionibusObnoxius` at `mind2W` is
+not a `Homo`; the graphs are narrow and not textual adequacy; no Pars
+I/II axiom stack is instantiated.
+
+**Status**: ⏳ open (encoding disclosures; GAP-60). Registry rows
+`4p26`–`4p35` (partial), `4p31c`/`4p32n`/`4p34n`/`4p35c1`/`4p35c2`/`4p35n`
+(deferred), twenty-four `ont4-*` rows (proved — vocabulary), ten `cm4_*`
+model rows (proved). Registry 770 → 820 rows (24 vocabulary rows + 10
+proposition rows + 6 deferred rows + 10 model rows).
+
 ---
 
 ## The counting-framework family — consolidated assessment

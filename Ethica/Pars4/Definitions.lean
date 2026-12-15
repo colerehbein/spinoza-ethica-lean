@@ -979,6 +979,260 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       constraint. Registry row ont4-alteriusReiCausaConservareConatur. -/
   alteriusReiCausaConservareConatur : Thing → Thing → Prop
 
+  /-- `exRationeConatur x m` : "mind/m `m` strives for `x` from reason" —
+      P4p26's *"Quicquid ex ratione conamur"* (Elwes: "Whatsoever we
+      endeavour in obedience to reason"). **Reconciled (L4)** with
+      `conatus f m` (P3p6–P3p7: the bare striving), `exDuctuRationisAgit`
+      (P4p24: acting/living under reason), `suumUtileQuaerit` (P4p20) and
+      `cupit`: distinct, no register statement ties them. The *ex ratione*
+      source is built into the field name (no separate *ratio* argument);
+      the end `x` is the first argument. Vocabulary, no constraint.
+      Registry row ont4-exRationeConatur. -/
+  exRationeConatur : Thing → Thing → Prop
+
+  /-- `intelligit m x` : "mind `m` understands `x`" — P4p26's *"nihil
+      aliud est quam intelligere"* and P4p28's *"intelligere"*. **Reconciled
+      (L4)** with `determinaturExEoQuodIntelligit` (P4p23), `intelligiturPerSolamNaturam`
+      (P4p4, passive "is understood through nature alone"), `cognitioSecundiGeneris` /
+      `cognitioTertiiGeneris` and `involvitEssentiamDei`: distinct; no
+      register statement ties them. The Latin *intelligere* is an activity
+      without an object slot in P4p26's surface form; the relation supplies
+      the object place and is disclosed here (L8). Vocabulary, no
+      constraint. Registry row ont4-intelligit. -/
+  intelligit : Thing → Thing → Prop
+
+  /-- `adIntelligendumConducit x` : "`x` conduces to understanding" —
+      P4p26's *"ad intelligendum conducit"* (Elwes: "conducive to
+      understanding"). **Reconciled (L4)** with `conducitAdLaetitiam` /
+      `conducitAdTristitiam` (P3p28's joy/sadness conduciveness) and
+      `certoScimusUtile`: distinct, no register statement ties them.
+      Vocabulary, no constraint. Registry row ont4-adIntelligendumConducit. -/
+  adIntelligendumConducit : Thing → Prop
+
+  /-- `judicatUtileSibi m x` : "`m` judges `x` useful to itself" — P4p26's
+      *"aliud sibi utile esse judicat"* (Elwes: "judge anything to be useful
+      to it"). **Reconciled (L4)** with `judicatBonum` / `judicatMalum`
+      (P4p19's value judgments), `suumUtileQuaerit` (P4p20) and D1
+      `Bonum`/`certoScimusUtile`: distinct; no register statement ties
+      them. The *sibi* (to itself) is built into the field name; no separate
+      reflexive argument. Vocabulary, no constraint. Registry row
+      ont4-judicatUtileSibi. -/
+  judicatUtileSibi : Thing → Thing → Prop
+
+  /-- `rationeUtitur m` : "mind `m` makes use of reason" — P4p26's *"mens
+      quatenus ratione utitur"* (Elwes: "the mind, in so far as it makes use
+      of reason"). **Reconciled (L4)** with `exDuctuRationisAgit` (P4p24:
+      living/acting under the guidance of reason), `exRationeConatur` and
+      `exVirtuteAbsoluteAgit`: same *ratio* family, distinct predicate (the
+      mind's use of reason, not the man's act); no register statement ties
+      them. Vocabulary, no constraint. Registry row ont4-rationeUtitur. -/
+  rationeUtitur : Thing → Prop
+
+  /-- `certoScimusBonumAutMalum x` : "we certainly know `x` to be good or
+      evil" — P4p27's *"Nihil certo scimus bonum aut malum esse"* (Elwes:
+      "We know nothing to be certainly good or evil"). **EPISTEMIC (L9)**:
+      the certainty wrapper *certo scimus* is in the name, and this is a
+      knowledge claim about a value predicate, not the value predicate
+      itself. **Reconciled (L4)** with D1 `Bonum`/`certoScimusUtile`, D2
+      `MalumIV`/`certoScimusImpedireQuominusBonumCompotes`, `Vera`/`ideaFalsa`:
+      distinct; no register statement ties them. The *nobis* is the
+      first-person prose gloss only. Vocabulary, no constraint. Registry row
+      ont4-certoScimusBonumAutMalum. -/
+  certoScimusBonumAutMalum : Thing → Prop
+
+  /-- `reveraConducitAdIntelligendum x` : "`x` really conduces to
+      understanding" — P4p27's *"ad intelligendum revera conducit"* (Elwes:
+      "really conduce to understanding"). **Reconciled (L4)** with
+      `adIntelligendumConducit` (P4p26's same *conducere* without *revera*):
+      separate fields, no register statement ties them; the emphasis *revera*
+      is carried by this field's name so it is not silently dropped (L7).
+      Vocabulary, no constraint. Registry row
+      ont4-reveraConducitAdIntelligendum. -/
+  reveraConducitAdIntelligendum : Thing → Prop
+
+  /-- `impeditIntelligere x` : "`x` can impede our understanding" — P4p27's
+      *"quod impedire potest quominus intelligamus"* (Elwes: "such as are
+      able to hinder us from understanding"). **Reconciled (L4)** with
+      `certoScimusImpedireQuominusBonumCompotes` (D2's *impedire* with the
+      good as object) and `intelligiturPerSolamNaturam`: distinct; no
+      register statement ties them. The modal *potest* is carried by the
+      field's name/reading, not a separate modality operator. Vocabulary,
+      no constraint. Registry row ont4-impeditIntelligere. -/
+  impeditIntelligere : Thing → Prop
+
+  /-- `summumMentisBonum b` : "`b` is the highest good of the mind" —
+      P4p28's *"Summum mentis bonum"* (Elwes: "The mind's highest good").
+      **Reconciled (L4)** with D1 `Bonum` (the thin good), `certoScimusUtile`
+      and `cupitBeateVivere`: distinct, no register statement ties them.
+      **Disclosed**: the superlative *summum* is retained in the field name
+      (not weakened to "a good", L7/L11); no uniqueness operator or definite
+      description is encoded — the field is a predication over `b`, and the
+      theorem's biconditional is the predication-level form. Vocabulary, no
+      constraint. Registry row ont4-summumMentisBonum. -/
+  summumMentisBonum : Thing → Prop
+
+  /-- `deiCognitio c` : "`c` is the cognition/knowledge of God" — P4p28's
+      *"Dei cognitio"* (Elwes: "the knowledge of God"). **Reconciled (L4)**
+      with Pars II `cognitioEssentiaeDei` (2p46: cognition of God's essence
+      specifically), `cognitioSecundiGeneris`, `cognitioTertiiGeneris`,
+      `involvitEssentiamDei` and P4p27's `certoScimusBonumAutMalum`: distinct;
+      no register statement ties them. Vocabulary, no constraint. Registry
+      row ont4-deiCognitio. -/
+  deiCognitio : Thing → Prop
+
+  /-- `summaMentisVirtus m` : "`m` has the mind's highest virtue" — P4p28's
+      *"summa mentis virtus"* (Elwes: "the mind's highest virtue").
+      **Reconciled (L4)** with D8 `Virtus` (the thin virtue/power),
+      `exVirtuteAbsoluteAgit` and `exDuctuRationisAgit`: distinct; no
+      register statement ties them. **Disclosed**: the superlative *summa* is
+      retained in the name; the field is a predication over the mind `m`
+      (not a uniqueness/definite-description operator), and the relation to
+      *to know God* is the P4p28 biconditional, not a definitional equation
+      (L8). Vocabulary, no constraint. Registry row ont4-summaMentisVirtus. -/
+  summaMentisVirtus : Thing → Prop
+
+  /-- `deumCognoscit m` : "`m` knows God" — P4p28's *"Deum cognoscere"*
+      (Elwes: "to know God"). **Reconciled (L4)** with `intelligit` (P4p26's
+      understanding), `cognitioBoniEtMali`, `conatus`: distinct; the
+      demonstration's *"Deum intelligere seu cognoscere"* is recorded as the
+      text's own pairing, not a field equation (L8). No God constant or
+      divine-name layer is used at this field; the object is built into the
+      name. Vocabulary, no constraint. Registry row ont4-deumCognoscit. -/
+  deumCognoscit : Thing → Prop
+
+  /-- `naturaDiversa x m` : "`x`'s nature is wholly different from `m`'s
+      nature" — P4p29's *"cujus natura a nostra prorsus est diversa"*
+      (Elwes: "which is entirely different from our own nature").
+      **Reconciled (L4)** with `sameNature` (Pars I: substances sharing an
+      attribute), `similis` (P3p16 partial resemblance), `eiusdemClassis`,
+      `communeHabetCumNatura` and P4p33's `naturaDiscrepat`: distinct; no
+      register statement ties them. The *prorsus* ("wholly") is in this
+      field's name/reading, and the second argument is *our* nature
+      (the first-person *nostra* read as a generic `m`). Vocabulary, no
+      constraint. Registry row ont4-naturaDiversa. -/
+  naturaDiversa : Thing → Thing → Prop
+
+  /-- `juvatAgendiPotentiam x m` : "`x` helps/aids `m`'s power of acting"
+      — P4p29's *"nostram agendi potentiam … juvare"* (Elwes: "help …
+      our power of activity"). **Reconciled (L4)** with `augetPotentiam`
+      (P3 D3's body-affection increase, whose doc folds *juvatur* into the
+      same field), `limitataPotentia`, `definiturPotentiaNostra`: distinct
+      relation (a thing's aid to a person's power, not a body-affection);
+      no register statement ties them. Vocabulary, no constraint. Registry
+      row ont4-juvatAgendiPotentiam. -/
+  juvatAgendiPotentiam : Thing → Thing → Prop
+
+  /-- `coercetAgendiPotentiam x m` : "`x` checks/coerces `m`'s power of
+      acting" — P4p29's *"nostram agendi potentiam … coercere"* (Elwes:
+      "check our power of activity"). **Reconciled (L4)** with
+      `minuitPotentiam` (P3 D3's body-affection decrease, folding
+      *coercetur*), `coerceturPer` (P4p7's affect coercion) and
+      `coercetTimorePericuli...`: distinct relation on our power; no
+      register statement ties them. Vocabulary, no constraint. Registry row
+      ont4-coercetAgendiPotentiam. -/
+  coercetAgendiPotentiam : Thing → Thing → Prop
+
+  /-- `communeHabetCumNatura x m` : "`x` has something in common with
+      `m`'s nature" — P4p29's *"nisi commune aliquid nobiscum habeat"*
+      (Elwes: "unless it has something in common with our nature") and
+      P4p30's *"cum nostra natura commune habet"*. **Reconciled (L4)** with
+      Pars II `communeOmnibusPartiToti` / `communeHumanoExterno` (common
+      notions / external bodies), `sameNature` (attribute-sharing substance
+      relation), `similis`, `eiusdemClassis` and P4p31's `naturaConvenit`:
+      distinct; no register statement ties them. The *natura* slot is built
+      into the name, the second argument is *our* nature (generic `m`).
+      Vocabulary, no constraint. Registry row ont4-communeHabetCumNatura. -/
+  communeHabetCumNatura : Thing → Thing → Prop
+
+  /-- `malumPerCommune x m` : "`x` is evil to `m` through that which it has
+      in common with `m`'s nature" — P4p30's *"per id quod cum nostra natura
+      commune habet, potest esse mala"* (Elwes: "A thing cannot be bad for
+      us through the quality which it has in common with our nature").
+      **Reconciled (L4)** with `MalumIV` (D2's thin evil), `communeHabetCumNatura`
+      (the commonality itself) and `naturaConvenit`: distinct; no register
+      statement ties them. **Disclosed**: the *per id quod* respect is
+      reified in this predicate because the register has no *per*-operator.
+      Vocabulary, no constraint. Registry row ont4-malumPerCommune. -/
+  malumPerCommune : Thing → Thing → Prop
+
+  /-- `contrarius x m` : "`x` is contrary to `m`" — P4p30's *"nobis est
+      contraria"* (Elwes: "contrary to our nature") and P4p34's *"invicem
+      esse contrarii"* (Elwes: "contrary one to another"). **Reconciled
+      (L4)** with `opponitur` (P3p6: is opposed to what can take away its
+      existence), D5 `ContrariiAffectus` (affects drawing in different
+      directions) and `aversatur`: distinct; no register statement ties
+      them. The second argument is the person/nature `m`; the relation is
+      not assumed symmetric or irreflexive. Vocabulary, no constraint.
+      Registry row ont4-contrarius. -/
+  contrarius : Thing → Thing → Prop
+
+  /-- `naturaConvenit x m` : "`x` and `m` agree in nature" — P4p31's *"cum
+      nostra natura convenit"* (Elwes: "in harmony with our nature"),
+      P4p32's *"natura conveniant"* and P4p35's *"natura … conveniunt"*
+      (Elwes: "agree in nature"). **DISTINCT FROM THE A6 `convenire`**
+      (recorded at `docs/relation-inventory.md`: the idea–ideate agreement
+      homed to `objContinetur`/`ideaOf`, which is a different relation and
+      is NOT this field) and **reconciled (L4)** with Pars I `sameNature`
+      (substance attribute-sharing), `similis` (P3p16 partial likeness),
+      `eiusdemClassis`, `communeHabetCumNatura` and P4p33's `naturaDiscrepat`:
+      no register statement ties any of these. Subject-first: `naturaConvenit
+      x m` reads "`x` agrees in nature with `m`". Vocabulary, no constraint.
+      Registry row ont4-naturaConvenit. -/
+  naturaConvenit : Thing → Thing → Prop
+
+  /-- `passionibusObnoxius m` : "`m` is subject to passions" — P4p32's
+      *"homines passionibus sunt obnoxii"* (Elwes: "men are a prey to
+      passion"). **Reconciled (L4)** with P3 `Passio` (an affect of which the
+      mind is the inadequate cause — a different, affect-level predicate),
+      `Patitur` and `inconstans`: distinct; no register statement ties them.
+      The *obnoxius* ("subject/liable to") is carried by the field's name;
+      it is a person-level predicate, not an existential over affects.
+      Vocabulary, no constraint. Registry row ont4-passionibusObnoxius. -/
+  passionibusObnoxius : Thing → Prop
+
+  /-- `naturaDiscrepat x m` : "`x` and `m` differ in nature" — P4p33's
+      *"Homines natura discrepare possunt"* (Elwes: "Men can differ in
+      nature"). **Reconciled (L4)** with `naturaDiversa` (P4p29's *prorsus
+      diversa*, wholly different nature), `naturaConvenit` (P4p31–35) and
+      `similis`: distinct; no register statement ties them (in particular,
+      `naturaDiscrepat` is NOT defined as `¬ naturaConvenit`). The *possunt*
+      ("can") is carried by the theorem's reading/bridge, not a modality
+      operator. Vocabulary, no constraint. Registry row
+      ont4-naturaDiscrepat. -/
+  naturaDiscrepat : Thing → Thing → Prop
+
+  /-- `affectibusPassionumConflictatur m` : "`m` is conflicted by affects
+      which are passions" — P4p33's *"affectibus qui passiones sunt,
+      conflictantur"* (Elwes: "assailed by those emotions, which are
+      passions"), P4p34 and P4p35. **Reconciled (L4)** with P3 `Passio`,
+      `contrarius`, `opponitur` and the deferred 3p17n *animi fluctuatio*
+      (no vacillation field exists; the text's *fluctuatio* row 3p17n is
+      deferred, not identified): distinct; no register statement ties them.
+      The plural *conflictantur* is rendered as a unary person-level
+      predicate; the reciprocal/passive shape is in the name and reading.
+      Vocabulary, no constraint. Registry row ont4-affectibusPassionumConflictatur. -/
+  affectibusPassionumConflictatur : Thing → Prop
+
+  /-- `homoVarius m` : "man `m` is variable" — P4p33's *"unus idemque homo
+      varius est"* (Elwes: "one and the same man is variable").
+      **Reconciled (L4)** with the P3 affect-predicate `inconstans` (which
+      applies to an affect `a`, not a man — a different subject), `Patitur`,
+      `affectibusPassionumConflictatur` and `mutationemPatitur`: distinct; no
+      register statement ties them. The *unus idemque* is the theorem's
+      same-subject form, not a separate identity operator. Vocabulary, no
+      constraint. Registry row ont4-homoVarius. -/
+  homoVarius : Thing → Prop
+
+  /-- `homoInconstans m` : "man `m` is inconstant" — P4p33's *"unus idemque
+      homo varius est et inconstans"* (Elwes: "variable and inconstant").
+      **Reconciled (L4)** with the P3 affect-predicate `inconstans`
+      (affect definitions XII–XIII: an affect is inconstant; different
+      subject), `homoVarius` and `affectibusPassionumConflictatur`: distinct;
+      no register statement ties them. The separate name avoids a silent
+      type-shift from affect to man (L8). Vocabulary, no constraint. Registry
+      row ont4-homoInconstans. -/
+  homoInconstans : Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]
