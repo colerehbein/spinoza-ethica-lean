@@ -134,6 +134,10 @@ instance ethicaWorldE : EthicaWorld Ew where
   constrained x                 := x ≠ Ew.god
   eternal x                     := x = Ew.god
   objContinetur i _             := i = Ew.god
+  -- Quatenus relation (row ont-refertur): empty here — this file witnesses
+  -- `exprimit`, not the quatenus relation; the inhabited `refertur` is
+  -- `Ethica/Pars2/Models/ReferturWitness.lean` (disclosed).
+  refertur _ _                  := False
 
 /-- All Pars I base axioms hold on `Ew`: the A1/A2 disjunctions are
     classical excluded instances of `x = god` (`Classical.choice` is on

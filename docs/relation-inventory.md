@@ -20,7 +20,7 @@ across all three Parts by comparing the demonstratios' relational lemmas
 against the fields actually declared in the model classes (148 fields, read
 from the `.lean` sources, never hard-coded).
 
-## Category A — lemmas with no matching field (8 identified · 3 closed · **5 open**)
+## Category A — lemmas with no matching field (8 identified · 4 closed · **4 open**)
 
 Status as of `82b7030` + this commit: `juvat / coercet` closed by owner
 ruling D19 (synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
@@ -35,11 +35,18 @@ CLOSED relation that is also **witnessed**: every other instance still reads
 is inhabited, `hmodiExprimit` is discharged with a real mode, and `prop_36`
 fires with an inhabited conclusion (rows `cm1p25c_*`, `cm3p6_witness`).
 That is now the standing bar for any relation this inventory adds —
-GAP-46's new process rule. The five open items follow.
+GAP-46's new process rule. **`refertur ad` closed by D24** — the relation
+`refertur : Thing → Thing → Prop` is now an `EthicaWorld` field (row
+`ont-refertur`), 2p32 is mechanised as `prop_232_omnesIdeaeVerae`, and
+`Ethica/Pars2/Models/ReferturWitness.lean` makes the relation INHABITED
+with both of 2p32's §5 hypotheses discharged and its conclusion inhabited
+(rows `cm2p32_*`); the quatenus *respect* is disclosed as unstatable and
+the GAP-18(b) sites were re-attempted with no simplification (GAP-18's M3
+note). The four open items follow.
 
 | lemma | propositions | assessment |
 |---|---|---|
-| `refertur ad` | **16** (II:8, III:8) | The *quatenus* machinery — every "referred to God insofar as…" step. Known as GAP-18(b) and priced per theorem: a relation booked as an axiom. |
+| `refertur ad` | **16** (II:8, III:8) | The *quatenus* machinery — every "referred to God insofar as…" step. **CLOSED (D24), and WITNESSED.** Added as `refertur : Thing → Thing → Prop` at the base layer (row `ont-refertur`; occurs in Pars I's 1p31 too), subject-first, reading (A): "referred to God" = in God (2p32's demonstratio substitutes *quæ in Deo sunt*). 2p32 mechanised (`prop_232_omnesIdeaeVerae`), with `hrefertur` (refertur → in-God) and `hveritas` (agreement → `Vera`, a new Pars II truth predicate, row `ont2-Vera`) priced as §5 hypotheses; `Ethica/Pars2/Models/ReferturWitness.lean` makes it inhabited and fires 2p32. Disclosed: the quatenus *respect* (2p11c, 2p43) and "eodem modo" (2p20/2p22/2p43) are not expressible in a binary relation — GAP-18(b) itself stays open; the GAP-18(b) sites re-attempted unchanged. |
 | `juvat / coercet` | **16** (III) | *"auget vel minuit, juvat vel coercet"* — four verbs, two encoded. **RESOLVED by owner ruling D19: synonym-pair**, on the evidence that P3p11's sentence uses both pairs of the same event on both sides. No theorem changes. |
 | `individuat` | 11 (I:1, II:8, III:2) | GAP-34's core: ideas individuated by their ideata. |
 | `perseverare` | 6 (III) | The *object* of conatus; `in suo esse` — "in its being" — unrepresented. |
@@ -97,9 +104,13 @@ of a structure.
    `prop_36` firing with an inhabited conclusion. Def. VI's essence leg
    is consumed at the step-2 bridge, not housed (D21: it would need an
    essence-as-Thing layer).
-2. **`refertur ad`** — the quatenus machinery (16 propositions). The single
-   biggest conceptual hole in Part II; converts GAP-18(b) from "priced per
-   theorem" to a relation with one home.
+2. ~~**`refertur ad`** — the quatenus machinery (16 propositions)~~ —
+   **DONE (D24)**: `refertur : Thing → Thing → Prop` at the base layer,
+   row `ont-refertur`, 2p32 mechanised (`prop_232_omnesIdeaeVerae`, row
+   2p32), witnessed (inhabited) in `Ethica/Pars2/Models/ReferturWitness.lean`.
+   What remains is GAP-18(b)'s own residue: the quatenus *respect* (a
+   third parameter) and the "eodem modo" manner-comparison — unstatable
+   in a binary relation (GAP-18's M3 note).
 3. **`determinatur` for Parts I–II** (19 propositions) — either promote
    `determinat` from Pars3 to a shared layer, or rule that determination *is*
    causation and record the synonymy.

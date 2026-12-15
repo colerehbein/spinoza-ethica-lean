@@ -1905,6 +1905,121 @@ theorem prop_223_mindKnowsItselfThroughAffectionIdeas
 
 end prop_223
 
+/-! ### Propositio II.32 — ideas referred to God are true (the paradigm case of `refertur`) -/
+
+section prop_232
+variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
+
+/-- **Prop. II.32** — all ideas, in so far as they are referred to God,
+    are true (registry row 2p32). The paradigm text for the `refertur`
+    relation (row `ont-refertur`), and the one theorem that consumes it.
+
+    LA (verbatim, `texts/ethica2_la.txt`): *Omnes ideæ quatenus ad Deum
+    referuntur, veræ sunt.*
+    EN (Elwes): "All ideas, in so far as they are referred to God, are
+    true."
+
+    Demonstratio (quoted): *Omnes enim ideæ quæ in Deo sunt, cum suis
+    ideatis omnino conveniunt (per corollarium propositionis 7 hujus)
+    adeoque (per axioma 6 partis I) omnes veræ sunt.*
+
+    **What the proof itself says about the `quatenus` clause.** The
+    demonstratio does not argue FOR the restriction: it replaces *"omnes
+    ideæ quatenus ad Deum referuntur"* with *"omnes ideæ quæ in Deo
+    sunt"* and concludes. That is the reading the encoding takes —
+    referred-to-God read as in-God (the idea's being referred to the
+    divine intellect). The alternative reading, where `quatenus` names
+    the *respect* under which the reference holds (2p11c: *"Deus non
+    quatenus infinitus est sed quatenus per naturam humanæ mentis
+    explicatur sive quatenus humanæ mentis essentiam constituit, hanc
+    vel illam habet ideam"*; 2p43: *"At idea A ad Deum referri supponitur
+    quatenus per naturam mentis humanæ explicatur"*), is disclosed as NOT
+    encoded: a respect is a third parameter no `Thing → Thing → Prop`
+    carries, and the register has no vocabulary for the respects
+    (GAP-18(b), GAP-16's `hasAttribute`). See the field doc in
+    `Ethica/Pars1/Definitions.lean`.
+
+    **The mechanism, and the two leaps priced per GAP-46's rule.** The
+    conclusion is the statement's three parts: the truth of `i`, its
+    being in God, and its agreement with its ideatum (the demonstratio's
+    own middle term, *"cum suis ideatis omnino conveniunt"*).
+
+    - `hrefertur : ∀ i g, IsGod g → refertur i g → InGod hexists i` —
+      the §5 hypothesis that reads "referred to God" as "in God". It is
+      NOT a field: pricing it here keeps `refertur` unconstrained (the
+      relation is not a `def` over `InGod` — defining it would make
+      2p32's antecedent analytic and would swallow 2p28's reference to a
+      *mind*), and it puts the one interpretive choice at the typing
+      surface. The demonstration's "in Deo sunt" is what this bridge
+      lands on. This is the relation being PUT TO WORK: `InGod hexists i`
+      is DERIVED from `href` through it, not assumed.
+    - `hveritas : ∀ i, Idea i → InGod hexists i →
+      (∀ x, objContinetur i x ↔ ideaOf i x) → Vera i` — the
+      demonstratio's "adeoque (per axioma 6 partis I) omnes veræ sunt".
+      `Vera i` is the NEW Pars II vocabulary (row `ont2-Vera`; the
+      register had no truth predicate — GAP-34/GAP-43 disclose the
+      absence), kept apart from `intrinsecasVeraeIdeae` / `IdeaAdequata`
+      (D4's EXPLICATIO excludes the agreement from the intrinsic
+      denominations, so identifying truth with adequacy here would assert
+      2p34, which is not mechanised). Scoped to `InGod` deliberately: an
+      unscoped "agrees ⇒ true" would make every idea true, because A45
+      makes the agreement hold of every idea — that conflicts with
+      2p35's falsity. The text's own restriction ("quæ in Deo sunt") is
+      the scope kept in the bridge.
+
+      **The 2p7c citation, disclosed as not carried by this proof.** The
+      demonstratio grounds the agreement in 2p7c (*"per corollarium
+      propositionis 7 hujus"*). In the register the agreement
+      `∀ x, objContinetur i x ↔ ideaOf i x` is an immediate instance of
+      A45 (`Pars2Comprehension.ax6_ideaAgreesWithIdeatum`), whose
+      biconditional is stated over **every** idea — so the agreement
+      premise is DERIVED from A45 and 2p7c's own machinery is not
+      consumed here. That is a fact about A45's encoding (its
+      biconditional is unconditional; GAP-34's "discharged by every
+      model" note), disclosed rather than dressed up as a 2p7c
+      derivation: the agreement is free for every idea, which is exactly
+      why the `hveritas` bridge must carry the `InGod` scope.
+
+    **Hypothesis-free content**: none of the three conjuncts is assumed
+    as a package. `InGod hexists i` is derived from `hrefertur`; the
+    agreement is derived from A45; `Vera i` is the `hveritas` consequent,
+    and `hveritas` alone does not yield it (it needs `InGod hexists i`,
+    which is `hrefertur`'s consequent). The two hypotheses are therefore
+    both load-bearing and independent — this is a composition, not a
+    restatement (contrast GAP-46's `opponitur` failure mode, which this
+    theorem avoids).
+
+    **Satisfiability / non-vacuity (GAP-46's relation rule)**:
+    `Ethica/Pars2/Models/ReferturWitness.lean` — a world where
+    `refertur` is INHABITED, both hypotheses are discharged with real
+    witnesses (not `False.elim`), and this theorem fires with its
+    conclusion inhabited. Disclosed there: the witness world is built so
+    that `refertur` is total on its target (`refertur _ y := y = god`);
+    the relation's content is not tested by it (a world may make the
+    relation empty too — every other instance does).
+
+    **Not carried (disclosed)**: the *quatenus* respect (above);
+    *"eodem modo refertur"*'s manner-comparison (2p20/2p22/2p43); and the
+    scholium's *"veritas norma sui et falsi est"* (row 2p43n).
+
+    Strength: stated at `[Pars2World Thing] [Pars2Comprehension Thing]` —
+    the causal layer is not needed (2p32's demonstratio cites 2p7c and
+    A6, both outside it), so the theorem applies under the D10 hub. -/
+theorem prop_232_omnesIdeaeVerae
+    (hexists : ∃ g : Thing, IsGod g)
+    (hrefertur : ∀ i g : Thing, IsGod g → refertur i g → InGod hexists i)
+    (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
+      (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
+    (i g : Thing) (hg : IsGod g) (hi : Idea i) (href : refertur i g) :
+    Vera i ∧ InGod hexists i ∧
+      (∀ x : Thing, objContinetur i x ↔ ideaOf i x) := by
+  have hin : InGod hexists i := hrefertur i g hg href
+  have hagree : ∀ x : Thing, objContinetur i x ↔ ideaOf i x :=
+    fun x => Pars2Comprehension.ax6_ideaAgreesWithIdeatum i x hi
+  exact ⟨hveritas i hi hin hagree, hin, hagree⟩
+
+end prop_232
+
 /-! ### Propositio II.38 — the common notions -/
 
 section prop_238

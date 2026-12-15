@@ -197,6 +197,9 @@ instance ethicaWorld : EthicaWorld T where
   -- A6 vocabulary (row ont-objContinetur): empty — the counter-models
   -- carry no idea vocabulary (disclosed, the HubUnit precedent).
   objContinetur _ _ := False
+  -- Quatenus relation (row ont-refertur): empty — the counter-models
+  -- carry no quatenus vocabulary (disclosed).
+  refertur _ _ := False
 
 /-- `T` satisfies the stated-axiom register. Every field discharges
     trivially because the ontological/conceptual predicates are
@@ -362,6 +365,9 @@ instance ethicaWorld : EthicaWorld T where
   -- A6 vocabulary (row ont-objContinetur): empty — the counter-models
   -- carry no idea vocabulary (disclosed, the HubUnit precedent).
   objContinetur _ _ := False
+  -- Quatenus relation (row ont-refertur): empty — the counter-models
+  -- carry no quatenus vocabulary (disclosed).
+  refertur _ _ := False
 
 /-- `T` satisfies the stated-axiom register, exactly as in the A12
     model (constant ontological predicates; A10 holds because every

@@ -117,6 +117,9 @@ instance ethicaWorld : EthicaWorld ThingT where
   -- the comprehension relation is honestly empty (the HubUnit
   -- precedent, disclosed).
   objContinetur _ _ := False
+  -- Quatenus relation (row ont-refertur): empty — no Pars II vocabulary
+  -- on this world either (the HubUnit precedent, disclosed).
+  refertur _ _ := False
 
 /-- `ModalEthicaWorld` instance: `necessary` exists at every world,
     `contingent` only at `w0`. The non-uniform graph is what makes

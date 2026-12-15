@@ -89,6 +89,9 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   Affirmatio _ := False
   Negatio _ := False
   involvitAffirmationem _ _ := False
+  -- the 2p32 truth predicate (row ont2-Vera): empty here — no truth
+  -- vocabulary on this constructibility world (disclosed).
+  Vera _ := False
 
 /-- **A6 (A45) holds vacuously here** — disclosed: `Idea _ := False` on
     this world, so the agreement biconditional has no instance. This is

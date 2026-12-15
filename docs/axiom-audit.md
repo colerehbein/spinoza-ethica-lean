@@ -130,6 +130,15 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.Models.PostulateWitness.postulateWitness_holds` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.postulateWitness_threeElements` | (none) |
 | `Ethica.Pars2.Models.PostulateWitness.witness_fullStack` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.ReferturWitness.godAt` | Classical.choice |
+| `Ethica.Pars2.Models.ReferturWitness.hreferturHolds` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.ReferturWitness.hveritasHolds` | Classical.choice |
+| `Ethica.Pars2.Models.ReferturWitness.isGodR` | (none) |
+| `Ethica.Pars2.Models.ReferturWitness.isGodR_unique` | (none) |
+| `Ethica.Pars2.Models.ReferturWitness.referturInhabited` | (none) |
+| `Ethica.Pars2.Models.ReferturWitness.veraInhabited` | (none) |
+| `Ethica.Pars2.Models.ReferturWitness.witness_232` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars2.Models.ReferturWitness.witness_fullStack` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.hub_substanceHomoContrast` | Classical.choice |
 | `Ethica.Pars2.prop_210_substanceNotEssenceOfMan` | Classical.choice |
 | `Ethica.Pars2.prop_210c_homoIsModeInGod` | propext, Classical.choice, Quot.sound |
@@ -144,6 +153,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_222_mindPerceivesAffectionIdeas` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_223_mindKnowsItselfThroughAffectionIdeas` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
+| `Ethica.Pars2.prop_232_omnesIdeaeVerae` | Classical.choice |
 | `Ethica.Pars2.prop_238_commonNotionsAdequate` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_239_commonHumanBodyAdequate` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_23_ideasOfFollowers` | propext, Classical.choice, Quot.sound |

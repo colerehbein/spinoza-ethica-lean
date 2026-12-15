@@ -136,6 +136,33 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       is the whole D4 content. -/
   intrinsecasVeraeIdeae : Thing → Prop
 
+  /-- `Vera x` : "`x` is true" (of an idea) — 2p32's predicate, *"Omnes
+      ideæ quatenus ad Deum referuntur, veræ sunt"* (verbatim,
+      `texts/ethica2_la.txt`), and 2p41's *"secundi autem et tertii est
+      necessario vera"*. Held as a primitive because the register had
+      **no truth predicate at all**: GAP-34 and GAP-43 disclose the
+      absence explicitly (A45's agreement biconditional is `objContinetur
+      i x ↔ ideaOf i x`, which says nothing about truth; D4's
+      `intrinsecasVeraeIdeae` is "has the intrinsic denominations of a
+      true idea", an adequacy-side primitive, and D4's EXPLICATIO
+      *explicitly excludes* the idea–ideatum agreement from the
+      intrinsic denominations — so identifying `Vera` with
+      `intrinsecasVeraeIdeae`, or with `IdeaAdequata`, would contradict
+      the one textual fact GAP-34's M3 note rests on).
+
+      **Kept apart from `intrinsecasVeraeIdeae` and from `IdeaAdequata`
+      deliberately**: no axiom ties them. That truth is not adequacy is
+      a textual thesis (2p34 *"Omnis idea quæ in nobis est absoluta sive
+      adæquata et perfecta, vera est"*), and 2p34/2p35 are not mechanised
+      — a tie here would be 2p34 assumed, not proved.
+
+      **Vocabulary, no constraint** — a world may make it empty or total,
+      and no proposition is true by abbreviation. The one leap 2p32's
+      demonstratio makes into this predicate is the §5 hypothesis
+      `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/
+      Propositions.lean`, GAP-18's M3 note). Registry row `ont2-Vera`. -/
+  Vera : Thing → Prop
+
   /-- `duratioIndefinita x` : "x has duration" — D5's *"indefinita
       existendi continuatio"* (the indefinite continuance of
       existing). D5's EXPLICATIO (*"determinari nequaquam potest …

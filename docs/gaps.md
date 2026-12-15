@@ -840,6 +840,81 @@ GAP-26/1p9 family; decision row D5). **M1 gate ruling (D5,
 2026-12-10, owner)**: deferred to M2 — deferred, not closed;
 status unchanged.
 
+### M3 (D24) — the quatenus relation (`refertur`): what closed, and what remains
+
+**Built** (`Ethica/Pars1/Definitions.lean`, row `ont-refertur`):
+`refertur : Thing → Thing → Prop` — "x is referred to y" — a base-layer
+`EthicaWorld` field, **vocabulary with no constraint**. Base-layer
+because the word occurs in all three Parts: 1p31's *"Intellectus actu
+sive is finitus sit sive infinitus, ut et voluntas, cupiditas, amor etc.
+ad Naturam naturatam, non vero ad naturantem referri debent"*, Pars II's
+quatenus clauses (2p20, 2p22, 2p23, 2p28, 2p32, 2p43), Pars III's affect
+attributions — the `exprimit` precedent. Argument order subject-first
+(the Latin surface order: the verb is passive with *ad* + acc., so the
+grammatical subject is what is referred and the target is the
+prepositional phrase). **Reading chosen: the in-God reading** — 2p32's
+own demonstratio replaces *"omnes ideæ quatenus ad Deum referuntur"* with
+*"omnes ideæ quæ in Deo sunt"*; on that reading the bridge
+`refertur i g → InGod i` is a §5 hypothesis (`hrefertur`, on
+`prop_232_omnesIdeaeVerae`), NOT a field, and the relation is not a
+`def` over `InGod` — defining it would make 2p32's antecedent analytic
+and would swallow 2p28's reference to a *mind*. `Vera : Thing → Prop`
+joined `Pars2World` (row `ont2-Vera`): the register had **no truth
+predicate** (the absence GAP-34/GAP-43 disclosed), so 2p32's *"veræ
+sunt"* had nowhere to land; kept apart from `intrinsecasVeraeIdeae` /
+`IdeaAdequata` (D4's EXPLICATIO excludes the agreement from the
+intrinsic denominations; identifying truth with adequacy would assert
+the unmechanised 2p34).
+
+**Closed**: 2p32 mechanised as `prop_232_omnesIdeaeVerae` (row 2p32) —
+conclusion `Vera i ∧ InGod hexists i ∧ (∀ x, objContinetur i x ↔
+ideaOf i x)`; the agreement DERIVED from A45, `InGod` DERIVED from
+`href` through `hrefertur`, `Vera i` from `hveritas` (scoped to
+`InGod`, or the bridge would make every idea true, since A45's
+biconditional is over every idea — disclosed: 2p7c's own machinery is
+not consumed). The relation is INHABITED and both hypotheses hold in
+`Ethica/Pars2/Models/ReferturWitness.lean` (three-element world over the
+full committed register; rows cm2p32_*), and every other instance reads
+`refertur` `False`. The relation-inventory hole count drops 5 → 4
+(`refertur ad` now has a realising field).
+
+**Re-attempt of the GAP-18(b) sites — all UNCHANGED, with the grounds.**
+(i) *Nothing to excise*: `grep` for `hquatenus` / `hrefertur` over the
+tree returns **no hits** before this commit. At 2p20, 2p22, 2p23, 2p43
+the pricing is a **disclosure** ("NOT carried (disclosed)"), not a named
+hypothesis — so no theorem simplified and none was expected to: the
+relation can now STATE a positive reference (`refertur i g`), but nothing
+constrains `refertur`, so no reference is DERIVABLE. (ii) *"eodem modo"*
+— the clauses that made these sites costly are not the reference but its
+**manner**: 2p20's *"in Deo eodem modo sequitur et ad Deum eodem modo
+refertur ac idea sive cognitio corporis humani"*, 2p22's *"eodem modo
+sequuntur et ad Deum eodem modo referuntur ac ipsæ affectionum ideæ"*,
+2p43's *"quæ ad Deum eodem modo refertur ac idea A"*. "Same manner"
+compares two modes of reference; a binary relation has no slot for a
+manner. **BLOCKED.** (iii) *The respect* — 2p23's negative half
+*"cognitio corporis humani ad Deum non refertur quatenus humanæ mentis
+naturam constituit"* needs the quatenus clause; 2p11c's *"Deus non
+quatenus infinitus est sed quatenus per naturam humanæ mentis explicatur
+sive quatenus humanæ mentis essentiam constituit, hanc vel illam habet
+ideam"* and 2p43's *"At idea A ad Deum referri supponitur quatenus per
+naturam mentis humanæ explicatur"* are the blocking texts. A third
+parameter no `Thing → Thing → Prop` carries; the register has no respect
+vocabulary (GAP-16's `hasAttribute`). **BLOCKED.** (iv) 2p28's
+*"quatenus ad humanam mentem tantum referuntur"* shows the target slot is
+not God-only — why the field is not defined from `InGod` — and 2p28 is
+not mechanised (no row for 2p24–2p37): nothing to re-attempt. (v)
+2p5/2p6's *"quatenus tantum ut res cogitans consideratur"* is
+attribute-indexed causal attribution — *quatenus* + *consideratur*, not
+`refertur` — unchanged, blocked on GAP-16's `hasAttribute`. (vi) 2p25 and
+2p36 are not mechanised: no rows, nothing to re-attempt.
+
+**What remains in GAP-18 proper**: the (b) resolution path's *infinite
+ways* dimension — a per-attribute index on the consequence relation
+(`sequiturPerAttr : Attribute → Thing → Prop`) — is untouched: `refertur`
+is two-place, has no attribute slot, and its target is a thing. The (a)
+cardinality clause is still deferred under D5. Registry rows
+`ont-refertur` / `ont2-Vera` / `2p32` / `cm2p32_*`; decision D24.
+
 ---
 
 ## GAP-19 — P15's second conjunct: the modal conceivability reading

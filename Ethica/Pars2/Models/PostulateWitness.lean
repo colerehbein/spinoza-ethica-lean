@@ -129,6 +129,10 @@ instance ethicaWorldW : EthicaWorld Pw where
   -- total"), so reading it as total here is a choice, disclosed
   -- (see `benchPars2Comprehension` below).
   objContinetur i _             := i = Pw.god
+  -- Quatenus relation (row ont-refertur): empty — this witness is
+  -- body-side (the postulata); the inhabited `refertur` is
+  -- `Models/ReferturWitness.lean` (disclosed).
+  refertur _ _                  := False
 
 /-- All Pars I base axioms hold on `Pw`: the A1/A2 disjunctions are
     classical excluded instances of `x = god` ( Classical.choice is on
@@ -257,6 +261,9 @@ instance pars2HubW : Pars2CausalWorld Pw where
   Affirmatio _              := False
   Negatio _                 := False
   involvitAffirmationem _ _ := False
+  -- the 2p32 truth predicate (row ont2-Vera): empty here — this witness
+  -- is body-side; the inhabited `Vera` is `Models/ReferturWitness.lean`.
+  Vera _ := False
 
 /-- Pars II's five stated axioms hold on `Pw` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents — `Homo`/`Affectus`/

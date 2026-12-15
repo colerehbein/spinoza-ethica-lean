@@ -85,6 +85,9 @@ instance ethicaWorld : EthicaWorld TwoSubst where
   -- A6 vocabulary (row ont-objContinetur): empty — no idea vocabulary
   -- on this Bennett-line world (disclosed; the HubUnit precedent).
   objContinetur                 _ _ := False
+  -- Quatenus relation (row ont-refertur): empty — no Pars II vocabulary
+  -- on this Bennett-line world (disclosed).
+  refertur                      _ _ := False
 
 /-! ## Sanity checks (no `Pars1Axioms` needed) -/
 

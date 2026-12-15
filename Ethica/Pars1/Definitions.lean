@@ -184,6 +184,71 @@ class EthicaWorld (Thing : Type u) where
       Registry row `ont-objContinetur`. -/
   objContinetur : Thing → Thing → Prop
 
+  /-- `refertur x y` : "`x` is referred to `y`" — the *quatenus* relation
+      the demonstrationes of Parts I–III use ("ad Deum refertur", "ad
+      mentem refertur"). **Base-layer `EthicaWorld` field**, vocabulary
+      with no constraint (the field is unconstrained: a world may make it
+      empty or total).
+
+      **Where the word occurs.** All three Parts: Pars I twice, in 1p31
+      and its *demonstratio* — *"Intellectus actu sive is finitus sit
+      sive infinitus, ut et voluntas, cupiditas, amor etc. ad Naturam
+      naturatam, non vero ad naturantem referri debent."* — so a
+      `Pars2World`-only home would leave 1p31's occurrence unstatable at
+      the layer where 1p31 is mechanised; Pars II (2p20, 2p22, 2p23,
+      2p28, 2p32, 2p43); Pars III (the affect attributions: *"passiones
+      ad mentem non referri nisi quatenus …"*, *"conatus cum ad mentem
+      solam refertur"*). A word occurring in every Part gets a
+      base-layer field (the `exprimit` precedent, D20). Registry row
+      `ont-refertur`.
+
+      **Argument order — subject-first, and the Latin surface order
+      here.** 2p32 (verbatim, `texts/ethica2_la.txt`): *"Omnes ideæ
+      quatenus ad Deum referuntur, veræ sunt."* The verb is passive with
+      `ad` + accusative, so the grammatical subject is what is referred
+      (`ideae`) and the target is the prepositional phrase (`ad Deum`).
+      `refertur x y` therefore reads "**x** is referred to **y**": `x`
+      the thing referred, `y` the term it is referred to — God in 2p32,
+      a mind in 2p28 (*"quatenus ad humanam mentem tantum referuntur"*)
+      and 2p40's scholium. Unlike `exprimit`, whose 1p25c surface is
+      expressed-first, the surface order and the semantic order coincide
+      here. The target slot is NOT God-only: that is why the field is a
+      two-place relation and NOT a `def` over `InGod` — defining it
+      would collapse 2p28's mind-reference into in-God, and would make
+      2p32's restriction true by abbreviation (the D18 refusal).
+
+      **What "referred to God" means here — the reading chosen, and the
+      one disclosed.** 2p32's *demonstratio* (verbatim): *"Omnes enim
+      ideæ quæ in Deo sunt, cum suis ideatis omnino conveniunt (per
+      corollarium propositionis 7 hujus) adeoque (per axioma 6 partis I)
+      omnes veræ sunt."* The proof itself **replaces** the clause *"omnes
+      ideæ quatenus ad Deum referuntur"* with *"omnes ideæ quæ in Deo
+      sunt"*: on the text's own use the reference-to-God IS being-in-God
+      — the idea's being referred to the divine intellect, the
+      "intellect-of-God" reading. That is the reading this field serves:
+      `refertur i g` with `IsGod g` is read `InGod i`, and the bridge
+      `refertur i g → InGod i` is NOT a field but a §5 hypothesis on the
+      consuming theorem (`hrefertur`, `prop_232_omnesIdeaeVerae`), so
+      nothing is true here by abbreviation.
+
+      The alternative reading — the *quatenus restriction*, where the
+      clause names the *respect* under which the reference holds — is
+      **disclosed as not encodable in this field**. 2p11c (verbatim):
+      *"Deus non quatenus infinitus est sed quatenus per naturam humanæ
+      mentis explicatur sive quatenus humanæ mentis essentiam constituit,
+      hanc vel illam habet ideam"*; 2p43: *"At idea A ad Deum referri
+      supponitur quatenus per naturam mentis humanæ explicatur"*. The
+      respect is a THIRD parameter (which attribute; "per naturam …
+      explicatur"), and a binary `Thing → Thing → Prop` cannot carry it;
+      the register has no vocabulary for the respects either (attributes
+      as mode-typing: GAP-16's `hasAttribute`; "per naturam … explicari":
+      nothing at all). Likewise 2p20/2p22/2p43's *"eodem modo refertur"*
+      (referred in the SAME MANNER) asks for a comparison of modes of
+      reference that the relation has no slot for. Both are GAP-18(b)
+      territory and stay open; see GAP-18's M3 note and
+      `docs/relation-inventory.md`. -/
+  refertur : Thing → Thing → Prop
+
 
 variable {Thing : Type u} [EthicaWorld Thing]
 open EthicaWorld

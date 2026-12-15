@@ -66,8 +66,11 @@ LEMMAS = [
     ("comprehendit", r"comprehendit|comprehendunt|comprehendi", None,
      "likely conflated with ideaOf"),
     # ---- Part II ----
-    ("refertur ad", r"refertur|referuntur|refertur", None,
-     "the quatenus machinery (GAP-18b)"),
+    ("refertur ad", r"refertur|referuntur|refertur", "refertur",
+     "ADDED (D24): `refertur : Thing \u2192 Thing \u2192 Prop` at the base layer; "
+     "2p32 mechanised as prop_232_omnesIdeaeVerae, witnessed (inhabited) on "
+     "Models/ReferturWitness.lean. The quatenus RESPECT remains unstatable "
+     "(GAP-18(b) stays open)"),
     ("individuat", r"individu", None,
      "GAP-34 core: ideas individuated by ideata"),
     ("convenire (A6)", r"conveni|convenit", "objContinetur",

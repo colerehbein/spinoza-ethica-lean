@@ -2877,6 +2877,24 @@
       "pars": 2
     },
     {
+      "id": "ont-refertur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.refertur",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Omnes ideæ quatenus ad Deum referuntur, veræ sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "All ideas, in so far as they are referred to God, are true"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-18"
+      ],
+      "notes": "`refertur x y` — 'x is referred to y' (the *quatenus* relation). **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: unconstrained — a world may make it empty or total (the D18/2p49 pattern). Argument order SUBJECT-FIRST = the Latin surface order here: 2p32 ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') is passive with *ad* + acc., so the grammatical subject is what is referred (`ideae`) and the target is the prepositional phrase (`ad Deum`); `x` = the thing referred, `y` = the term it is referred to (God at 2p32; a mind at 2p28, 'quatenus ad humanam mentem tantum referuntur'). Unlike `exprimit`, surface and semantic order coincide. **Base-layer placement**: the word occurs in ALL THREE Parts — Pars I twice in 1p31 and its demonstratio ('ad Naturam naturatam, non vero ad naturantem referri debent'), Pars II (2p20, 2p22, 2p23, 2p28, 2p32, 2p43, plus 2p11c's 'quatenus per naturam humanæ mentis explicatur' as the respect clause), Pars III (the affect attributions, 'passiones ad mentem non referri nisi quatenus …', 'conatus cum ad mentem solam refertur') — so a `Pars2World`-only home would leave 1p31's occurrence unstatable at the layer where 1p31 is mechanised (the `exprimit` precedent, D20). **Reading chosen (D24)**: the in-God / intellect-of-God reading — 2p32's own demonstratio REPLACES 'omnes ideæ quatenus ad Deum referuntur' with 'omnes ideæ quæ in Deo sunt'; the bridge `refertur i g → InGod i` is a §5 hypothesis (`hrefertur`) on `prop_232_omnesIdeaeVerae`, NOT a field, and `refertur` is NOT a `def` over `InGod` (that would make 2p32's antecedent analytic and swallow 2p28's reference to a mind). **Disclosed, not encodable**: the alternative reading, the quatenus *respect* (2p11c 'Deus non quatenus infinitus est sed quatenus per naturam humanæ mentis explicatur sive quatenus humanæ mentis essentiam constituit, hanc vel illam habet ideam'; 2p43 'At idea A ad Deum referri supponitur quatenus per naturam mentis humanæ explicatur') — a THIRD parameter a `Thing → Thing → Prop` has no slot for, and the register has no vocabulary for the respects (GAP-16's hasAttribute; GAP-18(b) stays open); and 2p20/2p22/2p43's 'eodem modo refertur' (referred in the same MANNER), a comparison of modes of reference the relation cannot make. Every pre-existing `EthicaWorld` instance reads it `False`; it is INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `refertur _ y := y = god`, rows cm2p32_referturInhabited / cm2p32_witness232) — GAP-46's standing witness rule. Relation-inventory row: `refertur ad`, 16 propositions (II:8, III:8), hole closed by this field (D24)."
+    },
+    {
       "id": "ont2-Cogitatio",
       "kind": "vocabulary",
       "lean": "Ethica.Pars2.Cogitatio",
@@ -3680,6 +3698,24 @@
       "pars": 2
     },
     {
+      "id": "ont2-Vera",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars2.Vera",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Omnes ideæ quatenus ad Deum referuntur, veræ sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "All ideas, in so far as they are referred to God, are true"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-18"
+      ],
+      "notes": "`Vera x` — 'x is true' (of an idea): 2p32's predicate ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') and 2p41's 'secundi autem et tertii est necessario vera'. **New `Pars2World` field** (`Ethica/Pars2/Ontology.lean`), vocabulary, no constraint — a world may make it empty or total. Held as a primitive because the register had NO truth predicate at all: GAP-34 and GAP-43 disclose the absence ('no truth predicate at this layer'); A45's agreement biconditional `objContinetur i x ↔ ideaOf i x` says nothing about truth, and D4's `intrinsecasVeraeIdeae` is 'has the intrinsic denominations of a true idea' — an adequacy-side primitive whose EXPLICATIO *excludes* the idea–ideatum agreement ('Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'). `Vera` is therefore kept APART from `intrinsecasVeraeIdeae` and from `IdeaAdequata`: no axiom ties them; identifying truth with adequacy here would assert 2p34 ('Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est'), and 2p34/2p35 are not mechanised. The one leap into `Vera` is the §5 hypothesis `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/Propositions.lean`; GAP-18's M3 note), scoped to `InGod` so that the bridge does not say every idea is true (which would conflict with 2p35's falsity, because A45 makes the agreement hold of every idea). INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `Vera x := x = god ∨ x = idea`, row cm2p32_veraInhabited), where both `Vera` and `Idea` hold of exactly `{god, idea}`. Disclosed: every other `Pars2World` instance reads it `False`."
+    },
+    {
       "id": "ont2-Mens",
       "kind": "vocabulary",
       "lean": "Ethica.Pars2.Mens",
@@ -4364,6 +4400,25 @@
         "GAP-21"
       ],
       "notes": "`prop_223_mindKnowsItselfThroughAffectionIdeas` (Propositions.lean, on the D10 hub): the mind's self-perception is EXACTLY the affection-idea perception — the positive half from a perceived affection-idea to percipitur m (the perceived witness k' DERIVED via 2p22's machinery, not assumed), the only-through half as the priced bridge's forward direction, packaged with the derived halves (the mind in God, P15; the idea of the mind in God and caused by God — 2p20's machinery + the P29 route). §5 hselfpercipit (GAP-42): the self-perception biconditional percipitur m ↔ ∃ f k', afficitur c f ∧ Idea k' ∧ ideaOf k' f ∧ percipitur k'. Pricing options: (a) derive from 2p20's same-manner clause + 2p19's mediation — rejected (needs the idea-of-mind/idea-of-body parallelism read as agreement, GAP-34, and 2p16's nature-involving step, a downstream row); (b) the self-perception biconditional as one §5 hypothesis — CHOSEN; (c) Section III axiom — rejected (A27-precedent test). Flattening (disclosed): 'mens se ipsam cognoscit' read as percipitur m (the felt-perception flattening, one level up); the demonstratio's negative half (the mind's knowledge not referred to God quatenus constituting the mind) is the unstatable quatenus attribution (GAP-18(b)); the kept-but-unused _hmindpercipit hypothesis travels for textual fidelity to the demonstratio's route. No scholium at this marker.",
+      "pars": 2
+    },
+    {
+      "id": "2p32",
+      "kind": "proposition",
+      "lean": "Ethica.Pars2.prop_232_omnesIdeaeVerae",
+      "latin": {
+        "file": "texts/ethica2_la.txt",
+        "incipit": "Omnes ideæ quatenus ad Deum referuntur, veræ sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part2_elwes.txt",
+        "incipit": "All ideas, in so far as they are referred to God, are true"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-18"
+      ],
+      "notes": "`prop_232_omnesIdeaeVerae` (Propositions.lean, stated at `[Pars2World Thing] [Pars2Comprehension Thing]` — no causal layer needed, so it applies under the D10 hub): **the paradigm case of the quatenus relation `refertur` (row ont-refertur, D24)**. Statement: `Idea i → IsGod g → refertur i g → Vera i ∧ InGod hexists i ∧ (∀ x, objContinetur i x ↔ ideaOf i x)`. Demonstratio (quoted): 'Omnes enim ideæ quæ in Deo sunt, cum suis ideatis omnino conveniunt (per corollarium propositionis 7 hujus) adeoque (per axioma 6 partis I) omnes veræ sunt.' — the proof REPLACES 'omnes ideæ quatenus ad Deum referuntur' with 'omnes ideæ quæ in Deo sunt'; that substitution is the reading (A) the encoding takes (referred-to-God as in-God); the respect reading (reading (B), 2p11c / 2p43's 'quatenus per naturam … explicatur') is disclosed as unstatable. §5 hypotheses, both load-bearing and independent: `hrefertur : ∀ i g, IsGod g → refertur i g → InGod hexists i` (the interpretive bridge from the relation to in-God — NOT a field, so 2p32's antecedent is not analytic), and `hveritas : ∀ i, Idea i → InGod hexists i → (∀ x, objContinetur i x ↔ ideaOf i x) → Vera i` (the 'adeoque (per axioma 6) … veræ sunt' step, into the new truth predicate `Vera`, row ont2-Vera). DERIVED, not assumed: `InGod hexists i` (from `href` via `hrefertur`) and the agreement `∀ x, objContinetur i x ↔ ideaOf i x` (an immediate instance of A45 — its biconditional is stated over EVERY idea, so 2p7c's own machinery is not consumed here; disclosed, not dressed up as a 2p7c derivation: the agreement is free for every idea, which is exactly why the `hveritas` bridge must carry the `InGod` scope). No conjunct is assumed as a package: `hveritas` alone cannot give `Vera i` (it needs `InGod`, which is `hrefertur`'s consequent) — a composition, not a restatement. NOT carried (disclosed): the quatenus RESPECT (GAP-18(b) stays open — a third parameter the binary relation lacks), 'eodem modo refertur' (2p20/2p22/2p43), the scholium's 'veritas norma sui et falsi est' (row 2p43n). Witness: `Ethica/Pars2/Models/ReferturWitness.lean` — `refertur` inhabited, both hypotheses discharged, conclusion inhabited (rows cm2p32_witness232 / cm2p32_referturInhabited / cm2p32_hreferturHolds / cm2p32_hveritasHolds). GAP-46's second process rule (every new relation ships with an inhabited witness) is discharged there. NOTE: 2p24–2p37 were otherwise not mechanised — this row adds 2p32 only; 2p33–2p37 stay absent (no rows), disclosed at GAP-18's M3 note.",
       "pars": 2
     },
     {
@@ -6280,6 +6335,116 @@
       ],
       "pars": 3,
       "notes": "`ConatusExOppositione x c` — **the P3p6 commitment given ONE home** (kind `definition` because it is a `def` over the vocabulary, not a text definition): `exprimitPotentiam x → (∀ d, destruit d x → opponitur x d) → conatus c x`, i.e. the mode's determinate expression of the divine power together with its opposition to everything that could destroy it IS its striving. This is the 1p34→modes extension, the one irreducibly new commitment of the hinge. Consumed by `prop_36` (existence form, `∀ y, ∃ c, ConatusExOppositione y c`) and `prop_37` (at the specific `c`) — deliberately NOT copied into each theorem as a private hypothesis, which is the defect this row and the fix exist to remove. Not promoted to a `Pars3World` field: that would be a Section III addition riding along inside a feature commit (TRANSPARENCY rule 2). Registered as a **candidate** in `docs/auxiliary_axioms.md` §III.F with its demote path."
+    },
+    {
+      "id": "model-pars2ReferturWitness",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.referturInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Non-vacuity witness for the quatenus relation `refertur` (row ont-refertur) and for 2p32's priced hypotheses (GAP-46's second standing process rule: every newly added relation ships with an INHABITED witness and at least one theorem whose hypothesis it can satisfy non-vacuously). `Ethica/Pars2/Models/ReferturWitness.lean`: a THREE-element world (`Rw = {god, idea, modus}`) over the FULL committed register (Pars1Axioms + CausalAxioms + Pars2Axioms + Pars2Comprehension on the D10 hub, row cm2p32_witnessFullStack). `refertur x y := y = god` — the relation is INHABITED (`refertur idea god` by `rfl`), total on its target slot and empty at any other target (disclosed: the witness shows the relation inhabited, not that it distinguishes God-references from mind-references). `Vera x := x = god ∨ x = idea` (inhabited at `idea`); `Idea x := x = god ∨ x = idea` (so `modus` is not an idea); `ideaOf i _ := i = god` with `objContinetur i _ := i = god` (A45 is `Iff.rfl`). All other Pars II vocabulary empty/false (the PostulateWitness pattern); 2a4 witnessed non-vacuously (`modus` affected by the distinct `god` and `idea`), 2a1/2a2/2a3/2a5 vacuous through empty antecedents (disclosed). Latin/elwes null: model, no source anchor.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_referturInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.referturInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ x y : Rw, refertur x y` — `⟨Rw.idea, Rw.god, rfl⟩` (the relation unfolds to `Rw.god = Rw.god`). Every other `EthicaWorld` instance reads `refertur _ _ := False`, so this is the one world where the relation has a non-empty graph. Not by `False.elim`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_veraInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.veraInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ i : Rw, Vera i` — `⟨Rw.idea, Or.inr rfl⟩`. The truth predicate (row ont2-Vera) is inhabited at a thing that is an idea and not God; every other `Pars2World` instance reads it `False`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_isGodR",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.isGodR",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `IsGod Rw.god` on the witness world (substance, absolutely infinite, with an attribute — `god` itself — and its fourth conjunct trivially). Plumbing for `witness_232`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_isGodRUnique",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.isGodR_unique",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: every `IsGod` on `Rw` IS `Rw.god` (`IsGod g` opens with `Substance g`, which is `g = Rw.god` on this world). Plumbing; the `isGodE_unique` precedent.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_godAt",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.godAt",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: the named witness `Pars1.god hexists` is `Rw.god` (routed through `god_isGod` and `isGodR_unique`, not definitional — `god` is a `Classical.choose`). Plumbing for `hreferturHolds` and `witness_232`.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_hreferturHolds",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.hreferturHolds",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p32's first priced hypothesis holds on the witness world — its EXACT shape `∀ i g : Rw, IsGod g → refertur i g → InGod hexists i`. The `IsGod` and `refertur` hypotheses are DISCARDED (the proof case-splits `i = god`; `InGod` unfolds to `inAnother i ∨ i = god hexists`, and `inAnother i` is `i ≠ Rw.god`), so what this shows is satisfiability of the hypothesis's shape, not that its proof uses the relation's content. `refertur` itself is nevertheless occupied at `(idea, god)` (row cm2p32_referturInhabited).",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_hveritasHolds",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.hveritasHolds",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: 2p32's second priced hypothesis holds — its EXACT shape `∀ i : Rw, Idea i → InGod hexists i → (∀ x, objContinetur i x ↔ ideaOf i x) → Vera i`. On this world `Vera` and `Idea` coincide (`x = god ∨ x = idea`), so the proof is the `Idea i` hypothesis itself and the `InGod` and agreement premises are DISCARDED. Disclosed: this is a world where truth and idea-hood coincide — the witness shows the hypothesis satisfiable, not its content.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_witness232",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.witness_232",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_232_omnesIdeaeVerae` FIRES on the witness world — instantiated at `(i, g) = (idea, god)` with both priced hypotheses discharged by cm2p32_hreferturHolds / cm2p32_hveritasHolds, and `href : refertur idea god` a real inhabitant (`rfl`). The CONCLUSION is inhabited: `Vera idea` (row ont2-Vera), `InGod hexists idea`, and the agreement from A45. This is the non-vacuity check GAP-46's second rule requires: the 2p32 theorem is not vacuously satisfiable.",
+      "pars": 2
+    },
+    {
+      "id": "cm2p32_witnessFullStack",
+      "kind": "model",
+      "lean": "Ethica.Pars2.Models.ReferturWitness.witness_fullStack",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: the witness carries the FULL committed register on `Rw` — `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms ∧ Pars2Comprehension` on the D10 hub over one shared `EthicaWorld` — jointly with the inhabited `refertur`/`Vera`. Airtight caveat (disclosed): satisfiable TODAY; a future constraint on the still-unconstrained vocabulary could still make this world jointly inconsistent — rerun the witness after any such change. Named short (`witness_fullStack`, the PostulateWitness precedent) so the axiom audit's line-shaped `#print axioms` output does not wrap.",
+      "pars": 2
     },
     {
       "id": "cm1p25c_exprimitWitness",

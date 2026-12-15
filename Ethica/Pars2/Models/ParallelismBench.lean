@@ -87,6 +87,10 @@ instance ethicaWorldB : EthicaWorld Bool where
   -- iff `i` is that one idea. This is the unique extension satisfying
   -- A6 here (see `benchPars2Comprehension` below) — not a free choice.
   objContinetur i _             := i = true
+  -- Quatenus relation (row ont-refertur): empty — this bench witnesses
+  -- order-parallelism and the identity failure, not the quatenus
+  -- relation; the inhabited `refertur` is `Models/ReferturWitness.lean`.
+  refertur _ _                  := False
 
 /-- All Pars I base axioms hold on `Bool`. Only `true` is a substance;
     `false` is in alio (a mode). -/
@@ -207,6 +211,10 @@ instance pars2HubB : Pars2CausalWorld Bool where
   Affirmatio _              := False
   Negatio _                 := False
   involvitAffirmationem _ _ := False
+  -- the 2p32 truth predicate (row ont2-Vera): empty here — this bench
+  -- witnesses order-parallelism, not truth; the inhabited `Vera` is
+  -- `Models/ReferturWitness.lean` (disclosed).
+  Vera _ := False
 
 /-- Pars II's five stated axioms hold on `Bool` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents; 2a4 is witnessed by the

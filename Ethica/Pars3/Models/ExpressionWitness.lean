@@ -90,6 +90,9 @@ instance pars2WorldE : Pars2World Ew where
   Affirmatio _             := False
   Negatio _                := False
   involvitAffirmationem _ _ := False
+  -- the 2p32 truth predicate (row ont2-Vera): empty on this world —
+  -- this witness is the Pars III expression one (disclosed).
+  Vera _ := False
 
 /-! ## The Pars III layer over `Ew` -/
 

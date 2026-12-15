@@ -95,6 +95,10 @@ instance ethicaWorld : EthicaWorld Unit where
   -- honest-trivial-extension rule: an empty relation is disclosed, a
   -- universal one would fake content).
   objContinetur                 _ _ := False
+  -- Quatenus relation (row ont-refertur): empty here — the one-thing
+  -- world has no quatenus vocabulary and no theorem of this model
+  -- consumes it (the `exprimit`/`objContinetur` precedent, disclosed).
+  refertur                      _ _ := False
 
 /-- All Pars I base axioms hold on `Unit`. -/
 instance pars1Axioms : Pars1Axioms Unit where
