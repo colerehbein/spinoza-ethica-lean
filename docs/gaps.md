@@ -5649,7 +5649,9 @@ field graphs; 2 existing graphs widened from `False` (`affectioCorporis`,
 (`contrarius`, the pair `(affW1, affW2)` added); 0 narrowed. All eight
 `witness_501`–`witness_508` and `pars5AxiomsInhabited` fire non-vacuously
 (rows `cm5_*`). Disclosed: `animiFluctuatio` is inhabited at `mind2W` (so
-`witness_502`'s `¬ animiFluctuatio mindW` is not a vacuous negative);
+`witness_502`'s `¬ animiFluctuatio mindW` is not a vacuous negative in
+the universe-wide sense — NOTE `mind2W` is not a `Mens`, so no mind is
+fluctuating in `P5w`; the non-vacuity is not over the mind domain);
 `P5w` is a satisfiability witness only, with no Pars I/II axiom stack
 instantiated; the graphs are narrow and coarse; `Pars5Axioms` holds by
 the single pairs `(affW1, affW2)` (ax51) and `(bodyW, thingW)` (ax52).

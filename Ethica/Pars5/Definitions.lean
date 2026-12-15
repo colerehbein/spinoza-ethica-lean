@@ -391,7 +391,10 @@ class Pars5Axioms (Thing : Type u) [Pars5World Thing] : Prop where
       is Pars III's binary `inEodemSubjecto a b` (same subject; not a
       subject argument); the *vel in utraque vel in una sola* alternative
       is a plain inclusive disjunction (not exclusive); *donec* is no
-      temporal operator (`desinuntContrariaeEsse` records the cessation);
+      temporal operator (`desinuntContrariaeEsse` records the cessation) —
+      the flattening is a real loss of structure: the change is not tied to
+      the cessation (two independent conjuncts); *vel in utraque vel in una
+      sola* = at least one, so the inclusive `∨` is exact, not a weakening;
       the Latin's *necessario* is the axiom's own assertion. No order or
       well-foundedness properties are committed. -/
   ax51_duaeContrariaeActionesInEodemSubjecto :
@@ -407,7 +410,9 @@ class Pars5Axioms (Thing : Type u) [Pars5World Thing] : Prop where
       `essentiaPerCausaeEssentiamExplicatur`; the text's cross-reference
       *Patet hoc axioma ex propositione 7 partis III* is recorded
       verbatim at row `5a2` (P3p7 is not mechanised as a call here; the
-      axiom is stated, not derived). No measure field; the definitional
+      axiom is stated, not derived). *quatenus ejus essentia per ipsius causæ
+      essentiam explicatur* is the SECOND antecedent (material implication) —
+      the safe, weaker reading. No measure field; the definitional
       force is the field's name. -/
   ax52_effectusPotentiaDefiniturPotentiaCausae :
     ∀ (e c : Thing), effectus e c → essentiaPerCausaeEssentiamExplicatur e c →

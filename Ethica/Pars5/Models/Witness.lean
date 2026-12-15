@@ -10,8 +10,9 @@
 
   What this witness does NOT show (disclosed): it instantiates
   `Pars5World` (with `Pars4World` / `Pars3World` / `Pars2World` /
-  `EthicaWorld`) and `Pars5Axioms` only — NO Pars I/II axiom stack is
-  instantiated; the graphs are deliberately narrow and coarse, not
+  `EthicaWorld`) and `Pars5Axioms` only — no `Pars4Axioms` instance is declared (the unused
+  one ported from the Pars4 witness was dropped) and NO Pars I/II axiom
+  stack is instantiated; the graphs are deliberately narrow and coarse, not
   claims about the text.
 
   `P5w` re-states the sixteen constructors of `P4w`; the Pars
@@ -457,37 +458,6 @@ instance pars4WorldP5 : Pars4World P5w where
 
 /-! ## The stated axiom on `P5w` (a finite 2-cycle witness) -/
 
-/-- `Pars4Axioms` on `P5w`: every singular `x` (`x ≠ godW`) has another
-    singular `y` with `y ≠ x`, `potentior y x`, `destruit y x` — the
-    cycle `x = mindW ↦ bodyW`, otherwise `↦ mindW`. Disclosed: the
-    finite cycle satisfies the axiom only because the encoding commits
-    no irreflexivity/transitivity/well-foundedness of `potentior`. -/
-instance pars4AxiomsP5 : Pars4Axioms P5w where
-  ax41_nullaResSingularisPotentissima x hx := by
-    have hxng : x ≠ P5w.godW := hx
-    by_cases hxm : x = P5w.mindW
-    · refine ⟨P5w.bodyW, bodyW_ne_god, ?_, ?_, ?_⟩
-      · rw [hxm]
-        exact bodyW_ne_mindW
-      · exact Or.inl (by
-          show x ≠ P5w.godW ∧ P5w.bodyW =
-            (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
-          simp [hxm, hxng])
-      · show x ≠ P5w.godW ∧ P5w.bodyW =
-          (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
-        simp [hxm, hxng]
-    · refine ⟨P5w.mindW, mindW_ne_god, ?_, ?_, ?_⟩
-      · intro h
-        exact hxm h.symm
-      · exact Or.inl (by
-          show x ≠ P5w.godW ∧ P5w.mindW =
-            (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
-          simp [hxm, hxng])
-      · show x ≠ P5w.godW ∧ P5w.mindW =
-          (if x = P5w.mindW then P5w.bodyW else P5w.mindW)
-        simp [hxm, hxng]
-
-
 /-! ## The Pars V layer -/
 
 instance pars5WorldP5 : Pars5World P5w where
@@ -552,7 +522,10 @@ theorem witness_501 :
     cause `goodW` (where `causaeExternaeCogitatio` is false, so the
     thought is "removed"), both affects joined to `thingW`. The
     conclusion `¬ Amor mindW goodW ∧ ¬ Odium mindW goodW ∧ ¬ animiFluctuatio
-    mindW` holds; `animiFluctuatio` is inhabited at `mind2W` (non-vacuous). -/
+    mindW` holds; `animiFluctuatio` is inhabited at `mind2W` (non-vacuous
+    universe-wide) — NOTE `mind2W` is NOT a `Mens` (`Mens a := a = mindW`),
+    so the non-vacuity is not over the mind domain: no mind is fluctuating
+    in `P5w`. -/
 theorem witness_502 :
     ¬ Amor P5w.mindW P5w.goodW ∧ ¬ Odium P5w.mindW P5w.goodW ∧
       ¬ animiFluctuatio P5w.mindW :=

@@ -49,8 +49,9 @@
            scholium's Axioma 2 hujus is deferred at 5p8n).
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
-  per TRANSPARENCY rule 8) EXCEPT P5p7, whose proof genuinely consumes
-  the stated Axioma I (DERIVED). Every L11 name-vs-conclusion flag is at
+  per TRANSPARENCY rule 8); P5p7 carries BOTH labels — DERIVED (its proof
+  genuinely consumes the stated Axioma I) and PACKAGING (dual label as at
+  4p56: the proof is still a bridge instantiation). Every L11 name-vs-conclusion flag is at
   the theorem and its registry row.
 -/
 
@@ -162,7 +163,9 @@ theorem prop_501_ordoEtConnexioAdAmussim
     sublata*), not an action field; *seu* *commotionem seu affectum* is
     one subject (the affect), not a disjunction; the *quæ ex his
     affectibus oriuntur* is priced into `hfluct` (no `oriturEx`
-    argument). **No CONSUMED claim (L5)**: affect definitions 6 and 7 are
+    argument); the antecedent is STRENGTHENED to BOTH `Laetitia l` and
+    `Tristitia t` present (the Latin's *amor seu odium* is disjunctive, so
+    the one-limb case is not stated — stronger antecedent, weaker claim). **No CONSUMED claim (L5)**: affect definitions 6 and 7 are
     not called; they are priced in `hdestruitAmor`/`hdestruitOdium`.
     **NAME VS CONCLUSION (flagged, L11)**: the name states love/hatred
     towards the external cause destroyed; the conclusion also conjoins
@@ -414,6 +417,14 @@ variable [Pars5Axioms Thing]
     potentior. Q.E.D.*
 
     Mechanisation — **DERIVED, consuming the stated Axioma I (row 5a1)**
+    and **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule
+    8)** (dual label as at 4p56: the proof indeed consumes the axiom, but
+    it is still a bridge instantiation; **L4/L8 reconciliation**: `contrarius a b`
+    applies the Pars IV field `contrarius` — whose Pars IV doc says the second
+    argument is the person/nature — to two AFFECTS; the role widening is
+    disclosed, the affect-contrariety definition D5 `ContrariiAffectus`
+    (*diversumTrahunt* ∧ *ejusdemGeneris*) is NOT used and not tied to
+    `contrarius`; 5p7's *affectus qui eidem sunt contrarii* supports the use)
     `Pars5Axioms.ax51_duaeContrariaeActionesInEodemSubjecto`: applied to
     the reason-affect `a` and the contrary affect `b` (`actio a`,
     `actio b`, `inEodemSubjecto a b`, `contrarius a b`), the axiom yields
