@@ -88,6 +88,9 @@ instance ethicaWorld : EthicaWorld TwoSubst where
   -- Quatenus relation (row ont-refertur): empty — no Pars II vocabulary
   -- on this Bennett-line world (disclosed).
   refertur                      _ _ := False
+  -- Aversion relation (row ont-aversatur): empty — no Pars III vocabulary on
+  -- this Bennett-line world (disclosed).
+  aversatur                     _ _ := False
 
 /-! ## Sanity checks (no `Pars1Axioms` needed) -/
 

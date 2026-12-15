@@ -91,6 +91,10 @@ instance ethicaWorldB : EthicaWorld Bool where
   -- order-parallelism and the identity failure, not the quatenus
   -- relation; the inhabited `refertur` is `Models/ReferturWitness.lean`.
   refertur _ _                  := False
+  -- Aversion relation (row ont-aversatur): empty — this bench witnesses
+  -- order-parallelism; the inhabited `aversatur` is
+  -- `Ethica/Pars3/Models/AversioWitness.lean`.
+  aversatur _ _                 := False
 
 /-- All Pars I base axioms hold on `Bool`. Only `true` is a substance;
     `false` is in alio (a mode). -/

@@ -2895,6 +2895,24 @@
       "notes": "`refertur x y` — 'x is referred to y' (the *quatenus* relation). **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: unconstrained — a world may make it empty or total (the D18/2p49 pattern). Argument order SUBJECT-FIRST = the Latin surface order here: 2p32 ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') is passive with *ad* + acc., so the grammatical subject is what is referred (`ideae`) and the target is the prepositional phrase (`ad Deum`); `x` = the thing referred, `y` = the term it is referred to (God at 2p32; a mind at 2p28, 'quatenus ad humanam mentem tantum referuntur'). Unlike `exprimit`, surface and semantic order coincide. **Base-layer placement**: the word occurs in ALL THREE Parts — Pars I twice in 1p31 and its demonstratio ('ad Naturam naturatam, non vero ad naturantem referri debent'), Pars II (2p20, 2p22, 2p23, 2p28, 2p32, 2p43, plus 2p11c's 'quatenus per naturam humanæ mentis explicatur' as the respect clause), Pars III (the affect attributions, 'passiones ad mentem non referri nisi quatenus …', 'conatus cum ad mentem solam refertur') — so a `Pars2World`-only home would leave 1p31's occurrence unstatable at the layer where 1p31 is mechanised (the `exprimit` precedent, D20). **Reading chosen (D24)**: the in-God / intellect-of-God reading — 2p32's own demonstratio REPLACES 'omnes ideæ quatenus ad Deum referuntur' with 'omnes ideæ quæ in Deo sunt'; the bridge `refertur i g → InGod i` is a §5 hypothesis (`hrefertur`) on `prop_232_omnesIdeaeVerae`, NOT a field, and `refertur` is NOT a `def` over `InGod` (that would make 2p32's antecedent analytic and swallow 2p28's reference to a mind). **Disclosed, not encodable**: the alternative reading, the quatenus *respect* (2p11c 'Deus non quatenus infinitus est sed quatenus per naturam humanæ mentis explicatur sive quatenus humanæ mentis essentiam constituit, hanc vel illam habet ideam'; 2p43 'At idea A ad Deum referri supponitur quatenus per naturam mentis humanæ explicatur') — a THIRD parameter a `Thing → Thing → Prop` has no slot for, and the register has no vocabulary for the respects (GAP-16's hasAttribute; GAP-18(b) stays open); and 2p20/2p22/2p43's 'eodem modo refertur' (referred in the same MANNER), a comparison of modes of reference the relation cannot make. Every pre-existing `EthicaWorld` instance reads it `False`; it is INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `refertur _ y := y = god`, rows cm2p32_referturInhabited / cm2p32_witness232) — GAP-46's standing witness rule. Relation-inventory row: `refertur ad`, 16 propositions (II:8, III:8), hole closed by this field (D24)."
     },
     {
+      "id": "ont-aversatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars1.aversatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc sequitur quod mens ea imaginari aversatur quæ ipsius et corporis potentiam minuunt vel coercent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence it follows that the mind shrinks from conceiving those things"
+      },
+      "status": "proved",
+      "gaps": [
+        "GAP-46"
+      ],
+      "notes": "`aversatur m x` — 'm shrinks from x' (aversion; D26). **Base-layer `EthicaWorld` field** (`Ethica/Pars1/Definitions.lean`), *vocabulary, not an axiom*: unconstrained — a world may make it empty or total (the D18/2p49 pattern). Attested 2p48s ('cupiditatem qua mens res appetit vel aversatur'), 3p13c ('Hinc sequitur quod mens ea imaginari aversatur …') and 3p35s ('eandem aversatur'); the noun's definition stands later in AFFECTUUM DEFINITIONES IX ('Aversio est tristitia concomitante idea alicujus rei quæ per accidens causa est tristitiæ'), a sadness-species distinguished from odium (def. VII, 'tristitia concomitante idea causæ externæ') by *per accidens* vs *causa externa* — NOT a synonym of `Odium` (D19's synonym-pair route is closed here by the text's own two definitions) and not definable from the register (no sadness-of-a-mind relation, no accompanying-idea relation — the `Amor`/`Odium` positional precedent, their definitions also standing after 3p59). **Base-layer placement**: the word occurs in Pars II (2p48s) as well as Pars III (3p13c, 3p35s) — a word in more than one Part gets the base layer (the `exprimit`/D20 and `refertur`/D24 precedent); Pars I never uses it and no Pars I theorem consumes it. Argument order subject-first (`m` shrinks, `x` what it shrinks from); at 3p13c the infinitive *imaginari* is folded into the reading (disclosed on the field). **Threaded through every `EthicaWorld` instance**: `False` on SingleSubstance, MultiWorld, TwoSubstance, Counterexamples ×2, AttributeCycle, ExpressionWitness, ParallelismBench, PostulateWitness, IndividuationWitness and ReferturWitness; **INHABITED on `Ethica/Pars3/Models/AversioWitness.lean`** (one pair `(mindW, harmW)`, graph not total; rows `cm3p13c_*`). Consumed by `prop_313c_mensAversatur` (row 3p13c)."
+    },
+    {
       "id": "ont2-Cogitatio",
       "kind": "vocabulary",
       "lean": "Ethica.Pars2.Cogitatio",
@@ -5400,7 +5418,7 @@
         "GAP-46"
       ],
       "pars": 3,
-      "notes": "`prop_313_mensRecordariConatur`: `∃ k, conatus k m ∧ ∀ x, minuitPotentiam x c → ∃ y, secluditExistentiam y x ∧ conatusAdRecordandum k y` from `hconatus` (P3p9 consumed) and `hdirectio` (the priced bridge carrying 2p17's *donec* step). NOT encoded: the *'donec'* temporal structure (no until operator — the P3p8 time family); `recordari` vs `imaginari` kept as two target relations with no stated interrelation. The corollary (3p13c) and scholium (3p13n) are quoted-not-formalised rows."
+      "notes": "`prop_313_mensRecordariConatur`: `∃ k, conatus k m ∧ ∀ x, minuitPotentiam x c → ∃ y, secluditExistentiam y x ∧ conatusAdRecordandum k y` from `hconatus` (P3p9 consumed) and `hdirectio` (the priced bridge carrying 2p17's *donec* step). NOT encoded: the *'donec'* temporal structure (no until operator — the P3p8 time family); `recordari` vs `imaginari` kept as two target relations with no stated interrelation. The corollary (3p13c) is now mechanised as `prop_313c_mensAversatur` (row 3p13c; the relation `aversatur` was added, D26); the scholium (3p13n) remains a quoted-not-formalised row."
     },
     {
       "id": "ont3-destruit",
@@ -5680,10 +5698,13 @@
         "file": "texts/en_part3_elwes.txt",
         "incipit": "Hence it follows that the mind shrinks from conceiving those things"
       },
-      "status": "deferred",
-      "gaps": [],
+      "status": "partial",
+      "gaps": [
+        "GAP-46"
+      ],
       "pars": 3,
-      "notes": "Corollary of Prop. III.13 — quoted, not formalised. Content: the mind *aversatur* (shrinks from) imagining what diminishes its own and the body's power. Not formalised because it introduces *aversio* as an attitude toward imagining, and no attitude/aversion relation exists in the register; `conatusAdRecordandum` (row ont3-conatusAdRecordandum) covers the proposition's own directedness only. The word *aversio* is also an affect-definition name in the text's later list (affect def. IX), so encoding it here would pre-empt that row."
+      "notes": "Mechanised as `prop_313c_mensAversatur` (`Ethica/Pars3/Propositions.lean`): for a mind `m` with body `c`, `∀ x, minuitPotentiam x c → aversatur m x`. The corollary CONSUMES `prop_313_mensRecordariConatur` (the text's 'Hinc sequitur') and adds ONE §5 bridge `haversio` (GAP-46): the mind's endeavour to recall what excludes `x`'s existence is its shrinking from `x` — P3p13 states the recall side, the corollary the aversion side, and the register relates `conatusAdRecordandum` and `aversatur` by nothing. The missing relation was added at D26: `aversatur : Thing → Thing → Prop` in `EthicaWorld` (row ont-aversatur). NOT encoded (disclosed): the *imaginari* complement (the mind shrinks from imagining `x` — folded into the field's reading); the noun's own definition (affect def. IX, quoted — the `Amor`/`Odium` positional disclosure); *vel coercent* is `minuitPotentiam`'s own reading (D3). Witness: `Ethica/Pars3/Models/AversioWitness.lean` (rows `cm3p13c_*`).",
+      "lean": "Ethica.Pars3.prop_313c_mensAversatur"
     },
     {
       "id": "3p13n",
@@ -6749,6 +6770,61 @@
       "gaps": [],
       "notes": "Kernel-checked: the full committed register holds on `Iw` — `Pars1Axioms Iw ∧ CausalAxioms Iw ∧ Pars2Axioms Iw ∧ Pars2Comprehension Iw ∧ Pars2Individuation Iw` (the D10 hub over one shared `EthicaWorld`).",
       "pars": 2
+    },
+    {
+      "id": "cm3p13c_aversaturInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AversioWitness.aversaturInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ m x : Aw, aversatur m x` — `⟨Aw.mindW, Aw.harmW, rfl, rfl⟩` (the relation unfolds to `Aw.mindW = Aw.mindW ∧ Aw.harmW = Aw.harmW`). Every other `EthicaWorld` instance reads `aversatur _ _ := False`, so this is the one world where the relation has a non-empty graph. Not by `False.elim`.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p13c_aversaturAbsentAt",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AversioWitness.aversaturAbsentAt",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `¬ aversatur Aw.mindW Aw.bodyW` — the graph is the single pair `(mindW, harmW)`, NOT a universal relation (a universal `aversatur` would fake aversion content this world does not have).",
+      "pars": 3
+    },
+    {
+      "id": "cm3p13c_aversaturNotTotal",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AversioWitness.aversaturNotTotal",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `∃ m x : Aw, ¬ aversatur m x` — the mind's row is not total either (`(mindW, bodyW)` is a pair without aversion).",
+      "pars": 3
+    },
+    {
+      "id": "cm3p13c_witness313c",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AversioWitness.witness_313c",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `prop_313c_mensAversatur` FIRES on `Aw` — with the mind `mindW`, its body `bodyW`, the conatus `conW`, the excluder `exclW` and the diminishing thing `harmW`, every hypothesis of 3p13c's theorem (including the bridge `haversio`) is discharged by a real inhabitant, and the conclusion `∀ z, minuitPotentiam z Aw.bodyW → aversatur Aw.mindW z` is derived. The conclusion is inhabited (`witness_313c_at`). Disclosed: `Pars3World` is the only class instantiated (no `Pars1Axioms`/`CausalAxioms`/`Pars2Axioms`/`Pars2Comprehension`/`Pars2Individuation`), so this is not a full-stack witness like `cm3p6_witness`; `haversio` holds here by the graph chosen, not by content; one aversion pair only.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p13c_witness313cAt",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AversioWitness.witness_313c_at",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "notes": "Kernel-checked: `aversatur Aw.mindW Aw.harmW` — 3p13c's conclusion applied at `z = harmW` is a real inhabitant of the relation (not an existential over an empty graph).",
+      "pars": 3
     }
   ],
   "static": {

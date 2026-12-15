@@ -117,6 +117,10 @@ instance ethicaWorldR : EthicaWorld Rw where
   -- "x is referred to god". The target slot is `god`; `refertur x y` is
   -- `y = Rw.god`, so `refertur Rw.idea Rw.god` holds by `rfl`.
   refertur _ y                  := y = Rw.god
+  -- Aversion relation (row ont-aversatur): empty — this file witnesses the
+  -- quatenus relation only; the inhabited `aversatur` is
+  -- `Ethica/Pars3/Models/AversioWitness.lean` (disclosed).
+  aversatur _ _                 := False
 
 /-- All Pars I base axioms hold on `Rw`: the A1/A2 disjunctions are classical
     excluded instances of `x = god` (`Classical.choice` is on the audit

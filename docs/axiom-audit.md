@@ -181,6 +181,11 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_28_ideasOfSingularThings` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_29_ideaExistingCausedByGod` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_29c_objectCognition` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars3.Models.AversioWitness.aversaturAbsentAt` | (none) |
+| `Ethica.Pars3.Models.AversioWitness.aversaturInhabited` | (none) |
+| `Ethica.Pars3.Models.AversioWitness.aversaturNotTotal` | (none) |
+| `Ethica.Pars3.Models.AversioWitness.witness_313c` | (none) |
+| `Ethica.Pars3.Models.AversioWitness.witness_313c_at` | (none) |
 | `Ethica.Pars3.Models.ExpressionWitness.exprimitPotentiamHolds` | (none) |
 | `Ethica.Pars3.Models.ExpressionWitness.modusResSingularis` | (none) |
 | `Ethica.Pars3.Models.ExpressionWitness.witness_3p6` | Classical.choice |
@@ -188,6 +193,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars3.prop_311_potentiaIdea` | (none) |
 | `Ethica.Pars3.prop_312_mensImaginariConatur` | (none) |
 | `Ethica.Pars3.prop_313_mensRecordariConatur` | (none) |
+| `Ethica.Pars3.prop_313c_mensAversatur` | (none) |
 | `Ethica.Pars3.prop_314_associatioAffectuum` | (none) |
 | `Ethica.Pars3.prop_315_resPerAccidensCausa` | (none) |
 | `Ethica.Pars3.prop_316_similitudoAmorOdium` | (none) |

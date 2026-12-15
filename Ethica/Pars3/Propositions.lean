@@ -819,9 +819,11 @@ theorem prop_312_mensImaginariConatur (m c : Thing) (_hm : Mens m) (_hc : Corpus
     have (the same family as P3p8's unmodelled time); `recordari` and
     `imaginari` are two target relations with no stated interrelation.
     The corollary (*"mens ea imaginari aversatur quæ … potentiam
-    minuunt"*, row 3p13c) and the scholium (love/hate as
-    *lætitia/tristitia concomitante idea causæ externæ*, row 3p13n) are
-    registered as quoted-not-formalised rows — the affects they name are
+    minuunt"*, row 3p13c) is now mechanised as
+    `prop_313c_mensAversatur` below (the missing relation `aversatur`
+    was added, D26); the scholium (love/hate as
+    *lætitia/tristitia concomitante idea causæ externæ*, row 3p13n) is
+    registered as a quoted-not-formalised row — the affects it names are
     defined in the text's own definitions, after P3p59. Registry row
     3p13. -/
 theorem prop_313_mensRecordariConatur (m c : Thing) (_hm : Mens m) (_hc : Corpus c)
@@ -833,6 +835,54 @@ theorem prop_313_mensRecordariConatur (m c : Thing) (_hm : Mens m) (_hc : Corpus
         ∃ y : Thing, secluditExistentiam y x ∧ conatusAdRecordandum k y := by
   obtain ⟨k, hk⟩ := hconatus
   exact ⟨k, hk, fun x hx => hdirectio k hk x hx⟩
+
+/-- **Prop. III.13, Corollary** — the mind shrinks from imagining those
+    things which diminish or constrain its own and the body's power of
+    acting (registry row 3p13c).
+
+    LA: *Hinc sequitur quod mens ea imaginari aversatur quæ ipsius et
+    corporis potentiam minuunt vel coercent.*
+    EN (Elwes): "Hence it follows that the mind shrinks from conceiving
+    those things, which diminish or hinder the power of acting of the
+    body."
+
+    Demonstratio: none — the text says *"Hinc sequitur"*, a corollary of
+    P3p13.
+
+    Mechanisation: the corollary CONSUMES `prop_313_mensRecordariConatur`
+    (P3p13's conclusion: for each power-diminishing affection, the mind's
+    conatus is directed at recalling some thing that excludes its
+    existence) and adds ONE priced bridge (GAP-46):
+    - `haversio` : the mind's endeavour to recall what excludes `x` IS its
+      shrinking from `x` — the from-side of the same conatus. P3p13
+      states the recall side (`conatusAdRecordandum`), the corollary the
+      aversion side (`aversatur m x`); the register relates the two by
+      nothing, and the text's *"hinc sequitur"* is the inference that
+      makes them faces of one endeavour. Priced, not derived.
+    Conclusion: `∀ x, minuitPotentiam x c → aversatur m x`.
+
+    NOT encoded (disclosed): the *imaginari* complement — the mind
+    shrinks from IMAGINING those things, not from the things; the
+    `aversatur` field folds the infinitive into its reading (see the
+    field's disclosure in `Ethica/Pars1/Definitions.lean`). The
+    corollary's *vel coercent* half is `minuitPotentiam`'s own reading
+    (D3: *"minuitur … coercetur"*), not a second predicate. The text's
+    own definition of the noun (AFFECTUUM DEFINITIONES IX, *"Aversio est
+    tristitia concomitante idea alicujus rei quæ per accidens causa est
+    tristitiæ"*) is quoted, not encoded: a sadness-of-a-mind relation and
+    an accompanying-idea relation do not exist at this layer (the
+    `Amor`/`Odium` positional disclosure). Registry row 3p13c. -/
+theorem prop_313c_mensAversatur (m c : Thing) (_hm : Mens m) (_hc : Corpus c)
+    (hconatus : ∃ k : Thing, conatus k m)
+    (hdirectio : ∀ k : Thing, conatus k m → ∀ x : Thing, minuitPotentiam x c →
+      ∃ y : Thing, secluditExistentiam y x ∧ conatusAdRecordandum k y)
+    (haversio : ∀ k x y : Thing, conatus k m → secluditExistentiam y x →
+      conatusAdRecordandum k y → aversatur m x) :
+    ∀ x : Thing, minuitPotentiam x c → aversatur m x := by
+  intro x hx
+  obtain ⟨k, hk, h⟩ := prop_313_mensRecordariConatur m c _hm _hc hconatus hdirectio
+  obtain ⟨y, hy, hr⟩ := h x hx
+  exact haversio k x y hk hy hr
 
 /-! ## P3p14–P3p23 — the affect-mechanics arc: association, accidental
     causes, resemblance, past/future imagination, and the affects that

@@ -107,8 +107,14 @@ LEMMAS = [
     ("juvat / coercet", r"juvat|coerct|coercet", "augetPotentiam",
      "RESOLVED by D19: synonym-pair restating auget/minuit; P3p11 uses both "
      "pairs of the same event"),
-    ("aversatur", r"aversatur|aversatione", None,
-     "P3p13c / P3p35 shrink-from"),
+    ("aversatur", r"aversatur|aversatione", "aversatur",
+     "CLOSED — ADDED (D26): `aversatur : Thing → Thing → Prop` in `EthicaWorld` "
+     "(base layer: the word occurs in Pars II 2p48s as well as Pars III 3p13c / 3p35s), "
+     "vocabulary, no constraint; the noun's definition stands in AFFECTUUM DEFINITIONES IX "
+     "(`Aversio est tristitia concomitante idea alicujus rei quæ per accidens causa est "
+     "tristitiæ`), distinct from odium (def. VII) — not a synonym of `Odium`. "
+     "3p13c mechanised as `prop_313c_mensAversatur`; inhabited + fired non-vacuously in "
+     "`Ethica/Pars3/Models/AversioWitness.lean`"),
     ("afficitur", r"afficitur|affici", "afficitur", ""),
     ("oritur", r"oritur|oriuntur", "oriturEx", ""),
     ("destruit", r"destruit|destruere|destrui", "destruit", ""),

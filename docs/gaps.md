@@ -1698,9 +1698,11 @@ no-contingency fragment are mechanised.
 convenire cum suo ideato … id quod in intellectu objective
 continetur, debet necessario in natura dari* — the
 comprehension-reality bridge: whatever is contained in the intellect
-(objectively) must be given in nature. The register has no
+(objectively) must be given in nature. The register then had no
 comprehension predicate (no idea/ideatum relation, no "objectively
-contained in" relation), and row 1a6 is a `True` placeholder (Pars
+contained in" relation) — `objContinetur` and A45 were built later (the
+M3 note below; D17), and the relation-inventory entry `comprehendit` is
+now homed there (the M4 note below) — and row 1a6 is a `True` placeholder (Pars
 II idea/ideatum machinery). Under P15's monism the nature-side
 classification ("in natura non nisi una substantia datur nempe Deus
 nec ullæ aliæ affectiones quam quæ in Deo sunt") holds of
@@ -1768,6 +1770,25 @@ individuation relocated to A46 (D25); adequacy transfer remains priced
 (GAP-43, GAP-44, GAP-38).
 Registry rows: 1a6 (partial), 1p30 (partial, GAP-16 + GAP-34), 2p38 /
 2p43 (partial; notes updated).
+
+### M4 note (D26) — the relation-inventory entry `comprehendit` is HOMED, not a missing field
+
+The inventory's `comprehendit` entry closed as HOMED (no field, no axiom):
+*comprehendere* is the register's containment verb, and P30's own
+demonstratio supplies the substitution — *"id quod in intellectu objective
+continetur"* is `objContinetur`, the base-layer field built in the M3 note
+above. The other occurrences are homed by the containment vocabulary's
+other fields: 1p8s *"in alio comprehenditur"* → `inAnother` /
+`conceivedThroughAnother` (Mode), 1p35d *"in ejus essentia … comprehendi"*
+and 2p8 *"in Dei attributis comprehenduntur"* → `InGod`, 2p7s / 2p40s
+*"sub … attributo comprehenditur"* → `Attribute`, 2p8 *"in Dei infinita
+idea comprehendi"* → `ideaOf`, 2p8s *"in circuli idea comprehenditur"* →
+`objContinetur`; 3p59's *"una comprehenderem"* is meta-linguistic. The
+"Issue" paragraph above ("the register has no comprehension predicate")
+and the P30 theorem doc's same sentence predate `objContinetur` and are
+corrected in place. **Nothing in this gap's pricing changes**: the
+comprehension half of P30 stays unmechanised because its antecedent is
+dead under P15 (the absorbed finding), and the status stays partial.
 
 ---
 
@@ -2906,7 +2927,7 @@ steps that are not derivable. The pricings, theorem by theorem:
 notion (finite/indefinite time, *donec*, "will exist forever"); the good-
 judgement inversion of P3p9's scholium (no evaluation predicate); the
 identity of mind and body in P3p2's scholium (blocked, kernel-witnessed
-at 2p7n); idea-contrariety (P3p10/P3p11n); *aversio* (3p13c).
+at 2p7n); idea-contrariety (P3p10/P3p11n).
 
 **Resolution path**: GAP-40 (ideas-as-parts / mind-body identity) closes
 `hconscius` and P3p10's defining route; GAP-34 closes imagination and
@@ -2920,13 +2941,51 @@ elimination. Satisfiability: the eleven new fields are unconstrained
 
 **Status**: ⏳ open (§5 hypotheses; GAP-46). Registry rows 3p4–3p13
 (partial), `ont3-*` (proved — vocabulary), 3p1c / 3p2n / 3p3n / 3p9n /
-3p11n / 3p13c / 3p13n (deferred — quoted, not formalised). Commit 2 of
+3p11n / 3p13n (deferred — quoted, not formalised); 3p13c mechanised as
+`prop_313c_mensAversatur` (D26 — partial, one §5 bridge `haversio`, see
+the D26 note below). Commit 2 of
 M3 Task 2 part 3 closes the *modelling* half of this gap's P3p6/P3p7
 items (the `opponitur` relation, the one-home commitment, the derived
 `←` direction of P3p7) and leaves the *commitment* half open: the
 1p34→modes extension is a §III.F candidate in
 `docs/auxiliary_axioms.md`, and 1p29's *aliud non possunt* is still
 absent from this layer.
+
+### M-note (D26) — the last three relation-inventory holes
+
+`aversatur` — the *aversio* that the unencoded list above used to carry —
+is now a relation: `aversatur : Thing → Thing → Prop` in `EthicaWorld`
+(base layer, row `ont-aversatur`: the word occurs in Pars II 2p48s as well
+as Pars III 3p13c and 3p35s), vocabulary and no constraint, anchored on
+affect def. IX (*"Aversio est tristitia concomitante idea alicujus rei
+quæ per accidens causa est tristitiæ"* — a sadness-species distinct from
+*odium*, def. VII, by *per accidens* vs *causa externa*, so it is NOT a
+synonym of `Odium`; the `Amor`/`Odium` positional precedent applies, their
+definitions also standing after 3p59). **3p13c is mechanised** as
+`prop_313c_mensAversatur`: it CONSUMES `prop_313_mensRecordariConatur`
+(the text's *"Hinc sequitur"*) and adds ONE §5 bridge `haversio` — the
+mind's endeavour to recall what excludes `x` is its shrinking from `x`;
+P3p13 states the recall side, the corollary the aversion side, and the
+register relates `conatusAdRecordandum` and `aversatur` by nothing. Row
+3p13c moves from quoted-`deferred` to `partial`; the 3p13 row note is
+updated. **Witness** (this gap's second process rule):
+`Ethica/Pars3/Models/AversioWitness.lean` — six-element `Aw`, `aversatur`
+inhabited on the single pair `(mindW, harmW)`, the graph not total
+(`¬ aversatur mindW bodyW`), and 3p13c firing with the conclusion inhabited
+(rows `cm3p13c_*`). Disclosed there: `Pars3World` only (no axiom class
+instantiated, so not a full-stack witness like `cm3p6_witness`), one pair,
+the bridge holds by the graph chosen not by content; the *imaginari*
+complement of 3p13c is folded into the field's reading; the noun's
+definition is quoted, not encoded.
+
+The other two entries of the inventory's last three are HOMED, with no
+field: `perseverare` in `conatus` (its content clause — P3p6 is that
+field's anchor sentence; *in suo esse* names the thing's own being and
+essences are not Things, so no object slot exists) and `comprehendit` in
+the containment vocabulary (GAP-34's M4 note). The stem's non-*in suo
+esse* occurrences of `perseverare` (1p24c, 2p45s, 3p57, 3p59) are
+persistence/remaining — duration, GAP-25's family — and remain disclosed.
+Relation inventory: **3 → 0 open**.
 
 ---
 

@@ -17,10 +17,11 @@ task, a vocabulary row to add.
 
 That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
-against the fields actually declared in the model classes (151 fields, read
-from the `.lean` sources, never hard-coded).
+against the fields actually declared in the model classes (151 fields at the
+first pass, 152 after D26's `aversatur`; read from the `.lean` sources, never
+hard-coded).
 
-## Category A — lemmas with no matching field (8 identified · 7 closed · **1 open**)
+## Category A — lemmas with no matching field (8 identified · 8 closed · **0 open**)
 
 Status as of `82b7030` + this commit: `juvat / coercet` closed by owner
 ruling D19 (synonym-pair); `opponitur` added in `e9458c5` (still asserted by the
@@ -50,7 +51,38 @@ one-idea-per-ideatum **principle** is now the Section III field A46
 *"unica tantum esse potest"* and 2p8s's *"a reliquis reliquorum
 rectangulorum ideis distinguantur"*, and witnessed in
 `Ethica/Pars2/Models/IndividuationWitness.lean` (rows `cm2p4_*`); 2p4's
-`hideaObj` is gone. The four open items follow.
+`hideaObj` is gone.
+
+The last three holes closed in **D26**, read off the Latin term by term (not
+off the regex):
+
+- **`comprehendit` — HOMED, no field.** *Comprehendere* is the register's
+  containment verb and every occurrence already has a home, domain by domain:
+  1p30's own demonstratio paraphrases it with *"id quod in intellectu
+  objective continetur"* → `objContinetur` (so 2p4's *"intellectus infinitus …
+  comprehendit"* is the A6 field); 1p8s's *"in alio comprehenditur"* → Mode
+  (`inAnother` + `conceivedThroughAnother`); 1p35's *"in ejus essentia …
+  comprehendi"* and 2p8's *"in Dei attributis comprehenduntur"* → `InGod`;
+  2p7s's / 2p40s's *"sub … attributo comprehenditur"* → `Attribute`; 2p8's
+  *"in Dei infinita idea comprehendi"* → `ideaOf`; 2p8s's *"in circuli idea"*
+  → `objContinetur`; 3p59's *"una comprehenderem"* is meta-linguistic. The
+  one Lean change is the 1p30 doc comment, whose "no comprehension predicate"
+  claim predated `objContinetur` (D17/A45) and is corrected.
+- **`perseverare` — HOMED in `conatus`, no field.** *"In suo esse perseverare"*
+  is the content clause of the conatus relation (P3p6 is that field's own
+  anchor sentence and its doc already disclosed the clause is carried by the
+  name). No object slot exists to fill: *in suo esse* names the thing's own
+  being, and essences are not Things (GAP-30). The stem's other occurrences
+  (1p24c, 2p45s, 3p57, 3p59) are persistence/remaining — duration (GAP-25
+  family), disclosed at row 1p24c, and not a relation.
+- **`aversatur` — ADDED and WITNESSED.** `aversatur : Thing → Thing → Prop` is
+  now an `EthicaWorld` field (row `ont-aversatur`; base layer because the word
+  occurs in Pars II 2p48s as well as Pars III 3p13c / 3p35s). **3p13c
+  mechanised** as `prop_313c_mensAversatur`, consuming `prop_313` with one
+  priced bridge `haversio` (the recall-side of the conatus is the aversion
+  side); row 3p13c moves from quoted-`deferred` to `partial`.
+
+**No open item remains**; the eight rows follow.
 
 | lemma | propositions | assessment |
 |---|---|---|
@@ -61,7 +93,7 @@ rectangulorum ideis distinguantur"*, and witnessed in
 | `comprehendit` | 5 (I:2, II:3) | **CLOSED (D26) — HOMED, not a relation of its own.** *Comprehendere* is the register's CONTAINMENT vocabulary and already has fields, domain by domain. The stem's occurrences (read off `texts/ethica{1,2,3}_la.txt`, not the regex's 5 blocks): 1p8s *"earum tamen essentia ita **in alio comprehenditur** ut per idem concipi possint"* → `inAnother` + `conceivedThroughAnother` (Mode; Def. V's own words *"id quod in alio est, per quod etiam concipitur"*); 1p30 *"Intellectus actu finitus aut actu infinitus Dei attributa Deique affectiones **comprehendere** debet et nihil aliud"* → `objContinetur`, and the demonstratio itself supplies the substitution: *"id quod **in intellectu objective continetur**, debet necessario in natura dari"*; 1p35d *"id … **in ejus essentia** ita debet **comprehendi** ut ex ea necessario sequatur"* → `InGod` (essence-vs-God disclosed: essences are not Things, GAP-30); 2p4d *"Intellectus infinitus nihil præter Dei attributa ejusque affectiones **comprehendit** (per propositionem 30 partis I)"* → `objContinetur` (the cited 1p30); 2p7s *"quæ jam sub hoc jam sub illo attributo **comprehenditur**"* → `Attribute`; 2p8 *"ita debent **comprehendi in Dei infinita idea**"* → `ideaOf` (row 2p8's idea half), *"in Dei attributis **comprehenduntur**"* → `InGod` (row 2p8's thing half), "2p8s *in circuli idea comprehenditur*" → `objContinetur` (quoted row 2p8n); 2p40s *"quasi sub uno attributo **comprehendet**"* → `Attribute` (quoted row 2p40n); **3p59** (affect def. I expl.) *"omnes humanæ naturæ conatus … una **comprehenderem**"* — meta-linguistic (the writer including the conatus under one name), no relation at all: false positive. No field added; the one Lean change is the 1p30 doc comment, which had claimed the register had "no comprehension predicate" — stale since `objContinetur` (D17/A45). `scripts/relation_inventory.py`: expected field `objContinetur`. |
 | `opponitur` | 4 (III) | The original finding. **Added** in `e9458c5` (`opponitur : Thing → Thing → Prop`). Still *asserted*, not derived — the demonstratio asserts the opposition rather than proving it. |
 | `exprimit` | **19** (I:12, II:5, III:2) | **CLOSED (D20), and WITNESSED.** Added as `exprimit : Thing → Thing → Prop`; 1p25c mechanised (PACKAGING row — the classification conjunct is 1p25's); P3p6 steps 1–2 restated, its `exprimitPotentiam` premise derived, and its `g` now constrained to God (`hg : IsGod g`). Every non-witness instance still reads `False`, but the expression witness world makes the relation INHABITED and discharges both consuming hypotheses non-vacuously (`cm1p25c_*`, `cm3p6_witness`). Disclosed there: one attribute only, and the divine-power/essence bridges are satisfied by construction, not by content. |
-| `aversatur` | 3 (II:1, III:2) | *"mens ea imaginari aversatur"* — a distinct attitude, unrepresented. |
+| `aversatur` | 3 (II:1, III:2) | **CLOSED (D26) — ADDED as a relation, and WITNESSED.** The occurrences: 2p48s *"et non cupiditatem qua mens res appetit vel aversatur"* (the appetite by which the mind seeks or shrinks from things); 3p13c *"Hinc sequitur quod mens ea imaginari aversatur quæ ipsius et corporis potentiam minuunt vel coercent"*; 3p35s *"… rei amatæ imaginem pudendis et excrementis alterius jungere cogitur, eandem aversatur"*. The noun's own definition stands in AFFECTUUM DEFINITIONES IX: *"Aversio est tristitia concomitante idea alicujus rei quæ per accidens causa est tristitiæ"* — a sadness-species distinct from *odium* (def. VII: *"tristitia concomitante idea causæ externæ"*) by *per accidens* versus *causa externa*, so NOT a synonym of `Odium` (D19's synonym-pair route is closed here by the text's own two definitions), and not definable over the register (no sadness-of-a-mind relation, no accompanying-idea relation — the `Amor`/`Odium` positional precedent). **Field**: `aversatur : Thing → Thing → Prop` in `EthicaWorld` (base layer — the word occurs in Pars II as well as Pars III; row `ont-aversatur`), subject-first, vocabulary, no constraint; at 3p13c the *imaginari* infinitive is folded into the reading (disclosed on the field). **Mechanised**: 3p13c as `prop_313c_mensAversatur` — consumes `prop_313`, one §5 bridge `haversio` (the mind's endeavour to recall what excludes `x` is its shrinking from `x`), conclusion `∀ x, minuitPotentiam x c → aversatur m x`; the row moves from quoted-`deferred` to `partial`. **Witness**: `Ethica/Pars3/Models/AversioWitness.lean` (six-element `Aw`: `aversatur` inhabited on the single pair `(mindW, harmW)`, graph not total (`¬ aversatur mindW bodyW`), and 3p13c fires with the conclusion inhabited; rows `cm3p13c_*`). Disclosed there: `Pars3World` only (no axiom classes instantiated), one pair, and the bridge holds by the graph chosen, not by content. |
 
 ## Category B — field exists but is a substitute or a unary shadow (4 lemmas)
 
@@ -127,7 +159,16 @@ of a structure.
    one-idea-per-ideatum **principle** A46
    (`Pars2Individuation.ax46_ideaIndividuatur`, row `aux46`), witnessed in
    `Ethica/Pars2/Models/IndividuationWitness.lean`; 2p4 loses `hideaObj`.
-5. Small: `perseverare`, `comprehendit`, `aversatur`, `hasAttribute`.
+5. ~~`perseverare`, `comprehendit`, `aversatur`~~ — **DONE (D26)**: the first
+   two HOMED (no field — `conatus` and the containment vocabulary), the third
+   ADDED (`aversatur : Thing → Thing → Prop`, base layer; 3p13c mechanised as
+   `prop_313c_mensAversatur`; witness
+   `Ethica/Pars3/Models/AversioWitness.lean`). **The relation inventory is
+   now 0 open.**
+6. Still open, and NOT relations of the script's kind: `hasAttribute`
+   (Category B, never added) and the Category C pair (`determinatur` in
+   Parts I–II; no general `involvit`). These are outside Category A and are
+   not counted in its hole count.
 
 ## Honest note
 
@@ -137,6 +178,19 @@ pass had listed `exprimit` three times under three names, and counted fields
 that exist on narrower layers or as unary substitutes. The correction is
 recorded here rather than silently folded in: a count that cannot be
 re-derived is not a finding.
+
+**Stem census at the D26 close (the regexes are narrow; the notes are not).**
+The script counts finite verb forms, so its per-lemma `n` is smaller than the
+number of blocks the stem touches: `comprehend-` occurs in 8 blocks (the
+regex's 5 plus 1p30 *comprehendere*, 2p40s *comprehendet*, 3p59
+*comprehenderem*); `persever-` occurs in 10 (the regex's 6 plus 3p57 and 3p59
+*perseverandi*, 1p24c *perseverent*, 2p45s *perseverat*); the noun *aversio*
+(affect def. IX) sits in the 3p59 block and is not matched by `aversatur`.
+Each wider occurrence is listed with its verdict in the rows above — none of
+them changes a hole count, because the question a hole asks is whether a
+RELATION a demonstration uses has a field, and these are homed, unary, or
+meta-linguistic. The script's regexes are left as they were so the counts stay
+comparable across revisions; the wider census is prose, not a hidden edit.
 
 
 ## Category B — unary predicates (NOT covered by the script)

@@ -93,6 +93,7 @@ instance ethicaWorldI : EthicaWorld Iw where
   -- `Iff.rfl`; the two-fibre graph is the point of this world.
   objContinetur i x             := ideaOfI i x
   refertur _ _                  := False
+  aversatur _ _                 := False
 
 instance pars1AxiomsI : Pars1Axioms Iw where
   ax1_inItselfOrInAnother := fun x => Classical.em (x = Iw.god)

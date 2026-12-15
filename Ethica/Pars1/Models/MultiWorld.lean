@@ -120,6 +120,9 @@ instance ethicaWorld : EthicaWorld ThingT where
   -- Quatenus relation (row ont-refertur): empty — no Pars II vocabulary
   -- on this world either (the HubUnit precedent, disclosed).
   refertur _ _ := False
+  -- Aversion relation (row ont-aversatur): empty — no Pars III vocabulary
+  -- on this world either (disclosed).
+  aversatur _ _ := False
 
 /-- `ModalEthicaWorld` instance: `necessary` exists at every world,
     `contingent` only at `w0`. The non-uniform graph is what makes
