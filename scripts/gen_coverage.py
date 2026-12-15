@@ -69,7 +69,7 @@ SECTION_BY_KIND = [
     ("definition", {
         1: "Definitions (I–VIII, plus derived `sameNature`)",
         2: "Pars II definitions (D1\u2013D7) & derived defs",
-        3: "Pars III definitions (opening D1\u2013D3, action/passion, affect definitions I\u2013XXIV)"}),
+        3: "Pars III definitions (opening D1\u2013D3, action/passion, affect definitions I\u2013XLVIII, general definition)"}),
     ("axiom", {
         1: "Axioms (I–VII)",
         2: "Pars II axioms (A1'–A5') & postulata (Post. 1–6)"}),

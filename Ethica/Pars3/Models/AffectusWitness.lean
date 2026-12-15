@@ -1,21 +1,24 @@
 /-
   Spinoza, *Ethica* Pars III — satisfiability witness for the affect
-  definitions V–XXIV vocabulary (the seventeen `Pars3World` fields added
-  with `Affectuum definitiones` V–XXIV; rows `ont3-*`, definitions rows
-  `3ad5`–`3ad24`).
+  definitions V–XLVIII vocabulary (the `Pars3World` fields added with
+  `Affectuum definitiones` V–XXIV and XXV–XLVIII plus the *affectuum
+  generalis definitio*; rows `ont3-*`, definitions rows `3ad5`–`3ad48` and
+  `3agd`).
 
   GAP-46's second standing process rule asks every newly added relation to
-  be INHABITED in a committed model. The seventeen fields added with the
-  affect definitions are definitional vocabulary (no proposition consumes
-  them), so no §5 hypothesis is discharged here; what this witness shows is
-  that ALL EIGHTEEN affect definitions are satisfiable — none is
-  contradictory or vacuous — on one finite world.
+  be INHABITED in a committed model. The fields added with the affect
+  definitions are definitional vocabulary (no proposition consumes them), so
+  no §5 hypothesis is discharged here; what this witness shows is that ALL
+  FORTY-TWO definitions (V–XXIV, XXV–XLVIII) and the general definition are
+  satisfiable — none is contradictory or vacuous — on one finite world.
 
-  The universe (`Fw`, eleven elements): `godW` (the substance, base layer
+  The universe (`Fw`, thirteen elements): `godW` (the substance, base layer
   mirrors the other witnesses); `mindW` (the mind); `bodyW` (its body);
   `joyW` (a joy affect, `Laetitia`); `sadW` (a sadness affect,
   `Tristitia`); `imgW` (an image); `thingW` / `otherW` (things); `qualW`
-  (a contemptuous imagination); `evilW` (an evil); `conW` (a conatus).
+  (a contemptuous imagination); `evilW` (an evil); `conW` (a conatus);
+  `cupW` (a desire, `Cupiditas`, the genus of XXV–XLVIII's cupiditas
+  definitions); `factumW` (a deed, for `Poenitentia`'s *facti*).
 
   What this witness does NOT show (disclosed): it instantiates
   `Pars3World` (with `Pars2World` / `EthicaWorld`) only — NO axiom class
@@ -23,9 +26,16 @@
   `Pars2Individuation`) is instantiated; it shows joint satisfiability of
   the definitions' vocabulary, not textual adequacy; the fields are
   deliberately narrow graphs (one or two pairs), not claims about
-  Spinoza's text.
+  Spinoza's text. For XXV–XLVIII several pre-existing graphs were WIDENED
+  (never narrowed) — `Amor`, `Odium`, `afficiturMente`, `benefecit`,
+  `malefecit`, `plusJustoSentit`, `minusJustoSentit` — and `Homo`,
+  `essentiaDeterminataAdAgendum`, `Idea`, `conatusAdAgendum` and
+  `imaginaturAlterumAffectum` are now inhabited; the widenings are listed at
+  `affectusDefinitionesXXVInhabited`.
 
-  Theorems registered (kind `model`, Pars III): `affectusDefinitionesInhabited`.
+  Theorems registered (kind `model`, Pars III): `affectusDefinitionesInhabited`
+  (V–XXIV) and `affectusDefinitionesXXVInhabited` (XXV–XLVIII + general
+  definition).
 -/
 import Ethica.Pars3.Definitions
 
@@ -34,12 +44,13 @@ namespace Ethica.Pars3.Models.AffectusWitness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars3
 open EthicaWorld Pars2World Pars3World
 
-/-! ## The eleven-element world -/
+/-! ## The thirteen-element world -/
 
 /-- The witness universe: `godW` (the substance), the mind `mindW`, its
     body `bodyW`, a joy `joyW`, a sadness `sadW`, an image `imgW`, two
     things `thingW` / `otherW`, a contemptuous imagination `qualW`, an
-    evil `evilW`, and the conatus `conW`.
+    evil `evilW`, the conatus `conW`, a desire `cupW` (XXV–XLVIII's
+    `Cupiditas` element) and a deed `factumW` (`Poenitentia`).
 
     Disclosed type shift at `qualW`: in `Irrisio` (3ad11) `Contemptus q`
     uses Def. V's imagination predicate with `q = qualW` for the Latin's
@@ -48,6 +59,7 @@ open EthicaWorld Pars2World Pars3World
     the shifted reading. -/
 inductive Fw
   | godW | mindW | bodyW | joyW | sadW | imgW | thingW | otherW | qualW | evilW | conW
+  | cupW | factumW
 
 /-! ## The base layer (`EthicaWorld`) -/
 
@@ -81,14 +93,14 @@ instance pars2WorldF : Pars2World Fw where
   Extensio _               := True
   Corpus a                 := a = Fw.bodyW
   pertinetEssentiae _ _    := False
-  Idea _                   := False
+  Idea a                   := a = Fw.imgW
   ideaOf _ _               := False
   intrinsecasVeraeIdeae _  := False
   Vera _                   := False
   duratioIndefinita _      := False
   Perfectio _              := False
   ResSingularis a          := a ≠ Fw.godW
-  Homo _                   := False
+  Homo h                   := h = Fw.mindW
   ModusCogitandi _         := False
   Affectus _               := True
   inEodemIndividuo _ _     := False
@@ -139,7 +151,7 @@ instance pars3WorldF : Pars3World Fw where
   imaginatioDefixa a               := a = Fw.thingW
   determinat _ _                   := False
   oriturEx _ _                     := False
-  essentiaDeterminataAdAgendum _ _ := False
+  essentiaDeterminataAdAgendum a h := a = Fw.cupW ∧ h = Fw.mindW
   destruit _ _                     := False
   causaExterna _ _                 := False
   inEodemSubjecto _ _              := False
@@ -151,14 +163,16 @@ instance pars3WorldF : Pars3World Fw where
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
   simulAffecta _ _ _               := False
-  afficiturMente m a               := m = Fw.mindW ∧ (a = Fw.joyW ∨ a = Fw.sadW)
+  afficiturMente m a               := m = Fw.mindW ∧ (a = Fw.joyW ∨ a = Fw.sadW ∨ a = Fw.cupW)
   recordatur _ _                   := False
   causaPerAccidens y a             := (y = Fw.otherW ∧ a = Fw.joyW) ∨
     (y = Fw.otherW ∧ a = Fw.sadW)
   causaPerSe _ _                   := False
   similis y m                      := y = Fw.otherW ∧ m = Fw.mindW
-  Amor m x                         := m = Fw.mindW ∧ x = Fw.thingW
-  Odium m x                        := m = Fw.mindW ∧ x = Fw.otherW
+  Amor m x                         := (m = Fw.mindW ∧ (x = Fw.thingW ∨ x = Fw.mindW)) ∨
+    (m = Fw.thingW ∧ x = Fw.mindW)
+  Odium m x                        := (m = Fw.mindW ∧ x = Fw.otherW) ∨
+    (m = Fw.otherW ∧ x = Fw.mindW)
   imagoRei i x                     := i = Fw.imgW ∧ x = Fw.thingW
   junctaImaginiTemporis i          := i = Fw.imgW
   affectusExImagine m a i          := m = Fw.mindW ∧
@@ -167,7 +181,7 @@ instance pars3WorldF : Pars3World Fw where
   imaginatur m x                   := (m = Fw.mindW ∧ x = Fw.otherW) ∨
     (m = Fw.mindW ∧ x = Fw.evilW)
   ponitExistentiam _ _             := False
-  imaginaturAlterumAffectum _ _ _  := False
+  imaginaturAlterumAffectum m y a  := m = Fw.mindW ∧ y = Fw.otherW ∧ a = Fw.cupW
   causaExternaAffectus _ _         := False
   opponitur _ _                    := False
   exprimitPotentiam _              := False
@@ -178,7 +192,7 @@ instance pars3WorldF : Pars3World Fw where
   conatusAdPromovendum _ _         := False
   conatusAdAmovendum _ _           := False
   aspicitCumLaetitia _ _           := False
-  conatusAdAgendum _ _             := False
+  conatusAdAgendum a x             := a = Fw.cupW ∧ x = Fw.thingW
   causaInternaAffectus _ _         := False
   potitur _ _                      := False
   invidet _ _                      := False
@@ -194,14 +208,43 @@ instance pars3WorldF : Pars3World Fw where
   praeterSpemEvenit x              := x = Fw.thingW
   Malum e                          := e = Fw.evilW
   evenit e y                       := e = Fw.evilW ∧ y = Fw.otherW
-  benefecit x y                    := x = Fw.thingW ∧ y = Fw.otherW
-  malefecit x y                    := x = Fw.otherW ∧ y = Fw.thingW
-  plusJustoSentit m x              := m = Fw.mindW ∧ x = Fw.thingW
-  minusJustoSentit m x             := m = Fw.mindW ∧ x = Fw.otherW
+  benefecit x y                    := x = Fw.thingW ∧ (y = Fw.otherW ∨ y = Fw.mindW)
+  malefecit x y                    := x = Fw.otherW ∧ (y = Fw.thingW ∨ y = Fw.mindW)
+  plusJustoSentit m x              := m = Fw.mindW ∧ (x = Fw.thingW ∨ x = Fw.mindW)
+  minusJustoSentit m x             := m = Fw.mindW ∧ (x = Fw.otherW ∨ x = Fw.mindW)
   contristaturExAlteriusFelicitate m x := m = Fw.mindW ∧ x = Fw.otherW
   gaudetExAlteriusMalo m x         := m = Fw.mindW ∧ x = Fw.otherW
   gaudetExAlteriusBono m x         := m = Fw.mindW ∧ x = Fw.thingW
   contristaturExAlteriusMalo m x   := m = Fw.mindW ∧ x = Fw.thingW
+  contemplaturSeSuamquePotentiam m := m = Fw.mindW
+  contemplaturSuamImpotentiam m    := m = Fw.mindW
+  creditFecisseLiberoDecreto m f   := m = Fw.mindW ∧ f = Fw.factumW
+  imaginaturLaudari m x            := m = Fw.mindW ∧ x = Fw.thingW
+  imaginaturVituperari m x         := m = Fw.mindW ∧ x = Fw.thingW
+  cupit m x                        := m = Fw.mindW ∧ (x = Fw.thingW ∨ x = Fw.joyW)
+  cupitPotiri m x                  := m = Fw.mindW ∧ x = Fw.thingW
+  memoriaFovet m x a               := m = Fw.mindW ∧ x = Fw.thingW ∧ a = Fw.cupW
+  memoriaCoercet m a               := m = Fw.mindW ∧ a = Fw.cupW
+  conatusAdBenefaciendum a x       := a = Fw.cupW ∧ x = Fw.thingW
+  miseret m x                      := m = Fw.mindW ∧ x = Fw.thingW
+  conatusAdMalumInferendum a x     := a = Fw.cupW ∧ (x = Fw.otherW ∨ x = Fw.thingW)
+  metuit m e                       := m = Fw.mindW ∧ e = Fw.evilW
+  conatusAdVitandumMalum a e       := a = Fw.cupW ∧ e = Fw.evilW
+  cumPericuloQuodAequalesMetuunt m x := m = Fw.mindW ∧ x = Fw.thingW
+  coerceturTimorePericuliQuodAequalesAudent m a := m = Fw.mindW ∧ a = Fw.cupW
+  coerceturAdmiratione m a         := m = Fw.mindW ∧ a = Fw.cupW
+  conatusAdFaciendum a x           := a = Fw.cupW ∧ x = Fw.thingW
+  conatusAdOmittendum a y          := a = Fw.cupW ∧ y = Fw.otherW
+  placetHominibus x                := x = Fw.thingW
+  displicetHominibus y             := y = Fw.otherW
+  immoderata a                     := a = Fw.cupW
+  convivium x                      := x = Fw.thingW
+  potatio x                        := x = Fw.thingW
+  divitiae x                       := x = Fw.thingW
+  commixtioCorporum x              := x = Fw.thingW
+  ideaConfusa i                    := i = Fw.imgW
+  affirmatVimExistendi m i         := m = Fw.mindW ∧ i = Fw.imgW
+  determinatAdHocPotiusQuamAdIllud m i := m = Fw.mindW ∧ i = Fw.imgW
 
 /-! ## The kernel-checked facts -/
 
@@ -238,33 +281,132 @@ theorem affectusDefinitionesInhabited :
   ⟨⟨Fw.qualW, rfl⟩,
    ⟨Fw.joyW, rfl, Fw.otherW, Or.inl ⟨rfl, rfl⟩⟩,
    ⟨Fw.sadW, rfl, Fw.otherW, Or.inr ⟨rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.thingW, ⟨rfl, rfl⟩, rfl⟩,
+   ⟨Fw.mindW, Fw.thingW, Or.inl ⟨rfl, Or.inl rfl⟩, rfl⟩,
    ⟨Fw.joyW, rfl, Fw.mindW, Fw.otherW, Fw.qualW,
-     ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩, rfl, ⟨rfl, rfl, rfl⟩⟩,
+     ⟨rfl, Or.inl rfl⟩, Or.inl ⟨rfl, rfl⟩, rfl, ⟨rfl, rfl, rfl⟩⟩,
    ⟨Fw.joyW, rfl, Or.inl rfl, Fw.mindW, Fw.thingW, Fw.imgW,
      ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
      ⟨rfl, rfl⟩⟩,
    ⟨Fw.sadW, rfl, Or.inr rfl, Fw.mindW, Fw.thingW, Fw.imgW,
-     ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
+     ⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
      ⟨rfl, rfl⟩⟩,
    ⟨Fw.joyW, rfl, Fw.mindW, Fw.thingW, Fw.imgW,
      ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
      ⟨rfl, rfl⟩⟩,
    ⟨Fw.sadW, rfl, Fw.mindW, Fw.thingW, Fw.imgW,
-     ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
+     ⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl,
      ⟨rfl, rfl⟩⟩,
    ⟨Fw.joyW, rfl, Fw.mindW, Fw.thingW, Fw.imgW,
      ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl⟩,
    ⟨Fw.sadW, rfl, Fw.mindW, Fw.thingW, Fw.imgW,
-     ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl⟩,
+     ⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, Or.inr rfl, rfl⟩, ⟨rfl, rfl⟩, rfl, rfl⟩,
    ⟨Fw.sadW, rfl, Fw.mindW, Fw.otherW, Fw.evilW,
-     ⟨rfl, Or.inr rfl⟩, Or.inl ⟨rfl, rfl⟩, ⟨rfl, rfl⟩,
+     ⟨rfl, Or.inr (Or.inl rfl)⟩, Or.inl ⟨rfl, rfl⟩, ⟨rfl, rfl⟩,
      Or.inr ⟨rfl, rfl⟩, rfl, ⟨rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.thingW, ⟨rfl, rfl⟩, ⟨Fw.otherW, rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.otherW, ⟨rfl, rfl⟩, ⟨Fw.thingW, rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.thingW, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.otherW, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.otherW, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
-   ⟨Fw.mindW, Fw.thingW, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩⟩
+   ⟨Fw.mindW, Fw.thingW, Or.inl ⟨rfl, Or.inl rfl⟩, ⟨Fw.otherW, rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.mindW, Fw.otherW, Or.inl ⟨rfl, rfl⟩, ⟨Fw.thingW, rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.mindW, Fw.thingW, Or.inl ⟨rfl, Or.inl rfl⟩, ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.mindW, Fw.otherW, Or.inl ⟨rfl, rfl⟩, ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.mindW, Fw.otherW, Or.inl ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.mindW, Fw.thingW, Or.inl ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩⟩
+
+/-- **All twenty-four affect definitions XXV–XLVIII AND the *affectuum
+    generalis definitio* are INHABITED on `Fw`** — jointly satisfiable, none
+    contradictory or forced vacuous. `AcquiescentiaInSeIpso`/`Gloria` at
+    `joyW`; `Humilitas`/`Poenitentia`/`Pudor` at `sadW`; `Superbia` and
+    `Abjectio` at `mindW` (the person); `Desiderium`/`Aemulatio`/`Gratia`/
+    `Benevolentia`/`Ira`/`Vindicta`/`Crudelitas`/`Timor`/`Audacia`/
+    `Pusillanimitas`/`Consternatio`/`Humanitas`/`Ambitio`/`Luxuria`/`Ebrietas`/
+    `Avaritia`/`Libido` at `cupW` (the one desire element, since `Cupiditas` is
+    the genus of all of them); `AffectusGeneralis` at `imgW` (the element that
+    is an `Idea` and `ideaConfusa`).
+
+    Disclosed: the witness universe `Fw` has two new elements (`cupW` a desire,
+    `factumW` a deed); `Homo` is `mindW` and `essentiaDeterminataAdAgendum` is
+    `cupW`'s, so `Cupiditas` holds of `cupW`; `Idea` is `imgW`; several
+    existing graphs were widened (not narrowed) for the new definitions —
+    `Amor` (self-love and thingW→mindW), `Odium` (both directions, for
+    `Vindicta`'s *reciproco odio*), `afficiturMente` (cupW added),
+    `benefecit`/`malefecit` (the beneficiary/victim `mindW` added),
+    `plusJustoSentit`/`minusJustoSentit` (the reflexive `m m` pair added),
+    `conatusAdAgendum` and `imaginaturAlterumAffectum` (inhabited now; they
+    were `False`). The old eighteen-definition theorem is unaffected by the
+    widenings and is restated with the widened disjuncts.
+
+    What it does NOT show (unchanged from the file header): only the
+    vocabulary class is instantiated (no axiom stack); the graphs are narrow
+    and arbitrary, not textual-adequacy claims. -/
+theorem affectusDefinitionesXXVInhabited :
+    (∃ a : Fw, AcquiescentiaInSeIpso a) ∧
+    (∃ a : Fw, Humilitas a) ∧
+    (∃ a : Fw, Poenitentia a) ∧
+    (∃ m : Fw, Superbia m) ∧
+    (∃ m : Fw, Abjectio m) ∧
+    (∃ a : Fw, Gloria a) ∧
+    (∃ a : Fw, Pudor a) ∧
+    (∃ a : Fw, Desiderium a) ∧
+    (∃ a : Fw, Aemulatio a) ∧
+    (∃ a : Fw, Gratia a) ∧
+    (∃ a : Fw, Benevolentia a) ∧
+    (∃ a : Fw, Ira a) ∧
+    (∃ a : Fw, Vindicta a) ∧
+    (∃ a : Fw, Crudelitas a) ∧
+    (∃ a : Fw, Timor a) ∧
+    (∃ a : Fw, Audacia a) ∧
+    (∃ a : Fw, Pusillanimitas a) ∧
+    (∃ a : Fw, Consternatio a) ∧
+    (∃ a : Fw, Humanitas a) ∧
+    (∃ a : Fw, Ambitio a) ∧
+    (∃ a : Fw, Luxuria a) ∧
+    (∃ a : Fw, Ebrietas a) ∧
+    (∃ a : Fw, Avaritia a) ∧
+    (∃ a : Fw, Libido a) ∧
+    (∃ i : Fw, AffectusGeneralis i) :=
+  ⟨⟨Fw.joyW, rfl, Fw.mindW, rfl, ⟨rfl, Or.inl rfl⟩, rfl⟩,
+   ⟨Fw.sadW, rfl, Fw.mindW, rfl, ⟨rfl, Or.inr (Or.inl rfl)⟩, rfl⟩,
+   ⟨Fw.sadW, rfl, Fw.mindW, Fw.factumW, ⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.mindW, Or.inl ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inr rfl⟩⟩,
+   ⟨Fw.mindW, ⟨rfl, Or.inr rfl⟩, Fw.sadW, rfl, ⟨rfl, Or.inr (Or.inl rfl)⟩⟩,
+   ⟨Fw.joyW, rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.sadW, rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inr (Or.inl rfl)⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW, Fw.otherW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩, ⟨rfl, Or.inr rfl⟩,
+     Or.inr ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.otherW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, Or.inl ⟨rfl, rfl⟩, ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.otherW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, Or.inl ⟨rfl, rfl⟩, Or.inr ⟨rfl, rfl⟩,
+     ⟨rfl, Or.inr rfl⟩, ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, Or.inl (Or.inl ⟨rfl, Or.inl rfl⟩),
+     ⟨rfl, Or.inr rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.evilW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.evilW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.thingW, Fw.otherW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, rfl⟩, rfl, ⟨rfl, rfl⟩, rfl⟩,
+   ⟨Fw.cupW, rfl, ⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, Fw.mindW, Fw.joyW,
+     ⟨rfl, Or.inr (Or.inr rfl)⟩, ⟨rfl, Or.inr rfl⟩,
+     rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inl rfl⟩, ⟨rfl, rfl⟩⟩,
+   ⟨Fw.cupW, rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl,
+     Or.inl ⟨⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, ⟨rfl, Or.inl rfl⟩⟩⟩,
+   ⟨Fw.cupW, rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl,
+     ⟨⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, ⟨rfl, Or.inl rfl⟩⟩, Or.inl ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.cupW, rfl, Fw.mindW, Fw.thingW, ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl,
+     ⟨⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, ⟨rfl, Or.inl rfl⟩⟩, Or.inl ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.cupW, Fw.mindW, Fw.thingW, ⟨rfl, Or.inr (Or.inr rfl)⟩, rfl,
+     ⟨⟨Fw.mindW, rfl, ⟨rfl, rfl⟩⟩, ⟨rfl, Or.inl rfl⟩⟩, Or.inl ⟨rfl, Or.inl rfl⟩⟩,
+   ⟨Fw.imgW, rfl, rfl, Fw.mindW, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩⟩
 
 end Ethica.Pars3.Models.AffectusWitness

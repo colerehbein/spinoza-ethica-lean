@@ -5355,6 +5355,481 @@
       "notes": "Pars III affect definition XXIV — `Misericordia m x` := `Amor m x ∧ gaudetExAlteriusBono m x ∧ contristaturExAlteriusMalo m x` — genus `Amor`; two reaction fields (ont3-gaudetExAlteriusBono, ont3-contristaturExAlteriusMalo); the *et contra* conjunction (L7). Elwes renders *misericordia* 'Sympathy'. **Reconciled (L4)**: a separate def from XVIII's `Commiseratio` (XVIII's EXPLICATIO: commiseratio = singular affect, misericordia = its habit) — no register statement ties them; distinct from the reaction fields and `Amor`."
     },
     {
+      "id": "3ad25",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.AcquiescentiaInSeIpso",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Acquiescentia in se ipso est lætitia orta ex eo quod homo se ipsum suamque agendi potentiam contemplatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Self-approval'' is pleasure arising from a man's contemplation of himself and his own power of action."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXV — `AcquiescentiaInSeIpso a` := `Laetitia a ∧ ∃ m : Thing, Homo m ∧ afficiturMente m a ∧ contemplaturSeSuamquePotentiam m` — genus `Laetitia`; differentia = the new field `contemplaturSeSuamquePotentiam` (ont3-contemplaturSeSuamquePotentiam; reconciled with Pars II's `necessarioContemplatur`/`contingenterContemplatur`); `Homo m` for the Latin *homo* and `afficiturMente m a` tying the joy to the contemplating mind (the `Spes` pattern). Elwes renders *Acquiescentia in se ipso* 'Self-approval'. The EXPLICATIO's oppositions (to humility, and to repentance on the deed-belief reading) are recorded, not derived."
+    },
+    {
+      "id": "3ad26",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Humilitas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Humilitas est tristitia orta ex eo quod homo suam impotentiam sive imbecillitatem contemplatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Humility'' is pain arising from a man's contemplation of his own weakness of body or mind."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXVI — `Humilitas a` := `Tristitia a ∧ ∃ m : Thing, Homo m ∧ afficiturMente m a ∧ contemplaturSuamImpotentiam m` — same shape as `AcquiescentiaInSeIpso` (3ad25) with the sadness genus; *sive imbecillitatem* folded by the text's own *sive*; Elwes's 'of body or mind' is not in the Latin and is not encoded. Field reconciled (L4) with XXV's field and with Pars II's modal contemplation fields."
+    },
+    {
+      "id": "3ad27",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Poenitentia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Pônitentia est tristitia concomitante idea alicujus facti quod nos ex libero mentis decreto fecisse credimus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Repentance'' is pain accompanied by the idea of some action, which we believe we have performed by the free decision of our mind."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXVII — `Poenitentia a` := `Tristitia a ∧ ∃ (m f : Thing), afficiturMente m a ∧ creditFecisseLiberoDecreto m f` — genus `Tristitia`; differentia = the new belief relation `creditFecisseLiberoDecreto` (ont3-creditFecisseLiberoDecreto; *ex libero mentis decreto* folded into its name; reconciled with `imaginatur`, `recordatur`, `plusJustoSentit`). **Not encoded**: the *concomitante idea* (no accompaniment relation; the same price paid at `causaExternaAffectus` for VI/VII)."
+    },
+    {
+      "id": "3ad28",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Superbia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Superbia est de se præ amore sui plus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Pride'' is thinking too highly of one's self from self-love."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXVIII — `Superbia m` := `Amor m m ∧ plusJustoSentit m m` — a def over EXISTING fields only (no new vocabulary): *præ amore sui* = `Amor m m` and *de se ... plus justo sentire* = `plusJustoSentit m m` (XXI's field). Unary over the person (reflexive object = the estimator), unlike `Existimatio m x`'s external object (EXPLICATIO quoted in the def doc). **Reconciled (L4) with `Existimatio m x`** (XXI): same field, distinct defs, no register statement ties them; the EXPLICATIO's alternative wording (*amor sui sive acquiescentia in se ipso ...*) recorded, no tie to `AcquiescentiaInSeIpso` (3ad25)."
+    },
+    {
+      "id": "3ad29",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Abjectio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Abjectio est de se præ tristitia minus justo sentire"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Self-abasement'' is thinking too meanly of one's self by reason of pain."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXIX — `Abjectio m` := `minusJustoSentit m m ∧ ∃ a : Thing, Tristitia a ∧ afficiturMente m a` — a def over EXISTING fields only: *de se ... minus justo sentire* = `minusJustoSentit m m` (XXII's field); *præ tristitia* = an existentially bound sadness of that mind (`afficiturMente m a`, the `Spes` pattern). **Disclosed type note**: the sadness is `∃ a, Tristitia a ∧ afficiturMente m a`, NOT `Tristitia m` (the register's `Tristitia` is over affect-instances, `minusJustoSentit`'s first argument is a mind). Reconciled with `Superbia` (3ad28) and with `Despectus` (XXII); no register statement ties them."
+    },
+    {
+      "id": "3ad30",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Gloria",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Gloria est lætitia concomitante idea alicujus nostræ actionis quam alios laudare imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Honour'' is pleasure accompanied by the idea of some action of our own, which we believe to be praised by others."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXX — `Gloria a` := `Laetitia a ∧ ∃ (m x : Thing), afficiturMente m a ∧ imaginaturLaudari m x` — genus `Laetitia`; differentia = the new field `imaginaturLaudari` (ont3-imaginaturLaudari; reconciled with `imaginatur`, `imaginaturInesse`, `imaginaturAlterumAffectum`; *alios* carried by the field name). **Not encoded**: the *concomitante idea*; the *nostræ* (no deed-of relation; `Actio` is D3's adequate-cause action). Reconciled with `Pudor` (3ad31, no tie)."
+    },
+    {
+      "id": "3ad31",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Pudor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Pudor est tristitia concomitante idea alicujus actionis quam alios vituperare imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Shame'' is pain accompanied by the idea of some action of our own, which we believe to be blamed by others."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXI — `Pudor a` := `Tristitia a ∧ ∃ (m x : Thing), afficiturMente m a ∧ imaginaturVituperari m x` — genus `Tristitia`; differentia = the new field `imaginaturVituperari` (ont3-imaginaturVituperari; reconciled with `Gloria`'s field, `imaginatur`, `imaginaturInesse`, `imaginaturAlterumAffectum`). **Not encoded**: the *concomitante idea*, the *nostræ*. The EXPLICATIO's *pudor*/*verecundia* distinction is recorded, not encoded; no register statement ties `Pudor` to `Metus` (XIII) or `Timor` (3ad39)."
+    },
+    {
+      "id": "3ad32",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Desiderium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Desiderium est cupiditas sive appetitus re aliqua potiundi quæ ejusdem rei memoria fovetur et simul aliarum rerum memoria quæ ejusdem rei appetendæ existentiam secludunt, coercetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Regret'' is the desire or appetite to possess something, kept alive by the remembrance of the said thing, and at the same time constrained by the remembrance of other things which exclude the existence of it."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXII — `Desiderium a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ cupitPotiri m x ∧ memoriaFovet m x a ∧ memoriaCoercet m a` — genus `Cupiditas a` (D1); *sive appetitus* folded per 3p9s / D1 EXPLICATIO; *re aliqua potiundi* = `cupitPotiri m x` (ont3-cupitPotiri; reconciled with `potitur`, `conatusAdPotiendum`, `cupit`); *quæ ejusdem rei memoria fovetur* = `memoriaFovet m x a` (ont3-memoriaFovet; the SAME `x`); *et simul aliarum rerum memoria ... coercetur* = `memoriaCoercet m a` (ont3-memoriaCoercet; *et simul* = conjunction (L7); exclusion clause in the field name; reconciled with `recordatur`, `secluditExistentiam`, `minuitPotentiam`). **Recorded, not derived**: the EXPLICATIO's *desiderium revera tristitia est*; no register statement ties `Desiderium` to `Tristitia`."
+    },
+    {
+      "id": "3ad33",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Aemulatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Æmulatio est alicujus rei cupiditas quæ nobis ingeneratur ex eo quod alios eandem cupiditatem habere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Emulation'' is the desire of something, engendered in us by our conception that others have the same desire."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXIII — `Aemulatio a` := `Cupiditas a ∧ ∃ (m x y : Thing), afficiturMente m a ∧ cupit m x ∧ imaginaturAlterumAffectum m y a` — genus `Cupiditas a`; *alicujus rei* = `cupit m x` (ont3-cupit; reconciled with `Cupiditas`, `cupitPotiri`); *alios eandem cupiditatem habere imaginamur* = P3p21's `imaginaturAlterumAffectum m y a` REUSED in its documented reading (no type shift; *eandem* = the same `a`; the other `y` existential, no distinctness conjunct). **Not encoded**: *nobis ingeneratur*. The EXPLICATIO's *imitatio*/*æmulatio* contrast is recorded; no tie to `invidet`."
+    },
+    {
+      "id": "3ad34",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Gratia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Gratia seu gratitudo est cupiditas seu amoris studium quo ei benefacere conamur qui in nos pari amoris affectu beneficium contulit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Thankfulness'' or ''Gratitude'' is the desire or zeal springing from love, whereby we endeavour to benefit him, who with similar feelings of love has conferred a benefit on us."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXIV — `Gratia a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ conatusAdBenefaciendum a x ∧ benefecit x m ∧ Amor x m` — genus `Cupiditas a`; *seu amoris studium* folded; *ei benefacere conamur* = `conatusAdBenefaciendum a x` (ont3-conatusAdBenefaciendum; reconciled with `benefecit` and the `conatusAd-*` family); *in nos ... beneficium contulit* = `benefecit x m` (XIX's field); *pari amoris affectu* = `Amor x m`. **Not encoded**: the *pari* (equal) comparison. Elwes 'Thankfulness' or 'Gratitude'."
+    },
+    {
+      "id": "3ad35",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Benevolentia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Benevolentia est cupiditas benefaciendi ei cujus nos miseret"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Benevolence'' is the desire of benefiting one whom we pity."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXV — `Benevolentia a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ miseret m x ∧ conatusAdBenefaciendum a x` — genus `Cupiditas a`; *benefaciendi ei* = `conatusAdBenefaciendum a x` (XXXIV's field); *cujus nos miseret* = `miseret m x` (ont3-miseret; reconciled with `Commiseratio` XVIII and `Misericordia` XXIV — same *miser-* stem, different vocabulary, no tie)."
+    },
+    {
+      "id": "3ad36",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Ira",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ira est cupiditas qua ex odio incitamur ad illi quem odimus malum inferendum"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Anger'' is the desire, whereby through hatred we are induced to injure one whom we hate,"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXVI — `Ira a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ Odium m x ∧ conatusAdMalumInferendum a x` — genus `Cupiditas a`; *ex odio* = `Odium m x` (VII's primitive); *ad illi quem odimus malum inferendum* = `conatusAdMalumInferendum a x` (ont3-conatusAdMalumInferendum; the *illi* is the dative object `x`; reconciled with `malefecit`, `destruit`, the `conatusAd-*` family)."
+    },
+    {
+      "id": "3ad37",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Vindicta",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Vindicta est cupiditas qua ex reciproco odio concitamur ad malum inferendum ei qui nobis pari affectu damnum intulit"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Revenge'' is the desire whereby we are induced, through mutual hatred, to injure one who, with similar feelings, has injured us."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXVII — `Vindicta a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ Odium m x ∧ Odium x m ∧ malefecit x m ∧ conatusAdMalumInferendum a x` — genus `Cupiditas a`; *ex reciproco odio* = the mutual hatred `Odium m x ∧ Odium x m` (both directions stated for *reciproco*); *nobis ... damnum intulit* = `malefecit x m` (XX's field, victim `m`); *ad malum inferendum* = `conatusAdMalumInferendum a x`. **Not encoded**: *pari affectu*."
+    },
+    {
+      "id": "3ad38",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Crudelitas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Crudelitas seu sævitia est cupiditas qua aliquis concitatur ad malum inferendum ei quem amamus vel cujus nos miseret"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Cruelty'' or ''savageness'' is the desire, whereby a man is impelled to injure one whom we love or pity."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXVIII — `Crudelitas a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ (Amor m x ∨ miseret m x) ∧ conatusAdMalumInferendum a x` — genus `Cupiditas a`; *ei quem amamus vel cujus nos miseret* = the disjunction `Amor m x ∨ miseret m x` (the text's *vel* = ∨, L7); *ad malum inferendum* = `conatusAdMalumInferendum a x`. **Disclosed**: the Latin's person shift (*aliquis* / *amamus* / *nos miseret*) encoded by one `m`. The EXPLICATIO's *clementia* opposition recorded, not encoded."
+    },
+    {
+      "id": "3ad39",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Timor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Timor est cupiditas majus quod metuimus malum minore vitandi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Timidity'' is the desire to avoid a greater evil, which we dread, by undergoing a lesser evil."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XXXIX — `Timor a` := `Cupiditas a ∧ ∃ (m e : Thing), afficiturMente m a ∧ Malum e ∧ metuit m e ∧ conatusAdVitandumMalum a e` — genus `Cupiditas a`; *malum* = `Malum e` (XVIII's field); *quod metuimus* = `metuit m e` (ont3-metuit; reconciled with `Metus` XIII and `Timor`); *vitandi* = `conatusAdVitandumMalum a e` (ont3-conatusAdVitandumMalum; reconciled with `conatusAdAmovendum`, `aversatur`). **Not encoded**: the comparison *majus ... minore* (no measure/order on evils)."
+    },
+    {
+      "id": "3ad40",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Audacia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Audacia est cupiditas qua aliquis incitatur ad aliquid agendum cum periculo quod ejus æquales subire metuunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Daring'' is the desire, whereby a man is set on to do something dangerous which his equals fear to attempt."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XL — `Audacia a` := `Cupiditas a ∧ ∃ (m x : Thing), afficiturMente m a ∧ conatusAdAgendum a x ∧ cumPericuloQuodAequalesMetuunt m x` — genus `Cupiditas a`; *ad aliquid agendum* = P3p29's `conatusAdAgendum a x`; *cum periculo quod ejus æquales subire metuunt* = the new clause field `cumPericuloQuodAequalesMetuunt` (ont3-*; the danger and *subire* carried by its name; reconciled with `metuit` and `coerceturTimorePericuliQuodAequalesAudent`)."
+    },
+    {
+      "id": "3ad41",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Pusillanimitas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Pusillanimitas dicitur de eo cujus cupiditas coercetur timore periculi quod ejus æquales subire audent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Cowardice'' is attributed to one, whose desire is checked by the fear of some danger which his equals dare to encounter."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLI — `Pusillanimitas a` := `Cupiditas a ∧ ∃ m : Thing, afficiturMente m a ∧ coerceturTimorePericuliQuodAequalesAudent m a` — the *dicitur de eo* subject encoded over the restrained desire `a` (genus `Cupiditas a`) with the person existential; the new field carries the whole *timore periculi quod ejus æquales subire audent* clause (reconciled with `metuit`, `coerceturAdmiratione`, `minuitPotentiam`). **EXPLICATIO recorded, NOT encoded**: *\"Est igitur pusillanimitas nihil aliud quam metus alicujus mali quod plerique non solent metuere; quare ipsam ad cupiditatis affectus non refero\"* — the DEFINITION is what the def states; the gloss is quoted at the def; no register statement ties `Pusillanimitas` to `Metus` (XIII) or `Timor` (3ad39)."
+    },
+    {
+      "id": "3ad42",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Consternatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Consternatio dicitur de eo cujus cupiditas malum vitandi coercetur admiratione mali quod timet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Consternation'' is attributed to one, whose desire of avoiding evil is checked by amazement at the evil which he fears."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLII — `Consternatio a` := `Cupiditas a ∧ ∃ (m e : Thing), afficiturMente m a ∧ Malum e ∧ metuit m e ∧ conatusAdVitandumMalum a e ∧ coerceturAdmiratione m a` — genus `Cupiditas a`; *cupiditas malum vitandi* = `conatusAdVitandumMalum a e` + `Malum e`; *mali quod timet* = `metuit m e`; *coercetur admiratione* = `coerceturAdmiratione m a` (ont3-coerceturAdmiratione; reconciled with `Admiratio` IV, `minuitPotentiam`). **EXPLICATIO recorded, NOT encoded**: the species claim *\"consternatio pusillanimitatis species\"* and the 'more convenient' definition *\"metus qui hominem stupefactum aut fluctuantem ita continet ut is malum amovere non possit\"*; the DEFINITION (the *dicitur de eo* sentence) is what the def states; no register statement ties `Consternatio` to `Pusillanimitas` (3ad41) or `Metus` (XIII)."
+    },
+    {
+      "id": "3ad43",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Humanitas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Humanitas seu modestia est cupiditas ea faciendi quæ hominibus placent et omittendi quæ displicent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Courtesy'', or ''deference'' (''Humanitas seu modestia''), is the desire of acting in a way that should please men, and refraining from that which should displease them."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLIII — `Humanitas a` := `Cupiditas a ∧ ∃ (m x y : Thing), afficiturMente m a ∧ conatusAdFaciendum a x ∧ placetHominibus x ∧ conatusAdOmittendum a y ∧ displicetHominibus y` — genus `Cupiditas a`; the two limbs are the *et* conjunction (L7); *faciendi* = `conatusAdFaciendum` (ont3-*; distinct from P3p29's `conatusAdAgendum`, disclosed), *omittendi* = `conatusAdOmittendum` (ont3-*); *quæ hominibus placent* / *quæ displicent* = `placetHominibus` / `displicetHominibus` (ont3-*; distinct, the latter NOT defined as the negation of the former)."
+    },
+    {
+      "id": "3ad44",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Ambitio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ambitio est immodica gloriæ cupiditas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Ambition'' is the immoderate desire of power."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLIV — `Ambitio a` := `immoderata a ∧ Cupiditas a ∧ ∃ (m g : Thing), afficiturMente m a ∧ cupit m g ∧ Gloria g` — *immodica* = the new `immoderata a` (ont3-immoderata; records both Latin forms *immodica* XLIV / *immoderata* XLV–XLVII); *cupiditas* = `Cupiditas a`; *gloriæ* = `Gloria g` (3ad30) with the desire `cupit m g` (3ad33's field). Elwes renders *gloriæ* 'power' — the LATIN (*gloriæ*) is what is encoded. **Not encoded**: the degree content (no measure)."
+    },
+    {
+      "id": "3ad45",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Luxuria",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Luxuria est immoderata convivandi cupiditas vel etiam amor"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Luxury'' is excessive desire, or even love of living sumptuously."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLV — `Luxuria a` := `immoderata a ∧ ∃ (m x : Thing), afficiturMente m a ∧ convivium x ∧ ((Cupiditas a ∧ cupit m x) ∨ Amor m x)` — *immoderata* = the degree field; *convivandi* reified as `convivium x` (ont3-convivium); *cupiditas vel etiam amor* = the disjunction (the text's *vel* = ∨, L7). **Disclosed**: the *amor* limb is `Amor m x` (m's love of the object, the `Odium m x` pattern), not a predication of `a` — the register has no unary love predicate."
+    },
+    {
+      "id": "3ad46",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Ebrietas",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ebrietas est immoderata potandi cupiditas et amor"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Intemperance'' is the excessive desire and love of drinking."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLVI — `Ebrietas a` := `immoderata a ∧ ∃ (m x : Thing), afficiturMente m a ∧ potatio x ∧ (Cupiditas a ∧ cupit m x) ∧ Amor m x` — *immoderata* the degree field; *potandi* reified as `potatio x` (ont3-potatio); *cupiditas et amor* = the conjunction (the *et* = ∧, L7), the `Amor m x` limb as in `Luxuria` (3ad45)."
+    },
+    {
+      "id": "3ad47",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Avaritia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Avaritia est immoderata divitiarum cupiditas et amor"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Avarice'' is the excessive desire and love of riches."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLVII — `Avaritia a` := `immoderata a ∧ ∃ (m x : Thing), afficiturMente m a ∧ divitiae x ∧ (Cupiditas a ∧ cupit m x) ∧ Amor m x` — same shape as `Ebrietas` (3ad46) with `divitiae x` (ont3-divitiae) for *divitiarum*; *et* = ∧ (L7)."
+    },
+    {
+      "id": "3ad48",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.Libido",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Libido est etiam cupiditas et amor in commiscendis corporibus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "''Lust'' is desire and love in the matter of sexual intercourse."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III affect definition XLVIII — `Libido a` := `∃ (m x : Thing), afficiturMente m a ∧ commixtioCorporum x ∧ (Cupiditas a ∧ cupit m x) ∧ Amor m x` — *in commiscendis corporibus* reified as `commixtioCorporum x` (ont3-commixtioCorporum); *cupiditas et amor* = the conjunction (L7). **No `immoderata` conjunct** (L7): the Latin has none and the EXPLICATIO says *\"Sive hæc coeundi cupiditas moderata sit sive non sit, libido appellari solet\"*; *etiam* is a connective, not a degree — recorded, not encoded."
+    },
+    {
+      "id": "3agd",
+      "kind": "definition",
+      "lean": "Ethica.Pars3.AffectusGeneralis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Affectus qui animi pathema dicitur, est confusa idea qua mens majorem vel minorem sui corporis vel alicujus ejus partis existendi vim quam antea affirmat et qua data ipsa mens ad hoc potius quam ad illud cogitandum determinatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Emotion, which is called a passivity of the soul, is a confused idea, whereby the mind affirms concerning its body, or any part thereof, a force for existence (''existendi vis'') greater or less than before, and by the presence of which the mind is determined to think of one thing rather than another."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-56"
+      ],
+      "pars": 3,
+      "notes": "Pars III *affectuum generalis definitio* (the general definition of the affects, at the very end of the text) — `AffectusGeneralis i` := `Idea i ∧ ideaConfusa i ∧ ∃ m : Thing, affirmatVimExistendi m i ∧ determinatAdHocPotiusQuamAdIllud m i`. **Id `3agd`**: the `3ad` family + `g` for *generalis* — the text gives this definition NO numeral (it follows XLVIII), so `3ad49` would falsely imply an XLIX. The genus *confusa idea* = `Idea` (Pars II) + the new `ideaConfusa` (ont3-ideaConfusa; the EXPLICATIO's *ideas inadæquatas sive confusas* is NOT used to define it); the two relative clauses are the new fields `affirmatVimExistendi` and `determinatAdHocPotiusQuamAdIllud` (ont3-*); the *et* is the conjunction (L7); one mind `m` bound for both clauses (*ipsa mens*); the *majorem vel minorem ... quam antea* comparison and *sui corporis vel alicujus ejus partis* are carried by the field names (no measure, no part-typing there — disclosed at the field). **Not a def over `Affectus`**: the Pars II primitive `Affectus` is unchanged and no register statement equates this definition with `Affectus` or with D3's `AffectusCorporis`; the text presents it as derived (*\"affectus quatenus ad solam mentem referuntur sic definire poterimus\"*). EXPLICATIO recorded, not derived."
+    },
+    {
       "id": "ont3-CausaAdequata",
       "kind": "vocabulary",
       "lean": "Ethica.Pars3.CausaAdequata",
@@ -9204,6 +9679,499 @@
       "notes": "`contristaturExAlteriusMalo m x` — 'mind m is saddened by another x's evil' (affect def. XXIV *ut ex alterius malo contristetur*). **Vocabulary, not a axiom.** Reconciled (L4): distinct from `Tristitia a`, from the other reaction fields and from `Amor m x`. Consumed by `Misericordia` (3ad24)."
     },
     {
+      "id": "ont3-contemplaturSeSuamquePotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.contemplaturSeSuamquePotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "homo se ipsum suamque agendi potentiam contemplatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "contemplation of himself and his own power of action"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`contemplaturSeSuamquePotentiam m` — 'm contemplates himself and his own power of acting' (affect def. XXV). **Vocabulary, not an axiom.** Reconciled (L4): distinct from Pars II's `necessarioContemplatur` / `contingenterContemplatur` (modal regard relations); no same-stem field at this layer. Consumed by `AcquiescentiaInSeIpso` (3ad25)."
+    },
+    {
+      "id": "ont3-contemplaturSuamImpotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.contemplaturSuamImpotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "homo suam impotentiam sive imbecillitatem contemplatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "contemplation of his own weakness of body or mind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`contemplaturSuamImpotentiam m` — 'm contemplates his own impotence or weakness' (affect def. XXVI; *sive imbecillitatem* folded). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `contemplaturSeSuamquePotentiam` (XXV) and from Pars II's modal contemplation fields. Consumed by `Humilitas` (3ad26)."
+    },
+    {
+      "id": "ont3-creditFecisseLiberoDecreto",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.creditFecisseLiberoDecreto",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quod nos ex libero mentis decreto fecisse credimus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which we believe we have performed by the free decision of our mind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`creditFecisseLiberoDecreto m f` — 'mind m believes he has done deed f from the free decree of the mind' (affect def. XXVII; *ex libero mentis decreto* folded into the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `imaginatur`, `recordatur`, `plusJustoSentit`; no same-stem field. Consumed by `Poenitentia` (3ad27)."
+    },
+    {
+      "id": "ont3-imaginaturLaudari",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginaturLaudari",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quam alios laudare imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which we believe to be praised by others"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginaturLaudari m x` — 'mind m imagines x to be praised by others' (affect def. XXX; *alios* carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `imaginatur m x`, `imaginaturInesse`, `imaginaturAlterumAffectum`. Consumed by `Gloria` (3ad30)."
+    },
+    {
+      "id": "ont3-imaginaturVituperari",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.imaginaturVituperari",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quam alios vituperare imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which we believe to be blamed by others"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`imaginaturVituperari m x` — 'mind m imagines x to be blamed by others' (affect def. XXXI; *alios* carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `imaginaturLaudari` (XXX), `imaginatur m x`, `imaginaturInesse`, `imaginaturAlterumAffectum`. Consumed by `Pudor` (3ad31)."
+    },
+    {
+      "id": "ont3-cupit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.cupit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "alicujus rei cupiditas quæ nobis ingeneratur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the desire of something, engendered in us"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`cupit m x` — 'mind m desires thing x' (affect def. XXXIII *alicujus rei cupiditas*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Cupiditas a`, `cupitPotiri m x`, the `conatusAd-*` family; same *cupere* stem as `Cupiditas`, different roles. Consumed by `Aemulatio` (3ad33), `Ambitio` (3ad44), `Luxuria` (3ad45), `Ebrietas` (3ad46), `Avaritia` (3ad47), `Libido` (3ad48)."
+    },
+    {
+      "id": "ont3-cupitPotiri",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.cupitPotiri",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cupiditas sive appetitus re aliqua potiundi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the desire or appetite to possess something"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`cupitPotiri m x` — 'mind m desires to possess thing x' (affect def. XXXII *re aliqua potiundi*; *sive appetitus* folded per 3p9s). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `potitur x y` (possession state, same verb), `conatusAdPotiendum k x c` (P3p36), `cupit m x`. Consumed by `Desiderium` (3ad32)."
+    },
+    {
+      "id": "ont3-memoriaFovet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.memoriaFovet",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quæ ejusdem rei memoria fovetur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "kept alive by the remembrance of the said thing"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`memoriaFovet m x a` — 'mind m's memory of thing x fosters affect a' (affect def. XXXII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `recordatur m b` and `affectusExImagine`; no same-stem field. Consumed by `Desiderium` (3ad32)."
+    },
+    {
+      "id": "ont3-memoriaCoercet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.memoriaCoercet",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "et simul aliarum rerum memoria"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "at the same time constrained by the remembrance of other things"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`memoriaCoercet m a` — 'mind m's memory restrains affect a' (affect def. XXXII; *aliarum rerum* and the existence-exclusion carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `recordatur`, `secluditExistentiam`, `memoriaFovet`, and (on the *coercetur* stem) `minuitPotentiam`. Consumed by `Desiderium` (3ad32)."
+    },
+    {
+      "id": "ont3-conatusAdBenefaciendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdBenefaciendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ei benefacere conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "whereby we endeavour to benefit him"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdBenefaciendum a x` — 'desire a is directed at doing good to x' (affect defs. XXXIV/XXXV). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `benefecit x y` (completed deed) and the `conatusAd-*` family. Consumed by `Gratia` (3ad34), `Benevolentia` (3ad35)."
+    },
+    {
+      "id": "ont3-miseret",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.miseret",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cujus nos miseret"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "one whom we pity"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`miseret m x` — 'mind m pities thing x' (affect defs. XXXV/XXXVIII *cujus nos miseret*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Commiseratio` (XVIII) and `Misericordia` (XXIV) — same *miser-* stem, affect definitions vs the relational *miseret*. Consumed by `Benevolentia` (3ad35), `Crudelitas` (3ad38)."
+    },
+    {
+      "id": "ont3-conatusAdMalumInferendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdMalumInferendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ad illi quem odimus malum inferendum"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is the desire, whereby through hatred we are induced to injure one whom we hate"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdMalumInferendum a x` — 'desire a is directed at inflicting evil on x' (affect defs. XXXVI–XXXVIII, XL). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `malefecit x y` (completed deed), `destruit e x`, the `conatusAd-*` family. Consumed by `Ira` (3ad36), `Vindicta` (3ad37), `Crudelitas` (3ad38)."
+    },
+    {
+      "id": "ont3-metuit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.metuit",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "majus quod metuimus malum minore vitandi"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "which we dread, by undergoing a lesser evil"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`metuit m e` — 'mind m dreads thing e' (affect defs. XXXIX, XL, XLI). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Metus` (XIII) and `Timor` (3ad39) — same *metuere*/'timor' stems, a dread relation vs the affect definitions. Consumed by `Timor` (3ad39), `Consternatio` (3ad42)."
+    },
+    {
+      "id": "ont3-conatusAdVitandumMalum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdVitandumMalum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cupiditas malum vitandi coercetur admiratione mali quod timet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "whose desire of avoiding evil is checked by amazement"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdVitandumMalum a e` — 'desire a is directed at avoiding evil e' (affect defs. XXXIX, XLII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `conatusAdAmovendum k x`, `aversatur x d`, `conatusAdMalumInferendum a x`. Consumed by `Timor` (3ad39), `Consternatio` (3ad42)."
+    },
+    {
+      "id": "ont3-cumPericuloQuodAequalesMetuunt",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.cumPericuloQuodAequalesMetuunt",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cum periculo quod ejus æquales subire metuunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to do something dangerous which his equals fear to attempt"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`cumPericuloQuodAequalesMetuunt m x` — 'm does x at a danger which his equals dread to undergo' (affect def. XL). **Vocabulary, not an axiom.** Disclosed: the danger is not an argument (no `Periculum` vocabulary); *ejus æquales* and *subire* carried by the name. Reconciled (L4): the *metuunt* stem folded here but distinct from `metuit m e`, from `coerceturTimorePericuliQuodAequalesAudent m a`, and from `conatusAdAgendum a x`. Consumed by `Audacia` (3ad40)."
+    },
+    {
+      "id": "ont3-coerceturTimorePericuliQuodAequalesAudent",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.coerceturTimorePericuliQuodAequalesAudent",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cujus cupiditas coercetur timore periculi quod ejus æquales subire audent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "whose desire is checked by the fear of some danger which his equals dare to encounter"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`coerceturTimorePericuliQuodAequalesAudent m a` — 'mind m's desire a is restrained by fear of a danger which his equals dare to undergo' (affect def. XLI; the relative clause, the equals-typing and *subire* carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `metuit m e`, `coerceturAdmiratione m a`, and (on the *coercetur* stem) `minuitPotentiam f c`. Consumed by `Pusillanimitas` (3ad41)."
+    },
+    {
+      "id": "ont3-coerceturAdmiratione",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.coerceturAdmiratione",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "coercetur admiratione mali quod timet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is checked by amazement at the evil which he fears"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`coerceturAdmiratione m a` — 'mind m's desire a is restrained by amazement' (affect def. XLII; the *mali quod timet* is NOT folded here — it is `Malum e ∧ metuit m e`). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Admiratio` (IV), `coerceturTimorePericuliQuodAequalesAudent m a`, `minuitPotentiam f c`. Consumed by `Consternatio` (3ad42)."
+    },
+    {
+      "id": "ont3-conatusAdFaciendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdFaciendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "cupiditas ea faciendi quæ hominibus placent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the desire of acting in a way that should please men"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdFaciendum a x` — 'desire a is directed at doing x' (affect def. XLIII *ea faciendi*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `conatusAdAgendum a x` (P3p29's *agere*; the *facere/agere* distinction not drawn), `conatusAdOmittendum a y`, the `conatusAd-*` family. Consumed by `Humanitas` (3ad43)."
+    },
+    {
+      "id": "ont3-conatusAdOmittendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdOmittendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "et omittendi quæ displicent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "and refraining from that which should displease them"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdOmittendum a y` — 'desire a is directed at omitting y' (affect def. XLIII second limb; the *et* is the conjunction). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `conatusAdFaciendum a x`, `conatusAdAmovendum k x`, the `conatusAd-*` family. Consumed by `Humanitas` (3ad43)."
+    },
+    {
+      "id": "ont3-placetHominibus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.placetHominibus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quæ hominibus placent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "in a way that should please men"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`placetHominibus x` — 'x pleases men' (affect def. XLIII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `displicetHominibus x`, `conducitAdLaetitiam x`; no same-stem field. Consumed by `Humanitas` (3ad43)."
+    },
+    {
+      "id": "ont3-displicetHominibus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.displicetHominibus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quæ displicent"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "that which should displease them"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`displicetHominibus x` — 'x displeases men' (affect def. XLIII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `placetHominibus x` and NOT defined as its negation; distinct from `conducitAdTristitiam x`. Consumed by `Humanitas` (3ad43)."
+    },
+    {
+      "id": "ont3-immoderata",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.immoderata",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "immoderata convivandi cupiditas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is excessive desire, or even love of living sumptuously"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`immoderata a` — 'affect a is immoderate (excessive)' (affect defs. XLIV–XLVII; both Latin forms *immodica* XLIV / *immoderata* XLV–XLVII; NOT at XLVIII — the EXPLICATIO says *sive moderata sit sive non sit*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `plusJustoSentit`/`minusJustoSentit`, `inconstans`; no same-stem field; the degree is carried by the name. Consumed by `Ambitio` (3ad44), `Luxuria` (3ad45), `Ebrietas` (3ad46), `Avaritia` (3ad47)."
+    },
+    {
+      "id": "ont3-convivium",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.convivium",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "convivandi cupiditas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "love of living sumptuously"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`convivium x` — 'x is an instance of feasting (sumptuous dining)' (affect def. XLV; the gerund *convivandi* reified as the object of the two-place `cupit`/`Amor`). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `potatio`, `divitiae`, `commixtioCorporum`; no same-stem field. Consumed by `Luxuria` (3ad45)."
+    },
+    {
+      "id": "ont3-potatio",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.potatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "immoderata potandi cupiditas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the excessive desire and love of drinking"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`potatio x` — 'x is an instance of drinking' (affect def. XLVI; *potandi* reified). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `convivium`, `divitiae`, `commixtioCorporum`. Consumed by `Ebrietas` (3ad46)."
+    },
+    {
+      "id": "ont3-divitiae",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.divitiae",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "immoderata divitiarum cupiditas"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "the excessive desire and love of riches"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`divitiae x` — 'x is riches (wealth)' (affect def. XLVII). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `convivium`, `potatio`, `commixtioCorporum`. Consumed by `Avaritia` (3ad47)."
+    },
+    {
+      "id": "ont3-commixtioCorporum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.commixtioCorporum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "in commiscendis corporibus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "in the matter of sexual intercourse"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`commixtioCorporum x` — 'x is a mingling of bodies' (affect def. XLVIII; *in commiscendis corporibus* reified). **Vocabulary, not an axiom.** Reconciled (L4): distinct from Pars II's body vocabulary (`Corpus`, `affectioCorporis`, `parsCorporis`) and the other object predicates. Consumed by `Libido` (3ad48)."
+    },
+    {
+      "id": "ont3-ideaConfusa",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.ideaConfusa",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "est confusa idea"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is a confused idea"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`ideaConfusa i` — 'idea i is confused' (*affectuum generalis definitio*, *est confusa idea*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `intrinsecasVeraeIdeae`, `cognitioPrimiGeneris`, `Idea`; NOT defined as inadequacy (the EXPLICATIO's *inadæquatas sive confusas* is not committed). Consumed by `AffectusGeneralis` (3agd)."
+    },
+    {
+      "id": "ont3-affirmatVimExistendi",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.affirmatVimExistendi",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "qua mens majorem vel minorem sui corporis vel alicujus ejus partis existendi vim quam antea affirmat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "whereby the mind affirms concerning its body, or any part thereof, a force for existence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`affirmatVimExistendi m i` — 'mind m, through idea i, affirms a greater or lesser force of existing of its body (or some part) than before' (*affectuum generalis definitio*; the comparison and the *sui corporis ... partis* clause carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `augetPotentiam`/`minuitPotentiam` (D3), `ponitPotentiam` (P3p54), `ponitExistentiam` (P3p19), `involvitAffirmationem` (Pars II 2p49). Consumed by `AffectusGeneralis` (3agd)."
+    },
+    {
+      "id": "ont3-determinatAdHocPotiusQuamAdIllud",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.determinatAdHocPotiusQuamAdIllud",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "ad hoc potius quam ad illud cogitandum determinatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is determined to think of one thing rather than another"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`determinatAdHocPotiusQuamAdIllud m i` — 'idea i determines mind m to think this rather than that' (*affectuum generalis definitio*; the *hoc potius quam illud* contrast carried by the name). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `determinat x y` (P3p2), `conatusAdAffirmandum`/`conatusAdNegandum` (P3p25); no same-stem field. Consumed by `AffectusGeneralis` (3agd)."
+    },
+    {
       "id": "cm3p41_vocabInhabited",
       "kind": "model",
       "lean": "Ethica.Pars3.Models.ImitatioWitness.eiusdemClassisInhabited",
@@ -9444,6 +10412,17 @@
       "gaps": [],
       "pars": 3,
       "notes": "All eighteen affect definitions V–XXIV are inhabited on `Fw` (eleven elements): `Contemptus` at `qualW`; `Propensio` at `joyW`; `Aversio` at `sadW`; `Devotio` at `(mindW, thingW)`; `Irrisio` at `joyW`; `Spes`/`Securitas`/`Gaudium` at `joyW`; `Metus`/`Desperatio`/`ConscientiaeMorsus`/`Commiseratio` at `sadW`; `Favor`/`Existimatio`/`Misericordia` at `(mindW, thingW)`; `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`. Disclosed: `Fw` instantiates only the vocabulary class (`Pars3World` + parents), not the axiom stack; the fields are narrow graphs, not textual adequacy claims; no proposition consumes the new fields (definitional vocabulary)."
+    },
+    {
+      "id": "cm3ad_definitionsXXVInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.AffectusWitness.affectusDefinitionesXXVInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "All twenty-four affect definitions XXV–XLVIII and the *affectuum generalis definitio* are inhabited on `Fw` (now thirteen elements: `cupW` a desire, `factumW` a deed added): `AcquiescentiaInSeIpso`/`Gloria` at `joyW`; `Humilitas`/`Poenitentia`/`Pudor` at `sadW`; `Superbia`/`Abjectio` at `mindW`; `Desiderium`/`Aemulatio`/`Gratia`/`Benevolentia`/`Ira`/`Vindicta`/`Crudelitas`/`Timor`/`Audacia`/`Pusillanimitas`/`Consternatio`/`Humanitas`/`Ambitio`/`Luxuria`/`Ebrietas`/`Avaritia`/`Libido` at `cupW`; `AffectusGeneralis` at `imgW`. Disclosed: only the vocabulary class is instantiated (no axiom stack); narrow arbitrary graphs, not textual adequacy; several pre-existing graphs were WIDENED (never narrowed) — `Amor`, `Odium`, `afficiturMente`, `benefecit`, `malefecit`, `plusJustoSentit`, `minusJustoSentit` — and `Homo`, `essentiaDeterminataAdAgendum`, `Idea`, `conatusAdAgendum`, `imaginaturAlterumAffectum` are now inhabited (listed at the theorem); the old V–XXIV theorem is restated on the widened graphs."
     }
   ],
   "static": {

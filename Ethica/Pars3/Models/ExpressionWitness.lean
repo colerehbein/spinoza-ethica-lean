@@ -177,6 +177,35 @@ instance pars3WorldE : Pars3World Ew where
   gaudetExAlteriusMalo _ _ := False
   gaudetExAlteriusBono _ _ := False
   contristaturExAlteriusMalo _ _ := False
+  contemplaturSeSuamquePotentiam _ := False
+  contemplaturSuamImpotentiam _ := False
+  creditFecisseLiberoDecreto _ _ := False
+  imaginaturLaudari _ _ := False
+  imaginaturVituperari _ _ := False
+  cupit _ _ := False
+  cupitPotiri _ _ := False
+  memoriaFovet _ _ _ := False
+  memoriaCoercet _ _ := False
+  conatusAdBenefaciendum _ _ := False
+  miseret _ _ := False
+  conatusAdMalumInferendum _ _ := False
+  metuit _ _ := False
+  conatusAdVitandumMalum _ _ := False
+  cumPericuloQuodAequalesMetuunt _ _ := False
+  coerceturTimorePericuliQuodAequalesAudent _ _ := False
+  coerceturAdmiratione _ _ := False
+  conatusAdFaciendum _ _ := False
+  conatusAdOmittendum _ _ := False
+  placetHominibus _ := False
+  displicetHominibus _ := False
+  immoderata _ := False
+  convivium _ := False
+  potatio _ := False
+  divitiae _ := False
+  commixtioCorporum _ := False
+  ideaConfusa _ := False
+  affirmatVimExistendi _ _ := False
+  determinatAdHocPotiusQuamAdIllud _ _ := False
 
 /-! ## The kernel-checked facts -/
 

@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica* Pars III — satisfiability witness for `Pars3World`.
 
-  The finding (kernel-checked): the seventy Pars III vocabulary fields
+  The finding (kernel-checked): the ninety-nine Pars III vocabulary fields
   are simultaneously satisfiable over the existing seven-element
   witness world `Pw` (`Ethica/Pars2/Models/PostulateWitness.lean`),
   which already carries the full committed register (every
@@ -30,7 +30,7 @@ namespace Ethica.Pars3.Models.Witness
 open Ethica.Pars1 Ethica.Pars2 Ethica.Pars2.Models.PostulateWitness
 
 /-- `Pars3World` over the seven-element witness world: every Part III
-    field is unconstrained, so all seventy are `False`. -/
+    field is unconstrained, so all ninety-nine are `False`. -/
 instance pars3WorldW : Pars3World Pw where
   toPars2World := pars2HubW.toPars2World
   CausaAdequata := fun _ _ => False
@@ -103,6 +103,35 @@ instance pars3WorldW : Pars3World Pw where
   gaudetExAlteriusMalo := fun _ _ => False
   gaudetExAlteriusBono := fun _ _ => False
   contristaturExAlteriusMalo := fun _ _ => False
+  contemplaturSeSuamquePotentiam := fun _ => False
+  contemplaturSuamImpotentiam := fun _ => False
+  creditFecisseLiberoDecreto := fun _ _ => False
+  imaginaturLaudari := fun _ _ => False
+  imaginaturVituperari := fun _ _ => False
+  cupit := fun _ _ => False
+  cupitPotiri := fun _ _ => False
+  memoriaFovet := fun _ _ _ => False
+  memoriaCoercet := fun _ _ => False
+  conatusAdBenefaciendum := fun _ _ => False
+  miseret := fun _ _ => False
+  conatusAdMalumInferendum := fun _ _ => False
+  metuit := fun _ _ => False
+  conatusAdVitandumMalum := fun _ _ => False
+  cumPericuloQuodAequalesMetuunt := fun _ _ => False
+  coerceturTimorePericuliQuodAequalesAudent := fun _ _ => False
+  coerceturAdmiratione := fun _ _ => False
+  conatusAdFaciendum := fun _ _ => False
+  conatusAdOmittendum := fun _ _ => False
+  placetHominibus := fun _ => False
+  displicetHominibus := fun _ => False
+  immoderata := fun _ => False
+  convivium := fun _ => False
+  potatio := fun _ => False
+  divitiae := fun _ => False
+  commixtioCorporum := fun _ => False
+  ideaConfusa := fun _ => False
+  affirmatVimExistendi := fun _ _ => False
+  determinatAdHocPotiusQuamAdIllud := fun _ _ => False
 
 /-- Instance resolution: the witness world is a `Pars3World`, and hence
     (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/
