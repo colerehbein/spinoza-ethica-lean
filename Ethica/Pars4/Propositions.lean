@@ -2237,7 +2237,12 @@ theorem prop_435_exDuctuRationisConveniunt
     uses the EXISTING `communeHabetCumNatura b m` (no new commonness
     field), with the dative construction *omnibus commune est* read
     through the register's *commune habere cum natura* field (argument
-    order: the good first, the man second) — disclosed; `aequeGaudet
+    order: the good first, the man second) — disclosed; and the reuse is a
+    SENSE SHIFT, not just an argument-order change: the Latin *omnibus
+    commune est* is shared possession ('common to all'), while
+    `communeHabetCumNatura b m` reads 'b has something in common with m's
+    nature' — the field's second slot is a nature, the Latin's *omnibus* the
+    community of men; `aequeGaudet
     DeSummoBono` new, reconciled with `Laetitia` and the P3 reaction
     fields. **Not carried (disclosed)**: *æque* ("equally") is carried by
     the field name only — no comparison across persons and no degree

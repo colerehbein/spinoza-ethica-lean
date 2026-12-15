@@ -4811,7 +4811,11 @@ the named §5 bridges on the consuming theorem and repeated at its row
 read through the EXISTING `communeHabetCumNatura b m` (P4p29/P4p30) — no
 new commonness field is added; the dative construction is a shift from the
 register's *commune habere cum natura* (the good first, the man second)
-and is disclosed at the theorem and the field. `naturaConvenit` (P4p31–35)
+and is disclosed at the theorem and the field — a SENSE SHIFT, not only
+argument order: *omnibus commune est* is shared possession ('common to
+all'), while `communeHabetCumNatura b m` reads 'b has something in common
+with m's nature' (second slot a nature; the Latin's *omnibus* the community
+of men). `naturaConvenit` (P4p31–35)
 is NOT used: the proposition's word is *commune*, not *convenire*. The
 subject phrase *summum bonum eorum qui virtutem sectantur* is a new field
 `summumBonumVirtutemSectantium`, distinct from P4p28's `summumMentisBonum`
@@ -4834,7 +4838,10 @@ the demonstration for the positive limb.
 *titillatio*, *dolor* had no fields (the 3p11s definitions are not
 mechanised). New fields `Hilaritas`, `Melancholia`, `Titillatio`, `Dolor`;
 the text's genus claims (*hilaritas* and *titillatio* are *lætitia*,
-*melancholia* and *dolor* *tristitia*) are NOT committed as defs or field
+*melancholia* and *dolor* *tristitia*; anchor: affect definitions III's
+EXPLICATIO, row 3ad3 — *"definitiones hilaritatis, titillationis,
+melancholiæ et doloris omitto quia … non nisi lætitiæ aut tristitiæ sunt
+species"*) are NOT committed as defs or field
 equations — they are priced in the bridges (L8), and no register statement
 ties the species to `Laetitia`/`Tristitia` or to each other. `Hilaritas` /
 `Melancholia` are kept apart from `Titillatio` / `Dolor` (P4p42 vs P4p43).

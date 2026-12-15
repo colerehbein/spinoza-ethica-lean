@@ -12495,7 +12495,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p18 fires on `P4w`: `potentior cupW thingW` — the desire `cupW` from the joy `affW1` over the desire `thingW` from the sadness `affW1`. Disclosed: (i) the witness's one affect is both a joy and a sadness transition; (ii) `potentior`'s third disjunct `(x = cupW ∨ x = thingW)` ignores its second argument, so `potentior cupW thingW` fires through that disjunct alone and the bridge proof never uses `hl`/`ht`."
+      "notes": "P4p18 fires on `P4w`: `potentior cupW thingW` — the desire `cupW` from the joy `affW1` over the desire `thingW` from the sadness `affW2` (DISTINCT elements since the P4p41 graph move). Disclosed: (i) the old 'one affect is both a joy and a sadness transition' reading no longer describes these inputs; (ii) `potentior`'s third disjunct `(x = cupW ∨ x = thingW)` ignores its second argument, so `potentior cupW thingW` fires through that disjunct alone and the bridge proof never uses `hl`/`ht`."
     },
     {
       "id": "cm4_witness419",
@@ -13671,7 +13671,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`Hilaritas a` — 'a is cheerfulness/mirth' (P4p42; 3p11s's definition *lætitia quæ … corporis omnes partes pariter sint affectæ*). Reconciled (L4) with `Laetitia` (NOT defined as it, no register tie — the text's genus claim is priced in the bridge, L8), `Titillatio`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia (*omnes partes pariter affectæ*) is carried by name/doc only — no body-parts machinery; 3p11s not mechanised. Consumed by `prop_442`."
+      "notes": "`Hilaritas a` — 'a is cheerfulness/mirth' (P4p42; 3p11s's definition *lætitia quæ … corporis omnes partes pariter sint affectæ*). Reconciled (L4) with `Laetitia` (NOT defined as it, no register tie — the text's genus claim is priced in the bridge, L8; genus anchor 3ad3 EXPLICATIO *non nisi lætitiæ aut tristitiæ sunt species*), `Titillatio`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia (*omnes partes pariter affectæ*) is carried by name/doc only — no body-parts machinery; 3p11s not mechanised. Consumed by `prop_442`."
     },
     {
       "id": "ont4-Melancholia",
@@ -13688,7 +13688,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`Melancholia a` — 'a is melancholy' (P4p42; 3p11s *tristitia quæ … absolute minuitur vel coercetur*). Reconciled (L4) with `Tristitia` (NOT identified, no register tie, L8), `Hilaritas`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia carried by name/doc only. Consumed by `prop_442`."
+      "notes": "`Melancholia a` — 'a is melancholy' (P4p42; 3p11s *tristitia quæ … absolute minuitur vel coercetur*). Reconciled (L4) with `Tristitia` (NOT identified, no register tie, L8), `Hilaritas`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia carried by name/doc only. Consumed by `prop_442`. Genus anchor: 3ad3 EXPLICATIO (*non nisi lætitiæ aut tristitiæ sunt species*)."
     },
     {
       "id": "ont4-excessumHabet",
@@ -13722,7 +13722,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`Titillatio a` — 'a is titillation (localized pleasure)' (P4p43; 3p11s *lætitia quæ … una vel aliquot ejus partes præ reliquis afficiuntur*). Reconciled (L4) with `Laetitia` (NOT identified, L8), `Hilaritas`, `Dolor`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia carried by name/doc only. Consumed by `prop_443`."
+      "notes": "`Titillatio a` — 'a is titillation (localized pleasure)' (P4p43; 3p11s *lætitia quæ … una vel aliquot ejus partes præ reliquis afficiuntur*). Reconciled (L4) with `Laetitia` (NOT identified, L8; genus anchor 3ad3 EXPLICATIO), `Hilaritas`, `Dolor`, `excessumHabet`: distinct. DISCLOSED: the 3p11s differentia carried by name/doc only. Consumed by `prop_443`."
     },
     {
       "id": "ont4-Dolor",
@@ -13739,7 +13739,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`Dolor a` — 'a is pain/grief' (P4p43 *dolor autem eatenus potest esse bonus …*, where the text calls it *tristitia*). Reconciled (L4) with `Tristitia` (NOT identified, L8), `Titillatio`, `transitioAdMinoremPerfectionem`, `MalumIV`: distinct. DISCLOSED: the sentence's *seu lætitia* pairing is recorded at the theorem, not a field equation; the demonstration's *in se solo consideratus* is priced in the bridge. Consumed by `prop_443`."
+      "notes": "`Dolor a` — 'a is pain/grief' (P4p43 *dolor autem eatenus potest esse bonus …*, where the text calls it *tristitia*). Reconciled (L4) with `Tristitia` (NOT identified, L8; genus anchor 3ad3 EXPLICATIO), `Titillatio`, `transitioAdMinoremPerfectionem`, `MalumIV`: distinct. DISCLOSED: the sentence's *seu lætitia* pairing is recorded at the theorem, not a field equation; the demonstration's *in se solo consideratus* is priced in the bridge. Consumed by `prop_443`."
     },
     {
       "id": "ont4-excessumHabetAmor",
@@ -13809,7 +13809,7 @@
         "GAP-61"
       ],
       "pars": 4,
-      "notes": "`prop_436_summumBonumOmnibusCommune` (Pars4/Propositions.lean): `(∀ m, Homo m → communeHabetCumNatura b m) ∧ (∀ m, Homo m → aequeGaudetDeSummoBono m b)` from `summumBonumVirtutemSectantium b` via `hcommune` (4p24/4p26/4p28/2p47) and `hgaudere` (the *eoque* step, taking the first limb's content). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. ***omnibus commune est* uses the EXISTING `communeHabetCumNatura`** (no new commonness field; the dative read through the *commune habere cum natura* field, argument order disclosed). **Vocabulary (L4)**: `summumBonumVirtutemSectantium` distinct from `summumMentisBonum` (the *per propositionem 28* step priced, not a field equation); `aequeGaudetDeSummoBono` distinct from `Laetitia` and the P3 reaction fields. **Not carried**: *æque* in the name only (no degree, GAP-47 family); *possunt* capability reading; *quatenus ejusdem sunt naturæ* restriction NOT encoded; *possideri* (demo) vs *gaudere* (sentence) recorded. **No CONSUMED claim (L5)**: P4p24/26/28 and 2p47 priced. **L11 flagged**: name covers the *omnibus commune* limb; conclusion conjoins both. **Scholium 4p36n deferred** row 4p36n. New fields rows ont4-summumBonumVirtutemSectantium, ont4-aequeGaudetDeSummoBono."
+      "notes": "`prop_436_summumBonumOmnibusCommune` (Pars4/Propositions.lean): `(∀ m, Homo m → communeHabetCumNatura b m) ∧ (∀ m, Homo m → aequeGaudetDeSummoBono m b)` from `summumBonumVirtutemSectantium b` via `hcommune` (4p24/4p26/4p28/2p47) and `hgaudere` (the *eoque* step, taking the first limb's content). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. ***omnibus commune est* uses the EXISTING `communeHabetCumNatura`** (no new commonness field; the dative read through the *commune habere cum natura* field, argument order disclosed — and a SENSE SHIFT, not only argument order: *omnibus commune est* is shared possession ('common to all') while `communeHabetCumNatura b m` reads 'b has something in common with m's nature'; second slot a nature, the Latin's *omnibus* the community of men). **Vocabulary (L4)**: `summumBonumVirtutemSectantium` distinct from `summumMentisBonum` (the *per propositionem 28* step priced, not a field equation); `aequeGaudetDeSummoBono` distinct from `Laetitia` and the P3 reaction fields. **Not carried**: *æque* in the name only (no degree, GAP-47 family); *possunt* capability reading; *quatenus ejusdem sunt naturæ* restriction NOT encoded; *possideri* (demo) vs *gaudere* (sentence) recorded. **No CONSUMED claim (L5)**: P4p24/26/28 and 2p47 priced. **L11 flagged**: name covers the *omnibus commune* limb; conclusion conjoins both. **Scholium 4p36n deferred** row 4p36n. New fields rows ont4-summumBonumVirtutemSectantium, ont4-aequeGaudetDeSummoBono."
     },
     {
       "id": "4p37",

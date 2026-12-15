@@ -42,7 +42,9 @@
   `essentiaDeterminataAdAgendum` hold for `cupW`/`thingW` at
   `affW1`/`mindW` (so there are two distinct desires — `multis aliis`);
   `oriturEx`'s source slot was widened from `affW1` alone to
-  `affW1 ∨ affW2` for that P4p41/P4p18 move (disclosed); the
+  `affW1 ∨ affW2` for that P4p41/P4p18 move (disclosed); the P4p14 /
+  P4p15 witnesses `witness_414` and `witness_415` had their `Affectus`
+  bridge proof branches adjusted to take the extra `affW2` branch (disclosed); the
   imagining predicates (`causamInPraesentiAdesseImaginatur`,
   `causamNonAdesseImaginatur`, the four P4p10 predicates,
   `remUtNecessariamImaginatur`, `remPraeteritamImaginatur`) and
@@ -961,9 +963,12 @@ theorem witness_417 :
 
 /-- **P4p18 fires on `P4w`**: the desire `cupW` arising from the joy
     `affW1` is stronger (`potentior`) than the desire `thingW` arising
-    from the sadness `affW1`. Disclosed: the witness's one affect is both
-    a joy and a sadness transition, and `potentior`'s third disjunct
-    `(x = cupW ∨ x = thingW)` ignores its second argument, so the
+    from the sadness `affW2`. Disclosed: the joy `affW1` and the sadness
+    `affW2` are now DISTINCT elements (the `transitioAdMinoremPerfectionem`
+    move for P4p41), so "the witness's one affect is both a joy and a
+    sadness transition" holds at `affW1` only in the pre-move model and no
+    longer describes `witness_418`'s inputs; and `potentior`'s third
+    disjunct `(x = cupW ∨ x = thingW)` ignores its second argument, so the
     conclusion fires through that disjunct alone (the bridge proof never
     uses `hl`/`ht`). -/
 theorem witness_418 : potentior P4w.cupW P4w.thingW :=
