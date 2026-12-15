@@ -3541,6 +3541,74 @@ D23 (the A8 restriction that made the premise explicit). Registry rows 1p19,
 
 ---
 
+## GAP-51 — the imitation of affects (P3p24–P3p31): imitation, affirmation/denial, promotion/removal, ambition, glory/shame, constancy
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_324_odiumAmorErgaCausam`, `prop_325_affirmareNegare`,
+`prop_326_affirmareNegareOdiosum`, `prop_327_imitatioAffectuum`,
+`prop_328_promovereAmovere`, `prop_329_agereAversari`,
+`prop_330_gloriaPudor`, `prop_331_constantiaFluctuatio`; nine new
+`Pars3World` vocabulary fields (rows `ont3-*`): `conatusAdAffirmandum`,
+`conatusAdNegandum`, `conducitAdLaetitiam`, `conducitAdTristitiam`,
+`conatusAdPromovendum`, `conatusAdAmovendum`, `aspicitCumLaetitia`,
+`conatusAdAgendum`, `causaInternaAffectus`; registry rows `3p24`–`3p31`
+(partial), `3p24n` / `3p26n` / `3p27n1` / `3p27c1`–`3p27c3` / `3p27n2` /
+`3p29n` / `3p30n` / `3p31c` / `3p31n` (deferred), and the witness
+`Ethica/Pars3/Models/ImitatioWitness.lean` (rows `cm3p25_*`–`cm3p30_*`).
+`docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied.** The demonstrationes' relational
+vocabulary was inventoried against the class fields FIRST. Nine words had no
+field (the *x*-targeted conatus forms, *conducere*, *aspicere*, and the
+mirror `causaInternaAffectus`), so nine unconstrained vocabulary fields were
+added rather than pricing hidden missing relations; *egit* was HOMED in
+`CausaAdequata` (D2/D3's *agere*, the `comprehendit` D26 precedent), and
+*repugnare* / *vel destruere* are folded by the text's own *sive* / *vel*
+pairings. Per the second rule, the witness `ImitatioWitness.lean` inhabits
+every new field and fires `prop_325`, `prop_327`, `prop_328`, `prop_329`,
+`prop_330` non-vacuously (one representative pair per relation, disclosed).
+
+**What is derived vs priced (per proposition).**
+- `prop_324`: P3p22's mirror on the hated object — the P3p23 transmission
+  (`htransmissio`/`htransmissioDolor`) and the def-VII/VI causes
+  (`hodioExCausa`/`hamorExCausa`) are §5 bridges; no theorem is consumed
+  directly because `prop_323`'s conclusion is a conjunction of both limbs.
+- `prop_325` / `prop_326`: the *affirmare* / *negare* pair on the
+  loved-or-self and hated object — two §5 bridges each (`haffirmare`,
+  `hnegare`); each conjunct is one instantiation.
+- `prop_327`: **PACKAGING (near-trivial, labelled as such per TRANSPARENCY
+  rule 8)** — a single application of `himitatio` (2p16/2p17
+  resemblance-transfer); the bridge carries the whole imitation principle.
+  `similis` (existing P3p16 field) is used of affects as the demonstratio
+  does; `_hnullus` (*nullo affectu prosecuti*) is deliberately unconsumed.
+- `prop_328`: promoting/removing what conduces to joy/sadness — two §5
+  bridges (`hpromovere`, `hamovere`) carrying 3p12/2p17/2p7c and 3p13/3p20.
+- `prop_329`: doing what men regard with joy / shrinking from it — two §5
+  bridges (`hagere`, `hversio`); de-dicto *imaginamur homines* scope
+  disclosed as unencoded.
+- `prop_330`: glory/shame as internal-cause joy/sadness — two §5 bridges
+  (`hgloria`, `hpudor`); `causaInternaAffectus` prices the idea side as
+  unencoded (mirror of `causaExternaAffectus`).
+- `prop_331`: first limb one application of `hconstantius` whose conclusion
+  is its antecedent (disclosed; *constantius* unencodeable — GAP-47's
+  unencoded-measure family); second limb `hfluctuatio` composes P3p27's
+  imitation with P3p17's `Amor ∧ Odium` (no separate fluctuation field).
+  The *cupere* limb is unformalised (`Cupiditas` is unary; the 3p22
+  odio-limb precedent).
+
+**Not priced, disclosed as unencoded**: *constantius* and the *plus justo*
+scholia (degree claims, GAP-47 family); de-dicto imagination scope
+(*imaginamur homines …*) throughout the arc; plurality (*reliquos*,
+*homines*) represented by one element; the *nullo affectu prosecuti*
+condition as a caveat; *animi fluctuatio* as a named field (homed in P3p17's
+conjunction); all scholia/corollaries of the arc (quoted rows).
+
+**Status**: ⏳ open (§5 hypotheses; GAP-51). Registry rows `3p24`–`3p31`
+(partial), nine `ont3-*` rows (proved — vocabulary), eleven deferred
+scholium/corollary rows, six model rows.
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

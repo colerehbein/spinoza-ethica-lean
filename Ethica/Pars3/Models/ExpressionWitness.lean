@@ -146,6 +146,15 @@ instance pars3WorldE : Pars3World Ew where
   causaExternaAffectus _ _         := False
   opponitur _ _                    := False
   exprimitPotentiam _              := True
+  conatusAdAffirmandum _ _         := False
+  conatusAdNegandum _ _            := False
+  conducitAdLaetitiam _            := False
+  conducitAdTristitiam _           := False
+  conatusAdPromovendum _ _         := False
+  conatusAdAmovendum _ _           := False
+  aspicitCumLaetitia _ _           := False
+  conatusAdAgendum _ _             := False
+  causaInternaAffectus _ _         := False
 
 /-! ## The kernel-checked facts -/
 

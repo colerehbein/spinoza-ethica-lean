@@ -446,7 +446,7 @@ def ConatusExOppositione (x c : Thing) : Prop :=
     formalised, and this fix does not pretend otherwise.
 
     Satisfiability note: `ConatusExOppositione` is a `def`, not a field, so
-    the witness world is unaffected by it (all 39 fields `False`); a world
+    the witness world is unaffected by it (all 48 fields `False`); a world
     where it fails is a world with `exprimitPotentiam` true and `conatus`
     everywhere false, which the witness already is. **Instantiated
     non-vacuously** in `Ethica/Pars3/Models/ExpressionWitness`
@@ -1535,5 +1535,462 @@ theorem prop_323_odiosumAffectum (m x a b : Thing)
     (∃ b' : Thing, Laetitia b') ∧ (∃ a' : Thing, Tristitia a') :=
   ⟨hgaudium m x a hodium himagA htristitia,
    htristitiaContraria m x b hodium himagB hlaetitia⟩
+
+/-! ## P3p24–P3p31 — the imitation-of-affects arc
+
+  Textual verification: the run is P3p24–P3p31 (eight propositions), read
+  from `texts/ethica3_la.txt`; P3p24's scholium speaks of *invidia*, P3p26's
+  of *superbia*/*existimatio*/*despectus*, P3p27's of *commiseratio* and
+  *æmulatio* — those are the affect definitions of the later list, and the
+  scholia/corollaries are registered as quoted-not-formalised rows, not
+  mechanised. Nine new `Pars3World` vocabulary fields carry the arc's
+  relational vocabulary (GAP-51; D27); every step the register cannot derive
+  remains a named §5 hypothesis.
+
+  The arc's structure: P3p24 mirrors P3p22 for the hated object; P3p25–26
+  the affirmation/denial pair for the loved/hated object; P3p27 the
+  imitation principle itself; P3p28 promoting/removing what conduces to
+  joy/sadness; P3p29 doing what men regard with joy; P3p30 glory/shame as
+  internal-cause joy/sadness; P3p31 constancy and vacillation. -/
+
+/-- **Prop. III.24** — if we imagine someone to affect with joy the thing we
+    hate, we shall be affected with hate towards him; if we imagine him to
+    affect it with pain, we shall be affected with love towards him
+    (registry row 3p24).
+
+    LA: *Si aliquem imaginamur lætitia afficere rem quam odio habemus, odio
+    etiam erga eum afficiemur. Si contra eundem imaginamur tristitia eandem
+    rem afficere, amore erga ipsum afficiemur.*
+    EN (Elwes): "If we conceive that anyone pleasurably affects an object of
+    our hate, we shall feel hatred towards him also. If we conceive that he
+    painfully affects that said object, we shall feel love towards him."
+
+    Demonstratio (whole): *Demonstratur eodem modo hæc propositio ac
+    propositio 22 hujus, quam vide.*
+
+    Mechanisation — P3p22's mirror with the *odium* premise, in the text's
+    own two limbs:
+    - `htransmissio` / `htransmissioDolor` : the P3p23 transmission mirror
+      (*"eodem modo … ac propositio 22"*): imagining the hated thing's joy
+      leaves us sad, its sadness leaves us joyful (P3p23's machinery, priced
+      as a bridge here — P3p23's biconditional conclusion is not directly
+      consumable one limb at a time);
+    - `hodioExCausa` / `hamorExCausa` : the def-VII / def-VI step: the
+      sadness (joy) whose external cause is him IS hatred (love) of him.
+    Conclusion: `Odium m x ∧ Amor m x`.
+
+    Disclosed: each limb is one instantiation of its pair of bridges — the
+    proposition is P3p22 read on the hated object; the def-VI/VII
+    *concomitante idea causæ externæ* is priced (as at `prop_322`), not
+    mechanised. Scholium (verified): *invidia* — registered as deferred row
+    3p24n. Registry row 3p24. -/
+theorem prop_324_odiumAmorErgaCausam (m x y a b : Thing)
+    (hodium : Odium m y)
+    (himagA : imaginaturAlterumAffectum m y a)
+    (hlaetitia : Laetitia a)
+    (himaginatur : imaginatur m x)
+    (hcausaA : causaExternaAffectus x a)
+    (himagB : imaginaturAlterumAffectum m y b)
+    (htristitia : Tristitia b)
+    (hcausaB : causaExternaAffectus x b)
+    (htransmissio : ∀ (m' y' : Thing) (a' : Thing), Odium m' y' →
+      imaginaturAlterumAffectum m' y' a' → Laetitia a' → ∃ b' : Thing, Tristitia b')
+    (hodioExCausa : ∀ (m' x' : Thing) (b' : Thing),
+      causaExternaAffectus x' b' → (∃ c' : Thing, Tristitia c') →
+      imaginatur m' x' → Odium m' x')
+    (htransmissioDolor : ∀ (m' y' : Thing) (b' : Thing), Odium m' y' →
+      imaginaturAlterumAffectum m' y' b' → Tristitia b' → ∃ a' : Thing, Laetitia a')
+    (hamorExCausa : ∀ (m' x' : Thing) (a' : Thing),
+      causaExternaAffectus x' a' → (∃ c' : Thing, Laetitia c') →
+      imaginatur m' x' → Amor m' x') :
+    Odium m x ∧ Amor m x :=
+  ⟨hodioExCausa m x b hcausaB (htransmissio m y a hodium himagA hlaetitia) himaginatur,
+   hamorExCausa m x a hcausaA (htransmissioDolor m y b hodium himagB htristitia) himaginatur⟩
+
+/-- **Prop. III.25** — we endeavour to affirm, concerning ourselves and the
+    thing we love, everything we imagine to affect with joy ourselves or
+    the loved thing, and contrariwise to deny everything we imagine to
+    affect it with pain (registry row 3p25).
+
+    LA: *Id omne de nobis deque re amata affirmare conamur quod nos vel rem
+    amatam lætitia afficere imaginamur et contra id omne negare quod nos
+    vel rem amatam tristitia afficere imaginamur.*
+    EN (Elwes): "We endeavour to affirm, concerning ourselves, and
+    concerning what we love, everything that we can conceive to affect
+    pleasurably ourselves, or the loved object. Contrariwise, we endeavour
+    to negative everything, which we conceive to affect painfully ourselves
+    or the loved object."
+
+    Demonstratio (close): *Quod rem amatam lætitia vel tristitia afficere
+    imaginamur, id nos lætitia vel tristitia afficit (per propositionem 21
+    hujus). At mens (per propositionem 12 hujus) ea quæ nos lætitia
+    afficiunt, quantum potest conatur imaginari hoc est (per propositionem 17
+    partis II et ejus corollarium) ut præsentia contemplari et contra (per
+    propositionem 13 hujus) quæ nos tristitia afficiunt, eorum existentiam
+    secludere; ergo … Q.E.D.*
+
+    Mechanisation — the two limbs of the text's *affirmare / negare* pair:
+    - `haffirmare` : imagining self-or-beloved affected with a joy is an
+      endeavour directed at affirming the content (the 3p21 transmission +
+      3p12 + 2p17c "as present" route, priced);
+    - `hnegare` : imagining it affected with sadness is an endeavour
+      directed at denying it (3p13's exclusion route, priced).
+    Conclusion: `(∃ k, conatusAdAffirmandum k x) ∧ (∃ k', conatusAdNegandum k' y)`.
+
+    NOT encoded (disclosed): the *de nobis deque re amata* scope is a
+    disjunction carried by `_hs : s = m ∨ Amor m s` (the register has no
+    part-of-ourselves relation); the *ut præsentia contemplari* gloss is the
+    bridge's work; the content `x`/`y` is a bare Thing (no proposition
+    vocabulary). Disclosed: each conjunct is one instantiation of its
+    bridge. No scholium at P3p25 (verified). Registry row 3p25. -/
+theorem prop_325_affirmareNegare (m s x y a b : Thing)
+    (_hs : s = m ∨ Amor m s)
+    (himagJoy : imaginaturAlterumAffectum m s a)
+    (hlaetitia : Laetitia a)
+    (himagTrist : imaginaturAlterumAffectum m s b)
+    (htristitia : Tristitia b)
+    (haffirmare : ∀ (m' s' x' : Thing) (a' : Thing),
+      imaginaturAlterumAffectum m' s' a' → Laetitia a' →
+      ∃ k : Thing, conatusAdAffirmandum k x')
+    (hnegare : ∀ (m' s' y' : Thing) (b' : Thing),
+      imaginaturAlterumAffectum m' s' b' → Tristitia b' →
+      ∃ k : Thing, conatusAdNegandum k y') :
+    (∃ k : Thing, conatusAdAffirmandum k x) ∧
+      (∃ k' : Thing, conatusAdNegandum k' y) :=
+  ⟨haffirmare m s x a himagJoy hlaetitia, hnegare m s y b himagTrist htristitia⟩
+
+/-- **Prop. III.26** — we endeavour to affirm, concerning the thing we hate,
+    everything we imagine to affect it with pain, and contrariwise to deny
+    everything we imagine to affect it with joy (registry row 3p26).
+
+    LA: *Id omne de re quam odio habemus, affirmare conamur quod ipsam
+    tristitia afficere imaginamur et id contra negare quod ipsam lætitia
+    afficere imaginamur.*
+    EN (Elwes): "We endeavour to affirm, concerning that which we hate,
+    everything which we conceive to affect it painfully; and, contrariwise,
+    we endeavour to deny, concerning it, everything which we conceive to
+    affect it pleasurably."
+
+    Demonstratio (whole): *Sequitur hæc propositio ex propositione 23 ut
+    præcedens ex propositione 21 hujus.*
+
+    Mechanisation — P3p25's mirror on the hated object, the arms swapped
+    (*tristitia* now affirms, *lætitia* now denies), in the textual order:
+    - `haffirmare` : P3p23's transmission (*"ut præcedens ex propositione 21"*)
+      plus 3p12/2p17c — imagining the hated thing's pain is an endeavour to
+      affirm the content;
+    - `hnegare` : 3p13's exclusion — imagining its joy is an endeavour to
+      deny the content.
+    Conclusion: `(∃ k, conatusAdAffirmandum k x) ∧ (∃ k', conatusAdNegandum k' y)`.
+
+    Disclosed: each conjunct is one instantiation of its bridge.
+    Scholium (verified): *superbia / existimatio / despectus* — registered
+    as deferred row 3p26n. Registry row 3p26. -/
+theorem prop_326_affirmareNegareOdiosum (m s x y a b : Thing)
+    (hodium : Odium m s)
+    (himagTrist : imaginaturAlterumAffectum m s a)
+    (htristitia : Tristitia a)
+    (himagJoy : imaginaturAlterumAffectum m s b)
+    (hlaetitia : Laetitia b)
+    (haffirmare : ∀ (m' s' x' : Thing) (a' : Thing), Odium m' s' →
+      imaginaturAlterumAffectum m' s' a' → Tristitia a' →
+      ∃ k : Thing, conatusAdAffirmandum k x')
+    (hnegare : ∀ (m' s' y' : Thing) (b' : Thing), Odium m' s' →
+      imaginaturAlterumAffectum m' s' b' → Laetitia b' →
+      ∃ k : Thing, conatusAdNegandum k y') :
+    (∃ k : Thing, conatusAdAffirmandum k x) ∧
+      (∃ k' : Thing, conatusAdNegandum k' y) :=
+  ⟨haffirmare m s x a hodium himagTrist htristitia,
+   hnegare m s y b hodium himagJoy hlaetitia⟩
+
+/-- **Prop. III.27** — by the very fact that we imagine a thing similar to
+    ourselves, and which we have not regarded with any affect, to be
+    affected by some affect, we are affected with a like affect
+    (registry row 3p27).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is a single application of the §5 bridge `himitatio`: once
+    `similis y m` and `imaginaturAlterumAffectum m y a` are supplied,
+    `himitatio` returns `∃ a', afficiturMente m a' ∧ similis a' a` directly.
+    The bridge carries the whole content of the "imitation of affects"
+    principle; the theorem displays the price and the statement shape, not a
+    derivation from the register.
+
+    LA: *Ex eo quod rem nobis similem et quam nullo affectu prosecuti sumus,
+    aliquo affectu affici imaginamur, eo ipso simili affectu afficimur.*
+    EN (Elwes): "By the very fact that we conceive a thing, which is like
+    ourselves, and which we have not regarded with any emotion, to be
+    affected with any emotion, we are ourselves affected with a like
+    emotion (*affectus*)."
+
+    Demonstratio (close): *Rerum imagines sunt corporis humani affectiones …
+    Si igitur corporis externi natura similis sit naturæ nostri corporis,
+    tum idea corporis externi quod imaginamur affectionem nostri corporis
+    involvet similem affectioni corporis externi et consequenter si aliquem
+    nobis similem aliquo affectu affectum imaginamur, hæc imaginatio
+    affectionem nostri corporis huic affectui similem exprimet … Quod si
+    rem nobis similem odio habeamus, eatenus (per propositionem 23 hujus)
+    contrario affectu cum ipsa afficiemur, non autem simili. Q.E.D.*
+
+    Mechanisation — ONE priced bridge (GAP-51):
+    - `himitatio` : 2p16/2p17's resemblance-transfer (*"affectionem nostri
+      corporis huic affectui similem exprimet"*) — a similar thing imagined
+      to be affected by `a` leaves us affected by some affect `a'` similar
+      to `a`. `similis` is the existing P3p16 field, used here of affects
+      as the demonstratio itself does (*"affectui similem"*).
+    Conclusion: `∃ a', afficiturMente m a' ∧ similis a' a`.
+
+    NOT encoded (disclosed): the *nullo affectu prosecuti sumus* condition
+    enters as the antecedent `_hnullus : ¬ Amor m y ∧ ¬ Odium m y` and is
+    deliberately NOT consumed by the bridge — the text's exception
+    (*"Quod si rem … odio habeamus … contrario affectu"*) is a caveat, not
+    part of the imitation conclusion; *aliquo affectu* is a bare affordance
+    (any affect `a`); the beauty of "similar" is not a degree. Scholia and
+    corollaries (verified: 3p27n1 *commiseratio / æmulatio*; 3p27c1–c3;
+    3p27n2 *benevolentia*) registered as deferred rows. Registry row
+    3p27. -/
+theorem prop_327_imitatioAffectuum (m y a : Thing)
+    (hsimilis : similis y m)
+    (_hnullus : ¬ Amor m y ∧ ¬ Odium m y)
+    (himag : imaginaturAlterumAffectum m y a)
+    (himitatio : ∀ (m' y' a' : Thing), similis y' m' →
+      imaginaturAlterumAffectum m' y' a' →
+      ∃ b' : Thing, afficiturMente m' b' ∧ similis b' a') :
+    ∃ b : Thing, afficiturMente m b ∧ similis b a :=
+  himitatio m y a hsimilis himag
+
+/-- **Prop. III.28** — we endeavour to promote everything we imagine to
+    conduce to joy, and to remove or destroy everything we imagine repugnant
+    to joy or conducive to sorrow (registry row 3p28).
+
+    LA: *Id omne quod ad lætitiam conducere imaginamur, conamur promovere ut
+    fiat; quod vero eidem repugnare sive ad tristitiam conducere imaginamur,
+    amovere vel destruere conamur.*
+    EN (Elwes): "We endeavour to bring about whatsoever we conceive to
+    conduce to pleasure; but we endeavour to remove or destroy whatsoever we
+    conceive to be truly repugnant thereto, or to conduce to pain."
+
+    Demonstratio (close): *Quod ad lætitiam conducere imaginamur, quantum
+    possumus imaginari conamur (per propositionem 12 hujus) hoc est (per
+    propositionem 17 partis II) id quantum possumus conabimur ut præsens sive
+    ut actu existens contemplari. Sed mentis conatus seu potentia in cogitando
+    æqualis et simul natura est cum corporis conatu seu potentia in agendo
+    (ut clare sequitur ex corollario propositionis 7 et corollario
+    propositionis 11 partis II) : ergo ut id existat absolute conamur …
+    Deinde si id quod tristitiæ causam esse credimus hoc est (per scholium
+    propositionis 13 hujus) si id quod odio habemus, destrui imaginamur,
+    lætabimur (per propositionem 20 hujus) adeoque idem (per primam hujus
+    partem) conabimur destruere sive (per propositionem 13 hujus) a nobis
+    amovere … Q.E.D.*
+
+    Mechanisation — the two limbs of the text's conjunction, one bridge per
+    limb (the demonstratio's *"primum"* / *"secundum"*):
+    - `hpromovere` : 3p12 + 2p17 + 2p7c/2p11c — imagining `x` conducive to
+      joy is an endeavour directed at promoting `x`;
+    - `hamovere` : 3p13 + 3p20 — imagining `y` conducive to sadness is an
+      endeavour directed at removing (`y`) (the *vel destruere* limb folded
+      into `conatusAdAmovendum`).
+    Conclusion:
+    `(∃ k, conatusAdPromovendum k x) ∧ (∃ k', conatusAdAmovendum k' y)`.
+
+    NOT encoded (disclosed): *repugnare* (repugnant to joy) is folded into
+    `conducitAdTristitiam` by the text's own *sive*; *ut fiat* (that it may
+    come to be) is carried by `conatusAdPromovendum`'s name; *quantum
+    possumus* is ungraded as everywhere in this part; the *conducere* is
+    held by `conducitAdLaetitiam` / `conducitAdTristitiam` (unconstrained
+    vocabulary — the text's own *"tristitiæ causam esse credimus"* gloss is
+    not a definition here). Disclosed: each conjunct is one instantiation
+    of its bridge. No scholium or corollary at P3p28 (verified). Registry
+    row 3p28. -/
+theorem prop_328_promovereAmovere (m x y : Thing)
+    (himagLaetitia : imaginatur m x)
+    (hconducitLaetitia : conducitAdLaetitiam x)
+    (himagTristitia : imaginatur m y)
+    (hconducitTristitia : conducitAdTristitiam y)
+    (hpromovere : ∀ (m' x' : Thing), imaginatur m' x' →
+      conducitAdLaetitiam x' → ∃ k : Thing, conatusAdPromovendum k x')
+    (hamovere : ∀ (m' y' : Thing), imaginatur m' y' →
+      conducitAdTristitiam y' → ∃ k : Thing, conatusAdAmovendum k y') :
+    (∃ k : Thing, conatusAdPromovendum k x) ∧
+      (∃ k' : Thing, conatusAdAmovendum k' y) :=
+  ⟨hpromovere m x himagLaetitia hconducitLaetitia,
+   hamovere m y himagTristitia hconducitTristitia⟩
+
+/-- **Prop. III.29** — we shall endeavour to do everything we imagine men to
+    regard with joy, and contrariwise shrink from doing what we imagine men
+    shrink from (registry row 3p29).
+
+    LA: *Nos id omne etiam agere conabimur quod homines cum lætitia aspicere
+    imaginamur et contra id agere aversabimur quod homines aversari
+    imaginamur.*
+    EN (Elwes): "We shall also endeavour to do whatsoever we conceive men
+    to regard with pleasure, and contrariwise we shall shrink from doing
+    that which we conceive men to shrink from."
+
+    Demonstratio (whole): *Ex eo quod imaginamur homines aliquid amare vel
+    odio habere, nos idem amabimus vel odio habebimus (per propositionem 27
+    hujus) hoc est (per scholium propositionis 13 hujus) eo ipso ejus rei
+    præsentia lætabimur vel contristabimur adeoque (per præcedentem
+    propositionem) id omne quod homines amare sive cum lætitia aspicere
+    imaginamur, conabimur agere etc. Q.E.D.*
+
+    Mechanisation — the two limbs, consuming P3p27's imitation and P3p28's
+    promotion principle through the two bridges:
+    - `hagere` : P3p27 + P3p28 — imagining men to regard `x` with joy is an
+      endeavour directed at doing `x` (the `conatusAdAgendum` target);
+    - `hversio` : P3p27's imitation read on `aversatur` — imagining men
+      shrinking from `y` makes us shrink from `y` (the *agere* infinitive
+      folded into the existing `aversatur` field's reading, as at 3p13c).
+    Conclusion: `(∃ k, conatusAdAgendum k x) ∧ aversatur m y`.
+
+    NOT encoded (disclosed): the propositional scope *"imaginamur homines
+    …"* has no de-dicto imagination field (the register's `imaginatur m x`
+    is de-re, and `imaginaturAlterumAffectum` is de-re over an affect);
+    `aspicitCumLaetitia` carries the *cum lætitia* attitude toward the
+    object, and the bridges price the `imaginari` step. *homines* is a
+    single representative `h`. Scholium (verified): *ambitio / humanitas /
+    laus / vituperium* — deferred row 3p29n. Registry row 3p29. -/
+theorem prop_329_agereAversari (m h x y : Thing)
+    (haspicit : aspicitCumLaetitia h x)
+    (haversatur : aversatur h y)
+    (himaginaturX : imaginatur m x)
+    (himaginaturY : imaginatur m y)
+    (hagere : ∀ (m' h' x' : Thing), imaginatur m' x' →
+      aspicitCumLaetitia h' x' → ∃ k : Thing, conatusAdAgendum k x')
+    (hversio : ∀ (m' h' y' : Thing), imaginatur m' y' →
+      aversatur h' y' → aversatur m' y') :
+    (∃ k : Thing, conatusAdAgendum k x) ∧ aversatur m y :=
+  ⟨hagere m h x himaginaturX haspicit, hversio m h y himaginaturY haversatur⟩
+
+/-- **Prop. III.30** — if anyone has done something which he imagines to
+    affect others with joy, he will be affected with joy accompanied by the
+    idea of himself as cause, i.e. he will contemplate himself with joy; if
+    he has done something which he imagines to affect others with pain, he
+    will contemplate himself with pain (registry row 3p30).
+
+    LA: *Si quis aliquid egit quod reliquos lætitia afficere imaginatur, is
+    lætitia concomitante idea sui tanquam causa afficietur sive se ipsum cum
+    lætitia contemplabitur. Si contra aliquid egit quod reliquos tristitia
+    afficere imaginatur, se ipsum cum tristitia contra contemplabitur.*
+    EN (Elwes): "If anyone has done something which he conceives as
+    affecting other men pleasurably, he will be affected by pleasure,
+    accompanied by the idea of himself as cause; in other words, he will
+    regard himself with pleasure. On the other hand, if he has done anything
+    which he conceives as affecting others painfully, he will regard himself
+    with pain."
+
+    Demonstratio (close): *Qui se reliquos lætitia vel tristitia afficere
+    imaginatur, eo ipso (per propositionem 27 hujus) lætitia vel tristitia
+    afficietur. Cum autem homo (per propositiones 19 et 23 partis II) sui
+    sit conscius per affectiones quibus ad agendum determinatur, ergo qui
+    aliquid egit quod ipse imaginatur reliquos lætitia afficere, lætitia cum
+    conscientia sui tanquam causa afficietur sive seipsum cum lætitia
+    contemplabitur et contra. Q.E.D.*
+
+    Mechanisation — the two limbs, with the text's own two ingredients
+    (*opinion about others* + *consciousness of self as cause*):
+    - `hgloria` : P3p27 transmission + 2p19/2p23 self-consciousness +
+      def-internal-cause — imagining others affected with joy by one's deed
+      yields joy with an internal-cause structure;
+    - `hpudor` : the same on the pain side.
+    Conclusion:
+    `(∃ c, Laetitia c ∧ afficiturMente m c ∧ causaInternaAffectus m c) ∧
+     (∃ d, Tristitia d ∧ afficiturMente m d ∧ causaInternaAffectus m d)`.
+
+    Homed vocabulary (GAP-46): *"aliquid egit"* is not a new field — acting
+    is `CausaAdequata m e` (D2/D3's own *agere*), and the deed `e` is the
+    adequate-causality target; *"se ipsum cum lætitia contemplabitur"* is
+    the same joy, read through `afficiturMente` + `causaInternaAffectus`
+    (no separate contemplation field). NOT encoded: `reliquos` is one
+    representative `o` (no plurality/universal quantifier over other minds);
+    the IDEA of the internal cause is not encodable (same price as
+    `causaExternaAffectus` — `causaInternaAffectus` holds the cause relation
+    without the idea). Scholium (verified): *gloria / pudor / acquiescentia
+    / pœnitentia* — deferred row 3p30n. Registry row 3p30. -/
+theorem prop_330_gloriaPudor (m o e a b : Thing)
+    (hegit : CausaAdequata m e)
+    (hconscius : conscius m m)
+    (himagJoy : imaginaturAlterumAffectum m o a)
+    (hlaetitia : Laetitia a)
+    (himagTrist : imaginaturAlterumAffectum m o b)
+    (htristitia : Tristitia b)
+    (hgloria : ∀ (m' o' e' : Thing) (a' : Thing), CausaAdequata m' e' →
+      conscius m' m' → imaginaturAlterumAffectum m' o' a' → Laetitia a' →
+      ∃ c' : Thing, Laetitia c' ∧ afficiturMente m' c' ∧
+        causaInternaAffectus m' c')
+    (hpudor : ∀ (m' o' e' : Thing) (b' : Thing), CausaAdequata m' e' →
+      conscius m' m' → imaginaturAlterumAffectum m' o' b' → Tristitia b' →
+      ∃ d' : Thing, Tristitia d' ∧ afficiturMente m' d' ∧
+        causaInternaAffectus m' d') :
+    (∃ c : Thing, Laetitia c ∧ afficiturMente m c ∧
+      causaInternaAffectus m c) ∧
+    (∃ d : Thing, Tristitia d ∧ afficiturMente m d ∧
+      causaInternaAffectus m d) :=
+  ⟨hgloria m o e a hegit hconscius himagJoy hlaetitia,
+   hpudor m o e b hegit hconscius himagTrist htristitia⟩
+
+/-- **Prop. III.31** — if we imagine anyone to love, desire, or hate anything
+    which we ourselves love, desire, or hate, we shall for that reason love
+    it more constantly; but if we imagine him to shrink from what we love,
+    we shall suffer vacillation of mind (registry row 3p31).
+
+    LA: *Si aliquem imaginamur amare vel cupere vel odio habere aliquid
+    quod ipsi amamus, cupimus vel odio habemus, eo ipso rem constantius
+    amabimus, etc. Si autem id quod amamus, eum aversari imaginamur vel
+    contra, tum animi fluctuationem patiemur.*
+    EN (Elwes): "If we conceive that anyone loves, desires, or hates
+    anything which we ourselves love, desire, or hate, we shall thereupon
+    regard the thing in question with more steadfast love, &c. On the
+    contrary, if we think that anyone shrinks from something that we love,
+    we shall undergo vacillations of soul."
+
+    Demonstratio (whole): *Ex eo solo quod aliquem aliquid amare imaginamur,
+    eo ipso idem amabimus (per propositionem 27 hujus). At sine hoc nos
+    idem amare supponimus; accedit ergo amori nova causa a qua fovetur
+    atque adeo id quod amamus hoc ipso constantius amabimus. Deinde ex eo
+    quod aliquem aliquid aversari imaginamur, idem aversabimur (per eandem
+    propositionem). At si supponamus nos eodem tempore id ipsum amare,
+    eodem ergo tempore hoc idem amabimus et aversabimur sive (vide scholium
+    propositionis 17 hujus) animi fluctuationem patiemur. Q.E.D.*
+
+    Mechanisation — the text's two limbs:
+    - `hconstantius` : P3p27 consumed + the new-cause step — given we love
+      `x` and imagine `h` loving `x`, we love `x` (the degree *constantius*
+      is unencoded; see below);
+    - `hfluctuatio` : P3p27 on `aversatur` + P3p17's ambivalence — loving
+      `x` while imagining `h` averse to `x` yields `Amor m x ∧ Odium m x`,
+      which is what *animi fluctuatio* names at 3p17s (no separate
+      fluctuation field is invented).
+    Conclusion: `(Amor m x) ∧ (Amor m x ∧ Odium m x)`.
+
+    HONEST STRENGTH: the first conjunct is a single application of
+    `hconstantius` and its conclusion is already the antecedent `hamor`; its
+    *constantius* (more steadfastly) is a degreeless comparison the register
+    cannot state — disclosed, not faked (GAP-47's unencoded-measure family).
+    The second conjunct is the real composition (P3p27 + P3p17 pattern).
+
+    NOT encoded (disclosed): *cupere* and the *odio habere* limbs — the
+    text's *etc.*; `Cupiditas` is unary (essence determined to act) and the
+    register has no relational `cupere` field, so the mechanisation realises
+    the *amare* limb and the *aversari* limb and leaves desire unformalised
+    at this row (the 3p22 *odio*-limb precedent). *eodem tempore* (the
+    simultaneous love and aversion) is 3p17's *simul* already encoded as the
+    conjunction `Amor ∧ Odium`; no temporal field is invented. *"imaginamur
+    aliquem amare"* is again de-re (`imaginatur m h` + the bridge), the
+    de-dicto scope unencoded. Corollary and scholium (verified: 3p31c
+    *unumquemque … conari*; 3p31n *ambitio*) — deferred rows. Registry row
+    3p31. -/
+theorem prop_331_constantiaFluctuatio (m h x : Thing)
+    (hamor : Amor m x)
+    (hamorAlterius : Amor h x)
+    (himaginaturAmoris : imaginatur m h)
+    (haversioAlterius : aversatur h x)
+    (hconstantius : ∀ (m' h' x' : Thing), Amor m' x' → Amor h' x' →
+      imaginatur m' h' → Amor m' x')
+    (hfluctuatio : ∀ (m' h' x' : Thing), Amor m' x' →
+      aversatur h' x' → imaginatur m' h' → Amor m' x' ∧ Odium m' x') :
+    Amor m x ∧ (Amor m x ∧ Odium m x) :=
+  ⟨hconstantius m h x hamor hamorAlterius himaginaturAmoris,
+   hfluctuatio m h x hamor haversioAlterius himaginaturAmoris⟩
 
 end Ethica.Pars3

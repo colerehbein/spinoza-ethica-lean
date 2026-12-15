@@ -73,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all thirty-seven fields to `False` — nothing here can make the
+    setting all forty-eight fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -635,6 +635,87 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       `Propositions.lean`. Vocabulary, no constraint. Registry row
       ont3-exprimitPotentiam. -/
   exprimitPotentiam : Thing → Prop
+
+  /-- `conatusAdAffirmandum k x` : "endeavour `k` is directed at affirming
+      content `x`" — P3p25's *"Id omne de nobis deque re amata affirmare
+      conamur quod nos vel rem amatam lætitia afficere imaginamur"* and
+      P3p26's *"Id omne de re quam odio habemus, affirmare conamur …"*.
+      Same conatus-target shape as `conatusAdImaginandum` /
+      `conatusAdRecordandum`; a separate field because *affirmare* is not
+      *imaginari* and the proposition names a distinct target. The content
+      `x` is the "id omne" affirmed. Vocabulary, no constraint. Registry
+      row ont3-conatusAdAffirmandum. -/
+  conatusAdAffirmandum : Thing → Thing → Prop
+
+  /-- `conatusAdNegandum k x` : "endeavour `k` is directed at denying
+      content `x`" — P3p25's *"et contra id omne negare quod nos vel rem
+      amatam tristitia afficere imaginamur"* and P3p26's *"id contra
+      negare quod ipsam lætitia afficere imaginamur"*. Kept apart from
+      `conatusAdAffirmandum` as the *contra* pair the text names (the
+      `secluditExistentiam`/`ponitExistentiam` discipline: no relation
+      between the two is committed). Vocabulary, no constraint. Registry
+      row ont3-conatusAdNegandum. -/
+  conatusAdNegandum : Thing → Thing → Prop
+
+  /-- `conducitAdLaetitiam x` : "`x` conduces to joy" — P3p28's *"Id omne
+      quod ad lætitiam conducere imaginamur"*. One-place predicate because
+      the text's *conducere* is directed at an affect (joy), not at a
+      second thing; `Laetitia` is the affect vocabulary's primitive.
+      Vocabulary, no constraint. Registry row ont3-conducitAdLaetitiam. -/
+  conducitAdLaetitiam : Thing → Prop
+
+  /-- `conducitAdTristitiam x` : "`x` conduces to sadness" — P3p28's *"quod
+      vero eidem repugnare sive ad tristitiam conducere imaginamur"*. The
+      *repugnare* (be repugnant to joy) clause is FOLDED into this field by
+      the text's own *sive* pairing (the `oriturEx` / `augetPotentiam`
+      precedent): the register has no separate "repugnant to joy" field
+      and the sentence treats the two as one reading. Vocabulary, no
+      constraint. Registry row ont3-conducitAdTristitiam. -/
+  conducitAdTristitiam : Thing → Prop
+
+  /-- `conatusAdPromovendum k x` : "endeavour `k` is directed at promoting
+      `x` (that it come to be)" — P3p28's *"conamur promovere ut fiat"*.
+      Sibling of `conatusAdImaginandum` / `conatusAdRecordandum`; the
+      *ut fiat* (existence) clause is carried by the name (no existence
+      event vocabulary at this layer — `ponitExistentiam` is an image's
+      relation to a thing, not an action's). Vocabulary, no constraint.
+      Registry row ont3-conatusAdPromovendum. -/
+  conatusAdPromovendum : Thing → Thing → Prop
+
+  /-- `conatusAdAmovendum k x` : "endeavour `k` is directed at removing
+      (`x`)" — P3p28's *"amovere vel destruere conamur"*. The *vel
+      destruere* limb is folded into the name's reading (the text's own
+      *vel* pairs them; `destruit e x` is the destructive relation, not the
+      conatus target). Vocabulary, no constraint. Registry row
+      ont3-conatusAdAmovendum. -/
+  conatusAdAmovendum : Thing → Thing → Prop
+
+  /-- `aspicitCumLaetitia h x` : "`h` looks upon `x` with joy" — P3p29's
+      *"id omne etiam agere conabimur quod homines cum lætitia aspicere
+      imaginamur"*. Two-place (the one who regards, the thing regarded): the
+      text's *cum laetitia* is folded into the relation because the
+      proposition contrasts it with `aversatur` (existing Pars II–III
+      field), not with a neutral looking. Vocabulary, no constraint.
+      Registry row ont3-aspicitCumLaetitia. -/
+  aspicitCumLaetitia : Thing → Thing → Prop
+
+  /-- `conatusAdAgendum k x` : "endeavour `k` is directed at doing `x`" —
+      P3p29's *"Nos id omne etiam agere conabimur"*. Named apart from D2's
+      unary `Agit x` ("x acts", `∃ e, CausaAdequata x e`): here the target
+      thing `x` is the deed or content, which `Agit` has no slot for.
+      Vocabulary, no constraint. Registry row ont3-conatusAdAgendum. -/
+  conatusAdAgendum : Thing → Thing → Prop
+
+  /-- `causaInternaAffectus x a` : "`x` is the internal cause of affect
+      `a`" — P3p30's *"lætitia concomitante idea sui tanquam causa
+      afficietur"* and its scholium's *"lætitia concomitante idea causæ
+      internæ"*. Mirror of `causaExternaAffectus` (defs VI/VII) and carrying
+      the same price: the text has an IDEA of the internal cause
+      accompanying the affect; the register has no idea-of-a-cause and no
+      accompaniment relation, so the idea side is NOT encoded and the step
+      to glory/shame is `prop_330`'s bridges. Vocabulary, no constraint.
+      Registry row ont3-causaInternaAffectus. -/
+  causaInternaAffectus : Thing → Thing → Prop
 
 open EthicaWorld Pars2World Pars3World
 

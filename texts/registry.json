@@ -6825,6 +6825,553 @@
       "gaps": [],
       "notes": "Kernel-checked: `aversatur Aw.mindW Aw.harmW` — 3p13c's conclusion applied at `z = harmW` is a real inhabitant of the relation (not an existential over an empty graph).",
       "pars": 3
+    },
+    {
+      "id": "3p24",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_324_odiumAmorErgaCausam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem imaginamur lætitia afficere rem quam odio habemus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that anyone pleasurably affects an object of our hate"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_324_odiumAmorErgaCausam`: `Odium m x ∧ Amor m x` — P3p22's mirror on the hated object, in the text's two limbs (*'Si contra eundem … amore erga ipsum afficiemur'*). Priced: the P3p23 transmission mirror (`htransmissio` / `htransmissioDolor`) and the def-VII/def-VI steps (`hodioExCausa` / `hamorExCausa`), with the *concomitante idea causæ externæ* bought as at `prop_322`. Disclosed: each limb is one instantiation of its pair of bridges. Scholium 3p24n (*invidia*) deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p25",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_325_affirmareNegare",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Id omne de nobis deque re amata affirmare conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to affirm, concerning ourselves, and concerning what we love"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_325_affirmareNegare`: `(∃ k, conatusAdAffirmandum k x) ∧ (∃ k', conatusAdNegandum k' y)` — the *affirmare / negare* pair, with new vocabulary `conatusAdAffirmandum` / `conatusAdNegandum` (rows ont3-*). Priced bridges: `haffirmare` (P3p21 transmission + 3p12 + 2p17c 'as present') and `hnegare` (3p13 exclusion). Disclosed: *de nobis deque re amata* scope is `_hs : s = m ∨ Amor m s`; each conjunct is one instantiation of its bridge. No scholium at 3p25 (verified).",
+      "pars": 3
+    },
+    {
+      "id": "3p26",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_326_affirmareNegareOdiosum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Id omne de re quam odio habemus, affirmare conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to affirm, concerning that which we hate"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_326_affirmareNegareOdiosum`: `(∃ k, conatusAdAffirmandum k x) ∧ (∃ k', conatusAdNegandum k' y)` — P3p25's mirror on the hated object, arms swapped (*tristitia* affirms, *lætitia* denies); demonstratio *'Sequitur hæc propositio ex propositione 23 ut præcedens ex propositione 21'*. Priced: `haffirmare` (P3p23 transmission) and `hnegare` (3p13 exclusion). Disclosed: each conjunct is one instantiation. Scholium 3p26n (*superbia / existimatio / despectus*) deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p27",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_327_imitatioAffectuum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Ex eo quod rem nobis similem et quam nullo affectu prosecuti sumus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "By the very fact that we conceive a thing, which is like ourselves"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_327_imitatioAffectuum` (`Ethica/Pars3/Propositions.lean`) is a single application of the §5 bridge `himitatio` — once `similis y m` and `imaginaturAlterumAffectum m y a` are given, `himitatio` returns `∃ a', afficiturMente m a' ∧ similis a' a` directly. The bridge carries the whole imitation principle (2p16/2p17 resemblance-transfer); the theorem displays the price, not a register derivation. `similis` is the existing P3p16 field, used of affects as the demonstratio does (*'affectui similem'*). NOT encoded: the *nullo affectu prosecuti* antecedent is `_hnullus` and deliberately unconsumed; the demonstratio's hate-exception (*'Quod si rem … odio habeamus … contrario affectu'*) is a caveat. Scholia/corollaries 3p27n1 / 3p27c1 / 3p27c2 / 3p27c3 / 3p27n2 deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p28",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_328_promovereAmovere",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Id omne quod ad lætitiam conducere imaginamur, conamur promovere ut fiat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to bring about whatsoever we conceive to conduce to pleasure"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_328_promovereAmovere`: `(∃ k, conatusAdPromovendum k x) ∧ (∃ k', conatusAdAmovendum k' y)` — the text's two limbs (*'primum'* / *'secundum'*: 3p12 + 2p17 + 2p7c/2p11c; 3p13 + 3p20). New vocabulary `conducitAdLaetitiam`, `conducitAdTristitiam`, `conatusAdPromovendum`, `conatusAdAmovendum` (rows ont3-*). Disclosed: *repugnare* folded into `conducitAdTristitiam` by the text's own *sive*; *vel destruere* folded into `conatusAdAmovendum`; *ut fiat* / *quantum possumus* handled as at GAP-46/47. Each conjunct is one instantiation of its bridge. No scholium or corollary at P3p28 (verified).",
+      "pars": 3
+    },
+    {
+      "id": "3p29",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_329_agereAversari",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nos id omne etiam agere conabimur quod homines cum lætitia aspicere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to regard with pleasure, and contrariwise we shall shrink from doing that which we conceive men to shrink from"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_329_agereAversari`: `(∃ k, conatusAdAgendum k x) ∧ aversatur m y` — consuming P3p27's imitation and P3p28's promotion through `hagere` and `hversio`. New vocabulary `aspicitCumLaetitia`, `conatusAdAgendum` (rows ont3-*); the *agere* infinitive in the second limb is folded into the existing `aversatur` field's reading (as at 3p13c). Disclosed: the de-dicto *'imaginamur homines …'* scope is unencoded (only de-re `imaginatur` exists), priced in the bridges; *homines* is one representative. Scholium 3p29n (*ambitio / humanitas / laus / vituperium*) deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p30",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_330_gloriaPudor",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si quis aliquid egit quod reliquos lætitia afficere imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If anyone has done something which he conceives as affecting other men pleasurably"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_330_gloriaPudor`: `(∃ c, Laetitia c ∧ afficiturMente m c ∧ causaInternaAffectus m c) ∧ (∃ d, Tristitia d ∧ afficiturMente m d ∧ causaInternaAffectus m d)` — two limbs from `hgloria`/`hpudor` (P3p27 transmission + 2p19/2p23 self-consciousness + the internal-cause step). New vocabulary `causaInternaAffectus` (row ont3-causaInternaAffectus; mirror of `causaExternaAffectus`, the idea side unencoded). Homed (GAP-46): *'aliquid egit'* is `CausaAdequata m e`; *'se ipsum … contemplabitur'* is the same joy read through `afficiturMente` + `causaInternaAffectus`. Disclosed: *reliquos* is one representative `o`. Scholium 3p30n (*gloria / pudor / acquiescentia / pœnitentia*) deferred.",
+      "pars": 3
+    },
+    {
+      "id": "3p31",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_331_constantiaFluctuatio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem imaginamur amare vel cupere vel odio habere aliquid quod ipsi amamus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that anyone loves, desires, or hates anything which we ourselves love"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-51"
+      ],
+      "notes": "`prop_331_constantiaFluctuatio`: `Amor m x ∧ (Amor m x ∧ Odium m x)` — first limb from `hconstantius` (P3p27 + new-cause step), second from `hfluctuatio` (P3p27 on `aversatur` + P3p17's ambivalence; *animi fluctuatio* = the 3p17 `Amor ∧ Odium`, no new field). HONEST STRENGTH: the first conjunct is a single application and its conclusion is already the antecedent `hamor`; *constantius* is a degreeless comparison the register cannot state (GAP-47's unencoded-measure family), disclosed not faked. NOT encoded: the *cupere / odio habere* limbs (the text's *etc.*; `Cupiditas` is unary — the 3p22 odio-limb precedent); *eodem tempore* is 3p17's *simul*; the *'imaginamur aliquem amare'* scope is de-re. Corollary 3p31c and scholium 3p31n deferred.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdAffirmandum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdAffirmandum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Id omne de nobis deque re amata affirmare conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to affirm, concerning ourselves, and concerning what we love"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdAffirmandum k x` — 'endeavour k is directed at affirming content x' (P3p25–P3p26). **Vocabulary, not an axiom**; unconstrained two-place relation. Consumed by `prop_325` / `prop_326`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdNegandum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdNegandum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "et contra id omne negare quod nos vel rem amatam tristitia afficere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Contrariwise, we endeavour to negative everything"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdNegandum k x` — 'endeavour k is directed at denying content x' (P3p25–P3p26). **Vocabulary, not an axiom**; unconstrained. Kept apart from `conatusAdAffirmandum` (no relation committed). Consumed by `prop_325` / `prop_326`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conducitAdLaetitiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conducitAdLaetitiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Id omne quod ad lætitiam conducere imaginamur, conamur promovere ut fiat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to bring about whatsoever we conceive to conduce to pleasure"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conducitAdLaetitiam x` — 'x conduces to joy' (P3p28). **Vocabulary, not an axiom**; unconstrained one-place predicate. Consumed by `prop_328`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conducitAdTristitiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conducitAdTristitiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quod vero eidem repugnare sive ad tristitiam conducere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "or to conduce to pain"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conducitAdTristitiam x` — 'x conduces to sadness' (P3p28). **Vocabulary, not an axiom**; unconstrained. *repugnare* folded by the text's own *sive*. Consumed by `prop_328`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdPromovendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdPromovendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "conamur promovere ut fiat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We endeavour to bring about whatsoever we conceive to conduce to pleasure"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdPromovendum k x` — 'endeavour k is directed at promoting x (that it come to be)' (P3p28). **Vocabulary, not an axiom**; unconstrained. *ut fiat* carried by the name. Consumed by `prop_328`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdAmovendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdAmovendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "amovere vel destruere conamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "we endeavour to remove or destroy whatsoever"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdAmovendum k x` — 'endeavour k is directed at removing x' (P3p28), folding *vel destruere* into the name. **Vocabulary, not an axiom**; unconstrained. Consumed by `prop_328`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-aspicitCumLaetitia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.aspicitCumLaetitia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "quod homines cum lætitia aspicere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "to regard with pleasure"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`aspicitCumLaetitia h x` — 'h looks upon x with joy' (P3p29). **Vocabulary, not an axiom**; unconstrained two-place relation. Consumed by `prop_329`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-conatusAdAgendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.conatusAdAgendum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nos id omne etiam agere conabimur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We shall also endeavour to do whatsoever we conceive men"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`conatusAdAgendum k x` — 'endeavour k is directed at doing x' (P3p29). **Vocabulary, not an axiom**; unconstrained; named apart from unary `Agit` (D2). Consumed by `prop_329`.",
+      "pars": 3
+    },
+    {
+      "id": "ont3-causaInternaAffectus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.causaInternaAffectus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "lætitia concomitante idea sui tanquam causa afficietur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "he will be affected by pleasure, accompanied by the idea of himself as cause"
+      },
+      "status": "proved",
+      "gaps": [],
+      "notes": "`causaInternaAffectus x a` — 'x is the internal cause of affect a' (P3p30; scholia's *causa interna*). **Vocabulary, not an axiom**; unconstrained. Mirror of `causaExternaAffectus`; the idea side is NOT encoded. Consumed by `prop_330`.",
+      "pars": 3
+    },
+    {
+      "id": "3p24n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hi et similes odii affectus ad invidiam referuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "These and similar emotions of hatred are attributable to envy"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.24 — quoted, not formalised. *invidia* = hatred insofar as it disposes a man to rejoice in another's hurt and grieve at another's advantage (affect def. XXIII, after P3p59). Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p26n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "His videmus facile contingere ut homo de se deque re amata plus justo"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Thus we see that it may readily happen, that a man may easily think too highly of himself"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.26 — quoted, not formalised. *superbia* / *existimatio* / *despectus* (affect defs XXI/XXII/XXVIII, after P3p59); *plus justo sentire* is a degree claim. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p27n1",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc affectuum imitatio quando ad tristitiam refertur, vocatur commiseratio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This imitation of emotions, when it is referred to pain, is called compassion"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium I of Prop. III.27 — quoted, not formalised. *commiseratio* (affect def. XVIII) and *æmulatio* (def. XXXIII); the imitation relation is `prop_327`'s `himitatio`, but the named affects await the definitions after P3p59. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p27c1",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Si aliquem quem nullo affectu prosecuti sumus, imaginamur lætitia afficere rem nobis similem"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "If we conceive that anyone, whom we have hitherto regarded with no emotion, pleasurably affects something similar to ourselves"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary I of Prop. III.27 — quoted, not formalised. Derivable from `prop_327` in the same manner as P3p22 from P3p21; deferred with its verbatim anchor.",
+      "pars": 3
+    },
+    {
+      "id": "3p27c2",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Rem cujus nos miseret, odio habere non possumus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We cannot hate a thing which we pity"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary II of Prop. III.27 — quoted, not formalised. Proof is a reductio through P3p23's *lætabimur*; deferred with its verbatim anchor.",
+      "pars": 3
+    },
+    {
+      "id": "3p27c3",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Rem cujus nos miseret, a miseria quantum possumus liberare conabimur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We seek to free from misery, as far as we can, a thing which we pity"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary III of Prop. III.27 — quoted, not formalised; consumes `prop_327` + P3p13's exclusion conatus; deferred with its verbatim anchor.",
+      "pars": 3
+    },
+    {
+      "id": "3p27n2",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc voluntas sive appetitus benefaciendi qui ex eo oritur quod rei"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This will or appetite for doing good, which arises from pity"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium II of Prop. III.27 — quoted, not formalised. *benevolentia* (affect def. XXXV) as *cupiditas ex commiseratione orta*; deferred with its verbatim anchor.",
+      "pars": 3
+    },
+    {
+      "id": "3p29n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hic conatus aliquid agendi et etiam omittendi ea sola de causa ut hominibus placeamus"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This endeavour to do a thing or leave it undone, solely in order to please men"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.29 — quoted, not formalised. *ambitio* / *humanitas* / *laus* / *vituperium* (affect defs XLIII–XLIV and names); *ut hominibus placeamus* is a purpose clause the register does not encode. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p30n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum amor (per scholium propositionis 13 hujus) sit lætitia concomitante idea causæ externæ"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "is pleasure accompanied by the idea of an external cause, and hatred is pain accompanied by the"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.30 — quoted, not formalised. *gloria* / *pudor* / *acquiescentia in se ipso* / *pœnitentia* (defs XXV/XXVII/XXX/XXXI, after P3p59); the internal/external cause contrast is carried by `causaInternaAffectus` / `causaExternaAffectus`, the idea side unencoded. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p31c",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc et ex propositione 28 hujus sequitur unumquemque quantum potest conari"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "it follows that everyone endeavours, as far as possible, to cause others to love what he himself loves"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Corollary of Prop. III.31 — quoted, not formalised; consumes P3p31 + P3p28. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "3p31n",
+      "kind": "corollary",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hic conatus efficiendi ut unusquisque probet id quod ipse amat vel odio habet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This endeavour to bring it about, that our own likes and dislikes should meet with universal approval"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "notes": "Scholium of Prop. III.31 — quoted, not formalised. *ambitio* (def. XLIV) as the endeavour that everyone approve one's own loves and hatreds. Anchor verbatim.",
+      "pars": 3
+    },
+    {
+      "id": "cm3p25_affirmandiNegandiqueInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.conatusAffirmandiNegandiqueInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`conatusAdAffirmandum` / `conatusAdNegandum` inhabited in `Iw` (GAP-51's second rule: new relations ship witnessed)."
+    },
+    {
+      "id": "cm3p25_witness325",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_325",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p25 fires non-vacuously on `Iw`: both new conatus-target fields inhabited and its bridges discharged with real witnesses."
+    },
+    {
+      "id": "cm3p27_witness327",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_327",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p27 fires non-vacuously on `Iw`: `similis` and `afficiturMente` inhabited; the imitation bridge returns a real affect."
+    },
+    {
+      "id": "cm3p28_witness328",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_328",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p28 fires non-vacuously on `Iw`: all four new P3p28 fields inhabited."
+    },
+    {
+      "id": "cm3p29_witness329",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_329",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p29 fires non-vacuously on `Iw`: `aspicitCumLaetitia` and `conatusAdAgendum` inhabited."
+    },
+    {
+      "id": "cm3p30_witness330",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.ImitatioWitness.witness_330",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p30 fires non-vacuously on `Iw`: `causaInternaAffectus` inhabited."
     }
   ],
   "static": {
