@@ -18771,6 +18771,210 @@
       "notes": "P5p38 vocabulary field (`mortemMinusTimet m`: mind `m` fears death the less). **Vocabulary, not an axiom.** Reconciled (L4) with `deNullaReMinusQuamDeMorteCogitat` (P4p67 — distinct: thinking of nothing less than death ≠ fearing death less) and `minusPatiturAbAffectibusMalis` (the P5p38 sibling, distinct): distinct, no register tie; no `timere` field exists. **Disclosed (L7/L8)**: unary over the mind; *mortem* folded into the name (no death-item argument; nothing is identified with a death); the comparative *minus* has no degree (GAP-47 family). Consumed by `prop_538`. ALSO distinct from Pars III `Metus`/`metuit` and Pars IV `metuDucitur` (fear as an affect vs being led by fear)."
     },
     {
+      "id": "ont5-corpusAdPlurimaAptumHabet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.corpusAdPlurimaAptumHabet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Qui corpus ad plurima aptum habet"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "He, who possesses a body capable of the greatest number of activities"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p39 vocabulary field (`corpusAdPlurimaAptumHabet m b`: mind `m` has a body `b` apt for the greatest number of things). **Vocabulary, not an axiom.** Reconciled (L4) with `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (P4p38 — distinct: that is what RENDERS the body apt for many modes, this is the person's HAVING of an apt body), `corpusMinusAptumReddit` (P4p38), `Corpus` and `CorpusHumanum` (Pars II): distinct, no register tie. **Disclosed (L7/L8)**: two-place (mind, body) — the *qui … habet* subject/object; *ad plurima* and *aptum* are folded into the name, NO counting (GAP-47 family); no `aptus` field exists. Consumed by `prop_539`."
+    },
+    {
+      "id": "ont5-maximaParsMentisEstAeterna",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.maximaParsMentisEstAeterna",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "is mentem habet cujus maxima pars est æterna"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "possesses a mind whereof the greatest part is eternal"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p39 vocabulary field (`maximaParsMentisEstAeterna m`: mind `m`'s greatest part is eternal). **Vocabulary, not an axiom.** Reconciled (L4) with `amorDeiIntellectualisEstAeternus` (P5p33), Pars I's `eternal : Thing → Prop` (NOT type-shifted: the part is not a Thing, L8), `mortemMinusTimet` (P5p38): distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; *maxima pars* and *est æterna* folded into the name — no part/whole mereology (P5p23's `∃ i, … eternal i` is NOT re-asserted) and no degree (GAP-47 family); `eternal` is not homed. Consumed by `prop_539`."
+    },
+    {
+      "id": "ont5-plusPerfectionisHabet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.plusPerfectionisHabet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo unaquæque res plus perfectionis habet"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "In proportion as each thing possesses more of perfection"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p40 vocabulary field (`plusPerfectionisHabet x`: thing `x` possesses more of perfection). **Vocabulary, not an axiom.** Reconciled (L4) with Pars II Definition VI's *realitas et perfectio idem intelligo* (no `realitas`/`perfectio` field exists), `potentior x y`, `majusBonum` (P4p65) and `perfectior` (the P5p40 sibling, distinct): distinct, no register tie. **Disclosed (L7/L8)**: unary over a THING (*unaquæque res*); the comparative *plus* folded, no degree/measure (GAP-47 family); the 2d6 identification *realitas = perfectio* is priced at `prop_540`'s bridges, NOT a field equation. Consumed by `prop_540`."
+    },
+    {
+      "id": "ont5-magisAgit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.magisAgit",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "eo magis agit"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "so is it more active"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p40 vocabulary field (`magisAgit x`: thing `x` acts the more). **Vocabulary, not an axiom.** Reconciled (L4) with `actio a` (the Pars V Axioma I unary — distinct: \"is an action\" vs the comparative *agere*), `Actio m x` (Pars III Definition II, two-place — distinct), `Patitur x` (Pars III Definition III) and `minusPatitur` (the P5p40 sibling): distinct, no register tie. **Disclosed (L7/L8)**: unary over a THING; the comparative *magis* folded, no degree (GAP-47 family); neither `actio` nor `Actio` is identified with it (no type-shift). Consumed by `prop_540`."
+    },
+    {
+      "id": "ont5-minusPatitur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.minusPatitur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "et minus patitur"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "and less passive"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p40 vocabulary field (`minusPatitur x`: thing `x` is passive the less). **Vocabulary, not an axiom.** Reconciled (L4) with `Patitur x` (Pars III Definition III — distinct, no register tie), `minusPatiturAbAffectibusMalis` (P5p38) and `minusAbAffectibusPatitur` (P5p6): distinct, no register tie. **Disclosed (L7/L8)**: unary over a THING; the comparative *minus* folded, no degree (GAP-47 family); `Patitur` is NOT identified with it. Consumed by `prop_540`."
+    },
+    {
+      "id": "ont5-perfectior",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.perfectior",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "eo perfectior est"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "so is it more perfect"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p40 vocabulary field (`perfectior x`: thing `x` is more perfect). **Vocabulary, not an axiom.** Reconciled (L4) with `plusPerfectionisHabet` (the P5p40 sibling — distinct: *plus perfectionis habere* and *perfectior esse* are kept apart as the Latin keeps them), `potentior x y` and `majusBonum`: distinct, no register tie. **Disclosed (L7/L8)**: unary over a THING; the comparative *-ior* folded, no degree/measure (GAP-47 family). Consumed by `prop_540`."
+    },
+    {
+      "id": "ont5-scitMentemAeternamEsse",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.scitMentemAeternamEsse",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quamvis nesciremus mentem nostram æternam esse"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Even if we did not know that our mind is eternal"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p41 vocabulary field (`scitMentemAeternamEsse m`: mind `m` knows that the mind is eternal). **Vocabulary, not an axiom.** EPISTEMIC (L9): the knowledge, not the ontic `eternal`. Reconciled (L4) with `scitSeInDeoEsseEtPerDeumConcipi` (P5p30 — a different object of the same *scire*), `amorDeiIntellectualisEstAeternus` (P5p33) and Pars I's `eternal`: distinct, no register tie; the epistemic field is NOT the ontic eternity (L9/L8). **Disclosed (L7/L8)**: unary over the mind; *nostram* re-indexed on `m`; the *nesciremus* is the theorem's `¬`; no knowledge relation or epistemic operator exists at this layer. Consumed by `prop_541`."
+    },
+    {
+      "id": "ont5-pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "pietatem tamen et religionem et absolute omnia quæ ad animositatem et generositatem referri ostendimus in quarta parte, prima haberemus"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "we should still consider as of primary importance piety and religion"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p41 vocabulary field (`pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m`: mind `m` holds as primary piety and religion and all things shown in Part IV to be referred to animosity and generosity). **Vocabulary, not an axiom.** Reconciled (L4) with `suumUtileQuaerit` (P4p20) and `exFundamentoSuumUtileQuaerendi` (P4p24), `summaMentisVirtus` (P4p28) and `summumMentisBonum`: distinct, no register tie; NO `pietas`/`religio`/`animositas`/`generositas` field exists (the 3p59s and 4p37s definitions are deferred scholia). **Disclosed (L7/L8)**: unary over the mind; the whole object list and the *quæ … referri ostendimus in quarta parte* clause folded into the name; *prima* kept, no ordering; *absolute omnia* is the list's scope, not a universal argument. Consumed by `prop_541`."
+    },
+    {
+      "id": "ont5-beatitudoEstVirtutisPraemium",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.beatitudoEstVirtutisPraemium",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Beatitudo non est virtutis præmium"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Blessedness is not the reward of virtue"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p42 vocabulary field (`beatitudoEstVirtutisPraemium m`: mind `m`'s blessedness is the reward of virtue). **Vocabulary, not an axiom.** Reconciled (L4) with `beatitudoEstIpsaVirtus` (the P5p42 sibling — distinct: the sentence's *non … sed*; neither is the other's negation), `Virtus h` (P4 D8, predicated of a man via `Homo`, not identified, L8), `virtusEst a` (P4p53) and `summaMentisVirtus`: distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; *beatitudo* and *virtutis præmium* folded into the name (no beatitudo element, no reward relation); the negation *non* is the theorem's `¬`; no degree. Consumed by `prop_542`."
+    },
+    {
+      "id": "ont5-beatitudoEstIpsaVirtus",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.beatitudoEstIpsaVirtus",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "sed ipsa virtus"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "but virtue itself"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p42 vocabulary field (`beatitudoEstIpsaVirtus m`: mind `m`'s blessedness is virtue itself). **Vocabulary, not an axiom.** Reconciled (L4) with `Virtus h` (P4 D8 — a man's essence/power; distinct predicate, no register tie; the *ipsa* kept in the name), `virtusEst a` (P4p53 — an affect is a virtue), `beatitudoEstVirtutisPraemium` (the P5p42 sibling) and `amorDeiIntellectualis` (P5p33 — the demonstration's ground): distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; the identity *beatitudo = virtus* is the field's reading, NOT an equation between fields; *per definitionem 8 partis IV ipsa virtus est* is priced at `prop_542`. Consumed by `prop_542`."
+    },
+    {
+      "id": "ont5-gaudetBeatitudineQuiaLibidinesCoercet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.gaudetBeatitudineQuiaLibidinesCoercet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "nec eadem gaudemus quia libidines coercemus"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "neither do we rejoice therein, because we control our lusts"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p42 vocabulary field (`gaudetBeatitudineQuiaLibidinesCoercet m`: mind `m` rejoices in blessedness because it coerces the lusts). **Vocabulary, not an axiom.** Reconciled (L4) with `gaudetExAlteriusBono`/`gaudetExAlteriusMalo` (Pars III rejoicing fields — distinct objects), `beatitudoEstIpsaVirtus` (the P5p42 sibling) and `cupiditasExRatione`: distinct, no register tie; no bare `gaudet` field exists. **Disclosed (L7/L8)**: unary over the mind; *eadem* (= beatitudo) and the *quia libidines coercemus* causal clause folded into the name; the negation is the theorem's `¬`; no coercion relation; no degree. Consumed by `prop_542`."
+    },
+    {
+      "id": "ont5-potestasLibidinesCoercendiExBeatitudineOritur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.potestasLibidinesCoercendiExBeatitudineOritur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "sed contra quia eadem gaudemus, ideo libidines coercere possumus"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "because we rejoice therein, we are able to control our lusts"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p42 vocabulary field (`potestasLibidinesCoercendiExBeatitudineOritur m`: mind `m`'s power of coercing the lusts arises from blessedness). **Vocabulary, not an axiom.** Reconciled (L4) with `oriturEx k i` (Pars III — its source slot is an element; here the source is a beatitude state, NOT used, disclosed), `exRationeOritur` (P4p52), `majoremInAffectusPotentiamHabet` (P5p6) and `minusPatiturAbAffectibusMalis` (P5p38): distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; *libidines coercere* and the *quia eadem gaudemus* reason folded into the name; no coercion relation, no degree. Consumed by `prop_542`."
+    },
+    {
       "id": "5p29",
       "kind": "proposition",
       "lean": "Ethica.Pars5.prop_529_quidquidMensSubSpecieAeternitatisIntelligitExCorporeEssentia",
@@ -18961,6 +19165,82 @@
       "notes": "`prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur` (Pars5/Propositions.lean): the *quo … eo* conditional `quoPluresResSecundoEtTertioGenereIntelligit m → minusPatiturAbAffectibusMalis m ∧ mortemMinusTimet m` from `Mens m` via two §5 bridges `hpatitur`/`htimet` (pricing 2p11, 5p23, 5p29, 5p37, 4p30 — 5p21 is cited only in the deferred Scholium 5p38n, not the Demonstratio). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: three new unary fields `quoPluresResSecundoEtTertioGenereIntelligit` (proportional and *res* universal folded, NO counting/degree, GAP-47 family; reconciled with `quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (P5p24), `cognitioSecundiGeneris`/`cognitioTertiiGeneris`, `intelligit`, `pluribusAliisImaginibusJuncta`), `minusPatiturAbAffectibusMalis` (reconciled with `Patitur`, `Malum`, `Affectus`, `minusAbAffectibusPatitur` — distinct) and `mortemMinusTimet` (reconciled with `deNullaReMinusQuamDeMorteCogitat` (P4p67) — distinct). Disclosed: proportions folded with no measure; *mortem* folded (no death-item); *mali sunt* is a field-internal condition, not a call to `Malum`. **No CONSUMED claim (L5)**: `prop_537`, `prop_523`, `prop_529` and 4p30 (`prop_430_nullaResPerCommuneMala`) mechanised and NOT called — their conclusions are not the *minus patitur*/*mortem minus timet* step; 2p11 unmechanised, priced in `hpatitur`/`htimet`. **L11 flagged**: name states the comparatives; conclusion is the conditional to the conjunction. Scholium 5p38n deferred."
     },
     {
+      "id": "5p39",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Qui corpus ad plurima aptum habet, is mentem habet cujus maxima pars est æterna."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "He, who possesses a body capable of the greatest number of activities, possesses a mind whereof the greatest part is eternal."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna` (Pars5/Propositions.lean): `maximaParsMentisEstAeterna m` from `Mens m`, `Corpus b`, `IsGod g`, `corpusAdPlurimaAptumHabet m b`, the 5p10/5p14/5p15/5p16/5p33 hypotheses (passed through), `hamorInt`, and bridges `hinc`/`hideo`/`h218`/`h32`/`hpotestas`/`hconcept`/`hrefer`/`hamat`/`hmagi`/`hocc`/`haeternus`/`haeterna`. **PACKAGING+CONSUMES (DUAL label)**: genuinely calls `prop_510_potestasOrdinandiAffectionesCorporis` (*per propositionem 10 hujus*), `prop_514_mensOmnesAffectionesAdDeiIdeamRefert` (*per propositionem 14*), `prop_515_quiSeEtAffectusIntelligitDeumAmat` (*per propositionem 15*), `prop_516_amorDeiMentemMaximeOccupat` (*per propositionem 16*) and `prop_533_amorDeiIntellectualisEstAeternus` (*per propositionem 33*); their conclusions are arguments of the final bridge `haeterna`. `hinc` prices 4p38 and 4p30 (*minime affectibus qui mali sunt, conflictatur*, identified with P5p10's premise field — the text's *hoc est*, disclosed). **Vocabulary (L4/L7/L8)**: two new fields `corpusAdPlurimaAptumHabet` (two-place (mind, body); reconciled with `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (P4p38), `corpusMinusAptumReddit`, `Corpus`, `CorpusHumanum`; *ad plurima* folded, no counting) and `maximaParsMentisEstAeterna` (reconciled with `amorDeiIntellectualisEstAeternus` (P5p33), Pars I `eternal` — NOT type-shifted — and `mortemMinusTimet`; *maxima pars* folded, no mereology, no degree). **No other CONSUMED claim (L5)**: `prop_438_quodCorpusDisponitHominiUtile` (4p38) and `prop_430_nullaResPerCommuneMala` (4p30) are mechanised and NOT called — their conclusions are not the *minime affectibus malis conflictatur* step, priced in `hinc`. **L11 flagged**: name states he who has a body apt for many things has a mind whose greatest part is eternal; conclusion is `maximaParsMentisEstAeterna m`. Scholium 5p39n deferred."
+    },
+    {
+      "id": "5p40",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_540_quoPlusPerfectionisHabetEoMagisAgitMinusPatitur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo unaquæque res plus perfectionis habet, eo magis agit et minus patitur et contra quo magis agit, eo perfectior est."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "In proportion as each thing possesses more of perfection, so is it more active, and less passive ; and, vice versā, in proportion as it is more active, so is it more perfect."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_540_quoPlusPerfectionisHabetEoMagisAgitMinusPatitur` (Pars5/Propositions.lean): `(plusPerfectionisHabet x → magisAgit x ∧ minusPatitur x) ∧ (magisAgit x → perfectior x)` from an arbitrary thing `x` via two §5 bridges `hplus`/`hcontra` (pricing 2d6 and 3p3 cum scholio, and the *inverso ordine eodem modo procedit* converse). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: four new unary fields over a THING — `plusPerfectionisHabet` (reconciled with Pars II D6's *realitas/perfectio*, `potentior`, `majusBonum`, `perfectior`; no `realitas`/`perfectio` field exists), `magisAgit` (reconciled with `actio`, `Actio`, `Patitur`), `minusPatitur` (reconciled with Pars III `Patitur`, P5p38 `minusPatiturAbAffectibusMalis`, P5p6 `minusAbAffectibusPatitur`) and `perfectior` (P5p40 sibling). Comparatives folded, no degree (GAP-47 family); none of `actio`/`Actio`/`Patitur` is identified with the new fields (L8). **No CONSUMED claim (L5)**: 2d6 is a `def`; 3p3 (`prop_33_actionesExIdeisAdequatis`) is mechanised and NOT called — its conclusion is not the *magis agit et minus patitur* step, priced in `hplus`. **L11 flagged**: name states the two proportional limbs; conclusion is the pair of conditionals at `x`. Corollary 5p40c and Scholium 5p40n deferred."
+    },
+    {
+      "id": "5p41",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_541_quamvisNesciremusMentemAeternamEssePrimaHaberemus",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quamvis nesciremus mentem nostram æternam esse, pietatem tamen et religionem et absolute omnia quæ ad animositatem et generositatem referri ostendimus in quarta parte, prima haberemus."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Even if we did not know that our mind is eternal, we should still consider as of primary importance piety and religion, and generally all things which, in Part IV., we showed to be attributable to courage and high-mindedness."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_541_quamvisNesciremusMentemAeternamEssePrimaHaberemus` (Pars5/Propositions.lean): `¬ scitMentemAeternamEsse m → pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m` from `Mens m`, `suumUtileQuaerit m` (P4p20, existing) and one §5 bridge `hprima` (pricing 4p22c DEFERRED, 4p24, and the demonstration's *nullam rationem habuimus mentis æternitatis*). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: two new unary fields over the mind — `scitMentemAeternamEsse` (EPISTEMIC, L9; reconciled with `scitSeInDeoEsseEtPerDeumConcipi` (P5p30), `amorDeiIntellectualisEstAeternus`, Pars I `eternal`; NOT the ontic eternity, L9/L8; *nostram* re-indexed; no knowledge operator) and `pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet` (reconciled with `suumUtileQuaerit`, `exFundamentoSuumUtileQuaerendi`, `summaMentisVirtus`, `summumMentisBonum`; no `pietas`/`religio`/`animositas`/`generositas` field exists — 3p59s and 4p37s definitions deferred; object list folded, *prima* kept). Disclosed: `quamvis … tamen` is the implication from the negated epistemic field; *tum temporis*/*etiam nunc* have no temporal operator. **No CONSUMED claim (L5)**: `prop_424_exVirtuteAbsoluteExDuctuRationis` is mechanised and cited (*per propositionem 24 partis IV*) and NOT called — its conclusion is the ex virtute / ex ratione biconditional, not the *suum utile quærere est fundamentum* step; 4p22c is DEFERRED; both priced in `hprima`. **L11 flagged**: name states piety, religion and the rest are held as primary even without knowledge of the mind's eternity; conclusion is the conditional at `m`. Scholium 5p41n deferred."
+    },
+    {
+      "id": "5p42",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Beatitudo non est virtutis præmium sed ipsa virtus nec eadem gaudemus quia libidines coercemus sed contra quia eadem gaudemus, ideo libidines coercere possumus."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Blessedness is not the reward of virtue, but virtue itself ; neither do we rejoice therein, because we control our lusts, but, contrariwise, because we rejoice therein, we are able to control our lusts."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus` (Pars5/Propositions.lean): `(¬ beatitudoEstVirtutisPraemium m ∧ beatitudoEstIpsaVirtus m) ∧ (¬ gaudetBeatitudineQuiaLibidinesCoercet m ∧ potestasLibidinesCoercendiExBeatitudineOritur m)` from `Mens m`, `IsGod g`, `amorDeiIntellectualis m g`, the `prop_536` hypotheses (passed through) and bridges `hvirtus`/`hbeatitudoVirtus`/`hpotestas`/`hnon`. **PACKAGING+CONSUMES (DUAL label)**: genuinely calls `prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat` (*per propositionem 36 hujus et ejus scholium*); both its conjuncts are arguments of `hvirtus` (pricing 5p36n DEFERRED, 5p32c DEFERRED, 3p59, 3p3, 4d8). `hbeatitudoVirtus` prices the *non est virtutis præmium* limb (the demonstration proves the *sed ipsa virtus* limb explicitly); `hpotestas` prices the *quo … eo plus intelligit* / *eo majorem in affectus potentiam* / *eo minus ab affectibus malis patitur* / *libidines coercendi* chain (5p32, 5p3c DEFERRED, 5p38, the *humana potentia in solo intellectu consistit* clause); `hnon` prices *ergo nemo beatitudine gaudet quia affectus coercuit*. **Vocabulary (L4/L7/L8)**: four new unary fields over the mind — `beatitudoEstVirtutisPraemium` and `beatitudoEstIpsaVirtus` (the *non … sed* pair, distinct and NOT each other's negation; reconciled with `Virtus` (P4 D8, not identified, L8), `virtusEst` (P4p53), `summaMentisVirtus`), `gaudetBeatitudineQuiaLibidinesCoercet` (reconciled with `gaudetExAlteriusBono`/`gaudetExAlteriusMalo`; *eadem* = beatitudo folded) and `potestasLibidinesCoercendiExBeatitudineOritur` (reconciled with `oriturEx` — NOT used: its source slot is an element while the source is a beatitude state — `exRationeOritur`, `majoremInAffectusPotentiamHabet`, `minusPatiturAbAffectibusMalis`). *beatitudo* is not a separate element (folded into the four names). **No other CONSUMED claim (L5)**: 5p32 (`prop_532_quidquidTertioCognitionisGenereIntelligimusDelectamur`) and 5p38 (`prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur`) are mechanised and cited (*per propositionem 32 hujus*, *per propositionem 38 hujus*) and NOT called — neither conclusion is the *eo plus intelligit* / *eo minus patitur* step priced in `hpotestas`; 5p32c and 5p3c are DEFERRED, and the cited 5p36n scholium is DEFERRED too. Disclosed (L7): *non … sed contra* is a negation plus an affirmation (no contrast operator); *quia … ideo* causal connectives folded; *quod erat primum* marks the first limb. **L11 flagged**: name states the two *non … sed* clauses; conclusion conjoins the four limbs at `m`. Scholium 5p42n (the Ethica's closing scholium; after it the Latin has only *Finis* — no appendix) deferred."
+    },
+    {
       "id": "5p29n",
       "kind": "corollary",
       "lean": null,
@@ -19131,6 +19411,91 @@
       "notes": "Scholium of Prop. V.38 — quoted, not formalised. *Hinc intelligimus id quod in scholio propositionis 39 partis IV attigi et quod in hac parte explicare promisi nempe quod mors eo minus est noxia quo mentis clara et distincta cognitio major est et consequenter quo mens magis Deum amat. Deinde quia (per propositionem 27 hujus) ex tertio cognitionis genere summa quæ dari potest oritur acquiescentia, hinc sequitur mentem humanam posse ejus naturæ esse ut id quod ejus cum corpore perire ostendimus (vide propositionem 21 hujus) in respectu ad id quod ipsius remanet, nullius sit momenti. Sed de his mox prolixius.* (Elwes: 'Hence we understand that point which I touched on in IV. xxxix. note, and which I promised to explain in this Part ; namely, that death becomes less hurtful, in proportion as the mind's clear and distinct knowledge is greater, and, consequently, in proportion as the mind loves God more. Again, since from the third kind of knowledge arises the highest possible acquiescence (V. xxvii.), it follows that the human mind can attain to being of such a nature, that the part thereof which we have shown to perish with the body (V. xxi.) should be of little importance when compared with the part which endures. But I will soon treat of the subject at greater length.'). Cross-references as the Latin gives: the 4p39 scholium (*scholio propositionis 39 partis IV*); P5p27; P5p21. NOT mechanised: prose. Registry row 5p38n."
     },
     {
+      "id": "5p39n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quia corpora humana ad plurima apta sunt"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Since human bodies are capable of the greatest number of activities, there is no"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.39 — quoted, not formalised. *Quia corpora humana ad plurima apta sunt, non dubium est quin ejus naturæ possint esse ut ad mentes referantur quæ magnam sui et Dei habeant cognitionem et quarum maxima seu præcipua pars est æterna atque adeo ut mortem vix timeant. Sed ut hæc clarius intelligantur, animadvertendum hic est quod nos in continua vivimus variatione et prout in melius sive in pejus mutamur, eo felices aut infelices dicimur. Qui enim ex infante vel puero in cadaver transiit, infelix dicitur et contra id felicitati tribuitur, quod totum vitæ spatium mente sana in corpore sano percurrere potuerimus. Et revera qui corpus habet ut infans vel puer ad paucissima aptum et maxime pendens a causis externis, mentem habet quæ in se sola considerata nihil fere sui nec Dei nec rerum sit conscia et contra qui corpus habet ad plurima aptum, mentem habet quæ in se sola considerata multum sui et Dei et rerum sit conscia. In hac vita igitur apprime conamur ut corpus infantiæ in aliud quantum ejus natura patitur eique conducit, mutetur quod ad plurima aptum sit quodque ad mentem referatur quæ sui et Dei et rerum plurimum sit conscia atque ita ut id omne quod ad ipsius memoriam vel imaginationem refertur, in respectu ad intellectum vix alicujus sit momenti, ut in scholio propositionis præcedentis jam dixi.* (Elwes: 'Since human bodies are capable of the greatest number of activities, there is no doubt but that they may be of such a nature, that they may be referred to minds possessing a great knowledge of themselves and of God, and whereof the greatest or chief part is eternal, and, therefore, that they should scarcely fear death. But, in order that this may be understood more clearly, we must here call to mind, that we live in a state of perpetual variation, and, according as we are changed for the better or the worse, we are called happy or unhappy. For he, who, from being an infant or a child, becomes a corpse, is called unhappy ; whereas it is set down to happiness, if we have been able to live through the whole period of life with a sound mind in a sound body. And, in reality, he, who, as in the case of an infant or a child, has a body capable of very few activities, and depending, for the most part, on external causes, has a mind which, considered in itself alone, is scarcely conscious of itself, or of God, or of things ; whereas, he, who has a body capable of very many activities, has a mind which, considered in itself alone, is highly conscious of itself, of God, and of things. In this life, therefore, we primarily endeavour to bring it about, that the body of a child, in so far as its nature allows and conduces thereto, may be changed into something else capable of very many activities, and referable to a mind which is highly conscious of itself, of God, and of things ; and we desire so to change it, that what is referred to its imagination and memory may become insignificant, in comparison with its intellect, as I have already said in the note to the last Proposition.'). Cross-references as the Latin gives: the demonstration just given (*ut in scholio propositionis præcedentis jam dixi* — the 5p38 scholium). NOT mechanised: prose (the infant/adult and body-aptness passage; the *sui et Dei et rerum conscius* theme). Registry row 5p39n."
+    },
+    {
+      "id": "5p40c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Hinc sequitur partem mentis quæ remanet quantacunque ea sit, perfectiorem esse reliqua"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Hence it follows that the part of the mind which endures, be it great "
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Corollary of Prop. V.40 — quoted, not formalised. *Hinc sequitur partem mentis quæ remanet quantacunque ea sit, perfectiorem esse reliqua. Nam pars mentis æterna (per propositiones 23 et 29 hujus) est intellectus per quem solum nos agere dicimur (per propositionem 3 partis III); illa autem quam perire ostendimus, est ipsa imaginatio (per propositionem 21 hujus) per quam solam dicimur pati (per propositionem 3 partis III et generalem affectuum definitionem) atque adeo (per propositionem præcedentem) illa quantacunque ea sit, hac est perfectior. Q.E.D.* (Elwes: 'Hence it follows that the part of the mind which endures, be it great or small, is more perfect than the rest. For the eternal part of the mind (V. xxiii. xxix.) is the understanding, through which alone we are said to act (III. iii.) ; the part which we have shown to perish is the imagination (V. xxi.), through which only we are said to be passive (III. iii. and general Def. of the Emotions) ; therefore, the former, be it great or small, is more perfect than the latter. ''Q.E.D.'''). Cross-references as the Latin gives: P5p23, P5p29, 3p3, P5p21, 3p3 and the general definition of the affects, and the preceding proposition (*per propositionem præcedentem* = 5p40). NOT mechanised: prose corollary (the mind's eternal part = intellect; the perishing part = imagination). Registry row 5p40c."
+    },
+    {
+      "id": "5p40n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Hæc sunt quæ de mente quatenus sine relatione ad corporis existentiam consideratur"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Such are the doctrines which I had purposed to set forth concerning th"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.40 — quoted, not formalised. *Hæc sunt quæ de mente quatenus sine relatione ad corporis existentiam consideratur, ostendere constitueram; ex quibus et simul ex propositione 21 partis I et aliis apparet quod mens nostra quatenus intelligit æternus cogitandi modus sit qui alio cogitandi modo determinatur et hic iterum ab alio et sic in infinitum ita ut omnes simul Dei æternum et infinitum intellectum constituant.* (Elwes: 'Such are the doctrines which I had purposed to set forth concerning the mind, in so far as it is regarded without relation to the body ; whence, as also from I. xxi. and other places, it is plain that our mind, in so far as it understands, is an eternal mode of thinking, which is determined by another eternal mode of thinking, and this other by a third, and so on to infinity ; so that all taken together at once constitute the eternal and infinite intellect of God.'). Cross-references as the Latin gives: 1p21 and *aliis*. NOT mechanised: prose (the mind as an eternal mode of thinking, the infinite chain of modes constituting God's eternal and infinite intellect). Registry row 5p40n."
+    },
+    {
+      "id": "5p41n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Communis vulgi persuasio alia videtur esse"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The general belief of the multitude seems to be different. Most people"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.41 — quoted, not formalised. *Communis vulgi persuasio alia videtur esse. Nam plerique videntur credere se eatenus liberos esse quatenus libidini parere licet et eatenus de suo jure cedere quatenus ex legis divinæ præscripto vivere tenentur. Pietatem igitur et religionem et absolute omnia quæ ad animi fortitudinem referuntur, onera esse credunt quæ post mortem deponere et pretium servitutis nempe pietatis et religionis accipere sperant nec hac spe sola sed etiam et præcipue metu ne diris scilicet suppliciis post mortem puniantur, inducuntur ut ex legis divinæ præscripto quantum eorum fert tenuitas et impotens animus, vivant et nisi hæc spes et metus hominibus inessent, at contra si crederent mentes cum corpore interire nec restare miseris pietatis onere confectis vivere longius, ad ingenium redirent et ex libidine omnia moderari et fortunæ potius quam sibi parere vellent. Quæ mihi non minus absurda videntur quam si quis propterea quod non credit se posse bonis alimentis corpus in æternum nutrire, venenis potius et lethiferis se exsaturare vellet vel quia videt mentem non esse æternam seu immortalem, ideo amens mavult esse et sine ratione vivere: quæ adeo absurda sunt ut vix recenseri mereantur.* (Elwes: 'The general belief of the multitude seems to be different. Most people seem to believe that they are free, in so far as they may obey their lusts, and that they cede their rights, in so far as they are bound to live according to the commandments of the divine law. They therefore believe that piety, religion, and, generally, all things attributable to firmness of mind, are burdens, which, after death, they hope to lay aside, and to receive the reward for their bondage, that is, for their piety and religion ; it is not only by this hope, but also, and chiefly, by the fear of being horribly punished after death, that they are induced to live according to the divine commandments, so far as their feeble and infirm spirit will carry them. If men had not this hope and this fear, but believed that the mind perishes with the body, and that no hope of prolonged life remains for the wretches who are broken down with the burden of piety, they would return to their own inclinations, controlling everything in accordance with their lusts, and desiring to obey fortune rather than themselves. Such a course appears to me not less absurd than if a man, because he does not believe that he can by wholesome food sustain his body for ever, should wish to cram himself with poisons and deadly fare ; or if, because he sees that the mind is not eternal or immortal, he should prefer to be out of his mind altogether, and to live without the use of reason ; these ideas are so absurd as to be scarcely worth refuting.'). Cross-references as the Latin gives: the *legis divinæ præscriptum*, and the 5p41 demonstration's precepts. NOT mechanised: prose (the vulgar belief that freedom is obeying lusts, piety as a burden and its reward after death, the food-and-poison and madness comparisons). Registry row 5p41n."
+    },
+    {
+      "id": "5p42n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "His omnia quæ de mentis in affectus potentia quæque de mentis libertate ostendere volueram, absolvi"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "I have thus completed all I wished to set forth touching the mind's po"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.42 — the Ethica's closing scholium, quoted, not formalised. *His omnia quæ de mentis in affectus potentia quæque de mentis libertate ostendere volueram, absolvi. Ex quibus apparet quantum sapiens polleat potiorque sit ignaro qui sola libidine agitur. Ignarus enim præterquam quod a causis externis multis modis agitatur nec unquam vera animi acquiescentia potitur, vivit præterea sui et Dei et rerum quasi inscius et simulac pati desinit, simul etiam esse desinit. Cum contra sapiens quatenus ut talis consideratur, vix animo movetur sed sui et Dei et rerum æterna quadam necessitate conscius, nunquam esse desinit sed semper vera animi acquiescentia potitur. Si jam via quam ad hæc ducere ostendi, perardua videatur, inveniri tamen potest. Et sane arduum debet esse quod adeo raro reperitur. Qui enim posset fieri si salus in promptu esset et sine magno labore reperiri posset ut ab omnibus fere negligeretur? Sed omnia præclara tam difficilia quam rara sunt.* (Elwes: 'I have thus completed all I wished to set forth touching the mind's power over the emotions and the mind's freedom. Whence it appears, how potent is the wise man, and how much he surpasses the ignorant man, who is driven only by his lusts. For the ignorant man is not only distracted in various ways by external causes without ever gaining the true acquiescence of his spirit, but moreover lives, as it were unwitting of himself, and of God, and of things, and as soon as he ceases to suffer, ceases also to be. Whereas the wise man, in so far as he is regarded as such, is scarcely at all disturbed in spirit, but, being conscious of himself, and of God, and of things, by a certain eternal necessity, never ceases to be, but always possesses true acquiescence of his spirit. If the way which I have pointed out as leading to this result seems exceedingly hard, it may nevertheless be discovered. Needs must it be hard, since it is so seldom found. How would it be possible, if salvation were ready to our hand, and could without great labour be found, that it should be by almost all men neglected? But all things excellent are as difficult as they are rare.'). Cross-references as the Latin gives: none (prose; the wise man and the ignorant man, *sui et Dei et rerum æterna quadam necessitate conscius*, *omnia præclara tam difficilia quam rara sunt*). The Latin file after this scholium has only *Finis* (then the Latin Library footer); there is NO appendix after Prop. XLII — unlike Part IV's `4app` (verified against `texts/ethica5_la.txt`). NOT mechanised: prose. Registry row 5p42n."
+    },
+    {
       "id": "cm5_witness529",
       "kind": "model",
       "lean": "Ethica.Pars5.Models.Witness.witness_529",
@@ -19239,6 +19604,50 @@
       "gaps": [],
       "pars": 5,
       "notes": "5p38 fires on P5w: the antecedent quoPluresResSecundoEtTertioGenereIntelligit mindW is inhabited (stated in the conjunction) so the conditional is non-vacuous over the premise's sort; minusPatiturAbAffectibusMalis mindW and mortemMinusTimet mindW hold. New graphs: all three fields at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness539",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_539",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "5p39 fires on P5w: `corpusAdPlurimaAptumHabet mindW bodyW` is inhabited (stated in the conjunction) and `maximaParsMentisEstAeterna mindW` holds, with all five calls (`prop_510`, `prop_514`, `prop_515`, `prop_516`, `prop_533`) firing non-vacuously. New graphs: `corpusAdPlurimaAptumHabet` at `(mindW, bodyW)`, `maximaParsMentisEstAeterna` at `mindW`. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness540",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_540",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "5p40 fires on P5w: all four fields are the graph `x = thingW`; both conditionals hold with their antecedents inhabited at `thingW` (the arbitrary `x`, no `Mens` premise), so they are non-vacuous over the premise's sort. New graphs: `plusPerfectionisHabet`, `magisAgit`, `minusPatitur`, `perfectior` at `thingW`. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness541",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_541",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "5p41 fires on P5w: the antecedent `¬ scitMentemAeternamEsse mindW` holds (the epistemic graph is inhabited only at `mind2W`, not a `Mens` — non-vacuity outside the premise's sort, disclosed) and `suumUtileQuaerit mindW` holds, so the conditional is non-vacuous over the premise's sort. New graphs: `scitMentemAeternamEsse` at `mind2W`; `pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet` at `mindW`. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness542",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_542",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "5p42 fires on P5w: all four limbs hold at `mindW`, with `prop_536` called; the two negative limbs (`¬ beatitudoEstVirtutisPraemium mindW`, `¬ gaudetBeatitudineQuiaLibidinesCoercet mindW`) hold because the two negated fields are inhabited only at `mind2W` (not a `Mens`) — non-vacuity outside the premise's sort, disclosed. New graphs: `beatitudoEstVirtutisPraemium` at `mind2W`, `gaudetBeatitudineQuiaLibidinesCoercet` at `mind2W`, `beatitudoEstIpsaVirtus` at `mindW`, `potestasLibidinesCoercendiExBeatitudineOritur` at `mindW`. No graph narrowed."
     }
   ],
   "static": {

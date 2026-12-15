@@ -475,6 +475,10 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars5.Models.Witness.witness_536` | (none) |
 | `Ethica.Pars5.Models.Witness.witness_537` | (none) |
 | `Ethica.Pars5.Models.Witness.witness_538` | (none) |
+| `Ethica.Pars5.Models.Witness.witness_539` | (none) |
+| `Ethica.Pars5.Models.Witness.witness_540` | (none) |
+| `Ethica.Pars5.Models.Witness.witness_541` | (none) |
+| `Ethica.Pars5.Models.Witness.witness_542` | (none) |
 | `Ethica.Pars5.prop_501_ordoEtConnexioAdAmussim` | (none) |
 | `Ethica.Pars5.prop_502_amorOdiumErgaCausamExternamDestruitur` | (none) |
 | `Ethica.Pars5.prop_503_affectusPassioDesinitEssePassio` | (none) |
@@ -513,3 +517,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars5.prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat` | (none) |
 | `Ethica.Pars5.prop_537_nihilContrariumAmoriIntellectuali` | (none) |
 | `Ethica.Pars5.prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur` | (none) |
+| `Ethica.Pars5.prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna` | (none) |
+| `Ethica.Pars5.prop_540_quoPlusPerfectionisHabetEoMagisAgitMinusPatitur` | (none) |
+| `Ethica.Pars5.prop_541_quamvisNesciremusMentemAeternamEssePrimaHaberemus` | (none) |
+| `Ethica.Pars5.prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus` | (none) |

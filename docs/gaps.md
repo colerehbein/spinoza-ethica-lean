@@ -6012,3 +6012,125 @@ operator); 5p37's *sive* pairs two formulations, neither a negation.
 --check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
 — all run. Registry 1135 → 1183 rows; theorems 485 → 505; incipits 1784 →
 1860.
+
+
+## GAP-65 addendum 4 — P5p39–P5p42: the closing block, six real calls (5p39←5p10/5p14/5p15/5p16/5p33; 5p42←5p36), the closing scholium `5p42n` and *Finis*
+
+**What is encoded.** P5p39–P5p42 (rows `5p39`–`5p42`), deferred rows
+`5p39n`, `5p40c`, `5p40n`, `5p41n`, `5p42n` (the scholia/corollary of the
+block; **5p42n is the Ethica's closing scholium** — after it the Latin has
+only *Finis* and the Latin Library footer: there is NO appendix after
+Prop. XLII, unlike Part IV's `4app`, verified against `texts/ethica5_la.txt`).
+**12 further unconstrained `Pars5World` fields** (rows `ont5-*`, each
+L4-reconciled with its exact Latin anchor) and 4 model rows
+`cm5_witness539`–`cm5_witness542`. Registry 1183 → 1208 rows.
+`docs/coverage.md` regenerated; `scripts/gen_coverage.py` Pars V
+proposition title now `P5p1–P5p42`. Part V — and the Ethica — is now
+mechanised through Prop. XLII.
+
+**Derived vs priced.** Six real calls, both calling propositions
+dual-labelled PACKAGING+CONSUMES (the 4p56 / P5p7 / P5p23 precedent):
+
+* `prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna`
+  **CONSUMES** `prop_510_potestasOrdinandiAffectionesCorporis` (*per
+  propositionem 10 hujus*), `prop_514_mensOmnesAffectionesAdDeiIdeamRefert`
+  (*per propositionem 14 hujus*),
+  `prop_515_quiSeEtAffectusIntelligitDeumAmat` (*per propositionem 15
+  hujus*), `prop_516_amorDeiMentemMaximeOccupat` (*per propositionem 16
+  hujus*) and `prop_533_amorDeiIntellectualisEstAeternus` (*per
+  propositionem 33 hujus*); the five conclusions are arguments of the
+  final bridge `haeterna`. `hinc` prices 4p38 and 4p30 (the *minime
+  affectibus qui mali sunt, conflictatur* step, identified with P5p10's
+  premise field `affectibusNaturaeContrariisNonConflictatur` — the text's
+  *hoc est*, disclosed).
+* `prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus` **CONSUMES**
+  `prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat` (*per
+  propositionem 36 hujus et ejus scholium*); both conjuncts of `prop_536`
+  are arguments of `hvirtus`. The cited *et ejus scholium* is the DEFERRED
+  row `5p36n` (the *salus seu beatitudo seu libertas* passage).
+
+5p40 and 5p41 are PACKAGING (near-trivial bridge instantiations), with
+no real call. Disclosed non-calls (all mechanised, none called — each
+because its conclusion is not the priced step; each priced in the bridge
+named):
+
+| proposition | mechanised & cited | conclusion | priced in |
+|---|---|---|---|
+| 5p39 | `prop_438_quodCorpusDisponitHominiUtile` (4p38); `prop_430_nullaResPerCommuneMala` (4p30) | the utile/noxium pair; the no-evil-through-the-common claim | `hinc` (plus the five calls) |
+| 5p40 | `prop_33_actionesExIdeisAdequatis` (3p3); 2d6 a `def` | the adequate-ideas action claim | `hplus` |
+| 5p41 | `prop_424_exVirtuteAbsoluteExDuctuRationis` (4p24); 4p22c DEFERRED (row `4p22c`) | the `exVirtuteAbsoluteAgit ↔ exDuctuRationisAgit ∧ exFundamentoSuumUtileQuaerendi` biconditional | `hprima` |
+| 5p42 | `prop_532_quidquidTertioCognitionisGenereIntelligimusDelectamur` (5p32); `prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur` (5p38); 5p32c and 5p3c DEFERRED (rows `5p32c`, `5p3c`); 5p36n DEFERRED | the delight+accompaniment conjunction; the 5p38 conditional on `quoPluresResSecundoEtTertioGenereIntelligit` | `hpotestas` (plus the `prop_536` call) |
+
+Unmechanised cited grounds: 2d6, 3p3 cum scholio (3p59 and 3p3 are
+priced in `hvirtus` at 5p42), 4d8 (`Virtus`), 3p59, 2p11-family; the
+deferred rows 4p22c, 5p36n, 5p32c, 5p3c.
+
+**The 12 fields (L4-reconciled at field and row).** P5p39
+`corpusAdPlurimaAptumHabet` (two-place (mind, body); NOT
+`aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` — that RENDERS
+the body apt, this is the person's HAVING of one), `maximaParsMentisEstAeterna`
+(Pars I's `eternal` NOT type-shifted: the part is not a Thing); P5p40
+`plusPerfectionisHabet`, `magisAgit`, `minusPatitur`, `perfectior` (all
+four unary over a THING; 2d6's *realitas = perfectio* priced in the
+bridge, not a field equation; none of `actio`/`Actio`/`Patitur` is
+identified with the new comparatives); P5p41 `scitMentemAeternamEsse`
+(**EPISTEMIC**, L9: the knowledge, NOT the ontic `eternal`;
+reconciled with P5p30's `scitSeInDeoEsseEtPerDeumConcipi`),
+`pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet`
+(object list folded; no `pietas`/`religio`/`animositas`/`generositas`
+field exists — 3p59s/4p37s protocols are deferred scholia); P5p42
+`beatitudoEstVirtutisPraemium`, `beatitudoEstIpsaVirtus` (the *non … sed*
+pair, kept distinct and NOT each other's negation; `Virtus` (4d8) NOT
+identified, L8), `gaudetBeatitudineQuiaLibidinesCoercet`,
+`potestasLibidinesCoercendiExBeatitudineOritur` (`oriturEx` NOT used —
+its source slot is an element while the source here is a beatitude
+state). *beatitudo* is not a separate element — folded into the four
+5p42 names (disclosed). All are vocabulary, not axioms.
+
+**Reused vocabulary.** 5p41 reuses Pars IV's `suumUtileQuaerit m` (P4p20,
+the demonstration's *suum utile quærere*) UNCHANGED; no other existing
+field carries 5p39/5p40/5p42 (there is no `realitas`/`perfectio` field).
+
+**Not carried (disclosed, plain).** 5p39: *ad plurima* (no counting),
+*maxima pars* (no mereology/degree), the demonstration's *hoc est*
+identification of "evil affects" with "affects contrary to our nature" is
+the bridge's reading. 5p40: the proportional *quo … eo* has no measure;
+*unaquæque res* is the arbitrary `x`; the *inverso ordine* is the second
+conditional's direction. 5p41: *quamvis nesciremus … tamen* is the
+implication from the negated EPISTEMIC field (not `eternal`); *tum
+temporis*/*etiam nunc* have no temporal operator; *prima haberemus* is
+folded; *absolute omnia* is the list's scope. 5p42: *non … sed contra*
+is a negation plus an affirmation (no contrast operator); the *quia …
+ideo* causal connectives are folded into the field names; *quod erat
+primum* marks the first limb; the demonstration proves the *sed ipsa
+virtus* limb explicitly while the negative limb is the sentence's own
+*non* (priced in `hbeatitudoVirtus`); *humana potentia in solo intellectu
+consistit* is priced in `hpotestas`.
+
+**Reconciliation / L11.** Every theorem name is flagged against its
+conclusion at the theorem and the row: 5p39's name states the person's
+body-aptness and the mind's eternal greatest part, the conclusion is
+`maximaParsMentisEstAeterna m`; 5p40's name states the two proportional
+limbs, the conclusion is the pair of conditionals; 5p41's name states
+the primary holding even without the knowledge, the conclusion is the
+conditional; 5p42's name states the two *non … sed* clauses, the
+conclusion conjoins the four limbs.
+
+**Witness.** `Ethica/Pars5/Models/Witness.lean`: 12 new narrow field
+graphs (all Pars V), 0 widened from `False`, 0 widened from an inhabited
+graph, 0 narrowed; `witness_539`–`witness_542` fire non-vacuously.
+Disclosed non-vacuity outside the premise's sort: `scitMentemAeternamEsse`,
+`beatitudoEstVirtutisPraemium` and `gaudetBeatitudineQuiaLibidinesCoercet`
+are inhabited only at `mind2W` (not a `Mens`), so the antecedent of
+`witness_541` and the two negative limbs of `witness_542` are
+non-vacuous over the premise's sort only in the sense that the negated
+fields are inhabited elsewhere, not at a `Mens`. No diagonal or reflexive
+instance in P5p39–P5p42 (pairs are `(mindW, bodyW)`, `mindW`, `(mindW,
+godW)`, `thingW`). Running totals: 92 new Pars V field graphs, 7 widened
+from `False`, 4 fields (5 events) widened from an inhabited graph, 0
+narrowed.
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
+— all run. Registry 1183 → 1208 rows; theorems 505 → 513; incipits 1860 →
+1902. Part V and the Ethica are complete through Prop. XLII.

@@ -1,11 +1,11 @@
 /-
   Spinoza, *Ethica* Pars V — satisfiability witness for `Pars5World`,
-  `Pars5Axioms` and the Part V propositions (P5p1–P5p38).
+  `Pars5Axioms` and the Part V propositions (P5p1–P5p42).
 
   The finding (kernel-checked): the Pars V vocabulary fields, the two
   stated axioms and the thirty-eight propositions are simultaneously
   satisfiable on one finite sixteen-element world `P5w` (the same
-  constructor shape as `P4w`), with all thirty-eight propositions fired
+  constructor shape as `P4w`), with all forty-two propositions fired
   non-vacuously.
 
   What this witness does NOT show (disclosed): it instantiates
@@ -58,7 +58,7 @@
   `P5w`).
 
   Exact witness counts (relative to the Pars IV witness graphs):
-    * new Pars V field graphs: 80 (all `Pars5World` fields);
+    * new Pars V field graphs: 92 (all `Pars5World` fields);
     * existing graphs widened from `False`: 7 (`affectioCorporis`,
       `inEodemSubjecto`, `pertinetEssentiae`, `ideaOf`, `CorpusHumanum`,
       `subSpecieAeternitatis`, `recordatur`);
@@ -70,7 +70,17 @@
   Delta of the P5p29–P5p38 commit alone: 18 new Pars V field graphs; 0
   widened from `False`; 2 widened from an inhabited graph (`eternal` gains
   `a = mindW`; `passionibusObnoxius` gains `m = mindW`); 0 narrowed.
-  Running totals after this commit: 80 new Pars V field graphs, 7 widened
+
+  Delta of the P5p39–P5p42 commit alone: 12 new Pars V field graphs
+  (`corpusAdPlurimaAptumHabet`, `maximaParsMentisEstAeterna`,
+  `plusPerfectionisHabet`, `magisAgit`, `minusPatitur`, `perfectior`,
+  `scitMentemAeternamEsse`,
+  `pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet`,
+  `beatitudoEstVirtutisPraemium`, `beatitudoEstIpsaVirtus`,
+  `gaudetBeatitudineQuiaLibidinesCoercet`,
+  `potestasLibidinesCoercendiExBeatitudineOritur`); 0 widened from
+  `False`; 0 widened from an inhabited graph; 0 narrowed.
+  Running totals after this commit: 92 new Pars V field graphs, 7 widened
   from `False`, 4 fields (5 events) widened from an inhabited graph
   (`contrarius`, `Amor`, `eternal` twice, `passionibusObnoxius`), 0
   narrowed.
@@ -119,7 +129,23 @@
   `(mind2W, godW, affW1/affW2)` (distinct) and `(mindW, thingW)`
   (distinct); the God argument is always `godW`, never `mindW`.
 
-  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_538`
+  Non-vacuity outside the premise's sort (itemised, P5p39–P5p42):
+  `scitMentemAeternamEsse`, `beatitudoEstVirtutisPraemium` and
+  `gaudetBeatitudineQuiaLibidinesCoercet` are inhabited only at `mind2W`
+  (not a `Mens`) — so the two negated limbs of `witness_542` and the
+  antecedent of `witness_541` are non-vacuous over the premise's sort
+  only in the sense that the negated fields are inhabited elsewhere, not
+  at a `Mens`; `corpusAdPlurimaAptumHabet` is `(mindW, bodyW)`,
+  `maximaParsMentisEstAeterna` / `pietatemEtReligionem…PrimaHabet` /
+  `beatitudoEstIpsaVirtus` / `potestasLibidinesCoercendiExBeatitudineOritur`
+  at `mindW`, and the four P5p40 fields at `thingW` (over the premise's
+  sort: `thingW` is the arbitrary `x`, no `Mens` premise).
+
+  Diagonal / coarse instances (itemised, P5p39–P5p42): none — the pairs
+  are `(mindW, bodyW)` (distinct constructors), `mindW` alone,
+  `(mindW, godW)` (distinct) and `thingW` alone; no self-pair.
+
+  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_542`
   and `pars5AxiomsInhabited`.
 -/
 import Ethica.Pars5.Propositions
@@ -641,6 +667,19 @@ instance pars5WorldP5 : Pars5World P5w where
   quoPluresResSecundoEtTertioGenereIntelligit m := m = P5w.mindW
   minusPatiturAbAffectibusMalis m := m = P5w.mindW
   mortemMinusTimet m := m = P5w.mindW
+  corpusAdPlurimaAptumHabet m b := m = P5w.mindW ∧ b = P5w.bodyW
+  maximaParsMentisEstAeterna m := m = P5w.mindW
+  plusPerfectionisHabet x := x = P5w.thingW
+  magisAgit x := x = P5w.thingW
+  minusPatitur x := x = P5w.thingW
+  perfectior x := x = P5w.thingW
+  scitMentemAeternamEsse m := m = P5w.mind2W
+  pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m :=
+    m = P5w.mindW
+  beatitudoEstVirtutisPraemium m := m = P5w.mind2W
+  beatitudoEstIpsaVirtus m := m = P5w.mindW
+  gaudetBeatitudineQuiaLibidinesCoercet m := m = P5w.mind2W
+  potestasLibidinesCoercendiExBeatitudineOritur m := m = P5w.mindW
 
 /-- The two stated Pars V axioms hold on `P5w`. `ax51` is carried by the
     single pair `(affW1, affW2)` (the `inEodemSubjecto` graph); `ax52`
@@ -1199,5 +1238,97 @@ theorem witness_538 :
   ⟨rfl, prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur P5w.mindW rfl
     (fun m' hm _ => by show m' = P5w.mindW; exact hm)
     (fun m' hm _ => by show m' = P5w.mindW; exact hm)⟩
+
+/-! ## The P5p39–P5p42 witness theorems (the closing block) -/
+
+/-- **P5p39 fires on `P5w`** (CONSUMING `prop_510`, `prop_514`, `prop_515`,
+    `prop_516`, `prop_533`): `mindW` has the apt body `bodyW`, so the
+    greatest part of its mind is eternal. All five calls fire on the
+    narrow graphs. -/
+theorem witness_539 :
+    corpusAdPlurimaAptumHabet P5w.mindW P5w.bodyW ∧
+      maximaParsMentisEstAeterna P5w.mindW :=
+  ⟨⟨rfl, rfl⟩,
+    prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna
+      P5w.mindW P5w.bodyW P5w.godW P5w.changeW P5w.bodyW P5w.thingW
+      rfl rfl godW_isGod ⟨rfl, rfl⟩
+      (fun m' _ _ _ h => by
+        have hm' : m' = P5w.mindW := h.1
+        show m' = P5w.mindW
+        exact hm')
+      (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+      (fun m' _ hm _ _ => by show m' = P5w.mindW; exact hm)
+      (fun m' b' _ hb' _ => by show b' = P5w.bodyW; exact hb')
+      (fun m' _ hm _ _ => by show m' = P5w.mindW; exact hm)
+      ⟨rfl, rfl⟩
+      (fun m' x' _ hm haff => ⟨hm, haff.1⟩)
+      (fun m' _ _ hm _ _ => by show m' = P5w.mindW; exact hm)
+      (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+      ⟨rfl, Or.inr rfl⟩ ⟨rfl, Or.inl rfl⟩
+      (fun m' g' _ hm hg _ _ _ => ⟨hm, Or.inr (Or.inr (Or.inr hg.1.1))⟩)
+      (fun m' g' _ hm hg _ _ _ => ⟨hm, hg.1.1⟩)
+      ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
+      (fun m' g' hm hg _ _ _ => ⟨hm, hg.1.1⟩)
+      ⟨rfl, rfl⟩
+      (fun m' g' hm hg _ => ⟨hm, hg.1.1⟩)
+      (fun m' _ hm _ _ _ _ _ _ => by show m' = P5w.mindW; exact hm)⟩
+
+/-- **P5p40 fires on `P5w`**: `thingW` is the one thing in the four
+    perfection/action/passion graphs; both conditionals hold with their
+    antecedents inhabited (so the conditionals are non-vacuous over the
+    premise's sort). -/
+theorem witness_540 :
+    (plusPerfectionisHabet P5w.thingW →
+        magisAgit P5w.thingW ∧ minusPatitur P5w.thingW) ∧
+      (magisAgit P5w.thingW → perfectior P5w.thingW) :=
+  prop_540_quoPlusPerfectionisHabetEoMagisAgitMinusPatitur P5w.thingW
+    (fun _ h => ⟨h, h⟩)
+    (fun _ h => h)
+
+/-- **P5p41 fires on `P5w`**: the antecedent `¬ scitMentemAeternamEsse
+    mindW` holds because the epistemic graph is inhabited only at
+    `mind2W` (not a `Mens`), and `suumUtileQuaerit mindW` holds, so the
+    conditional is non-vacuous over the premise's sort. -/
+theorem witness_541 :
+    ¬ scitMentemAeternamEsse P5w.mindW ∧
+      (¬ scitMentemAeternamEsse P5w.mindW →
+        pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet
+          P5w.mindW) := by
+  have hnot : ¬ scitMentemAeternamEsse P5w.mindW := by
+    show ¬ (P5w.mindW = P5w.mind2W)
+    intro h
+    exact mindW_ne_mind2W h
+  have h : ¬ scitMentemAeternamEsse P5w.mindW →
+      pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet
+        P5w.mindW :=
+    prop_541_quamvisNesciremusMentemAeternamEssePrimaHaberemus P5w.mindW rfl rfl
+      (fun m' hm _ _ => by show m' = P5w.mindW; exact hm)
+  exact ⟨hnot, h⟩
+
+/-- **P5p42 fires on `P5w`** (CONSUMING `prop_536`): all four limbs hold
+    at `mindW`; the two negative limbs are non-vacuous because the two
+    negated fields are inhabited only at `mind2W` (not a `Mens`). -/
+theorem witness_542 :
+    (¬ beatitudoEstVirtutisPraemium P5w.mindW ∧
+        beatitudoEstIpsaVirtus P5w.mindW) ∧
+      (¬ gaudetBeatitudineQuiaLibidinesCoercet P5w.mindW ∧
+        potestasLibidinesCoercendiExBeatitudineOritur P5w.mindW) :=
+  prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus P5w.mindW P5w.godW
+    rfl godW_isGod ⟨rfl, rfl⟩
+    (fun g' hg => by show g' = P5w.godW; exact hg.1.1)
+    (fun m' g' hm hg _ _ => ⟨hm, hg.1.1⟩)
+    (fun m' g' hm hg _ _ => ⟨hm, hg.1.1⟩)
+    (fun m' g' hm _ _ _ _ => by show m' = P5w.mindW; exact hm)
+    (fun m' hm _ => by
+      have hm' : m' = P5w.mindW := hm
+      show ¬ (m' = P5w.mind2W)
+      rw [hm']
+      exact mindW_ne_mind2W)
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+    (fun m' hm _ => by
+      have hm' : m' = P5w.mindW := hm
+      show ¬ (m' = P5w.mind2W)
+      rw [hm']
+      exact mindW_ne_mind2W)
 
 end Ethica.Pars5.Models.Witness

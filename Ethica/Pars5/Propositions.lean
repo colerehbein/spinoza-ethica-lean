@@ -1,7 +1,7 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars V — De potentia intellectus seu de libertate humana
-  Propositions P5p1–P5p38 (the opening of Part V; then the affect
+  Propositions P5p1–P5p42 (the opening of Part V; then the affect
   analysis through P5p9–P5p18: the less harmful affect referred to many
   causes, the power of ordering bodily affections, the frequency and
   mind-occupation of images, images joined to clearly understood things,
@@ -22,7 +22,11 @@
   liability only during the body, God's infinite intellectual love of
   himself, the mind's love as God's own love and part of the infinite
   love, the indestructibility of the intellectual love, and the
-  diminishing of evil affects and of the fear of death)
+  diminishing of evil affects and of the fear of death; then the closing
+  block P5p39–P5p42: the mind whose greatest part is eternal, the
+  proportional action/passion/perfection of each thing, the ignorance of
+  the mind's eternity leaving piety and religion primary, and blessedness
+  as virtue itself — after which the Latin has only *Finis*)
 
   Sources: texts/ethica5_la.txt (Latin Library, public domain);
   texts/en_part5_elwes.txt (Elwes 1883, public domain). Citation
@@ -166,14 +170,36 @@
            2p11, 5p23, 5p29, 5p37, 4p30 (5p21 only in the Scholium 5p38n);
            three new fields).
            Scholium 5p38n deferred.
+    P5p39 — PACKAGING+CONSUMES (DUAL label): consumes `prop_510`,
+           `prop_514`, `prop_515`, `prop_516` and `prop_533` (five real
+           calls, *per propositionem 10 / 14 / 15 / 16 / 33 hujus*) plus
+           one §5 bridge `hinc` pricing 4p38/4p30; two new fields
+           (`corpusAdPlurimaAptumHabet`, `maximaParsMentisEstAeterna`).
+           Scholium 5p39n deferred.
+    P5p40 — PACKAGING, priced (two §5 bridges `hplus`/`hcontra`; cites
+           2d6, 3p3 cum scholio; four new fields). Corollary 5p40c and
+           Scholium 5p40n deferred.
+    P5p41 — PACKAGING, priced (one §5 bridge `hprima`; cites 4p22c
+           (deferred), 4p24; two new fields; the antecedent is the
+           EPISTEMIC `¬ scitMentemAeternamEsse`, not `eternal`).
+           Scholium 5p41n deferred.
+    P5p42 — PACKAGING+CONSUMES (DUAL label): consumes `prop_536` (real
+           call, *per propositionem 36 hujus et ejus scholium*) plus four
+           bridges `hvirtus`/`hbeatitudoVirtus`/`hpotestas`/`hnon`; cites
+           5p36n (deferred), 5p32c (deferred), 5p3, 5p32, 5p38, 3p59,
+           3p3, 4d8; four new fields. Scholium 5p42n (the closing
+           scholium) deferred — the Latin then has *Finis* only, no
+           appendix.
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
   per TRANSPARENCY rule 8); P5p7 carries BOTH labels — DERIVED (its proof
   genuinely consumes the stated Axioma I) and PACKAGING (dual label as at
   4p56: the proof is still a bridge instantiation); P5p10, P5p14, P5p23,
-  P5p25, P5p27, P5p36 and P5p37 carry the dual label PACKAGING+CONSUMES
-  because they genuinely call `prop_501`, `prop_504`, `prop_522`,
-  `prop_524`, `prop_525`, `prop_535` and `prop_533` respectively. Every L11 name-vs-conclusion flag is at the
+  P5p25, P5p27, P5p36, P5p37, P5p39 and P5p42 carry the dual label
+  PACKAGING+CONSUMES because they genuinely call `prop_501`, `prop_504`,
+  `prop_522`, `prop_524`, `prop_525`, `prop_535`, `prop_533`,
+  `prop_510`, `prop_514`, `prop_515`, `prop_516` and `prop_536`
+  respectively. Every L11 name-vs-conclusion flag is at the
   theorem and its registry row. The P5p9–P5p18 block adds 24 new
   `Pars5World` vocabulary fields (all reconciled at the field and ont5-*
   rows) and four deferred rows (`5p10n`, `5p17c`, `5p18c`, `5p18n`). The
@@ -191,6 +217,16 @@
   carry the text (5p34's `passionibusObnoxius` and `duranteCorpore`
   reused; 5p30's first limb reuses `deumCognoscit`) and its chain is
   real: `prop_536` consumes `prop_535` and `prop_537` consumes `prop_533`.
+  The P5p39–P5p42 block adds 12 further `Pars5World` vocabulary fields
+  (all reconciled at the field and ont5-* rows) and five deferred rows
+  (`5p39n`, `5p40c`, `5p40n`, `5p41n`, `5p42n`); it adds NO vocabulary
+  where existing fields carry the text (5p41 reuses `suumUtileQuaerit`
+  (P4p20); 5p40 has no `realitas`/`perfectio` field to reuse) and its
+  chain is real: `prop_539` consumes `prop_510`, `prop_514`, `prop_515`,
+  `prop_516`, `prop_533` and `prop_542` consumes `prop_536`. Part V
+  closes with the deferred Scholium 5p42n and *Finis* — there is no
+  appendix (Part IV's `4app` has no Part V counterpart; verified against
+  `texts/ethica5_la.txt`).
 -/
 
 import Ethica.Pars5.Definitions
@@ -2283,5 +2319,374 @@ theorem prop_538_quoPluresResSecundoEtTertioGenereIntelligitMinusPatitur
     quoPluresResSecundoEtTertioGenereIntelligit m →
       minusPatiturAbAffectibusMalis m ∧ mortemMinusTimet m :=
   fun hq => ⟨hpatitur m hm hq, htimet m hm hq⟩
+
+/-- **Prop. V.39** — he who has a body apt for many things has a mind whose
+    greatest part is eternal (registry row 5p39).
+
+    LA: *Qui corpus ad plurima aptum habet, is mentem habet cujus maxima
+    pars est æterna.*
+    EN (Elwes): "He, who possesses a body capable of the greatest number
+    of activities, possesses a mind whereof the greatest part is eternal."
+
+    Demonstratio (quoted, close): *Qui corpus ad plurima agendum aptum
+    habet, is minime affectibus qui mali sunt, conflictatur (per
+    propositionem 38 partis IV) hoc est (per propositionem 30 partis IV)
+    affectibus qui naturæ nostræ sunt contrarii atque adeo (per
+    propositionem 10 hujus) potestatem habet ordinandi et concatenandi
+    corporis affectiones secundum ordinem ad intellectum et consequenter
+    efficiendi (per propositionem 14 hujus) ut omnes corporis affectiones
+    ad Dei ideam referantur, ex quo fiet (per propositionem 15 hujus) ut
+    erga Deum afficiatur amore qui (per propositionem 16 hujus) mentis
+    maximam partem occupare sive constituere debet ac proinde (per
+    propositionem 33 hujus) mentem habet cujus maxima pars est æterna.
+    Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES `prop_510_potestasOrdinandiAffectionesCorporis`,
+    `prop_514_mensOmnesAffectionesAdDeiIdeamRefert`,
+    `prop_515_quiSeEtAffectusIntelligitDeumAmat`,
+    `prop_516_amorDeiMentemMaximeOccupat`,
+    `prop_533_amorDeiIntellectualisEstAeternus` (five real calls)**: the
+    demonstration cites *per propositionem 10 hujus* (the power of ordering
+    the body's affections), *per propositionem 14 hujus* (the mind can
+    refer all affections to the idea of God), *per propositionem 15 hujus*
+    (the love towards God), *per propositionem 16 hujus* (that love must
+    hold the chief place in the mind) and *per propositionem 33 hujus*
+    (the intellectual love is eternal); the theorem calls all five and
+    passes their conclusions as arguments to the final bridge `haeterna`.
+    `hinc` prices 4p38 and 4p30 — the demonstration's *minime affectibus
+    qui mali sunt, conflictatur* identified with P5p10's premise field
+    `affectibusNaturaeContrariisNonConflictatur m` (the text's *hoc est*,
+    disclosed as that identification); the *ad plurima agendum* of the
+    demonstration is the proposition's *ad plurima*. **DUAL label
+    PACKAGING+CONSUMES** (the 4p56 / P5p7 / P5p23 / P5p36 precedent): the
+    calls are genuine and the proof is still a chain of bridge
+    instantiations. **VOCABULARY (L4/L7/L8)**: two new fields —
+    `corpusAdPlurimaAptumHabet m b` (two-place (mind, body); reconciled
+    with `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (P4p38,
+    a different thing: *renders* the body apt), `corpusMinusAptumReddit`
+    (P4p38), `Corpus` and `CorpusHumanum`; *ad plurima* folded, no
+    counting, no `aptus` field exists) and `maximaParsMentisEstAeterna m`
+    (unary over the mind; reconciled with `amorDeiIntellectualisEstAeternus`
+    (P5p33), Pars I's `eternal : Thing → Prop` — NOT type-shifted: the part
+    is not a Thing, L8 — and `mortemMinusTimet` (P5p38); *maxima pars*
+    folded, no mereology, no degree — GAP-47 family). **No other CONSUMED
+    claim (L5, disclosed)**: 4p38 (`prop_438_quodCorpusDisponitHominiUtile`,
+    conclusion `utileHomini x ∧ noxiumHomini y`) and 4p30
+    (`prop_430_nullaResPerCommuneMala`) are mechanised and NOT called —
+    their conclusions are not the *minime affectibus malis conflictatur*
+    step, which is priced in `hinc`. **Not carried (disclosed)**: the
+    demonstration's *hoc est* identification (4p30) is the bridge's
+    reading, not an equation; *sive constituere* is folded into `hocc`'s
+    field name. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    that he who has a body apt for many things has a mind whose greatest
+    part is eternal; the conclusion is `maximaParsMentisEstAeterna m` at
+    the given mind, from `corpusAdPlurimaAptumHabet m b`. The Scholium
+    5p39n (*Quia corpora humana ad plurima apta sunt …*) is deferred (row
+    5p39n). Registry row 5p39. -/
+theorem prop_539_quiCorpusAdPlurimaAptumHabetMaximaParsMentisEstAeterna
+    (m b g x c a : Thing) (hm : Mens m) (hb : Corpus b) (hg : IsGod g)
+    (hapto : corpusAdPlurimaAptumHabet m b)
+    (hinc : ∀ (m' b' : Thing), Mens m' → Corpus b' →
+      corpusAdPlurimaAptumHabet m' b' → affectibusNaturaeContrariisNonConflictatur m')
+    (hideo : ∀ (m' : Thing), Mens m' →
+      affectibusNaturaeContrariisNonConflictatur m' → ordoEtConnexioIdearumInMente m')
+    (h218 : ∀ (m' b' : Thing), Mens m' → Corpus b' →
+      ordoEtConnexioAffectionumCorporis b' → ordoEtConnexioIdearumInMente m')
+    (h32 : ∀ (m' b' : Thing), Mens m' → Corpus b' →
+      ordoEtConnexioIdearumInMente m' → ordoEtConnexioAffectionumCorporis b')
+    (hpotestas : ∀ (m' b' : Thing), Mens m' →
+      affectibusNaturaeContrariisNonConflictatur m' →
+      ordoEtConnexioAffectionumCorporis b' →
+      potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m')
+    (haff : affectioCorporis x c)
+    (hconcept : ∀ (m' x' c' : Thing), Mens m' → affectioCorporis x' c' →
+      clarumDistinctumConceptumFormat m' x')
+    (hrefer : ∀ (m' x' c' : Thing), Mens m' → affectioCorporis x' c' →
+      clarumDistinctumConceptumFormat m' x' →
+      potestOmnesAffectionesAdDeiIdeamReferre m')
+    (ha : Affectus a)
+    (hse : clareEtDistincteIntelligit m m)
+    (haffA : clareEtDistincteIntelligit m a)
+    (hamat : ∀ (m' g' a' : Thing), Mens m' → IsGod g' → Affectus a' →
+      clareEtDistincteIntelligit m' m' → clareEtDistincteIntelligit m' a' → Amor m' g')
+    (hmagi : ∀ (m' g' a' : Thing), Mens m' → IsGod g' → Affectus a' →
+      clareEtDistincteIntelligit m' m' → clareEtDistincteIntelligit m' a' →
+      eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m' g')
+    (hjunctus : amorErgaDeumJunctusOmnibusCorporisAffectionibus m g)
+    (hfovetur : amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m g)
+    (hocc : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      amorErgaDeumJunctusOmnibusCorporisAffectionibus m' g' →
+      amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m' g' →
+      amorErgaDeumMentemMaximeOccupat m' g')
+    (hamorInt : amorDeiIntellectualis m g)
+    (haeternus : ∀ (m' g' : Thing), Mens m' → IsGod g' →
+      amorDeiIntellectualis m' g' → amorDeiIntellectualisEstAeternus m' g')
+    (haeterna : ∀ (m' g' : Thing), Mens m' → IsGod g' →
+      potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m' →
+      potestOmnesAffectionesAdDeiIdeamReferre m' → Amor m' g' →
+      amorErgaDeumMentemMaximeOccupat m' g' →
+      amorDeiIntellectualisEstAeternus m' g' → maximaParsMentisEstAeterna m') :
+    maximaParsMentisEstAeterna m := by
+  have hnc : affectibusNaturaeContrariisNonConflictatur m := hinc m b hm hb hapto
+  have h510 : potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m :=
+    prop_510_potestasOrdinandiAffectionesCorporis m b hm hb hnc hideo h218 h32 hpotestas
+  have h514 : potestOmnesAffectionesAdDeiIdeamReferre m :=
+    prop_514_mensOmnesAffectionesAdDeiIdeamRefert m x c hm haff hconcept hrefer
+  have h515 : Amor m g ∧
+      eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m g :=
+    prop_515_quiSeEtAffectusIntelligitDeumAmat m g a hm hg ha hse haffA hamat hmagi
+  have h516 : amorErgaDeumMentemMaximeOccupat m g :=
+    prop_516_amorDeiMentemMaximeOccupat m g hm hg h515.1 hjunctus hfovetur hocc
+  have h533 : amorDeiIntellectualisEstAeternus m g :=
+    prop_533_amorDeiIntellectualisEstAeternus m g hm hg hamorInt haeternus
+  exact haeterna m g hm hg h510 h514 h515.1 h516 h533
+
+/-- **Prop. V.40** — in proportion as each thing possesses more of
+    perfection, so it is more active and less passive; and conversely, in
+    proportion as it is more active, so is it more perfect (registry row
+    5p40).
+
+    LA: *Quo unaquæque res plus perfectionis habet, eo magis agit et minus
+    patitur et contra quo magis agit, eo perfectior est.*
+    EN (Elwes): "In proportion as each thing possesses more of perfection,
+    so is it more active, and less passive ; and, vice versâ, in
+    proportion as it is more active, so is it more perfect."
+
+    Demonstratio (quoted, close): *Quo unaquæque res perfectior est, eo
+    plus habet realitatis (per definitionem 6 partis II) et consequenter
+    (per propositionem 3 partis III cum ejus scholio) eo magis agit et
+    minus patitur; quæ quidem demonstratio inverso ordine eodem modo
+    procedit, ex quo sequitur ut res contra eo sit perfectior quo magis
+    agit. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the pair of conditionals
+    `(plusPerfectionisHabet x → magisAgit x ∧ minusPatitur x) ∧ (magisAgit
+    x → perfectior x)`, one §5 bridge each (`hplus`, `hcontra`); `hplus`
+    prices 2d6 (the *realitas et perfectio idem intelligo* identification,
+    NOT committed as a field equation) and 3p3 cum scholio (the *magis agit
+    et minus patitur* step); `hcontra` prices the text's *inverso ordine
+    eodem modo procedit* — the *et contra* direction, which the text says
+    proceeds the same way (disclosed). **VOCABULARY (L4/L7/L8)**: four new
+    unary fields over a THING (the sentence's *unaquæque res* is the
+    arbitrary `x`, no `Mens` premise) — `plusPerfectionisHabet` (reconciled
+    with Pars II D6's *realitas/perfectio*, `potentior`, `majusBonum` and
+    `perfectior`; no `realitas`/`perfectio` field exists), `magisAgit`
+    (reconciled with `actio` (the Pars V Axioma I unary), `Actio`
+    (Pars III, two-place) and `Patitur`), `minusPatitur` (reconciled with
+    Pars III's `Patitur`, P5p38's `minusPatiturAbAffectibusMalis` and
+    P5p6's `minusAbAffectibusPatitur` — distinct) and `perfectior`
+    (reconciled with `plusPerfectionisHabet`, the P5p40 sibling). All
+    comparatives *plus*/*magis*/*minus*/*-ior* are folded into the names,
+    no degree/measure (GAP-47 family); none of `actio`/`Actio`/`Patitur`
+    is identified with the new fields (no type-shift, L8). **No CONSUMED
+    claim (L5, disclosed)**: 2d6 is a `def` (Def. VI), not a proposition;
+    3p3 (`prop_33_actionesExIdeisAdequatis`) is mechanised and NOT called —
+    its conclusion (the adequate-ideas action claim) is not this
+    proposition's *magis agit et minus patitur* step, which is priced in
+    `hplus`. **Not carried (disclosed)**: the proportional *quo … eo* has
+    no measure; the demonstration's *inverso ordine* is the second
+    conditional's direction. **NAME VS CONCLUSION (flagged, L11)**: the
+    name states the two proportional limbs; the conclusion conjoins the
+    two conditionals at the given thing `x`. The Corollary 5p40c (*Hinc
+    sequitur partem mentis quæ remanet quantacunque ea sit, perfectiorem
+    esse reliqua …*) and the Scholium 5p40n (*Hæc sunt quæ de mente
+    quatenus sine relatione ad corporis existentiam consideratur,
+    ostendere constitueram …*) are deferred (rows 5p40c, 5p40n). Registry
+    row 5p40. -/
+theorem prop_540_quoPlusPerfectionisHabetEoMagisAgitMinusPatitur
+    (x : Thing)
+    (hplus : ∀ (x' : Thing), plusPerfectionisHabet x' →
+      magisAgit x' ∧ minusPatitur x')
+    (hcontra : ∀ (x' : Thing), magisAgit x' → perfectior x') :
+    (plusPerfectionisHabet x → magisAgit x ∧ minusPatitur x) ∧
+      (magisAgit x → perfectior x) :=
+  ⟨hplus x, hcontra x⟩
+
+/-- **Prop. V.41** — even if we did not know that our mind is eternal, we
+    should still consider as of primary importance piety and religion, and
+    generally all things which, in Part IV, we showed to be attributable
+    to courage and high-mindedness (registry row 5p41).
+
+    LA: *Quamvis nesciremus mentem nostram æternam esse, pietatem tamen
+    et religionem et absolute omnia quæ ad animositatem et generositatem
+    referri ostendimus in quarta parte, prima haberemus.*
+    EN (Elwes): "Even if we did not know that our mind is eternal, we
+    should still consider as of primary importance piety and religion, and
+    generally all things which, in Part IV., we showed to be attributable
+    to courage and high-mindedness."
+
+    Demonstratio (quoted, close): *Primum et unicum virtutis seu recte
+    vivendi rationis fundamentum (per corollarium propositionis 22 et per
+    propositionem 24 partis IV) est suum utile quærere. Ad illa autem
+    determinandum quæ ratio utilia esse dictat, nullam rationem habuimus
+    mentis æternitatis quam demum in hac quinta parte novimus. Quamvis
+    igitur tum temporis ignoraverimus mentem esse æternam, illa tamen quæ
+    ad animositatem et generositatem referri ostendimus, prima habuimus
+    atque adeo quamvis etiam nunc hoc ipsum ignoraremus, eadem tamen
+    præscripta prima haberemus. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the conditional
+    `¬ scitMentemAeternamEsse m → pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet
+    m`, the *quamvis nesciremus mentem nostram æternam esse* being the
+    negation of the EPISTEMIC field `scitMentemAeternamEsse m` (L9: the
+    antecedent is not the ontic `eternal m`), from the existing P4p20 field
+    `suumUtileQuaerit m` (the demonstration's *suum utile quærere*) and one
+    §5 bridge `hprima` pricing 4p22c (DEFERRED, row 4p22c), 4p24 and the
+    demonstration's own observation that no account was taken of the mind's
+    eternity in Part IV (*nullam rationem habuimus mentis æternitatis*).
+    **VOCABULARY (L4/L7/L8)**: two new unary fields over the mind —
+    `scitMentemAeternamEsse` (EPISTEMIC, reconciled with P5p30's
+    `scitSeInDeoEsseEtPerDeumConcipi`, `amorDeiIntellectualisEstAeternus`
+    and Pars I's `eternal : Thing → Prop`; NOT the ontic eternity, L9/L8;
+    *nostram* re-indexed on `m`; no knowledge operator exists) and
+    `pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet`
+    (reconciled with `suumUtileQuaerit`, `exFundamentoSuumUtileQuaerendi`,
+    `summaMentisVirtus`, `summumMentisBonum`; NO `pietas`/`religio`/
+    `animositas`/`generositas` field exists — the 3p59s and 4p37s
+    definitions are deferred scholia; the whole object list and the *quæ …
+    referri ostendimus in quarta parte* clause are folded into the name,
+    *prima* kept, no ordering). **No CONSUMED claim (L5, disclosed)**:
+    `prop_424_exVirtuteAbsoluteExDuctuRationis` is mechanised and cited
+    (*per propositionem 24 partis IV*) and NOT called — its conclusion is
+    the `exVirtuteAbsoluteAgit ↔ exDuctuRationisAgit ∧
+    exFundamentoSuumUtileQuaerendi` biconditional, not the *suum utile
+    quærere est fundamentum* step; the corollary 4p22c is DEFERRED (row
+    4p22c) so there is nothing to call; both are priced in `hprima`.
+    **Not carried (disclosed, L7)**: *quamvis … tamen* is the implication
+    from the negated knowledge field; *tum temporis* and *etiam nunc* are
+    temporal adverbs with no operator (the single conditional covers both
+    the past and the present case); *prima haberemus* is folded into the
+    field; *absolute omnia* is the list's scope, not a universal argument.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states that piety,
+    religion and the rest are held as primary even without the knowledge
+    of the mind's eternity; the conclusion is the conditional at `m` from
+    `suumUtileQuaerit m`. The Scholium 5p41n (*Communis vulgi persuasio
+    alia videtur esse …*) is deferred (row 5p41n). Registry row 5p41. -/
+theorem prop_541_quamvisNesciremusMentemAeternamEssePrimaHaberemus
+    (m : Thing) (hm : Mens m)
+    (hutil : suumUtileQuaerit m)
+    (hprima : ∀ (m' : Thing), Mens m' → ¬ scitMentemAeternamEsse m' →
+      suumUtileQuaerit m' →
+      pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m') :
+    ¬ scitMentemAeternamEsse m →
+      pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m :=
+  fun hnescit => hprima m hm hnescit hutil
+
+/-- **Prop. V.42** — blessedness is not the reward of virtue, but virtue
+    itself; neither do we rejoice therein because we control our lusts,
+    but contrariwise, because we rejoice therein, we are able to control
+    our lusts (registry row 5p42).
+
+    LA: *Beatitudo non est virtutis præmium sed ipsa virtus nec eadem
+    gaudemus quia libidines coercemus sed contra quia eadem gaudemus, ideo
+    libidines coercere possumus.*
+    EN (Elwes): "Blessedness is not the reward of virtue, but virtue
+    itself ; neither do we rejoice therein, because we control our lusts,
+    but, contrariwise, because we rejoice therein, we are able to control
+    our lusts."
+
+    Demonstratio (quoted, close): *Beatitudo in amore erga Deum consistit
+    (per propositionem 36 hujus et ejus scholium) qui quidem amor ex
+    tertio cognitionis genere oritur (per corollarium propositionis 32
+    hujus) atque adeo hic amor (per propositiones 59 et 3 partis III) ad
+    mentem quatenus agit referri debet ac proinde (per definitionem 8
+    partis IV) ipsa virtus est, quod erat primum. Deinde quo mens hoc
+    amore divino seu beatitudine magis gaudet, eo plus intelligit (per
+    propositionem 32 hujus) hoc est (per corollarium propositionis 3
+    hujus) eo majorem in affectus habet potentiam et (per propositionem 38
+    hujus) eo minus ab affectibus qui mali sunt, patitur atque adeo ex eo
+    quod mens hoc amore divino seu beatitudine gaudet, potestatem habet
+    libidines coercendi et quia humana potentia ad coercendos affectus in
+    solo intellectu consistit, ergo nemo beatitudine gaudet quia affectus
+    coercuit sed contra potestas libidines coercendi ex ipsa beatitudine
+    oritur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat` (real
+    call, *per propositionem 36 hujus et ejus scholium*)**: `prop_536` is
+    called on `(m, g)` with its hypotheses passed through; both its
+    conjuncts are arguments of the first §5 bridge `hvirtus`, which yields
+    `beatitudoEstIpsaVirtus m` and prices the demonstration's chain (5p36
+    + its DEFERRED scholium 5p36n — the *salus seu beatitudo seu libertas*
+    passage —, 5p32c (DEFERRED, row 5p32c), 3p59, 3p3 and 4d8). The
+    second half: `hbeatitudoVirtus` prices the *non est virtutis præmium*
+    limb (the demonstration proves the *sed ipsa virtus* limb explicitly;
+    the negative limb is the sentence's own *non*, priced in the bridge);
+    `hpotestas` prices the *quo … eo plus intelligit* / *eo majorem in
+    affectus potentiam* / *eo minus ab affectibus malis patitur* /
+    *potestatem habet libidines coercendi* chain (5p32, 5p3c DEFERRED,
+    5p38, the *humana potentia in solo intellectu consistit* clause);
+    `hnon` prices the *ergo nemo beatitudine gaudet quia affectus
+    coercuit*. **DUAL label PACKAGING+CONSUMES**. **VOCABULARY
+    (L4/L7/L8)**: four new unary fields over the mind —
+    `beatitudoEstVirtutisPraemium` and `beatitudoEstIpsaVirtus` (the
+    sentence's *non … sed* pair, kept distinct and NOT each other's
+    negation; reconciled with `Virtus` (P4 D8, predicated of a man via
+    `Homo`, not identified, L8), `virtusEst` (P4p53, predicated of an
+    affect) and `summaMentisVirtus`), `gaudetBeatitudineQuiaLibidinesCoercet`
+    (reconciled with Pars III's `gaudetExAlteriusBono`/`gaudetExAlteriusMalo`;
+    *eadem* = beatitudo folded; the negation is the theorem's `¬`) and
+    `potestasLibidinesCoercendiExBeatitudineOritur` (reconciled with
+    `oriturEx` — NOT used: its source slot is an element while the source
+    here is a beatitude state, disclosed — `exRationeOritur`,
+    `majoremInAffectusPotentiamHabet` and `minusPatiturAbAffectibusMalis`;
+    *libidines coercere* and the *quia eadem gaudemus* reason folded).
+    *beatitudo* itself is not a separate element — it is folded into the
+    four names (disclosed). **No other CONSUMED claim (L5, disclosed)**:
+    5p32 (`prop_532_quidquidTertioCognitionisGenereIntelligimusDelectamur`,
+    conclusion `delectaturTertioCognitionisGenere m ∧
+    concomitanteIdeaDeiTanquamCausa m`) and 5p38 (`prop_538`, conclusion
+    the conditional on `quoPluresResSecundoEtTertioGenereIntelligit m`) are
+    mechanised and cited (*per propositionem 32 hujus*, *per propositionem
+    38 hujus*) and NOT called — neither conclusion is the *eo plus
+    intelligit* / *eo minus patitur* step priced in `hpotestas`; the
+    corollaries 5p32c and 5p3c are DEFERRED rows, and the cited scholium
+    5p36n is DEFERRED too; 3p59, 3p3 and 4d8 are priced in `hvirtus`.
+    **Not carried (disclosed, L7)**: the *non … sed contra* is the
+    conjunction of a negation and an affirmation (no contrast operator);
+    the *quia … ideo* causal connectives are folded into the field names;
+    *quod erat primum* marks the first limb; no degree. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states the two *non … sed*
+    clauses; the conclusion conjoins the four limbs at `m` from
+    `amorDeiIntellectualis m g` and the `prop_536` call. The Scholium
+    5p42n (*His omnia quæ de mentis in affectus potentia quæque de mentis
+    libertate ostendere volueram, absolvi … Sed omnia præclara tam
+    difficilia quam rara sunt*) — the Ethica's closing scholium, after
+    which the Latin has only *Finis* (no appendix, unlike Part IV's
+    `4app`) — is deferred (row 5p42n). Registry row 5p42. -/
+theorem prop_542_beatitudoNonEstVirtutisPraemiumSedIpsaVirtus
+    (m g : Thing) (hm : Mens m) (hg : IsGod g)
+    (hamor : amorDeiIntellectualis m g)
+    (hamat : ∀ (g' : Thing), IsGod g' → deusSeIpsumAmatAmoreIntellectualiInfinito g')
+    (hidem : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      deusSeIpsumAmatAmoreIntellectualiInfinito g' →
+      amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat m' g')
+    (hpars : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      deusSeIpsumAmatAmoreIntellectualiInfinito g' →
+      amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat m' g')
+    (hvirtus : ∀ (m' g' : Thing), Mens m' → IsGod g' → amorDeiIntellectualis m' g' →
+      amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat m' g' →
+      amorMentisErgaDeumParsEstInfinitiAmorisQuoDeusSeIpsumAmat m' g' →
+      beatitudoEstIpsaVirtus m')
+    (hbeatitudoVirtus : ∀ (m' : Thing), Mens m' → beatitudoEstIpsaVirtus m' →
+      ¬ beatitudoEstVirtutisPraemium m')
+    (hpotestas : ∀ (m' : Thing), Mens m' → beatitudoEstIpsaVirtus m' →
+      potestasLibidinesCoercendiExBeatitudineOritur m')
+    (hnon : ∀ (m' : Thing), Mens m' →
+      potestasLibidinesCoercendiExBeatitudineOritur m' →
+      ¬ gaudetBeatitudineQuiaLibidinesCoercet m') :
+    (¬ beatitudoEstVirtutisPraemium m ∧ beatitudoEstIpsaVirtus m) ∧
+      (¬ gaudetBeatitudineQuiaLibidinesCoercet m ∧
+        potestasLibidinesCoercendiExBeatitudineOritur m) := by
+  have h536 := prop_536_amorMentisErgaDeumEstIpseDeiAmorQuoDeusSeIpsumAmat m g hm hg
+    hamor hamat hidem hpars
+  have hv : beatitudoEstIpsaVirtus m :=
+    hvirtus m g hm hg hamor h536.1 h536.2
+  have hp : potestasLibidinesCoercendiExBeatitudineOritur m := hpotestas m hm hv
+  exact ⟨⟨hbeatitudoVirtus m hm hv, hv⟩, ⟨hnon m hm hp, hp⟩⟩
 
 end Ethica.Pars5

@@ -3,7 +3,7 @@
   Pars V — De potentia intellectus seu de libertate humana
 
   The opening of Part V: the PRAEFATIO (its gist), the two AXIOMATA
-  (I–II) and the vocabulary on which P5p1–P5p38 run. Part V HAS NO
+  (I–II) and the vocabulary on which P5p1–P5p42 run. Part V HAS NO
   DEFINITIONES. Public-domain sources:
 
     Latin   : texts/ethica5_la.txt (The Latin Library, public domain)
@@ -63,7 +63,7 @@ universe u
 /-! ## The Pars V vocabulary world -/
 
 /-- Vocabulary world for Pars V: the primitives the opening propositions
-    P5p1–P5p38 and the two stated axioms run on. **Every field is
+    P5p1–P5p42 and the two stated axioms run on. **Every field is
     vocabulary, not an axiom** — no substantive constraint is committed
     on any of them; the only substantive commitments of the part's
     opening are the two stated AXIOMATA, carried by the separate
@@ -1221,6 +1221,181 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       *minus* has no degree (GAP-47 family). Consumed by `prop_538`.
       Vocabulary, no constraint. Registry row ont5-mortemMinusTimet. -/
   mortemMinusTimet : Thing → Prop
+
+  /- ## The P5p39–P5p42 proposition vocabulary (rows ont5-*; L4
+      reconciliations and Latin anchors at each field). -/
+
+  /-- `corpusAdPlurimaAptumHabet m b` : "mind `m` has a body `b` apt for
+      the greatest number of things" — P5p39's *"Qui corpus ad plurima
+      aptum habet"*. **Reconciled (L4)** with
+      `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (P4p38 —
+      distinct: that says what RENDERS the body apt for many modes; this
+      is the person's HAVING of an apt body), `corpusMinusAptumReddit`
+      (P4p38), `Corpus` and `CorpusHumanum` (Pars II): distinct field, no
+      register tie. **Disclosed (L7/L8)**: two-place (mind, body) — the
+      *qui … habet* subject/object of the sentence; *ad plurima* (for the
+      greatest number of things) and *aptum* are folded into the name,
+      NO counting (GAP-47 family); no `aptus` field exists. Consumed by
+      `prop_539`. Vocabulary, no constraint. Registry row
+      ont5-corpusAdPlurimaAptumHabet. -/
+  corpusAdPlurimaAptumHabet : Thing → Thing → Prop
+
+  /-- `maximaParsMentisEstAeterna m` : "mind `m`'s greatest part is
+      eternal" — P5p39's *"mentem habet cujus maxima pars est æterna"*.
+      **Reconciled (L4)** with `amorDeiIntellectualisEstAeternus` (P5p33,
+      the eternity predicated of the love), Pars I's `eternal : Thing →
+      Prop` (God's eternity — NOT type-shifted: the part is not a Thing,
+      L8), `mortemMinusTimet` (P5p38's comparative) and `eternal` as used
+      at P5p31: distinct field, no register tie. **Disclosed (L7/L8)**:
+      unary over the mind; *maxima pars* and *est æterna* are folded into
+      the name — no part/whole mereology (`∃ i, … eternal i` of P5p23 is
+      NOT re-asserted) and no degree; `eternal` is NOT homed here.
+      Consumed by `prop_539`. Vocabulary, no constraint. Registry row
+      ont5-maximaParsMentisEstAeterna. -/
+  maximaParsMentisEstAeterna : Thing → Prop
+
+  /-- `plusPerfectionisHabet x` : "thing `x` possesses more of perfection"
+      — P5p40's *"Quo unaquæque res plus perfectionis habet"*. **Reconciled
+      (L4)** with Pars II Definition VI's *realitas et perfectio idem
+      intelligo* (no `realitas` or `perfectio` field exists in the
+      register), `potentior x y` (Pars I/III power comparison — distinct,
+      no register tie), `majusBonum` (P4p65 comparison of goods) and
+      `perfectior` (the P5p40 sibling, distinct): distinct field, no
+      register tie. **Disclosed (L7/L8)**: unary over a THING (the
+      sentence's *unaquæque res*); the comparative *plus* is folded into
+      the name, no degree/measure (GAP-47 family); the 2d6 identification
+      *realitas = perfectio* is priced at `prop_540`'s bridges, NOT
+      committed as a field equation. Consumed by `prop_540`. Vocabulary,
+      no constraint. Registry row ont5-plusPerfectionisHabet. -/
+  plusPerfectionisHabet : Thing → Prop
+
+  /-- `magisAgit x` : "thing `x` acts the more" — P5p40's *"eo magis
+      agit"* (and *"quo magis agit"*). **Reconciled (L4)** with `actio a`
+      (the Pars V Axioma I field — distinct: that is the unary "is an
+      action", this is the comparative *agere* of a thing), `Actio m x`
+      (Pars III Definition II, two-place — distinct, no register tie),
+      `Patitur x` (Pars III Definition III) and `minusPatitur` (the P5p40
+      sibling): distinct field, no register tie. **Disclosed (L7/L8)**:
+      unary over a THING; the comparative *magis* is folded into the name,
+      no degree (GAP-47 family); neither `actio` nor `Actio` is
+      identified with it (no type-shift). Consumed by `prop_540`.
+      Vocabulary, no constraint. Registry row ont5-magisAgit. -/
+  magisAgit : Thing → Prop
+
+  /-- `minusPatitur x` : "thing `x` is passive the less" — P5p40's *"et
+      minus patitur"*. **Reconciled (L4)** with `Patitur x` (Pars III
+      Definition III — a person is passive; distinct, no register tie),
+      `minusPatiturAbAffectibusMalis` (P5p38 — the mind and evil affects
+      only) and `minusAbAffectibusPatitur` (P5p6 — affects only): distinct
+      field, no register tie. **Disclosed (L7/L8)**: unary over a THING;
+      the comparative *minus* is folded into the name, no degree (GAP-47
+      family); `Patitur` is NOT identified with it. Consumed by `prop_540`.
+      Vocabulary, no constraint. Registry row ont5-minusPatitur. -/
+  minusPatitur : Thing → Prop
+
+  /-- `perfectior x` : "thing `x` is more perfect" — P5p40's *"eo
+      perfectior est"*. **Reconciled (L4)** with `plusPerfectionisHabet`
+      (the P5p40 sibling — distinct: the *plus perfectionis habere* and
+      the *perfectior esse* are kept apart as the Latin keeps them),
+      `potentior x y` (power comparison) and `majusBonum`: distinct field,
+      no register tie. **Disclosed (L7/L8)**: unary over a THING; the
+      comparative *-ior* is folded into the name, no degree/measure
+      (GAP-47 family). Consumed by `prop_540`. Vocabulary, no constraint.
+      Registry row ont5-perfectior. -/
+  perfectior : Thing → Prop
+
+  /-- `scitMentemAeternamEsse m` : "mind `m` knows that the mind is
+      eternal" — P5p41's *"Quamvis nesciremus mentem nostram æternam esse"*.
+      EPISTEMIC (L9): the knowledge, not the ontic `eternal`. **Reconciled
+      (L4)** with `scitSeInDeoEsseEtPerDeumConcipi` (P5p30 — a different
+      object of the same *scire*), `amorDeiIntellectualisEstAeternus`
+      (P5p33) and Pars I's `eternal : Thing → Prop`: distinct field, no
+      register tie; the epistemic field is NOT the ontic eternity (L9/L8).
+      **Disclosed (L7/L8)**: unary over the mind; the *nostram* is
+      re-indexed on `m`; the *nesciremus* is the theorem's `¬`; no
+      knowledge relation or epistemic operator exists at this layer.
+      Consumed by `prop_541`. Vocabulary, no constraint. Registry row
+      ont5-scitMentemAeternamEsse. -/
+  scitMentemAeternamEsse : Thing → Prop
+
+  /-- `pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet m`
+      : "mind `m` holds as primary piety and religion and all things which
+      were shown in Part IV to be referred to animosity and generosity" —
+      P5p41's *"pietatem tamen et religionem et absolute omnia quæ ad
+      animositatem et generositatem referri ostendimus in quarta parte,
+      prima haberemus"*. **Reconciled (L4)** with `suumUtileQuaerit`
+      (P4p20) and `exFundamentoSuumUtileQuaerendi` (P4p24 — the
+      foundation clause the demonstration invokes), `summaMentisVirtus`
+      (P4p28) and `summumMentisBonum`: distinct field, no register tie;
+      NO `pietas`, `religio`, `animositas` or `generositas` field exists in
+      the register (the 3p59s and 4p37s definitions are deferred
+      scholia). **Disclosed (L7/L8)**: unary over the mind; the whole
+      object list and the *quæ … referri ostendimus in quarta parte*
+      clause are folded into the name; *prima* (primary) is kept in the
+      name, no ordering; *absolute omnia* is the conjunction's scope, not a
+      universal argument. Consumed by `prop_541`. Vocabulary, no
+      constraint. Registry row
+      ont5-pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet. -/
+  pietatemEtReligionemEtQuaeAdAnimositatemEtGenerositatemReferunturPrimaHabet :
+    Thing → Prop
+
+  /-- `beatitudoEstVirtutisPraemium m` : "mind `m`'s blessedness is the
+      reward of virtue" — P5p42's *"Beatitudo non est virtutis præmium"*.
+      **Reconciled (L4)** with `beatitudoEstIpsaVirtus` (the P5p42 sibling —
+      distinct: the sentence's *non … sed*; neither is the other's
+      negation), `Virtus h` (P4 Definition VIII — predicated of a man, not
+      identified, L8), `virtusEst a` (P4p53 — predicated of an affect) and
+      `summaMentisVirtus`: distinct field, no register tie. **Disclosed
+      (L7/L8)**: unary over the mind; *beatitudo* and *virtutis præmium*
+      are folded into the name (no beatitudo element, no reward relation);
+      the negation *non* is the theorem's `¬`; no degree. Consumed by
+      `prop_542`. Vocabulary, no constraint. Registry row
+      ont5-beatitudoEstVirtutisPraemium. -/
+  beatitudoEstVirtutisPraemium : Thing → Prop
+
+  /-- `beatitudoEstIpsaVirtus m` : "mind `m`'s blessedness is virtue
+      itself" — P5p42's *"sed ipsa virtus"*. **Reconciled (L4)** with
+      `Virtus h` (P4 Definition VIII — a man's essence/power; distinct
+      predicate, no register tie; the *ipsa* is kept in the name),
+      `virtusEst a` (P4p53 — an affect is a virtue), `beatitudoEstVirtutisPraemium`
+      (the P5p42 sibling) and `amorDeiIntellectualis` (P5p33 — the
+      demonstration's ground): distinct field, no register tie.
+      **Disclosed (L7/L8)**: unary over the mind; the identity *beatitudo
+      = virtus* is the field's reading, NOT an equation between fields;
+      *de (...) definitionem 8 partis IV ipsa virtus est* is priced at
+      `prop_542`. Consumed by `prop_542`. Vocabulary, no constraint.
+      Registry row ont5-beatitudoEstIpsaVirtus. -/
+  beatitudoEstIpsaVirtus : Thing → Prop
+
+  /-- `gaudetBeatitudineQuiaLibidinesCoercet m` : "mind `m` rejoices in
+      blessedness because it coerces the lusts" — P5p42's *"nec eadem
+      gaudemus quia libidines coercemus"*. **Reconciled (L4)** with
+      `gaudetExAlteriusBono`/`gaudetExAlteriusMalo` (Pars III rejoicing
+      fields — distinct objects), `beatitudoEstIpsaVirtus` (the P5p42
+      sibling) and `cupiditasExRatione`: distinct field, no register tie;
+      no bare `gaudet` field exists. **Disclosed (L7/L8)**: unary over the
+      mind; *eadem* (= beatitudo) and the *quia libidines coercemus*
+      causal clause are folded into the name; the negation is the
+      theorem's `¬`; no coercion relation; no degree. Consumed by
+      `prop_542`. Vocabulary, no constraint. Registry row
+      ont5-gaudetBeatitudineQuiaLibidinesCoercet. -/
+  gaudetBeatitudineQuiaLibidinesCoercet : Thing → Prop
+
+  /-- `potestasLibidinesCoercendiExBeatitudineOritur m` : "mind `m`'s power
+      of coercing the lusts arises from blessedness" — P5p42's *"sed
+      contra quia eadem gaudemus, ideo libidines coercere possumus"* and
+      the demonstration's *"potestas libidines coercendi ex ipsa
+      beatitudine oritur"*. **Reconciled (L4)** with `oriturEx k i` (Pars
+      III — its source slot is an element; here the source is a beatitude
+      state, NOT used, disclosed), `exRationeOritur` (P4p52),
+      `majoremInAffectusPotentiamHabet` (P5p6) and
+      `minusPatiturAbAffectibusMalis` (P5p38): distinct field, no register
+      tie. **Disclosed (L7/L8)**: unary over the mind; *libidines
+      coercere* and the *quia eadem gaudemus* reason are folded into the
+      name; no coercion relation, no degree. Consumed by `prop_542`.
+      Vocabulary, no constraint. Registry row
+      ont5-potestasLibidinesCoercendiExBeatitudineOritur. -/
+  potestasLibidinesCoercendiExBeatitudineOritur : Thing → Prop
 
 /-! ## The two stated axioms of Pars V -/
 
