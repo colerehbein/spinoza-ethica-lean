@@ -6313,7 +6313,7 @@ are `(mind, god)`, `(mind, ext)`, `(mind, part1)`, `(aff1, body)`,
 `witness_227`; the full stack `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms
 ∧ Pars2Comprehension ∧ Pars2Individuation` holds
 (`witness_fullStackG`). Rows `cm2p14_witness214` … `cm2p27_witness227`,
-`cm2g66_*` (30 helper-shape rows). Disclosed: the witness is a narrow
+`cm2g66_*` (32 helper-shape rows). Disclosed: the witness is a narrow
 finite graph — satisfiability, not the text's content.
 
 **L11 (name vs conclusion).** Flags at every theorem and row: 2p14's

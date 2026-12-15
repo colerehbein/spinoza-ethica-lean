@@ -19,8 +19,9 @@ That miscategorisation could hide anywhere, so it was tested mechanically
 across all three Parts by comparing the demonstratios' relational lemmas
 against the fields actually declared in the model classes (151 fields at the
 first pass, 152 after D26's `aversatur`, 288 at the Pars IV opening, 289
-then (`nescimusAnCausaDeterminata` at the opening review), 423 after GAP-66
-(the nine GAP-66 Pars II fields incl. the three hoisted `ont3-*` fields),
+then (`nescimusAnCausaDeterminata` at the opening review), 417 at the Part V
+close, 423 after GAP-66 (417 → 423: six new Pars II fields; the three
+hoisted `ont3-*` fields already existed in Pars3World and were not new),
 **428 now** (the five GAP-67 Pars II fields `confusa`, `Falsa`,
 `formaFalsitatis`, `cognitioDurationis`, `distinguitVerumAFalso`; read
 from the `.lean` sources, never hard-coded; the script's current report
