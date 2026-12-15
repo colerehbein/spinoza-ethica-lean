@@ -1,11 +1,11 @@
 /-
   Spinoza, *Ethica* Pars V — satisfiability witness for `Pars5World`,
-  `Pars5Axioms` and the Part V propositions (P5p1–P5p18).
+  `Pars5Axioms` and the Part V propositions (P5p1–P5p28).
 
   The finding (kernel-checked): the Pars V vocabulary fields, the two
-  stated axioms and the eighteen propositions are simultaneously
+  stated axioms and the twenty-eight propositions are simultaneously
   satisfiable on one finite sixteen-element world `P5w` (the same
-  constructor shape as `P4w`), with all eighteen propositions fired
+  constructor shape as `P4w`), with all twenty-eight propositions fired
   non-vacuously.
 
   What this witness does NOT show (disclosed): it instantiates
@@ -17,8 +17,8 @@
 
   `P5w` re-states the sixteen constructors of `P4w`; the Pars
   I/II/III/IV instances are the Pars IV witness graphs re-instanted on
-  the fresh type `P5w` (disclosed), with FOUR differences (all
-  disclosed): (i) `affectioCorporis` was `False` on `P4w` and is here
+  the fresh type `P5w` (disclosed), with FOUR differences for the
+  opening block (all disclosed): (i) `affectioCorporis` was `False` on `P4w` and is here
   the narrow graph `x = changeW ∧ c = bodyW` (new graph, was False) —
   P5p4; (ii) `inEodemSubjecto` was `False` on `P4w` and is here the
   two-pair graph `(affW1, affW2)` / `(affW2, affW1)` (new graph, was
@@ -27,26 +27,61 @@
   is kept and the one pair added) — the Axioma I / P5p7 witness;
   (iv) `Amor` gains the pair `(mindW, godW)` (WIDENED FROM AN INHABITED
   GRAPH — the P4 graph is kept and the one pair added) — the P5p15/P5p16
-  witness. No graph is narrowed; no other Pars I–IV graph is altered.
+  witness. No graph is narrowed; the six further widenings of the
+  P5p19–P5p28 block are listed just below.
 
-  The 48 Pars V fields (24 from P5p1–P5p8 and 24 from P5p9–P5p18) are
-  narrow graphs (all new graphs, listed in the Pars V layer below).
+  The 62 Pars V fields (24 from P5p1–P5p8, 24 from P5p9–P5p18 and 14 from
+  P5p19–P5p28) are narrow graphs (all new graphs, listed in the Pars V
+  layer below).
+
+  The P5p19–P5p28 block adds SIX disclosed changes to the Pars I–III
+  graphs (all widening, none narrowing): (v) `eternal` gains the disjunct
+  `a = trueW` (WIDENED FROM AN INHABITED GRAPH — the Pars I graph
+  `a = godW` is kept) — the P5p23 witness; (vi) `pertinetEssentiae` was
+  `False` and is now `i = trueW ∧ m = mindW` — P5p23; (vii) `ideaOf` was
+  `False` and is now `i = trueW ∧ x = bodyW` — P5p22; (viii)
+  `CorpusHumanum` was `False` and is now `b = bodyW` — P5p22; (ix)
+  `subSpecieAeternitatis` was `False` and is now `i = trueW ∧ x = bodyW`
+  — P5p22; (x) `recordatur` was `False` and is now
+  `m = mindW ∧ y = thingW` — P5p21.
 
   Exact witness counts (relative to the Pars IV witness graphs):
-    * new Pars V field graphs: 48 (all `Pars5World` fields);
-    * existing graphs widened from `False`: 2 (`affectioCorporis`,
-      `inEodemSubjecto`);
-    * existing graphs widened from an inhabited graph: 2 (`contrarius`,
-      `Amor`);
+    * new Pars V field graphs: 62 (all `Pars5World` fields);
+    * existing graphs widened from `False`: 7 (`affectioCorporis`,
+      `inEodemSubjecto`, `pertinetEssentiae`, `ideaOf`, `CorpusHumanum`,
+      `subSpecieAeternitatis`, `recordatur`);
+    * existing graphs widened from an inhabited graph: 3 (`contrarius`,
+      `Amor`, `eternal`);
     * narrowed: 0.
+
+  Delta of the P5p19–P5p28 commit alone: 14 new Pars V field graphs; 5
+  widened from `False` (`pertinetEssentiae`, `ideaOf`, `CorpusHumanum`,
+  `subSpecieAeternitatis`, `recordatur`); 1 widened from an inhabited
+  graph (`eternal`); 0 narrowed.
+
+  Non-vacuity outside the premise's sort (itemised, P5p19–P5p28):
+  `conaturUtDeusIpsumContraAmet` is inhabited only at `(mind2W, godW)`
+  (not a mind); `mensCumCorporeAbsoluteDestruiPotest` and
+  `cupiditasCognoscendiTertioGenereExPrimoOritur` only at `mind2W` (not a
+  mind); `inquinaturInvidia` and `inquinaturZelotypia` only at
+  `(mindW, badW)` (`badW` is not God — no `IsGod`). So `witness_519`,
+  `witness_523`, `witness_528` (first limb) and `witness_520` (first two
+  limbs) are non-vacuous universe-wide but not over the premise's sort.
+  Both limbs of `witness_521` are non-vacuous over the premise's sort
+  (`imaginatur mindW thingW`, `recordatur mindW thingW`); `witness_522`
+  and `witness_523`'s existential fire at `i = trueW`.
 
   Diagonal / coarse instances (itemised): `witness_512` fires with all
   three image slots at `thingW` (`faciliusImaginiJungitur thingW thingW
   thingW`); `witness_515` uses the reflexive
   `clareEtDistincteIntelligit mindW mindW`. Both disclosed in the
-  witness docstrings and cm5 rows as well.
+  witness docstrings and cm5 rows as well. **No diagonal or reflexive
+  instance in P5p19–P5p28** (itemised for completeness): the idea/essence
+  slots are distinct elements — `ideaOf trueW bodyW`,
+  `pertinetEssentiae trueW mindW`, `subSpecieAeternitatis trueW bodyW` —
+  and the other new witness theorems fire at `mindW` with no self-pair.
 
-  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_518`
+  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_528`
   and `pars5AxiomsInhabited`.
 -/
 import Ethica.Pars5.Propositions
@@ -109,7 +144,7 @@ instance ethicaWorldP5 : EthicaWorld P5w where
   exprimit _ _                  := False
   freelyExistent a              := a = P5w.godW
   constrained a                 := a ≠ P5w.godW
-  eternal a                     := a = P5w.godW
+  eternal a                     := a = P5w.godW ∨ a = P5w.trueW
   objContinetur _ _             := False
   refertur _ _                  := False
 
@@ -125,9 +160,9 @@ instance pars2WorldP5 : Pars2World P5w where
   Cogitatio _              := True
   Extensio _               := True
   Corpus a                 := a = P5w.bodyW
-  pertinetEssentiae _ _    := False
+  pertinetEssentiae i m    := i = P5w.trueW ∧ m = P5w.mindW
   Idea a                   := a = P5w.falseW ∨ a = P5w.trueW
-  ideaOf _ _               := False
+  ideaOf i x               := i = P5w.trueW ∧ x = P5w.bodyW
   intrinsecasVeraeIdeae _  := False
   Vera a                   := a = P5w.trueW ∨ a = P5w.affW1
   duratioIndefinita _      := False
@@ -141,7 +176,7 @@ instance pars2WorldP5 : Pars2World P5w where
   afficitur _ _            := False
   percipitur _             := False
   Mens a                   := a = P5w.mindW
-  CorpusHumanum _          := False
+  CorpusHumanum b          := b = P5w.bodyW
   parsCorporis _ _         := False
   Fluidum _                := False
   Molle _                  := False
@@ -160,7 +195,7 @@ instance pars2WorldP5 : Pars2World P5w where
   cognitioTertiiGeneris _  := False
   necessarioContemplatur _ _ := False
   contingenterContemplatur _ _ := False
-  subSpecieAeternitatis _ _ := False
+  subSpecieAeternitatis i x := i = P5w.trueW ∧ x = P5w.bodyW
   involvitEssentiamDei _   := False
   cognitioEssentiaeDei _   := False
   Affirmatio _             := False
@@ -202,7 +237,7 @@ instance pars3WorldP5 : Pars3World P5w where
   simulAffecta _ _ _               := False
   afficiturMente m a               := m = P5w.mindW ∧
     (a = P5w.affW1 ∨ a = P5w.affW2)
-  recordatur _ _                   := False
+  recordatur m y                   := m = P5w.mindW ∧ y = P5w.thingW
   causaPerAccidens _ _             := False
   causaPerSe _ _                   := False
   similis y m                      := y = P5w.thingW ∧ m = P5w.mindW
@@ -530,6 +565,22 @@ instance pars5WorldP5 : Pars5World P5w where
   expersPassionum g := g = P5w.godW
   nulloLaetitiaeAutTristitiaeAffectuAfficitur g := g = P5w.godW
   ideaDeiInNobisAdequata m := m = P5w.mindW
+  conaturUtDeusIpsumContraAmet m g := m = P5w.mind2W ∧ g = P5w.godW
+  inquinaturInvidia m g := m = P5w.mindW ∧ g = P5w.badW
+  inquinaturZelotypia m g := m = P5w.mindW ∧ g = P5w.badW
+  eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g :=
+    m = P5w.mindW ∧ g = P5w.godW
+  duranteCorpore m := m = P5w.mindW
+  mensCumCorporeAbsoluteDestruiPotest m := m = P5w.mind2W
+  quoMagisResSingularesIntelligitEoMagisDeumIntelligit m := m = P5w.mindW
+  summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m :=
+    m = P5w.mindW
+  aptiorAdResTertioCognitionisGenereIntelligendum m := m = P5w.mindW
+  quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m := m = P5w.mindW
+  exTertioCognitionisGenereOriturSummaMentisAcquiescentia m := m = P5w.mindW
+  conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m := m = P5w.mindW
+  cupiditasCognoscendiTertioGenereExPrimoOritur m := m = P5w.mind2W
+  cupiditasCognoscendiTertioGenereExSecundoOritur m := m = P5w.mindW
 
 /-- The two stated Pars V axioms hold on `P5w`. `ax51` is carried by the
     single pair `(affW1, affW2)` (the `inEodemSubjecto` graph); `ax52`
@@ -548,7 +599,7 @@ instance pars5AxiomsP5 : Pars5Axioms P5w where
     rcases he with ⟨rfl, rfl⟩
     exact ⟨rfl, rfl⟩
 
-/-! ## Witness theorems (all eighteen propositions fire non-vacuously) -/
+/-! ## Witness theorems (all twenty-eight propositions fire non-vacuously) -/
 
 /-- `godW` satisfies `IsGod` on `P5w` (the base-layer `inItself`/
     `perSeConceived`/`absolutelyInfinite` graphs put only `godW` in). -/
@@ -803,6 +854,162 @@ theorem witness_518 :
       rcases hod with ⟨_, hx⟩ | ⟨hx, _⟩
       · exact P5w.noConfusion hx
       · exact P5w.noConfusion hx)
+
+/-- **P5p19 fires on `P5w`**: `mindW` loves `godW` (`Amor` pair) and
+    `conaturUtDeusIpsumContraAmet` is inhabited only at `(mind2W, godW)` —
+    `mind2W` is NOT a `Mens` (`Mens a := a = mindW`), so the negative
+    conclusion at `mindW` is non-vacuous universe-wide but the graph
+    contains no mind. -/
+theorem witness_519 :
+    ¬ conaturUtDeusIpsumContraAmet P5w.mindW P5w.godW :=
+  prop_519_quiDeumAmatNonConaturUtDeusIpsumContraAmet P5w.mindW P5w.godW rfl godW_isGod
+    ⟨rfl, Or.inr (Or.inr (Or.inr rfl))⟩
+    (fun m' g' hm hg _ => by
+      intro hc
+      have hm' : m' = P5w.mindW := hm
+      have hg' : g' = P5w.godW := hg.1.1
+      rw [hm', hg'] at hc
+      exact mindW_ne_mind2W hc.1)
+
+/-- **P5p20 fires on `P5w`**: `mindW` loves `godW`; the two staining
+    fields are inhabited only at `(mindW, badW)` — `badW` is not God (no
+    `IsGod`), so the negations at `godW` are non-vacuous only outside the
+    premise's sort; the proportional fostering field holds at
+    `(mindW, godW)`. -/
+theorem witness_520 :
+    ¬ inquinaturInvidia P5w.mindW P5w.godW ∧
+      ¬ inquinaturZelotypia P5w.mindW P5w.godW ∧
+      eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur P5w.mindW P5w.godW :=
+  prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur P5w.mindW P5w.godW rfl godW_isGod
+    ⟨rfl, Or.inr (Or.inr (Or.inr rfl))⟩
+    (fun m' g' hm hg _ => by
+      intro hq
+      have hm' : m' = P5w.mindW := hm
+      have hg' : g' = P5w.godW := hg.1.1
+      rw [hm', hg'] at hq
+      exact P5w.noConfusion hq.2)
+    (fun m' g' hm hg _ => by
+      intro hq
+      have hm' : m' = P5w.mindW := hm
+      have hg' : g' = P5w.godW := hg.1.1
+      rw [hm', hg'] at hq
+      exact P5w.noConfusion hq.2)
+    (fun m' g' hm hg _ => by
+      have hm' : m' = P5w.mindW := hm
+      have hg' : g' = P5w.godW := hg.1.1
+      exact ⟨hm', hg'⟩)
+
+/-- **P5p21 fires on `P5w`**: both limbs non-vacuous — `imaginatur
+    mindW thingW` (existing graph) and `recordatur mindW thingW` (the
+    widened Pars III graph) are inhabited, and `duranteCorpore mindW`
+    holds. -/
+theorem witness_521 :
+    (∀ x : P5w, imaginatur P5w.mindW x → duranteCorpore P5w.mindW) ∧
+      (∀ y : P5w, recordatur P5w.mindW y → duranteCorpore P5w.mindW) :=
+  prop_521_mensNihilImaginaturNecRecordaturNisiDuranteCorpore P5w.mindW rfl
+    (fun m' x' hm _ => by show m' = P5w.mindW; exact hm)
+    (fun m' y' hm _ => by show m' = P5w.mindW; exact hm)
+
+/-- **P5p22 fires on `P5w`**: the idea `trueW` (Idea) is of `bodyW`
+    (`ideaOf` widened), perceives it under the form of eternity
+    (`subSpecieAeternitatis` widened) and is in `godW` (`InGod`, via the
+    `inAnother` disjunct — `trueW ≠ godW`). -/
+theorem witness_522 :
+    ∃ i : P5w, Idea i ∧ ideaOf i P5w.bodyW ∧
+      subSpecieAeternitatis i P5w.bodyW ∧
+      InGod ⟨P5w.godW, godW_isGod⟩ i :=
+  prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit
+    P5w.godW P5w.bodyW godW_isGod rfl
+    ⟨P5w.trueW, Or.inr rfl, ⟨rfl, rfl⟩⟩
+    (fun i hi hof _ => by
+      rcases hof with ⟨hi', _⟩
+      subst hi'
+      exact ⟨rfl, rfl⟩)
+    (fun i hi => by
+      rcases hi with rfl | rfl
+      · exact Or.inl (fun h => P5w.noConfusion h)
+      · exact Or.inl (fun h => P5w.noConfusion h))
+
+/-- **P5p23 fires on `P5w`** (CONSUMING `prop_522`): the idea `trueW`
+    belongs to the essence of `mindW` (`pertinetEssentiae` widened) and
+    is eternal (`eternal` widened with `trueW`); the destruction field is
+    inhabited only at `mind2W` (not a `Mens`), so the negation at `mindW`
+    is non-vacuous only outside the premise's sort. -/
+theorem witness_523 :
+    ¬ mensCumCorporeAbsoluteDestruiPotest P5w.mindW ∧
+      ∃ i : P5w, Idea i ∧ pertinetEssentiae i P5w.mindW ∧ eternal i :=
+  prop_523_mensCumCorporeAbsoluteNonDestruitur P5w.mindW P5w.godW P5w.bodyW
+    rfl godW_isGod rfl
+    ⟨P5w.trueW, Or.inr rfl, ⟨rfl, rfl⟩⟩
+    (fun i hi hof _ => by
+      rcases hof with ⟨hi', _⟩
+      subst hi'
+      exact ⟨rfl, rfl⟩)
+    (fun i hi => by
+      rcases hi with rfl | rfl
+      · exact Or.inl (fun h => P5w.noConfusion h)
+      · exact Or.inl (fun h => P5w.noConfusion h))
+    (fun i hi hof _ => by
+      rcases hof with ⟨hi', _⟩
+      subst hi'
+      exact ⟨rfl, rfl⟩)
+    (fun i hi hpert => by
+      rcases hpert with ⟨hi', _⟩
+      subst hi'
+      exact Or.inr rfl)
+    (fun m' hm => by
+      have hm' : m' = P5w.mindW := hm
+      show ¬ (m' = P5w.mind2W)
+      intro h
+      rw [hm'] at h
+      exact mindW_ne_mind2W h)
+
+/-- **P5p24 fires on `P5w`**: `mindW` is in the proportional field's
+    graph. -/
+theorem witness_524 :
+    quoMagisResSingularesIntelligitEoMagisDeumIntelligit P5w.mindW :=
+  prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit P5w.mindW rfl
+    (fun m' hm => by show m' = P5w.mindW; exact hm)
+
+/-- **P5p25 fires on `P5w`** (CONSUMING `prop_524`): the highest-virtue
+    field at `mindW`, through the `prop_524` call. -/
+theorem witness_525 :
+    summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere P5w.mindW :=
+  prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere P5w.mindW rfl
+    (fun m' hm => by show m' = P5w.mindW; exact hm)
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+
+/-- **P5p26 fires on `P5w`**: `aptior` at `mindW` is inhabited and the
+    proportional desire field holds there. -/
+theorem witness_526 :
+    quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere P5w.mindW :=
+  prop_526_quoMensAptiorEoMagisCupitTertioGenereIntelligere P5w.mindW rfl rfl
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+
+/-- **P5p27 fires on `P5w`** (CONSUMING `prop_525`): the acquiescence
+    field at `mindW`, through the `prop_525` call. -/
+theorem witness_527 :
+    exTertioCognitionisGenereOriturSummaMentisAcquiescentia P5w.mindW :=
+  prop_527_exTertioCognitionisGenereOriturSummaMentisAcquiescentia P5w.mindW rfl
+    (fun m' hm => by show m' = P5w.mindW; exact hm)
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
+
+/-- **P5p28 fires on `P5w`**: the striving/desire is inhabited at
+    `mindW`, the "from the first" field only at `mind2W` (not a `Mens` —
+    so the negation at `mindW` is non-vacuous only outside the premise's
+    sort), and the "from the second" field at `mindW`. -/
+theorem witness_528 :
+    ¬ cupiditasCognoscendiTertioGenereExPrimoOritur P5w.mindW ∧
+      cupiditasCognoscendiTertioGenereExSecundoOritur P5w.mindW :=
+  prop_528_cupiditasTertioGenereExPrimoNonOriturExSecundoOritur P5w.mindW rfl rfl
+    (fun m' hm _ => by
+      have hm' : m' = P5w.mindW := hm
+      show ¬ (m' = P5w.mind2W)
+      intro h
+      rw [hm'] at h
+      exact mindW_ne_mind2W h)
+    (fun m' hm _ => by show m' = P5w.mindW; exact hm)
 
 /-- The two stated Pars V axioms are jointly satisfied on `P5w`
     (`pars5AxiomsP5`), kernel-checked. -/

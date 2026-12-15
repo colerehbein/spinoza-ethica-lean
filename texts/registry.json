@@ -17132,12 +17132,250 @@
       },
       "elwes": {
         "file": "texts/en_part5_elwes.txt",
-        "incipit": "No one can hate God."
+        "incipit": "The idea of God which is in us is adequate and perfect"
       },
       "status": "proved",
       "gaps": [],
       "pars": 5,
       "notes": "P5p18 vocabulary field (`ideaDeiInNobisAdequata m`: the idea of God which is in us is adequate and perfect). **Vocabulary, not an axiom.** Reconciled (L4) with `deiCognitio` (P4p28), `deumCognoscit` (P4p28), `IdeaAdequata` (Pars II D4) and `Vera` (2p32): distinct, no register tie. *in nobis* carried by the unary predicate over the person `m`; *perfecta* folded in with *adaequata*; the idea is not a separate element (L7/L8 disclosed). Consumed by `prop_518`. ALSO reconciled with Pars II's `cognitioEssentiaeDei` (2p46's subject; mechanised `prop_246_cognitionOfDeiEssentiaAdequate` / `prop_247_mindKnowsDeiEssentiam`) — which 5p18's own demonstratio cites as ground — distinct: mind-indexed unary `ideaDeiInNobisAdequata m` vs the existential cognition-of-God's-essence idiom. NOTE the 2p46 precedent left *et perfecta* UNENCODED ('NOT faked'); here *perfecta* is folded into the name as a label of the composite phrase, NOT a separate perfection predicate."
+    },
+    {
+      "id": "ont5-conaturUtDeusIpsumContraAmet",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.conaturUtDeusIpsumContraAmet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "conari non potest ut Deus ipsum contra amet"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "cannot endeavour that God should love him in return"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p19 vocabulary field (`conaturUtDeusIpsumContraAmet m g`: `m` strives that God `g` love `m` in return). **Vocabulary, not an axiom.** Reconciled (L4) with `conatus c x` (Pars III), the `conatusAd-*` target family, `cupit m x` and `Amor m g`: distinct, no register statement ties them. **Disclosed (L7/L8)**: the *ut* clause folded into the name; *contra* (\"in return\") in the name; the embedded reciprocal love is NOT asserted and NOT identified with `Amor g m`; binary over (mind, God), not an element-level conatus relation. Consumed by `prop_519`."
+    },
+    {
+      "id": "ont5-inquinaturInvidia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.inquinaturInvidia",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "invidiæ affectu maculari nequit"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "cannot be stained by the emotion envy"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p20 vocabulary field (`inquinaturInvidia m g`: the love of `m` towards God `g` is stained by the affect of envy). **Vocabulary, not an axiom.** Reconciled (L4) with `invidet x y` (P3p55), the affect definitions (P3 affect def XXIII, *Invidia*), `Amor m g` and the sibling `inquinaturZelotypia`: distinct, no register tie. **Disclosed (L8)**: binary over (mind, God) — the love towards God whose staining is at issue is folded into the name; the negation *neque* is the theorem's `¬`, not the field. Consumed by `prop_520`."
+    },
+    {
+      "id": "ont5-inquinaturZelotypia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.inquinaturZelotypia",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "zelotypiæ affectu"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "nor by the emotion of jealousy"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p20 vocabulary field (`inquinaturZelotypia m g`: the love of `m` towards God `g` is stained by the affect of jealousy). **Vocabulary, not an axiom.** Reconciled (L4) with the sibling `inquinaturInvidia` (distinct, not its negation), `invidet` (P3p55) and `prop_335_zelotypiaOdium` (P3p35, mechanised; conclusion is the love/hate/jealousy configuration, NOT this staining predicate): distinct, no register tie. **Disclosed (L7/L8)**: the text's cross-reference (*definitionem zelotypiæ, quam vide in scholio propositionis 35 partis III*; 3p35n deferred) is priced in the bridge, the definition NOT mechanised as a field; binary over (mind, God), the love folded; the negation is the theorem's `¬`. Consumed by `prop_520`."
+    },
+    {
+      "id": "ont5-eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "eo magis fovetur quo plures homines eodem amoris vinculo"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "it is the more fostered, in proportion as we conceive a greater number of men"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p20 vocabulary field (`eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g`: the love of `m` towards God `g` is the more fostered the more men it imagines joined to God by the same bond of love). **Vocabulary, not an axiom.** Reconciled (L4) with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur` (P5p16), `Amor m g`, `imaginatur m y` (Pars III), `frequentiorSeuSaepiusViget` (P5p11) and `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (P5p15): distinct, no register tie. **Disclosed (L7/L8)**: the proportional *eo magis quo* folded into the name, no degree (GAP-47 family); *plures homines* carried by the name (no quantifier/counting); *eodem amoris vinculo* in the name; binary over (mind, God). Consumed by `prop_520`."
+    },
+    {
+      "id": "ont5-duranteCorpore",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.duranteCorpore",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "nisi durante corpore"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "while the body endures"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p21 vocabulary field (`duranteCorpore m`: mind `m` exists only during its body — the ablative absolute *durante corpore* indexed on the mind). **Vocabulary, not an axiom.** Reconciled (L4) with `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit` (P3p11): distinct, no register tie. **Disclosed (L8)**: unary over the mind, the body element folded into the name (no body argument); a CONDITION on imagining/remembering (the theorem's implication), not a claim that the body always lasts; the *non* of *non … nisi* is the theorem's `→`/`¬`. Consumed by `prop_521`."
+    },
+    {
+      "id": "ont5-mensCumCorporeAbsoluteDestruiPotest",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.mensCumCorporeAbsoluteDestruiPotest",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Mens humana non potest cum corpore absolute destrui"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The human mind cannot be absolutely destroyed with the body"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p23 vocabulary field (`mensCumCorporeAbsoluteDestruiPotest m`: mind `m` can be absolutely destroyed with the body). **Vocabulary, not an axiom.** Reconciled (L4) with `destruit e x` (Pars III) and `duranteCorpore` (P5p21): distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind — *cum corpore* and *absolute* folded into the name, no body argument; the negation *non potest* is the theorem's `¬`; *absolute* is not a degree/modal operator (GAP-33 family). Consumed by `prop_523`."
+    },
+    {
+      "id": "ont5-quoMagisResSingularesIntelligitEoMagisDeumIntelligit",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.quoMagisResSingularesIntelligitEoMagisDeumIntelligit",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo magis res singulares intelligimus eo magis Deum intelligimus"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The more we understand particular things, the more do we understand God"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p24 vocabulary field (`quoMagisResSingularesIntelligitEoMagisDeumIntelligit m`: the more `m` understands singular things, the more it understands God). **Vocabulary, not an axiom.** Reconciled (L4) with `intelligit m x` (P4p26/P4p28), `deumCognoscit m` (P4p28), `deiCognitio c` (P4p28), `ResSingularis x` (Pars II) and P5p15's proportional field: distinct, no register tie. **Disclosed (L7/L8)**: the proportional *quo magis … eo magis* folded into the name, no degree (GAP-47 family); the text's *intelligimus* indexed on `m`; *res singulares* universal folded in. Consumed by `prop_524` (and `prop_525`/`prop_527` through it)."
+    },
+    {
+      "id": "ont5-summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Summus mentis conatus summaque virtus est res intelligere tertio cognitionis genere"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The highest endeavour of the mind, and the highest virtue is to understand things by the third kind of knowledge"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p25 vocabulary field (`summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m`: `m`'s highest striving and highest virtue is to understand things by the third kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `summaMentisVirtus m` (P4p28), `deumCognoscit m`, `conatus c x` (P3p6–P3p7), the `conatusAd-*` family, `cognitioTertiiGeneris x` (Pars II) and `intelligit m x`: distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; *summus*/*summa* and *tertio cognitionis genere* kept in the name; the *res* universal and the *conatus = virtus = intelligere* equation folded, no definitional equation committed. Consumed by `prop_525` (and `prop_527` through it)."
+    },
+    {
+      "id": "ont5-aptiorAdResTertioCognitionisGenereIntelligendum",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.aptiorAdResTertioCognitionisGenereIntelligendum",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo mens aptior est ad res tertio cognitionis genere intelligendum"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "In proportion as the mind is more capable of understanding things by the third kind of knowledge"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p26 vocabulary field (`aptiorAdResTertioCognitionisGenereIntelligendum m`: `m` is more apt for understanding things by the third kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` / `corpusMinusAptumReddit` (P4p38), `intelligit m x` (P4p26), `cognitioTertiiGeneris x` (Pars II) and `potestasEfficiendiPerLegesSuaeNaturae` (Pars IV): distinct, no register tie. **Disclosed (L7/L8)**: the comparative *aptior* kept in the name, no degree (GAP-47 family); the gerundive clause folded in; unary over the mind. Consumed by `prop_526`."
+    },
+    {
+      "id": "ont5-quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "eo magis cupit res eodem hoc cognitionis genere intelligere"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "it desires more to understand things by that kind"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p26 vocabulary field (`quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m`: the more apt `m` is, the more it desires to understand things by that same kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `cupit m x` (Pars III), `Cupiditas` (3ad1 `def`), the premise field `aptiorAdResTertioCognitionisGenereIntelligendum`, `cupiditasExRatione` (P4p63) and 5p28's fields: distinct, no register tie. **Disclosed (L7/L8)**: the *quo … eo* proportional folded into the name, no degree (GAP-47 family); the *eodem hoc cognitionis genere* anaphora in the name; unary over the mind — the object is not a `Thing` argument (not `cupit m x`). Consumed by `prop_526`."
+    },
+    {
+      "id": "ont5-exTertioCognitionisGenereOriturSummaMentisAcquiescentia",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.exTertioCognitionisGenereOriturSummaMentisAcquiescentia",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Ex hoc tertio cognitionis genere summa quæ dari potest mentis acquiescentia, oritur"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "From this third kind of knowledge arises the highest possible mental acquiescence"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p27 vocabulary field (`exTertioCognitionisGenereOriturSummaMentisAcquiescentia m`: from the third kind of knowledge arises the highest acquiescence of mind `m` that can be given). **Vocabulary, not an axiom.** Reconciled (L4) with `summaAcquiescentia a` (P4p52), `AcquiescentiaInSeIpso` (3ad25 `def`), `exRationeOritur a` (P4p52), `oriturEx k i` (P3p3), `cognitioTertiiGeneris x` (Pars II) and `deiCognitio` (P4p28): distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; `oriturEx` NOT used — its source slot is an element while the source here is a cognition kind (disclosed); *summa quæ dari potest* kept in the name, no degree (GAP-47 family). Consumed by `prop_527`."
+    },
+    {
+      "id": "ont5-conatusSeuCupiditasCognoscendiResTertioCognitionisGenere",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.conatusSeuCupiditasCognoscendiResTertioCognitionisGenere",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Conatus seu cupiditas cognoscendi res tertio cognitionis genere"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The endeavour or desire to know things by the third kind of knowledge"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p28 vocabulary field (`conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m`: `m`'s striving, or desire, to know things by the third kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `conatus c x` (Pars III), the `conatusAd-*` family, `Cupiditas` (3ad1 `def`), `cupit m x`, `cognitioTertiiGeneris x` (Pars II) and the two origin fields of P5p28: distinct, no register tie. **Disclosed (L7/L8)**: the *seu* synonymy (*conatus seu cupiditas*) folded into one unary predicate (not a disjunction); unary over the mind, the *res … tertio cognitionis genere* clause folded in. Consumed by `prop_528`."
+    },
+    {
+      "id": "ont5-cupiditasCognoscendiTertioGenereExPrimoOritur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.cupiditasCognoscendiTertioGenereExPrimoOritur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "oriri non potest ex primo"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "cannot arise from the first"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p28 vocabulary field (`cupiditasCognoscendiTertioGenereExPrimoOritur m`: `m`'s desire to know things by the third kind arises from the first kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `oriturEx k i` (P3p3), `cognitioPrimiGeneris x` (Pars II), the sibling `cupiditasCognoscendiTertioGenereExSecundoOritur` (distinct, not its negation) and the subject field: distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind; `oriturEx` NOT used — its source slot is a `Thing` element whereas the source here is a cognition KIND (disclosed); *ex primo cognitionis genere* folded into the name; the negation *non potest* is the theorem's `¬`. Consumed by `prop_528`."
+    },
+    {
+      "id": "ont5-cupiditasCognoscendiTertioGenereExSecundoOritur",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars5.cupiditasCognoscendiTertioGenereExSecundoOritur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "at quidem ex secundo cognitionis genere"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "but from the second kind of knowledge"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p28 vocabulary field (`cupiditasCognoscendiTertioGenereExSecundoOritur m`: `m`'s desire to know things by the third kind arises from the second kind of knowledge). **Vocabulary, not an axiom.** Reconciled (L4) with `oriturEx k i` (P3p3), `cognitioSecundiGeneris x` (Pars II), the sibling `cupiditasCognoscendiTertioGenereExPrimoOritur` (distinct, not its negation) and the subject field: distinct, no register tie. **Disclosed (L7/L8)**: unary over the mind, `oriturEx` not used (source is a cognition kind, not an element — same disclosure as the sibling); the affirmative *at quidem* is the theorem's second conjunct. Consumed by `prop_528`."
     },
     {
       "id": "5a1",
@@ -17520,6 +17758,196 @@
       "notes": "`prop_518_nemoDeumOdioHabere` (Pars5/Propositions.lean): `¬ Odium m g` from `Mens m`, `IsGod g`, `ideaDeiInNobisAdequata m` via one §5 bridge `hnonodium` (pricing 2p46, 2p47, 3p3, 3p59, affect def 7). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L8)**: one new unary field `ideaDeiInNobisAdequata` (reconciled with `deiCognitio`, `deumCognoscit`, `IdeaAdequata`, `Vera`; *in nobis* over the person, *perfecta* folded in, idea not a separate element). Conclusion uses the EXISTING Pars III `Odium` with `IsGod g` (no type shift: *Deum odio habere* = `Odium m g`). **No CONSUMED claim**: 2p46, 2p47, 3p3, 3p59, affect def 7 priced in `hnonodium`. **L11 flagged**: name states no one can hate God; conclusion is `¬ Odium m g` at the given mind and God. **Deferred: 5p18c, 5p18n** (corollary and scholium). NOTE 2p46/2p47 ARE mechanised (`prop_246_cognitionOfDeiEssentiaAdequate`, `prop_247_mindKnowsDeiEssentiam`) and no call is made because their existential `cognitioEssentiaeDei`/`IdeaAdequata` conclusion does not match the mind-indexed `ideaDeiInNobisAdequata m` (as with the other P5 non-call disclosures)."
     },
     {
+      "id": "5p19",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_519_quiDeumAmatNonConaturUtDeusIpsumContraAmet",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Qui Deum amat, conari non potest ut Deus ipsum contra amet."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "He, who loves God, cannot endeavour that God should love him in return."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_519_quiDeumAmatNonConaturUtDeusIpsumContraAmet` (Pars5/Propositions.lean): `¬ conaturUtDeusIpsumContraAmet m g` from `Mens m`, `IsGod g`, `Amor m g` via one §5 bridge `hnonconatur` (pricing 5p17c — the DEFERRED corollary — 3p19 and 3p28). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: one new binary (mind, God) field `conaturUtDeusIpsumContraAmet` (reconciled with `conatus`, the `conatusAd-*` family, `cupit`, `Amor`; *ut* clause and *contra* folded in; the embedded reciprocal love NOT asserted, not identified with `Amor g m`). **No CONSUMED claim (disclosed)**: 5p17c is a deferred row; 3p19 and 3p28 are mechanised (`prop_319_amatum`, `prop_328_promovereAmovere`) and NOT called — their conclusions (the love/absence affect configuration; the promote/remove conatus pair) are not the reductio step priced here (`hnonconatur`). **L11 flagged**: name states that he who loves God cannot strive that God love him in return; conclusion is `¬ conaturUtDeusIpsumContraAmet m g`. No scholium/corollary at P5p19 (verified)."
+    },
+    {
+      "id": "5p20",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Hic erga Deum amor neque invidiæ neque zelotypiæ affectu inquinari potest sed eo magis fovetur quo plures homines eodem amoris vinculo cum Deo junctos imaginamur."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "This love towards God cannot be stained by the emotion of envy or jealousy : contrariwise, it is the more fostered, in proportion as we conceive a greater number of men to be joined to God by the same bond of love."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur` (Pars5/Propositions.lean): `¬ inquinaturInvidia m g ∧ ¬ inquinaturZelotypia m g ∧ eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g` from `Mens m`, `IsGod g`, `Amor m g` via three §5 bridges `hinvidia`/`hzelotypia`/`hfovetur` (pricing 4p28, 4p36, 4p37, affect def 23, 5p18, the 3p35s zelotypia definition, 3p31). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: three new binary (mind, God) fields `inquinaturInvidia`, `inquinaturZelotypia` (reconciled with `invidet` and `prop_335_zelotypiaOdium`; the love folded into the names, negation is the theorem's `¬`) and `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur` (reconciled with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur`, `imaginatur`, `frequentiorSeuSaepiusViget`, P5p15's proportional; proportional/*plures*/*eodem vinculo* folded in, no counting or degree — GAP-47 family). `Amor` is the EXISTING Pars III relation. **No CONSUMED claim (disclosed)**: `prop_518` is mechanised (*per propositionem 18 hujus*) but NOT called — its conclusion `¬ Odium m g` is not the jealousy step priced here (`hzelotypia`); `prop_428`/`prop_436`/`prop_437` (4p28/4p36/4p37) are mechanised and not called — their conclusions are not the envy/jealousy steps; `prop_331_constantiaFluctuatio` (3p31) is mechanised and not called — its conclusion is not the *eo magis foveri* step (`hfovetur`). **L11 flagged**: name states the love is neither stained by envy nor jealousy; conclusion conjoins the two negations with the fostering field. **Deferred: 5p20n** (scholium)."
+    },
+    {
+      "id": "5p21",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_521_mensNihilImaginaturNecRecordaturNisiDuranteCorpore",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Mens nihil imaginari potest neque rerum præteritarum recordari nisi durante corpore."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The mind can only imagine anything, or remember what is past, while the body endures."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_521_mensNihilImaginaturNecRecordaturNisiDuranteCorpore` (Pars5/Propositions.lean): `(∀ x, imaginatur m x → duranteCorpore m) ∧ (∀ y, recordatur m y → duranteCorpore m)` from `Mens m` via two §5 bridges `himag`/`hrec` (pricing 2p8c, 2p26, 2p17s, 2p18s). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: one new unary field `duranteCorpore` (the ablative absolute indexed on the mind; reconciled with `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit` (P3p11); body folded into the name). `imaginatur` and `recordatur` are the EXISTING Pars III fields, reused unchanged (no type shift); the universal *nihil* is the theorem's `∀`. **Not carried (disclosed)**: *rerum præteritarum* is the `y` of `recordatur m y` (no separate past-thing predicate). **No CONSUMED claim**: 2p8c, 2p26, 2p17s, 2p18s are not mechanised (none is a callable theorem); all priced in `himag`/`hrec`. **L11 flagged**: name states the mind imagines/remembers nothing except during the body; conclusion is the two conditionals at `m`. No scholium/corollary at P5p21 (verified)."
+    },
+    {
+      "id": "5p22",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "In Deo tamen datur necessario idea quæ hujus et illius corporis humani essentiam sub æternitatis specie exprimit."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "Nevertheless in God there is necessarily an idea, which expresses the essence of this or that human body under the form of eternity."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (Pars5/Propositions.lean): `∃ i, Idea i ∧ ideaOf i b ∧ subSpecieAeternitatis i b ∧ InGod ⟨g, hg⟩ i` from `IsGod g`, `CorpusHumanum b` via three §5 hypotheses `hexist`/`hspecies`/`hinDeo` (pricing 1p25, 1p34 = A4, 1p16, 2p3, the *sub æternitatis specie* clause and the *in Deo* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary: NO new field** — `Idea`, `ideaOf` (Pars II), `subSpecieAeternitatis` (2p44c2's field, same phrase, reused with role disclosed: the 2p44c2 `cognitioSecundiGeneris r` condition is NOT re-asserted) and `InGod` (Pars I) are EXISTING (L4). **Disclosed (L7/L8)**: the demonstration's verb *exprimit* is folded into `ideaOf` + `subSpecieAeternitatis`, NOT a separate Pars I `exprimit` call (whose Pars I use is mode→attribute — no type-shift). **No CONSUMED claim (disclosed)**: 1p25 (`prop_25_essenceCause`), 1p16 (`prop_16_exNecessitateDivinae`) and 2p3 (`prop_23_ideasOfFollowers`) are mechanised and NOT called — the Part's Proposition layer imports only `Ethica.Pars5.Definitions` (no Part imports another Part's Propositions, verified) and none of their conclusions is the *sub æternitatis specie* clause (`hspecies`). **L11 flagged**: name states the existence of the idea under the form of eternity; conclusion is the existential over ideas at `b`. No scholium/corollary at P5p22 (verified)."
+    },
+    {
+      "id": "5p23",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_523_mensCumCorporeAbsoluteNonDestruitur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Mens humana non potest cum corpore absolute destrui sed ejus aliquid remanet quod æternum est."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The human mind cannot be absolutely destroyed with the body, but there remains of it something which is eternal."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_523_mensCumCorporeAbsoluteNonDestruitur` (Pars5/Propositions.lean): `¬ mensCumCorporeAbsoluteDestruiPotest m ∧ ∃ i, Idea i ∧ pertinetEssentiae i m ∧ eternal i` from `Mens m`, `IsGod g`, `CorpusHumanum b`, 5p22's pass-through hypotheses (`hexist`, `hspecies`, `hinDeo`) and three bridges `hpertinet`/`haeternum`/`hnondestruitur` (pricing 2p13, 2p8c, the *æterna necessitate* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** and **CONSUMES `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (real call, *per propositionem præcedentem*, twice)** — DUAL label PACKAGING+CONSUMES (the 4p56 / P5p7 precedent). **Vocabulary (L4/L8)**: one new unary field `mensCumCorporeAbsoluteDestruiPotest` (reconciled with `destruit`, `duranteCorpore`; *cum corpore* and *absolute* folded in, negation is the theorem's `¬`); conclusion REUSES Pars II's `pertinetEssentiae` and Pars I's `eternal` (Def. VIII) — no new field for \"eternal\"; `Idea` is Pars II's. **No other CONSUMED claim**: `prop_213_mindObjectIsBody` (2p13) gives the CONVERSE direction (`pertinetEssentiae i m → ideaOf i b`) and is not called (priced in `hpertinet`); 2p8c is unmechanised (`hnondestruitur`); no mind–body relation field links `m` and `b` (disclosed). **L11 flagged**: name states the mind's indefectibility and eternal remainder; conclusion conjoins the negated destruction field with the existential. **Deferred: 5p23n** (scholium, including *sentimus experimurque nos æternos esse*)."
+    },
+    {
+      "id": "5p24",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo magis res singulares intelligimus eo magis Deum intelligimus."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The more we understand particular things, the more do we understand God."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (Pars5/Propositions.lean): `quoMagisResSingularesIntelligitEoMagisDeumIntelligit m` from `Mens m` via one §5 bridge `hpatet` (pricing 1p25c, the *Patet ex corollario propositionis 25 partis I*). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: one new unary field `quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (reconciled with `intelligit`, `deumCognoscit`, `deiCognitio`, `ResSingularis`, P5p15's proportional; *quo magis … eo magis* folded in, no degree — GAP-47 family; *intelligimus* indexed on `m`; *res singulares* universal folded in). **No CONSUMED claim (disclosed)**: 1p25c is mechanised (`prop_25c`, `prop_25c_modiExprimunt`) and NOT called — their conclusions are the Mode/expression classification, not the proportional understanding step (`hpatet`). **L11 flagged**: name states the proportional; conclusion is the field at `m`. No scholium/corollary at P5p24 (verified)."
+    },
+    {
+      "id": "5p25",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Summus mentis conatus summaque virtus est res intelligere tertio cognitionis genere."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The highest endeavour of the mind, and the highest virtue is to understand things by the third kind of knowledge."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere` (Pars5/Propositions.lean): `summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m` from `Mens m`, `hpatet` (5p24's bridge) and one §5 bridge `hsummus` (pricing 2p40s2, 4p28, 4d8, 3p7). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** and **CONSUMES `prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (real call, *per propositionem præcedentem*)** — DUAL label PACKAGING+CONSUMES. **Vocabulary (L4/L7/L8)**: one new unary field `summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere` (reconciled with `summaMentisVirtus`, `deumCognoscit`, `conatus`, the `conatusAd-*` family, `cognitioTertiiGeneris`, `intelligit`; *summus*/*summa* and *tertio cognitionis genere* kept in the name; *res* universal and the *conatus = virtus = intelligere* equation folded, no definitional equation committed). **No other CONSUMED claim (disclosed)**: 2p40s2 unmechanised; 4p28 (`prop_428`), 4d8 (`Virtus`, a `def`) and 3p7 (`prop_37_conatusEstEssentia`) are mechanised and not called — their conclusions are not the highest-virtue-as-third-kind step (`hsummus`). **L11 flagged**: name states the highest striving and virtue; conclusion is the field at `m`. No scholium/corollary at P5p25 (verified)."
+    },
+    {
+      "id": "5p26",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_526_quoMensAptiorEoMagisCupitTertioGenereIntelligere",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Quo mens aptior est ad res tertio cognitionis genere intelligendum, eo magis cupit res eodem hoc cognitionis genere intelligere."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "In proportion as the mind is more capable of understanding things by the third kind of knowledge, it desires more to understand things by that kind."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_526_quoMensAptiorEoMagisCupitTertioGenereIntelligere` (Pars5/Propositions.lean): `quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m` from `Mens m`, `aptiorAdResTertioCognitionisGenereIntelligendum m` and one §5 bridge `hcupit` (pricing the *Patet*, the *determinatam concipimus* step and affect def 1). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: two new unary fields `aptiorAdResTertioCognitionisGenereIntelligendum` (reconciled with `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`, `corpusMinusAptumReddit`, `intelligit`, `cognitioTertiiGeneris`, `potestasEfficiendiPerLegesSuaeNaturae`; *aptior* in the name, no degree — GAP-47 family) and `quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere` (reconciled with `cupit`, `Cupiditas`, `cupiditasExRatione`; the *quo … eo* proportional folded in; unary over the mind, the object is not a `Thing` argument — not `cupit m x`, disclosed). **No CONSUMED claim**: no proposition is cited (only affect def 1); the *Patet* step is priced in `hcupit`. **L11 flagged**: name states the desire proportioned to aptness; conclusion is the proportional field at `m`. No scholium/corollary at P5p26 (verified)."
+    },
+    {
+      "id": "5p27",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_527_exTertioCognitionisGenereOriturSummaMentisAcquiescentia",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Ex hoc tertio cognitionis genere summa quæ dari potest mentis acquiescentia, oritur."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "From this third kind of knowledge arises the highest possible mental acquiescence."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_527_exTertioCognitionisGenereOriturSummaMentisAcquiescentia` (Pars5/Propositions.lean): `exTertioCognitionisGenereOriturSummaMentisAcquiescentia m` from `Mens m`, `hpatet`, `hsummus` (5p25's pass-through hypotheses) and one §5 bridge `horitur` (pricing 4p28, 5p24, affect def 2, 2p43, affect def 25). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** and **CONSUMES `prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere` (real call, *per propositionem 25 hujus*)** — DUAL label PACKAGING+CONSUMES. **Vocabulary (L4/L7/L8)**: one new unary field `exTertioCognitionisGenereOriturSummaMentisAcquiescentia` (reconciled with `summaAcquiescentia` (P4p52), `AcquiescentiaInSeIpso` (3ad25 `def`), `exRationeOritur` (P4p52), `oriturEx` (P3p3), `cognitioTertiiGeneris`, `deiCognitio`; `oriturEx` NOT used — its source slot is an element while the source here is a cognition kind, disclosed; *summa quæ dari potest* kept in the name, no degree — GAP-47 family). **No other CONSUMED claim (disclosed)**: `prop_524` is mechanised and cited (*per propositionem 24 hujus*) but not called separately — already consumed inside the `prop_525` call; the virtue-magnitude step is priced in `horitur`; `prop_428` (4p28) mechanised, not called — its conclusion is the highest good/virtue pair, not the acquiescence step; 2p43 mechanised (`prop_243_trueIdeaKnowsItself`), not called — its conclusion is the idea-of-itself adequacy step (`horitur`). **L11 flagged**: name states that the highest acquiescence arises from the third kind; conclusion is the field at `m`. No scholium/corollary at P5p27 (verified)."
+    },
+    {
+      "id": "5p28",
+      "kind": "proposition",
+      "lean": "Ethica.Pars5.prop_528_cupiditasTertioGenereExPrimoNonOriturExSecundoOritur",
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Conatus seu cupiditas cognoscendi res tertio cognitionis genere oriri non potest ex primo, at quidem ex secundo cognitionis genere."
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "The endeavour or desire to know things by the third kind of knowledge cannot arise from the first, but from the second kind of knowledge."
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-65"
+      ],
+      "pars": 5,
+      "notes": "`prop_528_cupiditasTertioGenereExPrimoNonOriturExSecundoOritur` (Pars5/Propositions.lean): `¬ cupiditasCognoscendiTertioGenereExPrimoOritur m ∧ cupiditasCognoscendiTertioGenereExSecundoOritur m` from `Mens m`, `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m` via two §5 bridges `hprimo`/`hsecundo` (pricing the *per se patet*, 2p40s2 and affect def 1). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: three new unary fields `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere` (reconciled with `conatus`, `conatusAd-*`, `Cupiditas`, `cupit`, `cognitioTertiiGeneris`; *seu* synonymy folded into one predicate, not a disjunction), `cupiditasCognoscendiTertioGenereExPrimoOritur` and `cupiditasCognoscendiTertioGenereExSecundoOritur` (siblings, distinct, neither the other's negation; each reconciled with `oriturEx`, `cognitioPrimiGeneris`/`cognitioSecundiGeneris`; `oriturEx` NOT used — its source slot is an element, here the source is a cognition KIND, disclosed). **No CONSUMED claim**: 2p40s2 is unmechanised and affect def 1 is a `def`; the *per se patet* step is priced in the two bridges. **L11 flagged**: name states the desire's cannot/can arise; conclusion conjoins the two origin fields. No scholium/corollary at P5p28 (verified)."
+    },
+    {
       "id": "5p3c",
       "kind": "corollary",
       "lean": null,
@@ -17671,6 +18099,40 @@
       "gaps": [],
       "pars": 5,
       "notes": "Scholium of Prop. V.18 — quoted, not formalised. *At objici potest quod dum Deum omnium rerum causam intelligimus, eo ipso Deum tristitiæ causam consideramus* (Elwes: 'It may be objected that, as we understand God as the cause of all things, we by that very fact regard God as the cause of pain'). Cross-references as the Latin gives: P5p3 (*per propositionem 3 hujus*) and P3p59 (*propositionem 59 partis III*). NOT mechanised: quoted with its cross-references. Registry row 5p18n."
+    },
+    {
+      "id": "5p20n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Possumus hoc eodem modo ostendere nullum dari affectum qui huic amori directe sit contrarius"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "We can in the same way show, that there is no emotion directly contrary to this love"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.20 — quoted, not formalised. *Possumus hoc eodem modo ostendere nullum dari affectum qui huic amori directe sit contrarius, a quo hic ipse amor possit destrui atque adeo concludere possumus hunc erga Deum amorem omnium affectuum est constantissimum nec quatenus ad corpus refertur, posse destrui nisi cum ipso corpore.* (Elwes: 'We can in the same way show, that there is no emotion directly contrary to this love, whereby this love can be destroyed; therefore we may conclude, that this love towards God is the most constant of all the emotions, and that, in so far as it is referred to the body, it cannot be destroyed, unless the body be destroyed also.'). It then lists the five heads of the mind's power over the affects (I knowledge of the affects; II separating the affect from the thought of the external cause; III the time-relation of understood things; IV the number of causes; V the order of the affects) and the *animi ægritudines* passage. Cross-references as the Latin gives: P5p4 (+ its scholium), P5p2 (+ 5p4 scholium), P5p7, P5p9, P5p11, P5p10 scholium, P5p12, P5p13, P5p14, P5p15, P5p16, P5p3 (+ 5p4 scholium), P5p4, P5p5 partis IV (*propositionem 5 partis IV*), P2p45, P2p47 scholium, P3p1, P3p3. NOT mechanised: prose; quoted with its cross-references. Registry row 5p20n."
+    },
+    {
+      "id": "5p23n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica5_la.txt",
+        "incipit": "Est uti diximus hæc idea quæ corporis essentiam sub specie æternitatis exprimit"
+      },
+      "elwes": {
+        "file": "texts/en_part5_elwes.txt",
+        "incipit": "This idea, which expresses the essence of the body under the form of eternity, is, as we have said, a certain mode of thinking"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 5,
+      "notes": "Scholium of Prop. V.23 — quoted, not formalised. Opening: *Est uti diximus hæc idea quæ corporis essentiam sub specie æternitatis exprimit, certus cogitandi modus qui ad mentis essentiam pertinet quique necessario æternus est.* (Elwes: 'This idea, which expresses the essence of the body under the form of eternity, is, as we have said, a certain mode of thinking, which belongs to the essence of the mind, and is necessarily eternal.'). It contains the *sentimus experimurque nos æternos esse* sentence (*At nihilominus sentimus experimurque nos æternos esse. Nam mens non minus res illas sentit quas intelligendo concipit quam quas in memoria habet. Mentis enim oculi quibus res videt observatque, sunt ipsæ demonstrationes.* — Elwes: 'But, notwithstanding, we feel and know that we are eternal. For the mind feels those things that it conceives by understanding, no less than those things that it remembers. For the eyes of the mind, whereby it sees and observes things, are none other than proofs.') and the *non recordemur nos ante corpus exstitisse* discussion. **The *experimur* sentence is in this scholium, not in the proposition, so it is ROWED DEFERRED and not mechanised** (no `experimur` field was added). Cross-references as the Latin gives: none explicit (*uti diximus* refers back to the proposition). NOT mechanised: quoted. Registry row 5p23n."
     },
     {
       "id": "cm5_witness501",
@@ -17880,6 +18342,116 @@
       "gaps": [],
       "pars": 5,
       "notes": "P5p18 fires on P5w: mindW's ideaDeiInNobisAdequata holds, godW satisfies IsGod; Odium mindW godW is nowhere in the Odium graph (only mindW/badW and mind2W/mindW), so ¬ Odium mindW godW holds. New graph: ideaDeiInNobisAdequata at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness519",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_519",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p519 fires on P5w: Amor mindW godW holds; conaturUtDeusIpsumContraAmet is inhabited only at (mind2W, godW), so ¬ conaturUtDeusIpsumContraAmet mindW godW holds — non-vacuous universe-wide but mind2W is NOT a Mens (no mind in the graph). New graph: conaturUtDeusIpsumContraAmet at (mind2W, godW). No graph narrowed."
+    },
+    {
+      "id": "cm5_witness520",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_520",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p520 fires on P5w: Amor mindW godW holds; inquinaturInvidia and inquinaturZelotypia are inhabited only at (mindW, badW) (badW is not God — no IsGod), so the two negations at godW hold; eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur holds at (mindW, godW). New graphs: inquinaturInvidia and inquinaturZelotypia at (mindW, badW); eoMagisFovetur... at (mindW, godW). Non-vacuity of the negations is outside the God sort (disclosed). No graph narrowed."
+    },
+    {
+      "id": "cm5_witness521",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_521",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p521 fires on P5w: both limbs fire non-vacuously: imaginatur mindW thingW (existing graph) and recordatur mindW thingW (Pars III graph widened from False) are inhabited, and duranteCorpore mindW holds. New graph: duranteCorpore at mindW. Widened: recordatur."
+    },
+    {
+      "id": "cm5_witness522",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_522",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p522 fires on P5w: the idea trueW (Idea trueW) is of bodyW (ideaOf widened), perceives it under the form of eternity (subSpecieAeternitatis widened) and is in godW (InGod via the inAnother disjunct, trueW ≠ godW). New graphs: none of its own; widened: ideaOf, subSpecieAeternitatis, CorpusHumanum. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness523",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_523",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p523 fires on P5w: CONSUMING prop_522: the idea trueW belongs to the essence of mindW (pertinetEssentiae widened) and is eternal (eternal widened with the disjunct trueW); mensCumCorporeAbsoluteDestruiPotest is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort. New graph: mensCumCorporeAbsoluteDestruiPotest at mind2W. Widened: eternal, pertinetEssentiae."
+    },
+    {
+      "id": "cm5_witness524",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_524",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p524 fires on P5w: mindW is in the graph of quoMagisResSingularesIntelligitEoMagisDeumIntelligit. New graph at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness525",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_525",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p525 fires on P5w: CONSUMING prop_524: summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere holds at mindW through the prop_524 call. New graph at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness526",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_526",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p526 fires on P5w: aptiorAdResTertioCognitionisGenereIntelligendum mindW is inhabited and quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere holds at mindW. New graphs at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness527",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_527",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p527 fires on P5w: CONSUMING prop_525: exTertioCognitionisGenereOriturSummaMentisAcquiescentia holds at mindW through the prop_525 call. New graph at mindW. No graph narrowed."
+    },
+    {
+      "id": "cm5_witness528",
+      "kind": "model",
+      "lean": "Ethica.Pars5.Models.Witness.witness_528",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 5,
+      "notes": "P5p528 fires on P5w: conatusSeuCupiditasCognoscendiResTertioCognitionisGenere mindW is inhabited; cupiditasCognoscendiTertioGenereExPrimoOritur is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort; cupiditasCognoscendiTertioGenereExSecundoOritur holds at mindW. New graphs: subject field at mindW, ExPrimo at mind2W, ExSecundo at mindW. No graph narrowed."
     },
     {
       "id": "cm5_axiomsInhabited",

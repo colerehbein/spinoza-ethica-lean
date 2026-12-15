@@ -3,7 +3,7 @@
   Pars V — De potentia intellectus seu de libertate humana
 
   The opening of Part V: the PRAEFATIO (its gist), the two AXIOMATA
-  (I–II) and the vocabulary on which P5p1–P5p18 run. Part V HAS NO
+  (I–II) and the vocabulary on which P5p1–P5p28 run. Part V HAS NO
   DEFINITIONES. Public-domain sources:
 
     Latin   : texts/ethica5_la.txt (The Latin Library, public domain)
@@ -63,7 +63,7 @@ universe u
 /-! ## The Pars V vocabulary world -/
 
 /-- Vocabulary world for Pars V: the primitives the opening propositions
-    P5p1–P5p18 and the two stated axioms run on. **Every field is
+    P5p1–P5p28 and the two stated axioms run on. **Every field is
     vocabulary, not an axiom** — no substantive constraint is committed
     on any of them; the only substantive commitments of the part's
     opening are the two stated AXIOMATA, carried by the separate
@@ -695,6 +695,253 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       itself is not a separate element here. Consumed by `prop_518`. Vocabulary, no constraint.
       Registry row ont5-ideaDeiInNobisAdequata. -/
   ideaDeiInNobisAdequata : Thing → Prop
+
+  -- ---------------------------------------------------------------
+  -- P5p19–P5p28 vocabulary (rows ont5-*) — the eternal-mind block
+  -- ---------------------------------------------------------------
+
+  /-- `conaturUtDeusIpsumContraAmet m g` : "mind `m` strives that God
+      `g` should love `m` in return" — P5p19's *"conari non potest ut
+      Deus ipsum contra amet"*. **Reconciled (L4)** with `conatus c x`
+      (Pars III: a conatus of a thing), the `conatusAd-*` target family
+      (`conatusAdImaginandum`, `conatusAdPotiendum`, …, Pars III),
+      `cupit m x` (Pars III: desire) and `Amor m g` (Pars III: love):
+      distinct field, no register statement ties any of them.
+      **Disclosed (L7/L8)**: the *ut* + subjunctive clause (*ut Deus
+      ipsum contra amet*) is folded into the name; *contra* ("in
+      return") is carried by `IpsumContraAmet`, and the embedded content
+      — God's love in return — is NOT asserted and NOT identified with
+      `Amor g m` (no register tie; the proposition denies the striving,
+      not the reciprocal love). Two-place over (mind, God), not an
+      element-level conatus relation. Consumed by `prop_519`. Vocabulary,
+      no constraint. Registry row ont5-conaturUtDeusIpsumContraAmet. -/
+  conaturUtDeusIpsumContraAmet : Thing → Thing → Prop
+
+  /-- `inquinaturInvidia m g` : "the love of mind `m` towards God `g` is
+      stained by the affect of envy" — P5p20's *"neque invidiæ neque
+      zelotypiæ affectu inquinari potest"*. **Reconciled (L4)** with
+      `invidet x y` (P3p55: one man envies another — a two-place relation
+      between persons), the affect definitions (P3 affect def XXIII,
+      *Invidia*), `Amor m g` (Pars III) and `inquinaturZelotypia` (P5p20,
+      the sibling field, distinct and not its negation): distinct field,
+      no register statement ties them. **Disclosed (L8)**: the field is
+      binary over (mind, God) — the *love towards God* whose staining is
+      at issue is folded into the name, not a separate argument; the
+      negation *neque* is the theorem's `¬`, not the field. Consumed by
+      `prop_520`. Vocabulary, no constraint. Registry row
+      ont5-inquinaturInvidia. -/
+  inquinaturInvidia : Thing → Thing → Prop
+
+  /-- `inquinaturZelotypia m g` : "the love of mind `m` towards God `g`
+      is stained by the affect of jealousy" — P5p20's *"neque invidiæ
+      neque zelotypiæ affectu inquinari potest"*. **Reconciled (L4)**
+      with `inquinaturInvidia` (P5p20, sibling, distinct and not its
+      negation), `invidet` (P3p55), and `prop_335_zelotypiaOdium` (P3p35:
+      mechanised, its conclusion is the love/hate/jealousy affect
+      configuration, NOT this staining predicate): distinct field, no
+      register statement ties them. **Disclosed (L7/L8)**: the
+      demonstrating text's cross-reference (*definitionem zelotypiæ, quam
+      vide in scholio propositionis 35 partis III*, the *zelotypia* note
+      deferred at 3p35n) is priced in the bridge and NOT mechanised as a
+      separate field; binary over (mind, God), the love folded; the
+      negation is the theorem's `¬`. Consumed by `prop_520`. Vocabulary, no constraint. Registry row
+      ont5-inquinaturZelotypia. -/
+  inquinaturZelotypia : Thing → Thing → Prop
+
+  /-- `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur
+      m g` : "the love of mind `m` towards God `g` is the more fostered
+      the more men it imagines joined to God by the same bond of love" —
+      P5p20's *"eo magis fovetur quo plures homines eodem amoris vinculo
+      cum Deo junctos imaginamur"*. **Reconciled (L4)** with
+      `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur` (P5p16), `Amor m g`,
+      `imaginatur m y` (Pars III), `frequentiorSeuSaepiusViget` (P5p11)
+      and `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (P5p15):
+      distinct field, no register statement ties them. **Disclosed
+      (L7/L8)**: the proportional *eo magis quo* is folded into the name
+      with no degree measure (GAP-47 family); the *plures homines* plural
+      is carried by the name (no quantifier/counting); *eodem amoris
+      vinculo* is in the name; binary over (mind, God) rather than a
+      plural predicate over men. Consumed by `prop_520`. Vocabulary, no
+      constraint. Registry row
+      ont5-eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur.
+      -/
+  eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur : Thing → Thing → Prop
+
+  /-- `duranteCorpore m` : "mind `m` exists only during its body — the
+      body lasts (for `m`)" — P5p21's *"nisi durante corpore"*, P5p23's
+      *"ipsi durationem non tribuimus nisi durante corpore"*. The ablative
+      absolute *durante corpore* ("while the body lasts") is indexed on
+      the mind whose body it is. **Reconciled (L4)** with
+      `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit`
+      (P3p11's field): distinct field, no register statement ties them.
+      **Disclosed (L8)**: unary over the mind, the body element folded
+      into the name (no body argument; P5p22/P5p23's `b` is not an
+      argument of this field); *nisi durante corpore* is a CONDITION on
+      imagining/remembering (the theorem's implication), not a claim
+      that the body always lasts; the *non* of *non … nisi* is the
+      theorem's `→`/`¬`, not the field. Consumed by `prop_521`.
+      Vocabulary, no constraint. Registry row ont5-duranteCorpore. -/
+  duranteCorpore : Thing → Prop
+
+  /-- `mensCumCorporeAbsoluteDestruiPotest m` : "mind `m` can be
+      absolutely destroyed with the body" — P5p23's *"Mens humana non
+      potest cum corpore absolute destrui"*. **Reconciled (L4)** with
+      `destruit e x` (Pars III: destroys) and `duranteCorpore` (P5p21):
+      distinct field, no register statement ties them. **Disclosed
+      (L7/L8)**: unary over the mind — *cum corpore* ("with the body")
+      and *absolute* ("absolutely, i.e. without remainder") are folded
+      into the name, no body argument; the negation *non potest* is the
+      theorem's `¬`, not the field; *absolute* is not a degree/modal
+      operator (GAP-33 family), disclosed. Consumed by `prop_523`.
+      Vocabulary, no constraint. Registry row
+      ont5-mensCumCorporeAbsoluteDestruiPotest. -/
+  mensCumCorporeAbsoluteDestruiPotest : Thing → Prop
+
+  /-- `quoMagisResSingularesIntelligitEoMagisDeumIntelligit m` : "the more
+      mind `m` understands singular things, the more it understands God"
+      — P5p24's *"Quo magis res singulares intelligimus eo magis Deum
+      intelligimus"*. **Reconciled (L4)** with `intelligit m x`
+      (P4p26/P4p28: understands a thing), `deumCognoscit m` (P4p28: knows
+      God), `deiCognitio c` (P4p28), `ResSingularis x` (Pars II) and the
+      P5p15 proportional field
+      `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit`: distinct
+      field, no register statement ties them. **Disclosed (L7/L8)**: the
+      proportional *quo magis … eo magis* is folded into the name with no
+      degree/measure operator (GAP-47 family); the text's *intelligimus*
+      (we) is indexed on the mind `m`; unary over the mind, the *res
+      singulares* universal folded in (no quantifier). Consumed by
+      `prop_524` (and `prop_525`/`prop_527` through it). Vocabulary, no
+      constraint. Registry row
+      ont5-quoMagisResSingularesIntelligitEoMagisDeumIntelligit. -/
+  quoMagisResSingularesIntelligitEoMagisDeumIntelligit : Thing → Prop
+
+  /-- `summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere
+      m` : "the highest striving of mind `m` and its highest virtue is to
+      understand things by the third kind of knowledge" — P5p25's
+      *"Summus mentis conatus summaque virtus est res intelligere tertio
+      cognitionis genere"*. **Reconciled (L4)** with `summaMentisVirtus m`
+      (P4p28: the mind's highest virtue), `deumCognoscit m` (P4p28:
+      4p28's *Deum intelligere seu cognoscere*), `conatus c x` (P3p6–P3p7:
+      a conatus of a thing), `conatusAd-*` (Pars III target family),
+      `cognitioTertiiGeneris x` (Pars II) and `intelligit m x` (P4p26):
+      distinct field, no register statement ties them. **Disclosed
+      (L7/L8)**: unary over the mind; *summus*/*summa* and *tertio
+      cognitionis genere* are kept in the name; the *res* universal and
+      the text's equation *conatus = virtus = intelligere* are folded (no
+      definitional equation is committed); the *seu* of 4p28 (*Deum
+      intelligere seu cognoscere*) is not re-asserted. Consumed by
+      `prop_525` (and `prop_527` through it). Vocabulary, no constraint.
+      Registry row
+      ont5-summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere.
+      -/
+  summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere : Thing → Prop
+
+  /-- `aptiorAdResTertioCognitionisGenereIntelligendum m` : "mind `m` is
+      more apt (capable) for understanding things by the third kind of
+      knowledge" — P5p26's *"Quo mens aptior est ad res tertio cognitionis
+      genere intelligendum"*. **Reconciled (L4)** with
+      `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda` (P4p38),
+      `corpusMinusAptumReddit` (P4p38), `intelligit m x` (P4p26),
+      `cognitioTertiiGeneris x` (Pars II) and
+      `potestasEfficiendiPerLegesSuaeNaturae` (Pars IV): distinct field,
+      no register statement ties them. **Disclosed (L7/L8)**: the
+      comparative *aptior* is kept in the name but has no degree measure
+      (GAP-47 family); the *ad res … intelligendum* gerundive clause is
+      folded in; unary over the mind (the *res* universal and the
+      third-kind reference are in the name). Consumed by `prop_526`.
+      Vocabulary, no constraint. Registry row
+      ont5-aptiorAdResTertioCognitionisGenereIntelligendum. -/
+  aptiorAdResTertioCognitionisGenereIntelligendum : Thing → Prop
+
+  /-- `quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m` :
+      "the more apt mind `m` is, the more it desires to understand things
+      by that same kind of knowledge" — P5p26's *"eo magis cupit res
+      eodem hoc cognitionis genere intelligere"*. **Reconciled (L4)**
+      with `cupit m x` (Pars III: desire for a thing), `Cupiditas` (P3
+      affect def I's `def`, not a field),
+      `aptiorAdResTertioCognitionisGenereIntelligendum` (P5p26's premise
+      field, distinct and not its restatement: this one is the
+      proportional *quo … eo* conclusion), `cupiditasExRatione` (P4p63)
+      and `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere`
+      (P5p28, distinct): distinct field, no register statement ties them.
+      **Disclosed (L7/L8)**: the proportional *quo … eo* is folded into
+      the name with no degree measure (GAP-47 family); the *eodem hoc
+      cognitionis genere* anaphora is in the name; unary over the mind —
+      the desired object is not a `Thing` argument (not `cupit m x`).
+      Consumed by `prop_526`. Vocabulary, no constraint. Registry row
+      ont5-quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere. -/
+  quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere : Thing → Prop
+
+  /-- `exTertioCognitionisGenereOriturSummaMentisAcquiescentia m` : "from
+      the third kind of knowledge arises the highest acquiescence of mind
+      `m` that can be given" — P5p27's *"Ex hoc tertio cognitionis genere
+      summa quæ dari potest mentis acquiescentia, oritur"*. **Reconciled
+      (L4)** with `summaAcquiescentia a` (P4p52: the greatest
+      self-approval that can be given, over an affect element),
+      `AcquiescentiaInSeIpso` (P3 affect def XXV's `def`, not a field),
+      `exRationeOritur a` (P4p52), `oriturEx k i` (P3p3: one element
+      arises from another), `cognitioTertiiGeneris x` (Pars II) and
+      `deiCognitio` (P4p28): distinct field, no register statement ties
+      them. **Disclosed (L7/L8)**: unary over the mind (the acquiescence
+      is not an element and the source is a COGNITION KIND, not an
+      element, so `oriturEx` is not used — disclosed); *summa quæ dari
+      potest* kept in the name (no degree measure, GAP-47 family); *ex
+      hoc* anaphora folded in. Consumed by `prop_527`. Vocabulary, no
+      constraint. Registry row
+      ont5-exTertioCognitionisGenereOriturSummaMentisAcquiescentia. -/
+  exTertioCognitionisGenereOriturSummaMentisAcquiescentia : Thing → Prop
+
+  /-- `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m` :
+      "mind `m`'s striving, or desire, to know things by the third kind
+      of knowledge" — P5p28's *"Conatus seu cupiditas cognoscendi res
+      tertio cognitionis genere"*. **Reconciled (L4)** with `conatus c x`
+      (Pars III: a conatus of a thing), `conatusAd-*` (Pars III target
+      family), `Cupiditas` (P3 affect def I's `def`), `cupit m x` (Pars
+      III), `cognitioTertiiGeneris x` (Pars II) and
+      `cupiditasCognoscendiTertioGenereExPrimoOritur` /
+      `cupiditasCognoscendiTertioGenereExSecundoOritur` (P5p28, the two
+      origin fields, distinct): distinct field, no register statement
+      ties them. **Disclosed (L7/L8)**: the *seu* synonymy (*conatus seu
+      cupiditas*) is folded into one unary predicate (not a disjunction;
+      the text treats them as one thing); unary over the mind, the *res …
+      tertio cognitionis genere* clause folded in. Consumed by
+      `prop_528`. Vocabulary, no constraint. Registry row
+      ont5-conatusSeuCupiditasCognoscendiResTertioCognitionisGenere. -/
+  conatusSeuCupiditasCognoscendiResTertioCognitionisGenere : Thing → Prop
+
+  /-- `cupiditasCognoscendiTertioGenereExPrimoOritur m` : "mind `m`'s
+      desire to know things by the third kind arises from the first kind
+      of knowledge" — P5p28's *"oriri non potest ex primo"*. **Reconciled
+      (L4)** with `oriturEx k i` (P3p3: one element arises from another),
+      `cognitioPrimiGeneris x` (Pars II),
+      `cupiditasCognoscendiTertioGenereExSecundoOritur` (P5p28, sibling,
+      distinct and not its negation) and
+      `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere` (the
+      subject field): distinct field, no register statement ties them.
+      **Disclosed (L7/L8)**: unary over the mind; `oriturEx` is NOT used
+      because its source slot is a `Thing` element whereas here the
+      source is a cognition KIND (a predicate on ideas) — the *ex primo
+      cognitionis genere* clause is folded into the name; the negation
+      *non potest* is the theorem's `¬`, not the field. Consumed by
+      `prop_528`. Vocabulary, no constraint. Registry row
+      ont5-cupiditasCognoscendiTertioGenereExPrimoOritur. -/
+  cupiditasCognoscendiTertioGenereExPrimoOritur : Thing → Prop
+
+  /-- `cupiditasCognoscendiTertioGenereExSecundoOritur m` : "mind `m`'s
+      desire to know things by the third kind arises from the second
+      kind of knowledge" — P5p28's *"at quidem ex secundo cognitionis
+      genere"*. **Reconciled (L4)** with `oriturEx k i` (P3p3),
+      `cognitioSecundiGeneris x` (Pars II), the sibling
+      `cupiditasCognoscendiTertioGenereExPrimoOritur` (distinct, not its
+      negation) and
+      `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere`:
+      distinct field, no register statement ties them. **Disclosed
+      (L7/L8)**: unary over the mind, `oriturEx` not used (source is a
+      cognition kind, not an element — same disclosure as the sibling);
+      the affirmative *at quidem* is the theorem's second conjunct.
+      Consumed by `prop_528`. Vocabulary, no constraint. Registry row
+      ont5-cupiditasCognoscendiTertioGenereExSecundoOritur. -/
+  cupiditasCognoscendiTertioGenereExSecundoOritur : Thing → Prop
 
 /-! ## The two stated axioms of Pars V -/
 

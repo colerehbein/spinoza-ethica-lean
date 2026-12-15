@@ -5742,3 +5742,122 @@ one affect; P5p16's *omnibus*/*maxime* in names; P5p17's *nullo … aut*
 negative universal in the name; P5p18's *in nobis*/*perfecta* folded into
 the unary field. **Deferred** rows quote verbatim with cross-references
 as the Latin gives (L6).
+
+---
+
+## GAP-65 addendum 2 — P5p19–P5p28: the eternal-mind block, three real calls (5p23←5p22, 5p25←5p24, 5p27←5p25), reused Pars I/II vocabulary, deferred rows
+
+**What is encoded.** P5p19–P5p28 (rows `5p19`–`5p28`), deferred rows
+`5p20n` (the V.20 scholium: the *remedia* summary and the *constantissimum*
+claim) and `5p23n` (the V.23 scholium — **this is where *sentimus
+experimurque nos æternos esse* lives; it is ROWED DEFERRED, not
+mechanised**). **14 further unconstrained `Pars5World` fields** (rows
+`ont5-*`, each L4-reconciled with its exact Latin anchor) and 10 model
+rows `cm5_witness519`–`cm5_witness528`. Registry 1099 → 1135 rows.
+`docs/coverage.md` regenerated; `scripts/gen_coverage.py` Pars V
+proposition title now `P5p1–P5p28`.
+
+**Derived vs priced.** Three real calls, each dual-labelled
+PACKAGING+CONSUMES (the 4p56 / P5p7 / P5p10 precedent), each the text's
+own *hujus*/*præcedentem* citation:
+
+* `prop_523_mensCumCorporeAbsoluteNonDestruitur` **CONSUMES**
+  `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit`
+  (*per propositionem præcedentem*, twice); 5p22's pass-through
+  hypotheses are included in 5p23's signature.
+* `prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere`
+  **CONSUMES** `prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit`
+  (*per propositionem præcedentem*).
+* `prop_527_exTertioCognitionisGenereOriturSummaMentisAcquiescentia`
+  **CONSUMES** `prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere`
+  (*per propositionem 25 hujus*), passing `hpatet`/`hsummus` through again.
+
+All other propositions are PACKAGING (near-trivial bridge
+instantiations). Disclosed non-calls (all mechanised, none called — each
+because its conclusion is not the priced step; each priced in the bridge
+named):
+
+| proposition | mechanised & cited | conclusion | priced in |
+|---|---|---|---|
+| 5p19 | none mechanised (5p17c deferred; 3p19, 3p28 are `prop_319_amatum`, `prop_328_promovereAmovere` — conclusions are the love/absence affect configuration and the promote/remove conatus pair) | — | `hnonconatur` |
+| 5p20 | `prop_518` (5p18); `prop_428`/`prop_436`/`prop_437` (4p28/36/37); `prop_331_constantiaFluctuatio` (3p31) | `¬ Odium m g`; the highest good/virtue pair; common possession; desire-for-another's-good; the love/fluctuation constancy pair | `hzelotypia`; `hinvidia`/`hfovetur` |
+| 5p22 | `prop_25_essenceCause` (1p25); `prop_16_exNecessitateDivinae` (1p16); `prop_23_ideasOfFollowers` (2p3) | `∀ x, causeOfEssence (god hexists) x`; the A27 coverage shape; `∃ i, Idea i ∧ ideaOf i x ∧ InGod hexists i` | `hexist`/`hspecies` (no cross-Part Proposition import: this Part's Proposition layer imports only `Ethica.Pars5.Definitions`, verified) |
+| 5p23 | `prop_213_mindObjectIsBody` (2p13) | the CONVERSE direction `pertinetEssentiae i m → ideaOf i b` | `hpertinet` |
+| 5p24 | `prop_25c`; `prop_25c_modiExprimunt` (1p25c) | `Mode x`; `Mode x ∧ ∃ a, Attribute a g ∧ exprimit x a ∧ expressesEternalEssence a` | `hpatet` |
+| 5p25 | `prop_428` (4p28); `prop_37_conatusEstEssentia` (3p7) | the `summum bonum ↔ dei cognitio` / `summa virtus ↔ deum cognoscere` pair; conatus = essence | `hsummus` |
+| 5p27 | `prop_524` (5p24, already consumed inside the `prop_525` call); `prop_428` (4p28); `prop_243_trueIdeaKnowsItself` (2p43) | the proportional; the highest good/virtue pair; the idea-of-itself adequacy step | `horitur` |
+
+Unmechanised cited grounds (disclosed as such): 5p17c (deferred
+corollary), the 3p35s *zelotypia* definition (3p35n deferred), 2p8c,
+2p26, 2p17s, 2p18s, 2p40s2, affect definitions 1/2/23/25; 4d8 is a `def`
+(`Virtus`), not a proposition.
+
+**The 14 fields.** P5p19 `conaturUtDeusIpsumContraAmet` (*ut* clause and
+*contra* folded; the embedded reciprocal love NOT asserted, not
+identified with `Amor g m`); P5p20 `inquinaturInvidia`,
+`inquinaturZelotypia` (binary over (mind, God), the love folded; the
+negation is the theorem's `¬`; reconciled with `invidet`,
+`prop_335_zelotypiaOdium`), `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur`
+(proportional/*plures*/*eodem vinculo* folded, no counting or degree —
+GAP-47 family); P5p21 `duranteCorpore` (ablative absolute indexed on the
+mind; body element folded, no body argument); P5p23
+`mensCumCorporeAbsoluteDestruiPotest` (*cum corpore*, *absolute*
+folded); P5p24 `quoMagisResSingularesIntelligitEoMagisDeumIntelligit`;
+P5p25
+`summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere`;
+P5p26 `aptiorAdResTertioCognitionisGenereIntelligendum`,
+`quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere`; P5p27
+`exTertioCognitionisGenereOriturSummaMentisAcquiescentia`; P5p28
+`conatusSeuCupiditasCognoscendiResTertioCognitionisGenere`,
+`cupiditasCognoscendiTertioGenereExPrimoOritur`,
+`cupiditasCognoscendiTertioGenereExSecundoOritur`. All are vocabulary,
+not axioms; reconciliations and L7/L8 disclosures are at the field doc
+comments and the `ont5-*` rows.
+
+**Reused vocabulary (NO new field where an existing one carries the
+text).** 5p21 reuses `imaginatur` and `recordatur` (Pars III) unchanged.
+5p22 has NO new field: `Idea`, `ideaOf` (Pars II), `subSpecieAeternitatis`
+(2p44c2) and `InGod` (Pars I) — the same *sub æternitatis specie* phrase
+as 2p44c2, reused with the role disclosed (the 2p44c2
+`cognitioSecundiGeneris r` antecedent is NOT re-asserted for this idea;
+the Latin verb *exprimit* is folded into `ideaOf` +
+`subSpecieAeternitatis`, NOT a Pars I `exprimit` call whose use is
+mode→attribute — no type-shift). 5p23 reuses `pertinetEssentiae` (Pars II)
+and `eternal` (Pars I Def. VIII) — no new "eternal" field. 5p27
+reconciles with `summaAcquiescentia` (P4p52) and `oriturEx` (P3p3) but
+uses neither; 5p28 likewise declines `oriturEx` (`oriturEx`'s source slot
+is an element; the source here is a cognition kind, disclosed).
+
+**Witness (exact counts, delta of this commit).** `P5w` unchanged
+(sixteen constructors). **14 new Pars V field graphs**; **5 existing
+graphs widened from `False`** (`pertinetEssentiae`, `ideaOf`,
+`CorpusHumanum`, `subSpecieAeternitatis`, `recordatur`); **1 widened from
+an inhabited graph** (`eternal` gains the disjunct `a = trueW`);
+**0 narrowed**. Running totals: 62 new Pars V field graphs, 7 widened
+from `False`, 3 widened from an inhabited graph (`contrarius`, `Amor`,
+`eternal`), 0 narrowed. All ten new witness theorems
+(`witness_519`–`witness_528`) fire. **Non-vacuity outside the premise's
+sort (itemised)**: `conaturUtDeusIpsumContraAmet` only at `(mind2W, godW)`;
+`mensCumCorporeAbsoluteDestruiPotest` and
+`cupiditasCognoscendiTertioGenereExPrimoOritur` only at `mind2W` (not a
+`Mens`); `inquinaturInvidia` and `inquinaturZelotypia` only at
+`(mindW, badW)` (`badW` is not God). Both limbs of `witness_521` are
+non-vacuous over the sort (`imaginatur mindW thingW`, `recordatur mindW
+thingW`); the existential of `witness_522`/`witness_523` fires at
+`i = trueW`.
+
+**Not carried (disclosed, plain).** *contra* ("in return") and the *ut*
+clause; the *eo magis quo …* proportions (5p20, 5p24, 5p26) — no degree
+(GAP-47 family); *plures homines* — no counting; *summa quæ dari potest*
+and *summus*/*summa* superlatives — kept in names only; *absolute*
+(5p23) — not a modal/degree operator; *intelligimus* (5p24) indexed on
+`m`; *rerum præteritarum* (5p21) is the `y` of `recordatur`; *cum
+corpore* (5p23) folded into the name with no body argument; *ex
+primo/secundo cognitionis genere* folded into names (`oriturEx`
+declined); 5p25's *conatus = virtus = intelligere* equation folded, not
+committed.
+
+**Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
+--check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
+— all run. Registry 1099 → 1135 rows; theorems 465 → 485; incipits 1732 →
+1784.

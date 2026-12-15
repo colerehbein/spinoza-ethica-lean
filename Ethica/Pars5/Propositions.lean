@@ -1,12 +1,20 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars V — De potentia intellectus seu de libertate humana
-  Propositions P5p1–P5p18 (the opening of Part V; then the affect
+  Propositions P5p1–P5p28 (the opening of Part V; then the affect
   analysis through P5p9–P5p18: the less harmful affect referred to many
   causes, the power of ordering bodily affections, the frequency and
   mind-occupation of images, images joined to clearly understood things,
   the referral of all affections to the idea of God, the love of God and
-  its primacy, God without passions, and no one hating God)
+  its primacy, God without passions, and no one hating God; then the
+  eternal-mind block P5p19–P5p28: no striving that God love in return, the
+  love of God unstained by envy or jealousy, the mind's imagining and
+  remembering only during the body, the idea in God of the body's essence
+  under the form of eternity, the mind's indefectible remainder, the
+  proportional understanding of singular things and God, the highest
+  virtue as third-kind understanding, the desire proportioned to aptness,
+  the acquiescence born of the third kind, and the origin of that desire
+  in the second kind of knowledge)
 
   Sources: texts/ethica5_la.txt (Latin Library, public domain);
   texts/en_part5_elwes.txt (Elwes 1883, public domain). Citation
@@ -71,17 +79,64 @@
     P5p18 — priced (one §5 bridge `hnonodium`; cites 2p46, 2p47, 3p3,
            3p59, affect def 7; `Odium` existing, one new field).
            Corollary 5p18c and Scholium 5p18n deferred.
+    P5p19 — priced (one §5 bridge `hnonconatur`; cites 5p17c (deferred),
+           3p19, 3p28; one new binary field). No scholium/corollary.
+    P5p20 — priced (three §5 bridges `hinvidia`/`hzelotypia`/`hfovetur`;
+           cites 4p28, 4p36, 4p37, affect def 23, 5p18, the 3p35s
+           zelotypia definition, 3p31; three new binary fields).
+           Scholium 5p20n deferred.
+    P5p21 — priced (two §5 bridges `himag`/`hrec`; the conclusion is the
+           two universal conditionals over the existing `imaginatur` and
+           `recordatur`; cites 2p8c, 2p26, 2p17s, 2p18s; one new unary
+           field `duranteCorpore`). No scholium/corollary.
+    P5p22 — priced (three §5 hypotheses `hexist`/`hspecies`/`hinDeo`;
+           conclusion `∃ i, Idea i ∧ ideaOf i b ∧ subSpecieAeternitatis i b
+           ∧ InGod ⟨g, hg⟩ i`; cites 1p25, 1p34 (= A4), 1p16, 2p3; NO new
+           field — `Idea`, `ideaOf`, `subSpecieAeternitatis` (2p44c2) and
+           `InGod` all exist). No scholium/corollary.
+    P5p23 — PACKAGING+CONSUMES (DUAL label): consumes
+           `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit`
+           (real call, *per propositionem præcedentem*) plus 5p22's
+           pass-through hypotheses and three bridges
+           `hpertinet`/`haeternum`/`hnondestruitur`; one new unary field
+           `mensCumCorporeAbsoluteDestruiPotest`, reuses `pertinetEssentiae`
+           (Pars II) and `eternal` (Pars I Def. VIII). Scholium 5p23n
+           (including *sentimus experimurque nos æternos esse*) deferred.
+    P5p24 — priced (one §5 bridge `hpatet`; cites 1p25c; one new unary
+           field). No scholium/corollary.
+    P5p25 — PACKAGING+CONSUMES (DUAL label): consumes
+           `prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit`
+           (real call, *per propositionem præcedentem*) plus `hpatet` and
+           one bridge `hsummus`; cites 2p40s2, 4p28, 4d8, 3p7; one new
+           unary field. No scholium/corollary.
+    P5p26 — priced (one §5 bridge `hcupit`; cites affect def 1; two new
+           unary fields). No scholium/corollary.
+    P5p27 — PACKAGING+CONSUMES (DUAL label): consumes
+           `prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere`
+           (real call, *per propositionem 25 hujus*) plus its
+           pass-through hypotheses and one bridge `horitur`; cites 4p28,
+           5p25, 5p24, affect def 2, 2p43, affect def 25; one new unary
+           field. No scholium/corollary.
+    P5p28 — priced (two §5 bridges `hprimo`/`hsecundo`; cites 2p40s2,
+           affect def 1; three new unary fields). No scholium/corollary.
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
   per TRANSPARENCY rule 8); P5p7 carries BOTH labels — DERIVED (its proof
   genuinely consumes the stated Axioma I) and PACKAGING (dual label as at
-  4p56: the proof is still a bridge instantiation); P5p10 and P5p14 carry
-  the dual label PACKAGING+CONSUMES because they genuinely call
-  `prop_501` and `prop_504` respectively. Every L11 name-vs-conclusion
-  flag is at the theorem and its registry row. The P5p9–P5p18 block adds
-  24 new `Pars5World` vocabulary fields (all reconciled at the field and
-  ont5-* rows) and four deferred rows (`5p10n`, `5p17c`, `5p18c`,
-  `5p18n`).
+  4p56: the proof is still a bridge instantiation); P5p10, P5p14, P5p23,
+  P5p25 and P5p27 carry the dual label PACKAGING+CONSUMES because they
+  genuinely call `prop_501`, `prop_504`, `prop_522`, `prop_524` and
+  `prop_525` respectively. Every L11 name-vs-conclusion flag is at the
+  theorem and its registry row. The P5p9–P5p18 block adds 24 new
+  `Pars5World` vocabulary fields (all reconciled at the field and ont5-*
+  rows) and four deferred rows (`5p10n`, `5p17c`, `5p18c`, `5p18n`). The
+  P5p19–P5p28 block adds 14 further `Pars5World` vocabulary fields (all
+  reconciled at the field and ont5-* rows) and two deferred rows
+  (`5p20n`, `5p23n`); it adds NO vocabulary where existing fields carry
+  the text (5p21's `imaginatur`/`recordatur`, 5p22's `Idea`/`ideaOf`/
+  `subSpecieAeternitatis`/`InGod`, 5p23's `pertinetEssentiae`/`eternal`
+  are reused) and its chain is real: `prop_523` consumes `prop_522`,
+  `prop_525` consumes `prop_524`, `prop_527` consumes `prop_525`.
 -/
 
 import Ethica.Pars5.Definitions
@@ -1051,5 +1106,538 @@ theorem prop_518_nemoDeumOdioHabere
       ideaDeiInNobisAdequata m' → ¬ Odium m' g') :
     ¬ Odium m g :=
   hnonodium m g hm hg hideo
+
+/-- **Prop. V.19** — he who loves God cannot strive that God should
+    love him in return (registry row 5p19).
+
+    LA: *Qui Deum amat, conari non potest ut Deus ipsum contra amet.*
+    EN (Elwes): "He, who loves God, cannot endeavour that God should
+    love him in return."
+
+    Demonstratio (quoted, close): *Si homo id conaretur, cuperet ergo
+    (per corollarium propositionis 17 hujus) ut Deus quem amat non esset
+    Deus et consequenter (per propositionem 19 partis III) contristari
+    cuperet, quod (per propositionem 28 partis III) est absurdum. Ergo
+    qui Deum amat etc. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hnonconatur` from `Mens m`,
+    `IsGod g` and `Amor m g` to `¬ conaturUtDeusIpsumContraAmet m g`.
+    The bridge prices the reductio: the corollary 5p17c (the text's *per
+    corollarium propositionis 17 hujus*; **the corollary is DEFERRED**
+    row 5p17c, quoted not formalised), 3p19 (grief at God's not being
+    God) and 3p28 (the absurdity). **VOCABULARY (L4/L7/L8)**: one new
+    binary field `conaturUtDeusIpsumContraAmet` (reconciled with `conatus`,
+    the `conatusAd-*` target family, `cupit`, `Amor`; the *ut* clause
+    folded in; *contra* in the name; the embedded reciprocal love is NOT
+    asserted and NOT identified with `Amor g m`). **No CONSUMED claim
+    (L5, disclosed)**: 5p17c is a deferred row; 3p19 and 3p28 are
+    mechanised (`prop_319_amatum`, `prop_328_promovereAmovere`) and NOT
+    called — their conclusions (the love/absence affect configuration;
+    the promote/remove conatus pair) are not the reductio step priced
+    here; all are priced in `hnonconatur`. **NAME VS CONCLUSION (flagged, L11)**: the
+    name states that he who loves God cannot strive that God love him in
+    return; the conclusion is `¬ conaturUtDeusIpsumContraAmet m g`. No
+    scholium or corollary at P5p19 (verified). Registry row 5p19. -/
+theorem prop_519_quiDeumAmatNonConaturUtDeusIpsumContraAmet
+    (m g : Thing) (hm : Mens m) (hg : IsGod g)
+    (hamor : Amor m g)
+    (hnonconatur : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      ¬ conaturUtDeusIpsumContraAmet m' g') :
+    ¬ conaturUtDeusIpsumContraAmet m g :=
+  hnonconatur m g hm hg hamor
+
+/-- **Prop. V.20** — this love towards God can be stained neither by the
+    affect of envy nor by that of jealousy, but is the more fostered the
+    more we imagine men joined to God by the same bond of love (registry
+    row 5p20).
+
+    LA: *Hic erga Deum amor neque invidiæ neque zelotypiæ affectu
+    inquinari potest sed eo magis fovetur quo plures homines eodem
+    amoris vinculo cum Deo junctos imaginamur.*
+    EN (Elwes): "This love towards God cannot be stained by the emotion
+    of envy or jealousy : contrariwise, it is the more fostered, in
+    proportion as we conceive a greater number of men to be joined to
+    God by the same bond of love."
+
+    Demonstratio (quoted, close): *Hic erga Deum amor summum bonum est
+    quod ex dictamine rationis appetere possumus (per propositionem 28
+    partis IV) et omnibus hominibus commune est (per propositionem 36
+    partis IV) et omnes ut eodem gaudeant cupimus (per propositionem 37
+    partis IV) atque adeo (per 23 affectuum definitionem) invidiæ affectu
+    maculari nequit neque etiam (per propositionem 18 hujus et
+    definitionem zelotypiæ, quam vide in scholio propositionis 35 partis
+    III) zelotypiæ affectu sed contra (per propositionem 31 partis III)
+    eo magis foveri debet quo plures homines eodem gaudere imaginamur.
+    Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: three §5 bridges, one per conclusion limb
+    (`hinvidia`, `hzelotypia`, `hfovetur`), from `Mens m`, `IsGod g`,
+    `Amor m g`. `hinvidia` prices 4p28, 4p36, 4p37 and affect definition
+    23 (*Invidia*); `hzelotypia` prices 5p18 and the *zelotypia*
+    definition of the 3p35 scholium (3p35n, deferred); `hfovetur` prices
+    3p31 and the *eo magis quo plures* proportion. **VOCABULARY
+    (L4/L7/L8)**: three new binary (mind, God) fields —
+    `inquinaturInvidia`, `inquinaturZelotypia` (each reconciled with
+    `invidet`, P3p55; the zelotypia field also with `prop_335_zelotypiaOdium`;
+    the love is folded into the names, negation is the theorem's `¬`) and
+    `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur`
+    (reconciled with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur`,
+    `imaginatur`, `frequentiorSeuSaepiusViget`,
+    `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit`; proportional,
+    *plures* and *eodem vinculo* folded in, no counting or degree —
+    GAP-47 family). `Amor` is the EXISTING Pars III relation.
+    **No CONSUMED claim (L5, disclosed)**: `prop_518` is mechanised (the
+    text's *per propositionem 18 hujus*) but NOT called — its conclusion
+    `¬ Odium m g` is not the jealousy step priced here (that step is
+    `hzelotypia`); `prop_428`, `prop_436`, `prop_437` (4p28/4p36/4p37)
+    are mechanised and not called — their conclusions (the highest
+    good/virtue pair, the common-possession and desire-for-another's-good
+    forms) are not the envy/jealousy steps (priced in `hinvidia`/`hfovetur`);
+    `prop_331_constantiaFluctuatio` (3p31, the love/fluctuation constancy
+    pair) is mechanised and not called — its conclusion is not the *eo
+    magis foveri* step (priced in `hfovetur`).
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the love is
+    neither stained by envy nor jealousy; the conclusion conjoins the two
+    negated predicates with the proportional fostering field. The
+    Scholium 5p20n (*Possumus hoc eodem modo ostendere …*) is deferred
+    (row 5p20n). Registry row 5p20. -/
+theorem prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur
+    (m g : Thing) (hm : Mens m) (hg : IsGod g) (hamor : Amor m g)
+    (hinvidia : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      ¬ inquinaturInvidia m' g')
+    (hzelotypia : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      ¬ inquinaturZelotypia m' g')
+    (hfovetur : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m' g') :
+    ¬ inquinaturInvidia m g ∧ ¬ inquinaturZelotypia m g ∧
+      eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g :=
+  ⟨hinvidia m g hm hg hamor, hzelotypia m g hm hg hamor, hfovetur m g hm hg hamor⟩
+
+/-- **Prop. V.21** — the mind can imagine nothing, nor remember things
+    past, except while the body lasts (registry row 5p21).
+
+    LA: *Mens nihil imaginari potest neque rerum præteritarum recordari
+    nisi durante corpore.*
+    EN (Elwes): "The mind can only imagine anything, or remember what is
+    past, while the body endures."
+
+    Demonstratio (quoted, close): *Mens actualem sui corporis
+    existentiam non exprimit neque etiam corporis affectiones ut
+    actuales concipit nisi durante corpore (per corollarium propositionis
+    8 partis II) et consequenter (per propositionem 26 partis II) nullum
+    corpus ut actu existens concipit nisi durante suo corpore ac proinde
+    nihil imaginari (vide imaginationis definitionem in scholio
+    propositionis 17 partis II) neque rerum præteritarum recordari potest
+    nisi durante corpore (vide definitionem memoriæ in scholio
+    propositionis 18 partis II). Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges, one per limb (`himag`,
+    `hrec`), from `Mens m`; the conclusion is
+    `(∀ x, imaginatur m x → duranteCorpore m) ∧ (∀ y, recordatur m y →
+    duranteCorpore m)` — the universal *nihil* is the theorem's `∀`, and
+    the two existing Pars III relations are reused unchanged. The bridges
+    price 2p8c, 2p26, 2p17s (definition of imagination) and 2p18s
+    (definition of memory). **VOCABULARY (L4/L7/L8)**: one new unary field
+    `duranteCorpore` (the ablative absolute *durante corpore* indexed on
+    the mind; reconciled with `duratioIndefinita` (Pars II D5) and
+    `tempusFinitumInvolvit` (P3p11), distinct, no register tie; the body
+    element is folded into the name — no body argument). `imaginatur` and
+    `recordatur` are the EXISTING Pars III fields with their own shape
+    (no type shift). **Not carried (disclosed)**: *rerum præteritarum*
+    ("of things past") is the `y` of `recordatur m y`; no separate
+    past-thing predicate is used (the text's memory definition is in
+    `hrec`). **No CONSUMED claim (L5)**: 2p8c, 2p26, 2p17s and 2p18s are
+    not mechanised (no `prop_28c`, `prop_226`, `prop_217`/`prop_218`
+    theorem exists — verified against the Pars II theorem names); all
+    four cited grounds are priced in `himag`/`hrec`. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states that the mind imagines and remembers nothing except during the
+    body; the conclusion is the two conditionals at `m`. No scholium or
+    corollary at P5p21 (verified). Registry row 5p21. -/
+theorem prop_521_mensNihilImaginaturNecRecordaturNisiDuranteCorpore
+    (m : Thing) (hm : Mens m)
+    (himag : ∀ (m' x' : Thing), Mens m' → imaginatur m' x' → duranteCorpore m')
+    (hrec : ∀ (m' y' : Thing), Mens m' → recordatur m' y' → duranteCorpore m') :
+    (∀ x : Thing, imaginatur m x → duranteCorpore m) ∧
+      (∀ y : Thing, recordatur m y → duranteCorpore m) :=
+  ⟨fun x hx => himag m x hm hx, fun y hy => hrec m y hm hy⟩
+
+/-- **Prop. V.22** — in God there is necessarily an idea which expresses
+    the essence of this or that human body under the form of eternity
+    (registry row 5p22).
+
+    LA: *In Deo tamen datur necessario idea quæ hujus et illius corporis
+    humani essentiam sub æternitatis specie exprimit.*
+    EN (Elwes): "Nevertheless in God there is necessarily an idea, which
+    expresses the essence of this or that human body under the form of
+    eternity."
+
+    Demonstratio (quoted, close): *Deus non tantum est causa hujus et
+    illius corporis humani existentiæ sed etiam essentiæ (per
+    propositionem 25 partis I) quæ propterea per ipsam Dei essentiam
+    necessario debet concipi (per axioma 4 partis I) idque æterna quadam
+    necessitate (per propositionem 16 partis I) qui quidem conceptus
+    necessario in Deo dari debet (per propositionem 3 partis II). Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: three §5 hypotheses — `hexist` (the existence
+    of an idea of `b`, pricing 1p25, 1p34 = A4, 1p16 and 2p3),
+    `hspecies` (the *sub æternitatis specie* clause, *exprimit* folded in; it takes the `CorpusHumanum b` premise, so `hb` is not inert)
+    and `hinDeo` (*in Deo*, pricing 1p15's *omne in Deo* / 2p3's *in Deo*)
+    — assemble the conclusion `∃ i, Idea i ∧ ideaOf i b ∧
+    subSpecieAeternitatis i b ∧ InGod ⟨g, hg⟩ i` from `IsGod g` and
+    `CorpusHumanum b`. **VOCABULARY (L4/L8): NO new field** — `Idea`,
+    `ideaOf` (Pars II), `subSpecieAeternitatis` (2p44c2's field, the same
+    *sub æternitatis specie* phrase, reused with its role disclosed: the
+    2p44c2 condition `cognitioSecundiGeneris r` is NOT re-asserted for
+    this idea — the field is unconstrained vocabulary, and the demon-
+    stration's verb *exprimit* is folded into `ideaOf` + `subSpecie-
+    Aeternitatis`, not a separate Pars I `exprimit` call, whose Pars I
+    use is mode→attribute — no type-shift) and `InGod` (Pars I) are the
+    EXISTING vocabulary. **No CONSUMED claim (L5, disclosed)**: 1p25 is
+    mechanised (`prop_25_essenceCause`, conclusion `∀ x, causeOfEssence
+    (god hexists) x`) and 1p16 (`prop_16_exNecessitateDivinae`, conclusion
+    the A27 coverage shape on `caditIntellectumInfinitum`), 2p3
+    (`prop_23_ideasOfFollowers`, conclusion `∃ i, Idea i ∧ ideaOf i x ∧
+    InGod hexists i`) — none is called: the Part's Proposition layer
+    imports only `Ethica.Pars5.Definitions` (verified: no Part imports
+    another Part's Propositions), and none of the three conclusions is
+    the step's *sub æternitatis specie* clause, which is priced in
+    `hspecies`. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    the existence of the idea under the form of eternity; the conclusion
+    is the existential over ideas at `b` with the three conjuncts. No
+    scholium or corollary at P5p22 (verified). Registry row 5p22. -/
+theorem prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit
+    (g b : Thing) (hg : IsGod g) (hb : CorpusHumanum b)
+    (hexist : ∃ i : Thing, Idea i ∧ ideaOf i b)
+    (hspecies : ∀ (i : Thing), Idea i → ideaOf i b → CorpusHumanum b →
+      subSpecieAeternitatis i b)
+    (hinDeo : ∀ (i : Thing), Idea i → InGod ⟨g, hg⟩ i) :
+    ∃ i : Thing, Idea i ∧ ideaOf i b ∧ subSpecieAeternitatis i b ∧
+      InGod ⟨g, hg⟩ i := by
+  obtain ⟨i, hI, hOf⟩ := hexist
+  exact ⟨i, hI, hOf, hspecies i hI hOf hb, hinDeo i hI⟩
+
+/-- **Prop. V.23** — the human mind cannot be absolutely destroyed with
+    the body, but something of it remains which is eternal (registry row
+    5p23).
+
+    LA: *Mens humana non potest cum corpore absolute destrui sed ejus
+    aliquid remanet quod æternum est.*
+    EN (Elwes): "The human mind cannot be absolutely destroyed with the
+    body, but there remains of it something which is eternal."
+
+    Demonstratio (quoted, close): *In Deo datur necessario conceptus seu
+    idea quæ corporis humani essentiam exprimit (per propositionem
+    præcedentem) quæ propterea aliquid necessario est quod ad essentiam
+    mentis humanæ pertinet (per propositionem 13 partis II). Sed menti
+    humanæ nullam durationem quæ tempore definiri potest, tribuimus nisi
+    quatenus corporis actualem existentiam quæ per durationem explicatur
+    et tempore definiri potest, exprimit hoc est (per corollarium
+    propositionis 8 partis II) ipsi durationem non tribuimus nisi durante
+    corpore. Cum tamen aliquid nihilominus sit id quod æterna quadam
+    necessitate per ipsam Dei essentiam concipitur (per propositionem
+    præcedentem) erit necessario hoc aliquid quod ad mentis essentiam
+    pertinet, æternum. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit`
+    (real call)**: the demonstratio cites *per propositionem præcedentem*
+    twice; `prop_522` is called on `(g, b)` with its three hypotheses
+    (passed through) to yield `∃ i, Idea i ∧ ideaOf i b ∧
+    subSpecieAeternitatis i b ∧ InGod ⟨g, hg⟩ i`, and `hpertinet` (2p13)
+    makes the idea belong to the essence of `m`, `haeternum` makes it
+    eternal, and `hnondestruitur` (2p8c) gives the first limb. **DUAL
+    label PACKAGING+CONSUMES** (the 4p56 / P5p7 precedent). **VOCABULARY
+    (L4/L8)**: one new unary field `mensCumCorporeAbsoluteDestruiPotest`
+    (reconciled with `destruit`, `duranteCorpore`; *cum corpore* and
+    *absolute* folded in, negation is the theorem's `¬`); the conclusion
+    reuses Pars II's `pertinetEssentiae` and Pars I's `eternal`
+    (Def. VIII's `aeternitas` primitive) — no new field for "eternal";
+    `Idea` is Pars II's. **No other CONSUMED claim (L5)**: `prop_213`
+    (2p13, mechanised) gives the CONVERSE direction (`pertinetEssentiae i
+    m → ideaOf i b`) and is not called — the step needed here (idea of
+    the body → belongs to the essence of the mind) is priced in
+    `hpertinet`; 2p8c is unmechanised and priced in `hnondestruitur`;
+    no mind–body relation field exists linking `m` and `b` (the 2p13
+    link is the bridge, disclosed). **NAME VS CONCLUSION (flagged, L11)**:
+    the name states the mind's indefectibility and eternal remainder; the
+    conclusion conjoins the negated destruction field with `∃ i, Idea i ∧
+    pertinetEssentiae i m ∧ eternal i`. The Scholium 5p23n (*Est uti
+    diximus hæc idea …*, containing *sentimus experimurque nos æternos
+    esse* and *Mentis enim oculi … sunt ipsæ demonstrationes*) is deferred
+    (row 5p23n). Registry row 5p23. -/
+theorem prop_523_mensCumCorporeAbsoluteNonDestruitur
+    (m g b : Thing) (hm : Mens m) (hg : IsGod g) (hb : CorpusHumanum b)
+    (hexist : ∃ i : Thing, Idea i ∧ ideaOf i b)
+    (hspecies : ∀ (i : Thing), Idea i → ideaOf i b → CorpusHumanum b →
+      subSpecieAeternitatis i b)
+    (hinDeo : ∀ (i : Thing), Idea i → InGod ⟨g, hg⟩ i)
+    (hpertinet : ∀ (i : Thing), Idea i → ideaOf i b →
+      subSpecieAeternitatis i b → pertinetEssentiae i m)
+    (haeternum : ∀ (i : Thing), Idea i → pertinetEssentiae i m → eternal i)
+    (hnondestruitur : ∀ (m' : Thing), Mens m' →
+      ¬ mensCumCorporeAbsoluteDestruiPotest m') :
+    ¬ mensCumCorporeAbsoluteDestruiPotest m ∧
+      ∃ i : Thing, Idea i ∧ pertinetEssentiae i m ∧ eternal i := by
+  have h522 := prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit
+    g b hg hb hexist hspecies hinDeo
+  obtain ⟨i, hI, hOf, hspec, _hIn⟩ := h522
+  have hpert : pertinetEssentiae i m := hpertinet i hI hOf hspec
+  exact ⟨hnondestruitur m hm, i, hI, hpert, haeternum i hI hpert⟩
+
+/-- **Prop. V.24** — the more we understand singular things, the more we
+    understand God (registry row 5p24).
+
+    LA: *Quo magis res singulares intelligimus eo magis Deum
+    intelligimus.*
+    EN (Elwes): "The more we understand particular things, the more do we
+    understand God."
+
+    Demonstratio (whole, verbatim): *Patet ex corollario propositionis 25
+    partis I.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hpatet` from `Mens m` to
+    `quoMagisResSingularesIntelligitEoMagisDeumIntelligit m`; the bridge
+    prices 1p25c (the text's *per corollarium propositionis 25 partis
+    I*). **VOCABULARY (L4/L7/L8)**: one new unary field
+    `quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (reconciled
+    with `intelligit`, `deumCognoscit`, `deiCognitio`, `ResSingularis`,
+    P5p15's proportional field; the *quo magis … eo magis* proportional
+    folded into the name, no degree — GAP-47 family; the text's
+    *intelligimus* indexed on `m`; the *res singulares* universal folded
+    in). **No CONSUMED claim (L5, disclosed)**: 1p25c is mechanised
+    (`prop_25c`: `Mode x`; `prop_25c_modiExprimunt`: `Mode x ∧ ∃ a,
+    Attribute a g ∧ exprimit x a ∧ expressesEternalEssence a`) and is NOT
+    called — its conclusions are the mode/expression classification, not
+    the proportional understanding step, which is priced in `hpatet`.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    proportional; the conclusion is the field at `m`. No scholium or
+    corollary at P5p24 (verified). Registry row 5p24. -/
+theorem prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit
+    (m : Thing) (hm : Mens m)
+    (hpatet : ∀ (m' : Thing), Mens m' →
+      quoMagisResSingularesIntelligitEoMagisDeumIntelligit m') :
+    quoMagisResSingularesIntelligitEoMagisDeumIntelligit m :=
+  hpatet m hm
+
+/-- **Prop. V.25** — the highest striving of the mind and its highest
+    virtue is to understand things by the third kind of knowledge
+    (registry row 5p25).
+
+    LA: *Summus mentis conatus summaque virtus est res intelligere tertio
+    cognitionis genere.*
+    EN (Elwes): "The highest endeavour of the mind, and the highest virtue
+    is to understand things by the third kind of knowledge."
+
+    Demonstratio (quoted, close): *Tertium cognitionis genus procedit ab
+    adæquata idea quorundam Dei attributorum ad adæquatam cognitionem
+    essentiæ rerum (vide hujus definitionem in II scholio propositionis
+    40 partis II) et quo magis hoc modo res intelligimus eo magis (per
+    propositionem præcedentem) Deum intelligimus ac proinde (per
+    propositionem 28 partis IV) summa mentis virtus hoc est (per
+    definitionem 8 partis IV) mentis potentia seu natura sive (per
+    propositionem 7 partis III) summus conatus est res intelligere tertio
+    cognitionis genere. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit` (real
+    call)**: the demonstratio cites *per propositionem præcedentem*;
+    `prop_524` is called on `m` with its bridge `hpatet` (passed through)
+    to yield the proportional field, and `hsummus` turns it into the
+    conclusion. **DUAL label PACKAGING+CONSUMES**. **VOCABULARY
+    (L4/L7/L8)**: one new unary field
+    `summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere`
+    (reconciled with `summaMentisVirtus`, `deumCognoscit`, `conatus`, the
+    `conatusAd-*` family, `cognitioTertiiGeneris`, `intelligit`; *summus*/
+    *summa* and *tertio cognitionis genere* kept in the name; the *res*
+    universal and the *conatus = virtus = intelligere* equation folded, no
+    definitional equation committed). **No other CONSUMED claim (L5,
+    disclosed)**: 2p40s2 is unmechanised; 4p28 is mechanised (`prop_428`,
+    conclusion the `summumMentisBonum ↔ deiCognitio` /
+    `summaMentisVirtus ↔ deumCognoscit` pair), 4d8 is a `def` (`Virtus`) and 3p7 is mechanised
+    (`prop_37_conatusEstEssentia`), and none is called — their conclusions
+    are not the highest-virtue-as-third-kind step, priced in `hsummus`.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states the highest
+    striving and virtue; the conclusion is the field at `m`. No scholium
+    or corollary at P5p25 (verified). Registry row 5p25. -/
+theorem prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere
+    (m : Thing) (hm : Mens m)
+    (hpatet : ∀ (m' : Thing), Mens m' →
+      quoMagisResSingularesIntelligitEoMagisDeumIntelligit m')
+    (hsummus : ∀ (m' : Thing), Mens m' →
+      quoMagisResSingularesIntelligitEoMagisDeumIntelligit m' →
+      summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m') :
+    summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m :=
+  hsummus m hm
+    (prop_524_quoMagisResSingularesIntelligitEoMagisDeumIntelligit m hm hpatet)
+
+/-- **Prop. V.26** — the more the mind is apt for understanding things by
+    the third kind of knowledge, the more it desires to understand them
+    by that same kind (registry row 5p26).
+
+    LA: *Quo mens aptior est ad res tertio cognitionis genere
+    intelligendum, eo magis cupit res eodem hoc cognitionis genere
+    intelligere.*
+    EN (Elwes): "In proportion as the mind is more capable of
+    understanding things by the third kind of knowledge, it desires more
+    to understand things by that kind."
+
+    Demonstratio (quoted, close): *Patet. Nam quatenus concipimus mentem
+    aptam esse ad res hoc cognitionis genere intelligendum eatenus eandem
+    determinatam concipimus ad res eodem cognitionis genere intelligendum
+    et consequenter (per 1 affectuum definitionem) quo mens ad hoc aptior
+    est, eo magis hoc cupit. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hcupit` from `Mens m` and
+    `aptiorAdResTertioCognitionisGenereIntelligendum m` to the
+    proportional field; the bridge prices the *Patet*, the *determinatam
+    concipimus* step and affect definition 1 (*Cupiditas*). **VOCABULARY
+    (L4/L7/L8)**: two new unary fields —
+    `aptiorAdResTertioCognitionisGenereIntelligendum` (reconciled with
+    `aptumRedditCorpusAdCorporaExternaPluribusModisAfficienda`,
+    `corpusMinusAptumReddit`, `intelligit`, `cognitioTertiiGeneris`,
+    `potestasEfficiendiPerLegesSuaeNaturae`; *aptior* kept in the name, no
+    degree — GAP-47 family) and
+    `quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere`
+    (reconciled with `cupit`, `Cupiditas`, `cupiditasExRatione`, the
+    premise field and 5p28's fields; the *quo … eo* proportional folded
+    in; unary over the mind, the object is not a `Thing` argument — not
+    `cupit m x`, disclosed). **No CONSUMED claim (L5)**: no proposition
+    of the earlier Parts or of this Part is cited (only affect def 1);
+    the *Patet* step is priced in `hcupit`. **NAME VS CONCLUSION (flagged,
+    L11)**: the name states the desire proportioned to aptness; the
+    conclusion is the proportional field at `m`. No scholium or corollary
+    at P5p26 (verified). Registry row 5p26. -/
+theorem prop_526_quoMensAptiorEoMagisCupitTertioGenereIntelligere
+    (m : Thing) (hm : Mens m)
+    (haptior : aptiorAdResTertioCognitionisGenereIntelligendum m)
+    (hcupit : ∀ (m' : Thing), Mens m' →
+      aptiorAdResTertioCognitionisGenereIntelligendum m' →
+      quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m') :
+    quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere m :=
+  hcupit m hm haptior
+
+/-- **Prop. V.27** — from this third kind of knowledge arises the highest
+    acquiescence of mind that can be given (registry row 5p27).
+
+    LA: *Ex hoc tertio cognitionis genere summa quæ dari potest mentis
+    acquiescentia, oritur.*
+    EN (Elwes): "From this third kind of knowledge arises the highest
+    possible mental acquiescence."
+
+    Demonstratio (quoted, close): *Summa mentis virtus est Deum
+    cognoscere (per propositionem 28 partis IV) sive res tertio
+    cognitionis genere intelligere (per propositionem 25 hujus); quæ
+    quidem virtus eo major est quo mens hoc cognitionis genere magis res
+    cognoscit (per propositionem 24 hujus) adeoque qui res hoc cognitionis
+    genere cognoscit, is ad summam humanam perfectionem transit et
+    consequenter (per 2 affectuum definitionem) summa lætitia afficitur
+    idque (per propositionem 43 partis II) concomitante idea sui suæque
+    virtutis ac proinde (per 25 affectuum definitionem) ex hoc cognitionis
+    genere summa quæ dari potest oritur acquiescentia. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES
+    `prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere` (real
+    call)**: the demonstratio cites *per propositionem 25 hujus*;
+    `prop_525` is called on `m` with its hypotheses (`hpatet`, `hsummus`)
+    passed through, and `horitur` turns its conclusion into the
+    acquiescence field (pricing 4p28, 5p24, affect def 2, 2p43 and affect
+    def 25). **DUAL label PACKAGING+CONSUMES**. **VOCABULARY (L4/L7/L8)**:
+    one new unary field `exTertioCognitionisGenereOriturSummaMentisAcquiescentia`
+    (reconciled with `summaAcquiescentia` (P4p52), `AcquiescentiaInSeIpso`
+    (3ad25 `def`), `exRationeOritur` (P4p52), `oriturEx` (P3p3),
+    `cognitioTertiiGeneris`, `deiCognitio`; *oriturEx* NOT used — its
+    source slot is an element while the source here is a cognition kind,
+    disclosed; *summa quæ dari potest* kept in the name, no degree —
+    GAP-47 family). **No other CONSUMED claim (L5, disclosed)**:
+    `prop_524` is mechanised and cited (*per propositionem 24 hujus*) but
+    not called separately here — it is already consumed inside the
+    `prop_525` call, and the virtue-magnitude step is priced in `horitur`;
+    `prop_428` (4p28) is mechanised and not called — its conclusion is the
+    highest good/virtue pair, not the acquiescence step; 2p43 is mechanised
+    (`prop_243_trueIdeaKnowsItself`) and not called — its conclusion is the
+    idea-of-itself adequacy step, not the acquiescence step (priced in
+    `horitur`). **NAME VS
+    CONCLUSION (flagged, L11)**: the name states that the highest
+    acquiescence arises from the third kind; the conclusion is the field
+    at `m`. No scholium or corollary at P5p27 (verified). Registry row
+    5p27. -/
+theorem prop_527_exTertioCognitionisGenereOriturSummaMentisAcquiescentia
+    (m : Thing) (hm : Mens m)
+    (hpatet : ∀ (m' : Thing), Mens m' →
+      quoMagisResSingularesIntelligitEoMagisDeumIntelligit m')
+    (hsummus : ∀ (m' : Thing), Mens m' →
+      quoMagisResSingularesIntelligitEoMagisDeumIntelligit m' →
+      summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m')
+    (horitur : ∀ (m' : Thing), Mens m' →
+      summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere m' →
+      exTertioCognitionisGenereOriturSummaMentisAcquiescentia m') :
+    exTertioCognitionisGenereOriturSummaMentisAcquiescentia m :=
+  horitur m hm
+    (prop_525_summusMentisConatusSummaVirtusTertioGenereIntelligere m hm hpatet hsummus)
+
+/-- **Prop. V.28** — the striving or desire to know things by the third
+    kind of knowledge cannot arise from the first, but can from the second
+    kind of knowledge (registry row 5p28).
+
+    LA: *Conatus seu cupiditas cognoscendi res tertio cognitionis genere
+    oriri non potest ex primo, at quidem ex secundo cognitionis genere.*
+    EN (Elwes): "The endeavour or desire to know things by the third kind
+    of knowledge cannot arise from the first, but from the second kind of
+    knowledge."
+
+    Demonstratio (quoted, close): *Hæc propositio per se patet. Nam
+    quicquid clare et distincte intelligimus, id vel per se vel per aliud
+    quod per se concipitur, intelligimus hoc est ideæ quæ in nobis claræ
+    et distinctæ sunt sive quæ ad tertium cognitionis genus referuntur
+    (vide II scholium propositionis 40 partis II) non possunt sequi ex
+    ideis mutilatis et confusis quæ (per idem scholium) ad primum
+    cognitionis genus referuntur sed ex ideis adæquatis sive (per idem
+    scholium) ex secundo et tertio cognitionis genere ac proinde (per 1
+    affectuum definitionem) cupiditas cognoscendi res tertio cognitionis
+    genere non potest oriri ex primo, at quidem ex secundo. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges (`hprimo`, `hsecundo`), one per
+    limb, from `Mens m` and
+    `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m`; they
+    price the *per se patet*, 2p40s2 (the *vide II scholium propositionis
+    40 partis II* definition of the three kinds) and affect definition 1
+    (*Cupiditas*). **VOCABULARY (L4/L7/L8)**: three new unary fields —
+    `conatusSeuCupiditasCognoscendiResTertioCognitionisGenere` (reconciled
+    with `conatus`, `conatusAd-*`, `Cupiditas`, `cupit`,
+    `cognitioTertiiGeneris`; the *seu* synonymy folded into one predicate,
+    not a disjunction), `cupiditasCognoscendiTertioGenereExPrimoOritur`
+    and `cupiditasCognoscendiTertioGenereExSecundoOritur` (siblings,
+    distinct, neither the other's negation; each reconciled with
+    `oriturEx`, `cognitioPrimiGeneris`/`cognitioSecundiGeneris`; `oriturEx`
+    NOT used — its source slot is an element, here the source is a
+    cognition KIND, disclosed). **No CONSUMED claim (L5)**: 2p40s2 is
+    unmechanised and affect def 1 is a `def`; the *per se patet* step is
+    priced in the two bridges. **NAME VS CONCLUSION (flagged, L11)**: the
+    name states the desire's cannot/can arise; the conclusion conjoins
+    `¬ cupiditasCognoscendiTertioGenereExPrimoOritur m` with
+    `cupiditasCognoscendiTertioGenereExSecundoOritur m`. No scholium or
+    corollary at P5p28 (verified). Registry row 5p28. -/
+theorem prop_528_cupiditasTertioGenereExPrimoNonOriturExSecundoOritur
+    (m : Thing) (hm : Mens m)
+    (hcupiditas : conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m)
+    (hprimo : ∀ (m' : Thing), Mens m' →
+      conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m' →
+      ¬ cupiditasCognoscendiTertioGenereExPrimoOritur m')
+    (hsecundo : ∀ (m' : Thing), Mens m' →
+      conatusSeuCupiditasCognoscendiResTertioCognitionisGenere m' →
+      cupiditasCognoscendiTertioGenereExSecundoOritur m') :
+    ¬ cupiditasCognoscendiTertioGenereExPrimoOritur m ∧
+      cupiditasCognoscendiTertioGenereExSecundoOritur m :=
+  ⟨hprimo m hm hcupiditas, hsecundo m hm hcupiditas⟩
 
 end Ethica.Pars5
