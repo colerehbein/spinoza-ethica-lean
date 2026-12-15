@@ -1302,10 +1302,12 @@ theorem prop_521_mensNihilImaginaturNecRecordaturNisiDuranteCorpore
     the A27 coverage shape on `caditIntellectumInfinitum`), 2p3
     (`prop_23_ideasOfFollowers`, conclusion `∃ i, Idea i ∧ ideaOf i x ∧
     InGod hexists i`) — none is called: the Part's Proposition layer
-    imports only `Ethica.Pars5.Definitions` (verified: no Part imports
-    another Part's Propositions), and none of the three conclusions is
-    the step's *sub æternitatis specie* clause, which is priced in
-    `hspecies`. **NAME VS CONCLUSION (flagged, L11)**: the name states
+    imports only `Ethica.Pars5.Definitions` (the Pars III–V layering
+    convention — NOT an unavailability: `Ethica.Pars2.Propositions` imports
+    Pars1's Propositions2/5/6, so a cross-Part call would need only one
+    sibling import; correcting an earlier over-claim), and none of the three
+    conclusions is the step's *sub æternitatis specie* clause, which is
+    priced in `hspecies` (the semantic reason no call is made). **NAME VS CONCLUSION (flagged, L11)**: the name states
     the existence of the idea under the form of eternity; the conclusion
     is the existential over ideas at `b` with the three conjuncts. No
     scholium or corollary at P5p22 (verified). Registry row 5p22. -/

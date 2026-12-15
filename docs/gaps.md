@@ -5781,7 +5781,7 @@ named):
 |---|---|---|---|
 | 5p19 | none mechanised (5p17c deferred; 3p19, 3p28 are `prop_319_amatum`, `prop_328_promovereAmovere` — conclusions are the love/absence affect configuration and the promote/remove conatus pair) | — | `hnonconatur` |
 | 5p20 | `prop_518` (5p18); `prop_428`/`prop_436`/`prop_437` (4p28/36/37); `prop_331_constantiaFluctuatio` (3p31) | `¬ Odium m g`; the highest good/virtue pair; common possession; desire-for-another's-good; the love/fluctuation constancy pair | `hzelotypia`; `hinvidia`/`hfovetur` |
-| 5p22 | `prop_25_essenceCause` (1p25); `prop_16_exNecessitateDivinae` (1p16); `prop_23_ideasOfFollowers` (2p3) | `∀ x, causeOfEssence (god hexists) x`; the A27 coverage shape; `∃ i, Idea i ∧ ideaOf i x ∧ InGod hexists i` | `hexist`/`hspecies` (no cross-Part Proposition import: this Part's Proposition layer imports only `Ethica.Pars5.Definitions`, verified) |
+| 5p22 | `prop_25_essenceCause` (1p25); `prop_16_exNecessitateDivinae` (1p16); `prop_23_ideasOfFollowers` (2p3) | `∀ x, causeOfEssence (god hexists) x`; the A27 coverage shape; `∃ i, Idea i ∧ ideaOf i x ∧ InGod hexists i` | `hexist`/`hspecies` (this Part's Proposition layer imports only `Ethica.Pars5.Definitions` — the Pars III–V layering convention, NOT an unavailability: `Ethica.Pars2.Propositions` imports Pars1's Propositions2/5/6, so a call would need only one sibling import; the reason no call is made is semantic — none of the three conclusions is the *sub æternitatis specie* clause) |
 | 5p23 | `prop_213_mindObjectIsBody` (2p13) | the CONVERSE direction `pertinetEssentiae i m → ideaOf i b` | `hpertinet` |
 | 5p24 | `prop_25c`; `prop_25c_modiExprimunt` (1p25c) | `Mode x`; `Mode x ∧ ∃ a, Attribute a g ∧ exprimit x a ∧ expressesEternalEssence a` | `hpatet` |
 | 5p25 | `prop_428` (4p28); `prop_37_conatusEstEssentia` (3p7) | the `summum bonum ↔ dei cognitio` / `summa virtus ↔ deum cognoscere` pair; conatus = essence | `hsummus` |
@@ -5855,7 +5855,12 @@ and *summus*/*summa* superlatives — kept in names only; *absolute*
 corpore* (5p23) folded into the name with no body argument; *ex
 primo/secundo cognitionis genere* folded into names (`oriturEx`
 declined); 5p25's *conatus = virtus = intelligere* equation folded, not
-committed.
+committed; 5p22's *tamen* connector and *necessario* modal (the existential
+is asserted with necessity priced only in `hexist`); 5p23's *aliquid* is
+NARROWED to an *idea* in the conclusion `∃ i, Idea i ∧ pertinetEssentiae i
+m ∧ eternal i` (defensible from 5p22's *conceptus seu idea*, 2p13 — flagged
+as a narrowing); 5p20's *imaginamur* ("we imagine") re-indexed onto the
+mind `m` (as 5p24's *intelligimus*).
 
 **Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
 --check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`

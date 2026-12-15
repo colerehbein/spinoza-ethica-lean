@@ -761,7 +761,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       with no degree measure (GAP-47 family); the *plures homines* plural
       is carried by the name (no quantifier/counting); *eodem amoris
       vinculo* is in the name; binary over (mind, God) rather than a
-      plural predicate over men. Consumed by `prop_520`. Vocabulary, no
+      plural predicate over men; the Latin's *imaginamur* (first-person
+      plural, "we imagine") is re-indexed onto the mind `m` in the name (as
+      5p24's *intelligimus*). Consumed by `prop_520`. Vocabulary, no
       constraint. Registry row
       ont5-eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur.
       -/
@@ -773,7 +775,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       absolute *durante corpore* ("while the body lasts") is indexed on
       the mind whose body it is. **Reconciled (L4)** with
       `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit`
-      (P3p11's field): distinct field, no register statement ties them.
+      (P3p11's field): distinct field, no register statement ties them; also
+      distinct from `CorpusHumanum` and `pertinetEssentiae` (a body lasts ≠
+      a body is human / belongs to a mind's essence).
       **Disclosed (L8)**: unary over the mind, the body element folded
       into the name (no body argument; P5p22/P5p23's `b` is not an
       argument of this field); *nisi durante corpore* is a CONDITION on

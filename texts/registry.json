@@ -17205,7 +17205,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p20 vocabulary field (`eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g`: the love of `m` towards God `g` is the more fostered the more men it imagines joined to God by the same bond of love). **Vocabulary, not an axiom.** Reconciled (L4) with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur` (P5p16), `Amor m g`, `imaginatur m y` (Pars III), `frequentiorSeuSaepiusViget` (P5p11) and `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (P5p15): distinct, no register tie. **Disclosed (L7/L8)**: the proportional *eo magis quo* folded into the name, no degree (GAP-47 family); *plures homines* carried by the name (no quantifier/counting); *eodem amoris vinculo* in the name; binary over (mind, God). Consumed by `prop_520`."
+      "notes": "P5p20 vocabulary field (`eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g`: the love of `m` towards God `g` is the more fostered the more men it imagines joined to God by the same bond of love). **Vocabulary, not an axiom.** Reconciled (L4) with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur` (P5p16), `Amor m g`, `imaginatur m y` (Pars III), `frequentiorSeuSaepiusViget` (P5p11) and `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (P5p15): distinct, no register tie. **Disclosed (L7/L8)**: the proportional *eo magis quo* folded into the name, no degree (GAP-47 family); *plures homines* carried by the name (no quantifier/counting); *eodem amoris vinculo* in the name; binary over (mind, God). Consumed by `prop_520`. NOTE the Latin's *imaginamur* (first-person plural, 'we imagine') is re-indexed onto the mind `m` in the name (as 5p24's *intelligimus*)."
     },
     {
       "id": "ont5-duranteCorpore",
@@ -17222,7 +17222,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p21 vocabulary field (`duranteCorpore m`: mind `m` exists only during its body — the ablative absolute *durante corpore* indexed on the mind). **Vocabulary, not an axiom.** Reconciled (L4) with `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit` (P3p11): distinct, no register tie. **Disclosed (L8)**: unary over the mind, the body element folded into the name (no body argument); a CONDITION on imagining/remembering (the theorem's implication), not a claim that the body always lasts; the *non* of *non … nisi* is the theorem's `→`/`¬`. Consumed by `prop_521`."
+      "notes": "P5p21 vocabulary field (`duranteCorpore m`: mind `m` exists only during its body — the ablative absolute *durante corpore* indexed on the mind). **Vocabulary, not an axiom.** Reconciled (L4) with `duratioIndefinita` (Pars II D5) and `tempusFinitumInvolvit` (P3p11): distinct, no register tie. **Disclosed (L8)**: unary over the mind, the body element folded into the name (no body argument); a CONDITION on imagining/remembering (the theorem's implication), not a claim that the body always lasts; the *non* of *non … nisi* is the theorem's `→`/`¬`. Consumed by `prop_521`. ALSO distinct from `CorpusHumanum` (a body IS human) and `pertinetEssentiae` (belongs to a mind's essence) — a body lasts ≠ a body is human / belongs to a mind's essence; both are widened in the same witness as this field."
     },
     {
       "id": "ont5-mensCumCorporeAbsoluteDestruiPotest",
@@ -17793,7 +17793,7 @@
         "GAP-65"
       ],
       "pars": 5,
-      "notes": "`prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur` (Pars5/Propositions.lean): `¬ inquinaturInvidia m g ∧ ¬ inquinaturZelotypia m g ∧ eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g` from `Mens m`, `IsGod g`, `Amor m g` via three §5 bridges `hinvidia`/`hzelotypia`/`hfovetur` (pricing 4p28, 4p36, 4p37, affect def 23, 5p18, the 3p35s zelotypia definition, 3p31). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: three new binary (mind, God) fields `inquinaturInvidia`, `inquinaturZelotypia` (reconciled with `invidet` and `prop_335_zelotypiaOdium`; the love folded into the names, negation is the theorem's `¬`) and `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur` (reconciled with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur`, `imaginatur`, `frequentiorSeuSaepiusViget`, P5p15's proportional; proportional/*plures*/*eodem vinculo* folded in, no counting or degree — GAP-47 family). `Amor` is the EXISTING Pars III relation. **No CONSUMED claim (disclosed)**: `prop_518` is mechanised (*per propositionem 18 hujus*) but NOT called — its conclusion `¬ Odium m g` is not the jealousy step priced here (`hzelotypia`); `prop_428`/`prop_436`/`prop_437` (4p28/4p36/4p37) are mechanised and not called — their conclusions are not the envy/jealousy steps; `prop_331_constantiaFluctuatio` (3p31) is mechanised and not called — its conclusion is not the *eo magis foveri* step (`hfovetur`). **L11 flagged**: name states the love is neither stained by envy nor jealousy; conclusion conjoins the two negations with the fostering field. **Deferred: 5p20n** (scholium)."
+      "notes": "`prop_520_amorDeiNequeInvidiaNequeZelotypiaInquinatur` (Pars5/Propositions.lean): `¬ inquinaturInvidia m g ∧ ¬ inquinaturZelotypia m g ∧ eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur m g` from `Mens m`, `IsGod g`, `Amor m g` via three §5 bridges `hinvidia`/`hzelotypia`/`hfovetur` (pricing 4p28, 4p36, 4p37, affect def 23, 5p18, the 3p35s zelotypia definition, 3p31). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary (L4/L7/L8)**: three new binary (mind, God) fields `inquinaturInvidia`, `inquinaturZelotypia` (reconciled with `invidet` and `prop_335_zelotypiaOdium`; the love folded into the names, negation is the theorem's `¬`) and `eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur` (reconciled with `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur`, `imaginatur`, `frequentiorSeuSaepiusViget`, P5p15's proportional; proportional/*plures*/*eodem vinculo* folded in, no counting or degree — GAP-47 family). `Amor` is the EXISTING Pars III relation. **No CONSUMED claim (disclosed)**: `prop_518` is mechanised (*per propositionem 18 hujus*) but NOT called — its conclusion `¬ Odium m g` is not the jealousy step priced here (`hzelotypia`); `prop_428`/`prop_436`/`prop_437` (4p28/4p36/4p37) are mechanised and not called — their conclusions are not the envy/jealousy steps; `prop_331_constantiaFluctuatio` (3p31) is mechanised and not called — its conclusion is not the *eo magis foveri* step (`hfovetur`). **L11 flagged**: name states the love is neither stained by envy nor jealousy; conclusion conjoins the two negations with the fostering field. **Deferred: 5p20n** (scholium). NOTE the Latin's *imaginamur* ('we imagine') is re-indexed onto the mind `m` in the field name."
     },
     {
       "id": "5p21",
@@ -17831,7 +17831,7 @@
         "GAP-65"
       ],
       "pars": 5,
-      "notes": "`prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (Pars5/Propositions.lean): `∃ i, Idea i ∧ ideaOf i b ∧ subSpecieAeternitatis i b ∧ InGod ⟨g, hg⟩ i` from `IsGod g`, `CorpusHumanum b` via three §5 hypotheses `hexist`/`hspecies`/`hinDeo` (pricing 1p25, 1p34 = A4, 1p16, 2p3, the *sub æternitatis specie* clause and the *in Deo* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary: NO new field** — `Idea`, `ideaOf` (Pars II), `subSpecieAeternitatis` (2p44c2's field, same phrase, reused with role disclosed: the 2p44c2 `cognitioSecundiGeneris r` condition is NOT re-asserted) and `InGod` (Pars I) are EXISTING (L4). **Disclosed (L7/L8)**: the demonstration's verb *exprimit* is folded into `ideaOf` + `subSpecieAeternitatis`, NOT a separate Pars I `exprimit` call (whose Pars I use is mode→attribute — no type-shift). **No CONSUMED claim (disclosed)**: 1p25 (`prop_25_essenceCause`), 1p16 (`prop_16_exNecessitateDivinae`) and 2p3 (`prop_23_ideasOfFollowers`) are mechanised and NOT called — the Part's Proposition layer imports only `Ethica.Pars5.Definitions` (no Part imports another Part's Propositions, verified) and none of their conclusions is the *sub æternitatis specie* clause (`hspecies`). **L11 flagged**: name states the existence of the idea under the form of eternity; conclusion is the existential over ideas at `b`. No scholium/corollary at P5p22 (verified)."
+      "notes": "`prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (Pars5/Propositions.lean): `∃ i, Idea i ∧ ideaOf i b ∧ subSpecieAeternitatis i b ∧ InGod ⟨g, hg⟩ i` from `IsGod g`, `CorpusHumanum b` via three §5 hypotheses `hexist`/`hspecies`/`hinDeo` (pricing 1p25, 1p34 = A4, 1p16, 2p3, the *sub æternitatis specie* clause and the *in Deo* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**. **Vocabulary: NO new field** — `Idea`, `ideaOf` (Pars II), `subSpecieAeternitatis` (2p44c2's field, same phrase, reused with role disclosed: the 2p44c2 `cognitioSecundiGeneris r` condition is NOT re-asserted) and `InGod` (Pars I) are EXISTING (L4). **Disclosed (L7/L8)**: the demonstration's verb *exprimit* is folded into `ideaOf` + `subSpecieAeternitatis`, NOT a separate Pars I `exprimit` call (whose Pars I use is mode→attribute — no type-shift). **No CONSUMED claim (disclosed)**: 1p25 (`prop_25_essenceCause`), 1p16 (`prop_16_exNecessitateDivinae`) and 2p3 (`prop_23_ideasOfFollowers`) are mechanised and NOT called — the Part's Proposition layer imports only `Ethica.Pars5.Definitions` (no Part imports another Part's Propositions, verified) and none of their conclusions is the *sub æternitatis specie* clause (`hspecies`). **L11 flagged**: name states the existence of the idea under the form of eternity; conclusion is the existential over ideas at `b`. No scholium/corollary at P5p22 (verified). ALSO disclosed: *tamen* connector and *necessario* modal — the existential is asserted, necessity priced only in `hexist`."
     },
     {
       "id": "5p23",
@@ -17850,7 +17850,7 @@
         "GAP-65"
       ],
       "pars": 5,
-      "notes": "`prop_523_mensCumCorporeAbsoluteNonDestruitur` (Pars5/Propositions.lean): `¬ mensCumCorporeAbsoluteDestruiPotest m ∧ ∃ i, Idea i ∧ pertinetEssentiae i m ∧ eternal i` from `Mens m`, `IsGod g`, `CorpusHumanum b`, 5p22's pass-through hypotheses (`hexist`, `hspecies`, `hinDeo`) and three bridges `hpertinet`/`haeternum`/`hnondestruitur` (pricing 2p13, 2p8c, the *æterna necessitate* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** and **CONSUMES `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (real call, *per propositionem præcedentem*, twice)** — DUAL label PACKAGING+CONSUMES (the 4p56 / P5p7 precedent). **Vocabulary (L4/L8)**: one new unary field `mensCumCorporeAbsoluteDestruiPotest` (reconciled with `destruit`, `duranteCorpore`; *cum corpore* and *absolute* folded in, negation is the theorem's `¬`); conclusion REUSES Pars II's `pertinetEssentiae` and Pars I's `eternal` (Def. VIII) — no new field for \"eternal\"; `Idea` is Pars II's. **No other CONSUMED claim**: `prop_213_mindObjectIsBody` (2p13) gives the CONVERSE direction (`pertinetEssentiae i m → ideaOf i b`) and is not called (priced in `hpertinet`); 2p8c is unmechanised (`hnondestruitur`); no mind–body relation field links `m` and `b` (disclosed). **L11 flagged**: name states the mind's indefectibility and eternal remainder; conclusion conjoins the negated destruction field with the existential. **Deferred: 5p23n** (scholium, including *sentimus experimurque nos æternos esse*)."
+      "notes": "`prop_523_mensCumCorporeAbsoluteNonDestruitur` (Pars5/Propositions.lean): `¬ mensCumCorporeAbsoluteDestruiPotest m ∧ ∃ i, Idea i ∧ pertinetEssentiae i m ∧ eternal i` from `Mens m`, `IsGod g`, `CorpusHumanum b`, 5p22's pass-through hypotheses (`hexist`, `hspecies`, `hinDeo`) and three bridges `hpertinet`/`haeternum`/`hnondestruitur` (pricing 2p13, 2p8c, the *æterna necessitate* clause). **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)** and **CONSUMES `prop_522_ideaInDeoEssentiamHumaniCorporisSubAeternitatisSpecieExprimit` (real call, *per propositionem præcedentem*, twice)** — DUAL label PACKAGING+CONSUMES (the 4p56 / P5p7 precedent). **Vocabulary (L4/L8)**: one new unary field `mensCumCorporeAbsoluteDestruiPotest` (reconciled with `destruit`, `duranteCorpore`; *cum corpore* and *absolute* folded in, negation is the theorem's `¬`); conclusion REUSES Pars II's `pertinetEssentiae` and Pars I's `eternal` (Def. VIII) — no new field for \"eternal\"; `Idea` is Pars II's. **No other CONSUMED claim**: `prop_213_mindObjectIsBody` (2p13) gives the CONVERSE direction (`pertinetEssentiae i m → ideaOf i b`) and is not called (priced in `hpertinet`); 2p8c is unmechanised (`hnondestruitur`); no mind–body relation field links `m` and `b` (disclosed). **L11 flagged**: name states the mind's indefectibility and eternal remainder; conclusion conjoins the negated destruction field with the existential. **Deferred: 5p23n** (scholium, including *sentimus experimurque nos æternos esse*). ALSO disclosed: the text's *ejus aliquid remanet quod æternum est* is NARROWED to an *idea* in the conclusion `∃ i, Idea i ∧ pertinetEssentiae i m ∧ eternal i` (defensible from 5p22's *conceptus seu idea*, 2p13 — flagged as a narrowing/interpolation)."
     },
     {
       "id": "5p24",
@@ -18352,7 +18352,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p519 fires on P5w: Amor mindW godW holds; conaturUtDeusIpsumContraAmet is inhabited only at (mind2W, godW), so ¬ conaturUtDeusIpsumContraAmet mindW godW holds — non-vacuous universe-wide but mind2W is NOT a Mens (no mind in the graph). New graph: conaturUtDeusIpsumContraAmet at (mind2W, godW). No graph narrowed."
+      "notes": "5p19 fires on P5w: Amor mindW godW holds; conaturUtDeusIpsumContraAmet is inhabited only at (mind2W, godW), so ¬ conaturUtDeusIpsumContraAmet mindW godW holds — non-vacuous universe-wide but mind2W is NOT a Mens (no mind in the graph). New graph: conaturUtDeusIpsumContraAmet at (mind2W, godW). No graph narrowed."
     },
     {
       "id": "cm5_witness520",
@@ -18363,7 +18363,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p520 fires on P5w: Amor mindW godW holds; inquinaturInvidia and inquinaturZelotypia are inhabited only at (mindW, badW) (badW is not God — no IsGod), so the two negations at godW hold; eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur holds at (mindW, godW). New graphs: inquinaturInvidia and inquinaturZelotypia at (mindW, badW); eoMagisFovetur... at (mindW, godW). Non-vacuity of the negations is outside the God sort (disclosed). No graph narrowed."
+      "notes": "5p20 fires on P5w: Amor mindW godW holds; inquinaturInvidia and inquinaturZelotypia are inhabited only at (mindW, badW) (badW is not God — no IsGod), so the two negations at godW hold; eoMagisFoveturQuoPluresHominesEodemAmorisVinculoCumDeoJunctosImaginatur holds at (mindW, godW). New graphs: inquinaturInvidia and inquinaturZelotypia at (mindW, badW); eoMagisFovetur... at (mindW, godW). Non-vacuity of the negations is outside the God sort (disclosed). No graph narrowed."
     },
     {
       "id": "cm5_witness521",
@@ -18374,7 +18374,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p521 fires on P5w: both limbs fire non-vacuously: imaginatur mindW thingW (existing graph) and recordatur mindW thingW (Pars III graph widened from False) are inhabited, and duranteCorpore mindW holds. New graph: duranteCorpore at mindW. Widened: recordatur."
+      "notes": "5p21 fires on P5w: both limbs fire non-vacuously: imaginatur mindW thingW (existing graph) and recordatur mindW thingW (Pars III graph widened from False) are inhabited, and duranteCorpore mindW holds. New graph: duranteCorpore at mindW. Widened: recordatur."
     },
     {
       "id": "cm5_witness522",
@@ -18385,7 +18385,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p522 fires on P5w: the idea trueW (Idea trueW) is of bodyW (ideaOf widened), perceives it under the form of eternity (subSpecieAeternitatis widened) and is in godW (InGod via the inAnother disjunct, trueW ≠ godW). New graphs: none of its own; widened: ideaOf, subSpecieAeternitatis, CorpusHumanum. No graph narrowed."
+      "notes": "5p22 fires on P5w: the idea trueW (Idea trueW) is of bodyW (ideaOf widened), perceives it under the form of eternity (subSpecieAeternitatis widened) and is in godW (InGod via the inAnother disjunct, trueW ≠ godW). New graphs: none of its own; widened: ideaOf, subSpecieAeternitatis, CorpusHumanum. No graph narrowed."
     },
     {
       "id": "cm5_witness523",
@@ -18396,7 +18396,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p523 fires on P5w: CONSUMING prop_522: the idea trueW belongs to the essence of mindW (pertinetEssentiae widened) and is eternal (eternal widened with the disjunct trueW); mensCumCorporeAbsoluteDestruiPotest is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort. New graph: mensCumCorporeAbsoluteDestruiPotest at mind2W. Widened: eternal, pertinetEssentiae."
+      "notes": "5p23 fires on P5w: CONSUMING prop_522: the idea trueW belongs to the essence of mindW (pertinetEssentiae widened) and is eternal (eternal widened with the disjunct trueW); mensCumCorporeAbsoluteDestruiPotest is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort. New graph: mensCumCorporeAbsoluteDestruiPotest at mind2W. Widened: eternal, pertinetEssentiae."
     },
     {
       "id": "cm5_witness524",
@@ -18407,7 +18407,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p524 fires on P5w: mindW is in the graph of quoMagisResSingularesIntelligitEoMagisDeumIntelligit. New graph at mindW. No graph narrowed."
+      "notes": "5p24 fires on P5w: mindW is in the graph of quoMagisResSingularesIntelligitEoMagisDeumIntelligit. New graph at mindW. No graph narrowed."
     },
     {
       "id": "cm5_witness525",
@@ -18418,7 +18418,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p525 fires on P5w: CONSUMING prop_524: summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere holds at mindW through the prop_524 call. New graph at mindW. No graph narrowed."
+      "notes": "5p25 fires on P5w: CONSUMING prop_524: summusMentisConatusSummaVirtusEstResTertioCognitionisGenereIntelligere holds at mindW through the prop_524 call. New graph at mindW. No graph narrowed."
     },
     {
       "id": "cm5_witness526",
@@ -18429,7 +18429,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p526 fires on P5w: aptiorAdResTertioCognitionisGenereIntelligendum mindW is inhabited and quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere holds at mindW. New graphs at mindW. No graph narrowed."
+      "notes": "5p26 fires on P5w: aptiorAdResTertioCognitionisGenereIntelligendum mindW is inhabited and quoAptiorEoMagisCupitResTertioCognitionisGenereIntelligere holds at mindW. New graphs at mindW. No graph narrowed."
     },
     {
       "id": "cm5_witness527",
@@ -18440,7 +18440,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p527 fires on P5w: CONSUMING prop_525: exTertioCognitionisGenereOriturSummaMentisAcquiescentia holds at mindW through the prop_525 call. New graph at mindW. No graph narrowed."
+      "notes": "5p27 fires on P5w: CONSUMING prop_525: exTertioCognitionisGenereOriturSummaMentisAcquiescentia holds at mindW through the prop_525 call. New graph at mindW. No graph narrowed."
     },
     {
       "id": "cm5_witness528",
@@ -18451,7 +18451,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "P5p528 fires on P5w: conatusSeuCupiditasCognoscendiResTertioCognitionisGenere mindW is inhabited; cupiditasCognoscendiTertioGenereExPrimoOritur is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort; cupiditasCognoscendiTertioGenereExSecundoOritur holds at mindW. New graphs: subject field at mindW, ExPrimo at mind2W, ExSecundo at mindW. No graph narrowed."
+      "notes": "5p28 fires on P5w: conatusSeuCupiditasCognoscendiResTertioCognitionisGenere mindW is inhabited; cupiditasCognoscendiTertioGenereExPrimoOritur is inhabited only at mind2W (not a Mens), so its negation at mindW holds — non-vacuous universe-wide but not over the mind sort; cupiditasCognoscendiTertioGenereExSecundoOritur holds at mindW. New graphs: subject field at mindW, ExPrimo at mind2W, ExSecundo at mindW. No graph narrowed."
     },
     {
       "id": "cm5_axiomsInhabited",
