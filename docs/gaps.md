@@ -3917,7 +3917,7 @@ is **unchanged**: no Section III entry is added.
 **GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
 Every field added to `Pars3World` is unconstrained vocabulary, not an axiom;
 the class's satisfiability witness (`Ethica/Pars3/Models/Witness.lean`) sets
-all seventy fields to `False`, so the extension is consistent and no §6(d)
+all ninety-nine fields to `False`, so the extension is consistent and no §6(d)
 migration is owed. The new vocabulary is also INHABITED on a fresh witness
 `Ethica/Pars3/Models/AffectusWitness.lean`: `affectusDefinitionesInhabited`
 (row `cm3ad_definitionsInhabited`) proves all eighteen definitions hold on
@@ -3999,6 +3999,173 @@ so; no def asserts its negation.
 **Status**: ⏳ open (encoding disclosures; GAP-55). Registry rows
 `3ad5`–`3ad24` (partial), seventeen `ont3-*` rows (proved — vocabulary).
 Registry 545 → 583 rows (20 definition rows 3ad5–3ad24 + 17 `ont3-*` vocabulary rows + the `cm3ad_definitionsInhabited` model row).
+
+---
+
+## GAP-56 — the affect definitions after XXIV (AFFECTUUM DEFINITIONES XXV–XLVIII) and the *affectuum generalis definitio*: the new vocabulary and its disclosed clauses
+
+**Location**: `Ethica/Pars3/Definitions.lean` — the affect definitions
+XXV *Acquiescentia in se ipso*, XXVI *Humilitas*, XXVII *Pœnitentia*,
+XXVIII *Superbia*, XXIX *Abjectio*, XXX *Gloria*, XXXI *Pudor*,
+XXXII *Desiderium*, XXXIII *Æmulatio*, XXXIV *Gratia* (seu gratitudo),
+XXXV *Benevolentia*, XXXVI *Ira*, XXXVII *Vindicta*, XXXVIII *Crudelitas*
+(seu sævitia), XXXIX *Timor*, XL *Audacia*, XLI *Pusillanimitas*,
+XLII *Consternatio*, XLIII *Humanitas* (seu modestia), XLIV *Ambitio*,
+XLV *Luxuria*, XLVI *Ebrietas*, XLVII *Avaritia*, XLVIII *Libido*; and the
+*affectuum generalis definitio* encoded as `AffectusGeneralis`. Registry rows
+`3ad25`–`3ad48` and `3agd` (partial), the twenty-nine new vocabulary rows
+`ont3-contemplaturSeSuamquePotentiam` / `ont3-contemplaturSuamImpotentiam` /
+`ont3-creditFecisseLiberoDecreto` / `ont3-imaginaturLaudari` /
+`ont3-imaginaturVituperari` / `ont3-cupit` / `ont3-cupitPotiri` /
+`ont3-memoriaFovet` / `ont3-memoriaCoercet` /
+`ont3-conatusAdBenefaciendum` / `ont3-miseret` /
+`ont3-conatusAdMalumInferendum` / `ont3-metuit` /
+`ont3-conatusAdVitandumMalum` / `ont3-cumPericuloQuodAequalesMetuunt` /
+`ont3-coerceturTimorePericuliQuodAequalesAudent` /
+`ont3-coerceturAdmiratione` / `ont3-conatusAdFaciendum` /
+`ont3-conatusAdOmittendum` / `ont3-placetHominibus` /
+`ont3-displicetHominibus` / `ont3-immoderata` / `ont3-convivium` /
+`ont3-potatio` / `ont3-divitiae` / `ont3-commixtioCorporum` /
+`ont3-ideaConfusa` / `ont3-affirmatVimExistendi` /
+`ont3-determinatAdHocPotiusQuamAdIllud` (proved — vocabulary).
+`docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied; vocabulary reconciled (L4).** Every
+field added to `Pars3World` is unconstrained vocabulary, not an axiom; the
+class's satisfiability witness (`Ethica/Pars3/Models/Witness.lean`) sets all
+ninety-nine fields to `False`, so the extension is consistent and no §6(d)
+migration is owed. The new vocabulary is also INHABITED on the extended
+witness `Ethica/Pars3/Models/AffectusWitness.lean`: `affectusDefinitionesXXVInhabited`
+(row `cm3ad_definitionsXXVInhabited`) proves all twenty-four definitions and
+the general definition hold on the thirteen-element world `Fw` (two elements
+added: `cupW` a desire, `factumW` a deed; narrow graphs; vocabulary class only,
+no axiom stack — disclosed in the file). The old V–XXIV theorem is unaffected
+by the widenings and is restated on them (disclosed). Each new field carries
+its Latin anchor and its reconciliation in the field doc and the `ont3-*` row.
+The reconciliations:
+
+- `contemplaturSeSuamquePotentiam` (XXV) and `contemplaturSuamImpotentiam`
+  (XXVI) are **distinct from Pars II's modal regard fields**
+  `necessarioContemplatur` / `contingenterContemplatur` (2p44) and from each
+  other (the EXPLICATIO sets self-complacency and humility opposed); no
+  register statement ties them. The contemplated objects (self, power of
+  acting, impotence, weakness) are folded into the names.
+- `creditFecisseLiberoDecreto` (XXVII) is **distinct from `imaginatur`,
+  `recordatur`, `plusJustoSentit`**; the *ex libero mentis decreto* clause is
+  folded into the name (no free-decree vocabulary in the register).
+- `Superbia` (XXVIII) is a def over EXISTING fields only (`Amor m m ∧
+  plusJustoSentit m m`) — **reconciled with `Existimatio m x`** (XXI, same
+  `plusJustoSentit`, distinct defs). `Abjectio` (XXIX) is likewise over
+  existing fields (`minusJustoSentit m m ∧ ∃ a, Tristitia a ∧ afficiturMente
+  m a`), with a **disclosed type note**: the sadness is existentially bound as
+  an affect-instance, not `Tristitia m`, because `Tristitia` is over
+  affect-instances while `minusJustoSentit`'s first argument is a mind.
+- `imaginaturLaudari` (XXX) and `imaginaturVituperari` (XXXI) are **distinct
+  from `imaginatur m x`, `imaginaturInesse`, `imaginaturAlterumAffectum`** and
+  from each other; *alios* is carried by the names, *nostræ* is not encoded.
+- `cupit` (XXXIII) and `cupitPotiri` (XXXII) are **distinct from each other,
+  from `Cupiditas a`, from `potitur x y`, `conatusAdPotiendum k x c`** and the
+  `conatusAd-*` family; *potiundi* is the gerundive of the same verb as
+  `potitur`, a desire to possess vs a possession state.
+- `memoriaFovet m x a` and `memoriaCoercet m a` (XXXII) are **distinct from
+  `recordatur`, `secluditExistentiam`, `affectusExImagine`** and from each
+  other; the *aliarum rerum … existentiam secludunt* clause is carried by the
+  name of `memoriaCoercet`; `memoriaCoercet` is reconciled on the *coercetur*
+  stem with `minuitPotentiam` (D3 — distinct).
+- `conatusAdBenefaciendum` (XXXIV/XXXV) is **distinct from `benefecit`
+  (completed deed) and the `conatusAd-*` family**; `miseret m x` (XXXV/XXXVIII)
+  is **distinct from `Commiseratio` (XVIII) and `Misericordia` (XXIV)** (same
+  *miser-* stem, relational *miseret* vs affect definitions).
+- `conatusAdMalumInferendum` (XXXVI–XXXVIII) is **distinct from `malefecit`,
+  `destruit`, the `conatusAd-*` family**; `metuit m e` (XXXIX–XLI) is
+  **distinct from `Metus` (XIII) and `Timor` (3ad39)**; `conatusAdVitandumMalum`
+  (XXXIX/XLII) is **distinct from `conatusAdAmovendum`, `aversatur`**.
+- `cumPericuloQuodAequalesMetuunt` (XL) and
+  `coerceturTimorePericuliQuodAequalesAudent` (XLI) fold the *metuunt* /
+  *audent* relative clauses and *subire* into their names; both are
+  **distinct from `metuit m e`** (which takes the dreaded thing as its second
+  argument) and from each other, and `coerceturTimorePericuli…` is reconciled
+  on the *coercetur* stem with `minuitPotentiam` (D3). The danger is not an
+  argument: no `Periculum` vocabulary is added.
+- `coerceturAdmiratione` (XLII) is **distinct from `Admiratio` (IV),
+  `coerceturTimorePericuliQuodAequalesAudent` and `minuitPotentiam`**; the
+  *mali quod timet* is NOT folded into it (it is `Malum e ∧ metuit m e`).
+- `conatusAdFaciendum` (XLIII) is **distinct from `conatusAdAgendum` (P3p29's
+  *agere*)** — the *facere/agere* distinction is not drawn; `conatusAdOmittendum`
+  is its *et* counterpart; `placetHominibus` / `displicetHominibus` (XLIII) are
+  mutually **distinct and not negations of each other**.
+- `immoderata a` (XLIV–XLVII; both Latin forms *immodica* / *immoderata*) is
+  **distinct from `plusJustoSentit`/`minusJustoSentit` and `inconstans`**; the
+  degree is carried by the name. **No `immoderata` conjunct at XLVIII**
+  (Libido) — the Latin has none and the EXPLICATIO says *sive moderata sit
+  sive non sit*.
+- `convivium`, `potatio`, `divitiae`, `commixtioCorporum` (XLV–XLVIII) are the
+  reified objects of the two-place `cupit`/`Amor`; **distinct from each other**,
+  from Pars II's body vocabulary and from the affect vocabulary.
+- `ideaConfusa`, `affirmatVimExistendi`, `determinatAdHocPotiusQuamAdIllud`
+  (the *affectuum generalis definitio*) are **distinct from `Vera`,
+  `intrinsecasVeraeIdeae`, `cognitioPrimiGeneris`, `Idea`;
+  `augetPotentiam`/`minuitPotentiam`, `ponitPotentiam`, `ponitExistentiam`,
+  `involvitAffirmationem`; `determinat x y`, `conatusAdAffirmandum` /
+  `Negandum`** respectively. `ideaConfusa` is **not** defined as inadequacy
+  (the EXPLICATIO's *inadæquatas sive confusas* is recorded, not committed).
+
+**What is a def over existing vocabulary, what needed a field.** *Over existing
+vocabulary only*: XXVIII `Superbia`, XXIX `Abjectio`. *Over existing + new
+vocabulary*: the rest of XXV–XLVIII and the general definition. *New fields*:
+the twenty-nine `ont3-*` fields listed above. *Reused in its documented
+reading*: `imaginaturAlterumAffectum m y a` in XXXIII `Aemulatio` (no type
+shift), `conatusAdAgendum` in XL `Audacia`, `Odium`/`Amor`/`malefecit`/
+`benefecit`/`plusJustoSentit`/`minusJustoSentit`/`Malum`/`Tristitia`/
+`Laetitia`/`Cupiditas`/`Gloria`/`Admiratio`-family vocabulary where the Latin
+uses the same word.
+
+**The EXPLICATIOs that give species claims or glosses — recorded, not encoded.**
+`Pusillanimitas` (XLI) is glossed as *"nihil aliud quam metus alicujus mali
+quod plerique non solent metuere; quare ipsam ad cupiditatis affectus non
+refero"*; `Consternatio` (XLII) is called *"pusillanimitatis species"* and then
+a "more convenient" definition is offered (*"metus qui hominem stupefactum aut
+fluctuantem ita continet ut is malum amovere non possit"*); `Desiderium`
+(XXXII) is said to be *"revera tristitia"*; `Pudor` (XXXI) is distinguished
+from *verecundia*; `Superbia` (XXVIII) gets an alternative wording and
+*philautia*; `Crudelitas` (XXXVIII) is opposed to *clementia*; `Aemulatio`
+(XXXIII) is distinguished from *imitatio*. All are quoted at the def and are
+NOT encoded: the `def`s state the DEFINITIONS (the numbered sentences), and no
+register statement ties the defs to the glossed species/affects.
+
+**Encoding disclosures (NOT encoded; carried by a field name or def doc, not
+priced as hypotheses).** The *concomitante idea* clause of XXVII/XXX/XXXI (no
+accompaniment / idea-of-a-cause relation — the same price paid at
+`causaExternaAffectus` for VI/VII); the *nostræ* of XXX/XXXI (no deed-of
+relation); the degrees/comparisons *ad hoc potius quam ad illud* (the general
+definition's second clause), *majorem vel minorem … quam antea* (general
+definition), *majus … minore* (XXXIX), *pari amoris affectu* (XXXIV), *pari
+affectu* (XXXVII), *immodica/immoderata* (XLIV–XLVII), *aliquatenus* family
+(GAP-55); the *ejus æquales* (equals-typing) and *subire* (X–XLI); the
+*aliarum rerum … existentiam secludunt* (XXXII, in the field name); the
+*alios* (XXX/XXXI, in the field name); the *nobis ingeneratur* (XXXIII);
+the *sui corporis vel alicujus ejus partis* (general definition, in the field
+name); the *hoc potius quam illud* (general definition, in the field name); the
+person shifts inside XXXVIII (one `m`); the *alteri*/*alterius* non-identity
+(GAP-55's disclosure continues). **No definition is forced against the Latin**:
+where a clause has no vocabulary, the def says so; no def asserts its
+negation.
+
+**Not a def over `Affectus`.** The general definition is encoded as
+`AffectusGeneralis i` over `Idea i ∧ ideaConfusa i ∧ ∃ m, affirmatVimExistendi
+m i ∧ determinatAdHocPotiusQuamAdIllud m i`; the Pars II primitive `Affectus`
+and D3's `AffectusCorporis` stand unchanged and no register statement equates
+them with it (the text presents the general definition as *derived*:
+*"affectus quatenus ad solam mentem referuntur sic definire poterimus"*).
+The row id is `3agd` (`3ad` family + `g` for *generalis*): the text gives this
+definition no numeral, so `3ad49` would falsely imply an XLIX.
+
+**Status**: ⏳ open (encoding disclosures; GAP-56). Registry rows
+`3ad25`–`3ad48` and `3agd` (partial), twenty-nine `ont3-*` rows (proved —
+vocabulary), `cm3ad_definitionsXXVInhabited` (model, proved).
+Registry 583 → 638 rows (24 definition rows 3ad25–3ad48 + the `3agd` general
+definition row + 29 `ont3-*` vocabulary rows + the `cm3ad_definitionsXXVInhabited`
+model row).
 
 ---
 
