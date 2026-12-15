@@ -1,24 +1,50 @@
 /-
   Spinoza, *Ethica* Pars IV — satisfiability witness for `Pars4World`
   and the Part IV opening (definitions I–VIII, the stated axiom, and
-  P4p1–P4p6).
+  P4p1–P4p15).
 
-  The finding (kernel-checked): the Pars IV vocabulary fields and the
-  opening definitions/axiom/propositions are simultaneously satisfiable
-  on one finite fifteen-element world `P4w`, with the definitions
-  inhabited and all six opening propositions fired non-vacuously. No
-  vacuous falsity-elimination step is used to discharge a conclusion: every proposition
-  witness supplies real inhabitants for the antecedent predicates and
-  real (narrow) graphs for the vocabulary.
+  The finding (kernel-checked): the Pars IV vocabulary fields, the
+  opening definitions/axiom/propositions and the P4p7–P4p15 vocabulary
+  are simultaneously satisfiable on one finite fifteen-element world
+  `P4w`, with the definitions inhabited and all fifteen propositions
+  fired non-vacuously. No vacuous falsity-elimination step is used to
+  discharge a conclusion: every proposition witness supplies real
+  inhabitants for the antecedent predicates and real (narrow) graphs for
+  the vocabulary.
 
   What this witness does NOT show (disclosed): it instantiates
   `Pars4World` (with `Pars3World` / `Pars2World` / `EthicaWorld`) and
   `Pars4Axioms` only — NO Pars I/II axiom stack (`Pars1Axioms`,
   `CausalAxioms`, `Pars2Axioms`, `Pars2Comprehension`,
   `Pars2Individuation`) is instantiated; it shows joint satisfiability
-  of the opening vocabulary/definitions/axiom and non-vacuous firing of
-  the six theorems, not textual adequacy; the graphs are deliberately
-  narrow (one or two pairs), not claims about Spinoza's text.
+  of the vocabulary/definitions/axiom and non-vacuous firing of the
+  fifteen theorems, not textual adequacy; the graphs are deliberately
+  narrow and coarse, not claims about the text.
+
+  Graphs widened or added for the P4p7–P4p15 witnesses (all disclosed,
+  none a claim about Spinoza): `Affectus` has five members (`affW1`,
+  `affW2`, `falseW`, `cupW`, `thingW` — the desire/false-idea elements
+  are affects, as 3ad1/2p35's reading requires); `Vera` includes `affW1`
+  (the true cognition of good and evil); `ideaFalsa` holds of those five
+  and `positivumIdeae` of `falseW`/`affW2` (P4p14's limb 1); `potentior`
+  and `destruit` keep the 2-cycle and `potentior` gains the pairs
+  `(affW1, affW2)`, `(cupW, *)`, `(thingW, *)` (P4p7/P4p14/P4p15); the
+  interpretation of *fortior/vehementior* in the P4p7–P4p15 witnesses is
+  `potentior`, `intensior` is a COARSE graph (every `Affectus` member
+  exceeds every other — it shows the comparisons fire, not the ordering's
+  texture, disclosed); `causaExternaAffectus` and
+  `definiturPotentiaCausaeExternae` admit both `affW1` and `affW2` at
+  `bodyW`; `transitioAdMajoremPerfectionem` / `transitioAdMinorem-
+  Perfectionem` and `conscius _ c` hold at `affW1`; `oriturEx` and
+  `essentiaDeterminataAdAgendum` hold for `cupW`/`thingW` at `affW1`/
+  `mindW` (so there are two distinct desires — `multis aliis`); the
+  imagining predicates (`causamInPraesentiAdesseImaginatur`,
+  `causamNonAdesseImaginatur`, the four P4p10 predicates,
+  `remUtNecessariamImaginatur`, `remPraeteritamImaginatur`) and
+  `affectusErgaRem` are narrow graphs; `scimusInPraesentiNonExistere`
+  holds of `thingW`. The two P4p9 imagining predicates are both true of
+  `(mindW, bodyW)` simultaneously in the witness (the counterfactual is
+  unpacked into two affects); disclosed.
 
   The `Pars4Axioms` field is satisfied by a finite 2-cycle on the
   singular elements (`mindW` ↔ `bodyW` and every other singular element
@@ -33,8 +59,8 @@
   not hidden.
 
   Theorems registered (kind `model`, Pars IV): `pars4DefinitionsInhabited`,
-  `witness_41`, `witness_42`, `witness_43`, `witness_44`, `witness_45`,
-  `witness_46`.
+  `witness_41`–`witness_46` (the opening) and `witness_47`–`witness_415`
+  (P4p7–P4p15).
 -/
 import Ethica.Pars4.Propositions
 
@@ -65,6 +91,9 @@ def bodyW_ne_mindW : P4w.bodyW ≠ P4w.mindW := fun h => P4w.noConfusion h
 def affW1_ne_affW2 : P4w.affW1 ≠ P4w.affW2 := fun h => P4w.noConfusion h
 def changeW_ne_affW2 : P4w.changeW ≠ P4w.affW2 := fun h => P4w.noConfusion h
 def posW_ne_badPosW : P4w.posW ≠ P4w.badPosW := fun h => P4w.noConfusion h
+def thingW_ne_god : P4w.thingW ≠ P4w.godW := fun h => P4w.noConfusion h
+def thingW_ne_cupW : P4w.thingW ≠ P4w.cupW := fun h => P4w.noConfusion h
+def affW2_ne_falseW : P4w.affW2 ≠ P4w.falseW := fun h => P4w.noConfusion h
 
 /-! ## The base layer (`EthicaWorld`) -/
 
@@ -102,13 +131,14 @@ instance pars2WorldP4 : Pars2World P4w where
   Idea a                   := a = P4w.falseW ∨ a = P4w.trueW
   ideaOf _ _               := False
   intrinsecasVeraeIdeae _  := False
-  Vera a                   := a = P4w.trueW
+  Vera a                   := a = P4w.trueW ∨ a = P4w.affW1
   duratioIndefinita _      := False
   Perfectio _              := False
   ResSingularis a          := a ≠ P4w.godW
   Homo a                   := a = P4w.mindW
   ModusCogitandi _         := False
-  Affectus a               := a = P4w.affW1 ∨ a = P4w.affW2
+  Affectus a               := a = P4w.affW1 ∨ a = P4w.affW2 ∨ a = P4w.falseW ∨
+    a = P4w.cupW ∨ a = P4w.thingW
   inEodemIndividuo _ _     := False
   afficitur _ _            := False
   percipitur _             := False
@@ -152,12 +182,12 @@ instance pars3WorldP4 : Pars3World P4w where
   affectioCorporis _ _             := False
   augetPotentiam _ _               := False
   minuitPotentiam _ _              := False
-  transitioAdMajoremPerfectionem _ := False
-  transitioAdMinoremPerfectionem _ := False
+  transitioAdMajoremPerfectionem a := a = P4w.affW1
+  transitioAdMinoremPerfectionem a := a = P4w.affW1
   imaginatioDefixa _               := False
   determinat _ _                   := False
-  oriturEx _ _                     := False
-  essentiaDeterminataAdAgendum a h := a = P4w.cupW ∧ h = P4w.mindW
+  oriturEx k i                     := (k = P4w.cupW ∨ k = P4w.thingW) ∧ i = P4w.affW1
+  essentiaDeterminataAdAgendum x h := (x = P4w.cupW ∨ x = P4w.thingW) ∧ h = P4w.mindW
   destruit e x                     := x ≠ P4w.godW ∧
     e = (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
   causaExterna _ _                 := False
@@ -165,7 +195,7 @@ instance pars3WorldP4 : Pars3World P4w where
   conatus c x                      := c = P4w.essW ∧ x = P4w.mindW
   estActualisEssentia e h          := e = P4w.essW ∧ h = P4w.mindW
   tempusFinitumInvolvit _          := False
-  conscius _ _                     := False
+  conscius _ c                     := c = P4w.affW1
   secluditExistentiam _ _          := False
   conatusAdImaginandum _ _         := False
   conatusAdRecordandum _ _         := False
@@ -184,7 +214,7 @@ instance pars3WorldP4 : Pars3World P4w where
   imaginatur _ _                   := False
   ponitExistentiam _ _             := False
   imaginaturAlterumAffectum _ _ _  := False
-  causaExternaAffectus x p         := p = P4w.affW1 ∧ x = P4w.bodyW
+  causaExternaAffectus x p         := (p = P4w.affW1 ∨ p = P4w.affW2) ∧ x = P4w.bodyW
   opponitur _ _                    := False
   exprimitPotentiam _              := False
   conatusAdAffirmandum _ _         := False
@@ -267,21 +297,42 @@ instance pars4WorldP4 : Pars4World P4w where
   affectusErgaRemTemporalem m a x := m = P4w.mindW ∧ a = P4w.affW1 ∧
     x = P4w.thingW
   potestasEfficiendiPerLegesSuaeNaturae a := a = P4w.essW
-  ideaFalsa a                     := a = P4w.falseW
-  positivumIdeae i p              := i = P4w.falseW ∧ p = P4w.posW
+  ideaFalsa a                     := a = P4w.falseW ∨ a = P4w.affW1 ∨ a = P4w.affW2 ∨
+    a = P4w.cupW ∨ a = P4w.thingW
+  positivumIdeae i p              := (i = P4w.falseW ∨ i = P4w.affW2) ∧ p = P4w.posW
   tolliturPraesentiaVeri p t      := p = P4w.badPosW ∧ t = P4w.trueW
   parsNaturae a                   := a = P4w.mindW
   absqueAliisConcipiNonPotest a   := a = P4w.mindW
-  potentior x y                   := y ≠ P4w.godW ∧
-    x = (if y = P4w.mindW then P4w.bodyW else P4w.mindW)
+  potentior x y                   := (y ≠ P4w.godW ∧
+    x = (if y = P4w.mindW then P4w.bodyW else P4w.mindW)) ∨
+    (x = P4w.affW1 ∧ y = P4w.affW2) ∨ (x = P4w.cupW ∨ x = P4w.thingW)
   limitataPotentia a              := a = P4w.essW
   infiniteSuperaturPotentiaExternorum a := a = P4w.essW
   mutationemPatitur h c           := h = P4w.mindW ∧ c = P4w.changeW
   intelligiturPerSolamNaturam _ _ := False
   definiturPotentiaNostra p f     := p = P4w.affW2 ∧ f = P4w.essW
-  definiturPotentiaCausaeExternae p x := p = P4w.affW1 ∧ x = P4w.bodyW
+  definiturPotentiaCausaeExternae p x := (p = P4w.affW1 ∨ p = P4w.affW2) ∧ x = P4w.bodyW
   superatReliquasActiones p m     := p = P4w.affW1 ∧ m = P4w.mindW
   adhaeretPertinaciter p m        := p = P4w.affW1 ∧ m = P4w.mindW
+  coerceturPer a b                := a = P4w.affW2 ∧ b = P4w.affW1
+  tolliturPer a b                 := a = P4w.affW2 ∧ b = P4w.affW1
+  cognitioBoniEtMali c            := c = P4w.affW1
+  intensior a b                   := (a = P4w.affW1 ∨ a = P4w.affW2 ∨ a = P4w.falseW ∨
+    a = P4w.cupW ∨ a = P4w.thingW) ∧ (b = P4w.affW1 ∨ b = P4w.affW2 ∨
+    b = P4w.falseW ∨ b = P4w.cupW ∨ b = P4w.thingW)
+  causamInPraesentiAdesseImaginatur m x := m = P4w.mindW ∧ x = P4w.bodyW
+  causamNonAdesseImaginatur m x   := m = P4w.mindW ∧ x = P4w.bodyW
+  remCitoAffuturamImaginatur m x  := m = P4w.mindW ∧ x = P4w.thingW
+  remLongeFuturamImaginatur m x   := m = P4w.mindW ∧ x = P4w.thingW
+  remNonDiuPraeteritamImaginatur m x := m = P4w.mindW ∧ x = P4w.thingW
+  remDiuPraeteritamImaginatur m x := m = P4w.mindW ∧ x = P4w.thingW
+  remUtNecessariamImaginatur m x  := m = P4w.mindW ∧ x = P4w.thingW
+  scimusInPraesentiNonExistere x  := x = P4w.thingW
+  remPraeteritamImaginatur m x    := m = P4w.mindW ∧ x = P4w.thingW
+  affectusErgaRem m a x           := m = P4w.mindW ∧
+    (a = P4w.affW1 ∨ a = P4w.affW2) ∧ x = P4w.thingW
+  restinguiturPer a b             := (a = P4w.cupW ∨ a = P4w.thingW) ∧
+    (b = P4w.cupW ∨ b = P4w.thingW)
 
 /-! ## The stated axiom on `P4w` (a finite 2-cycle witness) -/
 
@@ -297,18 +348,20 @@ instance pars4AxiomsP4 : Pars4Axioms P4w where
     · refine ⟨P4w.bodyW, bodyW_ne_god, ?_, ?_, ?_⟩
       · rw [hxm]
         exact bodyW_ne_mindW
-      · show x ≠ P4w.godW ∧ P4w.bodyW =
-          (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
-        simp [hxm, hxng]
+      · exact Or.inl (by
+          show x ≠ P4w.godW ∧ P4w.bodyW =
+            (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
+          simp [hxm, hxng])
       · show x ≠ P4w.godW ∧ P4w.bodyW =
           (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
         simp [hxm, hxng]
     · refine ⟨P4w.mindW, mindW_ne_god, ?_, ?_, ?_⟩
       · intro h
         exact hxm h.symm
-      · show x ≠ P4w.godW ∧ P4w.mindW =
-          (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
-        simp [hxm, hxng]
+      · exact Or.inl (by
+          show x ≠ P4w.godW ∧ P4w.mindW =
+            (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
+          simp [hxm, hxng])
       · show x ≠ P4w.godW ∧ P4w.mindW =
           (if x = P4w.mindW then P4w.bodyW else P4w.mindW)
         simp [hxm, hxng]
@@ -341,11 +394,11 @@ theorem pars4DefinitionsInhabited :
   · exact ⟨P4w.mindW, mindW_ne_god, fun ⟨_, h1, _⟩ => h1,
       fun ⟨_, h1, _⟩ => h1⟩
   · exact ⟨P4w.mindW, mindW_ne_god, fun _ => trivial⟩
-  · exact ⟨P4w.affW1, P4w.affW2, Or.inl rfl, Or.inr rfl,
+  · exact ⟨P4w.affW1, P4w.affW2, Or.inl rfl, Or.inr (Or.inl rfl),
       ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
   · exact ⟨P4w.mindW, P4w.affW1, P4w.thingW, rfl, rfl, rfl⟩
   · refine ⟨P4w.cupW, P4w.mindW, rfl, ?_⟩
-    exact ⟨rfl, rfl⟩
+    exact ⟨Or.inl rfl, rfl⟩
   · refine ⟨P4w.mindW, rfl, ?_⟩
     refine ⟨P4w.essW, ?_, rfl⟩
     exact ⟨rfl, rfl⟩
@@ -357,7 +410,7 @@ theorem pars4DefinitionsInhabited :
 theorem witness_41 :
     ¬ tolliturPraesentiaVeri P4w.posW P4w.trueW := by
   refine prop_41_falsaeIdeaePositivum P4w.falseW P4w.trueW P4w.posW
-    rfl rfl ⟨rfl, rfl⟩ ?_
+    (Or.inl rfl) (Or.inl rfl) ⟨Or.inl rfl, rfl⟩ ?_
   intro i' t' p' _hf _hv hp ht
   have h1 : p' = P4w.posW := hp.2
   have h2 : p' = P4w.badPosW := ht.1
@@ -415,7 +468,7 @@ theorem witness_45 :
     P4w.essW
     ⟨Or.inl rfl, rfl, Or.inr rfl⟩
     ⟨rfl, rfl⟩
-    ⟨rfl, rfl⟩
+    ⟨Or.inl rfl, rfl⟩
     (by
       intro m' p' f' hpass _hcon
       rintro ⟨hp2, _⟩
@@ -434,7 +487,7 @@ theorem witness_46 :
     P4w.bodyW P4w.essW rfl
     ⟨Or.inl rfl, rfl, Or.inr rfl⟩
     ⟨rfl, rfl⟩
-    ⟨rfl, rfl⟩
+    ⟨Or.inl rfl, rfl⟩
     mindW_ne_god
     (by
       intro m' p' f' hpass _hcon
@@ -446,7 +499,198 @@ theorem witness_46 :
     (fun _ _ _ _ hf _ _ => hf.1)
     (fun _ _ _ _ hf _ _ _ => hf.1)
     (fun _ _ _ _ hpass _hcon _hce _hdefNostra hdefExt _hlim _hsup =>
-      ⟨hdefExt.1, hpass.2.1⟩)
+      ⟨by
+        rcases hdefExt.1 with h | h
+        · exact h
+        · rcases hpass.2.2 with hc | h1
+          · exact absurd (hc.symm.trans h) changeW_ne_affW2
+          · exact absurd (h1.symm.trans h) affW1_ne_affW2,
+       hpass.2.1⟩)
     (fun _ _ _ hsupAt => hsupAt)
+
+/-! ## P4p7–P4p15 witnesses -/
+
+/-- Lift membership in `{affW1, affW2}` to the witness's five-element
+    `Affectus` / `intensior` disjunction. -/
+private theorem memb5_of_memb2 {a : P4w}
+    (h : a = P4w.affW1 ∨ a = P4w.affW2) :
+    (a = P4w.affW1 ∨ a = P4w.affW2 ∨ a = P4w.falseW ∨ a = P4w.cupW ∨
+      a = P4w.thingW) :=
+  h.elim (fun h1 => Or.inl h1) (fun h2 => Or.inr (Or.inl h2))
+
+/-- **P4p7 fires on `P4w`**: affect `affW2` is restrained/removed only by
+    `affW1` (the bridged `coerceturPer`/`tolliturPer` graph), which is a
+    contrary (`ContrariiAffectus affW1 affW2`) and more powerful
+    (`potentior affW1 affW2`) affect. -/
+theorem witness_47 :
+    (∀ b : P4w, coerceturPer P4w.affW2 b →
+      ContrariiAffectus b P4w.affW2 ∧ potentior b P4w.affW2) ∧
+    (∀ b : P4w, tolliturPer P4w.affW2 b →
+      ContrariiAffectus b P4w.affW2 ∧ potentior b P4w.affW2) :=
+  prop_47_affectusPerContrariumFortiorem P4w.affW2 (Or.inr (Or.inl rfl))
+    (by
+      intro a' b' _ hb
+      rw [hb.1, hb.2]
+      exact ⟨⟨Or.inl rfl, Or.inr (Or.inl rfl), ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+        Or.inr (Or.inl ⟨rfl, rfl⟩)⟩)
+    (by
+      intro a' b' _ hb
+      rw [hb.1, hb.2]
+      exact ⟨⟨Or.inl rfl, Or.inr (Or.inl rfl), ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+        Or.inr (Or.inl ⟨rfl, rfl⟩)⟩)
+
+/-- **P4p8 fires on `P4w`**: `affW1` is both a cognition of good and evil
+    and (because it is a joy/sadness transition and `conscius` holds of
+    it) the affect as conscious — both directions of the identity proved
+    from the witness graphs. -/
+theorem witness_48 :
+    cognitioBoniEtMali P4w.affW1 ↔
+      (Laetitia P4w.affW1 ∨ Tristitia P4w.affW1) ∧ conscius P4w.mindW P4w.affW1 :=
+  prop_48_cognitioBoniEtMaliEstAffectus P4w.mindW P4w.affW1
+    (fun _ c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
+    (fun _ c' hcons _ => hcons)
+
+/-- **P4p9 fires on `P4w`**: affects `affW2` (cause `bodyW` imagined
+    present) and `affW1` (cause `bodyW` imagined absent) at the same
+    cause; the comparative `intensior affW2 affW1` is inhabited. -/
+theorem witness_49 : intensior P4w.affW2 P4w.affW1 :=
+  prop_49_affectusCausaPraesentiIntensior P4w.mindW P4w.bodyW
+    P4w.affW2 P4w.affW1
+    (Or.inr (Or.inl rfl)) (Or.inl rfl)
+    ⟨Or.inr rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
+    (fun _ _ _ _ ha hb _ _ _ _ => ⟨ha, hb⟩)
+
+/-- **P4p10 fires on `P4w`**: both comparison limbs inhabit the witness's
+    `intensior` graph (near-future over far-future; recent over remote
+    past). Disclosed: the witness's `intensior` graph is coarse (every
+    `Affectus` member exceeds every other), so it shows the theorem
+    fires, not the ordering's texture. -/
+theorem witness_410 :
+    intensior P4w.affW2 P4w.affW1 ∧ intensior P4w.affW2 P4w.affW1 :=
+  prop_410_affectusCitoFuturoIntensior P4w.mindW P4w.thingW P4w.thingW
+    P4w.affW2 P4w.affW1 P4w.affW2 P4w.affW1
+    ⟨rfl, Or.inr rfl, rfl⟩ ⟨rfl, Or.inl rfl, rfl⟩
+    ⟨rfl, Or.inr rfl, rfl⟩ ⟨rfl, Or.inl rfl, rfl⟩
+    ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
+    (fun _ _ _ _ ha hb _ _ => ⟨memb5_of_memb2 ha.2.1, memb5_of_memb2 hb.2.1⟩)
+    (fun _ _ _ _ hc hd _ _ => ⟨memb5_of_memb2 hc.2.1, memb5_of_memb2 hd.2.1⟩)
+
+/-- **P4p11 fires on `P4w`**: the affect toward `thingW` imagined
+    necessary (`affW2`) over the affect toward a possible/contingent
+    thing (`affW1`). -/
+theorem witness_411 : intensior P4w.affW2 P4w.affW1 :=
+  prop_411_affectusNecessarioIntensior P4w.mindW P4w.thingW P4w.thingW
+    P4w.affW2 P4w.affW1
+    ⟨rfl, Or.inr rfl, rfl⟩ ⟨rfl, Or.inl rfl, rfl⟩
+    ⟨rfl, rfl⟩
+    (Or.inl ⟨thingW_ne_god, fun _ => trivial⟩)
+    (fun _ _ _ _ _ ha hb _ _ => ⟨memb5_of_memb2 ha.2.1, memb5_of_memb2 hb.2.1⟩)
+
+/-- **P4p12 fires on `P4w`**: `thingW` is known not to exist at present
+    and is `Possibile`; the affect toward it (`affW2`) over the affect
+    toward a `Contingens` thing (`affW1`). -/
+theorem witness_412 : intensior P4w.affW2 P4w.affW1 :=
+  prop_412_affectusPossibiliIntensiorContingente P4w.mindW P4w.thingW P4w.thingW
+    P4w.affW2 P4w.affW1
+    ⟨rfl, Or.inr rfl, rfl⟩ ⟨rfl, Or.inl rfl, rfl⟩
+    rfl
+    ⟨thingW_ne_god, fun _ => trivial⟩
+    ⟨thingW_ne_god, fun ⟨_, hp⟩ => hp.1, fun ⟨_, hp⟩ => hp.1⟩
+    (fun _ _ _ _ _ ha hb _ _ _ => ⟨memb5_of_memb2 ha.2.1, memb5_of_memb2 hb.2.1⟩)
+
+/-- **P4p13 fires on `P4w`**: the affect toward the contingent-to-us
+    `thingW` (`affW1`, fainter) and the affect toward the past thing
+    (`affW2`); `intensior affW2 affW1` is the *remissior* claim's
+    orientation. -/
+theorem witness_413 : intensior P4w.affW2 P4w.affW1 :=
+  prop_413_affectusContingentiPraeteritoRemissior P4w.mindW P4w.thingW P4w.thingW
+    P4w.affW1 P4w.affW2
+    ⟨rfl, Or.inl rfl, rfl⟩ ⟨rfl, Or.inr rfl, rfl⟩
+    rfl
+    ⟨thingW_ne_god, fun ⟨_, hp⟩ => hp.1, fun ⟨_, hp⟩ => hp.1⟩
+    ⟨rfl, rfl⟩
+    (fun _ _ _ _ _ ha hb _ _ _ => ⟨memb5_of_memb2 hb.2.1, memb5_of_memb2 ha.2.1⟩)
+
+/-- **P4p14 fires on `P4w`** (consuming `prop_41`, `prop_48`, `prop_47`):
+    both limbs inhabited — nothing positive of affect `affW2` is removed
+    by the true cognition `affW1` (`¬ tolliturPraesentiaVeri posW affW1`
+    from the disjointness of `posW` and `badPosW`, no vacuous falsity
+    elimination), and coercion of `affW2` by `affW1` gives `Affectus
+    affW1` and `ContrariiAffectus affW1 affW2` with `potentior affW1
+    affW2`. -/
+theorem witness_414 :
+    ¬ tolliturPraesentiaVeri P4w.posW P4w.affW1 ∧
+      (coerceturPer P4w.affW2 P4w.affW1 →
+        Affectus P4w.affW1 ∧ ContrariiAffectus P4w.affW1 P4w.affW2 ∧
+          potentior P4w.affW1 P4w.affW2) :=
+  prop_414_veraCognitioNullumAffectumCoercet P4w.mindW P4w.affW1
+    P4w.affW2 P4w.posW
+    rfl (Or.inr rfl)
+    (Or.inr (Or.inl rfl)) ⟨Or.inr rfl, rfl⟩
+    (fun a' h => by
+      rcases h with rfl | rfl | rfl | rfl | rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    (by
+      intro i' t' p' _hf _hv hp ht
+      exact absurd (hp.2.symm.trans ht.1) posW_ne_badPosW)
+    (fun _ c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
+    (fun _ c' hcons _ => hcons)
+    (fun c' h => by rcases h with h | h <;> (rw [h]; exact Or.inl rfl))
+    (by
+      intro a' b' _ hb
+      rw [hb.1, hb.2]
+      exact ⟨⟨Or.inl rfl, Or.inr (Or.inl rfl), ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+        Or.inr (Or.inl ⟨rfl, rfl⟩)⟩)
+    (by
+      intro a' b' _ hb
+      rw [hb.1, hb.2]
+      exact ⟨⟨Or.inl rfl, Or.inr (Or.inl rfl), ⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩,
+        Or.inr (Or.inl ⟨rfl, rfl⟩)⟩)
+
+/-- **P4p15 fires on `P4w`** (consuming `prop_48`, `prop_45`, `prop_43`):
+    the desire `cupW` arising from the true cognition `affW1` is
+    extinguished/coerced by the other desire `thingW` (which arises from
+    the affect `affW1` we undergo). -/
+theorem witness_415 :
+    ∃ d : P4w, Cupiditas d ∧ d ≠ P4w.cupW ∧
+      (restinguiturPer P4w.cupW d ∨ coerceturPer P4w.cupW d) :=
+  prop_415_cupiditasExVeraCognitioneRestinguiPotest P4w.mindW P4w.affW1
+    P4w.cupW P4w.thingW P4w.affW1 P4w.bodyW P4w.essW
+    rfl mindW_ne_god
+    rfl (Or.inr rfl)
+    ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ thingW_ne_cupW
+    ⟨Or.inr rfl, rfl⟩ (Or.inl rfl)
+    ⟨Or.inl rfl, rfl, Or.inr rfl⟩ ⟨rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
+    (fun _ c' h => by rw [h]; exact ⟨Or.inl rfl, rfl⟩)
+    (fun _ c' hcons _ => hcons)
+    (fun c' h => by rcases h with h | h <;> (rw [h]; exact Or.inl rfl))
+    (fun c' hc => by
+      rcases hc with ⟨_, _, hx, _⟩
+      rcases hx with rfl | rfl
+      · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    (by
+      intro m' p' f' hp _hcon
+      rintro ⟨hp2, _⟩
+      rcases hp.2.2 with hc | h1
+      · exact changeW_ne_affW2 (hc.symm.trans hp2)
+      · exact affW1_ne_affW2 (h1.symm.trans hp2))
+    (fun _ _ _ _ hce => hce)
+    (fun _ _ _ _ hf _ _ => hf.1)
+    (fun _ _ _ _ hf _ _ _ => hf.1)
+    (by
+      intro i' c' d' a' f' x' _ _ _ _ _ hd _ _ _ _ _ _
+      rcases hd with ⟨_, _, hx, _⟩
+      exact Or.inr (Or.inr hx))
+    (fun c' d' hc hd _ _ _ => by
+      rcases hc with ⟨_, _, hx, _⟩
+      rcases hd with ⟨_, _, hy, _⟩
+      exact Or.inl ⟨hx, hy⟩)
 
 end Ethica.Pars4.Models.Witness

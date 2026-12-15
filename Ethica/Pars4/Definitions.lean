@@ -455,6 +455,226 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       ont4-adhaeretPertinaciter. -/
   adhaeretPertinaciter : Thing → Thing → Prop
 
+  /- ## The P4p7–P4p15 proposition vocabulary (rows ont4-*; L4
+      reconciliations and Latin anchors at each field). -/
+
+  /-- `coerceturPer a b` : "affect `a` is restrained (coerced) by `b`" —
+      P4p7's *"affectus nec coerceri nec tolli potest nisi per affectum
+      contrarium et fortiorem"* and P4p14's *"nullum affectum coercere
+      potest"*. **Reconciled (L4)**: distinct from `tolliturPer` (the
+      paired verb below), from `superatReliquasActiones` (P4p6 — an
+      affect's force overcoming the rest of a man's power, not one affect
+      restraining another), from `tolliturPraesentiaVeri` (P4p1 — a positive
+      content removed by the presence of the true) and from `destruit`
+      (P3p4 — a thing destroyed by a cause); no register statement ties
+      them. **Disclosed**: the agent `b` is not typed as an affect —
+      P4p7's coercer is an affect, P4p14's is the true cognition of good
+      and evil (which P4p8 says IS an affect insofar as it is conscious);
+      the relation is `Thing → Thing → Prop`. Vocabulary, no constraint.
+      Registry row ont4-coerceturPer. -/
+  coerceturPer : Thing → Thing → Prop
+
+  /-- `tolliturPer a b` : "affect `a` is removed by `b`" — P4p7's *"nec
+      … tolli potest nisi per affectum contrarium et fortiorem"*. Passive
+      *tollitur* with `per` + agent, as in P4p1's
+      `tolliturPraesentiaVeri`; a separate field because the subject is an
+      AFFECT removed by another affect, not a positive content removed by
+      the presence of the true, and because the Latin names the two verbs
+      separately (L10: the name carries only *tolli per*). **Reconciled
+      (L4)** with `tolliturPraesentiaVeri`, `destruit`, `coerceturPer`; no
+      register statement ties them. Vocabulary, no constraint. Registry
+      row ont4-tolliturPer. -/
+  tolliturPer : Thing → Thing → Prop
+
+  /-- `cognitioBoniEtMali c` : "`c` is a knowledge of good and evil" —
+      P4p8's *"Cognitio boni et mali nihil aliud est quam lætitiæ vel
+      tristitiæ affectus quatenus ejus sumus conscii"*, and P4p14/P4p15's
+      *"vera boni et mali cognitio"*. **EPISTEMIC (L9)**: the field is the
+      cognition predicate — *cognitio* is retained in the name and is not
+      flattened into an ontic claim about good and evil; `Vera` (Pars II,
+      the truth of an idea) supplies "true", and `Bonum` / `MalumIV`
+      (D1/D2, rows 4d1/4d2) are the good and the evil known.
+      **Reconciled (L4)**: distinct from the three kinds of cognition
+      (`cognitioPrimiGeneris` / `cognitioSecundiGeneris` /
+      `cognitioTertiiGeneris`, P2p40 — a different technical division),
+      from `certoScimusUtile` / `certoScimusImpedireQuominusBonumCompotes`
+      (D1/D2's primitive differentiae), from `Vera` and from `conscius`
+      (P3p9's consciousness field); no register statement ties them.
+      **Disclosed**: *boni et mali* is carried by the name — no good or
+      evil argument, because the proposition's identity is a single
+      predicate on the cognition. Vocabulary, no constraint. Registry row
+      ont4-cognitioBoniEtMali. -/
+  cognitioBoniEtMali : Thing → Prop
+
+  /-- `intensior a b` : "affect `a` is more intense (stronger) than
+      affect `b`" — the comparative of P4p9–P4p13 (*intensior*,
+      *intensius*, *fortior*, *vehementior*; P4p9's own *"intensior seu
+      fortior"* pairs the two words). **New field, textually forced
+      (L4)**: P4p9–P4p13 are comparative/intensive claims, and without an
+      ordering field the statements would be bare assertions. **The
+      comparison IS carried by the field**; **disclosed**: (i) the
+      *cæteris paribus* of P4p10–P4p13 is NOT carried by the name — no
+      ceteris-paribus operator exists (prose-only); (ii) the converse
+      *remissior* (P4p13) is stated by the opposite orientation
+      `intensior b a`; (iii) no order axioms (irreflexivity, transitivity,
+      totality) are committed on `intensior`; (iv) the degree of intensity
+      is not measured. **Reconciled (L4/L8) with `potentior`**: P4p9's
+      *seu fortior* links the affect-intensity comparative to a *fortior*,
+      while `potentior` carries the AXIOMA's *potentior et fortior* of
+      singular things (row ont4-potentior); the register keeps the two
+      fields DISTINCT — no register statement ties them and neither is
+      identified with the other (L8). Also distinct from `augetPotentiam` /
+      `minuitPotentiam` (a body's power change, D3) and from
+      `Laetitia`/`Tristitia`. Vocabulary, no constraint. Registry row
+      ont4-intensior. -/
+  intensior : Thing → Thing → Prop
+
+  /-- `causamInPraesentiAdesseImaginatur m x` : "mind `m` imagines the
+      cause `x` to be present to it" — P4p9's *"affectus cujus causam in
+      præsenti nobis adesse imaginamur"*. **EPISTEMIC / IMAGINATIONAL
+      (L9)**: the clause is `imaginamur` — an imagining, NOT the ontic
+      claim that the cause is present; the *imaginatur* is retained in the
+      name. **Disclosed**: the *nobis* ("to us") is prose-only; no
+      cognition operator and no time predicate exist at this layer (the
+      name carries *in praesenti* and *adesse*). **Reconciled (L4)** with
+      `imaginatur` (P3p19: m imagines an image/content) and
+      `imaginaturAlterumAffectum` (P3p21): this is the cause-directed,
+      presence-marked imagining; distinct fields, no register statement
+      ties them. Vocabulary, no constraint. Registry row
+      ont4-causamInPraesentiAdesseImaginatur. -/
+  causamInPraesentiAdesseImaginatur : Thing → Thing → Prop
+
+  /-- `causamNonAdesseImaginatur m x` : "mind `m` imagines the cause `x`
+      not to be present" — P4p9's *"quam si eandem non adesse
+      imaginaremur"*. Kept as its own field, NOT as the negation of
+      `causamInPraesentiAdesseImaginatur`: the Latin says we imagine it
+      *not to be present* (another imagining), and L9's caution cuts both
+      ways — "not imagining present" is not what the text says. The name
+      carries *non adesse* and *imaginari*; **disclosed**: the
+      counterfactual mood (*imaginaremur*, "would imagine") is prose-only
+      (no counterfactual operator at this layer). **Reconciled (L4)** with
+      the paired field and with `imaginatur`; no register statement ties
+      them. Vocabulary, no constraint. Registry row
+      ont4-causamNonAdesseImaginatur. -/
+  causamNonAdesseImaginatur : Thing → Thing → Prop
+
+  /-- `remCitoAffuturamImaginatur m x` : "mind `m` imagines `x` as soon
+      to be present" — P4p10's *"rem futuram quam cito affuturam
+      imaginamur"*. **EPISTEMIC / IMAGINATIONAL (L9)**: an imagining, not
+      the ontic claim that x will soon exist. **Disclosed**: *cito*
+      (soon) is carried by the name; no temporal distance ordering or
+      clock exists at this layer (GAP-25 / GAP-47 families), so the
+      comparison's gradability is prose-only. **Reconciled (L4)** with
+      `imaginatur`, `junctaImaginiTemporis` and its three P4p10 siblings
+      below; no register statement ties them. Vocabulary, no constraint.
+      Registry row ont4-remCitoAffuturamImaginatur. -/
+  remCitoAffuturamImaginatur : Thing → Thing → Prop
+
+  /-- `remLongeFuturamImaginatur m x` : "mind `m` imagines `x` as far off
+      in the future" — P4p10's comparison case *"si ejus existendi tempus
+      longius a præsenti distare imaginaremur"*. The paired imagining to
+      `remCitoAffuturamImaginatur`; *longius a præsenti distare* is carried
+      by the name, with the same disclosures (imagining, not existence;
+      no distance measure; counterfactual mood prose-only). **Reconciled
+      (L4)** with `imaginatur` and the three sibling fields. Vocabulary,
+      no constraint. Registry row ont4-remLongeFuturamImaginatur. -/
+  remLongeFuturamImaginatur : Thing → Thing → Prop
+
+  /-- `remNonDiuPraeteritamImaginatur m x` : "mind `m` imagines `x` as
+      not long past" — P4p10's *"memoria rei quam non diu præteriisse
+      imaginamur"*. **Reconciled (L4)** with `imagoReiPraeteritae`
+      (P3 affect defs XVI/XVII, a past-specific IMAGE predicate) and with
+      `remDiuPraeteritamImaginatur` (its paired case): the mind's imagining
+      is not the image's property, so the field is separate; no register
+      statement ties them. **Disclosed**: *non diu* (not long) is carried
+      by the name; no temporal measure. Vocabulary, no constraint. Registry
+      row ont4-remNonDiuPraeteritamImaginatur. -/
+  remNonDiuPraeteritamImaginatur : Thing → Thing → Prop
+
+  /-- `remDiuPraeteritamImaginatur m x` : "mind `m` imagines `x` as long
+      past" — P4p10's comparison case *"si eandem diu præteriisse
+      imaginaremur"*. Same disclosures and reconciliation as
+      `remNonDiuPraeteritamImaginatur`; vocabulary, no constraint. Registry
+      row ont4-remDiuPraeteritamImaginatur. -/
+  remDiuPraeteritamImaginatur : Thing → Thing → Prop
+
+  /-- `remUtNecessariamImaginatur m x` : "mind `m` imagines `x` as
+      necessary" — P4p11's *"affectus erga rem quam ut necessariam
+      imaginamur"*, invoking 1p33s1's *necessarium*. **EPISTEMIC /
+      IMAGINATIONAL (L9)**: an imagining, not the ontic claim that x is
+      necessary. **Disclosed**: the *ut necessariam* is carried by the
+      name; what necessity is (1p33s1: existence follows from essence or
+      from a given efficient cause) is not encoded — the name says only
+      that the thing is imagined as necessary. **Reconciled (L4/L8)** with
+      `necessarioPonitExistentiam` (D3's essence-positor, row
+      ont4-necessarioPonitExistentiam), with `necessarioContemplatur` (P2p44, rational
+      contemplation of a thing as necessary — a DIFFERENT cognitive status
+      and a different verb: imagining vs contemplating; not identified),
+      and with `imaginatur`; no register statement ties them. The
+      non-necessary side of P4p11 is the D3/D4 definitions `Contingens` /
+      `Possibile`. Vocabulary, no constraint. Registry row
+      ont4-remUtNecessariamImaginatur. -/
+  remUtNecessariamImaginatur : Thing → Thing → Prop
+
+  /-- `scimusInPraesentiNonExistere x` : "we know `x` not to exist at
+      present" — P4p12's *"rem quam scimus in præsenti non existere"* and
+      P4p13's *"rem contingentem quam scimus in præsenti non existere"*.
+      **EPISTEMIC WRAPPER + ONTIC CONTENT (L9)**: the Latin says we KNOW the
+      thing does not exist at present — the knowledge is ours and the
+      non-existence is the ontic content known. The field name carries
+      BOTH (`scimus` and `in praesenti non existere`), so the epistemic
+      status is not dropped and the ontic denial is not asserted outside
+      the knowing; the name is a compound because the register has no
+      epistemic modality over propositions (the `nescimusAnCausaDeterminata`
+      route: ignorance of whether; here knowledge of not). **Disclosed**:
+      the first-person "we" is carried by the name, not by a mind argument;
+      no time predicate exists. **Reconciled (L4)** with
+      `nescimusAnCausaDeterminata`, `certoScimusUtile`, `Vera`,
+      `secluditExistentiam` (P3p13, an idea excluding a thing's existence);
+      no register statement ties them. Vocabulary, no constraint. Registry
+      row ont4-scimusInPraesentiNonExistere. -/
+  scimusInPraesentiNonExistere : Thing → Prop
+
+  /-- `remPraeteritamImaginatur m x` : "mind `m` imagines `x` with
+      relation to past time" — P4p13's *"quatenus eandem cum relatione ad
+      tempus præteritum imaginamur"*. **Reconciled (L4)** with
+      `imagoReiPraeteritae` (P3 affect defs XVI/XVII, a past-specific image
+      predicate), `junctaImaginiTemporis` (P3p18's past-OR-future junction
+      — it cannot say *past* specifically, and P4p13 needs past against
+      the contingent-absent, so this separate field is forced),
+      `recordatur` (P3p13, recall) and `imaginatur`; no register statement
+      ties them. **Disclosed**: *cum relatione ad tempus* is carried by the
+      name; no time ordering. Vocabulary, no constraint. Registry row
+      ont4-remPraeteritamImaginatur. -/
+  remPraeteritamImaginatur : Thing → Thing → Prop
+
+  /-- `affectusErgaRem m a x` : "affect `a` of mind `m` is toward (erga)
+      thing `x`" — the subject of P4p10–P4p13 (*"affectus erga rem
+      futuram…"*, *"erga rem quam scimus in præsenti non existere…"*).
+      **Reconciled (L4)**: distinct from `causaExternaAffectus x a` (P3
+      affect defs VI/VII: the affect's external CAUSE — P4p9 uses that
+      field because its text says *cujus causam*), from `affectusExImagine
+      m a i` (P3p18: the affect ARISES from an image), from `Amor` / `Odium`
+      (two specific object-directed affects) and from
+      `affectusErgaRemTemporalem` (D6, the placeholder for 3p18's temporal
+      affect vocabulary); no register statement ties any of them.
+      **Disclosed**: *erga* (directedness) is carried by the name only —
+      there is no separate object relation; the arguments are (mind,
+      affect, thing). Vocabulary, no constraint. Registry row
+      ont4-affectusErgaRem. -/
+  affectusErgaRem : Thing → Thing → Thing → Prop
+
+  /-- `restinguiturPer a b` : "desire/affect `a` is extinguished by `b`"
+      — P4p15's *"cupiditas … multis aliis cupiditatibus … restingui vel
+      coerceri potest"*. Kept apart from `tolliturPer` (P4p7's *tollere*)
+      and from `coerceturPer` (the *vel*-paired verb of P4p15): the text
+      names distinct verbs of removal, and folding them would make P4p15's
+      *restingui vel coerceri* true by abbreviation (L10). The `vel` is the
+      Latin's own pair (L7). **Reconciled (L4)** with `coerceturPer`,
+      `tolliturPer`, `destruit`; no register statement ties them.
+      Vocabulary, no constraint. Registry row ont4-restinguiturPer. -/
+  restinguiturPer : Thing → Thing → Prop
+
 open EthicaWorld Pars2World Pars3World Pars4World
 
 variable {Thing : Type u} [Pars4World Thing]

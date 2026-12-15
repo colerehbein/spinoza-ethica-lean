@@ -4374,6 +4374,119 @@ rows + 24 vocabulary rows + 7 model rows).
 
 ---
 
+## GAP-58 — P4p7–P4p15: the affect-force vocabulary, the comparative `intensior`, the epistemic wrappers, and the disclosed clauses
+
+**What is encoded.** Pars IV propositions VII–XV (rows `4p7`–`4p15`),
+with **15 new unconstrained `Pars4World` vocabulary fields** (rows
+`ont4-*`), deferred rows `4p7c`, `4p9n`, `4p9c`, `4p10n`, `4p12c`, and
+nine model rows `cm4_witness47`–`cm4_witness415`. Theorems:
+`prop_47_affectusPerContrariumFortiorem`, `prop_48_cognitioBoniEtMaliEstAffectus`,
+`prop_49_affectusCausaPraesentiIntensior`, `prop_410_affectusCitoFuturoIntensior`,
+`prop_411_affectusNecessarioIntensior`, `prop_412_affectusPossibiliIntensiorContingente`,
+`prop_413_affectusContingentiPraeteritoRemissior`, `prop_414_veraCognitioNullumAffectumCoercet`,
+`prop_415_cupiditasExVeraCognitioneRestinguiPotest`.
+
+**Consumed (real calls).** `prop_414` calls `prop_41` (the affect's
+nothing positive removed by the presence of the true), `prop_48` (the
+cognition IS joy/sadness as conscious) and `prop_47` (coercion ⇒
+contrary stronger affect). `prop_415` calls `prop_48`, `prop_45` and
+`prop_43` (both limbs of each passed in full to `hvehementior`; no
+inert premise). **Disclosed non-consumption** (no CONSUMED claim, L5):
+`prop_47` prices the *per propositionem 5 hujus* step instead of calling
+`prop_45` (which is stated for a `Passio`, while P4p7's subject is
+*affectus*); `prop_410`, `prop_411` and `prop_413` price the *per
+propositionem 9 hujus* step (`prop_49`'s comparison varies the imagined
+presence of a cause, theirs the imagined temporal distance or the
+affirmed existence — no register relation derives one comparison from
+the other); `prop_415` prices the *per propositionem 7 hujus* step in
+the ENABLING direction because `prop_47`'s theorem states P4p7's *nisi*
+(necessary condition), not its converse. Each step is a named §5 bridge
+on the consuming theorem and is repeated at its registry row.
+
+**The comparative/intensive claims (P4p9–P4p13).** These are the
+proposition's content, so the comparison is NOT dropped: a new field
+`intensior a b` ("affect `a` is more intense/stronger than affect `b`")
+carries it (row `ont4-intensior`), anchored on P4p9's own *"intensior
+seu fortior"* and covering *intensius*, *fortior*, *vehementior*.
+Disclosed at the field and the rows: (i) *cæteris paribus* is NOT
+carried by the name — no ceteris-paribus operator exists (prose-only);
+(ii) *remissior* (P4p13) is the converse orientation `intensior b a`;
+(iii) no order axioms are committed on `intensior`, and the degree of
+intensity is not measured. **P4p7's *fortior* needs no new field**:
+`potentior` (row `ont4-potentior`) already folds the AXIOMA's *potentior
+et fortior*, and P4p7's demonstration grounds its *fortiore* in *per
+axioma hujus* — so `prop_47` uses `potentior`. `intensior` is kept
+DISTINCT from `potentior` and no register statement ties them (L8,
+disclosed at `ont4-intensior`); P4p15's *vehementiores* (of desires) is
+`potentior`, disclosed there.
+
+**L9 — epistemic vs ontic.** No *imaginamur / scimus / cognoscimus* is
+flattened into an ontic claim: `cognitioBoniEtMali` is a cognition
+predicate (and `conscius` is a conjunct of P4p8's right-hand side);
+`causamInPraesentiAdesseImaginatur`, `causamNonAdesseImaginatur`,
+`remCitoAffuturamImaginatur`, `remLongeFuturamImaginatur`,
+`remNonDiuPraeteritamImaginatur`, `remDiuPraeteritamImaginatur`,
+`remUtNecessariamImaginatur`, `remPraeteritamImaginatur` are **imagining**
+predicates (the *imaginatur* is in the name); `scimusInPraesentiNonExistere`
+carries BOTH the epistemic wrapper (*scimus*) and the ontic content
+(*in praesenti non existere*) in its compound name, because the register
+has no epistemic modality over propositions — the ontic denial is not
+asserted outside the knowing. `causamNonAdesseImaginatur` is a field of
+its own, not the negation of `causamInPraesentiAdesseImaginatur` (the
+Latin says we imagine it *not to be present*).
+
+**Disclosed clauses.**
+- *Counterfactual unpacking* (P4p9, P4p10): *"quam si eandem … imaginaremur"*
+  is encoded as a comparison between two affects sharing the thing, each
+  under its own imagining premise; one mind cannot hold both imagining
+  conditions at once and there is no counterfactual operator. In the
+  witness both imagining predicates hold of `(mindW, bodyW)` at once
+  (disclosed).
+- *Respect not encoded* (P4p14): the *quatenus vera* / *quatenus ut
+  affectus consideratur* contrast has no *qua*-operator (GAP-18(b)
+  family): limb 1 is stated with `tolliturPraesentiaVeri` (P4p1's own
+  *quatenus verum* reading) and `Vera`, limb 2 as the P4p7 condition.
+- *Plurality* (P4p15): *multis aliis cupiditatibus* is one witness `d`
+  with `d ≠ c` (the *aliis*); no sets/quantification over a plurality.
+- *conflictamur* (P4p15) is carried by `Affectus a ∧ Passio m a`;
+  *nobis* (P4p9) and the first-person *sumus/scimus* are carried by the
+  field names, not by mind arguments.
+- *erga rem* (P4p10–P4p13): a new field `affectusErgaRem m a x`,
+  reconciled (L4) with `causaExternaAffectus` (P4p9's *cujus causam*),
+  `affectusExImagine`, `Amor`/`Odium`, `affectusErgaRemTemporalem` (D6).
+- *Necessity itself* (1p33s1) is not encoded; `remUtNecessariamImaginatur`
+  says only that the thing is imagined as necessary; reconciled with
+  `necessarioPonitExistentiam` and with `necessarioContemplatur` (2p44 —
+  a different cognitive status, not identified).
+- *D3/D4 on the non-necessary side*: P4p11's *possibilem vel contingentem
+  sive non necessariam* is `Possibile y ∨ Contingens y`; P4p12's
+  *possibilem* / *contingentem* are D4 `Possibile` / D3 `Contingens`
+  (the definitions the demonstrations cite); `in futurum` is prose-only.
+- *P4p8*: *nihil aliud est quam* is stated as a biconditional; *vel* as
+  ∨; the *solo conceptu* non-distinction is priced in `hquare`.
+
+**Witness.** `Ethica/Pars4/Models/Witness.lean` fires all nine new
+propositions (`witness_47`–`witness_415`, rows `cm4_*`), no `False.elim`.
+Graphs widened/added for the new witnesses are listed in the witness
+header: `Affectus` (five members), `Vera`, `ideaFalsa`, `positivumIdeae`,
+`potentior` (extra pairs), `causaExternaAffectus`/`definiturPotentiaCausaeExternae`
+(two affects), `transitioAd*`/`conscius` at `affW1`, `oriturEx`/
+`essentiaDeterminataAdAgendum` at `cupW`/`thingW`, the imagining
+predicates and `affectusErgaRem` (narrow graphs), `scimusInPraesentiNonExistere`
+at `thingW`; `intensior` is a COARSE graph (every `Affectus` member
+exceeds every other — it shows the comparisons fire, not the ordering's
+texture); `potentior` gains `(affW1, affW2)`, `(cupW, *)`, `(thingW, *)`
+and the axiom's 2-cycle stays. No Pars I/II axiom stack is instantiated;
+narrow/coarse graphs are not textual adequacy.
+
+**Status**: ⏳ open (encoding disclosures; GAP-58). Registry rows
+`4p7`–`4p15` (partial), `4p7c`, `4p9n`, `4p9c`, `4p10n`, `4p12c`
+(deferred), fifteen `ont4-*` rows (proved — vocabulary), nine `cm4_*`
+model rows (proved). Registry 687 → 725 rows (15 vocabulary rows + 9
+proposition rows + 5 deferred rows + 9 model rows).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

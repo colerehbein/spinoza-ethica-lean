@@ -407,4 +407,633 @@ theorem prop_46_affectusPertinaciterAdhaeret
 
 end prop_46
 
+/-- **Prop. IV.7** — an affect can neither be restrained nor removed
+    except by a contrary and stronger affect (registry row 4p7).
+
+    LA: *Affectus nec coerceri nec tolli potest nisi per affectum
+    contrarium et fortiorem affectu coercendo.*
+    EN (Elwes): "An emotion can only be controlled or destroyed by
+    another emotion contrary thereto, and with more power for controlling
+    emotion."
+
+    Demonstratio (quoted, close): *Affectus quatenus ad mentem refertur
+    est idea qua mens majorem vel minorem sui corporis existendi vim quam
+    antea affirmat (per generalem affectuum definitionem …). Cum igitur
+    mens aliquo affectu conflictatur, corpus afficitur simul affectione
+    qua ejus agendi potentia augetur vel minuitur. Porro hæc corporis
+    affectio (per propositionem 5 hujus) vim a sua causa accipit
+    perseverandi in suo esse; quæ proinde nec coerceri nec tolli potest
+    nisi a causa corporea (per propositionem 6 partis II) quæ corpus
+    afficiat affectione illi contraria (per propositionem 5 partis III)
+    et fortiore (per axioma hujus) atque adeo (per propositionem 12
+    partis II) mens afficietur idea affectionis fortioris et contrariæ
+    priori … qui scilicet prioris existentiam secludet vel tollet ac
+    proinde affectus nec tolli nec coerceri potest nisi per affectum
+    contrarium et fortiorem.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two limbs, one
+    bridge per verb (`hcoercitio` for *coerceri*, `htollitur` for
+    *tolli*), each a single instantiation; the proof is those two
+    applications. **Consumed**: D5's definition `ContrariiAffectus b a`
+    (the text's *contrarium* — Definition V itself says *"Per contrarios
+    affectus in sequentibus intelligam…"*, so P4p7's *contrarium* is D5's
+    definiendum; its four conjuncts, not a theorem). **The *fortior*
+    comparison IS carried by an existing field**: `potentior b a` — row
+    ont4-potentior folds the AXIOMA's *potentior et fortior* into one
+    relation, and this demonstration grounds its *fortiore* in *per
+    axioma hujus* (whose word is *potentior et fortior*), so no new
+    comparison field is introduced here. P4p9–P4p13's affect-intensity
+    comparative is the separate `intensior` (row ont4-intensior): the two
+    fields are distinct and no register statement ties them (L8,
+    disclosed at ont4-intensior). Priced: the whole demonstratio chain
+    (general affect definition; P4p5; 2p6; 3p5; the AXIOMA; 2p12; the
+    general definition again) inside the two bridges, one per verb.
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites
+    *"per propositionem 5 hujus"*, but `prop_45_visPassionisExCausaExterna`
+    is stated for a `Passio` (a passion), while P4p7's subject is
+    *affectus* (the Latin's own word) — narrowing the theorem to
+    passions to force the call would change the proposition, so the P4p5
+    step travels inside the bridges and `prop_45` is NOT called. The
+    *nisi* is stated as the necessary condition the Latin states; the
+    demonstration also constructs a stronger contrary affect, but the
+    converse ("every contrary stronger affect does coerce") is NOT
+    asserted here — P4p15's *"per propositionem 7 hujus"* uses the
+    enabling direction, recorded there (row 4p15) as a direction gap.
+    `Affectus a` is the statement's subject and is passed to both
+    bridges; the coercer `b` is not typed as an affect (disclosed at
+    ont4-coerceturPer). **Not carried (disclosed)**: degrees of force
+    (GAP-46/47). Corollary 4p7c deferred (row 4p7c). Registry row 4p7. -/
+theorem prop_47_affectusPerContrariumFortiorem
+    (a : Thing) (haff : Affectus a)
+    (hcoercitio : ∀ (a' b' : Thing), Affectus a' → coerceturPer a' b' →
+      ContrariiAffectus b' a' ∧ potentior b' a')
+    (htollitur : ∀ (a' b' : Thing), Affectus a' → tolliturPer a' b' →
+      ContrariiAffectus b' a' ∧ potentior b' a') :
+    (∀ b, coerceturPer a b → ContrariiAffectus b a ∧ potentior b a) ∧
+      (∀ b, tolliturPer a b → ContrariiAffectus b a ∧ potentior b a) :=
+  ⟨fun b hb => hcoercitio a b haff hb, fun b hb => htollitur a b haff hb⟩
+
+/-- **Prop. IV.8** — the knowledge of good and evil is nothing else than
+    the affect of joy or sadness insofar as we are conscious of it
+    (registry row 4p8).
+
+    LA: *Cognitio boni et mali nihil aliud est quam lætitiæ vel
+    tristitiæ affectus quatenus ejus sumus conscii.*
+    EN (Elwes): "The knowledge of good and evil is nothing else but the
+    emotions of pleasure or pain, in so far as we are conscious thereof."
+
+    Demonstratio (quoted, close): *Id bonum aut malum vocamus quod nostro
+    esse conservando prodest vel obest (per definitiones 1 et 2 hujus)
+    hoc est (per propositionem 7 partis III) quod nostram agendi
+    potentiam auget vel minuit, juvat vel coercet. Quatenus itaque (per
+    definitiones lætitiæ et tristitiæ …) rem aliquam nos lætitia vel
+    tristitia afficere percipimus, eandem bonam aut malam vocamus atque
+    adeo boni et mali cognitio nihil aliud est quam lætitiæ vel tristitiæ
+    idea quæ ex ipso lætitiæ vel tristitiæ affectu necessario sequitur
+    (per propositionem 22 partis II). At hæc idea eodem modo unita est
+    affectui ac mens unita est corpori (per propositionem 21 partis II)
+    … ergo hæc cognitio boni et mali nihil est aliud quam ipse affectus
+    quatenus ejusdem sumus conscii.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the Latin's *nihil aliud est quam* is stated
+    as the biconditional `cognitioBoniEtMali c ↔ (Laetitia c ∨ Tristitia c)
+    ∧ conscius m c`; each direction is one §5 bridge instantiation
+    (`hquare` for →, `hunde` for ←), so the proof is the pair of bridge
+    applications. `hquare` prices the demonstration's chain (D1/D2 + 3p7
+    good/bad as power-increase/decrease; 2p22 the idea of joy/sadness
+    follows necessarily from the affect; 2p21 the idea is united to the
+    affect as mind to body and is not distinguished from it save by
+    conception); `hunde` prices the converse naming step (*"eandem bonam
+    aut malam vocamus"*). **EPISTEMIC (L9)**: `cognitioBoniEtMali` is a
+    cognition predicate and the *conscius* wrapper (P3p9's field, row
+    ont3-conscius) is a conjunct of the right-hand side — the identity is
+    between a knowledge and an affect (an idea), not a reduction of the
+    affect to an ontic good or evil; `Laetitia` / `Tristitia` are 3ad2 /
+    3ad3's thin transition definitions, and *ejus* (of it) is carried by
+    `conscius m c` on the same affect `c`. **Disclosed**: the *vel* is the
+    Latin's disjunction (`∨`, L7); the first-person *sumus* is read as a
+    generic mind variable `m`; *boni et mali* is the proposition's
+    subject and is carried by the field name (no good/evil arguments —
+    `Bonum`/`MalumIV` are D1/D2); the *solo conceptu* non-distinction
+    (2p21s) is priced inside `hquare`, not encoded. No scholium or
+    corollary at P4p8 (verified). Registry row 4p8. -/
+theorem prop_48_cognitioBoniEtMaliEstAffectus
+    (m c : Thing)
+    (hquare : ∀ (m' c' : Thing), cognitioBoniEtMali c' →
+      (Laetitia c' ∨ Tristitia c') ∧ conscius m' c')
+    (hunde : ∀ (m' c' : Thing), conscius m' c' → (Laetitia c' ∨ Tristitia c') →
+      cognitioBoniEtMali c') :
+    cognitioBoniEtMali c ↔ (Laetitia c ∨ Tristitia c) ∧ conscius m c :=
+  ⟨hquare m c, fun h => hunde m c h.2 h.1⟩
+
+/-- **Prop. IV.9** — an affect whose cause we imagine to be present to us
+    is stronger than if we imagined it absent (registry row 4p9).
+
+    LA: *Affectus cujus causam in præsenti nobis adesse imaginamur,
+    fortior est quam si eandem non adesse imaginaremur.*
+    EN (Elwes): "An emotion, whereof we conceive the cause to be with us
+    at the present time, is stronger than if we did not conceive the cause
+    to be with us."
+
+    Demonstratio (quoted, close): *Imaginatio est idea qua mens rem ut
+    præsentem contemplatur (vide ejus definitionem in scholio
+    propositionis 17 partis II) quæ tamen magis corporis humani
+    constitutionem quam rei externæ naturam indicat (per corollarium II
+    propositionis 16 partis II). Est igitur affectus (per generalem
+    affectuum definitionem) imaginatio quatenus corporis constitutionem
+    indicat. At imaginatio (per propositionem 17 partis II) intensior est
+    quamdiu nihil imaginamur quod rei externæ præsentem existentiam
+    secludit; ergo etiam affectus cujus causam in præsenti nobis adesse
+    imaginamur, intensior seu fortior est quam si eandem non adesse
+    imaginaremur.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hintensior`);
+    the demonstration's chain (2p17s's imagination definition; 2p16c2
+    imagination indicates the body's constitution rather than the
+    external thing's nature; general affect definition: an affect IS
+    imagination insofar as it indicates the body's constitution; 2p17:
+    imagination is more intense so long as nothing imagined excludes the
+    external thing's present existence) is priced in that bridge.
+    **THE COMPARATIVE IS CARRIED BY A FIELD**: the conclusion is
+    `intensior a b` (row ont4-intensior) — affect `a` (cause imagined
+    present) more intense than affect `b` (same cause `x`, imagined
+    absent). P4p9's own *"intensior seu fortior"* is the anchor pairing
+    both words in the one field; `potentior` is NOT used here and the two
+    fields are not tied (L8, disclosed at ont4-intensior). **EPISTEMIC /
+    IMAGINATIONAL (L9)**: the requirement is an imagining — the premises
+    are `causamInPraesentiAdesseImaginatur m x` and
+    `causamNonAdesseImaginatur m x`, never the cause's ontic presence; the
+    second is a field of its own, not the negation of the first (the
+    Latin says we imagine it *not to be present*). **Disclosed
+    (counterfactual)**: *"quam si eandem non adesse imaginaremur"* is a
+    counterfactual about one mind's imagining; the register has no
+    counterfactual operator and cannot hold both imagining conditions of
+    one mind at once, so the comparison is stated between two affects
+    `a`, `b` sharing the cause `x`, each under its own imagining premise.
+    The *nobis* ("to us") is prose-only. **Not carried**: degrees of
+    intensity (GAP-46/47). Scholia 4p9n and corollary 4p9c deferred
+    (rows 4p9n, 4p9c). Registry row 4p9. -/
+theorem prop_49_affectusCausaPraesentiIntensior
+    (m x a b : Thing) (haa : Affectus a) (hab : Affectus b)
+    (hca : causaExternaAffectus x a) (hcb : causaExternaAffectus x b)
+    (hpres : causamInPraesentiAdesseImaginatur m x)
+    (habs : causamNonAdesseImaginatur m x)
+    (hintensior : ∀ (m' x' a' b' : Thing), Affectus a' → Affectus b' →
+      causaExternaAffectus x' a' → causaExternaAffectus x' b' →
+      causamInPraesentiAdesseImaginatur m' x' → causamNonAdesseImaginatur m' x' →
+      intensior a' b') :
+    intensior a b :=
+  hintensior m x a b haa hab hca hcb hpres habs
+
+/-- **Prop. IV.10** — an affect towards something future which we imagine
+    as close at hand is more intense than if we imagined its time of
+    existence further from the present, and likewise for the recent past
+    against the remote past (registry row 4p10).
+
+    LA: *Erga rem futuram quam cito affuturam imaginamur, intensius
+    afficimur quam si ejus existendi tempus longius a præsenti distare
+    imaginaremur et memoria rei quam non diu præteriisse imaginamur,
+    intensius etiam afficimur quam si eandem diu præteriisse
+    imaginaremur.*
+    EN (Elwes): "Towards something future, which we conceive as close at
+    hand, we are affected more intensely, than if we conceive that its
+    time for existence is separated from the present by a longer
+    interval ; so too by the remembrance of what we conceive to have not
+    long passed away we are affected more intensely, than if we conceive
+    that it has long passed away."
+
+    Demonstratio (quoted, close): *Quatenus enim rem cito affuturam vel
+    non diu præteriisse imaginamur, eo ipso aliquid imaginamur quod rei
+    præsentiam minus secludit quam si ejusdem futurum existendi tempus
+    longius a præsenti distare vel quod dudum præterierit, imaginaremur
+    (ut per se notum) adeoque (per præcedentem propositionem) eatenus
+    intensius erga eandem afficiemur.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: the conclusion is the Latin's two comparisons
+    conjoined (the Latin's *et* joins the future limb and the past limb,
+    L7; both limbs have content, L2), each one §5 bridge instantiation on
+    its pair of imagining predicates. **THE COMPARATIVE IS CARRIED BY A
+    FIELD**: `intensior a b` (future: near-future affect `a` over
+    far-future `b` at the same thing `x`) and `intensior c d` (past:
+    recently-imagined `c` over long-past `d` at the same thing `y`);
+    *cæteris paribus* and any degree are prose-only (disclosed at
+    ont4-intensior). **EPISTEMIC / IMAGINATIONAL (L9)**: all four
+    premises are imagining predicates (`remCitoAffuturamImaginatur`,
+    `remLongeFuturamImaginatur`, `remNonDiuPraeteritamImaginatur`,
+    `remDiuPraeteritamImaginatur`), never the thing's ontic temporal
+    position; no temporal distance ordering or clock exists (GAP-25 /
+    GAP-47 families) and the *longius … distare* comparison is carried by
+    the name. **Disclosed (counterfactual)**: as at P4p9, the *"quam si
+    … imaginaremur"* cases are encoded as a second affect under a second
+    imagining premise of the same thing. **No CONSUMED claim (L5,
+    disclosed)**: the demonstration cites *"per præcedentem
+    propositionem"* (P4p9), but `prop_49_affectusCausaPraesentiIntensior`
+    compares imagining a cause PRESENT against imagining it ABSENT, while
+    P4p10 compares imagined temporal distances; the register has no
+    relation deriving the one comparison from the other, so the P4p9
+    step is priced inside the two bridges and `prop_49` is NOT called.
+    The *ut per se notum* step and the *memoria* recalling the image
+    (2p18s) are priced there as well. **Not carried (disclosed)**: the
+    *memoria* machinery and any measure of temporal distance. Scholium
+    4p10n (which Elwes heads "Corollary") deferred — row 4p10n.
+    Registry row 4p10. -/
+theorem prop_410_affectusCitoFuturoIntensior
+    (m x y a b c d : Thing)
+    (ha : affectusErgaRem m a x) (hb : affectusErgaRem m b x)
+    (hc : affectusErgaRem m c y) (hd : affectusErgaRem m d y)
+    (hprope : remCitoAffuturamImaginatur m x)
+    (hlonge : remLongeFuturamImaginatur m x)
+    (hrecent : remNonDiuPraeteritamImaginatur m y)
+    (hdiu : remDiuPraeteritamImaginatur m y)
+    (hintensiorFutura : ∀ (m' x' a' b' : Thing), affectusErgaRem m' a' x' →
+      affectusErgaRem m' b' x' → remCitoAffuturamImaginatur m' x' →
+      remLongeFuturamImaginatur m' x' → intensior a' b')
+    (hintensiorPraeterita : ∀ (m' y' c' d' : Thing), affectusErgaRem m' c' y' →
+      affectusErgaRem m' d' y' → remNonDiuPraeteritamImaginatur m' y' →
+      remDiuPraeteritamImaginatur m' y' → intensior c' d') :
+    intensior a b ∧ intensior c d :=
+  ⟨hintensiorFutura m x a b ha hb hprope hlonge,
+   hintensiorPraeterita m y c d hc hd hrecent hdiu⟩
+
+/-- **Prop. IV.11** — an affect towards a thing which we imagine as
+    necessary is, other things equal, more intense than an affect
+    towards a possible or contingent (i.e. non-necessary) thing
+    (registry row 4p11).
+
+    LA: *Affectus erga rem quam ut necessariam imaginamur, cæteris
+    paribus intensior est quam erga possibilem vel contingentem sive non
+    necessariam.*
+    EN (Elwes): "An emotion towards that which we conceive as necessary
+    is, when other conditions are equal, more intense than an emotion
+    towards that which possible, or contingent, or non-necessary."
+
+    Demonstratio (quoted, close): *Quatenus rem aliquam necessariam esse
+    imaginamur eatenus ejus existentiam affirmamus et contra rei
+    existentiam negamus quatenus eandem non necessariam esse imaginamur
+    (per scholium I propositionis 33 partis I) ac proinde (per
+    propositionem 9 hujus) affectus erga rem necessariam cæteris paribus
+    intensior est quam erga non necessariam.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hintensior`),
+    which prices 1p33s1's *necessarium* (existence follows from essence or
+    from a given efficient cause), the demonstration's *affirmamus /
+    negamus existentiam* step (*ponitExistentiam* / *secluditExistentiam*
+    are the register's own fields for positing/excluding existence, but
+    the demonstration's *affirmare/negare* is not equated with them in
+    the register and no claim is made), and the *per propositionem 9
+    hujus* application. **THE COMPARATIVE IS CARRIED BY A FIELD**:
+    `intensior a b` (row ont4-intensior); *cæteris paribus* is prose-only
+    (disclosed at the field). **EPISTEMIC / IMAGINATIONAL (L9)**: the
+    necessity premise is `remUtNecessariamImaginatur m x` — we IMAGINE x
+    as necessary, not the ontic claim that x is necessary; the field
+    doc discloses that necessity itself (1p33s1) is not encoded. The
+    non-necessary side is the Latin's own *possibilem vel contingentem
+    sive non necessariam*: `Possibile y ∨ Contingens y` (D3/D4, the
+    disjunction the *vel* states, L7 — the *sive non necessariam* is the
+    text's gloss of that pair, not a third field: the register has no
+    "necessary" predicate for things, only the imagining predicate).
+    **No CONSUMED claim (L5, disclosed)**: the demonstration cites *"per
+    propositionem 9 hujus"*, but P4p9's conclusion is about a cause
+    imagined present (`causamInPraesentiAdesseImaginatur`), while P4p11's
+    *affirming existence* is not that predicate and the register ties
+    them by nothing, so `prop_49` is not called and the step is priced in
+    `hintensior`. No scholium or corollary at P4p11 (verified). Registry
+    row 4p11. -/
+theorem prop_411_affectusNecessarioIntensior
+    (m x y a b : Thing)
+    (ha : affectusErgaRem m a x) (hb : affectusErgaRem m b y)
+    (hnec : remUtNecessariamImaginatur m x)
+    (hposs : Possibile y ∨ Contingens y)
+    (hintensior : ∀ (m' x' y' a' b' : Thing), affectusErgaRem m' a' x' →
+      affectusErgaRem m' b' y' → remUtNecessariamImaginatur m' x' →
+      (Possibile y' ∨ Contingens y') → intensior a' b') :
+    intensior a b :=
+  hintensior m x y a b ha hb hnec hposs
+
+/-- **Prop. IV.12** — an affect towards a thing which we know not to
+    exist at present and which we imagine as possible is, other things
+    equal, more intense than an affect towards a contingent thing
+    (registry row 4p12).
+
+    LA: *Affectus erga rem quam scimus in præsenti non existere et quam
+    ut possibilem imaginamur, cæteris paribus intensior est quam erga
+    contingentem.*
+    EN (Elwes): "An emotion towards a thing, which we know not to exist
+    at the present time, and which we conceive as possible, is more
+    intense, other conditions being equal, than an emotion towards a
+    thing contingent."
+
+    Demonstratio (quoted, close): *Quatenus rem ut contingentem
+    imaginamur, nulla alterius rei imagine afficimur quæ rei existentiam
+    ponat (per definitionem 3 hujus) sed contra (secundum hypothesin)
+    quædam imaginamur quæ ejusdem præsentem existentiam secludunt. At
+    quatenus rem in futurum possibilem esse imaginamur eatenus quædam
+    imaginamur quæ ejusdem existentiam ponunt (per definitionem 4 hujus)
+    hoc est (per propositionem 18 partis III) quæ spem vel metum fovent
+    atque adeo affectus erga rem possibilem vehementior est.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hintensior`),
+    which prices D3/D4's *ponit/secludit existentiam* contrast as the
+    demonstration states it and 3p18's hope/fear step (*spem vel metum
+    fovent*). **THE COMPARATIVE IS CARRIED BY A FIELD**: `intensior a b`
+    (row ont4-intensior) — `a` the affect towards the known-absent thing
+    `x` imagined possible, `b` the affect towards the contingent thing
+    `y`; *vehementior* (the demonstration's word) and *intensior* (the
+    statement's) are the one field; *cæteris paribus* and degrees are
+    prose-only. **EPISTEMIC WRAPPER + ONTIC CONTENT (L9)**:
+    `scimusInPraesentiNonExistere x` carries BOTH the knowing (*scimus*,
+    carried by the field name) and the non-existence known; the ontic
+    denial is not asserted outside the knowing, and *imaginamur* is the
+    imagining side (the possibility is our ignorance per D4's
+    `nescimusAnCausaDeterminata`, the definition the text itself cites
+    *per definitionem 4 hujus*). The contingent side is D3's
+    `Contingens y` (*per definitionem 3 hujus*). **Disclosed**: the
+    *in futurum* ("as future-possible") of the demonstration is prose-only
+    (no future-tense operator); `Possibile` is D4's definition, not a
+    separate imagining field. No CONSUMED claim — the demonstration cites
+    D3, D4 and 3p18, none of them a theorem of this part. Corollary 4p12c
+    (with its demonstratio) deferred — row 4p12c. Registry row 4p12. -/
+theorem prop_412_affectusPossibiliIntensiorContingente
+    (m x y a b : Thing)
+    (ha : affectusErgaRem m a x) (hb : affectusErgaRem m b y)
+    (hscit : scimusInPraesentiNonExistere x)
+    (hposs : Possibile x)
+    (hcont : Contingens y)
+    (hintensior : ∀ (m' x' y' a' b' : Thing), affectusErgaRem m' a' x' →
+      affectusErgaRem m' b' y' → scimusInPraesentiNonExistere x' → Possibile x' →
+      Contingens y' → intensior a' b') :
+    intensior a b :=
+  hintensior m x y a b ha hb hscit hposs hcont
+
+/-- **Prop. IV.13** — an affect towards a contingent thing which we know
+    not to exist at present is, other things equal, fainter than an
+    affect towards a thing past (registry row 4p13).
+
+    LA: *Affectus erga rem contingentem quam scimus in præsenti non
+    existere, cæteris paribus remissior est quam affectus erga rem
+    præteritam.*
+    EN (Elwes): "Emotion towards a thing contingent, which we know not
+    to exist in the present, is, other conditions being equal, fainter
+    than an emotion towards a thing past."
+
+    Demonstratio (quoted, close): *Quatenus rem ut contingentem
+    imaginamur, nulla alterius rei imagine afficimur quæ rei existentiam
+    ponat (per definitionem 3 hujus). Sed contra (secundum hypothesin)
+    quædam imaginamur quæ ejusdem præsentem existentiam secludunt. Verum
+    quatenus eandem cum relatione ad tempus præteritum imaginamur eatenus
+    aliquid imaginari supponimur quod ipsam ad memoriam redigit sive quod
+    rei imaginem excitat (vide propositionem 18 partis II cum ejusdem
+    scholio) ac proinde eatenus efficit ut ipsam ac si præsens esset,
+    contemplemur (per corollarium propositionis 17 partis II) atque adeo
+    (per propositionem 9 hujus) affectus erga rem contingentem quam
+    scimus in præsenti non existere, cæteris paribus remissior erit quam
+    affectus erga rem præteritam.* Q.E.D.
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge instantiation (`hremissior`),
+    which prices D3's contingent clause (nothing imagined posits the
+    thing's existence), the hypothesis's excluding imaginings, 2p18s's
+    recall (*ad memoriam redigit*) exciting the image, 2p17c's
+    contemplating it as present, and the *per propositionem 9 hujus*
+    application. **THE COMPARATIVE IS CARRIED BY A FIELD — orientation
+    disclosed**: the Latin's *remissior* ("fainter") is stated by the
+    converse orientation of `intensior`: the conclusion is `intensior b a`
+    — the affect `b` towards the past thing is more intense than the
+    affect `a` towards the contingent thing known absent. *cæteris
+    paribus* is prose-only (disclosed at ont4-intensior). **EPISTEMIC /
+    IMAGINATIONAL (L9)**: `scimusInPraesentiNonExistere x` carries the
+    *scimus* wrapper with the non-existence; `remPraeteritamImaginatur m
+    y` is the mind's past-relation imagining (not the image's property,
+    and not the ontic claim that y is past — the name says *imaginatur*).
+    **No CONSUMED claim (L5, disclosed)**: the demonstration's *"per
+    propositionem 9 hujus"* step is priced in `hremissior`;
+    `prop_49_affectusCausaPraesentiIntensior` is not called (its
+    comparison varies imagined presence of a cause; P4p13 compares a past
+    imagining with a contingent-absent one — the register has no relation
+    deriving the one from the other). No scholium or corollary at P4p13
+    (verified). Registry row 4p13. -/
+theorem prop_413_affectusContingentiPraeteritoRemissior
+    (m x y a b : Thing)
+    (ha : affectusErgaRem m a x) (hb : affectusErgaRem m b y)
+    (hscit : scimusInPraesentiNonExistere x)
+    (hcont : Contingens x)
+    (hpraet : remPraeteritamImaginatur m y)
+    (hremissior : ∀ (m' x' y' a' b' : Thing), affectusErgaRem m' a' x' →
+      affectusErgaRem m' b' y' → scimusInPraesentiNonExistere x' → Contingens x' →
+      remPraeteritamImaginatur m' y' → intensior b' a') :
+    intensior b a :=
+  hremissior m x y a b ha hb hscit hcont hpraet
+
+/-- **Prop. IV.14** — the true knowledge of good and evil, insofar as it
+    is true, can restrain no affect, but only insofar as it is
+    considered as an affect (registry row 4p14).
+
+    LA: *Vera boni et mali cognitio quatenus vera nullum affectum
+    coercere potest sed tantum quatenus ut affectus consideratur.*
+    EN (Elwes): "A true knowledge of good and evil cannot check any
+    emotion by virtue of being true, but only in so far as it is
+    considered as an emotion."
+
+    Demonstratio (quoted, close): *Affectus est idea qua mens majorem
+    vel minorem sui corporis existendi vim quam antea affirmat (per
+    generalem affectuum definitionem) atque adeo (per propositionem 1
+    hujus) nihil positivum habet quod præsentia veri tolli possit et
+    consequenter vera boni et mali cognitio quatenus vera nullum affectum
+    coercere potest. At quatenus affectus est (vide propositionem 8
+    hujus) si fortior affectu coercendo sit, eatenus tantum (per
+    propositionem 7 hujus) affectum coercere poterit.* Q.E.D.
+
+    Mechanisation — **CONSUMES `prop_41_falsaeIdeaePositivum`,
+    `prop_48_cognitioBoniEtMaliEstAffectus` and
+    `prop_47_affectusPerContrariumFortiorem`** (three real calls, the
+    demonstration's *"per propositionem 1 hujus"*, *"vide propositionem 8
+    hujus"* and *"per propositionem 7 hujus"*): the conclusion is the
+    Latin's *non … sed* contrast as two conjoined limbs (L7):
+    - limb 1, the *quatenus vera* side: *"nihil positivum habet quod
+      præsentia veri tolli possit"* → `¬ tolliturPraesentiaVeri p c`,
+      **derived by the real call** `prop_41_falsaeIdeaePositivum` on the
+      affect `a` (with positive content `p`) and the true cognition `c`;
+      the affect is placed under P4p1's *idea falsa* by the §5 bridge
+      `haffectusIdeaFalsa` (general affect definition + 2p35's falsity as
+      privation — disclosed as the reading the demonstration's *"per
+      propositionem 1 hujus"* takes);
+    - limb 2, the *sed tantum quatenus ut affectus consideratur* side:
+      **derived by the real call** `prop_47_affectusPerContrariumFortiorem`
+      — the conclusion `coerceturPer a c → Affectus c ∧ ContrariiAffectus
+      c a ∧ potentior c a`: if any affect is coerced by the cognition `c`,
+      `c` is itself an affect and a contrary stronger one. The `Affectus c`
+      conjunct is **derived by the real call** `prop_48` (P4p8: the
+      cognition IS joy or sadness as conscious) plus the §5 bridge
+      `hcognitioAffectus` (joy/sadness is an affect — 3ad2/3ad3's
+      definitions do not type it as `Affectus` in the register, disclosed).
+    **EPISTEMIC (L9)**: `cognitioBoniEtMali c` is the cognition predicate;
+    *"quatenus vera"* is carried by `Vera c` (Pars II's truth of an idea)
+    on the true side and by `tolliturPraesentiaVeri`'s own *quatenus
+    verum* reading on the removal side. **Disclosed (respect not
+    encoded)**: the register has no *qua*-operator (GAP-18(b) family), so
+    the two respects are not a parameter: limb 1 states the true-cognition
+    side with P4p1's presence-of-the-true field, and limb 2 states the
+    as-an-affect side as the P4p7 condition on coercion. No scholium or
+    corollary at P4p14 (verified). Registry row 4p14. -/
+theorem prop_414_veraCognitioNullumAffectumCoercet
+    (m c a p : Thing)
+    (hcog : cognitioBoniEtMali c) (hvera : Vera c)
+    (ha : Affectus a) (hpos : positivumIdeae a p)
+    (haffectusIdeaFalsa : ∀ (a' : Thing), Affectus a' → ideaFalsa a')
+    (habsurdum : ∀ (i' t' p' : Thing), ideaFalsa i' → Vera t' → positivumIdeae i' p' →
+      tolliturPraesentiaVeri p' t' → False)
+    (hquare : ∀ (m' c' : Thing), cognitioBoniEtMali c' →
+      (Laetitia c' ∨ Tristitia c') ∧ conscius m' c')
+    (hunde : ∀ (m' c' : Thing), conscius m' c' → (Laetitia c' ∨ Tristitia c') →
+      cognitioBoniEtMali c')
+    (hcognitioAffectus : ∀ (c' : Thing), (Laetitia c' ∨ Tristitia c') → Affectus c')
+    (hcoercitio : ∀ (a' b' : Thing), Affectus a' → coerceturPer a' b' →
+      ContrariiAffectus b' a' ∧ potentior b' a')
+    (htollitur : ∀ (a' b' : Thing), Affectus a' → tolliturPer a' b' →
+      ContrariiAffectus b' a' ∧ potentior b' a') :
+    ¬ tolliturPraesentiaVeri p c ∧
+      (coerceturPer a c → Affectus c ∧ ContrariiAffectus c a ∧ potentior c a) := by
+  have h48 : cognitioBoniEtMali c ↔ (Laetitia c ∨ Tristitia c) ∧ conscius m c :=
+    prop_48_cognitioBoniEtMaliEstAffectus m c hquare hunde
+  have haffc : Affectus c := hcognitioAffectus c (h48.mp hcog).1
+  have h47 := prop_47_affectusPerContrariumFortiorem a ha hcoercitio htollitur
+  refine ⟨prop_41_falsaeIdeaePositivum a c p (haffectusIdeaFalsa a ha) hvera hpos
+    habsurdum, ?_⟩
+  exact fun hcoer => ⟨haffc, h47.1 c hcoer⟩
+
+section prop_415
+variable [Pars4Axioms Thing]
+
+/-- **Prop. IV.15** — a desire arising from the true knowledge of good
+    and evil can be extinguished or restrained by many other desires
+    arising from the affects by which we are assailed (registry row
+    4p15).
+
+    LA: *Cupiditas quæ ex vera boni et mali cognitione oritur, multis
+    aliis cupiditatibus quæ ex affectibus quibus conflictamur oriuntur,
+    restingui vel coerceri potest.*
+    EN (Elwes): "Desire arising from the knowledge of good and bad can
+    be quenched or checked by many of the other desires arising from the
+    emotions whereby we are assailed."
+
+    Demonstratio (quoted, close): *Ex vera boni et mali cognitione
+    quatenus hæc (per propositionem 8 hujus) affectus est, oritur
+    necessario cupiditas (per 1 affectuum definitionem) quæ eo est major
+    quo affectus ex quo oritur major est (per propositionem 37 partis
+    III). Sed quia hæc cupiditas (per hypothesin) ex eo quod aliquid vere
+    intelligimus, oritur, sequitur ergo ipsa in nobis quatenus agimus
+    (per propositionem 3 partis III) atque adeo per solam nostram
+    essentiam debet intelligi (per definitionem 2 partis III) et
+    consequenter (per propositionem 7 partis III) ejus vis et incrementum
+    sola humana potentia definiri debet. Porro cupiditates quæ ex
+    affectibus quibus conflictamur oriuntur, eo etiam majores sunt quo hi
+    affectus vehementiores erunt atque adeo earum vis et incrementum (per
+    propositionem 5 hujus) potentia causarum externarum definiri debet
+    quæ, si cum nostra comparetur, nostram potentiam indefinite superat
+    (per propositionem 3 hujus) atque adeo cupiditates quæ ex similibus
+    affectibus oriuntur, vehementiores esse possunt illa quæ ex vera boni
+    et mali cognitione oritur ac proinde (per propositionem 7 hujus)
+    eandem coercere vel restinguere poterunt.* Q.E.D.
+
+    Mechanisation — **CONSUMES `prop_48_cognitioBoniEtMaliEstAffectus`,
+    `prop_45_visPassionisExCausaExterna` and
+    `prop_43_visHominisLimitata`** (three real calls: the demonstration's
+    *"per propositionem 8 hujus"*, *"per propositionem 5 hujus"* and
+    *"per propositionem 3 hujus"*). The conclusion is an existential over
+    the "other desire" the Latin's *multis aliis cupiditatibus* names
+    (one witness `d`, disclosed: the register has no sets/quantification
+    over a plurality; `d ≠ c` is the *aliis*):
+    `∃ d, Cupiditas d ∧ d ≠ c ∧ (restinguiturPer c d ∨ coerceturPer c d)`.
+    - `prop_48` (called on `i`, the cognition) yields that the true
+      cognition is joy/sadness as conscious; the bridge
+      `hcognitioAffectus` turns that into `Affectus i` for the bridge
+      below;
+    - `prop_45` (called on the affect `a` we are assailed by with
+      `Passio m a`, `conatus f m`, `causaExternaAffectus x a`) yields
+      both limbs `¬ definiturPotentiaNostra a f` and
+      `definiturPotentiaCausaeExternae a x`; `prop_43` (called on the
+      man `m`) yields both limbs `limitataPotentia f` and
+      `infiniteSuperaturPotentiaExternorum f` — all four are passed in
+      full to `hvehementior` (no inert premise, L3), which prices
+      3ad1/3p37 (desire greater as its affect is greater), 3p3/3d2/3p7
+      (the true-side desire's force defined by human power alone) and
+      P4p5/P4p3 (the assailing-side desire's force defined by external
+      power which indefinitely surpasses ours) and yields
+      `potentior d c` — the other desire more vehement than `c`;
+    - `henable` carries the final *"ac proinde (per propositionem 7
+      hujus) … coercere vel restinguere poterunt"*: `potentior d c` gives
+      `restinguiturPer c d ∨ coerceturPer c d` — the Latin's own *vel*
+      (L7). **Disclosed (direction gap, L5)**: `prop_47` is NOT claimed
+      CONSUMED. Its theorem states P4p7's *nisi* — the NECESSARY condition
+      (coercion ⇒ contrary and stronger) — while this demonstration uses
+      P4p7 in the ENABLING direction (a more vehement desire can coerce),
+      which is not a consequence of that statement; and the demonstration
+      does not assert contrarity of `d`, so the *contrarium* of P4p7's
+      condition is not supplied. The step is therefore priced in
+      `henable` and the citation recorded as the text's, not as a call.
+    **EPISTEMIC (L9)**: `cognitioBoniEtMali i` with `Vera i` is the
+    *vera boni et mali cognitio*; *oritur* is the register's own
+    `oriturEx` (P3p3/P3p18's dependence field), used for *cupiditas …
+    oritur* here and for the desires' arising from affects. **Disclosed**:
+    *multis* is not quantified (one `d`); *affectibus quibus
+    conflictamur* is carried by `Affectus a ∧ Passio m a` (the affects we
+    undergo), the *conflictamur* itself prose-only; *vehementior* is
+    `potentior` here (the desire-strength comparison — `prop_43`/`prop_45`
+    operate on `potentior` and the demonstration's word is *vehementiores*;
+    no separate desire-intensity field is created; the affect-intensity
+    field `intensior` is a different comparison and is not tied, L8,
+    disclosed). No scholium or corollary at P4p15 (verified). Registry row
+    4p15. -/
+theorem prop_415_cupiditasExVeraCognitioneRestinguiPotest
+    (m i c d a x f : Thing)
+    (hh : Homo m) (hres : ResSingularis m)
+    (hcog : cognitioBoniEtMali i) (hvera : Vera i)
+    (hcup : Cupiditas c) (hor : oriturEx c i)
+    (hd : Cupiditas d) (hne : d ≠ c) (horD : oriturEx d a) (haffa : Affectus a)
+    (hpass : Passio m a) (hcon : conatus f m) (hce : causaExternaAffectus x a)
+    (hquare : ∀ (m' c' : Thing), cognitioBoniEtMali c' →
+      (Laetitia c' ∨ Tristitia c') ∧ conscius m' c')
+    (hunde : ∀ (m' c' : Thing), conscius m' c' → (Laetitia c' ∨ Tristitia c') →
+      cognitioBoniEtMali c')
+    (hcognitioAffectus : ∀ (c' : Thing), (Laetitia c' ∨ Tristitia c') → Affectus c')
+    (hcupiditasAffectus : ∀ (c' : Thing), Cupiditas c' → Affectus c')
+    (hnostra : ∀ (m' p' f' : Thing), Passio m' p' → conatus f' m' →
+      ¬ definiturPotentiaNostra p' f')
+    (hexterna : ∀ (m' p' x' : Thing), Passio m' p' →
+      causaExternaAffectus x' p' → definiturPotentiaCausaeExternae p' x')
+    (hlimit : ∀ (h' f' y' : Thing), Homo h' → conatus f' h' →
+      ResSingularis y' → potentior y' h' → limitataPotentia f')
+    (hsuper : ∀ (h' f' y' : Thing), Homo h' → conatus f' h' →
+      ResSingularis y' → potentior y' h' → destruit y' h' →
+      infiniteSuperaturPotentiaExternorum f')
+    (hvehementior : ∀ (i' c' d' a' f' x' : Thing), Affectus i' → Affectus a' →
+      cognitioBoniEtMali i' → Vera i' → Cupiditas c' → Cupiditas d' →
+      oriturEx c' i' → oriturEx d' a' → ¬ definiturPotentiaNostra a' f' →
+      definiturPotentiaCausaeExternae a' x' → limitataPotentia f' →
+      infiniteSuperaturPotentiaExternorum f' → potentior d' c')
+    (henable : ∀ (c' d' : Thing), Cupiditas c' → Cupiditas d' → Affectus c' →
+      Affectus d' → potentior d' c' → restinguiturPer c' d' ∨ coerceturPer c' d') :
+    ∃ d, Cupiditas d ∧ d ≠ c ∧ (restinguiturPer c d ∨ coerceturPer c d) := by
+  have h48 := prop_48_cognitioBoniEtMaliEstAffectus m i hquare hunde
+  have haffi : Affectus i := hcognitioAffectus i (h48.mp hcog).1
+  have h45 := prop_45_visPassionisExCausaExterna m a x f hpass hcon hce
+    hnostra hexterna
+  obtain ⟨hdefN, hdefE⟩ := h45
+  have h43 := prop_43_visHominisLimitata m f hh hcon hres hlimit hsuper
+  obtain ⟨hlim, hsup⟩ := h43
+  have haffc : Affectus c := hcupiditasAffectus c hcup
+  have haffd : Affectus d := hcupiditasAffectus d hd
+  have hveh : potentior d c :=
+    hvehementior i c d a f x haffi haffa hcog hvera hcup hd hor horD
+      hdefN hdefE hlim hsup
+  exact ⟨d, hd, hne, henable c d hcup hd haffc haffd hveh⟩
+
+end prop_415
+
 end Ethica.Pars4
