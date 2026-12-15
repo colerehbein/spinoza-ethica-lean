@@ -73,7 +73,7 @@ universe u
 
     Satisfiability: every field is an unconstrained `→ Prop`, so any
     `Pars2World` instance extends to a `Pars3World` instance by
-    setting all fifty-two fields to `False` — nothing here can make the
+    setting all fifty-three fields to `False` — nothing here can make the
     register inconsistent, and no model migration is needed (the
     Pars II models instantiate `Pars2World`, which is unchanged). -/
 class Pars3World (Thing : Type u) extends Pars2World Thing where
@@ -796,6 +796,27 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       `eiusdemClassis y x` reads "`y` is of `x`'s class/nation". Vocabulary,
       no constraint. Registry row ont3-eiusdemClassis. -/
   eiusdemClassis : Thing → Thing → Prop
+
+  /-- `ponitPotentiam x m` : "`x` posits (affirms) mind `m`'s power of
+      acting" — P3p54's *"Mens ea tantum imaginari conatur quæ ipsius agendi
+      potentiam ponunt"* and its demonstratio's *"quod ipsius agendi
+      potentiam affirmat sive ponit"*, with P3p55's *"quæ ipsius agendi
+      potentiam ponit"*.
+
+      **Reconciled (L4).** Same verb stem as `ponitExistentiam` (P3p19's
+      *"quæ rei existentiam ponunt"*: an image's relation to a thing's
+      EXISTENCE, not to a power), and same noun stem as `exprimitPotentiam`
+      (unary: a thing expresses God's power), `augetPotentiam` /
+      `minuitPotentiam` (an affection increases/diminishes a BODY's power,
+      D3). All four are **distinct**: no register statement ties any of them
+      to this field; no same-stem field for *potentiam ponere* existed.
+      Two-place with the imagined content first (`ponitPotentiam x m` reads
+      "`x` posits `m`'s power of acting"), the direction of P3p54's *quæ …
+      ipsius agendi potentiam ponunt*. The *affirmare* of the demonstratio is
+      folded into *ponere* by the text's own *affirmat sive ponit* (the
+      `oriturEx` sive-precedent). Vocabulary, no constraint. Registry row
+      ont3-ponitPotentiam. -/
+  ponitPotentiam : Thing → Thing → Prop
 
 open EthicaWorld Pars2World Pars3World
 

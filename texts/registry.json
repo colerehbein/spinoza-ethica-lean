@@ -8022,6 +8022,196 @@
       "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_349_amorOdiumLiberum` is the DISTRIBUTIVE reading of the demonstration (*eandem amabimus vel odio habebimus*) — conclusion `Amor m x ∨ Odium m x`, NOT a conjunction: whichever affect (love branch from a joy cause, hatred branch from a sadness cause) is present, `hamor`/`hodium` (P3p13s and P3p48 priced) yield it, from `Free x` + `imaginatur m x` and `haffect` (whichever external cause is present). No simultaneous love-and-hatred state is asserted. Derived: none (references neither `prop_348` nor `prop_313s`). GAP-9 caveat: `Free x` (existing Pars I `Free`/`freelyExistent`, 1def7) is a thin alias over the unconstrained `freelyExistent` primitive capturing only Def. VII's existence clause — the action clause is missing, `causa libera` is not available at this layer, and even `Free (god)` needs a bridge (compare row 1p17c2 / GAP-9). NOT carried (disclosed): the comparative *major … quam erga necessariam* (ungraded, GAP-47 family) and the necessary/*coacta* side (`Constrained`); *summo amore vel odio*; *liberam esse imaginamur* represented by `Free x` + `imaginatur m x`. Scholium 3p49n deferred."
     },
     {
+      "id": "3p50",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_350_resPerAccidensSpeiMetus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res quæcunque potest esse per accidens spei aut metus causa"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Anything whatever can be, accidentally, a cause of hope or fear"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_350_resPerAccidensSpeiMetus` is one instantiation of the §5 bridge `hspeiMetus`; conclusion `∃ a, (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x a` — the Latin's *spei aut metus* disjunction carried at the joy/sadness level (`spes`/`metus` are NOT fields; their definitions are affect definitions XII–XV of the text's list after P3p59, quoted unformalised at 3p18n2 — the scholium's own reduction *per definitionem spei et metus … lætitiæ aut tristitiæ sunt causa* licenses the reading). Derived: none (P3p15/P3p18s2 priced in the bridge; the demonstratio's *eadem via* — does not reference `prop_315`). NOT carried (disclosed): *spes*/*metus* as fields; *bona aut mala omina* (3p50n deferred). Scholium 3p50n deferred."
+    },
+    {
+      "id": "3p51",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_351_diversimodeAffici",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Diversi homines ab uno eodemque objecto diversimode affici possunt et unus idemque homo ab uno eodemque objecto potest diversis temporibus diversimode affici"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Different men may be differently affected by the same object, and the same man may be differently affected at different times by the same object"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_351_diversimodeAffici` is two one-line instantiations of the §5 bridges `hdiversi` (two distinct men `m1 ≠ m2`, one object) and `htempore` (one man, two distinct affects of one object); both conclusion limbs are the two demonstratio claims (disclosed per L2). Derived: none (2post3 and the A1-after-2p13-lemma priced in the bridges). NOT carried (disclosed): *diversis temporibus* and *eodem tempore* (no temporal ordering at this layer, GAP-25 family); *diversimode* = two distinct affects `a ≠ b` of one external-cause object via `afficiturMente` + `causaExternaAffectus`. Scholium 3p51n deferred."
+    },
+    {
+      "id": "3p52",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_352_contemplatioBrevis",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Objectum quod simul cum aliis antea vidimus vel quod nihil habere imaginamur nisi quod commune est pluribus, non tamdiu contemplabimur ac illud quod aliquid singulare habere imaginamur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "An object which we have formerly seen in conjunction with others, and which we do not conceive to have any property that is not common to many, will not be regarded by us for so long, as an object which we conceive to have some property peculiar to itself"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_352_contemplatioBrevis` is two one-line instantiations of the §5 bridges `hcommunis` (common object → `∃ z, recordatur m z ∧ z ≠ x`, the 2p18 association) and `hsingularis` (singular object → `imaginatioDefixa y`, affect definition IV's field). Derived: none. NOT carried (disclosed): the comparative *non tamdiu contemplabimur* (a duration claim — no time ordering or measure, GAP-25 / GAP-47 families); the two *vel*-joined descriptions of the common object priced in `hcommunis`'s reading; *contemplamur* carried by `imaginatur` (no contemplari field; the Pars II modal-regard fields are unrelated). Scholium 3p52n deferred."
+    },
+    {
+      "id": "3p53",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_353_mensSeContemplatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum mens se ipsam suamque agendi potentiam contemplatur, lætatur et eo magis quo se suamque agendi potentiam distinctius imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "When the mind regards itself and its own power of activity, it feels pleasure : and that pleasure is greater in proportion to the distinctness wherewith it conceives itself and its own power of activity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_353_mensSeContemplatur` is one instantiation of the §5 bridge `hlaetitia` (2p19/2p23 self-knowledge; 3p11s transition to greater perfection); premise `imaginatur m m` — the sentence's own *imaginatur* verb. Derived: none. NOT carried (disclosed): *suamque agendi potentiam* (no power-object term at this layer) priced in the bridge; the comparative *eo magis quo … distinctius* is ungraded (GAP-47 family); *contemplatur* carried by `imaginatur`. Corollary 3p53c deferred."
+    },
+    {
+      "id": "3p54",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_354_mensPotentiamImaginatur",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens ea tantum imaginari conatur quæ ipsius agendi potentiam ponunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The mind endeavours to conceive only such things as assert its power of activity"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_354_mensPotentiamImaginatur` is one instantiation of the §5 bridge `hpotentia` (the P3p7 essence move priced; does not reference `prop_37`); conclusion `∃ k, conatus k m ∧ ∀ x, conatusAdImaginandum k x → ponitPotentiam x m`. New vocabulary: `ponitPotentiam` (row ont3-ponitPotentiam) reconciled (L4) with `ponitExistentiam` (P3p19: EXISTENCE, not power) and with `exprimitPotentiam` / `augetPotentiam` / `minuitPotentiam` as **distinct** — no register statement ties them. Latin anchor: P3p54. Derived: none."
+    },
+    {
+      "id": "3p55",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_355_impotentiaTristitia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum mens suam impotentiam imaginatur, eo ipso contristatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "When the mind contemplates its own weakness, it feels pain thereat"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_355_impotentiaTristitia` **consumes `prop_354`** (real call: `prop_354_mensPotentiamImaginatur` supplies the conatus `k'` and the *quod ipsius agendi potentiam ponit* principle) and then one §5 bridge `hcoercetur` (3p11s *conatus coercetur* → sadness). Derived: the conatus principle from `prop_354`. NOT carried (disclosed): *impotentiam* (no impotence field) and the constraint mechanics (priced in `hcoercetur`). Corollary 3p55c1, scholium 3p55n1, corollary 3p55c2 (*Nemo virtutem alicui nisi æquali invidet*), scholium 3p55n2 deferred."
+    },
+    {
+      "id": "3p56",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_356_speciesAffectuum",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Lætitiæ, tristitiæ et cupiditatis et consequenter uniuscujusque affectus qui ex his componitur ut animi fluctuationis vel qui ab his derivatur nempe amoris, odii, spei, metus etc. tot species dantur quot sunt species objectorum a quibus afficimur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "There are as many kinds of pleasure, of pain, of desire, and of every emotion compounded of these, such as vacillations of spirit, or derived from these, such as love, hatred, hope, fear, &c., as there are kinds of objects whereby we are affected"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_356_speciesAffectuum` is one instantiation of the §5 bridge `hspeciem`; conclusion `a ≠ b` for two joy affects whose external cause-objects are distinct (`x ≠ y`). Derived: none. NOT carried (disclosed): the Latin's *tot species dantur quot sunt species objectorum* cardinality equality (no counting framework, GAP-8a family); *species*; *causæ diversæ naturæ* encoded by the distinctness of external causes `x ≠ y` (no nature-identity predicate for finite things; `sameNature` is substance-based); the desire limb priced in the bridge; *amor, odium, spes, metus, animi fluctuatio* named in the bridge only (hope/fear are not fields, 3p18n2). Scholium 3p56n deferred."
+    },
+    {
+      "id": "3p57",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_357_affectusProEssentia",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Quilibet uniuscujusque individui affectus ab affectu alterius tantum discrepat quantum essentia unius ab essentia alterius differt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Any emotion of a given individual differs from the emotion of another individual, only in so far as the essence of the one individual differs from the essence of the other"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_357_affectusProEssentia` is one instantiation of the §5 bridge `hdiscrepat` over `estActualisEssentia` (actual essences `e ≠ f`) and `afficiturMente`: distinct actual essences ⇒ distinct affects, via `a ≠ b`. Derived: none. NOT carried (disclosed): the *tantum … quantum* degree correspondence (GAP-47 family; no cardinality, GAP-8a); an essence-identity relation (the difference is encoded as `e ≠ f`); *individui* carried by things with `afficiturMente` (so the scholium's animals are not separately modelled); the three-primitive-affect route and the A1-after-2p13-lemma appeal priced in the bridge. Scholium 3p57n deferred."
+    },
+    {
+      "id": "3p58",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_358_laetitiaCupiditasActio",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Præter lætitiam et cupiditatem quæ passiones sunt, alii lætitiæ et cupiditatis affectus dantur qui ad nos quatenus agimus, referuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Besides pleasure and desire, which are passivities or passions, there are other emotions derived from pleasure and desire, which are attributable to us in so far as we are active"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_358_laetitiaCupiditasActio` **consumes `prop_353`** (real call: the joy) and then one §5 bridge `hactio` (2p43/2p40s2 adequate ideas → self-contemplation; 3p1 adequate ⇒ act) and one §5 bridge `hcupiditas` (3p9 conatus under clear and confused ideas); conclusion `(∃ j, Laetitia j ∧ Actio m j) ∧ (∃ c, Cupiditas c ∧ Actio m c)` — `Actio` is D3's EXPLICATIO def (the text's *ad nos quatenus agimus referuntur*). Derived: the joy from `prop_353`. NOT carried (disclosed): the *præter lætitiam et cupiditatem quæ passiones sunt* contrast is not a separate ¬Passio conjunct (CausaAdequata/CausaInadaequata unrelated, D18 no-exclusivity). No scholium (verified)."
+    },
+    {
+      "id": "3p59",
+      "kind": "proposition",
+      "lean": "Ethica.Pars3.prop_359_nulliAliiAffectus",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Inter omnes affectus qui ad mentem quatenus agit referuntur, nulli alii sunt quam qui ad lætitiam vel cupiditatem referuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Among all the emotions attributable to the mind as active, there are none which cannot be referred to pleasure or desire"
+      },
+      "status": "partial",
+      "gaps": [
+        "GAP-54"
+      ],
+      "pars": 3,
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_359_nulliAliiAffectus` **consumes `prop_358`** (real call: the joy/desire existence conjuncts) and invokes two §5 bridges `htres` (every affect is desire, joy or sadness — the three primitives) and `htristitiaNonActio` (3p11s/3p1: a sad affect is not an action). Conclusion: `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s existence — *ad mentem quatenus agit referri* is `Actio m a`, *ad lætitiam vel cupiditatem referri* is the disjunction (the Latin's *vel*, preserved — L7). Derived: from `prop_358`. NOT carried: the three-primitive reduction priced in `htres`. Scholium 3p59n deferred; the AFFECTUUM DEFINITIONES I–XLVIII following it are the next task's (rows 3ad1–3ad4 cover I–IV only)."
+    },
+    {
       "id": "3p41n1",
       "kind": "corollary",
       "lean": null,
@@ -8124,6 +8314,193 @@
       "notes": "Scholium of Prop. III.49 — quoted, not formalised. Men thinking themselves free feel greater love/hatred toward one another; cites P3p27, P3p34, P3p40, P3p43 (the *affectuum imitatio* cross-refs as the scholium gives them). Anchor verbatim."
     },
     {
+      "id": "3p50n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Res quæ per accidens spei aut metus sunt causæ, bona aut mala omina vocantur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Things which are accidentally the causes of hope or fear are called good or evil omens"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.50 — quoted, not formalised. *bona aut mala omina*; the reduction of hope/fear to joy/sadness by their definitions (affect definitions XII–XV, row 3p18n2); love/hate and the means/obstacle endeavour; the superstition remark. Cross-refs as the scholium gives them: P3p15, 3p18s2, P3p28, P3p25. Anchor verbatim."
+    },
+    {
+      "id": "3p51n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Videmus itaque fieri posse ut quod hic amat, alter odio habeat"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "We thus see that it is possible, that what one man loves another may hate"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.51 — quoted, not formalised. One man loves what another hates; the intrepid/timid epithets; *pônitentia* (affect def. XXVII) and *acquiescentia in se ipso* (affect def. XXV) as sadness/joy with the idea of oneself as cause. Cross-refs as the scholium gives them: 3p39s, P3p28, P3p49. Anchor verbatim."
+    },
+    {
+      "id": "3p52n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc mentis affectio sive rei singularis imaginatio quatenus sola in mente versatur, vocatur admiratio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This mental modification, or imagination of a particular thing, in so far as it is alone in the mind, is called Wonder"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.52 — quoted, not formalised. *admiratio* (affect def. IV), *consternatio*, *veneratio*, *horror*, *devotio*, *contemptus*, *irrisio*, *dedignatio*; the remark that affect names come from ordinary usage. Cross-refs as the scholium gives them: P3p12, 3p15c, P3p27. Anchor verbatim."
+    },
+    {
+      "id": "3p53c",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc lætitia magis magisque fovetur quo magis homo se ab aliis laudari imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This pleasure is fostered more and more, in proportion as a man conceives himself to be praised by others"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.53 — quoted, not formalised. The joy is fostered as a man imagines himself praised by others. Cross-refs as the corollary gives them: 3p29s, P3p27. Anchor verbatim."
+    },
+    {
+      "id": "3p55c1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc tristitia magis ac magis fovetur si se ab aliis vituperari imaginatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This pain is more and more fostered, if a man conceives that he is blamed by others"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of Prop. III.55 — quoted, not formalised. The sadness is fostered if he imagines himself blamed by others; demonstrated *eodem modo ac corollarium propositionis 53 hujus* (3p53c). Anchor verbatim."
+    },
+    {
+      "id": "3p55n1",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hæc tristitia concomitante idea nostræ imbecillitatis humilitas appellatur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "This pain, accompanied by the idea of our own weakness, is called humility"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.55 — quoted, not formalised. *humilitas*, *philautia* / *acquiescentia in se ipso*; men naturally envious (rejoicing in equals' shortcomings); parents inciting virtue by honour and envy. Cross-refs as the scholium gives them: P3p24s, 3p32s, P3p53, 2p40s1, P3p28. Anchor verbatim."
+    },
+    {
+      "id": "3p55c2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Nemo virtutem alicui nisi æquali invidet"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "No one envies the virtue of anyone who is not his equal"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Corollary of the Scholium of Prop. III.55 — quoted, not formalised. *invidia est ipsum odium* (3p24s) or *tristitia* (3p13s), *affectio qua hominis agendi potentia seu conatus coercetur* (3p11s); a man desires no virtue foreign to his nature, so envies only his equal. Cross-refs as the corollary gives them: 3p24s, 3p13s, 3p11s, 3p9s. Anchor verbatim."
+    },
+    {
+      "id": "3p55n2",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Cum igitur supra in scholio propositionis 52 hujus partis dixerimus nos hominem venerari ex eo quod ipsius prudentiam, fortitudinem etc. admiramur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "When, therefore, as we said in the note to III. lii., we venerate a man, through wonder at his prudence, fortitude"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Second scholium of Prop. III.55 — quoted, not formalised. Veneration is wonder at virtues conceived as peculiar to the man, not common to our nature; we envy trees their height and lions their courage no more. Cross-ref: 3p52n. Anchor verbatim."
+    },
+    {
+      "id": "3p56n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Inter affectuum species quæ (per propositionem præcedentem) perplurimæ esse debent, insignes sunt luxuria, ebrietas, libido, avaritia et ambitio"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Among the kinds of emotions, which, by the last proposition, must be very numerous, the chief are luxury, drunkenness, lust, avarice, and ambition"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.56 — quoted, not formalised. *luxuria*, *ebrietas*, *libido*, *avaritia*, *ambitio* as immoderate love/desire; *temperantia*, *sobrietas*, *castitas* as a power of the mind, not passions; the general-definition remark. Cross-ref as the scholium gives it: *propositionem praecedentem* (P3p56). Anchor verbatim."
+    },
+    {
+      "id": "3p57n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Hinc sequitur affectus animalium quæ irrationalia dicuntur"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "Hence it follows, that the emotions of the animals which are called irrational"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.57 — quoted, not formalised. Animal affects differ as brute nature differs from human nature (the horse's and man's *libido*); the joy of one differs from another's as essence differs; the drunkard's joy vs the philosopher's; closes the affects insofar as man is passive. Cross-ref: P3p57. Anchor verbatim."
+    },
+    {
+      "id": "3p59n",
+      "kind": "corollary",
+      "lean": null,
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Omnes actiones quæ sequuntur ex affectibus qui ad mentem referuntur quatenus intelligit, ad fortitudinem refero"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "All actions following from emotion, which are attributable to the mind in virtue of its understanding, I set down to strength of character"
+      },
+      "status": "deferred",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Scholium of Prop. III.59 — quoted, not formalised. *fortitudo* divided into *animositas* (courage) and *generositas* (highmindedness); their species (*temperantia*, *sobrietas*, *animi in periculis præsentia*; *modestia*, *clementia*); the waves-of-the-sea image; the *fastidium / tædium* example; bodily affections (tremor, livor, singultus, risus) left aside. The AFFECTUUM DEFINITIONES I–XLVIII follow this scholium in the text and are the next task's; rows 3ad1–3ad4 cover definitions I–IV only. Anchor verbatim."
+    },
+    {
       "id": "ont3-eiusdemClassis",
       "kind": "vocabulary",
       "lean": "Ethica.Pars3.eiusdemClassis",
@@ -8139,6 +8516,23 @@
       "gaps": [],
       "pars": 3,
       "notes": "`eiusdemClassis y x` — 'y is of the same class or nation as x' (P3p46). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled with `similis`: P3p16/P3p27 similarity is felt likeness of nature/affect; P3p46's class/nation is the generic universal name under which a cause is imagined, with no resemblance claim — **distinct**, no register statement ties them. Distinct from `inEodemIndividuo`; no same-stem field existed. Latin anchor: P3p46 *\"sub nomine universali classis vel nationis tanquam causa … omnes ejusdem classis vel nationis amabit vel odio habebit\"*. Consumed by `prop_346`; inhabited (`eiusdemClassisInhabited`, `witness_346`)."
+    },
+    {
+      "id": "ont3-ponitPotentiam",
+      "kind": "vocabulary",
+      "lean": "Ethica.Pars3.ponitPotentiam",
+      "latin": {
+        "file": "texts/ethica3_la.txt",
+        "incipit": "Mens ea tantum imaginari conatur quæ ipsius agendi potentiam ponunt"
+      },
+      "elwes": {
+        "file": "texts/en_part3_elwes.txt",
+        "incipit": "The mind endeavours to conceive only such things as assert its power of activity"
+      },
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "`ponitPotentiam x m` — 'x posits (affirms) mind m's power of acting' (P3p54; demonst. *quod ipsius agendi potentiam affirmat sive ponit*; P3p55 *quæ ipsius agendi potentiam ponit*). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled (L4): distinct from `ponitExistentiam` (P3p19 — an image posits a thing's EXISTENCE), from `exprimitPotentiam` (unary, x expresses God's power), from `augetPotentiam` / `minuitPotentiam` (an affection increases/diminishes a BODY's power); no register statement ties them; no same-stem field for *potentiam ponere* existed. Latin anchor: P3p54 *\"Mens ea tantum imaginari conatur quæ ipsius agendi potentiam ponunt\"*. Consumed by `prop_354` (and `prop_355` via it); inhabited (`ponitPotentiamInhabited`, `witness_354`)."
     },
     {
       "id": "cm3p41_vocabInhabited",
@@ -8249,6 +8643,127 @@
       "gaps": [],
       "pars": 3,
       "notes": "P3p49 (distributive) fires non-vacuously on `Iw`: `Free otherW`, `imaginatur mindW otherW`, and the joy cause `affectW` return the left disjunct of `Amor mindW otherW ∨ Odium mindW otherW` (the hatred branch is the same call with the sadness cause and the right disjunct)."
+    },
+    {
+      "id": "cm3p50_vocabInhabited",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.ponitPotentiamInhabited",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "Real inhabitation of the new `Pars3World` field `ponitPotentiam` on `Uw` at `(thingW, mindW)` (not `False.elim`). Disclosed: `Uw` instantiates only the vocabulary class, not the axiom stack; one representative pair."
+    },
+    {
+      "id": "cm3p50_witness_350",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_350",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p50 fires non-vacuously on `Uw`: `causaPerAccidens` is inhabited and the bridge returns the joy affect `joyW` for `thingW`."
+    },
+    {
+      "id": "cm3p51_witness_351",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_351",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p51 fires non-vacuously on `Uw`: `mindW` and `otherW` are affected differently by `conW` (`joyW` / `sadW`), and `mindW` is affected by two distinct affects of `conW` (`joyW`, `sadW`)."
+    },
+    {
+      "id": "cm3p52_witness_352",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_352",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p52 fires non-vacuously on `Uw`: the common object `thingW` sends `mindW` to another recorded object (`otherW`), and the singular object `otherW` fixes the mind (`imaginatioDefixa otherW`)."
+    },
+    {
+      "id": "cm3p53_witness_353",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_353",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p53 fires non-vacuously on `Uw`: `imaginatur mindW mindW` holds and the bridge returns the joy `joyW`."
+    },
+    {
+      "id": "cm3p54_witness_354",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_354",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p54 fires non-vacuously on `Uw` with `ponitPotentiam` inhabited: the conatus `conW` imagines only `thingW`, which posits `mindW`'s power (`ponitPotentiam thingW mindW`)."
+    },
+    {
+      "id": "cm3p55_witness_355",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_355",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p55 (which consumes `prop_354`) fires non-vacuously on `Uw`: the sadness is `sadW`."
+    },
+    {
+      "id": "cm3p56_witness_356",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_356",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p56 fires non-vacuously on `Uw`: `joyW` and `joyW2` are two joy affects with distinct external cause-objects (`thingW`, `otherW`) and are distinct."
+    },
+    {
+      "id": "cm3p57_witness_357",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_357",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p57 fires non-vacuously on `Uw`: distinct actual essences (`mindW`, `mind2W`) carry distinct affects (`joyW`, `joyW2`)."
+    },
+    {
+      "id": "cm3p58_witness_358",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_358",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p58 (which consumes `prop_353`) fires non-vacuously on `Uw`: `joyW` is a joy action and `conW` a desire action of `mindW` (`Actio mindW joyW`, `Actio mindW conW`)."
+    },
+    {
+      "id": "cm3p59_witness_359",
+      "kind": "model",
+      "lean": "Ethica.Pars3.Models.UltimaWitness.witness_359",
+      "latin": null,
+      "elwes": null,
+      "status": "proved",
+      "gaps": [],
+      "pars": 3,
+      "notes": "P3p59 (which consumes `prop_358`) fires non-vacuously on `Uw`: the only active affects of `mindW` are joy or desire, and `sadW` is not an action."
     }
   ],
   "static": {

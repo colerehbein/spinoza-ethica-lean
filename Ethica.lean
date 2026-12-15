@@ -44,6 +44,7 @@ import Ethica.Pars3.Models.Witness
 import Ethica.Pars3.Models.ExpressionWitness
 import Ethica.Pars3.Models.AversioWitness
 import Ethica.Pars3.Models.ImitatioWitness
+import Ethica.Pars3.Models.UltimaWitness
 
 -- Future Pars (stubs):
 -- import Ethica.Pars4.Definitions   -- De servitute humana

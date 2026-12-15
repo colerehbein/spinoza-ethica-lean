@@ -2924,4 +2924,486 @@ theorem prop_349_amorOdiumLiberum (m x : Thing)
   · exact Or.inl (hamor m x j hliber himag hj hcj)
   · exact Or.inr (hodium m x s hliber himag hs hcs)
 
+/-- **Prop. III.50** — anything can be the accidental cause of hope or fear
+    (registry row 3p50).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hspeiMetus`, which
+    carries the demonstratio's *eadem via* borrowing of P3p15 and the
+    scholium's own reduction of hope and fear to joy and sadness.
+
+    LA: *Res quæcunque potest esse per accidens spei aut metus causa.*
+    EN (Elwes): "Anything whatever can be, accidentally, a cause of hope or
+    fear."
+
+    Demonstratio (whole): *Hæc propositio eadem via demonstratur qua
+    propositio 15 hujus, quam vide una cum scholio II propositionis 18
+    hujus.*
+
+    Mechanisation: `causaPerAccidens x a` (existing P3p15 field) with the
+    affect disjunction `Laetitia a ∨ Tristitia a` — the text's *aut*,
+    preserved as a disjunction (L7). NOT carried (disclosed): *spes* and
+    *metus* are NOT fields at this layer; their definitions are affect
+    definitions XII–XV of the text's list after P3p59, and row 3p18n2 quotes
+    them unformalised (future-direction + degree of doubt, absent here), so
+    the proposition is stated at the joy/sadness level the scholium itself
+    gives it: *quatenus hæc eadem omina sunt spei aut metus causa eatenus
+    (per definitionem spei et metus …) lætitiæ aut tristitiæ sunt causa*.
+    The *bona aut mala omina* of the scholium (3p50n, deferred) and the
+    P3p15/P3p18s2 route are priced in `hspeiMetus`; the theorem does not
+    reference `prop_315` (the demonstratio's *eadem via*, the 3p41
+    precedent). Scholium 3p50n deferred. -/
+theorem prop_350_resPerAccidensSpeiMetus (x : Thing)
+    (hspeiMetus : ∀ x' : Thing, ∃ a : Thing,
+      (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x' a) :
+    ∃ a : Thing, (Laetitia a ∨ Tristitia a) ∧ causaPerAccidens x a :=
+  hspeiMetus x
+
+/-- **Prop. III.51** — different men can be affected in different ways by one
+    and the same object, and one and the same man can be affected in different
+    ways by one and the same object at different times (registry row 3p51).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations of the §5 bridges `hdiversi` and
+    `htempore`; the bridges carry the 2post3 / A1-after-2p13-lemma steps.
+
+    LA: *Diversi homines ab uno eodemque objecto diversimode affici possunt et
+    unus idemque homo ab uno eodemque objecto potest diversis temporibus
+    diversimode affici.*
+    EN (Elwes): "Different men may be differently affected by the same object,
+    and the same man may be differently affected at different times by the
+    same object."
+
+    Demonstratio (close): *Corpus humanum (per postulatum 3 partis II) a
+    corporibus externis plurimis modis afficitur. Possunt igitur eodem tempore
+    duo homines diversimode esse affecti atque adeo (per axioma 1 quod est
+    post lemma 3 …) ab uno eodemque objecto possunt diversimode affici.
+    Deinde (per idem postulatum) corpus humanum potest jam hoc jam alio modo
+    esse affectum et consequenter (per idem axioma) ab uno eodemque objecto
+    diversis temporibus diversimode affici. Q.E.D.*
+
+    Mechanisation: *diversimode affici* is encoded as two DISTINCT affects
+    (`a ≠ b`) of a mind (`afficiturMente m a`, the P3p14 field) whose external
+    cause is the same object (`causaExternaAffectus o a` / `o b`, with the
+    `causaExternaAffectus` idea-side disclosure in force); the two limbs are
+    the demonstratio's own two claims — `hdiversi` (two distinct men
+    `m1 ≠ m2`, one object `o`) and `htempore` (one man `m`, one object `o`).
+    They are the two §5 bridges, and both limbs of the conclusion are their
+    instantiations (disclosed per L2). NOT carried (disclosed): *diversis
+    temporibus* — no temporal ordering exists at this layer (GAP-25 family),
+    so the second limb states the different-ways half only and the time
+    marker lives in the bridge's name and reading (the `simulAffecta`
+    disclosure precedent); *eodem tempore* likewise; 2post3 and the A1 after
+    the 2p13 lemma are priced in the bridges. Scholium 3p51n deferred. -/
+theorem prop_351_diversimodeAffici (m o : Thing)
+    (hdiversi : ∃ m1 m2 a b : Thing, m1 ≠ m2 ∧
+      afficiturMente m1 a ∧ causaExternaAffectus o a ∧
+      afficiturMente m2 b ∧ causaExternaAffectus o b ∧ a ≠ b)
+    (htempore : ∃ a b : Thing,
+      afficiturMente m a ∧ causaExternaAffectus o a ∧
+      afficiturMente m b ∧ causaExternaAffectus o b ∧ a ≠ b) :
+    (∃ m1 m2 a b : Thing, m1 ≠ m2 ∧
+      afficiturMente m1 a ∧ causaExternaAffectus o a ∧
+      afficiturMente m2 b ∧ causaExternaAffectus o b ∧ a ≠ b) ∧
+    (∃ a b : Thing, afficiturMente m a ∧ causaExternaAffectus o a ∧
+      afficiturMente m b ∧ causaExternaAffectus o b ∧ a ≠ b) :=
+  ⟨hdiversi, htempore⟩
+
+/-- **Prop. III.52** — an object which we have formerly seen in conjunction
+    with others, or which we imagine to have no property that is not common to
+    many, we do not contemplate so long as one which we imagine to have
+    something singular (registry row 3p52).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is two one-line instantiations of the §5 bridges `hcommunis`
+    and `hsingularis`; they carry the 2p18 association step and the
+    definitional *ad illud solum contemplandum determinata est*.
+
+    LA: *Objectum quod simul cum aliis antea vidimus vel quod nihil habere
+    imaginamur nisi quod commune est pluribus, non tamdiu contemplabimur ac
+    illud quod aliquid singulare habere imaginamur.*
+    EN (Elwes): "An object which we have formerly seen in conjunction with
+    others, and which we do not conceive to have any property that is not
+    common to many, will not be regarded by us for so long, as an object which
+    we conceive to have some property peculiar to itself."
+
+    Demonstratio (close): *Simulatque objectum quod cum aliis vidimus,
+    imaginamur, statim et aliorum recordamur (per propositionem 18 partis II,
+    cujus etiam scholium vide) et sic ex unius contemplatione statim in
+    contemplationem alterius incidimus. … Verum cum supponimus nos in objecto
+    aliquo aliquid singulare quod antea nunquam vidimus, imaginari, nihil
+    aliud dicimus quam quod mens dum illud objectum contemplatur, nullum
+    aliud in se habeat in cujus contemplationem ex contemplatione illius
+    incidere potest atque adeo ad illud solum contemplandum determinata est.*
+
+    Mechanisation: the demonstratio's mechanism, not its comparative — for the
+    common object `x` the mind passes on (`∃ z, recordatur m z ∧ z ≠ x`, the
+    2p18 *statim et aliorum recordamur*, the P3p14 `recordatur` field), for
+    the singular object `y` the mind is fixed on it (`imaginatioDefixa y`,
+    affect definition IV's field). NOT carried (disclosed): the comparative
+    *non tamdiu contemplabimur* (a duration claim — no time ordering or
+    measure at this layer, GAP-25 / GAP-47 families); the two descriptions of
+    the common object joined by *vel* (*simul cum aliis antea vidimus* /
+    *nihil habere imaginamur nisi quod commune est pluribus*) have no
+    separate fields and are priced in `hcommunis`'s reading; *contemplamur*
+    is carried by `imaginatur` (the sentence's own verb is *imaginamur*, and
+    the layer has no contemplari field — the Pars II `necessarioContemplatur`
+    / `contingenterContemplatur` are modal-regard fields, unrelated).
+    Scholium 3p52n (admiratio, consternatio, veneratio, horror, devotio,
+    contemptus …) deferred. -/
+theorem prop_352_contemplatioBrevis (m x y : Thing)
+    (himagX : imaginatur m x)
+    (himagY : imaginatur m y)
+    (hcommunis : ∀ (m' : Thing) (x' : Thing), imaginatur m' x' →
+      ∃ z : Thing, recordatur m' z ∧ z ≠ x')
+    (hsingularis : ∀ (m' : Thing) (y' : Thing), imaginatur m' y' →
+      imaginatioDefixa y') :
+    (∃ z : Thing, recordatur m z ∧ z ≠ x) ∧ imaginatioDefixa y :=
+  ⟨hcommunis m x himagX, hsingularis m y himagY⟩
+
+/-- **Prop. III.53** — when the mind contemplates itself and its own power of
+    acting, it rejoices, and the more so the more distinctly it imagines
+    itself and its power of acting (registry row 3p53).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hlaetitia`, which
+    carries the 2p19/2p23 self-knowledge through the body's affections and the
+    P3p11 scholium's transition to greater perfection.
+
+    LA: *Cum mens se ipsam suamque agendi potentiam contemplatur, lætatur et
+    eo magis quo se suamque agendi potentiam distinctius imaginatur.*
+    EN (Elwes): "When the mind regards itself and its own power of activity, it
+    feels pleasure : and that pleasure is greater in proportion to the
+    distinctness wherewith it conceives itself and its own power of activity."
+
+    Demonstratio (whole): *Homo se ipsum non cognoscit nisi per affectiones
+    sui corporis earumque ideas (per propositiones 19 et 23 partis II). Cum
+    ergo fit ut mens se ipsam possit contemplari, eo ipso ad majorem
+    perfectionem transire hoc est (per scholium propositionis 11 hujus)
+    lætitia affici supponitur et eo majore quo se suamque agendi potentiam
+    distinctius imaginari potest. Q.E.D.*
+
+    Mechanisation: `imaginatur m m` is the self-contemplation premise — the
+    sentence's own second verb (*se suamque agendi potentiam distinctius
+    imaginatur*) is the layer's `imaginatur` (P3p19). The conclusion is the
+    joy. NOT carried (disclosed): *suamque agendi potentiam* — there is no
+    term at this layer for a power of acting as an object of contemplation
+    (D2's `Agit` is an acting claim, not a power-object; the power vocabulary
+    is `augetPotentiam` / `minuitPotentiam`), so the clause is priced in
+    `hlaetitia`; the comparative *eo magis quo … distinctius* is an ungraded
+    degree (GAP-47 family), not stated; *contemplatur* is carried by
+    `imaginatur` (no contemplari field; the Pars II modal-regard fields are
+    unrelated). Corollary 3p53c deferred. -/
+theorem prop_353_mensSeContemplatur (m : Thing) (_hm : Mens m)
+    (himag : imaginatur m m)
+    (hlaetitia : ∀ (m' : Thing), Mens m' → imaginatur m' m' →
+      ∃ j : Thing, Laetitia j) :
+    ∃ j : Thing, Laetitia j :=
+  hlaetitia m _hm himag
+
+/-- **Prop. III.54** — the mind endeavours to imagine only such things as
+    posit its power of acting (registry row 3p54).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hpotentia`, which
+    carries the P3p7 essence move (*mentis conatus sive potentia est ipsa
+    mentis essentia*; *essentia … id tantum quod mens est et potest
+    affirmat*).
+
+    LA: *Mens ea tantum imaginari conatur quæ ipsius agendi potentiam ponunt.*
+    EN (Elwes): "The mind endeavours to conceive only such things as assert
+    its power of activity."
+
+    Demonstratio (whole): *Mentis conatus sive potentia est ipsa ipsius mentis
+    essentia (per propositionem 7 hujus); mentis autem essentia (ut per se
+    notum) id tantum quod mens est et potest, affirmat; at non id quod non
+    est neque potest adeoque id tantum imaginari conatur quod ipsius agendi
+    potentiam affirmat sive ponit. Q.E.D.*
+
+    Mechanisation: the conclusion is the universal conditional
+    `∃ k, conatus k m ∧ ∀ x, conatusAdImaginandum k x → ponitPotentiam x m` —
+    the mind's conatus `k` (P3p6 field) is directed at imagining only what
+    `ponitPotentiam x m`, *x posits (affirms) m's power of acting*. New
+    vocabulary (row ont3-ponitPotentiam): **`ponitPotentiam` reconciled (L4)
+    with `ponitExistentiam`** (P3p19: an image posits a thing's EXISTENCE, not
+    a mind's power — distinct), with `exprimitPotentiam` (unary: a thing
+    expresses God's power — distinct) and with `augetPotentiam` /
+    `minuitPotentiam` (an affection increases/diminishes a BODY's power —
+    distinct); no register statement ties any of them, and no same-stem field
+    for *potentiam ponere* existed. Latin anchor: P3p54 *"quæ ipsius agendi
+    potentiam ponunt"*; the demonstratio's *affirmat sive ponit* is folded by
+    the text's own *sive* (the `oriturEx` precedent). *conatusAdImaginandum*
+    is the existing P3p12 field. P3p7 is priced in `hpotentia`; the theorem
+    does not reference `prop_37`. -/
+theorem prop_354_mensPotentiamImaginatur (m : Thing) (_hm : Mens m)
+    (hconatus : ∃ k : Thing, conatus k m)
+    (hpotentia : ∀ (k' : Thing) (x' : Thing), conatus k' m →
+      conatusAdImaginandum k' x' → ponitPotentiam x' m) :
+    ∃ k : Thing, conatus k m ∧
+      ∀ x' : Thing, conatusAdImaginandum k x' → ponitPotentiam x' m := by
+  obtain ⟨k, hk⟩ := hconatus
+  exact ⟨k, hk, fun x' hx => hpotentia k x' hk hx⟩
+
+/-- **Prop. III.55** — when the mind imagines its own impotence, it is
+    thereby saddened (registry row 3p55).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof **consumes `prop_354`** (real call: `prop_354_mensPotentiamImaginatur`
+    supplies the mind's conatus and the principle that what it imagines
+    posits its power) and then one §5 bridge `hcoercetur`; the bridge carries
+    the P3p11 scholium's *conatus coercetur* → sadness step.
+
+    LA: *Cum mens suam impotentiam imaginatur, eo ipso contristatur.*
+    EN (Elwes): "When the mind contemplates its own weakness, it feels pain
+    thereat."
+
+    Demonstratio (whole): *Mentis essentia id tantum quod mens est et potest,
+    affirmat sive de natura mentis est ea tantummodo imaginari quæ ipsius
+    agendi potentiam ponunt (per propositionem præcedentem). Cum itaque
+    dicimus quod mens dum se ipsam contemplatur, suam imaginatur impotentiam,
+    nihil aliud dicimus quam quod dum mens aliquid imaginari conatur quod
+    ipsius agendi potentiam ponit, hic ejus conatus coercetur sive (per
+    scholium propositionis 11 hujus) quod ipsa contristatur. Q.E.D.*
+
+    Mechanisation: the `obtain` of `prop_354` gives the conatus `k'` and the
+    property `∀ x, conatusAdImaginandum k' x → ponitPotentiam x m`; the
+    imagined impotence is `imaginatur m m` (the *dum se ipsam contemplatur*
+    clause); `hcoercetur` takes both to `∃ s, Tristitia s`. NOT carried
+    (disclosed): *impotentiam* has no term at this layer (the layer has the
+    positive `ponitPotentiam` / `Agit` vocabulary only, no impotence field),
+    and the *coercetur* mechanics have no constraint field — both are priced
+    in `hcoercetur`. Corollary 3p55c1, scholium 3p55n1, corollary 3p55c2
+    (*Nemo virtutem alicui nisi æquali invidet*) and scholium 3p55n2 deferred.
+    -/
+theorem prop_355_impotentiaTristitia (m : Thing) (_hm : Mens m)
+    (hconatus : ∃ k : Thing, conatus k m)
+    (hpotentia : ∀ (k' : Thing) (x' : Thing), conatus k' m →
+      conatusAdImaginandum k' x' → ponitPotentiam x' m)
+    (himag : imaginatur m m)
+    (hcoercetur : ∀ (m' : Thing) (k' : Thing), Mens m' → conatus k' m' →
+      (∀ x' : Thing, conatusAdImaginandum k' x' → ponitPotentiam x' m') →
+      imaginatur m' m' → ∃ s : Thing, Tristitia s) :
+    ∃ s : Thing, Tristitia s := by
+  obtain ⟨k', hk', hprinc⟩ :=
+    prop_354_mensPotentiamImaginatur m _hm hconatus hpotentia
+  exact hcoercetur m k' _hm hk' hprinc himag
+
+/-- **Prop. III.56** — there are as many species of joy, sadness and desire,
+    and of every affect compounded of or derived from these (love, hatred,
+    hope, fear, etc.), as there are species of objects by which we are
+    affected (registry row 3p56).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hspeciem`, which
+    carries the 3p11s/3p1/3p3/2p40s1/2p17s nature-expresses-the-object
+    argument and the 3p9s desire limb.
+
+    LA: *Lætitiæ, tristitiæ et cupiditatis et consequenter uniuscujusque
+    affectus qui ex his componitur ut animi fluctuationis vel qui ab his
+    derivatur nempe amoris, odii, spei, metus etc. tot species dantur quot
+    sunt species objectorum a quibus afficimur.*
+    EN (Elwes): "There are as many kinds of pleasure, of pain, of desire, and
+    of every emotion compounded of these, such as vacillations of spirit, or
+    derived from these, such as love, hatred, hope, fear, &c., as there are
+    kinds of objects whereby we are affected."
+
+    Demonstratio (close): *… Natura igitur uniuscujusque passionis ita
+    necessario debet explicari ut objecti a quo afficimur, natura exprimatur.
+    Nempe lætitia quæ ex objecto exempli gratia A oritur, naturam ipsius
+    objecti A et lætitia quæ ex objecto B oritur, ipsius objecti B naturam
+    involvit atque adeo hi duo lætitiæ affectus natura sunt diversi quia ex
+    causis diversæ naturæ oriuntur. … Dantur itaque tot species cupiditatis
+    quot sunt species lætitiæ, tristitiæ, amoris etc. et consequenter (per jam
+    ostensa) quot sunt objectorum species a quibus afficimur. Q.E.D.*
+
+    Mechanisation: the direction the demonstration establishes is stated —
+    two joy affects `a`, `b` whose external cause-objects are distinct
+    (`x ≠ y`) are distinct affects (`a ≠ b`), via one bridge `hspeciem`.
+    NOT carried (disclosed): the Latin's *tot species dantur quot sunt species
+    objectorum* is a cardinality equality of species — unstatable at this
+    layer (no counting framework, GAP-8a family); *species* has no type-level
+    counterpart; *causæ diversæ naturæ* is encoded by the distinctness of the
+    external causes `x ≠ y` (no nature-identity predicate for finite things at
+    this layer — Pars I `sameNature` is substance/attribute-based); the desire
+    limb (*cupiditas* varies as the affect varies, 3p9s) is priced in
+    `hspeciem` and not separately stated (one-place `Cupiditas`, no
+    object-indexed desire field); *amor, odium, spes, metus, animi fluctuatio*
+    are named in the bridge only (love and hate are fields, hope and fear are
+    not — 3p18n2). Scholium 3p56n (luxuria, ebrietas, libido, avaritia,
+    ambitio) deferred. -/
+theorem prop_356_speciesAffectuum (x y a b : Thing)
+    (hlaetitiaA : Laetitia a) (hcausaA : causaExternaAffectus x a)
+    (hlaetitiaB : Laetitia b) (hcausaB : causaExternaAffectus y b)
+    (hdiversa : x ≠ y)
+    (hspeciem : ∀ (a' b' : Thing), Laetitia a' → Laetitia b' →
+      causaExternaAffectus x a' → causaExternaAffectus y b' →
+      x ≠ y → a' ≠ b') :
+    a ≠ b :=
+  hspeciem a b hlaetitiaA hlaetitiaB hcausaA hcausaB hdiversa
+
+/-- **Prop. III.57** — the affect of any one individual differs from the
+    affect of another individual only insofar as the essence of the one
+    differs from the essence of the other (registry row 3p57).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is one instantiation of the single §5 bridge `hdiscrepat`,
+    which carries the A1-after-2p13-lemma appeal and the three-primitive
+    affect reduction (3p9s, 3p11s).
+
+    LA: *Quilibet uniuscujusque individui affectus ab affectu alterius tantum
+    discrepat quantum essentia unius ab essentia alterius differt.*
+    EN (Elwes): "Any emotion of a given individual differs from the emotion of
+    another individual, only in so far as the essence of the one individual
+    differs from the essence of the other."
+
+    Demonstratio (close): *Hæc propositio patet ex axiomate 1, quod vide post
+    lemma 3 scholiumque propositionis 13 partis II. At nihilominus eandem ex
+    trium primitivorum affectuum definitionibus demonstrabimus. Omnes affectus
+    ad cupiditatem, lætitiam vel tristitiam referuntur ut eorum quas dedimus
+    definitiones ostendunt. At cupiditas est ipsa uniuscujusque natura seu
+    essentia …*
+
+    Mechanisation: the discriminability direction the demonstration
+    establishes is stated — two individuals `x`, `y` with distinct actual
+    essences (`estActualisEssentia e x`, `estActualisEssentia f y`, `e ≠ f`),
+    affected by affects `a` (`afficiturMente x a`) and `b`
+    (`afficiturMente y b`), have `a ≠ b`, via `hdiscrepat`. NOT carried
+    (disclosed): the *tantum … quantum* correspondence of degrees is ungraded
+    (no degree measure, GAP-47 family; no cardinality, GAP-8a family);
+    "essence differs" is encoded as the distinctness `e ≠ f` of the actual
+    essences (`estActualisEssentia`, P3p7's field) — the layer has no
+    essence-identity relation; *individui* is carried by things with
+    `afficiturMente`, the layer's affect-of relation (P3p14), so the animals
+    of the scholium are not separately modelled. The demonstration's second
+    route (three primitive affects) is priced in `hdiscrepat`. Scholium 3p57n
+    (animal affects, the drunkard's joy vs the philosopher's) deferred. -/
+theorem prop_357_affectusProEssentia (x y e f a b : Thing)
+    (hessX : estActualisEssentia e x)
+    (hessY : estActualisEssentia f y)
+    (haffectX : afficiturMente x a)
+    (haffectY : afficiturMente y b)
+    (hdifferunt : e ≠ f)
+    (hdiscrepat : ∀ (x' y' e' f' a' b' : Thing),
+      estActualisEssentia e' x' → estActualisEssentia f' y' →
+      afficiturMente x' a' → afficiturMente y' b' → e' ≠ f' → a' ≠ b') :
+    a ≠ b :=
+  hdiscrepat x y e f a b hessX hessY haffectX haffectY hdifferunt
+
+/-- **Prop. III.58** — besides joy and desire, which are passions, there are
+    other affects of joy and desire which are referred to us insofar as we
+    act (registry row 3p58).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof **consumes `prop_353`** (real call: `prop_353_mensSeContemplatur`
+    supplies the joy) and then one §5 bridge `hactio` for the joy limb, and
+    one §5 bridge `hcupiditas` for the desire limb; the bridges carry
+    2p43/2p40s2 (adequate ideas → self-contemplation), 3p1 (adequate idea →
+    act) and 3p9 (conatus under clear and confused ideas → desire).
+
+    LA: *Præter lætitiam et cupiditatem quæ passiones sunt, alii lætitiæ et
+    cupiditatis affectus dantur qui ad nos quatenus agimus, referuntur.*
+    EN (Elwes): "Besides pleasure and desire, which are passivities or
+    passions, there are other emotions derived from pleasure and desire, which
+    are attributable to us in so far as we are active."
+
+    Demonstratio (close): *Cum mens se ipsam suamque agendi potentiam concipit,
+    lætatur (per propositionem 53 hujus) : mens autem se ipsam necessario
+    contemplatur quando veram sive adæquatam ideam concipit (per
+    propositionem 43 partis II). At mens quasdam ideas adæquatas concipit
+    (per scholium II propositionis 40 partis II) : ergo eatenus etiam lætatur
+    quatenus ideas adæquatas concipit hoc est (per propositionem 1 hujus)
+    quatenus agit. Deinde mens tam quatenus claras et distinctas quam quatenus
+    confusas habet ideas, in suo esse perseverare conatur (per propositionem 9
+    hujus) : at per conatum cupiditatem intelligimus (per ejusdem scholium);
+    ergo cupiditas ad nos refertur etiam quatenus intelligimus sive (per
+    propositionem 1 hujus) quatenus agimus. Q.E.D.*
+
+    Mechanisation: the conclusion
+    `(∃ j, Laetitia j ∧ Actio m j) ∧ (∃ c, Cupiditas c ∧ Actio m c)` states
+    that there exist a joy-affect and a desire-affect that are ACTIONS of `m`
+    (`Actio m x := Affectus x ∧ CausaAdequata m x`, D3's EXPLICATIO def in
+    Definitions.lean — the text's *ad nos quatenus agimus referuntur*). The
+    joy `j` is `prop_353`'s (consumed) and `hactio` turns it into an action;
+    `hcupiditas` supplies the desire action. NOT carried (disclosed): the
+    *præter lætitiam et cupiditatem quæ passiones sunt* contrast is not a
+    separate ¬Passio conjunct (D18's no-exclusivity stance: `CausaAdequata`
+    and `CausaInadaequata` are unrelated fields, so ¬Passio is not derivable
+    from `Actio`); the 2p43/2p40s2/3p1 steps and the 3p9 conatus-desire
+    identification are priced in the bridges. No scholium (verified). -/
+theorem prop_358_laetitiaCupiditasActio (m : Thing) (_hm : Mens m)
+    (himag : imaginatur m m)
+    (hlaetitia : ∀ (m' : Thing), Mens m' → imaginatur m' m' →
+      ∃ j : Thing, Laetitia j)
+    (hactio : ∀ (m' : Thing) (j' : Thing), Mens m' → imaginatur m' m' →
+      Laetitia j' → Actio m' j')
+    (hcupiditas : ∀ (m' : Thing), Mens m' →
+      ∃ c : Thing, Cupiditas c ∧ Actio m' c) :
+    (∃ j : Thing, Laetitia j ∧ Actio m j) ∧
+      (∃ c : Thing, Cupiditas c ∧ Actio m c) := by
+  obtain ⟨j, hj⟩ := prop_353_mensSeContemplatur m _hm himag hlaetitia
+  exact ⟨⟨j, hj, hactio m j _hm himag hj⟩, hcupiditas m _hm⟩
+
+/-- **Prop. III.59** — among all the affects referred to the mind insofar as
+    it acts, there are none other than those referred to joy or desire
+    (registry row 3p59).
+
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof **consumes `prop_358`** (real call:
+    `prop_358_laetitiaCupiditasActio` supplies the joy and desire existence
+    conjuncts) and invokes two §5 bridges: `htres` (every affect is desire,
+    joy or sadness) and `htristitiaNonActio` (P3p11s/3p1: a sad affect is not
+    an action).
+
+    LA: *Inter omnes affectus qui ad mentem quatenus agit referuntur, nulli
+    alii sunt quam qui ad lætitiam vel cupiditatem referuntur.*
+    EN (Elwes): "Among all the emotions attributable to the mind as active,
+    there are none which cannot be referred to pleasure or desire."
+
+    Demonstratio (whole): *Omnes affectus ad cupiditatem, lætitiam vel
+    tristitiam referuntur ut eorum quas dedimus definitiones ostendunt. Per
+    tristitiam autem intelligimus quod mentis cogitandi potentia minuitur vel
+    coercetur (per propositionem 11 hujus et ejus scholium) adeoque mens
+    quatenus contristatur eatenus ejus intelligendi hoc est ejus agendi
+    potentia (per propositionem 1 hujus) minuitur vel coercetur adeoque nulli
+    tristitiæ affectus ad mentem referri possunt quatenus agit sed tantum
+    affectus lætitiæ et cupiditatis qui (per propositionem præcedentem)
+    eatenus etiam ad mentem referuntur. Q.E.D.*
+
+    Mechanisation: *ad mentem quatenus agit referri* is `Actio m a` (D3's
+    EXPLICATIO def), *ad lætitiam vel cupiditatem referri* is the disjunction
+    `Laetitia a ∨ Cupiditas a` (the text's *vel*, preserved — L7). The
+    conclusion conjoins the universal exclusion
+    `∀ a, Actio m a → Laetitia a ∨ Cupiditas a` (from `htres` and
+    `htristitiaNonActio`, with the Tristitia case refuted) with `prop_358`'s
+    existence conjuncts (the *qui … eatenus etiam ad mentem referuntur*
+    clause). NOT carried (disclosed): the exclusion is at the level of the
+    three primitives (*cupiditas, lætitia, tristitia*) as `htres` gives it;
+    the 3p11s/3p1 step is priced in `htristitiaNonActio`. Scholium 3p59n (the
+    *fortitudo* / *animositas* / *generositas* passage, the
+    praise/blame and pity/superstition remarks) deferred — the AFFECTUUM
+    DEFINITIONES that follow it are the next task's (rows 3ad1–3ad4 cover
+    definitions I–IV only). -/
+theorem prop_359_nulliAliiAffectus (m : Thing) (_hm : Mens m)
+    (himag : imaginatur m m)
+    (hlaetitia : ∀ (m' : Thing), Mens m' → imaginatur m' m' →
+      ∃ j : Thing, Laetitia j)
+    (hactio : ∀ (m' : Thing) (j' : Thing), Mens m' → imaginatur m' m' →
+      Laetitia j' → Actio m' j')
+    (hcupiditas : ∀ (m' : Thing), Mens m' →
+      ∃ c : Thing, Cupiditas c ∧ Actio m' c)
+    (htres : ∀ a : Thing, Affectus a →
+      Cupiditas a ∨ Laetitia a ∨ Tristitia a)
+    (htristitiaNonActio : ∀ a : Thing, Tristitia a → ¬ Actio m a) :
+    (∀ a : Thing, Actio m a → (Laetitia a ∨ Cupiditas a)) ∧
+      ((∃ j : Thing, Laetitia j ∧ Actio m j) ∧
+       (∃ c : Thing, Cupiditas c ∧ Actio m c)) := by
+  have h58 :=
+    prop_358_laetitiaCupiditasActio m _hm himag hlaetitia hactio hcupiditas
+  refine ⟨?_, h58⟩
+  intro a hact
+  rcases htres a hact.1 with hc | hl | ht
+  · exact Or.inr hc
+  · exact Or.inl hl
+  · exact absurd hact (htristitiaNonActio a ht)
+
 end Ethica.Pars3

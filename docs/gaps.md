@@ -3798,6 +3798,101 @@ scholium/corollary rows, ten model rows (rows 486 → 512).
 
 ---
 
+## GAP-54 — the last ten Pars III propositions: omens, diversity of affects, contemplation, wonder, active affects (P3p50–P3p59)
+
+**Location**: `Ethica/Pars3/Propositions.lean` —
+`prop_350_resPerAccidensSpeiMetus`, `prop_351_diversimodeAffici`,
+`prop_352_contemplatioBrevis`, `prop_353_mensSeContemplatur`,
+`prop_354_mensPotentiamImaginatur`, `prop_355_impotentiaTristitia`,
+`prop_356_speciesAffectuum`, `prop_357_affectusProEssentia`,
+`prop_358_laetitiaCupiditasActio`, `prop_359_nulliAliiAffectus`; one new
+`Pars3World` vocabulary field (row `ont3-ponitPotentiam`): `ponitPotentiam`;
+registry rows `3p50`–`3p59` (partial), `3p50n` / `3p51n` / `3p52n` /
+`3p53c` / `3p55c1` / `3p55n1` / `3p55c2` / `3p55n2` / `3p56n` / `3p57n` /
+`3p59n` (deferred), and the witness `Ethica/Pars3/Models/UltimaWitness.lean`
+(rows `cm3p50_vocabInhabited`, `cm3p50_witness_350`–`cm3p59_witness_359`).
+`docs/auxiliary_axioms.md` is **unchanged**: no Section III entry is added.
+
+**GAP-46's two standing rules, applied; vocabulary reconciled (L4).**
+`ponitPotentiam x m` ("`x` posits (affirms) mind `m`'s power of acting";
+P3p54 *"quæ ipsius agendi potentiam ponunt"*, demonstratio *"quod ipsius
+agendi potentiam affirmat sive ponit"*, P3p55 *"quæ ipsius agendi potentiam
+ponit"*) is **distinct from `ponitExistentiam`** (P3p19: an image posits a
+thing's EXISTENCE, not a mind's power), from `exprimitPotentiam` (unary: a
+thing expresses God's power), and from `augetPotentiam` /
+`minuitPotentiam` (an affection increases/diminishes a BODY's power); no
+register statement ties them, no same-stem field for *potentiam ponere*
+existed. `spes` / `metus` are **not** added as fields: their definitions
+are affect definitions XII–XV of the text's list after P3p59 and row
+`3p18n2` quotes them unformalised (future-direction plus a degree of doubt,
+absent at this layer); P3p50 is stated at the joy/sadness level the
+scholium itself gives it (*per definitionem spei et metus … lætitiæ aut
+tristitiæ sunt causa*). The fresh witness world `Uw` (nine elements) is
+needed because P3p58/P3p59 require a joy action and a desire action
+(`Actio m x := Affectus x ∧ CausaAdequata m x`) while P3p59's bridge
+requires a sad affect that is not an action — `Laetitia = {joyW, joyW2}` and
+`Tristitia = {sadW}` are disjoint on `Uw`, whereas on `ImitatioWitness`'s
+`Iw` they coincide. `ponitPotentiam` is inhabited at `(thingW, mindW)` and
+all ten propositions fire non-vacuously (`witness_350`–`witness_359`); the
+four existing `Pars3World` instances carry the new field as `False`
+(disclosed: one representative witness, no textual-adequacy claim).
+
+**What is derived vs priced (per proposition; every theorem carries
+`**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**`).**
+- `prop_350`: one instantiation of `hspeiMetus` (P3p15 *eadem via* and
+  3p18s2 priced); conclusion `∃ a, (Laetitia a ∨ Tristitia a) ∧
+  causaPerAccidens x a` — the *aut* disjunction preserved (L7); *spes*/
+  *metus* disclosed as non-fields. Does not reference `prop_315`.
+- `prop_351`: two one-line instantiations `hdiversi` / `htempore` (2post3,
+  A1-after-2p13-lemma priced); both conclusion limbs are the two
+  demonstratio claims (L2 disclosed); *diversis temporibus* / *eodem
+  tempore* not carried (no temporal ordering, GAP-25 family); *diversimode*
+  = distinct affects of one external-cause object.
+- `prop_352`: two one-line instantiations `hcommunis` / `hsingularis`
+  (2p18 association; def-IV `imaginatioDefixa`); the comparative *non
+  tamdiu contemplabimur* not carried (GAP-25/GAP-47); the two *vel*-joined
+  descriptions of the common object priced in the bridge; *contemplamur*
+  carried by `imaginatur`.
+- `prop_353`: one instantiation `hlaetitia` (2p19/2p23; 3p11s); premise
+  `imaginatur m m`; *suamque agendi potentiam* and the *eo magis quo …
+  distinctius* degree priced/disclosed.
+- `prop_354`: one instantiation `hpotentia` (P3p7 priced; does not
+  reference `prop_37`); `ponitPotentiam` consumed.
+- `prop_355`: **consumes `prop_354`** (real call) then `hcoercetur`
+  (3p11s *conatus coercetur* → sadness); *impotentiam* and the constraint
+  mechanics priced.
+- `prop_356`: one instantiation `hspeciem`; conclusion `a ≠ b` for two joy
+  affects with distinct external causes; the *tot species … quot* cardinality
+  equality not carried (GAP-8a family); *causæ diversæ naturæ* encoded by
+  `x ≠ y`; desire limb priced in the bridge.
+- `prop_357`: one instantiation `hdiscrepat` over `estActualisEssentia`
+  + `afficiturMente`; the *tantum … quantum* correspondence not carried
+  (GAP-47/GAP-8a); *individui* carried by `afficiturMente` individuals.
+- `prop_358`: **consumes `prop_353`** (real call: the joy) then `hactio`
+  (2p43/2p40s2/3p1) and `hcupiditas` (3p9); conclusion existence of a joy
+  action and a desire action (`Actio` = D3 EXPLICATIO def); the *præter …
+  quæ passiones sunt* contrast is not a ¬Passio conjunct (CausaAdequata /
+  CausaInadaequata unrelated, D18 no-exclusivity).
+- `prop_359`: **consumes `prop_358`** (real call: existence conjuncts) and
+  bridges `htres` / `htristitiaNonActio` (3p11s/3p1); conclusion
+  `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s
+  existence; the *vel* preserved (L7).
+
+**Not priced, disclosed as unencoded**: all comparative/degree/cardinality
+claims (*non tamdiu*, *eo magis quo distinctius*, *tantum … quantum*, *tot
+… quot*) — GAP-47 / GAP-8a families; temporal markers (*diversis
+temporibus*, *eodem tempore*) — GAP-25 family; *spes*/*metus*,
+*impotentia*; all
+scholia/corollaries of the arc (quoted rows). No inert premise is
+introduced; P3p51's two bridge hypotheses are the two demonstratio claims
+(disclosed per L2).
+
+**Status**: ⏳ open (§5 hypotheses; GAP-54). Registry rows `3p50`–`3p59`
+(partial), one `ont3-*` row (proved — vocabulary), eleven deferred
+scholium/corollary rows, eleven model rows (rows 512 → 545).
+
+---
+
 ## The counting-framework family — consolidated assessment
 ### (GAP-8a, GAP-18, GAP-26, row 1p9; Task 16)
 

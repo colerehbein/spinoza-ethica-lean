@@ -159,6 +159,7 @@ instance pars3WorldE : Pars3World Ew where
   invidet _ _                      := False
   conatusAdPotiendum _ _ _         := False
   eiusdemClassis _ _               := False
+  ponitPotentiam _ _               := False
 
 /-! ## The kernel-checked facts -/
 

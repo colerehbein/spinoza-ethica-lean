@@ -85,6 +85,7 @@ instance pars3WorldW : Pars3World Pw where
   invidet := fun _ _ => False
   conatusAdPotiendum := fun _ _ _ => False
   eiusdemClassis := fun _ _ => False
+  ponitPotentiam := fun _ _ => False
 
 /-- Instance resolution: the witness world is a `Pars3World`, and hence
     (through the parent chain) a `Pars2World` and an `EthicaWorld`. -/

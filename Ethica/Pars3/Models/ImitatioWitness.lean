@@ -193,6 +193,7 @@ instance pars3WorldI : Pars3World Iw where
   conatusAdPotiendum k x c         := k = Iw.conW ∧ x = Iw.thingW ∧
     c = Iw.affectW
   eiusdemClassis a b               := a = Iw.thingW ∧ b = Iw.otherW
+  ponitPotentiam _ _               := False
 
 /-! ## The kernel-checked facts -/
 
