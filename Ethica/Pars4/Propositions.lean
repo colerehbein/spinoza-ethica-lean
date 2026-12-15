@@ -1096,8 +1096,13 @@ end prop_415
     Latin's *coerceri vel restingui* is the disjunction ∨ (L7). The
     comparatum `d` is Elwes's "than the desire for what is agreeable at
     the present moment" and the demonstration's *per propositionem
-    præcedentem*; the Latin leaves it inside *facilius*, the register
-    makes it an argument (disclosed at the two fields).
+    præcedentem*. **DISCLOSED (Latin syntax shifted)**: the Latin's
+    *cupiditate rerum quæ in præsentia suaves sunt* is an explicit
+    ablative making the present desire the coercing agent ('is more
+    easily coerced BY the desire for things pleasant at present'); the
+    register reads `d` as a *comparatum* ('than', following Elwes),
+    shifting the ablative of agent into a 'than' comparison (disclosed at
+    the two fields).
     **NAME VS CONCLUSION (flagged)**: the name takes the first verb of
     the Latin's *coerceri vel restingui*; the conclusion is the
     disjunction ∨ — the name is the proposition's short handle, not a
@@ -1164,8 +1169,11 @@ theorem prop_416_cupiditasFuturaFaciliusCoercetur
     verb is *coerceri* alone, so the conclusion is NOT the 4p16
     disjunction (L7: the Latin has no *vel restingui* here). **Disclosed**:
     *multo adhuc* ("far more easily still") and any degree are
-    prose-only; the comparatum `d` is the sentence's own *cupiditate
-    rerum quæ præsentes sunt*. **EPISTEMIC (L9)**: `versaturCirca i x` is
+    prose-only; the comparatum `d` is the sentence's own ablative
+    *cupiditate rerum quæ præsentes sunt* (the coercing agent, 'by'),
+    which the register reads as the comparatum ('than', following Elwes)
+    — the ablative of agent is shifted into a 'than' comparison
+    (disclosed at the field). **EPISTEMIC (L9)**: `versaturCirca i x` is
     the COGNITION's concern with `x`, not a property of `x`;
     `cognitioBoniEtMali i` with `Vera i` is the *vera boni et mali
     cognitio*; `Contingens x` is D3 (row 4d3). **No CONSUMED claim (L5,
@@ -1230,8 +1238,9 @@ theorem prop_417_cupiditasContingentiaFaciliusCoercetur
     *minuitur vel coercetur* is not separately stated in the conclusion
     (priced in the bridge). No scholium or corollary at P4p18 (the
     SCHOLIUM 4p18n — *Cum ratio nihil contra naturam postulat …*, the
-    *rationis dictamina*, the *hæc tria idem significant* aside, the
-    *nihil homine utilius* passage — is deferred, row 4p18n). Registry
+    *rationis dictamina*, the *nihil homine utilius* passage — is
+    deferred, row 4p18n; the *hæc tria idem significant* clause is not
+    part of this scholium — it is P4p24's sentence). Registry
     row 4p18. -/
 theorem prop_418_cupiditasExLaetitiaFortior
     (l t c d : Thing)
@@ -1279,8 +1288,9 @@ theorem prop_418_cupiditasExLaetitiaFortior
     **HOMING OF `appetere` (L4)**: *appetit* is `cupit m x` (P3 affect
     def. XXXIII's "mind `m` desires thing `x`") — the register's own
     anchor `inter appetitum et cupiditatem nulla est differentia`
-    (3p9s, recorded at `Cupiditas` row ont3-cupit and used at D7 `Finis`,
-    row 4d7) licenses the fold; no `appetit` field is added (the
+    (3p9s, quoted in rows `4d7` and `4p19`; the `Cupiditas` row
+    `ont3-cupit` cites affect def. XXXIII, not this quote) licenses the
+    fold; no `appetit` field is added (the
     demonstration itself homes *appetitus* to the essence/Cupiditas:
     *hic appetitus nihil aliud est quam ipsa hominis essentia*), and the
     register's `aversatur m x` (row ont-aversatur) supplies *aversatur*.

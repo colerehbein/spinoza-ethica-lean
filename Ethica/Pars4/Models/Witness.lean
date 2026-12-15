@@ -80,7 +80,19 @@
   world (disclosed, not hidden: the theorems still fire, their
   negated-conclusion limbs hold because the graph's first slot is never a
   `Virtus`/`Homo` member). `determinaturExIdeisInadaequatis` (`mindW`) and
-  `determinaturExEoQuodIntelligit` (`thingW`) are disjoint (disclosed).
+  `determinaturExEoQuodIntelligit` (`thingW`) are disjoint (disclosed);
+  hence `witness_423`'s understanding limb
+  (`determinaturExEoQuodIntelligit mindW → exVirtuteAgit mindW`) is only
+  VACUOUSLY true on `P4w` — the antecedent is false at `mindW` (no
+  element can satisfy both graphs and keep the theorem's two bridges
+  consistent: `hnon` would give `¬ exVirtuteAgit` where `haff` gives
+  `exVirtuteAgit`). Disclosed: `Virtus mindW` (via D8 at `essW`) and
+  `impotens mindW` BOTH hold — the model's man is at once virtuous and
+  impotent (L8: `impotens` is a separate field, not the negation of
+  `Virtus`). Disclosed: `potentior`'s third disjunct
+  `(x = cupW ∨ x = thingW)` ignores its second argument `y`, so
+  `witness_418`'s `potentior cupW thingW` fires through that disjunct
+  alone (its bridge proof never uses `hl`/`ht`).
 -/
 import Ethica.Pars4.Propositions
 
@@ -755,7 +767,7 @@ theorem witness_416 :
     ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
     ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
     (fun _i _c _d _hc _hf hcup' _hor _hd hs => by
-      rcases hcup' with ⟨h, hh, hEss⟩
+      rcases hcup' with ⟨h, _hh, hEss⟩
       exact Or.inl ⟨hEss.1, hs⟩)
 
 /-- **P4p17 fires on `P4w`**: the true cognition `affW1` concerned with the
@@ -770,13 +782,16 @@ theorem witness_417 :
     ⟨P4w.mindW, rfl, Or.inl rfl, rfl⟩ ⟨Or.inl rfl, rfl⟩
     ⟨P4w.mindW, rfl, Or.inr rfl, rfl⟩ rfl
     (fun _i _c _d _x _hc _hv _hcont _hvers hcup' _hor _hd hpres => by
-      rcases hcup' with ⟨h, hh, hEss⟩
+      rcases hcup' with ⟨h, _hh, hEss⟩
       exact ⟨hEss.1, hpres⟩)
 
 /-- **P4p18 fires on `P4w`**: the desire `cupW` arising from the joy
     `affW1` is stronger (`potentior`) than the desire `thingW` arising
-    from the sadness `affW1` (the witness's one affect is both a joy and
-    a sadness transition, disclosed). -/
+    from the sadness `affW1`. Disclosed: the witness's one affect is both
+    a joy and a sadness transition, and `potentior`'s third disjunct
+    `(x = cupW ∨ x = thingW)` ignores its second argument, so the
+    conclusion fires through that disjunct alone (the bridge proof never
+    uses `hl`/`ht`). -/
 theorem witness_418 : potentior P4w.cupW P4w.thingW :=
   prop_418_cupiditasExLaetitiaFortior P4w.affW1 P4w.affW1 P4w.cupW P4w.thingW
     rfl rfl
@@ -806,8 +821,8 @@ theorem witness_420 :
     (suumUtileQuaerit P4w.mindW → Virtus P4w.mindW) ∧
       (neglegitSuumUtile P4w.mindW → impotens P4w.mindW) :=
   prop_420_suumUtileQuaerensVirtutePraeditus P4w.mindW P4w.essW rfl ⟨rfl, rfl⟩
-    (fun m' f' hh hf _hq => ⟨hh, P4w.essW, ⟨rfl, hf.2⟩, rfl⟩)
-    (fun m' hh _hneg => hh)
+    (fun _m' _f' hh hf _hq => ⟨hh, P4w.essW, ⟨rfl, hf.2⟩, rfl⟩)
+    (fun _m' hh _hneg => hh)
 
 /-- **P4p21 fires on `P4w`**: `cupitBeateVivere mindW` holds (`mindW`),
     so the consequent `cupitExistere mindW` is inhabited. -/
@@ -822,17 +837,23 @@ theorem witness_422 :
     ∀ f : P4w, conatus f P4w.mindW → ¬ priusConcipiPotest P4w.mindW f :=
   prop_422_nullaVirtusPriorConatu P4w.mindW
     ⟨rfl, P4w.essW, ⟨rfl, rfl⟩, rfl⟩
-    (fun h' _f hv' _hf' hp => goodW_ne_mindW (hp.1.symm.trans hv'.1))
+    (fun _h' _f hv' _hf' hp => goodW_ne_mindW (hp.1.symm.trans hv'.1))
 
 /-- **P4p23 fires on `P4w`**: at the man `mindW` (determined from
-    inadequate ideas) the from-virtue limb is denied; the understanding
-    side is witnessed at `thingW` (disclosed: `detInad` and `detInt` are
-    disjoint graphs). -/
+    inadequate ideas) the from-virtue limb `¬ exVirtuteAgit mindW` holds.
+    Disclosed: the understanding limb
+    `determinaturExEoQuodIntelligit mindW → exVirtuteAgit mindW` is only
+    VACUOUSLY true on `P4w` — `determinaturExIdeisInadaequatis` (`mindW`)
+    and `determinaturExEoQuodIntelligit`/`exVirtuteAgit` (`thingW`) are
+    disjoint, so the antecedent is false at `mindW`; the understanding
+    side is NOT witnessed non-vacuously here. No element can satisfy
+    both determination graphs with the theorem's bridges: `hnon` would
+    yield `¬ exVirtuteAgit` and `haff` would yield `exVirtuteAgit`. -/
 theorem witness_423 :
     ¬ exVirtuteAgit P4w.mindW ∧
       (determinaturExEoQuodIntelligit P4w.mindW → exVirtuteAgit P4w.mindW) :=
   prop_423_exIdeisInadaequatisNonExVirtute P4w.mindW rfl
-    (fun m' hi hv => thingW_ne_mindW (hv.symm.trans hi))
+    (fun _m' hi hv => thingW_ne_mindW (hv.symm.trans hi))
     (fun _m h => h)
 
 /-- **P4p24 fires on `P4w`**: both sides of the *nihil aliud … quam*
@@ -854,6 +875,6 @@ theorem witness_425 :
     ∀ x : P4w, ¬ alteriusReiCausaConservareConatur P4w.mindW x :=
   prop_425_nemoSuumEsseAlteriusReiCausaConservat P4w.mindW P4w.essW rfl
     ⟨rfl, rfl⟩
-    (fun m' _f _x hh' _hf' hx => goodW_ne_mindW (hx.1.symm.trans hh'))
+    (fun _m' _f _x hh' _hf' hx => goodW_ne_mindW (hx.1.symm.trans hh'))
 
 end Ethica.Pars4.Models.Witness

@@ -11133,7 +11133,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`faciliusCoercetur c d` — 'desire c is more easily restrained than desire d' (P4p16's *facilius … coerceri vel restingui potest*; P4p17's *multo adhuc facilius coerceri potest*). **New field, textually forced (L4)**: the differentia is comparative ease; the comparison IS carried by the field. Reconciled (L4/L8) with `coerceturPer` (P4p7 — the OCCURRENCE), `faciliusRestinguitur`, `intensior`/`potentior` (different comparisons, not tied) and `limitataPotentia`: distinct, no register statement ties them. Disclosed: the comparatum `d` is an explicit argument (the Latin leaves it in *facilius*; Elwes 'than the desire for what is agreeable at the present moment'); *multo* and degrees prose-only; no order axioms. Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur` and `prop_417_cupiditasContingentiaFaciliusCoercetur`."
+      "notes": "`faciliusCoercetur c d` — 'desire c is more easily restrained than desire d' (P4p16's *facilius … coerceri vel restingui potest*; P4p17's *multo adhuc facilius coerceri potest*). **New field, textually forced (L4)**: the differentia is comparative ease; the comparison IS carried by the field. Reconciled (L4/L8) with `coerceturPer` (P4p7 — the OCCURRENCE), `faciliusRestinguitur`, `intensior`/`potentior` (different comparisons, not tied) and `limitataPotentia`: distinct, no register statement ties them. Disclosed: the comparatum `d` is an explicit argument (the Latin's *cupiditate rerum quæ in præsentia suaves sunt* / *cupiditate rerum quæ præsentes sunt* is an explicit ablative making the present desire the coercing agent ('by'), shifted by the register into a 'than' comparison; Elwes 'than the desire for what is agreeable at the present moment'); *multo* and degrees prose-only; no order axioms. Consumed by `prop_416_cupiditasFuturaFaciliusCoercetur` and `prop_417_cupiditasContingentiaFaciliusCoercetur`."
     },
     {
       "id": "ont4-faciliusRestinguitur",
@@ -11572,7 +11572,7 @@
         "GAP-57"
       ],
       "pars": 4,
-      "notes": "Pars IV Definition VII — `Finis x` := `Cupiditas x`, a pure def over existing Pars III vocabulary (affect def. I, row 3ad1). The *appetitus* is folded into `Cupiditas` by the register's own D1 EXPLICATIO anchor *inter appetitum et cupiditatem nulla est differentia* (3p9s; recorded at `Cupiditas` and row `ont3-cupit`). No new field; no `Homo` conjunct added (the *cujus causa aliquid facimus* clause is the definition's relative clause, carried by the name/doc)."
+      "notes": "Pars IV Definition VII — `Finis x` := `Cupiditas x`, a pure def over existing Pars III vocabulary (affect def. I, row 3ad1). The *appetitus* is folded into `Cupiditas` by the register's own D1 EXPLICATIO anchor *inter appetitum et cupiditatem nulla est differentia* (3p9s; quoted in rows `4d7` and `4p19`, while the `Cupiditas` row `ont3-cupit` cites affect def. XXXIII, not this quote). No new field; no `Homo` conjunct added (the *cujus causa aliquid facimus* clause is the definition's relative clause, carried by the name/doc)."
     },
     {
       "id": "4d8",
@@ -11914,7 +11914,7 @@
         "GAP-59"
       ],
       "pars": 4,
-      "notes": "`prop_416_cupiditasFuturaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d ∨ faciliusRestinguitur c d` from `cognitioBoniEtMali i`, `respicitFuturum i`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentiumSuavium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the Latin's *coerceri vel restingui* is ∨ (L7). **THE COMPARATIVE IS CARRIED BY TWO FIELDS** (`faciliusCoercetur` c d / `faciliusRestinguitur` c d, rows ont4-*); comparatum `d` = Elwes's 'than the desire for what is agreeable at the present moment' (disclosed: the Latin leaves it in *facilius*, the register makes it an argument). Bridge prices 4p9c (deferred row 4p9c), P4p15 (*per propositionem præcedentem cujus demonstratio universalis est*) and the *ergo*. **No CONSUMED claim (L5)**: `prop_415_cupiditasExVeraCognitioneRestinguiPotest` is NOT called — its conclusion is an existence (`∃ d … restinguiturPer ∨ coerceturPer`) for a desire from a TRUE cognition, not the comparative; the P4p15 step travels inside `hfacilius`. **Sentence vs demonstratio (flagged)**: the sentence reads *cognitione boni et mali* (no *vera*), the demonstration *vera boni et mali cognitione*; premises follow the sentence (no `Vera i`). **NAME VS CONCLUSION (flagged)**: the name takes the first verb of *coerceri vel restingui*; the conclusion is the disjunction. New fields `respicitFuturum`, `cupiditasPraesentiumSuavium`, `faciliusCoercetur`, `faciliusRestinguitur` (rows ont4-*; L4-reconciled). Disclosed not carried: degrees of ease, *temeraria*."
+      "notes": "`prop_416_cupiditasFuturaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d ∨ faciliusRestinguitur c d` from `cognitioBoniEtMali i`, `respicitFuturum i`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentiumSuavium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the Latin's *coerceri vel restingui* is ∨ (L7). **THE COMPARATIVE IS CARRIED BY TWO FIELDS** (`faciliusCoercetur` c d / `faciliusRestinguitur` c d, rows ont4-*); comparatum `d` = Elwes's 'than the desire for what is agreeable at the present moment' (disclosed: the Latin's *cupiditate rerum quæ in præsentia suaves sunt* is an explicit ablative making the present desire the coercing agent ('by'), shifted into a 'than' comparison with `d` as comparatum, following Elwes). Bridge prices 4p9c (deferred row 4p9c), P4p15 (*per propositionem præcedentem cujus demonstratio universalis est*) and the *ergo*. **No CONSUMED claim (L5)**: `prop_415_cupiditasExVeraCognitioneRestinguiPotest` is NOT called — its conclusion is an existence (`∃ d … restinguiturPer ∨ coerceturPer`) for a desire from a TRUE cognition, not the comparative; the P4p15 step travels inside `hfacilius`. **Sentence vs demonstratio (flagged)**: the sentence reads *cognitione boni et mali* (no *vera*), the demonstration *vera boni et mali cognitione*; premises follow the sentence (no `Vera i`). **NAME VS CONCLUSION (flagged)**: the name takes the first verb of *coerceri vel restingui*; the conclusion is the disjunction. New fields `respicitFuturum`, `cupiditasPraesentiumSuavium`, `faciliusCoercetur`, `faciliusRestinguitur` (rows ont4-*; L4-reconciled). Disclosed not carried: degrees of ease, *temeraria*."
     },
     {
       "id": "4p17",
@@ -11933,7 +11933,7 @@
         "GAP-59"
       ],
       "pars": 4,
-      "notes": "`prop_417_cupiditasContingentiaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d` from `cognitioBoniEtMali i`, `Vera i`, `Contingens x`, `versaturCirca i x`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the sentence's verb is *coerceri* alone, so the conclusion is NOT the 4p16 disjunction (L7). **THE COMPARATIVE IS CARRIED BY THE FIELD** `faciliusCoercetur` (row ont4-faciliusCoercetur); *multo adhuc* and any degree prose-only. Bridge prices the demonstration's *eodem modo ac propositio præcedens … ex corollario propositionis 12 hujus* (4p12c DEFERRED, row 4p12c; the 4p9c step as at 4p16). **EPISTEMIC/L9**: `versaturCirca i x` is the cognition's concern, not a property of `x`; `Contingens x` is D3. **No CONSUMED claim (L5)**: the corollary is deferred, and `prop_412` (imagined-possible over contingent) is not called — no relation in the register derives this comparison from it. New fields `versaturCirca`, `cupiditasPraesentium` (rows ont4-*)."
+      "notes": "`prop_417_cupiditasContingentiaFaciliusCoercetur` (Pars4/Propositions.lean): `faciliusCoercetur c d` from `cognitioBoniEtMali i`, `Vera i`, `Contingens x`, `versaturCirca i x`, `Cupiditas c`, `oriturEx c i`, `Cupiditas d`, `cupiditasPraesentium d` and one §5 bridge `hfacilius`. **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: one bridge instantiation; the sentence's verb is *coerceri* alone, so the conclusion is NOT the 4p16 disjunction (L7). **THE COMPARATIVE IS CARRIED BY THE FIELD** `faciliusCoercetur` (row ont4-faciliusCoercetur); *multo adhuc* and any degree prose-only; disclosed: the Latin's *cupiditate rerum quæ præsentes sunt* is an explicit ablative making the present desire the coercing agent ('by'), read as the comparatum ('than', following Elwes). Bridge prices the demonstration's *eodem modo ac propositio præcedens … ex corollario propositionis 12 hujus* (4p12c DEFERRED, row 4p12c; the 4p9c step as at 4p16). **EPISTEMIC/L9**: `versaturCirca i x` is the cognition's concern, not a property of `x`; `Contingens x` is D3. **No CONSUMED claim (L5)**: the corollary is deferred, and `prop_412` (imagined-possible over contingent) is not called — no relation in the register derives this comparison from it. New fields `versaturCirca`, `cupiditasPraesentium` (rows ont4-*)."
     },
     {
       "id": "4p18",
@@ -12495,7 +12495,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p18 fires on `P4w`: `potentior cupW thingW` — the desire `cupW` from the joy `affW1` over the desire `thingW` from the sadness `affW1` (the witness's one affect is both a joy and a sadness transition, disclosed)."
+      "notes": "P4p18 fires on `P4w`: `potentior cupW thingW` — the desire `cupW` from the joy `affW1` over the desire `thingW` from the sadness `affW1`. Disclosed: (i) the witness's one affect is both a joy and a sadness transition; (ii) `potentior`'s third disjunct `(x = cupW ∨ x = thingW)` ignores its second argument, so `potentior cupW thingW` fires through that disjunct alone and the bridge proof never uses `hl`/`ht`."
     },
     {
       "id": "cm4_witness419",
@@ -12517,7 +12517,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p20 fires on `P4w`: both limbs at `mindW` — `suumUtileQuaerit mindW → Virtus mindW` (D8 holds at `essW`) and `neglegitSuumUtile mindW → impotens mindW`. Disclosed: narrow graphs."
+      "notes": "P4p20 fires on `P4w`: both limbs at `mindW` — `suumUtileQuaerit mindW → Virtus mindW` (D8 holds at `essW`) and `neglegitSuumUtile mindW → impotens mindW`. Disclosed: narrow graphs; `Virtus mindW` and `impotens mindW` BOTH hold (the model's man is at once virtuous and impotent; L8: `impotens` is a separate field, not the negation of `Virtus`)."
     },
     {
       "id": "cm4_witness421",
@@ -12550,7 +12550,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "P4p23 fires on `P4w`: at `mindW` (determined from inadequate ideas) `¬ exVirtuteAgit mindW`; the understanding side is witnessed at `thingW` (`determinaturExEoQuodIntelligit` and `exVirtuteAgit` share that graph). Disclosed: the two determination graphs are disjoint."
+      "notes": "P4p23 fires on `P4w`: at `mindW` (determined from inadequate ideas) `¬ exVirtuteAgit mindW`. Disclosed: the understanding limb `determinaturExEoQuodIntelligit mindW → exVirtuteAgit mindW` is only VACUOUSLY true on `P4w` — `determinaturExIdeisInadaequatis` (`mindW`) and `determinaturExEoQuodIntelligit`/`exVirtuteAgit` (`thingW`) are disjoint, so the antecedent is false at `mindW`, and no element can satisfy both graphs with the theorem's bridges (`hnon` would give `¬ exVirtuteAgit` where `haff` gives `exVirtuteAgit`); the understanding side is NOT witnessed non-vacuously here."
     },
     {
       "id": "cm4_witness424",

@@ -725,7 +725,11 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       them. **Disclosed**: (i) the comparatum `d` (the present-case
       desire the demonstration's *per propositionem præcedentem* /
       *ex corollario propositionis 12* supplies) is an explicit argument
-      here, whereas the Latin leaves it in the *facilius* alone; (ii) the
+      here; the Latin's *cupiditate rerum quæ in præsentia suaves sunt*
+      / *cupiditate rerum quæ præsentes sunt* is an explicit ABLATIVE
+      making the present desire the coercing agent ('by'), and the
+      register shifts that ablative of agent into a 'than' comparison
+      (`d` as comparatum, following Elwes); (ii) the
       *multo* of P4p17 and any degree are prose-only; (iii) no order
       axioms are committed. Consumed by
       `prop_416_cupiditasFuturaFaciliusCoercetur` and
@@ -1106,7 +1110,9 @@ def ContrariiAffectus (a b : Thing) : Prop :=
     existing Pars III `Cupiditas` (affect def. I, row 3ad1): the text's
     *appetitus* is folded into `Cupiditas` by the register's own D1
     EXPLICATIO anchor (*"inter appetitum et cupiditatem nulla est
-    differentia"*, 3p9s; recorded at `Cupiditas` and row `ont3-cupit`).
+    differentia"*, 3p9s; quoted in rows `4d7` and `4p19`, while the
+    `Cupiditas` row `ont3-cupit` cites affect def. XXXIII, not this
+    quote).
     A pure def over existing vocabulary — no new field. Registry row
     4d7. -/
 def Finis (x : Thing) : Prop :=

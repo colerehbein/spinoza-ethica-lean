@@ -4535,11 +4535,14 @@ fields `faciliusCoercetur c d` and `faciliusRestinguitur c d` (rows
 `ont4-faciliusCoercetur` / `ont4-faciliusRestinguitur`), anchored on
 P4p16's *"facilius … coerceri vel restingui potest"* and P4p17's
 *"multo adhuc facilius coerceri potest"*. Disclosed at the fields and the
-rows: the comparatum `d` is an explicit argument (the Latin leaves it in
-*facilius*; Elwes's "than the desire for what is agreeable at the present
-moment" and the demonstration's *per propositionem præcedentem* supply
-it); *multo*, *adhuc* and any degree are prose-only; no order axioms are
-committed. P4p16's *coerceri vel restingui* is the disjunction ∨ (L7);
+rows: the comparatum `d` is an explicit argument; the Latin's *cupiditate
+rerum quæ in præsentia suaves sunt* (P4p16) / *cupiditate rerum quæ
+præsentes sunt* (P4p17) is an explicit ablative making the present desire
+the coercing agent ('by'), which the register shifts into a 'than'
+comparison with `d` as comparatum (following Elwes's "than the desire for
+what is agreeable at the present moment" and the demonstration's *per
+propositionem præcedentem*); *multo*, *adhuc* and any degree are
+prose-only; no order axioms are committed. P4p16's *coerceri vel restingui* is the disjunction ∨ (L7);
 P4p17's sentence has *coerceri* alone, so its conclusion is NOT the
 disjunction.
 
@@ -4553,10 +4556,10 @@ at the theorem and the row).
 
 **The `appetere` homing (L4).** P4p19's *appetit* is `cupit m x` (P3
 affect def. XXXIII) — the register's own D1 EXPLICATIO anchor *"inter
-appetitum et cupiditatem nulla est differentia"* (3p9s; recorded at
-`Cupiditas`, row `ont3-cupit`, and used at D7 `Finis`, row `4d7`)
-licenses the fold, and P4p19's own demonstration homes *appetitus* to
-the essence. **No `appetit` field is added.** `aversatur` is the existing
+appetitum et cupiditatem nulla est differentia"* (3p9s; quoted in rows
+`4d7` and `4p19`, while the `Cupiditas` row `ont3-cupit` cites affect
+def. XXXIII, not this quote) licenses the fold, and P4p19's own
+demonstration homes *appetitus* to the essence. **No `appetit` field is added.** `aversatur` is the existing
 `Pars2World` field (row `ont-aversatur`).
 
 **`fortior` (P4p18) and `virtus` (P4p20) use existing vocabulary.**
@@ -4609,8 +4612,19 @@ fields are narrow graphs, disclosed in the witness header; the P4p22
 ordering graph and the P4p25 for-another's-sake graph are the pair
 `(goodW, badW)`, disjoint from `Homo`'s `mindW` (so the reductio
 bridges' hypotheses are not satisfiable on this world — disclosed);
-P4p19 consumes `prop_48` twice, non-vacuously. No Pars I/II axiom stack
-is instantiated; narrow graphs are not textual adequacy.
+P4p19 consumes `prop_48` twice, non-vacuously. Disclosed: (i)
+`witness_423`'s understanding limb is only VACUOUSLY true on `P4w` —
+`determinaturExIdeisInadaequatis` (`mindW`) and
+`determinaturExEoQuodIntelligit`/`exVirtuteAgit` (`thingW`) are disjoint,
+so the antecedent is false at `mindW` (and no element can satisfy both
+graphs with the theorem's bridges: `hnon` would give `¬ exVirtuteAgit`
+where `haff` gives `exVirtuteAgit`); (ii) `potentior`'s third disjunct
+`(x = cupW ∨ x = thingW)` ignores its second argument, so `witness_418`'s
+`potentior cupW thingW` fires through that disjunct alone (the bridge
+never uses `hl`/`ht`); (iii) `Virtus mindW` (via D8 at `essW`) and
+`impotens mindW` both hold — the model's man is at once virtuous and
+impotent (L8: `impotens` is not `¬ Virtus`). No Pars I/II axiom stack is
+instantiated; narrow graphs are not textual adequacy.
 
 **Status**: ⏳ open (encoding disclosures; GAP-59). Registry rows
 `4p16`–`4p25` (partial), `4p17n`, `4p18n`, `4p20n`, `4p22c` (deferred),
