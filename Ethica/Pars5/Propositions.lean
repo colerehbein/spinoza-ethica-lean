@@ -1,15 +1,12 @@
 /-
   Spinoza, *Ethica Ordine Geometrico Demonstrata*
   Pars V — De potentia intellectus seu de libertate humana
-  Propositions P5p1–P5p8 (the opening of Part V: the order and
-  connection of ideas and of bodily affections, the destruction of
-  love/hatred by removing the thought of the external cause, the passion
-  that ceases when we form a clear and distinct idea of it, the
-  conceivability of every bodily affection, the affect towards a thing
-  imagined simply, the mind's power over affects in understanding all
-  things as necessary, affects springing from reason as stronger than
-  affects towards absent particulars, and the strength of an affect from
-  several simultaneous causes)
+  Propositions P5p1–P5p18 (the opening of Part V; then the affect
+  analysis through P5p9–P5p18: the less harmful affect referred to many
+  causes, the power of ordering bodily affections, the frequency and
+  mind-occupation of images, images joined to clearly understood things,
+  the referral of all affections to the idea of God, the love of God and
+  its primacy, God without passions, and no one hating God)
 
   Sources: texts/ethica5_la.txt (Latin Library, public domain);
   texts/en_part5_elwes.txt (Elwes 1883, public domain). Citation
@@ -47,12 +44,43 @@
            (cites 2p17, 4p6, 4p9, 4p40s2, 2p38, Axioma 1 hujus).
     P5p8 — priced (one §5 bridge `hintensior`; cites 3p7, 4p5; the
            scholium's Axioma 2 hujus is deferred at 5p8n).
+    P5p9 — priced (three §5 bridges `hnox`/`hpat`/`haffic`; cites 4p26,
+           4p27, 3p7, 2p11, 3p48; six new vocabulary fields).
+    P5p10 — DERIVED, consuming `prop_501_ordoEtConnexioAdAmussim` (real
+           call, *per propositionem 1 hujus*) plus two §5 bridges
+           `hideo`/`hpotestas` (cites 4p30, 4p27, 4p26, 2p40s2, 2p47s);
+           DUAL label PACKAGING+CONSUMES. Scholium 5p10n deferred.
+    P5p11 — priced (two §5 bridges `hfreq`/`hocc`; cites P5p8 — conclusion
+           `intensior` does NOT match *mentem magis occupat*, disclosed —
+           four new fields). `causasCumAffectuSimulContemplatur` reused.
+    P5p12 — priced (one §5 bridge `hfacilius`; cites P5p11, 2p40s2,
+           2p18; two new fields). `imagoRei` existing.
+    P5p13 — priced (one §5 bridge `hviget`; cites 2p18; two new fields;
+           `frequentiorSeuSaepiusViget` reused from P5p11).
+    P5p14 — DERIVED, consuming `prop_504_affectioniCorporisConceptumFormat`
+           (real call, *per propositionem 4 hujus*) plus `hrefer` (pricing
+           1p15); DUAL label PACKAGING+CONSUMES; one new field.
+    P5p15 — priced (two §5 bridges `hamat`/`hmagi`; cites 3p53, P5p14,
+           affect def 6; `Amor` existing, one new field).
+    P5p16 — priced (one §5 bridge `hocc`; cites P5p14, P5p15, P5p11;
+           `Amor` existing, three new fields).
+    P5p17 — priced (two §5 bridges `hexp`/`hlaet`; cites 2p32, 2p4,
+           general affect def, 1p20c2, affect defs 2/3; two new fields).
+           Corollary 5p17c deferred.
+    P5p18 — priced (one §5 bridge `hnonodium`; cites 2p46, 2p47, 3p3,
+           3p59, affect def 7; `Odium` existing, one new field).
+           Corollary 5p18c and Scholium 5p18n deferred.
 
   Every theorem is labelled PACKAGING (near-trivial, labelled as such
   per TRANSPARENCY rule 8); P5p7 carries BOTH labels — DERIVED (its proof
   genuinely consumes the stated Axioma I) and PACKAGING (dual label as at
-  4p56: the proof is still a bridge instantiation). Every L11 name-vs-conclusion flag is at
-  the theorem and its registry row.
+  4p56: the proof is still a bridge instantiation); P5p10 and P5p14 carry
+  the dual label PACKAGING+CONSUMES because they genuinely call
+  `prop_501` and `prop_504` respectively. Every L11 name-vs-conclusion
+  flag is at the theorem and its registry row. The P5p9–P5p18 block adds
+  24 new `Pars5World` vocabulary fields (all reconciled at the field and
+  ont5-* rows) and four deferred rows (`5p10n`, `5p17c`, `5p18c`,
+  `5p18n`).
 -/
 
 import Ethica.Pars5.Definitions
@@ -524,5 +552,503 @@ theorem prop_508_affectusAPluribusCausisIntensior
       intensior a' b') :
     intensior a b :=
   hintensior a b ha hb hpluribus hpaucioribus
+
+/-- **Prop. V.9** — an affect referred to many and diverse causes which
+    the mind contemplates together with the affect is less harmful; we
+    are less passive through it, and are less affected towards each
+    single cause, than through another equally great affect referred to
+    one sole or fewer causes (registry row 5p9).
+
+    LA: *Affectus qui ad plures et diversas causas refertur quas mens cum
+    ipso affectu simul contemplatur, minus noxius est et minus per ipsum
+    patimur et erga unamquamque causam minus afficimur quam alius æque
+    magnus affectus qui ad unam solam vel pauciores causas refertur.*
+    EN (Elwes): "An emotion, which is attributable to many and diverse
+    causes which the mind regards as simultaneous with the emotion
+    itself, is less hurtful, and we are less subject thereto and less
+    affected towards each of its causes, than if it were a different and
+    equally powerful emotion attributable to fewer causes or to a single
+    cause."
+
+    Demonstratio (quoted, close): *Affectus eatenus tantum malus seu
+    noxius est quatenus mens ab eo impeditur quominus possit cogitare
+    (per propositiones 26 et 27 partis IV) … Deinde quia mentis essentia
+    hoc est (per propositionem 7 partis III) potentia in sola cogitatione
+    consistit (per propositionem 11 partis II) … Denique hic affectus
+    (per propositionem 48 partis III) quatenus ad plures causas externas
+    refertur, est etiam erga unamquamque minor. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: three conclusion comparisons, one §5 bridge
+    each (`hnox`, `hpat`, `haffic`), from `Affectus a/b`, the two
+    reference predicates and the mind-contemplation clause; the bridges
+    price the demonstratio's 4p26/4p27, 3p7/2p11 and 3p48 chain.
+    **VOCABULARY (L4)**: six new fields — `adPluresDiversasCausasRefertur`
+    (reconciled with `pluribusCausisSimulConcurrentibusExcitatur`,
+    `adUnamVelAliquotNecOmnesPartesRefertur`, `causaExternaAffectus`),
+    `adUnamSolamVelPaucioresCausasRefertur`, `causasCumAffectuSimulContemplatur`,
+    `minusNoxius`, `minusPatiturPerAffectum`, `minusAfficiturErgaUnamquamqueCausam`;
+    L7/L8 disclosures: no counting or degree measure, *unamquamque* and
+    *æque magnus* carried by the names / dropped (GAP-47 family), the
+    mind-contemplation clause is a separate two-place field. Existing
+    `Affectus` is used; `Amor`/`imagoRei` not involved here. **No
+    CONSUMED claim (L5)**: 4p26, 4p27, 3p7, 2p11, 3p48 are priced in the
+    three bridges (none is mechanised as a call). **NAME VS CONCLUSION
+    (flagged, L11)**: the name states the affect referred to many causes
+    is less harmful; the conclusion conjoins the three comparisons at
+    the given affects. No scholium or corollary at P5p9 (verified).
+    Registry row 5p9. -/
+theorem prop_509_affectusAdPluresDiversasCausasMinusNoxius
+    (m a b : Thing) (hm : Mens m) (ha : Affectus a) (hb : Affectus b)
+    (hmult : adPluresDiversasCausasRefertur a)
+    (hcontempl : causasCumAffectuSimulContemplatur m a)
+    (hpauci : adUnamSolamVelPaucioresCausasRefertur b)
+    (hnox : ∀ (m' a' b' : Thing), Affectus a' → Affectus b' →
+      adPluresDiversasCausasRefertur a' → causasCumAffectuSimulContemplatur m' a' →
+      adUnamSolamVelPaucioresCausasRefertur b' → minusNoxius a' b')
+    (hpat : ∀ (m' a' b' : Thing), Mens m' → Affectus a' → Affectus b' →
+      adPluresDiversasCausasRefertur a' → causasCumAffectuSimulContemplatur m' a' →
+      adUnamSolamVelPaucioresCausasRefertur b' → minusPatiturPerAffectum m' a' b')
+    (haffic : ∀ (m' a' b' : Thing), Mens m' → Affectus a' → Affectus b' →
+      adPluresDiversasCausasRefertur a' → causasCumAffectuSimulContemplatur m' a' →
+      adUnamSolamVelPaucioresCausasRefertur b' →
+      minusAfficiturErgaUnamquamqueCausam m' a' b') :
+    minusNoxius a b ∧ minusPatiturPerAffectum m a b ∧
+      minusAfficiturErgaUnamquamqueCausam m a b :=
+  ⟨hnox m a b ha hb hmult hcontempl hpauci,
+   hpat m a b hm ha hb hmult hcontempl hpauci,
+   haffic m a b hm ha hb hmult hcontempl hpauci⟩
+
+/-- **Prop. V.10** — so long as we are not conflicted by affects
+    contrary to our nature, we have the power of ordering and
+    concatenating the affections of the body according to the order of
+    the intellect (registry row 5p10).
+
+    LA: *Quamdiu affectibus qui nostræ naturæ sunt contrarii, non
+    conflictamur tamdiu potestatem habemus ordinandi et concatenandi
+    corporis affectiones secundum ordinem ad intellectum.*
+    EN (Elwes): "So long as we are not assailed by emotions contrary to
+    our nature, we have the power of arranging and associating the
+    modifications of our body according to the intellectual order."
+
+    Demonstratio (quoted, close): *Affectus qui nostræ naturæ sunt
+    contrarii hoc est (per propositionem 30 partis IV) qui mali sunt,
+    eatenus mali sunt quatenus impediunt quominus mens intelligat (per
+    propositionem 27 partis IV). Quamdiu igitur affectibus qui nostræ
+    naturæ contrarii sunt, non conflictamur tamdiu mentis potentia qua
+    res intelligere conatur (per propositionem 26 partis IV) non
+    impeditur atque adeo tamdiu potestatem habet claras et distinctas
+    ideas formandi et alias ex aliis deducendi … et consequenter (per
+    propositionem 1 hujus) tamdiu potestatem habemus ordinandi et
+    concatenandi affectiones corporis secundum ordinem ad intellectum.
+    Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES `prop_501_ordoEtConnexioAdAmussim`
+    (real call)**: the demonstratio cites *per propositionem 1 hujus*;
+    `hideo` prices the non-conflict → order-of-ideas step (4p30, 4p27,
+    4p26, 2p40s2, 2p47s), `prop_501` is called on `(m, b)` with its two
+    order bridges `h218`/`h32` to yield `ordoEtConnexioAffectionumCorporis b`,
+    and `hpotestas` converts that order into the ordered power. **DUAL
+    label PACKAGING+CONSUMES** (the 4p56 / P5p7 precedent): the call is
+    genuine but the proof is still a bridge instantiation. **VOCABULARY
+    (L4/L8)**: two new unary fields `affectibusNaturaeContrariisNonConflictatur`
+    (reconciled with P4p33's `affectibusPassionumConflictatur` and
+    `contrarius`, role disclosed) and
+    `potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum`
+    (reconciled with `ordoEtConnexioAffectionumCorporis`,
+    `potestasEfficiendiPerLegesSuaeNaturae`, `majoremInAffectusPotentiamHabet`);
+    *quamdiu* has no temporal operator (GAP-25 family). **No other
+    CONSUMED claim (L5)**: 4p30, 4p27, 4p26, 2p40s2, 2p47s are priced in
+    `hideo`/`hpotestas`. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states the power of ordering the body's affections; the conclusion is
+    the power field at `m`. The Scholium 5p10n (the *recta vivendi ratio*
+    and *dogmata* passage) is deferred (row 5p10n). Registry row 5p10. -/
+theorem prop_510_potestasOrdinandiAffectionesCorporis
+    (m b : Thing) (hm : Mens m) (hb : Corpus b)
+    (hnonconf : affectibusNaturaeContrariisNonConflictatur m)
+    (hideo : ∀ (m' : Thing), Mens m' →
+      affectibusNaturaeContrariisNonConflictatur m' → ordoEtConnexioIdearumInMente m')
+    (h218 : ∀ (m' b' : Thing), Mens m' → Corpus b' →
+      ordoEtConnexioAffectionumCorporis b' → ordoEtConnexioIdearumInMente m')
+    (h32 : ∀ (m' b' : Thing), Mens m' → Corpus b' →
+      ordoEtConnexioIdearumInMente m' → ordoEtConnexioAffectionumCorporis b')
+    (hpotestas : ∀ (m' b' : Thing), Mens m' →
+      affectibusNaturaeContrariisNonConflictatur m' →
+      ordoEtConnexioAffectionumCorporis b' →
+      potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m') :
+    potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m := by
+  have hideo' : ordoEtConnexioIdearumInMente m := hideo m hm hnonconf
+  have hord : ordoEtConnexioAffectionumCorporis b :=
+    (prop_501_ordoEtConnexioAdAmussim m b hm hb h218 h32).mp hideo'
+  exact hpotestas m b hm hnonconf hord
+
+/-- **Prop. V.11** — the more an image is referred to more things, the
+    more frequent it is, or the more often it is vivid, and the more it
+    occupies the mind (registry row 5p11).
+
+    LA: *Quo imago aliqua ad plures res refertur, eo frequentior est seu
+    sæpius viget et mentem magis occupat.*
+    EN (Elwes): "In proportion as a mental image is referred to more
+    objects, so is it more frequent, or more often vivid, and occupies
+    the mind more."
+
+    Demonstratio (quoted, close): *Quo enim imago seu affectus ad plures
+    res refertur, eo plures dantur causæ a quibus excitari et foveri
+    potest quas omnes mens (per hypothesin) ex ipso affectu simul
+    contemplatur atque adeo affectus eo frequentior est seu sæpius viget
+    et (per propositionem 8 hujus) mentem magis occupat. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges (`hfreq`, `hocc`), one per
+    conclusion conjunct, from `adPluresResRefertur i`,
+    `adPaucioresResRefertur j` and the mind-contemplation clause
+    `causasCumAffectuSimulContemplatur m i`. **VOCABULARY (L4/L8)**:
+    four new fields — `adPluresResRefertur` (reconciled with `imagoRei`,
+    `refertur`, P5p9's cause-reference fields; *plures* in the name, no
+    counting), `adPaucioresResRefertur` (the comparison's second relatum,
+    disclosed, distinct and not a negation),
+    `frequentiorSeuSaepiusViget` (the *seu* synonymy folded into one
+    binary predicate; *sæpius* in the name, not a temporal operator) and
+    `mentemMagisOccupat` (three-place mind/image comparison). **No
+    CONSUMED claim for `prop_508` (L5, disclosed)**: the demonstratio
+    cites *per propositionem 8 hujus*, but `prop_508`'s conclusion is
+    `intensior a b` (affect strength), NOT the step's predicate *mentem
+    magis occupat*; the step is priced in `hocc` and the fields are not
+    identifications (L8). The *per hypothesin* premise and the 5p11 step
+    are priced in `hocc`; no other cited step is mechanised as a call.
+    **Not carried (disclosed)**: the
+    proportional *quo … eo* has no degree/frequency measure (GAP-47
+    family). **NAME VS CONCLUSION (flagged, L11)**: the name states the
+    image's greater frequency; the conclusion conjoins frequency and
+    mind-occupation at `(m, i, j)`. No scholium or corollary at P5p11
+    (verified). Registry row 5p11. -/
+theorem prop_511_imagoAdPluresResFrequentior
+    (m i j : Thing) (hm : Mens m)
+    (hplures : adPluresResRefertur i)
+    (hpauciores : adPaucioresResRefertur j)
+    (hcontempl : causasCumAffectuSimulContemplatur m i)
+    (hfreq : ∀ (m' i' j' : Thing), adPluresResRefertur i' →
+      causasCumAffectuSimulContemplatur m' i' → adPaucioresResRefertur j' →
+      frequentiorSeuSaepiusViget i' j')
+    (hocc : ∀ (m' i' j' : Thing), Mens m' → adPluresResRefertur i' →
+      causasCumAffectuSimulContemplatur m' i' → adPaucioresResRefertur j' →
+      mentemMagisOccupat m' i' j') :
+    frequentiorSeuSaepiusViget i j ∧ mentemMagisOccupat m i j :=
+  ⟨hfreq m i j hplures hcontempl hpauciores,
+   hocc m i j hm hplures hcontempl hpauciores⟩
+
+/-- **Prop. V.12** — the images of things are joined more easily to
+    images which are referred to things that we clearly and distinctly
+    understand than to others (registry row 5p12).
+
+    LA: *Rerum imagines facilius imaginibus quæ ad res referuntur quas
+    clare et distincte intelligimus, junguntur quam aliis.*
+    EN (Elwes): "The mental images of things are more easily associated
+    with the images referred to things which we clearly and distinctly
+    understand, than with others."
+
+    Demonstratio (quoted, close): *Res quas clare et distincte
+    intelligimus, vel rerum communes proprietates sunt vel quæ ex iis
+    deducuntur (vide rationis definitionem in II scholio propositionis
+    40 partis II) et consequenter sæpius (per propositionem præcedentem)
+    in nobis excitantur adeoque facilius fieri potest ut res alias simul
+    cum his quam cum aliis contemplemur et consequenter (per
+    propositionem 18 partis II) ut facilius cum his quam cum aliis
+    jungantur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hfacilius` from the three
+    image-to-thing premises and `clareEtDistincteIntelligit m y` to
+    `faciliusImaginiJungitur i j k`; the bridge prices P5p11 (the
+    demonstratio's *per propositionem præcedentem*), 2p40s2 and 2p18.
+    **VOCABULARY (L4/L8)**: two new fields — `clareEtDistincteIntelligit`
+    (two-place mind/thing; reconciled with `intelligit` — distinct, no
+    register tie — and with P5p3/P5p4's *ideam/conceptum* fields;
+    *clare et distincte* is in the name, and the *se*/*suos affectus* of
+    5p15 is described on the field) and `faciliusImaginiJungitur`
+    (three-place image/image/image comparison; reconciled with
+    `junctaImaginiTemporis`, `affectusAliisCogitationibusJunctus`,
+    `imagoRei`, `imaginatur`; no degree measure). `imagoRei` is the
+    EXISTING Pars III image-to-thing arrow (no type shift: it is exactly
+    the *ad res referuntur* relation). **No CONSUMED claim (L5,
+    disclosed)**: `prop_511` is cited by the demonstratio (*per
+    propositionem præcedentem*) but its conclusion
+    (`frequentiorSeuSaepiusViget`/`mentemMagisOccupat`) is not the step
+    priced here; priced in `hfacilius`. **NAME VS CONCLUSION (flagged,
+    L11)**: the name states images join more easily to clearly-understood
+    images; the conclusion is `faciliusImaginiJungitur i j k` at the
+    given images. No scholium or corollary at P5p12 (verified). Registry
+    row 5p12. -/
+theorem prop_512_imaginesClareCognitisFaciliusJunguntur
+    (m i j k x y z : Thing) (hm : Mens m)
+    (hi : imagoRei i x) (hj : imagoRei j y) (hk : imagoRei k z)
+    (hintel : clareEtDistincteIntelligit m y)
+    (hfacilius : ∀ (m' i' j' k' x' y' z' : Thing), Mens m' →
+      imagoRei i' x' → imagoRei j' y' → imagoRei k' z' →
+      clareEtDistincteIntelligit m' y' → faciliusImaginiJungitur i' j' k') :
+    faciliusImaginiJungitur i j k :=
+  hfacilius m i j k x y z hm hi hj hk hintel
+
+/-- **Prop. V.13** — the more an image is joined to more other images,
+    the more often it is vivid (registry row 5p13).
+
+    LA: *Quo imago aliqua pluribus aliis juncta est, eo sæpius viget.*
+    EN (Elwes): "A mental image is more often vivid, in proportion as it
+    is associated with a greater number of other images."
+
+    Demonstratio (quoted, close): *Nam quo imago aliqua pluribus aliis
+    juncta est, eo (per propositionem 18 partis II) plures causæ dantur a
+    quibus excitari potest. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hviget` from the two
+    joinedness predicates to `frequentiorSeuSaepiusViget i j`; the
+    bridge prices 2p18. **VOCABULARY (L4)**: two new unary fields
+    `pluribusAliisImaginibusJuncta` (reconciled with
+    `junctaImaginiTemporis`, `faciliusImaginiJungitur`, `imagoRei`;
+    plurality in the name, no counting) and
+    `paucioribusAliisImaginibusJuncta` (the comparison's second relatum,
+    disclosed, distinct and not a negation); the conclusion reuses
+    `frequentiorSeuSaepiusViget` from P5p11 (disclosed, no field shift:
+    the same *sæpius viget* predicate). **No CONSUMED claim (L5)**: 2p18
+    is not called; it is priced in `hviget`. **NAME VS CONCLUSION
+    (flagged, L11)**: the name states the joined-to-more image is more
+    often vivid; the conclusion is `frequentiorSeuSaepiusViget i j` at
+    the given images. No scholium or corollary at P5p13 (verified).
+    Registry row 5p13. -/
+theorem prop_513_imagoPluribusJunctaSaepiusViget
+    (i j : Thing)
+    (hplures : pluribusAliisImaginibusJuncta i)
+    (hpauciores : paucioribusAliisImaginibusJuncta j)
+    (hviget : ∀ (i' j' : Thing), pluribusAliisImaginibusJuncta i' →
+      paucioribusAliisImaginibusJuncta j' → frequentiorSeuSaepiusViget i' j') :
+    frequentiorSeuSaepiusViget i j :=
+  hviget i j hplures hpauciores
+
+/-- **Prop. V.14** — the mind can bring it about that all affections of
+    the body, or images of things, are referred to the idea of God
+    (registry row 5p14).
+
+    LA: *Mens efficere potest ut omnes corporis affectiones seu rerum
+    imagines ad Dei ideam referantur.*
+    EN (Elwes): "The mind can bring it about, that all bodily
+    modifications or images of things may be referred to the idea of
+    God."
+
+    Demonstratio (quoted, close): *Nulla est corporis affectio cujus
+    aliquem clarum et distinctum non possit mens formare conceptum (per
+    propositionem 4 hujus) adeoque efficere potest (per propositionem 15
+    partis I) ut omnes ad Dei ideam referuntur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)** and **CONSUMES `prop_504_affectioniCorporisConceptumFormat`
+    (real call)**: the demonstratio cites *per propositionem 4 hujus*;
+    `prop_504` is called on `(m, x, c)` with its `hconcept` bridge to
+    yield `clarumDistinctumConceptumFormat m x`, and `hrefer` turns that
+    into `potestOmnesAffectionesAdDeiIdeamReferre m` (pricing 1p15 and
+    the *omnes* clause). **DUAL label PACKAGING+CONSUMES** (the 4p56 /
+    P5p7 precedent). **VOCABULARY (L4/L8)**: one new unary field
+    `potestOmnesAffectionesAdDeiIdeamReferre` (reconciled with `refertur`,
+    P4p66's `adUnamVelAliquotNecOmnesPartesRefertur`, `deiCognitio`,
+    `deumCognoscit`; *omnes* and *seu rerum imagines* folded into the
+    name, no universal argument, idea of God named not a separate
+    element). **No other CONSUMED claim (L5)**: 1p15 is priced in `hrefer`.
+    **Not carried (disclosed)**: the *aliquem* ("some") of 5p4 is the
+    bridge's licence; the universal *omnes* is carried by the conclusion
+    field's name and the proof fires at the given affection (instance-wise,
+    as at P5p4). **NAME VS CONCLUSION (flagged, L11)**: the name states
+    the mind can refer all affections to the idea of God; the conclusion
+    is the field at `m` from one given affection via 5p4. No scholium or
+    corollary at P5p14 (verified). Registry row 5p14. -/
+theorem prop_514_mensOmnesAffectionesAdDeiIdeamRefert
+    (m x c : Thing) (hm : Mens m) (haff : affectioCorporis x c)
+    (hconcept : ∀ (m' x' c' : Thing), Mens m' → affectioCorporis x' c' →
+      clarumDistinctumConceptumFormat m' x')
+    (hrefer : ∀ (m' x' c' : Thing), Mens m' → affectioCorporis x' c' →
+      clarumDistinctumConceptumFormat m' x' →
+      potestOmnesAffectionesAdDeiIdeamReferre m') :
+    potestOmnesAffectionesAdDeiIdeamReferre m :=
+  hrefer m x c hm haff
+    (prop_504_affectioniCorporisConceptumFormat m x c hm haff hconcept)
+
+/-- **Prop. V.15** — he who clearly and distinctly understands himself
+    and his affects loves God, and loves him the more the more he
+    understands himself and his affects (registry row 5p15).
+
+    LA: *Qui se suosque affectus clare et distincte intelligit, Deum amat
+    et eo magis quo se suosque affectus magis intelligit.*
+    EN (Elwes): "He who clearly and distinctly understands himself and
+    his emotions loves God, and so much the more in proportion as he more
+    understands himself and his emotions."
+
+    Demonstratio (quoted, close): *Qui se suosque affectus clare et
+    distincte intelligit, lætatur (per propositionem 53 partis III) idque
+    concomitante idea Dei (per propositionem præcedentem) atque adeo (per
+    6 affectuum definitionem) Deum amat et (per eandem rationem) eo magis
+    quo se suosque affectus magis intelligit. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges (`hamat`, `hmagi`) from
+    `clareEtDistincteIntelligit m m` and
+    `clareEtDistincteIntelligit m a` (with `Affectus a`) to `Amor m g`
+    and the proportional field; the bridges price 3p53, P5p14 (the
+    demonstratio's *per propositionem præcedentem*, *concomitante idea
+    Dei*) and affect definition 6. **VOCABULARY (L4/L7/L8)**: one new
+    field `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (binary
+    over mind/God; reconciled with `Amor`, `deumCognoscit`, `intensior`,
+    `summaAcquiescentia`; the *eo magis quo* proportion folded in, no
+    degree measure — GAP-47 family). `Amor` is the EXISTING Pars III
+    relation `Amor m g` with `IsGod g` (no type shift) and
+    `clareEtDistincteIntelligit` is the P5p12 field (same word). **No
+    CONSUMED claim (L5, disclosed)**: `prop_514` is cited by the
+    demonstratio but its conclusion `potestOmnesAffectionesAdDeiIdeamReferre`
+    is not the step priced here; priced in `hamat`/`hmagi`. **Not carried
+    (disclosed)**: *suosque affectus* is applied instance-wise to one
+    affect `a` (no set of affects); *eo magis quo* is in the name, not a
+    degree operator. **NAME VS CONCLUSION (flagged, L11)**: the name
+    states that the self-and-affects-understander loves God; the
+    conclusion conjoins `Amor m g` with the proportional love field at
+    `(m, g)`. No scholium or corollary at P5p15 (verified). Registry row
+    5p15. -/
+theorem prop_515_quiSeEtAffectusIntelligitDeumAmat
+    (m g a : Thing) (hm : Mens m) (hg : IsGod g) (ha : Affectus a)
+    (hse : clareEtDistincteIntelligit m m)
+    (haff : clareEtDistincteIntelligit m a)
+    (hamat : ∀ (m' g' a' : Thing), Mens m' → IsGod g' → Affectus a' →
+      clareEtDistincteIntelligit m' m' → clareEtDistincteIntelligit m' a' →
+      Amor m' g')
+    (hmagi : ∀ (m' g' a' : Thing), Mens m' → IsGod g' → Affectus a' →
+      clareEtDistincteIntelligit m' m' → clareEtDistincteIntelligit m' a' →
+      eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m' g') :
+    Amor m g ∧
+      eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m g :=
+  ⟨hamat m g a hm hg ha hse haff,
+   hmagi m g a hm hg ha hse haff⟩
+
+/-- **Prop. V.16** — this love towards God must hold the chief place in
+    the mind (registry row 5p16).
+
+    LA: *Hic erga Deum amor mentem maxime occupare debet.*
+    EN (Elwes): "This love towards God must hold the chief place in the
+    mind."
+
+    Demonstratio (quoted, close): *Est enim hic amor junctus omnibus
+    corporis affectionibus (per propositionem 14 hujus) quibus omnibus
+    fovetur (per propositionem 15 hujus) atque adeo (per propositionem 11
+    hujus) mentem maxime occupare debet. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hocc` from `Amor m g`, the two
+    omnibus-clauses and `IsGod g` to
+    `amorErgaDeumMentemMaximeOccupat m g`; the bridge prices P5p14,
+    P5p15 and P5p11 (the demonstratio's three *per propositionem* cites).
+    **VOCABULARY (L4/L7/L8)**: three new binary (mind, God) fields —
+    `amorErgaDeumJunctusOmnibusCorporisAffectionibus`,
+    `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur` (reconciled with
+    `Amor`, `affectusAliisCogitationibusJunctus`, `junctaImaginiTemporis`,
+    `aCausisExternisNonFovetur`; *omnibus* in the name, no universal
+    argument, no body element) and
+    `amorErgaDeumMentemMaximeOccupat` (reconciled with
+    `mentemMagisOccupat` — distinct, no tie; superlative *maxime* in the
+    name, no degree measure — GAP-47 family; *debet* is the bridge's
+    modal force). `Amor` is the EXISTING Pars III relation. **No CONSUMED
+    claim (L5, disclosed)**: `prop_514`, `prop_515`, `prop_511` are cited
+    but their conclusions (`potestOmnesAffectionesAdDeiIdeamReferre`,
+    `Amor m g ∧ eoMagis…`, `frequentior… ∧ mentemMagisOccupat`) are not
+    the maximally-occupies step priced here; priced in `hocc`. **NAME VS
+    CONCLUSION (flagged, L11)**: the name states this love must hold the
+    chief place in the mind; the conclusion is
+    `amorErgaDeumMentemMaximeOccupat m g` at `(m, g)`. No scholium or
+    corollary at P5p16 (verified). Registry row 5p16. -/
+theorem prop_516_amorDeiMentemMaximeOccupat
+    (m g : Thing) (hm : Mens m) (hg : IsGod g)
+    (hamor : Amor m g)
+    (hjunctus : amorErgaDeumJunctusOmnibusCorporisAffectionibus m g)
+    (hfovetur : amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m g)
+    (hocc : ∀ (m' g' : Thing), Mens m' → IsGod g' → Amor m' g' →
+      amorErgaDeumJunctusOmnibusCorporisAffectionibus m' g' →
+      amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m' g' →
+      amorErgaDeumMentemMaximeOccupat m' g') :
+    amorErgaDeumMentemMaximeOccupat m g :=
+  hocc m g hm hg hamor hjunctus hfovetur
+
+/-- **Prop. V.17** — God is without passions, and is affected by no
+    affect of joy or sadness (registry row 5p17).
+
+    LA: *Deus expers est passionum nec ullo lætitiæ aut tristitiæ affectu
+    afficitur.*
+    EN (Elwes): "God is without passions, neither is he affected by any
+    emotion of pleasure or pain."
+
+    Demonstratio (quoted, close): *Ideæ omnes quatenus ad Deum referuntur,
+    veræ sunt (per propositionem 32 partis II) hoc est (per definitionem 4
+    partis II) adæquatæ atque adeo (per affectuum generalem definitionem)
+    Deus expers est passionum. Deinde Deus neque ad majorem neque ad
+    minorem perfectionem transire potest (per II corollarium propositionis
+    20 partis I) adeoque (per 2 et 3 affectuum definitiones) nullo
+    lætitiæ neque tristitiæ affectu afficitur. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: two §5 bridges (`hexp`, `hlaet`), one per
+    conclusion conjunct, on `IsGod g`; `hexp` prices 2p32, 2p4 and the
+    general affect definition; `hlaet` prices 1p20c2 and affect
+    definitions 2/3. **VOCABULARY (L4/L8)**: two new unary fields —
+    `expersPassionum` (reconciled with `Passio`, `Patitur`,
+    `affectibusPassionumConflictatur`; NOT defined as `∀ a, ¬ Passio g a`,
+    disclosed) and `nulloLaetitiaeAutTristitiaeAffectuAfficitur`
+    (reconciled with `Laetitia`/`Tristitia`, `afficiturMente`, the
+    transition primitives; the *nullo … aut* negative universal folded
+    into the name, predicated of God not a mind). **No CONSUMED claim
+    (L5)**: 2p32, 2p4, the general affect def, 1p20c2 and affect defs 2/3
+    are priced in the bridges. **NAME VS CONCLUSION (flagged, L11)**: the
+    name states God is without passions and joy/sadness; the conclusion
+    conjoins the two fields at `g`. The Corollary 5p17c (*Deus proprie
+    loquendo neminem amat neque odio habet*) is deferred (row 5p17c).
+    Registry row 5p17. -/
+theorem prop_517_deusExpersPassionum
+    (g : Thing) (hg : IsGod g)
+    (hexp : ∀ (g' : Thing), IsGod g' → expersPassionum g')
+    (hlaet : ∀ (g' : Thing), IsGod g' →
+      nulloLaetitiaeAutTristitiaeAffectuAfficitur g') :
+    expersPassionum g ∧ nulloLaetitiaeAutTristitiaeAffectuAfficitur g :=
+  ⟨hexp g hg, hlaet g hg⟩
+
+/-- **Prop. V.18** — no one can hate God (registry row 5p18).
+
+    LA: *Nemo potest Deum odio habere.*
+    EN (Elwes): "No one can hate God."
+
+    Demonstratio (quoted, close): *Idea Dei quæ in nobis est, est adæquata
+    et perfecta (per propositiones 46 et 47 partis II) adeoque quatenus
+    Deum contemplamur eatenus agimus (per propositionem 3 partis III) et
+    consequenter (per propositionem 59 partis III) nulla potest dari
+    tristitia concomitante idea Dei hoc est (per 7 affectuum
+    definitionem) nemo Deum odio habere potest. Q.E.D.*
+
+    Mechanisation — **PACKAGING (near-trivial, labelled as such per
+    TRANSPARENCY rule 8)**: one §5 bridge `hnonodium` from
+    `ideaDeiInNobisAdequata m`, `Mens m` and `IsGod g` to `¬ Odium m g`;
+    the bridge prices 2p46, 2p47, 3p3, 3p59 and affect definition 7.
+    **VOCABULARY (L4/L8)**: one new unary field
+    `ideaDeiInNobisAdequata` (reconciled with `deiCognitio`,
+    `deumCognoscit`, `IdeaAdequata`, `Vera`; *in nobis* over the person,
+    *perfecta* folded in, the idea not a separate element). The
+    conclusion uses the EXISTING Pars III `Odium` with `IsGod g` (no type
+    shift: *Deum odio habere* is `Odium m g`). **No CONSUMED claim (L5)**:
+    2p46, 2p47, 3p3, 3p59 and affect def 7 are priced in `hnonodium`.
+    **NAME VS CONCLUSION (flagged, L11)**: the name states no one can
+    hate God; the conclusion is `¬ Odium m g` at the given mind and God.
+    The Corollary 5p18c (*Amor erga Deum in odium verti nequit*) and the
+    Scholium 5p18n (*At objici potest quod dum Deum omnium rerum causam
+    intelligimus …*) are deferred (rows 5p18c, 5p18n). Registry row 5p18.
+    -/
+theorem prop_518_nemoDeumOdioHabere
+    (m g : Thing) (hm : Mens m) (hg : IsGod g)
+    (hideo : ideaDeiInNobisAdequata m)
+    (hnonodium : ∀ (m' g' : Thing), Mens m' → IsGod g' →
+      ideaDeiInNobisAdequata m' → ¬ Odium m' g') :
+    ¬ Odium m g :=
+  hnonodium m g hm hg hideo
 
 end Ethica.Pars5

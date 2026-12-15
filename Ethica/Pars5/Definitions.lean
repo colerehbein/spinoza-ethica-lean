@@ -3,7 +3,7 @@
   Pars V — De potentia intellectus seu de libertate humana
 
   The opening of Part V: the PRAEFATIO (its gist), the two AXIOMATA
-  (I–II) and the vocabulary on which P5p1–P5p8 run. Part V HAS NO
+  (I–II) and the vocabulary on which P5p1–P5p18 run. Part V HAS NO
   DEFINITIONES. Public-domain sources:
 
     Latin   : texts/ethica5_la.txt (The Latin Library, public domain)
@@ -63,7 +63,7 @@ universe u
 /-! ## The Pars V vocabulary world -/
 
 /-- Vocabulary world for Pars V: the primitives the opening propositions
-    P5p1–P5p8 and the two stated axioms run on. **Every field is
+    P5p1–P5p18 and the two stated axioms run on. **Every field is
     vocabulary, not an axiom** — no substantive constraint is committed
     on any of them; the only substantive commitments of the part's
     opening are the two stated AXIOMATA, carried by the separate
@@ -368,6 +368,325 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       constraint. Registry row
       ont5-effectusPotentiaDefiniturPotentiaCausae. -/
   effectusPotentiaDefiniturPotentiaCausae : Thing → Thing → Prop
+
+  -- ---------------------------------------------------------------
+  -- P5p9–P5p18 vocabulary (rows ont5-*)
+  -- ---------------------------------------------------------------
+
+  /-- `adPluresDiversasCausasRefertur a` : "affect `a` is referred to
+      several and diverse causes" — P5p9's *"Affectus qui ad plures et
+      diversas causas refertur"*. **Reconciled (L4)** with
+      `pluribusCausisSimulConcurrentibusExcitatur` (P5p8: distinct field,
+      no register statement ties them; the 5p8 word is *excitatur*, this
+      one *refertur*, and 5p9 adds the mind-contemplation clause carried
+      separately by `causasCumAffectuSimulContemplatur`), with
+      `causaExternaAffectus` (Pars III) and with P4p66's
+      `adUnamVelAliquotNecOmnesPartesRefertur`: distinct, no tie.
+      **Disclosed (L7)**: the plural *plures et diversas* is carried by
+      the name (no counting/degree; GAP-47 family). Consumed by
+      `prop_509`. Vocabulary, no constraint. Registry row
+      ont5-adPluresDiversasCausasRefertur. -/
+  adPluresDiversasCausasRefertur : Thing → Prop
+
+  /-- `adUnamSolamVelPaucioresCausasRefertur b` : "affect `b` is referred
+      to one sole or fewer causes" — P5p9's *"qui ad unam solam vel
+      pauciores causas refertur"*. The Latin's alternative *unam solam
+      vel pauciores* is folded into the single field name (L7,
+      disclosed); **reconciled (L4)** with
+      `adPluresDiversasCausasRefertur` (distinct; neither is the other's
+      negation, no register tie), `paucioribusCausisExcitatur` (P5p8:
+      distinct word *excitatur*, no tie) and `causaExternaAffectus`.
+      No counting (GAP-47 family). Consumed by `prop_509`.
+      Vocabulary, no constraint. Registry row
+      ont5-adUnamSolamVelPaucioresCausasRefertur. -/
+  adUnamSolamVelPaucioresCausasRefertur : Thing → Prop
+
+  /-- `causasCumAffectuSimulContemplatur m a` : "mind `m` contemplates,
+      together with affect `a`, the causes to which `a` is referred" —
+      P5p9's *"quas mens cum ipso affectu simul contemplatur"* and
+      P5p11's *"quas omnes mens (per hypothesin) ex ipso affectu simul
+      contemplatur"*. **Reconciled (L4)** with `utAbsentemContemplatur`
+      (P5p7: contemplates a thing as absent), `imaginatur` (Pars III)
+      and `causas...`-vocabulary (none): distinct field, no register
+      statement ties them; **disclosed (L8)**: two-place (mind, affect),
+      not a thing-contemplation field, and the plural causes are carried
+      by the name (no set/counting). Consumed by `prop_509` and
+      `prop_511`. Vocabulary, no constraint. Registry row
+      ont5-causasCumAffectuSimulContemplatur. -/
+  causasCumAffectuSimulContemplatur : Thing → Thing → Prop
+
+  /-- `minusNoxius a b` : "affect `a` is less harmful than affect `b`" —
+      P5p9's *"minus noxius est … quam alius æque magnus affectus qui
+      ad unam solam vel pauciores causas refertur"*. **Reconciled (L4)**
+      with `noxiumHomini` (a thing harmful to man: distinct role)
+      and `intensior` (P4 affect-strength comparative: distinct
+      predicate, no register tie; harm is not strength). **Disclosed
+      (L7/L8)**: the comparison is a binary predicate over affects with
+      no degree measure (GAP-47 family); the *æque magnus* control is
+      not separately encoded (no degree/equality field). Consumed by
+      `prop_509`. Vocabulary, no constraint. Registry row
+      ont5-minusNoxius. -/
+  minusNoxius : Thing → Thing → Prop
+
+  /-- `minusPatiturPerAffectum m a b` : "mind `m` is less passive through
+      affect `a` than through affect `b`" — P5p9's *"minus per ipsum
+      patimur … quam … alius æque magnus affectus"*. **Reconciled (L4)**
+      with Pars III D2's `Patitur` (a def: `∃ e, CausaInadaequata m e`)
+      and `minusAbAffectibusPatitur` (P5p6, unary over the mind):
+      distinct field, no register statement ties them; **disclosed
+      (L8)**: three-place comparison over (mind, affect, affect), not a
+      restatement of `Patitur`. No degree (GAP-47 family). Consumed by
+      `prop_509`. Vocabulary, no constraint. Registry row
+      ont5-minusPatiturPerAffectum. -/
+  minusPatiturPerAffectum : Thing → Thing → Thing → Prop
+
+  /-- `minusAfficiturErgaUnamquamqueCausam m a b` : "mind `m` is less
+      affected towards each single cause through affect `a` than through
+      affect `b`" — P5p9's *"erga unamquamque causam minus afficimur
+      quam … alius æque magnus affectus"*. **Reconciled (L4)** with
+      `affectusErgaRem` (P4p10: an affect towards a thing),
+      `afficiturMente` (P3p14) and `imaginatur`: distinct field, no
+      register tie. **Disclosed (L7/L8)**: the *unamquamque* universal
+      over causes is carried by the name (no per-cause quantification
+      argument), and the field is a three-place comparison over (mind,
+      affect, affect) with no degree measure (GAP-47 family). Consumed
+      by `prop_509`. Vocabulary, no constraint. Registry row
+      ont5-minusAfficiturErgaUnamquamqueCausam. -/
+  minusAfficiturErgaUnamquamqueCausam : Thing → Thing → Thing → Prop
+
+  /-- `affectibusNaturaeContrariisNonConflictatur m` : "`m` is not
+      conflicted by affects contrary to its nature" — P5p10's
+      *"Quamdiu affectibus qui nostræ naturæ sunt contrarii, non
+      conflictamur"*. **Reconciled (L4/L8)** with P4p33's
+      `affectibusPassionumConflictatur` (the same passive vocabulary,
+      but there the conflicts are *passiones*, here affects *contrary to
+      our nature*; distinct field, no register statement ties them) and
+      with `contrarius` (P4p33–35: its second argument is the
+      person/nature, not identified with this unary predicate). The
+      negation *non* is in the name (L7, disclosed); *quamdiu* is no
+      temporal operator (GAP-25 family, disclosed). Consumed by
+      `prop_510`. Vocabulary, no constraint. Registry row
+      ont5-affectibusNaturaeContrariisNonConflictatur. -/
+  affectibusNaturaeContrariisNonConflictatur : Thing → Prop
+
+  /-- `potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m`
+      : "mind `m` has the power of ordering and concatenating the
+      affections of the body according to the order of the intellect" —
+      P5p10's *"tamdiu potestatem habemus ordinandi et concatenandi
+      corporis affectiones secundum ordinem ad intellectum"*.
+      **Reconciled (L4)** with `ordoEtConnexioAffectionumCorporis`
+      (P5p1: the order/connection correspondence, not a power),
+      `potestasEfficiendiPerLegesSuaeNaturae` (Pars IV),
+      `majoremInAffectusPotentiamHabet` (P5p6) and `actio`: distinct
+      field, no register statement ties them. **Disclosed (L7/L8)**:
+      *ordinandi et concatenandi* and *secundum ordinem ad intellectum*
+      are folded into the name; the *tamdiu* temporal scope is the
+      theorem's implication, not encoded. Consumed by `prop_510`.
+      Vocabulary, no constraint. Registry row
+      ont5-potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum.
+      -/
+  potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum : Thing → Prop
+
+  /-- `adPluresResRefertur i` : "image `i` is referred to more things" —
+      P5p11's *"Quo imago aliqua ad plures res refertur"*. **Reconciled
+      (L4)** with `imagoRei` (Pars III: image-to-thing arrow),
+      `refertur` (base layer: the *refertur ad* relation) and
+      `causas`-reference fields of P5p9/P5p11: distinct field, no
+      register statement ties them; the *plures* plurality is in the
+      name (no counting, GAP-47 family). **Disclosed (L8)**: "objects"
+      and "things" are the same `Thing` sort here (no object/thing
+      type split in the register). Consumed by `prop_511`. Vocabulary,
+      no constraint. Registry row ont5-adPluresResRefertur. -/
+  adPluresResRefertur : Thing → Prop
+
+  /-- `adPaucioresResRefertur j` : "image `j` is referred to fewer
+      things" — the comparison's second relatum for P5p11's *quo …
+      eo* proportion (disclosed, the same device as P5p8's
+      `paucioribusCausisExcitatur`). **Reconciled (L4)** with
+      `adPluresResRefertur` (distinct; neither is the other's negation,
+      no register tie) and `imagoRei`: distinct field, no counting.
+      Consumed by `prop_511`. Vocabulary, no constraint. Registry row
+      ont5-adPaucioresResRefertur. -/
+  adPaucioresResRefertur : Thing → Prop
+
+  /-- `frequentiorSeuSaepiusViget i j` : "image `i` is more frequent,
+      or more often vivid, than image `j`" — P5p11's *"eo frequentior
+      est seu sæpius viget"* and P5p13's *"eo sæpius viget"*.
+      **Reconciled (L4)** with `inconstans` (P3p17), `idemSemperManet`
+      (P5p7) and `intensior` (P4: affect strength, not frequency):
+      distinct field, no register statement ties them. **Disclosed
+      (L7/L8)**: the *seu* synonymy (*frequentior* = *sæpius viget*) is
+      folded into one binary predicate; *sæpius* is carried by the name,
+      not a temporal operator (GAP-25 family); no frequency measure
+      (GAP-47 family). Consumed by `prop_511` and `prop_513`.
+      Vocabulary, no constraint. Registry row
+      ont5-frequentiorSeuSaepiusViget. -/
+  frequentiorSeuSaepiusViget : Thing → Thing → Prop
+
+  /-- `mentemMagisOccupat m i j` : "image `i` occupies mind `m` more
+      than image `j`" — P5p11's *"et (per propositionem 8 hujus) mentem
+      magis occupat"*. **Reconciled (L4)** with `imaginatur` (Pars III),
+      `affectusAliisCogitationibusJunctus` (P5p2), `frequentiorSeuSaepiusViget`
+      (distinct: occupation of the mind is a separate clause) and
+      `maximusAffectus` (P5p5): distinct field, no register tie.
+      **Disclosed (L7/L8)**: three-place (mind, image, image) comparison
+      with no degree measure; `prop_508`'s `intensior` is NOT identified
+      with it (L8: the demonstratio cites 5p8 for this step, but the
+      conclusion here is *occupat*, not *major est*). Consumed by
+      `prop_511`. Vocabulary, no constraint. Registry row
+      ont5-mentemMagisOccupat. -/
+  mentemMagisOccupat : Thing → Thing → Thing → Prop
+
+  /-- `clareEtDistincteIntelligit m x` : "mind `m` clearly and distinctly
+      understands `x`" — P5p12's *"res quas clare et distincte
+      intelligimus"* and P5p15's *"Qui se suosque affectus clare et
+      distincte intelligit"*. **Reconciled (L4/L8)** with `intelligit`
+      (P4p26/P4p28: understands, without the clarity/distinctness
+      modifier — distinct field, no register statement ties them),
+      `claramDistinctamIdeamFormat` (P5p3: forms a clear(distinct) idea
+      of an AFFECT), `clarumDistinctumConceptumFormat` (P5p4: forms a
+      clear(distinct) concept of a thing), `cognitioSecundiGeneris` /
+      `cognitioTertiiGeneris`: distinct field, no tie. **Disclosed
+      (L8)**: the *se* of 5p15 is `m` in the object slot, and *suos
+      affectus* is applied to an affect element (no set of affects).
+      Consumed by `prop_512` and `prop_515`. Vocabulary, no constraint.
+      Registry row ont5-clareEtDistincteIntelligit. -/
+  clareEtDistincteIntelligit : Thing → Thing → Prop
+
+  /-- `faciliusImaginiJungitur i j k` : "image `i` is joined more easily
+      to image `j` than to image `k`" — P5p12's *"Rerum imagines
+      facilius imaginibus … junguntur quam aliis"*. **Reconciled (L4/L8)**
+      with `junctaImaginiTemporis` (P3p18: image joined to the image of
+      time), `affectusAliisCogitationibusJunctus` (P5p2: affect joined
+      to other thoughts), `imagoRei` (Pars III) and `imaginatur`: distinct
+      field, no register statement ties them; three-place comparison
+      over (image, image, image), no degree measure (GAP-47 family).
+      Consumed by `prop_512`. Vocabulary, no constraint. Registry row
+      ont5-faciliusImaginiJungitur. -/
+  faciliusImaginiJungitur : Thing → Thing → Thing → Prop
+
+  /-- `pluribusAliisImaginibusJuncta i` : "image `i` is joined to more
+      other images" — P5p13's *"Quo imago aliqua pluribus aliis juncta
+      est"*. **Reconciled (L4)** with `junctaImaginiTemporis` (P3p18), `faciliusImaginiJungitur`
+      (P5p12) and `imagoRei`: distinct field, no register tie; the
+      *pluribus aliis* plurality is in the name (no counting, GAP-47
+      family). Consumed by `prop_513`. Vocabulary, no constraint.
+      Registry row ont5-pluribusAliisImaginibusJuncta. -/
+  pluribusAliisImaginibusJuncta : Thing → Prop
+
+  /-- `paucioribusAliisImaginibusJuncta j` : "image `j` is joined to
+      fewer other images" — the comparison's second relatum for P5p13's
+      *quo … eo* proportion (disclosed, the P5p8 device). **Reconciled
+      (L4)** with `pluribusAliisImaginibusJuncta` (distinct; neither is
+      the other's negation, no register tie) and `faciliusImaginiJungitur`:
+      distinct field, no counting. Consumed by `prop_513`. Vocabulary,
+      no constraint. Registry row ont5-paucioribusAliisImaginibusJuncta.
+      -/
+  paucioribusAliisImaginibusJuncta : Thing → Prop
+
+  /-- `potestOmnesAffectionesAdDeiIdeamReferre m` : "mind `m` can bring
+      it about that all affections of the body (or images of things) are
+      referred to the idea of God" — P5p14's *"Mens efficere potest ut
+      omnes corporis affectiones seu rerum imagines ad Dei ideam
+      referantur"*. **Reconciled (L4)** with `refertur` (base layer:
+      the *refertur ad* relation), `adUnamVelAliquotNecOmnesPartesRefertur`
+      (P4p66: refers to one or some but not all parts), `deiCognitio`
+      (P4p28) and `deumCognoscit` (P4p28): distinct field, no register
+      statement ties them. **Disclosed (L7/L8)**: *omnes* is carried by
+      the name (no universal argument), *seu rerum imagines* is folded
+      in (one class under two names), *potest* is the bridge's
+      capability licence, and the idea of God is named, not a separate
+      `Idea` element. Consumed by `prop_514`. Vocabulary, no constraint.
+      Registry row ont5-potestOmnesAffectionesAdDeiIdeamReferre. -/
+  potestOmnesAffectionesAdDeiIdeamReferre : Thing → Prop
+
+  /-- `eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m g` : "mind
+      `m` loves God `g` the more, the more it understands itself and its
+      affects" — P5p15's *"Deum amat et eo magis quo se suosque affectus
+      magis intelligit"*. **Reconciled (L4)** with `Amor m g` (Pars III:
+      the love relation itself, consumed separately in `prop_515`),
+      `deumCognoscit` (P4p28), `intensior` (P4 affect-strength) and
+      `summaAcquiescentia` (P4p52): distinct field, no register
+      statement ties them. **Disclosed (L7/L8)**: the proportional *eo
+      magis quo* is folded into a binary field over (mind, God) with no
+      degree/intensity measure (GAP-47 family); *se suosque affectus* is
+      in the name, applied instance-wise to one affect. Consumed by
+      `prop_515`. Vocabulary, no constraint. Registry row
+      ont5-eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit. -/
+  eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit : Thing → Thing → Prop
+
+  /-- `amorErgaDeumJunctusOmnibusCorporisAffectionibus m g` : "the love
+      of mind `m` towards God `g` is joined to all affections of its
+      body" — P5p16's *"Est enim hic amor junctus omnibus corporis
+      affectionibus (per propositionem 14 hujus)"*. **Reconciled (L4)**
+      with `Amor m g` (Pars III), `affectusAliisCogitationibusJunctus`
+      (P5p2) and `junctaImaginiTemporis` (P3p18): distinct field, no
+      register tie. **Disclosed (L7/L8)**: *omnibus* is in the name (no
+      universal argument); the field is binary over (mind, God) rather
+      than carrying a body element. Consumed by `prop_516`. Vocabulary,
+      no constraint. Registry row
+      ont5-amorErgaDeumJunctusOmnibusCorporisAffectionibus. -/
+  amorErgaDeumJunctusOmnibusCorporisAffectionibus : Thing → Thing → Prop
+
+  /-- `amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m g` : "the
+      love of mind `m` towards God `g` is fostered by all affections of
+      its body" — P5p16's *"quibus omnibus fovetur (per propositionem 15
+      hujus)"*. **Reconciled (L4)** with `aCausisExternisNonFovetur`
+      (P5p7: not fed by external causes) and `Amor m g`: distinct field,
+      no register tie. **Disclosed (L7/L8)**: *omnibus* in the name, no
+      universal argument; binary over (mind, God). Consumed by
+      `prop_516`. Vocabulary, no constraint. Registry row
+      ont5-amorErgaDeumAbOmnibusCorporisAffectionibusFovetur. -/
+  amorErgaDeumAbOmnibusCorporisAffectionibusFovetur : Thing → Thing → Prop
+
+  /-- `amorErgaDeumMentemMaximeOccupat m g` : "the love of mind `m`
+      towards God `g` holds the chief place in the mind" — P5p16's
+      *"Hic erga Deum amor mentem maxime occupare debet"*. **Reconciled
+      (L4)** with `mentemMagisOccupat` (P5p11: comparative, distinct
+      field, no register tie), `maximusAffectus` (P5p5) and `Amor m g`:
+      distinct field, no tie. **Disclosed (L7/L8)**: the superlative
+      *maxime* is in the name, with no degree/order measure (GAP-47
+      family); *debet* is the bridge's normative/modal force, not a
+      separate operator. Consumed by `prop_516`. Vocabulary, no
+      constraint. Registry row
+      ont5-amorErgaDeumMentemMaximeOccupat. -/
+  amorErgaDeumMentemMaximeOccupat : Thing → Thing → Prop
+
+  /-- `expersPassionum g` : "`g` is without passions" — P5p17's *"Deus
+      expers est passionum"*. **Reconciled (L4)** with Pars III's
+      `Passio m a` (def: `Affectus a ∧ CausaInadaequata m a`),
+      `Patitur m` (D2) and `affectibusPassionumConflictatur` (P4p33):
+      distinct unary predicate, no register statement ties it to
+      `∀ a, ¬ Passio g a` (L8 disclosed: it is not defined as that
+      negation). Consumed by `prop_517`. Vocabulary, no constraint.
+      Registry row ont5-expersPassionum. -/
+  expersPassionum : Thing → Prop
+
+  /-- `nulloLaetitiaeAutTristitiaeAffectuAfficitur g` : "`g` is affected
+      by no affect of joy or sadness" — P5p17's *"nec ullo lætitiæ aut
+      tristitiæ affectu afficitur"*. **Reconciled (L4)** with
+      `Laetitia`/`Tristitia` (Pars III affect defs II/III),
+      `afficiturMente` (P3p14: mind affected by affect) and
+      `transitioAdMajoremPerfectionem`/`transitioAdMinoremPerfectionem`
+      (the thin primitives behind joy/sadness): distinct field, no
+      register tie. **Disclosed (L7/L8)**: the *nullo … aut* negative
+      universal is folded into the name (no quantifier argument), and
+      the field is predicated of `g` (God), not of a mind. Consumed by
+      `prop_517`. Vocabulary, no constraint. Registry row
+      ont5-nulloLaetitiaeAutTristitiaeAffectuAfficitur. -/
+  nulloLaetitiaeAutTristitiaeAffectuAfficitur : Thing → Prop
+
+  /-- `ideaDeiInNobisAdequata m` : "the idea of God which is in us is
+      adequate and perfect" — P5p18's *"Idea Dei quæ in nobis est, est
+      adæquata et perfecta"*. **Reconciled (L4)** with `deiCognitio`
+      (P4p28: cognition of God), `deumCognoscit` (P4p28),
+      `IdeaAdequata` (Pars II D4) and `Vera` (2p32): distinct field, no
+      register tie. **Disclosed (L7/L8)**: *in nobis* is carried by the
+      unary predicate over the person `m`; *perfecta* is folded into
+      the name with *adaequata*; the idea itself is not a separate
+      element here. Consumed by `prop_518`. Vocabulary, no constraint.
+      Registry row ont5-ideaDeiInNobisAdequata. -/
+  ideaDeiInNobisAdequata : Thing → Prop
 
 /-! ## The two stated axioms of Pars V -/
 

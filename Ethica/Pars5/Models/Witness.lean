@@ -1,11 +1,11 @@
 /-
   Spinoza, *Ethica* Pars V — satisfiability witness for `Pars5World`,
-  `Pars5Axioms` and the Part V opening (P5p1–P5p8).
+  `Pars5Axioms` and the Part V propositions (P5p1–P5p18).
 
   The finding (kernel-checked): the Pars V vocabulary fields, the two
-  stated axioms and the eight opening propositions are simultaneously
+  stated axioms and the eighteen propositions are simultaneously
   satisfiable on one finite sixteen-element world `P5w` (the same
-  constructor shape as `P4w`), with all eight propositions fired
+  constructor shape as `P4w`), with all eighteen propositions fired
   non-vacuously.
 
   What this witness does NOT show (disclosed): it instantiates
@@ -17,27 +17,30 @@
 
   `P5w` re-states the sixteen constructors of `P4w`; the Pars
   I/II/III/IV instances are the Pars IV witness graphs re-instanted on
-  the fresh type `P5w` (disclosed), with THREE differences (all
+  the fresh type `P5w` (disclosed), with FOUR differences (all
   disclosed): (i) `affectioCorporis` was `False` on `P4w` and is here
   the narrow graph `x = changeW ∧ c = bodyW` (new graph, was False) —
   P5p4; (ii) `inEodemSubjecto` was `False` on `P4w` and is here the
   two-pair graph `(affW1, affW2)` / `(affW2, affW1)` (new graph, was
   False) — the Axioma I witness (P5p7); (iii) `contrarius` gains the
   pair `(affW1, affW2)` (WIDENED FROM AN INHABITED GRAPH — the P4 graph
-  is kept and the one pair added) — the Axioma I / P5p7 witness. No
-  graph is narrowed; no other Pars I–IV graph is altered.
+  is kept and the one pair added) — the Axioma I / P5p7 witness;
+  (iv) `Amor` gains the pair `(mindW, godW)` (WIDENED FROM AN INHABITED
+  GRAPH — the P4 graph is kept and the one pair added) — the P5p15/P5p16
+  witness. No graph is narrowed; no other Pars I–IV graph is altered.
 
-  The 24 new Pars V fields are narrow graphs (all new graphs, listed in
-  the Pars V layer below).
+  The 48 Pars V fields (24 from P5p1–P5p8 and 24 from P5p9–P5p18) are
+  narrow graphs (all new graphs, listed in the Pars V layer below).
 
   Exact witness counts (relative to the Pars IV witness graphs):
-    * new Pars V field graphs: 24 (all `Pars5World` fields);
+    * new Pars V field graphs: 48 (all `Pars5World` fields);
     * existing graphs widened from `False`: 2 (`affectioCorporis`,
       `inEodemSubjecto`);
-    * existing graphs widened from an inhabited graph: 1 (`contrarius`);
+    * existing graphs widened from an inhabited graph: 2 (`contrarius`,
+      `Amor`);
     * narrowed: 0.
 
-  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_508`
+  Theorems registered (kind `model`, Pars V): `witness_501`–`witness_518`
   and `pars5AxiomsInhabited`.
 -/
 import Ethica.Pars5.Propositions
@@ -198,7 +201,7 @@ instance pars3WorldP5 : Pars3World P5w where
   causaPerSe _ _                   := False
   similis y m                      := y = P5w.thingW ∧ m = P5w.mindW
   Amor m x                         := (m = P5w.mindW ∧
-    (x = P5w.thingW ∨ x = P5w.mindW ∨ x = P5w.badW))
+    (x = P5w.thingW ∨ x = P5w.mindW ∨ x = P5w.badW ∨ x = P5w.godW))
   Odium m x                        := (m = P5w.mindW ∧ x = P5w.badW) ∨
     (m = P5w.mind2W ∧ x = P5w.mindW)
   imagoRei i x                     := i = P5w.thingW ∧ x = P5w.thingW
@@ -488,6 +491,39 @@ instance pars5WorldP5 : Pars5World P5w where
   effectus e c := e = P5w.bodyW ∧ c = P5w.thingW
   essentiaPerCausaeEssentiamExplicatur e c := e = P5w.bodyW ∧ c = P5w.thingW
   effectusPotentiaDefiniturPotentiaCausae e c := e = P5w.bodyW ∧ c = P5w.thingW
+  adPluresDiversasCausasRefertur a := a = P5w.affW1
+  adUnamSolamVelPaucioresCausasRefertur b := b = P5w.affW2
+  causasCumAffectuSimulContemplatur m a := m = P5w.mindW ∧ a = P5w.affW1
+  minusNoxius a b := a = P5w.affW1 ∧ b = P5w.affW2
+  minusPatiturPerAffectum m a b :=
+    m = P5w.mindW ∧ a = P5w.affW1 ∧ b = P5w.affW2
+  minusAfficiturErgaUnamquamqueCausam m a b :=
+    m = P5w.mindW ∧ a = P5w.affW1 ∧ b = P5w.affW2
+  affectibusNaturaeContrariisNonConflictatur m := m = P5w.mindW
+  potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum m :=
+    m = P5w.mindW
+  adPluresResRefertur i := i = P5w.affW1
+  adPaucioresResRefertur j := j = P5w.affW2
+  frequentiorSeuSaepiusViget i j := i = P5w.affW1 ∧ j = P5w.affW2
+  mentemMagisOccupat m i j :=
+    m = P5w.mindW ∧ i = P5w.affW1 ∧ j = P5w.affW2
+  clareEtDistincteIntelligit m x :=
+    m = P5w.mindW ∧ (x = P5w.thingW ∨ x = P5w.mindW)
+  faciliusImaginiJungitur i j k :=
+    i = P5w.thingW ∧ j = P5w.thingW ∧ k = P5w.thingW
+  pluribusAliisImaginibusJuncta i := i = P5w.affW1
+  paucioribusAliisImaginibusJuncta j := j = P5w.affW2
+  potestOmnesAffectionesAdDeiIdeamReferre m := m = P5w.mindW
+  eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit m g :=
+    m = P5w.mindW ∧ g = P5w.godW
+  amorErgaDeumJunctusOmnibusCorporisAffectionibus m g :=
+    m = P5w.mindW ∧ g = P5w.godW
+  amorErgaDeumAbOmnibusCorporisAffectionibusFovetur m g :=
+    m = P5w.mindW ∧ g = P5w.godW
+  amorErgaDeumMentemMaximeOccupat m g := m = P5w.mindW ∧ g = P5w.godW
+  expersPassionum g := g = P5w.godW
+  nulloLaetitiaeAutTristitiaeAffectuAfficitur g := g = P5w.godW
+  ideaDeiInNobisAdequata m := m = P5w.mindW
 
 /-- The two stated Pars V axioms hold on `P5w`. `ax51` is carried by the
     single pair `(affW1, affW2)` (the `inEodemSubjecto` graph); `ax52`
@@ -506,7 +542,12 @@ instance pars5AxiomsP5 : Pars5Axioms P5w where
     rcases he with ⟨rfl, rfl⟩
     exact ⟨rfl, rfl⟩
 
-/-! ## Witness theorems (all eight propositions fire non-vacuously) -/
+/-! ## Witness theorems (all eighteen propositions fire non-vacuously) -/
+
+/-- `godW` satisfies `IsGod` on `P5w` (the base-layer `inItself`/
+    `perSeConceived`/`absolutelyInfinite` graphs put only `godW` in). -/
+theorem godW_isGod : IsGod P5w.godW :=
+  ⟨⟨rfl, rfl⟩, rfl, ⟨P5w.godW, ⟨rfl, rfl⟩, rfl⟩, fun _ _ => trivial⟩
 
 /-- **P5p1 fires on `P5w`**: mind `mindW`, body `bodyW`, both order
     predicates inhabited; the biconditional holds with both directions
@@ -538,10 +579,11 @@ theorem witness_502 :
       intro hamor
       have hm' : m' = P5w.mindW := hmens
       subst hm'
-      rcases hamor with ⟨_, hx | hx | hx⟩
+      rcases hamor with ⟨_, hx | hx | hx | hx⟩
       · exact goodW_ne_thingW hx
       · exact goodW_ne_mindW hx
-      · exact goodW_ne_badW hx)
+      · exact goodW_ne_badW hx
+      · exact P5w.noConfusion hx)
     (fun m' t' i' hmens _ _ _hjun => by
       show ¬ Odium m' P5w.goodW
       intro hod
@@ -634,6 +676,127 @@ theorem witness_508 :
       subst hp
       subst hq
       exact ⟨Or.inl rfl, Or.inr (Or.inl rfl)⟩)
+
+/-- **P5p9 fires on `P5w`**: `affW1` referred to several causes and
+    contemplated with the mind, `affW2` to one/fewer; all three
+    comparisons hold. -/
+theorem witness_509 :
+    minusNoxius P5w.affW1 P5w.affW2 ∧
+      minusPatiturPerAffectum P5w.mindW P5w.affW1 P5w.affW2 ∧
+      minusAfficiturErgaUnamquamqueCausam P5w.mindW P5w.affW1 P5w.affW2 :=
+  prop_509_affectusAdPluresDiversasCausasMinusNoxius P5w.mindW P5w.affW1
+    P5w.affW2 rfl (Or.inl rfl) (Or.inr (Or.inl rfl)) rfl ⟨rfl, rfl⟩ rfl
+    (fun _ _ _ _ _ hmult' _ hpauci' => ⟨hmult', hpauci'⟩)
+    (fun _ _ _ hm' _ _ hmult' _ hpauci' => ⟨hm', hmult', hpauci'⟩)
+    (fun _ _ _ hm' _ _ hmult' _ hpauci' => ⟨hm', hmult', hpauci'⟩)
+
+/-- **P5p10 fires on `P5w`** (CONSUMING `prop_501`): mind `mindW`, not
+    conflicted, ordered ideas give the ordered affections and the
+    power field. -/
+theorem witness_510 :
+    potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum P5w.mindW :=
+  prop_510_potestasOrdinandiAffectionesCorporis P5w.mindW P5w.bodyW rfl rfl
+    rfl
+    (fun m' hmens _ => by show m' = P5w.mindW; exact hmens)
+    (fun m' b' hmens _ _ => by show m' = P5w.mindW; exact hmens)
+    (fun m' b' _ hb _ => by show b' = P5w.bodyW; exact hb)
+    (fun m' b' hmens _ _ => by show m' = P5w.mindW; exact hmens)
+
+/-- **P5p11 fires on `P5w`**: `affW1` referred to more things than
+    `affW2`, contemplated with the mind; both conclusions hold. -/
+theorem witness_511 :
+    frequentiorSeuSaepiusViget P5w.affW1 P5w.affW2 ∧
+      mentemMagisOccupat P5w.mindW P5w.affW1 P5w.affW2 :=
+  prop_511_imagoAdPluresResFrequentior P5w.mindW P5w.affW1 P5w.affW2 rfl
+    rfl rfl ⟨rfl, rfl⟩
+    (fun _ _ _ h1 _ h2 => ⟨h1, h2⟩)
+    (fun _ _ _ hm h1 _ h2 => ⟨hm, h1, h2⟩)
+
+/-- **P5p12 fires on `P5w`**: the image `thingW` (of `thingW`) joined
+    more easily to the clearly-understood image than to the other image
+    (all three image slots are `thingW` — a narrow coarse graph). -/
+theorem witness_512 :
+    faciliusImaginiJungitur P5w.thingW P5w.thingW P5w.thingW :=
+  prop_512_imaginesClareCognitisFaciliusJunguntur P5w.mindW P5w.thingW
+    P5w.thingW P5w.thingW P5w.thingW P5w.thingW P5w.thingW rfl
+    ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩ ⟨rfl, Or.inl rfl⟩
+    (fun _ _ _ _ _ _ _ _ hi' hj' hk' _ => ⟨hi'.1, hj'.1, hk'.1⟩)
+
+/-- **P5p13 fires on `P5w`**: `affW1` joined to more other images than
+    `affW2`, so it is more often vivid. -/
+theorem witness_513 :
+    frequentiorSeuSaepiusViget P5w.affW1 P5w.affW2 :=
+  prop_513_imagoPluribusJunctaSaepiusViget P5w.affW1 P5w.affW2 rfl rfl
+    (fun _ _ h1 h2 => ⟨h1, h2⟩)
+
+/-- **P5p14 fires on `P5w`** (CONSUMING `prop_504`): the body-affection
+    `changeW` of `bodyW` yields the concept, hence the referral to the
+    idea of God. -/
+theorem witness_514 :
+    potestOmnesAffectionesAdDeiIdeamReferre P5w.mindW :=
+  prop_514_mensOmnesAffectionesAdDeiIdeamRefert P5w.mindW P5w.changeW
+    P5w.bodyW rfl ⟨rfl, rfl⟩
+    (fun m' x' c' hmens haff => by
+      rcases haff with ⟨hx, _⟩
+      exact ⟨hmens, hx⟩)
+    (fun m' _ _ hmens _ _ => by show m' = P5w.mindW; exact hmens)
+
+/-- **P5p15 fires on `P5w`**: `mindW` clearly and distinctly understands
+    itself and the affect `thingW`, hence loves `godW` and loves more
+    the more it understands. -/
+theorem witness_515 :
+    Amor P5w.mindW P5w.godW ∧
+      eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit P5w.mindW P5w.godW :=
+  prop_515_quiSeEtAffectusIntelligitDeumAmat P5w.mindW P5w.godW P5w.thingW
+    rfl godW_isGod (Or.inr (Or.inr (Or.inr (Or.inr rfl))))
+    ⟨rfl, Or.inr rfl⟩ ⟨rfl, Or.inl rfl⟩
+    (fun m' g' _ hmens hg _ _ _ => by
+      have hm' : m' = P5w.mindW := hmens
+      have hg' : g' = P5w.godW := hg.1.1
+      subst hm'
+      subst hg'
+      exact ⟨rfl, Or.inr (Or.inr (Or.inr rfl))⟩)
+    (fun m' g' _ hmens hg _ _ _ => by
+      have hm' : m' = P5w.mindW := hmens
+      have hg' : g' = P5w.godW := hg.1.1
+      subst hm'
+      subst hg'
+      exact ⟨rfl, rfl⟩)
+
+/-- **P5p16 fires on `P5w`**: `mindW` loves `godW`, the love is joined
+    to and fed by all body affections, so it occupies the mind most. -/
+theorem witness_516 :
+    amorErgaDeumMentemMaximeOccupat P5w.mindW P5w.godW :=
+  prop_516_amorDeiMentemMaximeOccupat P5w.mindW P5w.godW rfl godW_isGod
+    ⟨rfl, Or.inr (Or.inr (Or.inr rfl))⟩ ⟨rfl, rfl⟩ ⟨rfl, rfl⟩
+    (fun m' g' hmens hg _ _ _ => by
+      have hm' : m' = P5w.mindW := hmens
+      have hg' : g' = P5w.godW := hg.1.1
+      exact ⟨hm', hg'⟩)
+
+/-- **P5p17 fires on `P5w`**: `godW` is without passions and affected
+    by no joy/sadness affect. -/
+theorem witness_517 :
+    expersPassionum P5w.godW ∧
+      nulloLaetitiaeAutTristitiaeAffectuAfficitur P5w.godW :=
+  prop_517_deusExpersPassionum P5w.godW godW_isGod
+    (fun g' hg => by show g' = P5w.godW; exact hg.1.1)
+    (fun g' hg => by show g' = P5w.godW; exact hg.1.1)
+
+/-- **P5p18 fires on `P5w`**: `mindW`'s idea of God is adequate, and
+    `Odium mindW godW` is nowhere in the `Odium` graph, so no hatred. -/
+theorem witness_518 :
+    ¬ Odium P5w.mindW P5w.godW :=
+  prop_518_nemoDeumOdioHabere P5w.mindW P5w.godW rfl godW_isGod rfl
+    (fun m' g' hmens hg _ => by
+      have hm' : m' = P5w.mindW := hmens
+      have hg' : g' = P5w.godW := hg.1.1
+      subst hm'
+      subst hg'
+      intro hod
+      rcases hod with ⟨_, hx⟩ | ⟨hx, _⟩
+      · exact P5w.noConfusion hx
+      · exact P5w.noConfusion hx)
 
 /-- The two stated Pars V axioms are jointly satisfied on `P5w`
     (`pars5AxiomsP5`), kernel-checked. -/

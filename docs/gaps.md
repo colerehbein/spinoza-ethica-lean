@@ -5673,3 +5673,72 @@ degree, and its *simul* is in a field name, not a temporal operator.
 **Gates.** `lake build`; sorry-grep empty; `scripts/axiom_audit.sh
 --check`; `scripts/gen_coverage.py --check`; `scripts/relation_inventory.py`
 — all run. Registry 1002 → 1050 rows.
+
+---
+
+## GAP-65 addendum — P5p9–P5p18: the affect-analysis vocabulary, two real calls, deferred rows
+
+**What is encoded.** P5p9–P5p18 (rows `5p9`–`5p18`), with deferred rows
+`5p10n`, `5p17c`, `5p18c`, `5p18n`; **24 further unconstrained
+`Pars5World` fields** (rows `ont5-*`, each L4-reconciled with its exact
+Latin anchor at the field and row) and 10 further model rows
+`cm5_witness509`–`cm5_witness518` plus `cm5_godW_isGod`. Registry
+1050 → 1099 rows.
+
+**Derived vs priced.** `prop_510_potestasOrdinandiAffectionesCorporis`
+**CONSUMES** `prop_501_ordoEtConnexioAdAmussim` (real call, the
+demonstratio's *per propositionem 1 hujus*) — dual label
+PACKAGING+CONSUMES (the 4p56 / P5p7 precedent). `prop_514_mensOmnesAffectionesAdDeiIdeamRefert`
+**CONSUMES** `prop_504_affectioniCorporisConceptumFormat` (real call,
+*per propositionem 4 hujus*) — dual label PACKAGING+CONSUMES. All other
+propositions are PACKAGING (near-trivial bridge instantiations). Disclosed
+non-calls: P5p11 cites P5p8 but `prop_508`'s conclusion `intensior` is not
+the step's *mentem magis occupat*; P5p12 cites P5p11; P5p15 cites P5p14;
+P5p16 cites P5p14/P5p15/P5p11 — in each case the earlier conclusion does
+not match the priced step, so each is priced in its bridge and not called.
+`ax51` is not used in this block; `ax52` is not used (only deferred 5p8n
+cites it).
+
+**The 24 fields.** P5p9 `adPluresDiversasCausasRefertur`,
+`adUnamSolamVelPaucioresCausasRefertur`, `causasCumAffectuSimulContemplatur`,
+`minusNoxius`, `minusPatiturPerAffectum`,
+`minusAfficiturErgaUnamquamqueCausam` (no counting/degree — GAP-47 family;
+*æque magnus* control dropped, disclosed). P5p10
+`affectibusNaturaeContrariisNonConflictatur` (vs P4p33's
+`affectibusPassionumConflictatur`, role disclosed) and
+`potestatemHabetOrdinandiAffectionesCorporisSecundumIntellectum`. P5p11
+`adPluresResRefertur`, `adPaucioresResRefertur`,
+`frequentiorSeuSaepiusViget`, `mentemMagisOccupat` (reuses P5p9's
+`causasCumAffectuSimulContemplatur`; *mentem magis occupat* NOT identified
+with `intensior`, L8). P5p12 `clareEtDistincteIntelligit` and
+`faciliusImaginiJungitur` (`imagoRei` existing, no type shift). P5p13
+`pluribusAliisImaginibusJuncta`, `paucioribusAliisImaginibusJuncta`
+(reuses `frequentiorSeuSaepiusViget`). P5p14
+`potestOmnesAffectionesAdDeiIdeamReferre`. P5p15
+`eoMagisDeumAmatQuoMagisSeSuosqueAffectusIntelligit` (`Amor` existing,
+no type shift). P5p16 `amorErgaDeumJunctusOmnibusCorporisAffectionibus`,
+`amorErgaDeumAbOmnibusCorporisAffectionibusFovetur`,
+`amorErgaDeumMentemMaximeOccupat` (`Amor` existing). P5p17
+`expersPassionum`, `nulloLaetitiaeAutTristitiaeAffectuAfficitur`. P5p18
+`ideaDeiInNobisAdequata` (`Odium` existing, no type shift). All are
+vocabulary, not axioms; reconciliations and L7/L8 disclosures are at the
+field doc comments and the `ont5-*` rows.
+
+**Witness (updated exact counts).** `Ethica/Pars5/Models/Witness.lean`
+now has **48 new Pars V field graphs** (24 from P5p1–P5p8 + 24 from
+P5p9–P5p18); **2 existing graphs widened from `False`**
+(`affectioCorporis`, `inEodemSubjecto`); **2 existing graphs widened from
+an inhabited graph** (`contrarius` adds `(affW1, affW2)`; `Amor` adds
+`(mindW, godW)` for P5p15/P5p16); **0 narrowed**. `godW_isGod` proves
+`IsGod godW` from the base-layer graphs. All eighteen propositions
+(`witness_501`–`witness_518`) and `pars5AxiomsInhabited` fire.
+
+**Not carried (disclosed).** P5p9's *æque magnus* control and all degree
+comparisons (GAP-47 family); P5p10's *quamdiu* temporal scope (GAP-25
+family); P5p11/P5p13's proportional *quo … eo* and *sæpius* temporality;
+P5p12's *aliquem* flavour; P5p14's *omnes* universal is in the field name
+and the proof fires instance-wise; P5p15's *suosque affectus* applied to
+one affect; P5p16's *omnibus*/*maxime* in names; P5p17's *nullo … aut*
+negative universal in the name; P5p18's *in nobis*/*perfecta* folded into
+the unary field. **Deferred** rows quote verbatim with cross-references
+as the Latin gives (L6).
