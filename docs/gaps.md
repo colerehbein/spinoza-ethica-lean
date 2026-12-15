@@ -2773,7 +2773,7 @@ unconstrained, so the seven-element witness world `Pw` extends to a
 
 **Status**: ⏳ open (§5 hypotheses; GAP-45). Registry rows 3p1 / 3p2 /
 3p3 (partial), 3d1–3d3 / 3ad1–3ad4 (partial — encoding disclosures),
-`ont3-*` (proved — vocabulary).
+3ad5–3ad24 (partial — GAP-55), `ont3-*` (proved — vocabulary).
 
 ---
 
@@ -3059,12 +3059,14 @@ time-reference makes no difference. **Hope and fear are the case where
 that vocabulary runs out**: they need (i) a *future*-directed relation
 separable from the past-directed one and (ii) a degree of doubt
 (*"de cujus eventu aliquatenus dubitamus"*). The layer has neither — no
-time ordering, no graded possibility (D16 deferred the modal hub). So
-AFFECTUUM DEFINITIONES XII–XV are quoted rows (3p18n2) with the price
-named, NOT defined: encoding them here would be define-by-abbreviation
-(the D18 refusal) and would make *"non dari spem sine metu neque metum
-sine spe"* true by construction, which is precisely the defect the D18
-refusals exist to prevent.
+time ordering, no graded possibility (D16 deferred the modal hub). **Superseded
+rationale**: that insufficiency is why AFFECTUUM DEFINITIONES XII–XV were
+once quoted rows (3p18n2) with the price named, NOT defined; encoding them
+here would be define-by-abbreviation (the D18 refusal). They are now encoded
+at rows 3ad12–3ad15 (GAP-55) over separate unconstrained fields
+(`inconstans`, `dubitatDeEventu`, `causaDubitandiSublata`), NOT by
+abbreviation, so *"non dari spem sine metu neque metum sine spe"* is not
+true by construction (the defect the D18 refusals exist to prevent).
 
 **Not priced, disclosed as unencoded** (the arc's ungraded family,
 inherited from GAP-46 and extended here):
@@ -3918,7 +3920,7 @@ the class's satisfiability witness (`Ethica/Pars3/Models/Witness.lean`) sets
 all seventy fields to `False`, so the extension is consistent and no §6(d)
 migration is owed. The new vocabulary is also INHABITED on a fresh witness
 `Ethica/Pars3/Models/AffectusWitness.lean`: `affectusDefinitionesInhabited`
-(row `cm3ad_definitionsInhabited`) proves all seventeen definitions hold on
+(row `cm3ad_definitionsInhabited`) proves all eighteen definitions hold on
 the eleven-element world `Fw` (narrow graphs; vocabulary class only, no
 axiom stack — disclosed in the file). Each new field carries its Latin anchor and its
 reconciliation in the field doc and the `ont3-*` row. The reconciliations:
@@ -3949,7 +3951,16 @@ reconciliation in the field doc and the `ont3-*` row. The reconciliations:
   `hcontristatur` bridge, GAP-52).
 - `plusJustoSentit m x` (XXI) and `minusJustoSentit m x` (XXII) are
   **distinct from each other** and from `Existimatio`/`Despectus` (the defs
-  built on them).
+  built on them). The degrees *plus justo* / *minus justo* themselves are
+  disclosed, not encoded (no degree measure).
+- `imagoReiPraeteritae i` (XVI/XVII) anchor mapping: the Latin says *idea
+  rei præteritæ*; *idea* is read as image per P3p18 (*imago rei præteritæ
+  aut futuræ*); the anchor is for the clause, not the field name.
+- Disclosed type shifts: `Contemptus q` in `Irrisio` (XI) uses Def. V's
+  imagination predicate for the despised thing/quality `q`; `imaginatur`
+  carries imagined content in `Commiseratio` (XVIII), and the Latin
+  *quem nobis similem esse imaginamur* is asserted as `similis y m` rather
+  than imagined.
 - the four reaction fields (XXIII/XXIV) are **distinct from each other,
   from `Tristitia`/`Laetitia`, and from `invidet m x`**.
 - `Aversio` (IX, a def over `Tristitia` + `causaPerAccidens`) is

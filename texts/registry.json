@@ -5105,7 +5105,7 @@
         "GAP-55"
       ],
       "pars": 3,
-      "notes": "Pars III affect definition XI — `Irrisio a` := `Laetitia a ∧ ∃ m x q, afficiturMente m a ∧ Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x`. Genus `lætitia`; differentia spelled out: mind `m` whose joy `a` is (`afficiturMente`), the hated thing `x` (`Odium`, VII), the despised quality `q` (`Contemptus`, V) and the inesse-imagination (`imaginaturInesse`, new field row ont3-imaginaturInesse; *'aliquid quod contemnimus in re quam odimus inesse imaginamur'*)."
+      "notes": "Pars III affect definition XI — `Irrisio a` := `Laetitia a ∧ ∃ m x q, afficiturMente m a ∧ Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x`. Genus `lætitia`; differentia spelled out: mind `m` whose joy `a` is (`afficiturMente`), the hated thing `x` (`Odium`, VII), the despised quality `q` (`Contemptus`, V) and the inesse-imagination (`imaginaturInesse`, new field row ont3-imaginaturInesse; *'aliquid quod contemnimus in re quam odimus inesse imaginamur'*). **Disclosed type shift**: `Contemptus q` uses Def. V's affect/imagination predicate (argument = the contemptuous imagination, not a quality) for the Latin's *aliquid quod contemnimus* — the despised thing/quality `q` imagined to inhere in `x`; no separate contemned/despicable predicate exists."
     },
     {
       "id": "3ad12",
@@ -5238,7 +5238,7 @@
         "GAP-55"
       ],
       "pars": 3,
-      "notes": "Pars III affect definition XVIII — `Commiseratio a` := `Tristitia a ∧ ∃ m y e, afficiturMente m a ∧ imaginatur m y ∧ similis y m ∧ imaginatur m e ∧ Malum e ∧ evenit e y`. *alteri quem nobis similem esse imaginamur* = `imaginatur m y ∧ similis y m`; *mali … evenit* = `Malum e ∧ evenit e y` (new fields ont3-Malum / ont3-evenit). NOT encoded: the *alteri*'s non-identity with the pitying mind (disclosed). The EXPLICATIO's *commiseratio* (singular affect) vs *misericordia* (habit) distinction is recorded; XXIV is a separate def and no register statement ties the two."
+      "notes": "Pars III affect definition XVIII — `Commiseratio a` := `Tristitia a ∧ ∃ m y e, afficiturMente m a ∧ imaginatur m y ∧ similis y m ∧ imaginatur m e ∧ Malum e ∧ evenit e y`. *alteri quem nobis similem esse imaginamur* = `imaginatur m y ∧ similis y m`; *mali … evenit* = `Malum e ∧ evenit e y` (new fields ont3-Malum / ont3-evenit). **Disclosed encoding shifts**: the Latin *quem nobis similem esse imaginamur* imagines the resemblance, but the def ASSERTS `similis y m` alongside `imaginatur m y` (resemblance asserted, not imagined); and `imaginatur m y` / `imaginatur m e` use the two-place `imaginatur` field for the imagined CONTENT (the person and the evil), contrary to its P3p19/P3p20 doc ('x here is the image, not the imagined content'). NOT encoded: the *alteri*'s non-identity with the pitying mind (disclosed). The EXPLICATIO's *commiseratio* (singular affect) vs *misericordia* (habit) distinction is recorded; XXIV is a separate def and no register statement ties the two."
     },
     {
       "id": "3ad19",
@@ -6199,7 +6199,7 @@
         "GAP-34"
       ],
       "pars": 3,
-      "notes": "`prop_318_imagoTemporis`: `(Laetitia a ↔ Laetitia b) ∧ (Tristitia a ↔ Tristitia b)` from two priced identifications in the demonstratio's own order — `hidentitasImaginis` (2p44s: the image *in se sola considerata* is the same whatever its time-reference) and `haedemAffectus` (2p16c2 + D3: same image-and-constitution ⇒ the same affect). The two temporal markers (`_hjuncta`, `_hPraesentis`) are antecedent conditions deliberately NOT consumed by either bridge — the proposition is precisely that the time-reference makes no difference; the leading underscores make the non-consumption visible. **The disclosure the brief asked for**: `junctaImaginiTemporis` holds past-and-future as ONE unanalysed junction, which P3p18 needs and HOPE/FEAR do not — they need a separable *future* direction plus a degree of doubt, which the layer has not (D16 deferred the modal hub; no time ordering). Hence 3p18n2 is a quoted row and *spes*/*metus* are NOT defined as abbreviations of one another (D18 refusal). NOT encoded: *'tametsi non existat'* (2p17, GAP-34); no presence predicate. Scholia 3p18n1/3p18n2 deferred."
+      "notes": "`prop_318_imagoTemporis`: `(Laetitia a ↔ Laetitia b) ∧ (Tristitia a ↔ Tristitia b)` from two priced identifications in the demonstratio's own order — `hidentitasImaginis` (2p44s: the image *in se sola considerata* is the same whatever its time-reference) and `haedemAffectus` (2p16c2 + D3: same image-and-constitution ⇒ the same affect). The two temporal markers (`_hjuncta`, `_hPraesentis`) are antecedent conditions deliberately NOT consumed by either bridge — the proposition is precisely that the time-reference makes no difference; the leading underscores make the non-consumption visible. **The disclosure the brief asked for**: `junctaImaginiTemporis` holds past-and-future as ONE unanalysed junction, which P3p18 needs and HOPE/FEAR do not — they need a separable *future* direction plus a degree of doubt, which the layer then lacked (D16 deferred the modal hub; no time ordering); **superseded** — affect defs XII–XV are now encoded at rows 3ad12–3ad15 (GAP-55) over `inconstans`, `dubitatDeEventu`, `causaDubitandiSublata`, not as abbreviations of one another (D18 refusal). NOT encoded: *'tametsi non existat'* (2p17, GAP-34); no presence predicate. Scholia 3p18n1/3p18n2 deferred."
     },
     {
       "id": "3p19",
@@ -6464,7 +6464,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`junctaImaginiTemporis i` — 'i is joined to the image of past or future time' (P3p18's demonstratio, verbatim; 2p44s). **The time disclosure**: past and future are held as ONE unanalysed junction — all P3p18 needs, and NOT enough for hope and fear, which need a separable *future* direction plus a degree of doubt (*'de cujus eventu aliquatenus dubitamus'*). That insufficiency is why affect defs XII–XV are quoted rows (3p18n2) and why *spes* is not defined as *metus*-with-a-sign (D18 refusal). No time ordering, occurrences or instants at this layer."
+      "notes": "`junctaImaginiTemporis i` — 'i is joined to the image of past or future time' (P3p18's demonstratio, verbatim; 2p44s). **The time disclosure**: past and future are held as ONE unanalysed junction — all P3p18 needs, and not enough by itself for hope and fear, which need a separable *future* direction plus a degree of doubt (*'de cujus eventu aliquatenus dubitamus'*). **Superseded rationale**: that insufficiency is why affect defs XII–XV were once quoted rows (3p18n2) and why *spes* was not defined as *metus*-with-a-sign (D18 refusal); defs XII–XV are now encoded as rows 3ad12–3ad15 (GAP-55) over separate unconstrained fields (`inconstans`, `dubitatDeEventu`, `causaDubitandiSublata`), not by abbreviation. No time ordering, occurrences or instants at this layer."
     },
     {
       "id": "ont3-affectusExImagine",
@@ -6515,7 +6515,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`imaginatur m x` — 'm imagines x' (P3p19/P3p20). The register otherwise carries imagination only via `imaginatioDefixa` (D4's wonder) and the two conatus-target relations. `x` is the IMAGE, not the imagined content: destruction/preservation is carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstrationes put it."
+      "notes": "`imaginatur m x` — 'm imagines x' (P3p19/P3p20). The register otherwise carries imagination only via `imaginatioDefixa` (D4's wonder) and the two conatus-target relations. In P3p19/P3p20 `x` is the IMAGE, not the imagined content: destruction/preservation is carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstrationes put it. **Reconciled (L4) with affect defs V–XXIV — disclosed content shift**: in `Commiseratio` (XVIII, row 3ad18) the same two-place field carries the imagined CONTENT (`imaginatur m y`, `imaginatur m e`), not an image; no register statement equates the two readings."
     },
     {
       "id": "ont3-ponitExistentiam",
@@ -6646,7 +6646,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium II of Prop. III.18 — quoted, not formalised: *spes*, *metus*, *securitas*, *desperatio*, *gaudium*, *conscientiæ morsus*, all as *inconstans lætitia/tristitia orta ex imagine rei futuræ vel præteritæ de cujus eventu dubitamus*. **This is the priced insufficiency the brief asked about, stated in one place**: hope and fear require (i) a FUTURE-directed imagination relation separable from the past-directed one — `junctaImaginiTemporis` holds them as one unanalysed junction — and (ii) a degree of doubt (*aliquatenus dubitamus*), i.e. something the register has neither a measure nor an operator for (no time ordering; D16 deferred the modal hub, so no graded possibility either). Encoding them as affect definitions here would be define-by-abbreviation (the D18 refusal) AND would make the derived *'non dari spem sine metu neque metum sine spe'* (affect defs XII/XIII's EXPLICATIO) true by construction — the exact defect the D18 refusals exist to prevent. Registered with its verbatim anchor. **Update (affect definitions V–XXIV, GAP-55)**: affect definitions XII–XV are now encoded at the text's own position as rows 3ad12–3ad15 over the new unconstrained fields `inconstans`, `dubitatDeEventu`, `causaDubitandiSublata` — NOT by abbreviation, so the EXPLICATIO's *'non dari spem sine metu neque metum sine spe'* is not true by construction."
+      "notes": "Scholium II of Prop. III.18 — quoted, not formalised: *spes*, *metus*, *securitas*, *desperatio*, *gaudium*, *conscientiæ morsus*, all as *inconstans lætitia/tristitia orta ex imagine rei futuræ vel præteritæ de cujus eventu dubitamus*. **Update (affect definitions V–XXIV, GAP-55)**: affect definitions XII–XV are now encoded at the text's own position as rows 3ad12–3ad15 over the new unconstrained fields `inconstans`, `dubitatDeEventu`, `causaDubitandiSublata` — NOT by abbreviation, so the EXPLICATIO's *'non dari spem sine metu neque metum sine spe'* is not true by construction. **Superseded body**: the original rationale said the layer lacked a separable FUTURE direction and a doubt degree/operator, and that encoding here would be define-by-abbreviation (the D18 refusal); that rationale is retained as superseded — the fields are new and unconstrained, not abbreviations. Registered with its verbatim anchor."
     },
     {
       "id": "3p22n",
@@ -6662,7 +6662,7 @@
       "status": "deferred",
       "gaps": [],
       "pars": 3,
-      "notes": "Scholium of Prop. III.22 — quoted, not formalised. Content: *commiseratio* (pity) as pain arising from another's hurt; the unnamed joy from another's good; *favor* and *indignatio*; and the forward reference that we pity not only what we have loved but anything we judge like ourselves (P3p27's territory). NOT mechanised: these are affect definitions XVIII–XX of the text's later list (after P3p59), and *favor*/*indignatio* consume the 'resembles ourselves' relation — which now exists as `similis` (row ont3-similis, the P3p16 field), with P3p27 mechanised (`prop_327_imitatioAffectuum`, on the `himitatio` bridge). Anchor verbatim."
+      "notes": "Scholium of Prop. III.22 — quoted, not formalised. Content: *commiseratio* (pity) as pain arising from another's hurt; the unnamed joy from another's good; *favor* and *indignatio*; and the forward reference that we pity not only what we have loved but anything we judge like ourselves (P3p27's territory). Deferred as a scholium; its named affect definitions XVIII–XX now exist as rows 3ad18–3ad20 (`Commiseratio`, `Favor`, `Indignatio`, GAP-55), and *favor*/*indignatio* consume the 'resembles ourselves' relation — which exists as `similis` (row ont3-similis, the P3p16 field), with P3p27 mechanised (`prop_327_imitatioAffectuum`, on the `himitatio` bridge). Anchor verbatim."
     },
     {
       "id": "3p23n",
@@ -8589,7 +8589,7 @@
         "GAP-54"
       ],
       "pars": 3,
-      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_359_nulliAliiAffectus` **consumes `prop_358`** (real call: the joy/desire existence conjuncts) and invokes two §5 bridges `htres` (every affect is desire, joy or sadness — the three primitives) and `htristitiaNonActio` (3p11s/3p1: a sad affect is not an action). Conclusion: `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s existence — *ad mentem quatenus agit referri* is `Actio m a`, *ad lætitiam vel cupiditatem referri* is the disjunction (the Latin's *vel*, preserved — L7). Derived: from `prop_358`. NOT carried: the three-primitive reduction priced in `htres`. Scholium 3p59n deferred; the AFFECTUUM DEFINITIONES I–XLVIII following it are the next task's (rows 3ad1–3ad4 cover I–IV only)."
+      "notes": "**PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8)**: `prop_359_nulliAliiAffectus` **consumes `prop_358`** (real call: the joy/desire existence conjuncts) and invokes two §5 bridges `htres` (every affect is desire, joy or sadness — the three primitives) and `htristitiaNonActio` (3p11s/3p1: a sad affect is not an action). Conclusion: `(∀ a, Actio m a → Laetitia a ∨ Cupiditas a)` conjoined with `prop_358`'s existence — *ad mentem quatenus agit referri* is `Actio m a`, *ad lætitiam vel cupiditatem referri* is the disjunction (the Latin's *vel*, preserved — L7). Derived: from `prop_358`. NOT carried: the three-primitive reduction priced in `htres`. Scholium 3p59n deferred; affect definitions I–XXIV are encoded (rows 3ad1–3ad24; V–XXIV at 3ad5–3ad24), XXV–XLVIII remain."
     },
     {
       "id": "3p41n1",
@@ -9014,7 +9014,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`imagoReiPraeteritae i` — 'image i is an image of a past thing' (affect defs XVI/XVII *concomitante idea rei præteritæ*; P3p18's *imago rei præteritæ aut futuræ*). **Vocabulary, not an axiom.** Reconciled (L4): `junctaImaginiTemporis` (P3p18) holds past-or-future as ONE unanalysed junction and cannot state *præteritæ*; `imagoRei i x` is the image-to-thing arrow; no register statement ties this past-specific field to either. Consumed by `Gaudium` (3ad16), `ConscientiaeMorsus` (3ad17)."
+      "notes": "`imagoReiPraeteritae i` — 'image i is an image of a past thing' (affect defs XVI/XVII *concomitante idea rei præteritæ*; P3p18's *imago rei præteritæ aut futuræ*). **Vocabulary, not an axiom.** Reconciled (L4): `junctaImaginiTemporis` (P3p18) holds past-or-future as ONE unanalysed junction and cannot state *præteritæ*; `imagoRei i x` is the image-to-thing arrow; no register statement ties this past-specific field to either. Consumed by `Gaudium` (3ad16), `ConscientiaeMorsus` (3ad17). **Anchor mapping**: the Latin says *idea rei præteritæ*; *idea* is read as image per P3p18 (*imago rei præteritæ aut futuræ*); the anchor is for the clause, not the field name."
     },
     {
       "id": "ont3-praeterSpemEvenit",
@@ -9443,7 +9443,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "All seventeen affect definitions V–XXIV are inhabited on `Fw` (eleven elements): `Contemptus` at `qualW`; `Propensio` at `joyW`; `Aversio` at `sadW`; `Devotio` at `(mindW, thingW)`; `Irrisio` at `joyW`; `Spes`/`Securitas`/`Gaudium` at `joyW`; `Metus`/`Desperatio`/`ConscientiaeMorsus`/`Commiseratio` at `sadW`; `Favor`/`Existimatio`/`Misericordia` at `(mindW, thingW)`; `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`. Disclosed: `Fw` instantiates only the vocabulary class (`Pars3World` + parents), not the axiom stack; the fields are narrow graphs, not textual adequacy claims; no proposition consumes the new fields (definitional vocabulary)."
+      "notes": "All eighteen affect definitions V–XXIV are inhabited on `Fw` (eleven elements): `Contemptus` at `qualW`; `Propensio` at `joyW`; `Aversio` at `sadW`; `Devotio` at `(mindW, thingW)`; `Irrisio` at `joyW`; `Spes`/`Securitas`/`Gaudium` at `joyW`; `Metus`/`Desperatio`/`ConscientiaeMorsus`/`Commiseratio` at `sadW`; `Favor`/`Existimatio`/`Misericordia` at `(mindW, thingW)`; `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`. Disclosed: `Fw` instantiates only the vocabulary class (`Pars3World` + parents), not the axiom stack; the fields are narrow graphs, not textual adequacy claims; no proposition consumes the new fields (definitional vocabulary)."
     }
   ],
   "static": {

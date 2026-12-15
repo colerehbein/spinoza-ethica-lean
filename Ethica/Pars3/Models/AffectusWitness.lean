@@ -8,7 +8,7 @@
   be INHABITED in a committed model. The seventeen fields added with the
   affect definitions are definitional vocabulary (no proposition consumes
   them), so no §5 hypothesis is discharged here; what this witness shows is
-  that ALL SEVENTEEN affect definitions are satisfiable — none is
+  that ALL EIGHTEEN affect definitions are satisfiable — none is
   contradictory or vacuous — on one finite world.
 
   The universe (`Fw`, eleven elements): `godW` (the substance, base layer
@@ -39,7 +39,13 @@ open EthicaWorld Pars2World Pars3World
 /-- The witness universe: `godW` (the substance), the mind `mindW`, its
     body `bodyW`, a joy `joyW`, a sadness `sadW`, an image `imgW`, two
     things `thingW` / `otherW`, a contemptuous imagination `qualW`, an
-    evil `evilW`, and the conatus `conW`. -/
+    evil `evilW`, and the conatus `conW`.
+
+    Disclosed type shift at `qualW`: in `Irrisio` (3ad11) `Contemptus q`
+    uses Def. V's imagination predicate with `q = qualW` for the Latin's
+    *aliquid quod contemnimus* — a despised thing/quality, not an affect;
+    `qualW` is an element of the same `Thing` type, so the witness inhabits
+    the shifted reading. -/
 inductive Fw
   | godW | mindW | bodyW | joyW | sadW | imgW | thingW | otherW | qualW | evilW | conW
 
@@ -199,14 +205,17 @@ instance pars3WorldF : Pars3World Fw where
 
 /-! ## The kernel-checked facts -/
 
-/-- **All seventeen affect definitions V–XXIV are INHABITED on `Fw`** — the
+/-- **All eighteen affect definitions V–XXIV are INHABITED on `Fw`** — the
     definitions are jointly satisfiable (none is contradictory, and none is
     forced vacuous by the new vocabulary). `Contemptus` at `qualW`;
     `Propensio` at `joyW`; `Aversio` at `sadW`; `Devotio` at
     `(mindW, thingW)`; `Irrisio` at `joyW`; `Spes`/`Securitas`/`Gaudium` at
     `joyW`; `Metus`/`Desperatio`/`ConscientiaeMorsus`/`Commiseratio` at
     `sadW`; `Favor`/`Existimatio`/`Misericordia` at `(mindW, thingW)`;
-    `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`. -/
+    `Indignatio`/`Despectus`/`Invidia` at `(mindW, otherW)`.
+    `Irrisio`'s `q` is `qualW` under the disclosed `Contemptus q` type shift;
+    `Commiseratio`'s `y`/`e` use `imaginatur`'s imagined-content reading
+    with `similis y m` asserted (both disclosed in `Definitions.lean`). -/
 theorem affectusDefinitionesInhabited :
     (∃ x : Fw, Contemptus x) ∧
     (∃ a : Fw, Propensio a) ∧

@@ -476,16 +476,19 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       partis II)"*.
 
       **This is the disclosure the brief asked for, made explicit.** The
-      field carries "past-or-future" as ONE unanalysed junction. The
-      register therefore cannot say that hope is future-directed and fear
+      field carries "past-or-future" as ONE unanalysed junction, so the
+      register cannot say that hope is future-directed and fear
       future-directed-and-aversive in different ways: the two directions are
-      not separable at this layer, which is exactly why AFFECTUUM
-      DEFINITIONES XII–XV (*spes* / *metus* / *securitas* / *desperatio*)
-      are registered as quoted-not-formalised rows (3p18n2) rather than
-      defined — a *future*-directed imagination plus a degree of doubt is
-      what hope needs, and neither exists here (D16 deferred the modal hub;
-      no time ordering either). Vocabulary, no constraint. Registry row
-      ont3-junctaImaginiTemporis. -/
+      not separable at this layer. **Superseded rationale**: that
+      insufficiency is why AFFECTUUM DEFINITIONES XII–XV (*spes* / *metus* /
+      *securitas* / *desperatio*) were once left as quoted-not-formalised
+      rows (3p18n2); they are now encoded as rows 3ad12–3ad15 (GAP-55) with
+      separate unconstrained fields for the degree/doubt clauses
+      (`inconstans`, `dubitatDeEventu`, `causaDubitandiSublata`), NOT by
+      abbreviation, so the junction alone still does not express a
+      separable future direction or a degree of doubt (D16 deferred the
+      modal hub; no time ordering either). Vocabulary, no constraint.
+      Registry row ont3-junctaImaginiTemporis. -/
   junctaImaginiTemporis : Thing → Prop
 
   /-- `affectusExImagine m a i` : "affect `a` of mind `m` arises from image
@@ -521,11 +524,21 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       destrui imaginatur"* and P3p20's *"Qui id quod odio habet, destrui
       imaginatur"*. The imagination is 2p17's; the register carries it only
       through `imaginatioDefixa` (D4's wonder) and the two conatus-target
-      relations, none of which is "m imagines x". `x` here is the image, not
-      the imagined content: the destruction/preservation is carried by the
-      image's relation to the loved thing (`secluditExistentiam` /
-      `ponitExistentiam`), which is how the demonstrationes themselves put
-      it. Vocabulary, no constraint. Registry row ont3-imaginatur. -/
+      relations, none of which is "m imagines x". In P3p19/P3p20 `x` here is
+      the image, not the imagined content: the destruction/preservation is
+      carried by the image's relation to the loved thing
+      (`secluditExistentiam` / `ponitExistentiam`), which is how the
+      demonstrationes themselves put it.
+
+      **Reconciled (L4) with the affect definitions V–XXIV — disclosed
+      content shift, same field.** In `Commiseratio` (XVIII, row 3ad18) the
+      same two-place field carries the imagined CONTENT, not an image:
+      `imaginatur m y` is "m imagines another y" and `imaginatur m e` is "m
+      imagines an evil e" (the Latin *alteri quem nobis similem esse
+      imaginamur* / *mali quod … evenit*). No new field was added and no
+      register statement equates the image-reading with the
+      content-reading; the two readings are kept apart by this disclosure.
+      Vocabulary, no constraint. Registry row ont3-imaginatur. -/
   imaginatur : Thing → Thing → Prop
 
   /-- `ponitExistentiam y x` : "`y` posits (affirms) the existence of `x`" —
@@ -906,7 +919,10 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
 
   /-- `imagoReiPraeteritae i` : "image `i` is an image of a past thing" —
       affect definitions XVI and XVII (*"concomitante idea rei præteritæ"*),
-      anchored on P3p18's *"imago rei præteritæ aut futuræ"*.
+      anchored on P3p18's *"imago rei præteritæ aut futuræ"*. **Anchor
+      mapping**: the Latin says *idea rei præteritæ*; *idea* is read as image
+      per P3p18 (*"imago rei præteritæ aut futuræ"*, 2p44s). The anchor is
+      for the clause, not for the field name.
 
       **Reconciled (L4) with `junctaImaginiTemporis` and `imagoRei`**:
       `junctaImaginiTemporis i` (P3p18) holds past-or-future as ONE
@@ -1282,7 +1298,15 @@ def Devotio (m x : Thing) : Prop :=
     whose joy `a` is (`afficiturMente`), the hated thing `x` (`Odium`, VII),
     the despised quality `q` (`Contemptus`, V) and the inesse-imagination
     (`imaginaturInesse`, XI's new field). *orta ex eo quod* is the existential
-    conjunction. Registry row 3ad11. -/
+    conjunction.
+
+    **Disclosed type shift**: `Contemptus q` uses Def. V's affect/imagination
+    predicate (`Contemptus x` := `imaginatioParumTangens x`, where the
+    argument is the contemptuous imagination, not a quality) for the Latin's
+    *aliquid quod contemnimus* — the despised thing/quality `q` that is
+    imagined to inhere in `x`. No separate "contemned/despicable" predicate
+    exists; the type shift is named here rather than silently left in place.
+    Registry row 3ad11. -/
 def Irrisio (a : Thing) : Prop :=
   Laetitia a ∧ ∃ (m x q : Thing),
     afficiturMente m a ∧ Odium m x ∧ Contemptus q ∧ imaginaturInesse m q x
@@ -1407,8 +1431,16 @@ def ConscientiaeMorsus (a : Thing) : Prop :=
     imaginatur m y ∧ similis y m ∧ imaginatur m e ∧ Malum e ∧ evenit e y` —
     the other `y` is imagined (`imaginatur m y`), imagined like us
     (`similis y m`, P3p16's partial resemblance), and the evil `e` (`Malum e`)
-    is imagined (`imaginatur m e`) and befalls `y` (`evenit e y`). **NOT
-    encoded**: the *alteri*'s non-identity with the pitying mind (no
+    is imagined (`imaginatur m e`) and befalls `y` (`evenit e y`).
+
+    **Disclosed encoding shifts.** (i) The Latin *quem nobis similem esse
+    imaginamur* imagines the resemblance; the def **asserts** it as
+    `similis y m` alongside `imaginatur m y` — the resemblance is asserted,
+    not imagined. (ii) `imaginatur m y` and `imaginatur m e` use the
+    two-place `imaginatur` field's slot for the imagined CONTENT (the person
+    and the evil), contrary to that field's P3p19/P3p20 doc; the shift is
+    disclosed at the field too. **NOT encoded**: the *alteri*'s non-identity
+    with the pitying mind (no
     distinctness constraint is added); the EXPLICATIO's *commiseratio*
     (singular affect) vs *misericordia* (habit) distinction is recorded, and
     XXIV's def is a separate def with no register statement tying the two.

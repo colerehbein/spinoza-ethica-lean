@@ -1221,14 +1221,17 @@ theorem prop_317_amorEtOdiumSimul (m x o : Thing)
     vocabulary is **not** sufficient for what P3p18's scholium II then
     does with it. `junctaImaginiTemporis` holds past-and-future as ONE
     unanalysed junction (see its field doc). P3p18 itself needs only that
-    unity, so the proposition goes through; HOPE and FEAR do not, because
-    they need a *future* direction separable from the past one plus a
-    degree of doubt (*"de cujus eventu aliquatenus dubitamus"*). No such
-    relation exists, and it is not invented here: the affects are
-    registered as quoted rows (3p18n2) with the price named, and NOT
-    defined as abbreviations of each other (the D18 refusal — hope is not
-    "fear with a sign", and the text's own EXPLICATIO derives their
-    interderivability from definition rather than identifying them).
+    unity, so the proposition goes through; HOPE and FEAR do not need it
+    alone, because they need a *future* direction separable from the past
+    one plus a degree of doubt (*"de cujus eventu aliquatenus dubitamus"*).
+    No such separable relation is invented here; **superseded** — the
+    affects were once left as quoted rows (3p18n2) with the price named.
+    Affect definitions XII–XV are now encoded as rows 3ad12–3ad15
+    (GAP-55) over separate unconstrained fields (`inconstans`,
+    `dubitatDeEventu`, `causaDubitandiSublata`), and NOT as abbreviations
+    of each other (the D18 refusal — hope is not "fear with a sign", and
+    the text's own EXPLICATIO derives their interderivability from
+    definition rather than identifying them).
 
     Not encoded (disclosed): the *"tametsi non existat"* of the
     demonstratio (2p17's non-existent object of imagination, GAP-34); that
@@ -3387,9 +3390,9 @@ theorem prop_358_laetitiaCupiditasActio (m : Thing) (_hm : Mens m)
     three primitives (*cupiditas, lætitia, tristitia*) as `htres` gives it;
     the 3p11s/3p1 step is priced in `htristitiaNonActio`. Scholium 3p59n (the
     *fortitudo* / *animositas* / *generositas* passage, the
-    praise/blame and pity/superstition remarks) deferred — the AFFECTUUM
-    DEFINITIONES that follow it are the next task's (rows 3ad1–3ad4 cover
-    definitions I–IV only). -/
+    praise/blame and pity/superstition remarks) deferred — the affect
+    definitions I–XXIV are encoded (rows 3ad1–3ad24; definitions V–XXIV at
+    3ad5–3ad24), definitions XXV–XLVIII remain. -/
 theorem prop_359_nulliAliiAffectus (m : Thing) (_hm : Mens m)
     (himag : imaginatur m m)
     (hlaetitia : ∀ (m' : Thing), Mens m' → imaginatur m' m' →
