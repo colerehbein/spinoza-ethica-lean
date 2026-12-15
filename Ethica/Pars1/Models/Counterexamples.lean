@@ -200,9 +200,6 @@ instance ethicaWorld : EthicaWorld T where
   -- Quatenus relation (row ont-refertur): empty — the counter-models
   -- carry no quatenus vocabulary (disclosed).
   refertur _ _ := False
-  -- Aversion relation (row ont-aversatur): empty — these counter-models
-  -- carry no affect vocabulary (disclosed).
-  aversatur _ _ := False
 
 /-- `T` satisfies the stated-axiom register. Every field discharges
     trivially because the ontological/conceptual predicates are
@@ -371,9 +368,6 @@ instance ethicaWorld : EthicaWorld T where
   -- Quatenus relation (row ont-refertur): empty — the counter-models
   -- carry no quatenus vocabulary (disclosed).
   refertur _ _ := False
-  -- Aversion relation (row ont-aversatur): empty — these counter-models
-  -- carry no affect vocabulary (disclosed).
-  aversatur _ _ := False
 
 /-- `T` satisfies the stated-axiom register, exactly as in the A12
     model (constant ontological predicates; A10 holds because every

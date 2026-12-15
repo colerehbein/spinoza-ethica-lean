@@ -69,9 +69,10 @@ inductive Aw
 /-! ## The base layer (`EthicaWorld`) -/
 
 /-- The base `EthicaWorld` on `Aw`. The Pars I fields mirror the other
-    witnesses (only `godW` is in itself / free / eternal); `aversatur` is the
-    point of the file and is INHABITED: `aversatur a b` holds of the single
-    pair `(mindW, harmW)`. -/
+    witnesses (only `godW` is in itself / free / eternal). `aversatur` is a
+    `Pars2World` field (row `ont-aversatur`) and is INHABITED in
+    `pars2WorldA` below: `aversatur a b` holds of the single pair
+    `(mindW, harmW)`. -/
 instance ethicaWorldA : EthicaWorld Aw where
   inItself a                    := a = Aw.godW
   perSeConceived a              := a = Aw.godW
@@ -89,9 +90,6 @@ instance ethicaWorldA : EthicaWorld Aw where
   eternal a                     := a = Aw.godW
   objContinetur _ _             := False
   refertur _ _                  := False
-  -- ROW `ont-aversatur`, INHABITED here (the point of the file):
-  -- "the mind shrinks from x". One pair only — not a universal relation.
-  aversatur a b                 := a = Aw.mindW ∧ b = Aw.harmW
 
 /-! ## The Pars II layer -/
 
@@ -143,13 +141,18 @@ instance pars2WorldA : Pars2World Aw where
   Affirmatio _             := False
   Negatio _                := False
   involvitAffirmationem _ _ := False
+  -- ROW `ont-aversatur` (Pars II–III layer), INHABITED here (the point of
+  -- the file): "the mind shrinks from x". One pair only — not a universal
+  -- relation.
+  aversatur a b            := a = Aw.mindW ∧ b = Aw.harmW
 
 /-! ## The Pars III layer -/
 
 /-- `Pars3World` on `Aw`: exactly the five relations 3p13c's signature runs on
     are inhabited — `minuitPotentiam x c`, `conatus k m`, `secluditExistentiam
     y x`, `conatusAdRecordandum k y` — and `aversatur` is the base-layer field
-    above. Everything else is `False`. -/
+    above. It is a `Pars2World` field (D26), so Pars II–III are covered.
+    Everything else is `False`. -/
 instance pars3WorldA : Pars3World Aw where
   toPars2World := pars2WorldA
   CausaAdequata _ _                := False
@@ -195,7 +198,7 @@ instance pars3WorldA : Pars3World Aw where
 /-! ## The kernel-checked facts -/
 
 /-- **The relation is INHABITED**: `aversatur Aw.mindW Aw.harmW` holds by `rfl`, so
-    `∃ m x, aversatur m x` — not by `False.elim`. Every other `EthicaWorld`
+    `∃ m x, aversatur m x` — not by `False.elim`. Every other `Pars2World`
     instance sets this field to `False`. -/
 theorem aversaturInhabited : ∃ m x : Aw, aversatur m x :=
   ⟨Aw.mindW, Aw.harmW, rfl, rfl⟩

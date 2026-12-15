@@ -138,10 +138,6 @@ instance ethicaWorldE : EthicaWorld Ew where
   -- `exprimit`, not the quatenus relation; the inhabited `refertur` is
   -- `Ethica/Pars2/Models/ReferturWitness.lean` (disclosed).
   refertur _ _                  := False
-  -- Aversion relation (row ont-aversatur): empty here — this file witnesses
-  -- `exprimit`; the inhabited `aversatur` is
-  -- `Ethica/Pars3/Models/AversioWitness.lean` (disclosed).
-  aversatur _ _                 := False
 
 /-- All Pars I base axioms hold on `Ew`: the A1/A2 disjunctions are
     classical excluded instances of `x = god` (`Classical.choice` is on

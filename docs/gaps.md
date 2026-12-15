@@ -2954,9 +2954,11 @@ absent from this layer.
 ### M-note (D26) — the last three relation-inventory holes
 
 `aversatur` — the *aversio* that the unencoded list above used to carry —
-is now a relation: `aversatur : Thing → Thing → Prop` in `EthicaWorld`
-(base layer, row `ont-aversatur`: the word occurs in Pars II 2p48s as well
-as Pars III 3p13c and 3p35s), vocabulary and no constraint, anchored on
+is now a relation: `aversatur : Thing → Thing → Prop` in `Pars2World`
+(Pars II–III, row `ont-aversatur`: the rule is 'a word occurring in EVERY Part
+gets the base layer' — `aversatur` occurs 0 times in Pars I, only Pars II
+2p48s and Pars III 3p13c/3p35s/affect def. IX and the inflected forms; the
+earlier 'more than one Part' rule was a misstatement), vocabulary and no constraint, anchored on
 affect def. IX (*"Aversio est tristitia concomitante idea alicujus rei
 quæ per accidens causa est tristitiæ"* — a sadness-species distinct from
 *odium*, def. VII, by *per accidens* vs *causa externa*, so it is NOT a

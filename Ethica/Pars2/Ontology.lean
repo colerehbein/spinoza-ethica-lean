@@ -530,6 +530,66 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       constraint. Registry row ont2-involvitAffirmationem. -/
   involvitAffirmationem : Thing → Thing → Prop
 
+  /-- `aversatur m x` : "`m` shrinks from `x`" — aversion, `m` what
+      recoils and `x` what is recoiled from.
+
+      **A MISSING RELATION, added (D26) as the last hole of the relation
+      inventory.** The exact form `aversatur` is attested three times:
+        1. 2p48s (verbatim, `texts/ethica2_la.txt`): *"facultatem inquam
+           intelligo qua mens quid verum quidve falsum sit, affirmat vel
+           negat et non cupiditatem qua mens res appetit vel aversatur"*;
+        2. 3p13c (verbatim): *"Hinc sequitur quod mens ea imaginari
+           aversatur quæ ipsius et corporis potentiam minuunt vel
+           coercent"*;
+        3. 3p35s (verbatim): *"… rei amatæ imaginem pudendis et
+           excrementis alterius jungere cogitur, eandem aversatur"*.
+      The wider verb stem also occurs in inflected forms (*aversetur*
+      3p15s, *aversabimur* and *aversari* 3p29, *aversamur* 3p29s,
+      *aversari* and *aversabimur* 3p31s, *aversamur* 3p39s) — listed in
+      `docs/relation-inventory.md`'s stem census and D26, same aversion
+      relation, no extra hole. The noun's own definition stands later in
+      the text, AFFECTUUM DEFINITIONES IX: *"Aversio est tristitia
+      concomitante idea alicujus rei quæ per accidens causa est
+      tristitiæ"* — a sadness-species distinguished from *odium* (def.
+      VII: *"tristitia concomitante idea causæ externæ"*) by *per
+      accidens* versus *causa externa*. So it is NOT a synonym of `Odium`
+      (the D19 synonym-pair route is closed here by the text's own two
+      definitions), and it is not definable from the register: the
+      definition's ingredients — a sadness, an accompanying idea, the
+      idea's cause — have no composable relation at this layer (the
+      `Amor`/`Odium` precedent, whose definitions stand after 3p59 in the
+      same list; the same positional disclosure). Row 3p13c had been left
+      quoted-not-formalised for exactly this want.
+
+      **Pars II–III placement, not the base layer.** The rule is: a word
+      occurring in EVERY Part gets the base layer (the `exprimit`
+      I:12/II:5/III:2 and `refertur` 1p31/2p32/3p... precedents). The
+      word `aversatur` occurs 0 times in Pars I — only Pars II (2p48s)
+      and Pars III (3p13c, 3p35s, affect def. IX and the inflected
+      forms) — so it lives on `Pars2World`; Pars III extends Pars II, so
+      Pars II–III are covered. The earlier "more than one Part" rule was
+      a misstatement, corrected in D26.
+
+      **Argument order — subject-first, as the Latin.** `m` is what
+      shrinks (*mens … aversatur*; *eandem aversatur*), `x` what it
+      shrinks from. Disclosed flattening: at 3p13c the complement is the
+      infinitive clause *ea imaginari aversatur* — the mind shrinks from
+      IMAGINING those things — and the field folds the *imaginari* into
+      its reading ("shrinks from `x`"), since `imaginatur` is itself a
+      relation on the same `x`. There is no infinitival-complement slot;
+      what is asserted is `aversatur m x`, aversion directed at the
+      thing. At 2p48s the verb is paired with *appetit* (*"res appetit
+      vel aversatur"*) — there is no `appetit` field and none is added:
+      the pair is the conative direction-pair, and only the negative
+      member had no home (`conatus`/`Cupiditas` carry the positive side).
+
+      **Vocabulary, not an axiom**: nothing is constrained on the
+      relation; a world may make it empty or total (the D18/2p49
+      pattern). Consumed by `prop_313c_mensAversatur`; inhabited in
+      `Ethica/Pars3/Models/AversioWitness.lean`. Registry row
+      `ont-aversatur`. -/
+  aversatur : Thing → Thing → Prop
+
 open Pars2World
 
 variable {Thing : Type u} [Pars2World Thing]

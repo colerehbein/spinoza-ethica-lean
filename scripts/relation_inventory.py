@@ -108,12 +108,17 @@ LEMMAS = [
      "RESOLVED by D19: synonym-pair restating auget/minuit; P3p11 uses both "
      "pairs of the same event"),
     ("aversatur", r"aversatur|aversatione", "aversatur",
-     "CLOSED — ADDED (D26): `aversatur : Thing → Thing → Prop` in `EthicaWorld` "
-     "(base layer: the word occurs in Pars II 2p48s as well as Pars III 3p13c / 3p35s), "
-     "vocabulary, no constraint; the noun's definition stands in AFFECTUUM DEFINITIONES IX "
+     "CLOSED — ADDED (D26): `aversatur : Thing → Thing → Prop` in `Pars2World` "
+     "(Pars II–III: 0 occurrences in Pars I; the rule is 'a word occurring in EVERY Part gets "
+     "the base layer' — the earlier 'more than one Part' rule was a misstatement, corrected in D26), "
+     "vocabulary, no constraint; exact form aversatur in 3 blocks (2p48s, 3p13c, 3p35s), wider stem "
+     "aversetur/aversabimur/aversari/aversamur at 3p15s/3p29/3p29s/3p31s/3p39s (same relation, no extra hole); "
+     "the noun's definition stands in AFFECTUUM DEFINITIONES IX "
      "(`Aversio est tristitia concomitante idea alicujus rei quæ per accidens causa est "
      "tristitiæ`), distinct from odium (def. VII) — not a synonym of `Odium`. "
-     "3p13c mechanised as `prop_313c_mensAversatur`; inhabited + fired non-vacuously in "
+     "3p13c mechanised as `prop_313c_mensAversatur` — PACKAGING (near-trivial, per TRANSPARENCY rule 8), "
+     "with `haversio` disclosed as strictly stronger than needed (yields `aversatur m x` for any x given "
+     "any excluder y and recall-conatus k, regardless of `minuitPotentiam`); inhabited + fired non-vacuously in "
      "`Ethica/Pars3/Models/AversioWitness.lean`"),
     ("afficitur", r"afficitur|affici", "afficitur", ""),
     ("oritur", r"oritur|oriuntur", "oriturEx", ""),

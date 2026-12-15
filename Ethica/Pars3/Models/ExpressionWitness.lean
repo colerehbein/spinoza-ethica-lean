@@ -93,6 +93,9 @@ instance pars2WorldE : Pars2World Ew where
   -- the 2p32 truth predicate (row ont2-Vera): empty on this world —
   -- this witness is the Pars III expression one (disclosed).
   Vera _ := False
+  -- Aversion relation (row ont-aversatur, Pars II–III layer): empty on this
+  -- world — this witness is the Pars III expression one (disclosed).
+  aversatur _ _ := False
 
 /-! ## The Pars III layer over `Ew` -/
 

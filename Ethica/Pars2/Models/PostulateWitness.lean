@@ -133,9 +133,6 @@ instance ethicaWorldW : EthicaWorld Pw where
   -- body-side (the postulata); the inhabited `refertur` is
   -- `Models/ReferturWitness.lean` (disclosed).
   refertur _ _                  := False
-  -- Aversion relation (row ont-aversatur): empty — this witness is body-side;
-  -- the inhabited `aversatur` is `Ethica/Pars3/Models/AversioWitness.lean`.
-  aversatur _ _                 := False
 
 /-- All Pars I base axioms hold on `Pw`: the A1/A2 disjunctions are
     classical excluded instances of `x = god` ( Classical.choice is on
@@ -267,6 +264,10 @@ instance pars2HubW : Pars2CausalWorld Pw where
   -- the 2p32 truth predicate (row ont2-Vera): empty here — this witness
   -- is body-side; the inhabited `Vera` is `Models/ReferturWitness.lean`.
   Vera _ := False
+  -- Aversion relation (row ont-aversatur, Pars II–III layer): empty — this
+  -- witness is body-side; the inhabited `aversatur` is
+  -- `Ethica/Pars3/Models/AversioWitness.lean`.
+  aversatur _ _ := False
 
 /-- Pars II's five stated axioms hold on `Pw` (2a1/2a2/2a3/2a5 fire
     vacuously through their empty antecedents — `Homo`/`Affectus`/

@@ -92,6 +92,9 @@ instance pars2HubUnit : Pars2CausalWorld Unit where
   -- the 2p32 truth predicate (row ont2-Vera): empty here — no truth
   -- vocabulary on this constructibility world (disclosed).
   Vera _ := False
+  -- Aversion relation (row ont-aversatur, Pars II–III layer): empty here —
+  -- no Pars III vocabulary on this hub (the `refertur` precedent, disclosed).
+  aversatur _ _ := False
 
 /-- **A6 (A45) holds vacuously here** — disclosed: `Idea _ := False` on
     this world, so the agreement biconditional has no instance. This is

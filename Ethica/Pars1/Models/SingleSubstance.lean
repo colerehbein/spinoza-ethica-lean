@@ -99,9 +99,6 @@ instance ethicaWorld : EthicaWorld Unit where
   -- world has no quatenus vocabulary and no theorem of this model
   -- consumes it (the `exprimit`/`objContinetur` precedent, disclosed).
   refertur                      _ _ := False
-  -- Aversion relation (row ont-aversatur): empty here — the one-thing world
-  -- has no Pars III vocabulary (the `refertur` precedent, disclosed).
-  aversatur                     _ _ := False
 
 /-- All Pars I base axioms hold on `Unit`. -/
 instance pars1Axioms : Pars1Axioms Unit where

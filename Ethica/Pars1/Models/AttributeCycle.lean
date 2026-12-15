@@ -122,9 +122,6 @@ instance attributeCycleWorld : EthicaWorld Bool where
   -- Quatenus relation (row ont-refertur): empty — this world is about the
   -- attribute reading, not the quatenus relation (disclosed).
   refertur := fun _ _ => False
-  -- Aversion relation (row ont-aversatur): empty here — this world is about
-  -- the attribute reading (disclosed, the `refertur` note above).
-  aversatur := fun _ _ => False
 
 /-- The attribute reading of this world: `a` is an attribute of `s` exactly
     when `s` is the substance `false` and `a` is the other thing. -/

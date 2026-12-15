@@ -840,6 +840,17 @@ theorem prop_313_mensRecordariConatur (m c : Thing) (_hm : Mens m) (_hc : Corpus
     things which diminish or constrain its own and the body's power of
     acting (registry row 3p13c).
 
+    **PACKAGING (near-trivial, labelled as such per TRANSPARENCY rule 8).**
+    The proof is a three-line application of the §5 bridge `haversio`:
+    `prop_313_mensRecordariConatur` yields `k` with `conatus k m` and, for
+    each power-diminishing `x`, an excluder `y` with
+    `conatusAdRecordandum k y`; `haversio` then gives `aversatur m x`
+    directly. `haversio` is strictly STRONGER than the corollary needs: its
+    signature yields `aversatur m x` for ANY `x` once some excluder `y` and
+    recall-conatus `k` exist, independently of `minuitPotentiam`. The
+    conclusion is therefore a near-immediate instance of the bridge, not a
+    derivation from the register.
+
     LA: *Hinc sequitur quod mens ea imaginari aversatur quæ ipsius et
     corporis potentiam minuunt vel coercent.*
     EN (Elwes): "Hence it follows that the mind shrinks from conceiving
