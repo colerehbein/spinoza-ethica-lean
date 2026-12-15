@@ -3,7 +3,7 @@
   `Pars5Axioms` and the Part V propositions (P5p1–P5p42).
 
   The finding (kernel-checked): the Pars V vocabulary fields, the two
-  stated axioms and the thirty-eight propositions are simultaneously
+  stated axioms and the forty-two propositions are simultaneously
   satisfiable on one finite sixteen-element world `P5w` (the same
   constructor shape as `P4w`), with all forty-two propositions fired
   non-vacuously.
@@ -698,7 +698,7 @@ instance pars5AxiomsP5 : Pars5Axioms P5w where
     rcases he with ⟨rfl, rfl⟩
     exact ⟨rfl, rfl⟩
 
-/-! ## Witness theorems (all thirty-eight propositions fire non-vacuously) -/
+/-! ## Witness theorems (all forty-two propositions fire non-vacuously) -/
 
 /-- `godW` satisfies `IsGod` on `P5w` (the base-layer `inItself`/
     `perSeConceived`/`absolutelyInfinite` graphs put only `godW` in). -/
