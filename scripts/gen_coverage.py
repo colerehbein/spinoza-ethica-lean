@@ -99,6 +99,7 @@ SECTION_BY_KIND = [
     ("modal", {
         1: "Modal layer (`Ethica/Pars1/ModalForm.lean`)"}),
     ("model", {
+        0: "Whole-Ethica models (a single world satisfying all five Parts' stacks)",
         1: "Models (`Ethica/Pars1/Models/`)",
         2: "Pars II composition models",
         3: "Pars III models",
