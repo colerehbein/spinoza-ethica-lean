@@ -6464,7 +6464,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "Kernel-checked: 2p32/2p34's `hrefertur` bridge shape holds on `Cw` — the only God-target pair is `(iBody, god)`.",
+      "notes": "Kernel-checked: the `hrefertur` bridge-shape lemma holds on `Cw` (2p32's bridge; 2p34's was DISCHARGED in D48 — its shape fact is retained here as a lemma, now unused by any theorem) — the only God-target pair is `(iBody, god)`.",
       "pars": 2
     },
     {

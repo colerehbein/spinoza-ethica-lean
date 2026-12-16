@@ -6659,8 +6659,10 @@ and no earlier theorem or axiom class constrains it:
 **Conclusion of the experiment.** 1 of 6 distinct bridge shapes
 (`hrefertur`, 1 of 8 occurrences) discharged; the four theorems remain
 **partial** (2p34 still carries `hveritas` + `hadeqRefertur`; 2p33 two
-bridges; 2p35 one; 2p36 two). No theorem added, no theorem count change
-(621), no registry row count change (1339), no new field or axiom. The
+bridges; 2p35 one; 2p36 two). No theorem added by the experiment and no registry row
+added by it (the tree's live totals are 622 theorems / 1340 rows, which
+include the whole-Ethica witness's `ethica_fullStack` and `cmAll_fullStack`
+landed in the same shared checkout), no new field or axiom. The
 obstructions are uniformly *missing register links over unconstrained
 primitives*, not degree (GAP-47) or modality (GAP-33) shortfalls — so a
 future discharge attempt on this cluster needs an owner ruling on
