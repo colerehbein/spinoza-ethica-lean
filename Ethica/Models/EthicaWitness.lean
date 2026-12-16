@@ -69,8 +69,11 @@
     - `Pars5Axioms`: Axioma I fires at `(body, fluid)` (`actio` both,
       `inEodemSubjecto`, `contrarius`, `mutatioFieri body`, cessation), not
       vacuously; Axioma II fires at every `(body, fluid)`-shaped pair
-      (`effectus`), its conclusion definitionally equal to its second
-      antecedent.
+      (`effectus`): its CONSEQUENT field
+      `effectusPotentiaDefiniturPotentiaCausae e c` is definitionally
+      identical to the SECOND ANTECEDENT field
+      `essentiaPerCausaeEssentiamExplicatur e c` (both `e = body ∧ c =
+      fluid`), which is what the instance proof `:= hc` uses.
   VACUOUS on `Ew` (disclosed): `Pars2Axioms` A1', A2', A3' and A5' hold
   through empty antecedents (`Homo`, `Affectus`, `percipitur` are `False` in
   the inherited `Pw` hub — the `Pw` disclosure, carried over); only A4'
