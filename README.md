@@ -3,27 +3,39 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2605.02331-b31b1b.svg)](https://arxiv.org/abs/2605.02331)
 [![DOI](https://zenodo.org/badge/1227587615.svg)](https://doi.org/10.5281/zenodo.20111520)
 
-> **M1 complete, gate PASSED 2026-12-10**; Pars II complete; Pars III in progress.
-> All 36 propositions of Pars I (De Deo) are encoded, and the machine-checked
-> corpus now spans Pars I–III with zero `sorry` and zero `axiom` declarations,
-> every theorem resting only on Lean's three standard logical axioms plus
-> explicit, priced commitments. Counts are **generated, never hand-typed** —
-> the live figures live in `docs/coverage.md` (registry rows, verified
-> incipits, theorems covered) and `docs/axiom-audit.md` (per-theorem axiom
-> footprint). Spinoza's core arc (II, IV, V, VI, VII, X, XIV,
-> XV, XIX, XX) is proved outright; where a *demonstratio* leaps,
-> the leap is a named, priced gap — see the honest-gaps ledger in
-> `docs/gaps.md` and the human-readable gate document
-> `docs/m1-review-package.md`. The M1 gate's eight decisions (D1–D8)
-> have been ruled by the project owner — see `docs/DECISIONS.md` and
-> `docs/m1-gate-pending-decisions.md`. Two kernel-level irreducibility
-> results establish that axioms A12 (Proposition V's
-> identity-from-shared-attribute clause) and A15 (Proposition
-> XIV's universality clause) cannot be derived from stated
-> axioms plus a Della-Rocca-flavoured PSR augmentation. Per-
-> proposition status is tracked in `docs/coverage.md`.
+> **Status — complete: all 259 propositions of the *Ethica* are encoded and
+> machine-checked across the five Parts** (Pars I 36/36 · Pars II 49/49 ·
+> Pars III 59/59 · Pars IV 73/73 · Pars V 42/42). 621 theorems, zero `sorry`,
+> zero `axiom` declarations: every theorem rests only on Lean's three standard
+> logical axioms plus explicit, priced commitments. Of the 259 propositions
+> (see `docs/coverage.md`): 8 propositions proved outright, 248
+> encoded as labelled **PACKAGING** theorems whose demonstratio steps travel
+> as named §5 hypotheses, 2 deferred (1p12, 1p13), 1 blocked on the counting
+> framework (1p9). Counts are **generated, never hand-typed** — the live
+> figures live in `docs/coverage.md` (registry rows, verified incipits,
+> theorems covered), `docs/axiom-audit.md` (per-theorem axiom footprint) and
+> `scripts/relation_inventory.py` (declared fields). Where a *demonstratio*
+> leaps, the leap is a named, priced gap — see the honest-gaps ledger in
+> `docs/gaps.md` and the working protocol in `docs/TRANSPARENCY.md`; the
+> append-only decision log is `docs/DECISIONS.md`.
 >
 > Project lead: Yuki Nakamura.
+
+## Coverage at a glance
+
+| Pars | Propositions | Status |
+|---|---|---|
+| I (*De Deo*) | 36 / 36 | complete (8 proved outright, 1 blocked on counting, 2 deferred) |
+| II (*De natura et origine mentis*) | 49 / 49 | complete |
+| III (*De origine et natura affectuum*) | 59 / 59 | complete (incl. affect definitions I–XLVIII + general definition) |
+| IV (*De servitute humana*) | 73 / 73 | complete (incl. the Appendix, rowed deferred as `4app`) |
+| V (*De potentia intellectus*) | 42 / 42 | complete (closing scholium rowed deferred as `5p42n`) |
+
+Live counts (generated): **621 theorems · 1339 registry rows · 1984 verified
+Latin incipits · 20 definitions · 44 axiom fields · 428 declared fields · 0
+relation-inventory holes**. The corpus is at `main`; CI runs `lake build`, the
+sorry-grep gate, `scripts/axiom_audit.sh --check` and
+`python3 scripts/gen_coverage.py --check`.
 
 ## What this is
 
@@ -98,25 +110,26 @@ or comments.
 ## Organisation
 
 ```
-Ethica.lean                                -- Top-level umbrella
+Ethica.lean                                -- Top-level umbrella (imports every module)
 Ethica/
-└── Pars1/
-    ├── Definitions.lean                  -- Defs I–VIII + EthicaWorld class
-    ├── Axioms.lean                       -- A1–A7 + auxiliary axioms (Section I/II/III)
-    ├── Causation.lean                    -- Cause predicate, A3 / A4 substantive
-    ├── Propositions.lean                 -- Props I–XIV with full proofs
-    ├── ModalForm.lean                    -- S5 modal re-derivation
-    └── Models/
-        ├── SingleSubstance.lean          -- Unit-instance consistency witness
-        ├── TwoSubstance.lean             -- Bennett-line falsifier bench
-        ├── MultiWorld.lean               -- Bridge-axiom witness (modal layer)
-        └── Counterexamples.lean          -- Kernel-level non-derivation witnesses
+├── Pars1/  Definitions · Axioms · Causation · Propositions{,2..7} · AttributeCollapse · Ontology2 · ModalForm
+│           Models/: SingleSubstance · TwoSubstance · MultiWorld · Counterexamples · ExpressionWitness · AttributeCycle
+├── Pars2/  Definitions-in-Ontology · Postulata · Composition · Individuation · Propositions
+│           Models/: HubUnit · PostulateWitness · ReferturWitness · ParallelismBench · IndividuationWitness · GapFillWitness · CloseWitness
+├── Pars3/  Definitions · Propositions
+│           Models/: Witness · AffectusWitness · AversioWitness · ExpressionWitness · ImitatioWitness · UltimaWitness
+├── Pars4/  Definitions · Propositions
+│           Models/: Witness
+└── Pars5/  Definitions (Pars5World + Pars5Axioms) · Propositions
+            Models/: Witness
 texts/
 ├── ethica1_la.txt … ethica5_la.txt       -- Latin per Pars
 └── en_part1_elwes.txt … en_part5_elwes.txt   -- Elwes EN per Pars
 docs/
-├── gaps.md                               -- GAP-N catalogue
-├── coverage.md                           -- Per-proposition status (generated)
+├── gaps.md                               -- GAP-N catalogue (the honest-gaps ledger)
+├── coverage.md                           -- Per-row status (generated)
+├── axiom-audit.md                        -- Per-theorem axiom footprint (generated)
+├── relation-inventory.md                 -- Field vocabulary inventory (generated)
 ├── auxiliary_axioms.md                   -- Section I/II/III register
 ├── DECISIONS.md                          -- Append-only project decision log
 └── TRANSPARENCY.md                       -- Standing "how we work" protocol
