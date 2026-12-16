@@ -5,7 +5,7 @@
 
 > **Status — complete: all 259 propositions of the *Ethica* are encoded and
 > machine-checked across the five Parts** (Pars I 36/36 · Pars II 49/49 ·
-> Pars III 59/59 · Pars IV 73/73 · Pars V 42/42). 621 theorems, zero `sorry`,
+> Pars III 59/59 · Pars IV 73/73 · Pars V 42/42). 622 theorems, zero `sorry`,
 > zero `axiom` declarations: every theorem rests only on Lean's three standard
 > logical axioms plus explicit, priced commitments. Of the 259 propositions
 > (see `docs/coverage.md`): 8 propositions proved outright, 248
@@ -31,7 +31,7 @@
 | IV (*De servitute humana*) | 73 / 73 | complete (incl. the Appendix, rowed deferred as `4app`) |
 | V (*De potentia intellectus*) | 42 / 42 | complete (closing scholium rowed deferred as `5p42n`) |
 
-Live counts (generated): **621 theorems · 1339 registry rows · 1984 verified
+Live counts (generated): **622 theorems · 1340 registry rows · 1984 verified
 Latin incipits · 20 definitions · 44 axiom fields · 428 declared fields · 0
 relation-inventory holes**. The corpus is at `main`; CI runs `lake build`, the
 sorry-grep gate, `scripts/axiom_audit.sh --check` and
