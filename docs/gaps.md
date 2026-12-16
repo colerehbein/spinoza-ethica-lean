@@ -918,6 +918,14 @@ step, not a `refertur` instance); 2p36 is now mechanised (row 2p36,
 is re-priced as the same `hveritas` bridge, no `refertur` re-attempt
 opened.
 
+**§5-discharge note (GAP-67 falsity cluster, D48).** `hrefertur`
+(`refertur i g → InGod i`) is dischargeable from `prop_15_omneInDeo`
+under `[Pars1Axioms Thing]` because `InGod` is unconditional there;
+`prop_234` now discharges it inline (adding `[Pars1Axioms Thing]` to its
+context, disclosed at the theorem and in GAP-67). `prop_232` is outside
+that cluster and retains `hrefertur` unchanged; the *respect* residue
+(GAP-18(b)) and the "eodem modo" blockage are untouched.
+
 **What remains in GAP-18 proper**: the (b) resolution path's *infinite
 ways* dimension — a per-attribute index on the consequence relation
 (`sequiturPerAttr : Attribute → Thing → Prop`) — is untouched: `refertur`
@@ -6423,12 +6431,18 @@ test: per-idea / per-cognition claims; three general machinery steps —
 - **2p34** — `prop_234_omnisIdeaAdequataVera`: **PACKAGING+CONSUMES**
   (dual label). CONSUMES `prop_232_omnesIdeaeVerae` (real call, *per
   propositionem 32 hujus*); the 2p11c step is priced as `hadeqRefertur`
-  (`IdeaAdequata i → refertur i (god hexists)`). This is the step the
+  (`IdeaAdequata i → refertur i (god hexists)`). **§5-DISCHARGE**: the
+  `hrefertur` bridge is discharged from `prop_15_omneInDeo` under
+  `[Pars1Axioms Thing]` and removed from the signature (see the
+  discharge-experiment subsection below); remaining bridges `hveritas`,
+  `hadeqRefertur`. This is the step the
   `Vera` field doc / GAP-34 recorded as unmechanised — now mechanised as
   the priced reference + prop_232's A45-derived agreement, NOT as a
   register tie between `Vera` and `IdeaAdequata`. *absoluta sive adæquata
   et perfecta* is one apposition; `Perfectio` not conjoined (would be
-  inert, L3). Strength: `[Pars2World] [Pars2Comprehension]` (as 2p32).
+  inert, L3). Strength: `[Pars2World] [Pars1Axioms] [Pars2Comprehension]`
+  (as 2p32 — no causal layer; Pars1Axioms only for the discharged
+  `hrefertur` via P15).
 - **2p35** — `prop_235_falsitasInPrivatione`: **PACKAGING** (near-trivial,
   rule 8), one §5 bridge `hprivatio` stating `Falsa i ↔ ¬ IdeaAdequata i`.
   CROSS-REFERENCE: 2p33 cited, `prop_233` NOT called (its conclusion does
@@ -6545,3 +6559,152 @@ fields, 0 holes). Registry 1270 → 1339 rows (10 propositions, 5 deferred,
 `CloseWitness.lean`, 10 in `Propositions.lean`). Rows 2p28–2p31 /
 2p33–2p37 / 2p42 status `partial` (the §5 bridges named at each row).
 Part II now has all 49 propositions mechanised.
+
+
+### §5-discharge experiment — the P2p33–P2p36 falsity cluster (D48)
+
+**Question asked.** For each of the four propositions' §5 bridges, can the
+bridge's statement be proved from the existing declared vocabulary, the
+declared axioms (`Pars1Axioms`, `Pars2Axioms`, `Pars2Comprehension`,
+`CausalAxioms`) and earlier theorems only — no new axioms, no new §5
+hypotheses? (A bridge occurrence on `hexists : ∃ g, IsGod g` is the
+standing 1p11 existence hypothesis threaded everywhere, not a GAP-67
+bridge; it is unchanged.)
+
+**Bridge inventory (8 occurrences, 6 distinct shapes).**
+
+| prop | bridge (as declared) | status |
+|------|----------------------|--------|
+| 2p33 | `hveritas : Idea i → InGod hexists i → agreement → Vera i` | NOT provable |
+| 2p33 | `hcontra : Idea e → formaFalsitatis e → ¬ Vera e` | NOT provable |
+| 2p34 | `hrefertur : IsGod g → refertur i g → InGod hexists i` | **DISCHARGED** |
+| 2p34 | `hveritas` (same shape) | NOT provable |
+| 2p34 | `hadeqRefertur : Idea i → IdeaAdequata i → refertur i (god hexists)` | NOT provable |
+| 2p35 | `hprivatio : Idea i → (Falsa i ↔ ¬ IdeaAdequata i)` | NOT provable |
+| 2p36 | `hveritas` (same shape) | NOT provable |
+| 2p36 | `hbridge : sequiturAbsolutaNatura x → Cause (god hexists) x` (prop_29's own bridge) | NOT provable |
+
+**The one discharge — `hrefertur` (2p34).** Its conclusion
+`InGod hexists i` is not tied to `refertur`; rather it is unconditional:
+`prop_15_omneInDeo` (`Ethica/Pars1/Propositions2.lean`, stated at
+`[EthicaWorld Thing] [Pars1Axioms Thing]`) proves `∀ x, InGod hexists x`.
+So the bridge is `fun _ _ _ _ => prop_15_omneInDeo hexists _`: proved
+inline and removed from `prop_234`'s signature. **Cost disclosed**:
+`[Pars1Axioms Thing]` is added to the section (`CausalAxioms` is still
+not needed); the theorem is therefore no longer stated at bare
+`[Pars2World Thing]`. This is a restriction of the theorem's class
+context (the price of calling P15), not a new axiom, field, or register
+tie; flagged for the owner as the exact trade made. The same discharge is
+available for `prop_232_omnesIdeaeVerae`'s `hrefertur` under
+`[Pars1Axioms Thing]`; prop_232 is OUTSIDE this cluster and left
+unchanged (its witness and GAP-18 M3 note still describe it).
+
+**Obstructions (not faked; no axiom added).** Every remaining bridge's
+conclusion head is an **unconstrained primitive** of the declared worlds,
+and no earlier theorem or axiom class constrains it:
+
+- `hveritas` (2p33, 2p34, 2p36): `Vera : Thing → Prop` is a `Pars2World`
+  field with no constraint ("vocabulary, no constraint", Ontology doc).
+  A45 ties only `objContinetur` and `ideaOf`; `IdeaAdequata` unfolds to
+  `Idea ∧ intrinsecasVeraeIdeae`, also unconstrained. No theorem in
+  Pars I–II concludes `Vera i` except through this bridge. **Genuine
+  missing register link** — a truth-predicate tie
+  (`InGod + agreement → Vera`, or `truth` defined from agreement), not a
+  GAP-47 degree and not a GAP-33 modal claim. Minimal candidate (owner
+  decision, NOT adopted): a Section III axiom field
+  `ax_veritas_of_inGod_agreement` (the §6 promotion of this exact
+  bridge; A-candidate). Note the bridge's `InGod` scope is what keeps
+  A45's universal agreement from making every idea true.
+- `hcontra` (2p33): `formaFalsitatis : Thing → Prop` and `Vera` are both
+  unconstrained `Pars2World` fields; no register statement relates them
+  (disclosed in both field docs). A45 is irrelevant (it concerns
+  `objContinetur`/`ideaOf`). **Genuine missing register link**; minimal
+  candidate (owner decision, NOT adopted): `formaFalsitatis e → ¬ Vera e`
+  as a register tie (A-candidate). Even `hprivatio`-style ties do not
+  yield it without a `formaFalsitatis`/`Falsa` link, which prose already
+  disclaims.
+- `hadeqRefertur` (2p34): `refertur : Thing → Thing → Prop` is an
+  unconstrained base-layer `EthicaWorld` field (D24: deliberately not a
+  `def` over `InGod`). No theorem concludes `refertur i g`; only
+  premises use it (`prop_228`, `prop_232`, `prop_234`). The 2p11c
+  *in Deo quatenus mentis essentiam constituit* would need the quatenus
+  respect (GAP-18(b), a third parameter the binary relation lacks), or a
+  new tie (e.g. `IdeaAdequata i → refertur i (god hexists)`). **Genuine
+  missing register link**, distinct from GAP-18(b)'s respect only in
+  not needing its full machinery; minimal candidate (owner decision,
+  NOT adopted): an `IdeaAdequata → refertur` register tie or a definition
+  of the reference for adequate ideas.
+- `hprivatio` (2p35): `Falsa : Thing → Prop` is an unconstrained
+  `Pars2World` field and `IdeaAdequata` unfolds to `Idea ∧
+  intrinsecasVeraeIdeae` with `intrinsecasVeraeIdeae` unconstrained; the
+  Ontology doc's own reconciliation says identifying `Falsa` with
+  `¬ IdeaAdequata` "would assert 2p35 by abbreviation" and refused it.
+  **Genuine missing register link** — no definitional derivation exists;
+  minimal candidate (owner decision, NOT adopted): the equivalence as a
+  register tie/axiom (the §6 promotion of this bridge; A-candidate), or
+  defining `Falsa` from `IdeaAdequata` (which would make 2p35 true by
+  abbreviation — the option the register already rejected, disclosed).
+- `hbridge` (2p36): this is `prop_29_allDeterminedByDivineNature`'s own
+  bridge (GAP-21 family), not a new 2p36 bridge. `sequiturAbsolutaNatura`
+  is constrained only in the direction `caditIntellectumInfinitum x →
+  sequiturAbsolutaNatura x` (A27), and `Cause` is constrained only by
+  `Cause c e → intelligibleThrough e c` (ax4); nothing forces
+  `sequiturAbsolutaNatura → Cause (god hexists)`. `prop_25` and
+  `prop_29` take the same `hbridge`. **Missing register link (GAP-21)**,
+  not GAP-47/GAP-33; minimal candidate (owner decision, NOT adopted):
+  the GAP-21 identification `sequiturAbsolutaNatura x → Cause (god
+  hexists) x` as a Section III field (already tracked as a candidate in
+  GAP-21/the auxiliary-axiom register path).
+
+**Conclusion of the experiment.** 1 of 6 distinct bridge shapes
+(`hrefertur`, 1 of 8 occurrences) discharged; the four theorems remain
+**partial** (2p34 still carries `hveritas` + `hadeqRefertur`; 2p33 two
+bridges; 2p35 one; 2p36 two). No theorem added, no theorem count change
+(621), no registry row count change (1339), no new field or axiom. The
+obstructions are uniformly *missing register links over unconstrained
+primitives*, not degree (GAP-47) or modality (GAP-33) shortfalls — so a
+future discharge attempt on this cluster needs an owner ruling on
+promoting a tie (or defining a predicate), not a lemma-proving effort.
+
+---
+
+## GAP-68 — NOTE (not a gap): whole-Ethica consistency witness
+
+**Location**: `Ethica/Models/EthicaWitness.lean`,
+`ethica_fullStack` (registered `cmAll_fullStack`, bucket `model`/`pars: 0`).
+
+**Issue (answered, not a gap)**: whether the five Parts' axiom stacks are
+jointly satisfiable on ONE world. Before this file the answer was not
+exhibited: the Pars II witnesses carry the Pars I/II stack without a Pars
+III–V World layer, and the Pars V witness `P5w` carries the World chain with
+`Pars5Axioms` only (its widened `eternal` falsifies
+`Pars1Axioms.ax_eternal_iff_involvesExistence`).
+
+**Result (kernel-checked)**: the 7-element finite type `Ew` (the `Pw`
+universe re-instated on a fresh type) satisfies the full World chain
+(`EthicaWorld` → `Pars2World` → `Pars3World` → `Pars4World` → `Pars5World`)
+and all eight classes jointly: `Pars1Axioms ∧ CausalAxioms ∧ Pars2Axioms ∧
+Pars2Comprehension ∧ Pars2Individuation ∧ Pars2Postulata ∧ Pars4Axioms ∧
+Pars5Axioms`. No contradiction between any two Parts' axiom classes was
+found.
+
+**Disclosures (L2/L2b)**: the Pars I/II layer is the `Pw` graph profile (the
+`Pars2Axioms` fields A1', A2', A3' and A5' are vacuous there, only A4' is
+non-vacuous; `Pars2Individuation` is trivially functional because `ideaOf` is
+constant). The Pars III/IV/V layers are near-minimal: `Pars3World` 94 of 96
+fields `False`, `Pars4World` 150 of 152, `Pars5World` 86 of 92; the inhabited
+ones are `destruit`/`inEodemSubjecto` (Pars III), `potentior`/`contrarius`
+(Pars IV) and `actio`/`mutatioFieri`/`desinuntContrariaeEsse`/`effectus`/
+`essentiaPerCausaeEssentiamExplicatur`/`effectusPotentiaDefiniturPotentiaCausae`
+(Pars V). `Pars2Postulata` all six fire non-vacuously; `Pars4Axioms` fires for
+every singular thing via the `nextE` cycle; `Pars5Axioms` fire at
+`(body, fluid)`. This is a SATISFIABILITY certificate for the axiom stacks,
+not a model of the propositions: no Part I–V proposition is fired on `Ew`, and
+the existing Part-by-Part witnesses remain the non-vacuity record.
+
+**Excluded**: the modal layer (`ModalEthicaWorld`/`ModalEthicaAxioms` in
+`Ethica/Pars1/ModalForm.lean`) — a separate sealed experiment over a
+world-indexed universe — is NOT folded in. `StatedAxioms` (the demotion-bench
+register) is not instantiated.
+
+**Status**: ✅ closed as a note. Registry 1339 → 1340; theorems 621 → 622.

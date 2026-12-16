@@ -68,7 +68,10 @@
     `hduratioC`, `hcommunisC`, `hveritasC`, `hcontraC`, `hreferturC`,
     `hadeqReferturC`, `hprivatioC`, `hbridgeC`, `hD2C`, `hkindsPrimiC`,
     `hkindsSecTertC`, `hdocentC`, `hprimiC` — the exact shapes of the ten
-    theorems' priced hypotheses;
+    theorems' priced hypotheses (`hreferturC` is retained as the
+    GAP-67 bridge-shape fact; `prop_234` no longer takes it as a
+    hypothesis — discharged via `prop_15_omneInDeo` under
+    `[Pars1Axioms Thing]`, disclosed at the theorem);
   - `witness_228`, `witness_229`, `witness_230`, `witness_231`,
     `witness_233`, `witness_234`, `witness_235`, `witness_236`,
     `witness_237`, `witness_242` — the ten theorems fire and their
@@ -535,7 +538,7 @@ theorem witness_233 :
 
 theorem witness_234 :
     Vera Cw.iBody :=
-  prop_234_omnisIdeaAdequataVera hexistsC hreferturC hveritasC
+  prop_234_omnisIdeaAdequataVera hexistsC hveritasC
     hadeqReferturC Cw.iBody idea_iBody ⟨idea_iBody, rfl⟩
 
 theorem witness_235 :

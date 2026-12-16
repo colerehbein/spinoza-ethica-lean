@@ -3120,7 +3120,8 @@ end prop_233
 /-! ### Propositio II.34 — every adequate idea in us is true -/
 
 section prop_234
-variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
+variable {Thing : Type u} [Pars2World Thing] [Pars1Axioms Thing]
+  [Pars2Comprehension Thing]
 
 /-- **Prop. II.34** — every idea which in us is absolute, or adequate and
     perfect, is true (registry row 2p34).
@@ -3150,6 +3151,23 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
     `hadeqRefertur` + the A45-derived agreement inside `prop_232`, NOT as
     a register tie between `Vera` and `IdeaAdequata`.
 
+    **§5-DISCHARGE (GAP-67 falsity cluster, P2p33–P2p36).** The
+    `hrefertur` bridge
+    (`∀ i g, IsGod g → refertur i g → InGod hexists i`) is **DISCHARGED**:
+    its conclusion is unconditional `InGod hexists i`, which is
+    `prop_15_omneInDeo` (`Ethica/Pars1/Propositions2.lean`) under
+    `[Pars1Axioms Thing]` — so the bridge is proved inline
+    (`fun _ _ _ _ => prop_15_omneInDeo hexists _`) and removed from the
+    signature. **Cost disclosed**: `[Pars1Axioms Thing]` is added to the
+    section (the causal layer is still NOT needed: `CausalAxioms` is not
+    required), so the theorem is no longer stated at bare
+    `[Pars2World Thing]`; the class-context restriction is the price of
+    using P15. The remaining bridges are `hveritas` (the truth predicate
+    `Vera` is an unconstrained `Pars2World` field) and `hadeqRefertur`
+    (the relation `refertur` is an unconstrained `EthicaWorld` field);
+    both stay priced. **NOT a promotion**: no field, no axiom, no register
+    tie is added — only an existing earlier theorem is called.
+
     **NOT carried (disclosed).** *absoluta sive adæquata et perfecta* is
     ONE apposition (sive): D4's EXPLICATIO says the adequate idea is
     considered *in se sine relatione ad objectum* (the *absoluta*) and has
@@ -3163,19 +3181,21 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
     reference of the idea to God; L5).
     **NAME VS CONCLUSION (L11)**: the name states that every adequate idea
     is true; the conclusion is `Vera i`. **Strength**: stated at
-    `[Pars2World Thing] [Pars2Comprehension Thing]` — as 2p32, the causal
-    layer is not needed. No scholium or corollary at 2p34 (verified).
-    Registry row 2p34. -/
+    `[Pars2World Thing] [Pars1Axioms Thing] [Pars2Comprehension Thing]` —
+    as 2p32, the causal layer is not needed; `[Pars1Axioms Thing]` is
+    required only for the discharged `hrefertur` (P15). No scholium or
+    corollary at 2p34 (verified). Registry row 2p34. -/
 theorem prop_234_omnisIdeaAdequataVera
     (hexists : ∃ g : Thing, IsGod g)
-    (hrefertur : ∀ i g : Thing, IsGod g → refertur i g → InGod hexists i)
     (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
       (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
     (hadeqRefertur : ∀ i : Thing, Idea i → IdeaAdequata i →
       refertur i (god hexists))
     (i : Thing) (hi : Idea i) (hAd : IdeaAdequata i) :
     Vera i :=
-  (prop_232_omnesIdeaeVerae hexists hrefertur hveritas i (god hexists)
+  (prop_232_omnesIdeaeVerae hexists
+    (fun _ _ _ _ => prop_15_omneInDeo hexists _)
+    hveritas i (god hexists)
     (god_isGod hexists) hi (hadeqRefertur i hi hAd)).1
 
 end prop_234

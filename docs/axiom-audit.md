@@ -8,6 +8,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 
 | Theorem | Depends on axioms |
 | --- | --- |
+| `Ethica.Models.EthicaWitness.ethica_fullStack` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.Modal.prop_19_god_eternal_iff_necExists` | (none) |
 | `Ethica.Pars1.Modal.prop_19_god_necExists` | (none) |
 | `Ethica.Pars1.Modal.prop_1_priority` | (none) |
@@ -261,7 +262,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_231_durationisRerumSingulariumInadaequata` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_232_omnesIdeaeVerae` | Classical.choice |
 | `Ethica.Pars2.prop_233_nihilPositivumFalsitatis` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars2.prop_234_omnisIdeaAdequataVera` | Classical.choice |
+| `Ethica.Pars2.prop_234_omnisIdeaAdequataVera` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_235_falsitasInPrivatione` | (none) |
 | `Ethica.Pars2.prop_236_ideaeInadaequataeEademNecessitate` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_237_communeNonConstituitEssentiam` | propext, Classical.choice, Quot.sound |
