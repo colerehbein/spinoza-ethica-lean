@@ -58,3 +58,6 @@ import Ethica.Pars4.Models.Witness
 import Ethica.Pars5.Definitions
 import Ethica.Pars5.Propositions
 import Ethica.Pars5.Models.Witness
+
+-- Whole-Ethica consistency witness (one finite world satisfying all five Parts' axiom stacks)
+import Ethica.Models.EthicaWitness
