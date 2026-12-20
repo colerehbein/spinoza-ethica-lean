@@ -1560,6 +1560,19 @@ promoted at M2 start (DECISIONS D9 — its trigger had fired); the
 A37-candidate itself stays §5-priced per this ruling, which is
 unaffected by the promotion.
 
+**§5-discharge sweep (2026-12-20, GAP-70/D50).** The derivability
+above is now EXECUTED: `hdetcover` is proved inline from the
+`CausalAxioms` field `ax_inGod_under_infinite_intellect`
+(`[CausalAxioms Thing]` extends `Pars1Axioms`, so `prop_15_omneInDeo`
+supplies `InGod` for every thing, and the antecedent is discarded) and
+removed from `prop_26_determinedByGod`,
+`prop_26_notSelfDetermining` and `prop_27_noUndeterminedEffect`. No
+new import, field, axiom or class context is added (Propositions5
+already imports Pars1.Propositions2 and the section already has
+`[CausalAxioms Thing]`). This supersedes D7's "keep" for this bridge
+only; the `hbridge` (GAP-21) half of all three rows stays priced and
+the rows stay partial. Registry rows 1p26/1p26b/1p27 lose GAP-31.
+
 ---
 
 ## GAP-32 — P28's finite-mode route: coverage, identification, and the Init.WF regress machinery
@@ -6741,3 +6754,36 @@ row, theorem, or axiom was added. Also recorded in the same audit:
 wording was corrected (no new row); `Contingens` is an exact-name
 collision across `Ethica.Pars4` and `Ethica.Pars1.Modal` with distinct
 namespaces/layers (reconciled, not renamed).
+
+---
+
+## GAP-70 — §5-discharge sweep across the 248 partial theorems (D50)
+
+**Question.** For every §5 bridge hypothesis on the 248 partial
+proposition rows (475 hypothesis occurrences, 350 distinct shapes),
+can its conclusion be proved from the declared axioms, definitions
+and earlier theorems without adding any axiom, field or §5
+hypothesis?
+
+**Inventory.** 475 bridge occurrences across 231 of the 248 partial
+rows (the other 17 carry no bridge hypothesis; premises such as
+`¬ ∃ s, Attribute x s` are not bridges). The sweep found these
+provable/redundant classes and discharged them cluster by cluster:
+
+- **Pars I causal-coverage (`hdetcover`)** — `prop_26_determinedByGod`
+  (row 1p26), `prop_26_notSelfDetermining` (1p26b),
+  `prop_27_noUndeterminedEffect` (1p27): `∀ x, (∃ c, Cause c x) →
+  caditIntellectumInfinitum x` is proved inline from
+  `CausalAxioms.ax_inGod_under_infinite_intellect` +
+  `prop_15_omneInDeo` under the section's existing
+  `[CausalAxioms Thing]` (extends `Pars1Axioms`); no context cost.
+  The `hbridge` (GAP-21) member of each row stays priced.
+
+All remaining bridge shapes are **not provable** from the declared
+register: their conclusion heads are unconstrained primitives of the
+Part's World class (or a missing register tie / a negated existential
+over such), and no axiom field or earlier theorem constrains them in
+the needed direction. They are left priced, listed by class below
+(obstruction = genuine missing register link, not GAP-47 degree or
+GAP-33 modality unless noted). This section is updated as each
+cluster lands; the final inventory is at the end.

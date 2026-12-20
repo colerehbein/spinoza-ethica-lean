@@ -1190,10 +1190,9 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-21",
-        "GAP-31"
+        "GAP-21"
       ],
-      "notes": "`prop_26_determinedByGod` (`Propositions5.lean`) — first half: whatever is determined (to act) was necessarily so determined by God. Encoding: 'x is determined' as `∃ c, Cause c x` (the Def. VII 'ab alio determinatur' cluster via `Cause`; the action-specificity 'ad aliquid operandum' is agency territory — GAP-9). Route: the P16 Corollary I machinery (A27 + the GAP-21 explicit `hbridge`, reused from `prop_16c1_efficientCause`) entered through the determination-coverage bridge `hdetcover` (`∃ c, Cause c x → caditIntellectumInfinitum x`) — GAP-31, A37-candidate: the GAP-24 `hcover` pattern priced from the antecedent, so P29's stronger unconditional claim is not preempted. The demonstratio's own route runs through P25 + P16 (the determiner is positive; God is the efficient cause of its essence and existence). Second half registered as row 1p26b."
+      "notes": "`prop_26_determinedByGod` (`Propositions5.lean`) — first half: whatever is determined (to act) was necessarily so determined by God. Encoding: 'x is determined' as `∃ c, Cause c x` (the Def. VII 'ab alio determinatur' cluster via `Cause`; the action-specificity 'ad aliquid operandum' is agency territory — GAP-9). Route: the P16 Corollary I machinery (A27 + the GAP-21 explicit `hbridge`, reused from `prop_16c1_efficientCause`) entered through the determination-coverage bridge `hdetcover` (`∃ c, Cause c x → caditIntellectumInfinitum x`) — GAP-31, A37-candidate: the GAP-24 `hcover` pattern priced from the antecedent, so P29's stronger unconditional claim is not preempted. The demonstratio's own route runs through P25 + P16 (the determiner is positive; God is the efficient cause of its essence and existence). Second half registered as row 1p26b. **§5-DISCHARGE (sweep, 2026-12-20)**: `hdetcover` is DISCHARGED — proved inline from `CausalAxioms.ax_inGod_under_infinite_intellect` + `prop_15_omneInDeo` under the section's existing `[CausalAxioms Thing]` (which extends `Pars1Axioms`) and removed from the signature; no new import, field, axiom or class context. `hbridge` (GAP-21) stays priced. GAP-31 closed for this row."
     },
     {
       "id": "1p26b",
@@ -1209,10 +1208,9 @@
       },
       "status": "partial",
       "gaps": [
-        "GAP-21",
-        "GAP-31"
+        "GAP-21"
       ],
-      "notes": "Audit half (the 1p15b pattern): the self-determination half of Prop. XXVI — what is not determined by God cannot determine itself. `prop_26_notSelfDetermining` (`Propositions5.lean`): `¬ Cause (god hexists) x → ¬ Cause x x`, derived from the first half by instantiating the determination witness with `x` itself (`hdet := ⟨x, hself⟩`) — the demonstratio's own reductio ('si res quæ a Deo determinata non est, se ipsam determinare posset, prima pars hujus falsa esset'). Flattening caveat: self-determination is encoded as `Cause x x` over the same thing-pair; nothing forces `Cause` irreflexive — P28's 'alia causa' otherness clause is the GAP-22 family. Registered separately for the coverage audit, not a Spinozistic corollary."
+      "notes": "Audit half (the 1p15b pattern): the self-determination half of Prop. XXVI — what is not determined by God cannot determine itself. `prop_26_notSelfDetermining` (`Propositions5.lean`): `¬ Cause (god hexists) x → ¬ Cause x x`, derived from the first half by instantiating the determination witness with `x` itself (`hdet := ⟨x, hself⟩`) — the demonstratio's own reductio ('si res quæ a Deo determinata non est, se ipsam determinare posset, prima pars hujus falsa esset'). Flattening caveat: self-determination is encoded as `Cause x x` over the same thing-pair; nothing forces `Cause` irreflexive — P28's 'alia causa' otherness clause is the GAP-22 family. Registered separately for the coverage audit, not a Spinozistic corollary. **§5-DISCHARGE (sweep, 2026-12-20)**: `hdetcover` is DISCHARGED — proved inline from `CausalAxioms.ax_inGod_under_infinite_intellect` + `prop_15_omneInDeo` under the section's existing `[CausalAxioms Thing]` (which extends `Pars1Axioms`) and removed from the signature; no new import, field, axiom or class context. `hbridge` (GAP-21) stays priced. GAP-31 closed for this row."
     },
     {
       "id": "1p27",
@@ -1229,10 +1227,9 @@
       "status": "partial",
       "gaps": [
         "GAP-21",
-        "GAP-25",
-        "GAP-31"
+        "GAP-25"
       ],
-      "notes": "`prop_27_noUndeterminedEffect` (`Propositions5.lean`). The demonstratio is one line — 'patet ex axiomate tertio' — but the base-layer A3 is a `True` placeholder (row 1a3), so the mechanised content is the A3-second-clause side ('si nulla detur determinata causa, impossibile est ut effectus sequatur'): no effect of a determined thing escapes the divine determination — `∀ x y, Cause x y → Cause (god hexists) y`, under the same hypothesis set as P26 (`hbridge` — GAP-21; `hdetcover` — GAP-31, A37-candidate). The statement is the strongest form the hypotheses deliver: since P26's machinery makes every caused thing God-determined, the literal antecedent is absorbed — no weaker conditional with a dead antecedent is faked. NOT carried: the literal 'se ipsam indeterminatam reddere' — self-modification of one's determination status needs state/duration machinery the base layer lacks (the GAP-25 family); the necessitation reading of the A3 citation is the modal-layer substantive A3 (GAP-7). Under P18's immanence reading an effect of a determined thing is a state of it, so 'renders itself undetermined' would have to produce exactly an un-divinely-determined effect — the case ruled out."
+      "notes": "`prop_27_noUndeterminedEffect` (`Propositions5.lean`). The demonstratio is one line — 'patet ex axiomate tertio' — but the base-layer A3 is a `True` placeholder (row 1a3), so the mechanised content is the A3-second-clause side ('si nulla detur determinata causa, impossibile est ut effectus sequatur'): no effect of a determined thing escapes the divine determination — `∀ x y, Cause x y → Cause (god hexists) y`, under the same hypothesis set as P26 (`hbridge` — GAP-21; `hdetcover` — GAP-31, A37-candidate). The statement is the strongest form the hypotheses deliver: since P26's machinery makes every caused thing God-determined, the literal antecedent is absorbed — no weaker conditional with a dead antecedent is faked. NOT carried: the literal 'se ipsam indeterminatam reddere' — self-modification of one's determination status needs state/duration machinery the base layer lacks (the GAP-25 family); the necessitation reading of the A3 citation is the modal-layer substantive A3 (GAP-7). Under P18's immanence reading an effect of a determined thing is a state of it, so 'renders itself undetermined' would have to produce exactly an un-divinely-determined effect — the case ruled out. **§5-DISCHARGE (sweep, 2026-12-20)**: `hdetcover` is DISCHARGED — proved inline from `CausalAxioms.ax_inGod_under_infinite_intellect` + `prop_15_omneInDeo` under the section's existing `[CausalAxioms Thing]` (which extends `Pars1Axioms`) and removed from the signature; no new import, field, axiom or class context. `hbridge` (GAP-21) stays priced. GAP-31 closed for this row."
     },
     {
       "id": "1p28",

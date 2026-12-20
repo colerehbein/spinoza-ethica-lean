@@ -198,6 +198,19 @@ open EthicaWorld CausalWorld
     on `x` directly, which is the same order-of-reasons → causes
     identification at the level of the determined thing.
 
+    **§5-DISCHARGE (sweep).** `hdetcover` (`∀ x, (∃ c, Cause c x) →
+    caditIntellectumInfinitum x`) is **DISCHARGED**: under this
+    section's `[CausalAxioms Thing]` (which extends `Pars1Axioms`)
+    the A31 field `CausalAxioms.ax_inGod_under_infinite_intellect`
+    composed with `prop_15_omneInDeo` proves its conclusion
+    unconditionally (the antecedent is discarded); the bridge is
+    proved inline and removed from `prop_26_determinedByGod`'s
+    signature (and from `prop_26_notSelfDetermining` and
+    `prop_27_noUndeterminedEffect`, which share it). No new import,
+    field, axiom or class context is added — `Propositions5` already
+    imports `Pars1.Propositions2` and the section already carries
+    `[CausalAxioms Thing]`. The text premise `hdet` is retained.
+
     The *self-determination* half ("quæ a Deo non est determinata,
     non potest se ipsam ad operandum determinare") is registered
     separately as row 1p26b (`prop_26_notSelfDetermining`) — the
@@ -205,11 +218,12 @@ open EthicaWorld CausalWorld
 theorem prop_26_determinedByGod (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hdetcover : ∀ x : Thing, (∃ c : Thing, Cause c x) →
-      caditIntellectumInfinitum x)
     (x : Thing) (hdet : ∃ c : Thing, Cause c x) :
     Cause (god hexists) x :=
-  prop_16c1_efficientCause hexists hbridge x (hdetcover x hdet)
+  prop_16c1_efficientCause hexists hbridge x
+    ((fun (_ : ∃ c : Thing, Cause c x) =>
+      CausalAxioms.ax_inGod_under_infinite_intellect hexists x
+        (prop_15_omneInDeo hexists x)) hdet)
 
 /-- Prop. XXVI — the *self-determination* half (audit row 1p26b, the
     1p15b pattern).
@@ -224,7 +238,9 @@ theorem prop_26_determinedByGod (hexists : ∃ g : Thing, IsGod g)
     instance of `∃ c, Cause c x`. The *demonstratio*'s reductio
     ("si res quæ a Deo determinata non est, se ipsam determinare
     posset, prima pars hujus falsa esset") is exactly this
-    instantiation.
+    instantiation. Its shared `hdetcover` hypothesis is **DISCHARGED**
+    in the §5 sweep together with `prop_26_determinedByGod`'s (proved
+    inline from A31 + P15; no new context cost).
 
     Flattening caveat: self-determination is encoded as `Cause x x`
     over the same thing-pair; nothing in the register forces `Cause`
@@ -234,11 +250,9 @@ theorem prop_26_determinedByGod (hexists : ∃ g : Thing, IsGod g)
 theorem prop_26_notSelfDetermining (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hdetcover : ∀ x : Thing, (∃ c : Thing, Cause c x) →
-      caditIntellectumInfinitum x)
     (x : Thing) (hnotgod : ¬ Cause (god hexists) x) : ¬ Cause x x :=
   fun hself =>
-    hnotgod (prop_26_determinedByGod hexists hbridge hdetcover x
+    hnotgod (prop_26_determinedByGod hexists hbridge x
       ⟨x, hself⟩)
 
 end prop_26
@@ -258,8 +272,11 @@ open EthicaWorld CausalWorld
     a particular way, cannot render itself unconditioned".
 
     **Explicit-hypothesis form (gaps.md §5)**; same hypothesis set as
-    `prop_26_determinedByGod` (`hbridge` — GAP-21; `hdetcover` —
-    GAP-31, A37-candidate).
+    `prop_26_determinedByGod` (`hbridge` — GAP-21; `hdetcover` was
+    GAP-31, now **DISCHARGED** in the §5 sweep — proved inline from
+    `CausalAxioms.ax_inGod_under_infinite_intellect` + `prop_15_omneInDeo`
+    and removed from the signature at `[CausalAxioms Thing]`; no
+    context cost).
 
     **Encoding choice (justified)**: the *demonstratio* is one line —
     *patet ex axiomate tertio* — but the base-layer A3 is a `True`
@@ -286,10 +303,8 @@ open EthicaWorld CausalWorld
 theorem prop_27_noUndeterminedEffect (hexists : ∃ g : Thing, IsGod g)
     (hbridge : ∀ x : Thing, sequiturAbsolutaNatura x →
       Cause (god hexists) x)
-    (hdetcover : ∀ x : Thing, (∃ c : Thing, Cause c x) →
-      caditIntellectumInfinitum x)
     (x y : Thing) (hcause : Cause x y) : Cause (god hexists) y :=
-  prop_26_determinedByGod hexists hbridge hdetcover y ⟨x, hcause⟩
+  prop_26_determinedByGod hexists hbridge y ⟨x, hcause⟩
 
 end prop_27
 

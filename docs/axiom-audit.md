@@ -87,9 +87,9 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars1.prop_25_essenceCause` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_25c` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_25c_modiExprimunt` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars1.prop_26_determinedByGod` | Classical.choice |
-| `Ethica.Pars1.prop_26_notSelfDetermining` | Classical.choice |
-| `Ethica.Pars1.prop_27_noUndeterminedEffect` | Classical.choice |
+| `Ethica.Pars1.prop_26_determinedByGod` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_26_notSelfDetermining` | propext, Classical.choice, Quot.sound |
+| `Ethica.Pars1.prop_27_noUndeterminedEffect` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_excludes` | Classical.choice |
 | `Ethica.Pars1.prop_28_finiteIsMode` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars1.prop_28_notWellFounded` | propext, Classical.choice, Quot.sound |
