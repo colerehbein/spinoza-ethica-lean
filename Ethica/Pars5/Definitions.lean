@@ -155,7 +155,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       relation on mind and affect); the demonstratio's 2p21 step (the
       idea differs from the affect only by reason) is priced in the
       bridge. Consumed by `prop_503`. Vocabulary, no constraint. Registry
-      row ont5-claramDistinctamIdeamFormat. -/
+      row ont5-claramDistinctamIdeamFormat.
+
+      **Reconciled (L4) with `clarumDistinctumConceptumFormat`** (row ont5-clarumDistinctumConceptumFormat): distinct fields — P5p3's *ideam* vs P5p4's *conceptum*; kept apart, no register identification. -/
   claramDistinctamIdeamFormat : Thing → Thing → Prop
 
   /-- `desinitEssePassio m a` : "affect `a` ceases (for mind `m`) to be
@@ -255,7 +257,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       demonstratio's 2p17 route (the thing is regarded as absent because
       the body is affected by another affect excluding its existence) is
       priced in the bridge. Consumed by `prop_507`. Vocabulary, no
-      constraint. Registry row ont5-utAbsentemContemplatur. -/
+      constraint. Registry row ont5-utAbsentemContemplatur.
+
+      **Reconciled (L4) with Pars II's `utPraesensContemplatur`** (row ont2-utPraesensContemplatur): distinct fields, no register tie — absent vs present-to-self regarding, anchors 5p7 vs 2p17/2p17c; same `contemplari` family. (This row already records distinctness from `imaginatur` and the Pars IV temporal-imagination fields.) -/
   utAbsentemContemplatur : Thing → Thing → Prop
 
   /-- `idemSemperManet a` : "affect `a` stays always the same" —
@@ -340,7 +344,9 @@ class Pars5World (Thing : Type u) extends Pars4World Thing where
       `causaPerAccidens`: distinct field, no register statement ties
       them; the Part I `Cause` lives on the other world and is not tied.
       Used in the stated Axioma II. Vocabulary, no constraint. Registry
-      row ont5-effectus. -/
+      row ont5-effectus.
+
+      **Reconciled (L4) with Pars II's `Affectus`** (row ont2-Affectus): distinct — *effectus* (effect, binary relation here) vs *affectus* (affect, unary predicate); different words, arity and anchor, no register tie. -/
   effectus : Thing → Thing → Prop
 
   /-- `essentiaPerCausaeEssentiamExplicatur e c` : "the essence of `e`

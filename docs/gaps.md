@@ -6710,3 +6710,34 @@ world-indexed universe — is NOT folded in. `StatedAxioms` (the demotion-bench
 register) is not instantiated.
 
 **Status**: ✅ closed as a note. Registry 1339 → 1340; theorems 621 → 622.
+
+---
+
+## GAP-69 — NOTE (not a gap): suspected same-stem vocabulary duplicates flagged (owner decision)
+
+**Location**: `docs/vocabulary-audit.md`; rows `ont2-confusa` /
+`ont3-ideaConfusa` and `ont2-Falsa` / `ont4-ideaFalsa`.
+
+**Issue**: Two same-stem pairs have identical Lean signatures
+(`Thing → Prop`) and identical English glosses, differing only in
+anchor/consumer:
+
+- `confusa` (`Ethica.Pars2.confusa`, 2p28/2p35/2p36) vs `ideaConfusa`
+  (`Ethica.Pars3.ideaConfusa`, 3d affectuum generalis definitio). Both
+  mean "is a confused idea"; `Pars3World` inherits `confusa` from
+  `Pars2World`, so both are in scope together at Pars III.
+- `Falsa` (`Ethica.Pars2.Falsa`, 2p33/2p35) vs `ideaFalsa`
+  (`Ethica.Pars4.ideaFalsa`, 4p1). Both mean "is a false idea";
+  `Pars4World` inherits `Falsa`, so both are in scope together at Pars IV.
+
+No register statement ties either pair; the separation is anchor/consumer
+only (`prop_228`/`AffectusGeneralis`; `prop_235`/`prop_41`).
+
+**Status**: open owner decision — flagged, NOT merged/renamed (merging
+would change theorem statements). Reconciliation/flag lines were added
+to both field docs and both registry rows of each pair; no new field,
+row, theorem, or axiom was added. Also recorded in the same audit:
+`Eternal` is a def-over-field abbreviation of `eternal` and row `1d8`
+wording was corrected (no new row); `Contingens` is an exact-name
+collision across `Ethica.Pars4` and `Ethica.Pars1.Modal` with distinct
+namespaces/layers (reconciled, not renamed).

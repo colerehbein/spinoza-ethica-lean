@@ -304,7 +304,9 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       knowledge *"in sola privatione cognitionis quam ideæ inadæquatæ
       involvunt"*, but that identification is priced at P4p1's bridge
       (GAP-57) rather than committed as a def. Vocabulary, no constraint.
-      Registry row ont4-ideaFalsa. -/
+      Registry row ont4-ideaFalsa.
+
+      **Reconciled (L4) with Pars II's `Falsa`** (row ont2-Falsa, inherited by `Pars4World`): distinct fields in the register — `Falsa x` is 2p33/2p35's false-idea predicate and `ideaFalsa x` is P4p1's *idea falsa*; no register statement ties them. **Flagged (audit)**: same signature (`Thing → Prop`) and same English gloss ("is a false idea"), differing only in anchor/consumer (2p33/2p35 vs 4p1); recorded as a suspected duplicate in `docs/vocabulary-audit.md` (GAP-69), NOT merged/renamed here. -/
   ideaFalsa : Thing → Prop
 
   /-- `positivumIdeae i p` : "`p` is something positive that idea `i`
@@ -1077,7 +1079,9 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       specifically), `cognitioSecundiGeneris`, `cognitioTertiiGeneris`,
       `involvitEssentiamDei` and P4p27's `certoScimusBonumAutMalum`: distinct;
       no register statement ties them. Vocabulary, no constraint. Registry
-      row ont4-deiCognitio. -/
+      row ont4-deiCognitio.
+
+      **Reconciled (L4) also with Pars V's `ideaDeiInNobisAdequata`** (row ont5-ideaDeiInNobisAdequata): distinct — P4p28's cognition of God vs 5p18's mind-indexed adequate idea; no register tie. -/
   deiCognitio : Thing → Prop
 
   /-- `summaMentisVirtus m` : "`m` has the mind's highest virtue" — P4p28's
@@ -1097,7 +1101,9 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       demonstration's *"Deum intelligere seu cognoscere"* is recorded as the
       text's own pairing, not a field equation (L8). No God constant or
       divine-name layer is used at this field; the object is built into the
-      name. Vocabulary, no constraint. Registry row ont4-deumCognoscit. -/
+      name. Vocabulary, no constraint. Registry row ont4-deumCognoscit.
+
+      **Reconciled (L4) also with Pars V's `ideaDeiInNobisAdequata`** (row ont5-ideaDeiInNobisAdequata): distinct — P4p28's *m* knows God predicate vs 5p18's mind-indexed adequate idea; no register tie. -/
   deumCognoscit : Thing → Prop
 
   /-- `naturaDiversa x m` : "`x`'s nature is wholly different from `m`'s
@@ -1369,7 +1375,9 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       P4p40's bare *utilia* is read through this field (the *homini*
       carried from P4p38), and the demonstration's *bona sunt* step is
       priced in the bridge, not equated with `Bonum` (L8). Vocabulary,
-      no constraint. Registry row ont4-utileHomini. -/
+      no constraint. Registry row ont4-utileHomini.
+
+      **Reconciled (L4) with `noxiumHomini`** (P4p38's opposite limb; row ont4-noxiumHomini): distinct predicate, NOT defined as the negation of `noxiumHomini`; no register tie. Also distinct from `MalumIV`/`Bonum`. -/
   utileHomini : Thing → Prop
 
   /-- `noxiumHomini y` : "`y` is harmful to man" — P4p38's *"id noxium
@@ -1381,7 +1389,9 @@ class Pars4World (Thing : Type u) extends Pars3World Thing where
       family — none other exists — from `coercetAgendiPotentiam`
       (P4p29) and `corpusMinusAptumReddit`; no register statement ties
       them. **Disclosed**: the *homini* is built into the name.
-      Vocabulary, no constraint. Registry row ont4-noxiumHomini. -/
+      Vocabulary, no constraint. Registry row ont4-noxiumHomini.
+
+      **Reconciled (L4) with Pars V's `minusNoxius`** (row ont5-minusNoxius) and with the paired `utileHomini` (P4p38's other limb): distinct — this is a unary predicate of a thing harmful to man (P4p38), `minusNoxius` is a binary comparative over affects (P5p9), `utileHomini` is the paired useful predicate (not its negation); no register tie. -/
   noxiumHomini : Thing → Prop
 
   /-- `conservatMotusQuietisRationem x` : "`x` brings it about that the
@@ -2358,7 +2368,9 @@ def MalumIV (x : Thing) : Prop :=
     restriction and the field names, with no finding/cognition relation
     wired in (the modal *necessario* loss is disclosed at the field,
     GAP-33 family). The text's cross-ref in Definition IV to 1p33s is
-    recorded at row 4d4. Registry row 4d3. -/
+    recorded at row 4d4. Registry row 4d3.
+
+    **Reconciled (L4) with the modal `Contingens`** (`Ethica.Pars1.Modal.Contingens`, row ont-Contingens): same Latin term, distinct layers and namespaces — this is P4 Definition III's essential non-necessity predicate over `Pars4World`; the modal predicate quantifies over worlds; no register statement ties them. Registry row 4d3. -/
 def Contingens (x : Thing) : Prop :=
   ResSingularis x ∧
     ¬ (∃ y : Thing, pertinetEssentiae y x ∧ necessarioPonitExistentiam y x) ∧

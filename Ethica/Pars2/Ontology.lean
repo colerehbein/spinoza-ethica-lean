@@ -174,7 +174,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `refertur`, whose word occurs in all three Parts and so earned the
       base layer (D24). Pars I's A6 *"Idea vera debet cum suo ideato
       convenire"* therefore still has no truth predicate at its own
-      layer; row 1a6's placeholder is unchanged. -/
+      layer; row 1a6's placeholder is unchanged.
+
+      **Reconciled (L4) also with `formaFalsitatis` and `distinguitVerumAFalso`** (rows ont2-formaFalsitatis, ont2-distinguitVerumAFalso): distinct — truth predicate vs the constituting form of falsity (2p33) vs the act of distinguishing true from false (2p42); no register tie. -/
   Vera : Thing → Prop
 
   /-- `duratioIndefinita x` : "x has duration" — D5's *"indefinita
@@ -234,20 +236,26 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
   /-- `Affectus x` : "x is an affect" — A3''s examples (*"amor,
       cupiditas vel quicunque nomine affectus animi
       insigniuntur"*). Vocabulary, no constraint; the affect
-      theory proper is Pars III. -/
+      theory proper is Pars III.
+
+      **Reconciled (L4) with Pars V's `effectus`** (row ont5-effectus): distinct — Latin *affectus* (affect, unary predicate here) vs *effectus* (effect, the binary effect-of relation in Axioma II); different words, arity and anchor, no register tie. -/
   Affectus : Thing → Prop
 
   /-- `inEodemIndividuo y m` : "y is in the same individual as m" —
       A3''s locality clause (*"non dantur nisi in eodem individuo
       detur idea rei amatæ"*). Vocabulary, no constraint; the
       individual-part relation is D7 territory (the aggregate
-      clause) and stays unanalysed here. -/
+      clause) and stays unanalysed here.
+
+      **Reconciled (L4) with Pars III's `inEodemSubjecto`** (row ont3-inEodemSubjecto): distinct fields, no register tie — A3''s same-individual locality vs P3p5's same-subject relation; the text's words differ (*individuum* vs *subjectum*) and nothing relates them. -/
   inEodemIndividuo : Thing → Thing → Prop
 
   /-- `afficitur c f` : "body c is affected by modification f" —
       A4''s *"Nos corpus quoddam multis modis affici sentimus"*.
       Vocabulary, no constraint; the affection taxonomy is the
-      2p13 postulates' territory. -/
+      2p13 postulates' territory.
+
+      **Reconciled (L4) with its Pars II/III specialisations `afficiturExterno`** (body affected by an external body, post. 3; row ont2-afficiturExterno) **and `afficiturMente`** (mind affected by an affect, P3p14; row ont3-afficiturMente): distinct fields — this is A4''s general body-modification relation; no register statement ties them. -/
   afficitur : Thing → Thing → Prop
 
   /-- `percipitur x` : "x is perceived / felt (by us)" — A4''s
@@ -467,7 +475,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       imagination-of-time) is 2p17/2p18 territory, unmechanised.
       Vocabulary, no constraint — the corollary's content is
       §5-priced (GAP-44, over GAP-33's family). Registry row
-      ont2-subSpecieAeternitatis. -/
+      ont2-subSpecieAeternitatis.
+
+      **Reconciled (L4) with Pars V's `intelligitSubSpecieAeternitatis`** (row ont5-intelligitSubSpecieAeternitatis): distinct fields, no register tie — here `r` is an idea (2p44c2's `cognitioSecundiGeneris`), there `m` is a mind; the Pars V row records the same separation. -/
   subSpecieAeternitatis : Thing → Thing → Prop
 
   /-- `involvitEssentiamDei i` : "idea i involves God's eternal and
@@ -495,7 +505,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       involvit"* identifies the involved essence with a cognition —
       that identification is the priced bridge `hdeiCognitio` in
       `prop_247` (GAP-44), not a definition. Vocabulary, no
-      constraint. Registry row ont2-cognitioEssentiaeDei. -/
+      constraint. Registry row ont2-cognitioEssentiaeDei.
+
+      **Reconciled (L4) with Pars V's `ideaDeiInNobisAdequata`** (row ont5-ideaDeiInNobisAdequata; 5p18 cites 2p46 as ground): distinct — this is the cognition-of-God's-essence term (2p46), that is the mind-indexed adequate-idea predicate (5p18); no register tie. Also distinct from Pars IV's `deiCognitio` and `deumCognoscit` (P4p28). -/
   cognitioEssentiaeDei : Thing → Prop
 
   /-- `Affirmatio x` : "x is an affirmation" — the 2p49 vocabulary
@@ -679,7 +691,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       (L4) with `necessarioContemplatur` / `contingenterContemplatur`
       (2p44) and `subSpecieAeternitatis` (2p44c2): same contemplari
       family, different mode-of-regarding, no register tie. Registry row
-      ont2-utPraesensContemplatur. Consumed by `prop_217_contemplaturUtPraesens`. -/
+      ont2-utPraesensContemplatur. Consumed by `prop_217_contemplaturUtPraesens`.
+
+      **Reconciled (L4) with Pars V's `utAbsentemContemplatur`** (row ont5-utAbsentemContemplatur): distinct fields, no register tie — present-to-self vs absent regarding, anchors 2p17/2p17c vs 5p7; same `contemplari` family. -/
   utPraesensContemplatur : Thing → Thing → Prop
 
   /-- `simulAffectumSemel c y₁ y₂` : "body `c` was once affected by bodies
@@ -708,7 +722,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       secludit"* and P3p13's *"rerum … quæ horum existentiam
       secludunt"*. One relation for all occurrences (the `oriturEx`
       one-relation precedent). Vocabulary, no constraint. Registry row
-      ont3-secluditExistentiam (id kept; lean ref now `Ethica.Pars2.secluditExistentiam`). -/
+      ont3-secluditExistentiam (id kept; lean ref now `Ethica.Pars2.secluditExistentiam`).
+
+      **Reconciled (L4) with Pars IV's `necessarioSecluditExistentiam`** (row ont4-necessarioSecluditExistentiam), companion `ponitExistentiam` and Pars IV `necessarioPonitExistentiam`: distinct fields — this is P3p10/P3p13/P2p17's excludes-existence relation; the Pars IV field carries necessity and is consumed by P4 Definition III; no register tie. -/
   secluditExistentiam : Thing → Thing → Prop
 
   /-- `recordatur m b` : "mind `m` remembers (recalls) `b`" — HOISTED to
@@ -747,7 +763,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       register statement equates the image-reading with the
       content-reading; the two readings are kept apart by this disclosure.
       Vocabulary, no constraint. Registry row ont3-imaginatur (id kept;
-      lean ref now `Ethica.Pars2.imaginatur`). -/
+      lean ref now `Ethica.Pars2.imaginatur`).
+
+      **Reconciled (L4) with Pars II's `simulAffectumSemel`** (row ont2-simulAffectumSemel): distinct fields, no register tie — this is mind-to-imagined-content; the latter is a body's once-being-affected-by-two-bodies precondition (2p18), which `prop_218_imaginaturDuoRecordatur` uses as its antecedent. Not a duplicate. -/
   imaginatur : Thing → Thing → Prop
 
   /-- `confusa x` : "`x` is a confused idea" — 2p28's *"non sunt claræ
@@ -779,7 +797,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       three `cognitio…Generis` kind predicates (2p40s2's items, not
       properties of a given idea). Registry row ont2-confusa.
       Consumed by `prop_228_ideaeConfusae`; inhabited in
-      `Ethica/Pars2/Models/CloseWitness.lean`. -/
+      `Ethica/Pars2/Models/CloseWitness.lean`.
+
+      **Flagged (audit)**: the pair `confusa` / `ideaConfusa` (Pars III, ont3-ideaConfusa) is recorded as a suspected true duplicate in `docs/vocabulary-audit.md` (GAP-69): same signature (`Thing → Prop`) and same gloss ("is a confused idea"), differing only in anchor/consumer; not merged (owner decision — theorem statements would change). -/
   confusa : Thing → Prop
 
   /-- `Falsa x` : "`x` (an idea) is false" — 2p33's *"propter quod falsæ
@@ -800,7 +820,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), and
       `formaFalsitatis` (2p33's constituting predicate of a mode of
       thinking). Registry row ont2-Falsa. Consumed by 2p35's bridge
-      hypothesis (`prop_235_falsitasInPrivatione`). -/
+      hypothesis (`prop_235_falsitasInPrivatione`).
+
+      **Flagged (audit)**: the pair `Falsa` / `ideaFalsa` (Pars IV, ont4-ideaFalsa) is recorded as a suspected true duplicate in `docs/vocabulary-audit.md` (GAP-69): same signature (`Thing → Prop`) and same gloss ("is a false idea"), differing only in anchor/consumer; not merged (owner decision — theorem statements would change). -/
   Falsa : Thing → Prop
 
   /-- `formaFalsitatis e` : "`e` constitutes the form of error or falsity"
@@ -819,7 +841,9 @@ class Pars2World (Thing : Type u) extends EthicaWorld Thing where
       `prop_233_nihilPositivumFalsitatis`'s conclusion; inhabited in
       `CloseWitness.lean` OUTSIDE the idea-sort (`formaFalsitatis` at
       `body`, which is not an `Idea` there) — the non-vacuity disclosure
-      of that file. -/
+      of that file.
+
+      **Reconciled (L4) also with `Vera`** (row ont2-Vera): distinct — truth predicate of an idea vs this constituting predicate of a mode of thinking; no register tie. -/
   formaFalsitatis : Thing → Prop
 
   /-- `cognitioDurationis i x` : "`i` is a cognition of the duration of

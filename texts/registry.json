@@ -165,7 +165,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`Eternal` (primitive at this layer; modal reconstruction planned)."
+      "notes": "`Eternal x := eternal x` — pure def abbreviation over the Pars I field `eternal` (Def. VIII; the primitive at this layer, modal reconstruction planned). The field `eternal` has no separate vocabulary row. Reconciled (L4) def-over-field; no new primitive."
     },
     {
       "id": "1a1",
@@ -2403,7 +2403,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "Natura naturans (P29 scholium): substance and the attributes of substance expressing eternal and infinite essence; Elwes glosses \"in other words God … as a free cause\" (per 1p14c1 + 1p17c2), so read post-P14 as `Substance x ∨ ∃ s, Substance s ∧ Attribute x s ∧ expressesEternalEssence x`."
+      "notes": "Natura naturans (P29 scholium): substance and the attributes of substance expressing eternal and infinite essence; Elwes glosses \"in other words God … as a free cause\" (per 1p14c1 + 1p17c2), so read post-P14 as `Substance x ∨ ∃ s, Substance s ∧ Attribute x s ∧ expressesEternalEssence x`.  **Reconciled (L4) with `NaturaNaturata`**: distinct — active nature (substance/attribute) vs passive nature (modes in God); no tie."
     },
     {
       "id": "ont-NaturaNaturata",
@@ -2419,7 +2419,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "Natura naturata (P29 scholium): the modes of God's attributes \"in so far as they are considered as things which are in God, and which without God cannot exist or be conceived\" — `NaturaNaturata hexists x := Mode x ∧ InGod hexists x`. God himself excluded (substance, not mode). The scholium's dropped follows-from clause is GAP-17-adjacent (see Ontology2.lean note): the primitive `sequiturAbsolutaNatura` now exists (`CausalWorld`, first step of GAP-17's resolution) and a future refinement could add the disjunctive follows-from reading once `sequiturModificato` lands."
+      "notes": "Natura naturata (P29 scholium): the modes of God's attributes \"in so far as they are considered as things which are in God, and which without God cannot exist or be conceived\" — `NaturaNaturata hexists x := Mode x ∧ InGod hexists x`. God himself excluded (substance, not mode). The scholium's dropped follows-from clause is GAP-17-adjacent (see Ontology2.lean note): the primitive `sequiturAbsolutaNatura` now exists (`CausalWorld`, first step of GAP-17's resolution) and a future refinement could add the disjunctive follows-from reading once `sequiturModificato` lands.  **Reconciled (L4) with `NaturaNaturans`**: distinct — passive nature (modes in God) vs active nature (substance/attribute); no tie."
     },
     {
       "id": "ont-Intellect",
@@ -2628,7 +2628,7 @@
       "elwes": null,
       "status": "proved",
       "gaps": [],
-      "notes": "`Contingens x` (modal reading, Task 16): `x` exists at some world but fails at another — the P33 Scholium I world-quantifying reading of 'contingens' (necessity = existence at every world). Vocabulary, not an axiom: no substantive constraint committed on the predicate. Anchor theorem: `Modal.prop_29_noContingent` (row mprop_29_noContingent). The scholium's finer per-essence / per-cause distinction awaits refinement — GAP-33."
+      "notes": "`Contingens x` (modal reading, Task 16): `x` exists at some world but fails at another — the P33 Scholium I world-quantifying reading of 'contingens' (necessity = existence at every world). Vocabulary, not an axiom: no substantive constraint committed on the predicate. Anchor theorem: `Modal.prop_29_noContingent` (row mprop_29_noContingent). The scholium's finer per-essence / per-cause distinction awaits refinement — GAP-33. **Reconciled (L4) with Pars IV `Contingens`** (row 4d3): same term, distinct layers/namespaces — world-quantifying modal predicate vs essential non-necessity; no tie."
     },
     {
       "id": "aux31",
@@ -2994,7 +2994,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`Affectus` (`Pars2World` field): 'x is an affect' — A3''s examples ('amor, cupiditas vel quicunque nomine affectus animi insigniuntur'). Vocabulary, no constraint; the affect theory proper is Pars III. Anchor: 2a3.",
+      "notes": "`Affectus` (`Pars2World` field): 'x is an affect' — A3''s examples ('amor, cupiditas vel quicunque nomine affectus animi insigniuntur'). Vocabulary, no constraint; the affect theory proper is Pars III. Anchor: 2a3.  **Reconciled (L4) with Pars V `effectus`** (ont5-effectus): distinct — *affectus* (affect, unary) vs *effectus* (effect, binary); no tie.",
       "pars": 2
     },
     {
@@ -3011,7 +3011,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`inEodemIndividuo y m` (`Pars2World` field): 'y is in the same individual as m' — A3''s locality clause. Vocabulary, no constraint; the individual-part relation is D7 territory (the aggregate clause) and stays unanalysed here. Anchor: 2a3.",
+      "notes": "`inEodemIndividuo y m` (`Pars2World` field): 'y is in the same individual as m' — A3''s locality clause. Vocabulary, no constraint; the individual-part relation is D7 territory (the aggregate clause) and stays unanalysed here. Anchor: 2a3.  **Reconciled (L4) with Pars III `inEodemSubjecto`** (ont3-inEodemSubjecto): distinct — A3'' same individual vs P3p5 same subject; *individuum* vs *subjectum*, no tie.",
       "pars": 2
     },
     {
@@ -3028,7 +3028,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`afficitur c f` (`Pars2World` field): 'body c is affected by modification f' — A4''s clause. Vocabulary, no constraint; the affection taxonomy is the 2p13 postulates' territory. Anchor: 2a4.",
+      "notes": "`afficitur c f` (`Pars2World` field): 'body c is affected by modification f' — A4''s clause. Vocabulary, no constraint; the affection taxonomy is the 2p13 postulates' territory. Anchor: 2a4.  **Reconciled (L4) with `afficiturExterno`** (body-external body, post. 3) **and `afficiturMente`** (mind-affect, P3p14): distinct — general A4'' body-modification relation vs its specialisations; no tie.",
       "pars": 2
     },
     {
@@ -3902,7 +3902,7 @@
       "gaps": [
         "GAP-18"
       ],
-      "notes": "`Vera x` — 'x is true' (of an idea): 2p32's predicate ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') and 2p41's 'secundi autem et tertii est necessario vera'. **New `Pars2World` field** (`Ethica/Pars2/Ontology.lean`), vocabulary, no constraint — a world may make it empty or total. Held as a primitive because the register had NO truth predicate at all: GAP-34 and GAP-43 disclose the absence ('no truth predicate at this layer'); A45's agreement biconditional `objContinetur i x ↔ ideaOf i x` says nothing about truth, and D4's `intrinsecasVeraeIdeae` is 'has the intrinsic denominations of a true idea' — an adequacy-side primitive whose EXPLICATIO *excludes* the idea–ideatum agreement ('Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'). `Vera` is therefore kept APART from `intrinsecasVeraeIdeae` and from `IdeaAdequata`: no axiom ties them; identifying truth with adequacy here would assert 2p34 ('Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est'), and 2p34/2p35 were not mechanised at this row's writing (**now mechanised — GAP-67**, as priced bridges; still no register tie, and none added). The one leap into `Vera` is the §5 hypothesis `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/Propositions.lean`; GAP-18's M3 note), scoped to `InGod` so that the bridge does not say every idea is true (which would conflict with 2p35's falsity, because A45 makes the agreement hold of every idea). INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `Vera x := x = god ∨ x = idea`, row cm2p32_veraInhabited), where both `Vera` and `Idea` hold of exactly `{god, idea}`. Disclosed: every other `Pars2World` instance reads it `False` except `Ethica/Pars2/Models/CloseWitness.lean` (GAP-67), where `Vera x := x ≠ body` so the `hveritas` bridge can be discharged for every idea."
+      "notes": "`Vera x` — 'x is true' (of an idea): 2p32's predicate ('Omnes ideæ quatenus ad Deum referuntur, veræ sunt') and 2p41's 'secundi autem et tertii est necessario vera'. **New `Pars2World` field** (`Ethica/Pars2/Ontology.lean`), vocabulary, no constraint — a world may make it empty or total. Held as a primitive because the register had NO truth predicate at all: GAP-34 and GAP-43 disclose the absence ('no truth predicate at this layer'); A45's agreement biconditional `objContinetur i x ↔ ideaOf i x` says nothing about truth, and D4's `intrinsecasVeraeIdeae` is 'has the intrinsic denominations of a true idea' — an adequacy-side primitive whose EXPLICATIO *excludes* the idea–ideatum agreement ('Dico intrinsecas ut illam secludam quæ extrinseca est nempe convenientiam ideæ cum suo ideato'). `Vera` is therefore kept APART from `intrinsecasVeraeIdeae` and from `IdeaAdequata`: no axiom ties them; identifying truth with adequacy here would assert 2p34 ('Omnis idea quæ in nobis est absoluta sive adæquata et perfecta, vera est'), and 2p34/2p35 were not mechanised at this row's writing (**now mechanised — GAP-67**, as priced bridges; still no register tie, and none added). The one leap into `Vera` is the §5 hypothesis `hveritas` on `prop_232_omnesIdeaeVerae` (`Ethica/Pars2/Propositions.lean`; GAP-18's M3 note), scoped to `InGod` so that the bridge does not say every idea is true (which would conflict with 2p35's falsity, because A45 makes the agreement hold of every idea). INHABITED on the Pars II witness world (`Ethica/Pars2/Models/ReferturWitness.lean`: `Vera x := x = god ∨ x = idea`, row cm2p32_veraInhabited), where both `Vera` and `Idea` hold of exactly `{god, idea}`. Disclosed: every other `Pars2World` instance reads it `False` except `Ethica/Pars2/Models/CloseWitness.lean` (GAP-67), where `Vera x := x ≠ body` so the `hveritas` bridge can be discharged for every idea.  **Reconciled (L4) also with `formaFalsitatis` and `distinguitVerumAFalso`** (ont2-*): distinct — truth predicate vs form of falsity (2p33) vs act of distinguishing true from false (2p42); no tie."
     },
     {
       "id": "ont2-Mens",
@@ -4320,7 +4320,7 @@
         "GAP-33",
         "GAP-44"
       ],
-      "notes": "`subSpecieAeternitatis r x` — 'r perceives x under a certain form of eternity' (new field). **Vocabulary, not an axiom**. Primitive because 'species æternitatis' is a MODE OF CONCEPTION the register cannot build: `Eternal` (Pars I Def. VIII) is a property of things, not a form of regarding, and the time-relation vocabulary it contrasts with (2p44n's imagination-of-time) is 2p17/2p18 territory, unmechanised. Anchor: 2p44c2. Consumed by `prop_244c2_subSpecieAeternitatis` (§5 `haeternitatisSpecies`, GAP-44).",
+      "notes": "`subSpecieAeternitatis r x` — 'r perceives x under a certain form of eternity' (new field). **Vocabulary, not an axiom**. Primitive because 'species æternitatis' is a MODE OF CONCEPTION the register cannot build: `Eternal` (Pars I Def. VIII) is a property of things, not a form of regarding, and the time-relation vocabulary it contrasts with (2p44n's imagination-of-time) is 2p17/2p18 territory, unmechanised. Anchor: 2p44c2. Consumed by `prop_244c2_subSpecieAeternitatis` (§5 `haeternitatisSpecies`, GAP-44).  **Reconciled (L4) with Pars V `intelligitSubSpecieAeternitatis`** (ont5): distinct — idea-subject here (2p44c2) vs mind-subject there; no tie.",
       "pars": 2
     },
     {
@@ -4361,7 +4361,7 @@
         "GAP-43",
         "GAP-44"
       ],
-      "notes": "`cognitioEssentiaeDei c` — 'c is the cognition of God's eternal and infinite essence' (new field). **Vocabulary, not an axiom**. Held apart from `involvitEssentiamDei` because 2p46's 'quam unaquæque idea involvit' identifies the involved essence with a cognition — that identification is the priced bridge `hdeiCognitio` in `prop_247`, not a definition. Anchor: 2p46. Consumed by `prop_246_cognitionOfDeiEssentiaAdequate` and `prop_247_mindKnowsDeiEssentiam`.",
+      "notes": "`cognitioEssentiaeDei c` — 'c is the cognition of God's eternal and infinite essence' (new field). **Vocabulary, not an axiom**. Held apart from `involvitEssentiamDei` because 2p46's 'quam unaquæque idea involvit' identifies the involved essence with a cognition — that identification is the priced bridge `hdeiCognitio` in `prop_247`, not a definition. Anchor: 2p46. Consumed by `prop_246_cognitionOfDeiEssentiaAdequate` and `prop_247_mindKnowsDeiEssentiam`.  **Reconciled (L4) with Pars V `ideaDeiInNobisAdequata`** (ont5-ideaDeiInNobisAdequata; 5p18 cites 2p46 as ground): distinct — cognition-of-God's-essence term vs mind-indexed adequate idea; no register tie.",
       "pars": 2
     },
     {
@@ -4506,7 +4506,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`utPraesensContemplatur m x` — 'mind m contemplates x as present (to itself)' (2p17's *ut actu existens vel ut sibi præsens contemplabitur*; 2p17c's *velut præsentia essent*; new binary `Pars2World` field, subject-first). **Vocabulary, no constraint.** Disclosed: *ut actu existens vel ut sibi præsens* — one regard (Elwes: as actually existing, or as present to itself); the *actu existens* half is the D7/`ResSingularis` flattening of 2p13 (L8), folded into the name; no time-index slot — the *donec* is the 2p17 theorem's `hseclud` boundary condition, not a field (GAP-25's family). Reconciled (L4) with `necessarioContemplatur` / `contingenterContemplatur` (2p44) and `subSpecieAeternitatis` (2p44c2): same contemplari family, distinct modes, no tie. Consumed by `prop_217_contemplaturUtPraesens`; inhabited in `GapFillWitness.lean` (`utPraesensInhabited`).",
+      "notes": "`utPraesensContemplatur m x` — 'mind m contemplates x as present (to itself)' (2p17's *ut actu existens vel ut sibi præsens contemplabitur*; 2p17c's *velut præsentia essent*; new binary `Pars2World` field, subject-first). **Vocabulary, no constraint.** Disclosed: *ut actu existens vel ut sibi præsens* — one regard (Elwes: as actually existing, or as present to itself); the *actu existens* half is the D7/`ResSingularis` flattening of 2p13 (L8), folded into the name; no time-index slot — the *donec* is the 2p17 theorem's `hseclud` boundary condition, not a field (GAP-25's family). Reconciled (L4) with `necessarioContemplatur` / `contingenterContemplatur` (2p44) and `subSpecieAeternitatis` (2p44c2): same contemplari family, distinct modes, no tie. Consumed by `prop_217_contemplaturUtPraesens`; inhabited in `GapFillWitness.lean` (`utPraesensInhabited`).  **Reconciled (L4) with Pars V `utAbsentemContemplatur`** (ont5-utAbsentemContemplatur): distinct — present-to-self vs absent regarding, 2p17/2p17c vs 5p7; no tie.",
       "pars": 2
     },
     {
@@ -4560,7 +4560,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`confusa x` — 'x is a confused idea' (2p28's *non sunt claræ et distinctæ sed confusæ*, 2p35's *ideæ inadæquatæ sive mutilatæ et confusæ*, 2p36's *Ideæ inadæquatæ et confusæ*). **New `Pars2World` field**, vocabulary, no constraint — nothing ties `confusa` to `¬ IdeaAdequata` (the *claræ et distinctæ* equivalence is 2p36's own *sive*, read as a disclosed reading at 2p28/2p36, NOT a definitional tie) nor to `cognitioPrimiGeneris` (2p41's priced classification). *Mutilatæ* is folded into this predicate (no third status field). **Reconciled (L4)**: distinct from `IdeaAdequata` (D4, a def over `Idea` + `intrinsecasVeraeIdeae`), `Vera` / `Falsa` (truth-side predicates), and the three `cognitio…Generis` kind predicates (2p40s2's items). Consumed by `prop_228_ideaeConfusae`; inhabited in `Ethica/Pars2/Models/CloseWitness.lean` (`confusaInhabited`, `hconfusaC`). RECONCILIATION CORRECTION: distinct also from Pars III `ideaConfusa` (ont3-ideaConfusa, 3p59) and Pars V `claramDistinctamIdeamFormat` (ont5-*); the earlier note's claim that the register has no confusion predicate is withdrawn (false).",
+      "notes": "`confusa x` — 'x is a confused idea' (2p28's *non sunt claræ et distinctæ sed confusæ*, 2p35's *ideæ inadæquatæ sive mutilatæ et confusæ*, 2p36's *Ideæ inadæquatæ et confusæ*). **New `Pars2World` field**, vocabulary, no constraint — nothing ties `confusa` to `¬ IdeaAdequata` (the *claræ et distinctæ* equivalence is 2p36's own *sive*, read as a disclosed reading at 2p28/2p36, NOT a definitional tie) nor to `cognitioPrimiGeneris` (2p41's priced classification). *Mutilatæ* is folded into this predicate (no third status field). **Reconciled (L4)**: distinct from `IdeaAdequata` (D4, a def over `Idea` + `intrinsecasVeraeIdeae`), `Vera` / `Falsa` (truth-side predicates), and the three `cognitio…Generis` kind predicates (2p40s2's items). Consumed by `prop_228_ideaeConfusae`; inhabited in `Ethica/Pars2/Models/CloseWitness.lean` (`confusaInhabited`, `hconfusaC`). RECONCILIATION CORRECTION: distinct also from Pars III `ideaConfusa` (ont3-ideaConfusa, 3p59) and Pars V `claramDistinctamIdeamFormat` (ont5-*); the earlier note's claim that the register has no confusion predicate is withdrawn (false).  **Flagged (audit)**: pair `confusa` / `ideaConfusa` (ont3-ideaConfusa) recorded as a suspected true duplicate in docs/vocabulary-audit.md (GAP-69) — same signature and gloss, differing only in anchor/consumer; not merged.",
       "pars": 2
     },
     {
@@ -4577,7 +4577,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`Falsa x` — 'x (an idea) is false' (2p33's *falsæ dicuntur*, 2p35's *Falsitas consistit in cognitionis privatione quam ideæ inadæquatæ … involvunt*). **New `Pars2World` field**, vocabulary, no constraint — kept apart from `Vera` (2p32): no axiom ties them, and identifying `Falsa` with `¬ Vera` or with `¬ IdeaAdequata` would assert 2p35 by abbreviation. 2p35's equivalence is its own priced §5 bridge (`hprivatio`); 2p33's non-positivity runs on `formaFalsitatis`. **Reconciled (L4)**: distinct from `Vera` (no tie), `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), `formaFalsitatis` (the constituting predicate of 2p33). Consumed by `prop_235_falsitasInPrivatione`'s bridge; inhabited in `CloseWitness.lean` (`falsaInhabited`, `hprivatioC`); the witness discloses that its `Vera` and `Falsa` are independent. RECONCILIATION: distinct also from Pars IV `ideaFalsa` (ont4-ideaFalsa) — no register tie; the earlier claim that the register's truth-side vocabulary was `Vera` alone is narrowed to Pars II.",
+      "notes": "`Falsa x` — 'x (an idea) is false' (2p33's *falsæ dicuntur*, 2p35's *Falsitas consistit in cognitionis privatione quam ideæ inadæquatæ … involvunt*). **New `Pars2World` field**, vocabulary, no constraint — kept apart from `Vera` (2p32): no axiom ties them, and identifying `Falsa` with `¬ Vera` or with `¬ IdeaAdequata` would assert 2p35 by abbreviation. 2p35's equivalence is its own priced §5 bridge (`hprivatio`); 2p33's non-positivity runs on `formaFalsitatis`. **Reconciled (L4)**: distinct from `Vera` (no tie), `intrinsecasVeraeIdeae` (D4), `IdeaAdequata` (D4), `formaFalsitatis` (the constituting predicate of 2p33). Consumed by `prop_235_falsitasInPrivatione`'s bridge; inhabited in `CloseWitness.lean` (`falsaInhabited`, `hprivatioC`); the witness discloses that its `Vera` and `Falsa` are independent. RECONCILIATION: distinct also from Pars IV `ideaFalsa` (ont4-ideaFalsa) — no register tie; the earlier claim that the register's truth-side vocabulary was `Vera` alone is narrowed to Pars II.  **Flagged (audit)**: pair `Falsa` / `ideaFalsa` (ont4-ideaFalsa) recorded as a suspected true duplicate in docs/vocabulary-audit.md (GAP-69) — same signature and gloss, differing only in anchor/consumer; not merged.",
       "pars": 2
     },
     {
@@ -4594,7 +4594,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`formaFalsitatis e` — 'e constitutes the form of error or falsity' (2p33's demonstratio verbatim: *concipe si fieri potest, modum positivum cogitandi qui formam erroris sive falsitatis constituat*; 2p35's *quod falsitatis formam constituat*). **New `Pars2World` field**, vocabulary, no constraint: 2p33's reductio SUPPOSES such a positive mode of thinking and refutes its existence, and the register had no predicate for 'being the form of falsity'. **Reconciled (L4)**: distinct from `Falsa` (the truth-value-side predicate of an idea, 2p35) and `ModusCogitandi` (A3''s genus); no register statement relates them. Used in `prop_233_nihilPositivumFalsitatis`'s conclusion; in `CloseWitness.lean` it is inhabited ONLY at `body`, which is NOT an `Idea` there — the L2 non-vacuity-outside-the-premise's-sort disclosure (`formaFalsitatis_nonIdea`).",
+      "notes": "`formaFalsitatis e` — 'e constitutes the form of error or falsity' (2p33's demonstratio verbatim: *concipe si fieri potest, modum positivum cogitandi qui formam erroris sive falsitatis constituat*; 2p35's *quod falsitatis formam constituat*). **New `Pars2World` field**, vocabulary, no constraint: 2p33's reductio SUPPOSES such a positive mode of thinking and refutes its existence, and the register had no predicate for 'being the form of falsity'. **Reconciled (L4)**: distinct from `Falsa` (the truth-value-side predicate of an idea, 2p35) and `ModusCogitandi` (A3''s genus); no register statement relates them. Used in `prop_233_nihilPositivumFalsitatis`'s conclusion; in `CloseWitness.lean` it is inhabited ONLY at `body`, which is NOT an `Idea` there — the L2 non-vacuity-outside-the-premise's-sort disclosure (`formaFalsitatis_nonIdea`).  **Reconciled (L4) also with `Vera`** (ont2-Vera): distinct — truth predicate vs constituting form of falsity; no tie.",
       "pars": 2
     },
     {
@@ -7654,7 +7654,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`transitioAdMajoremPerfectionem t` — 't is a transition from a lesser to a greater perfection' (affect def. II). **Vocabulary, not an axiom.** The *transition* reading (D3-EXPLICATIO: 'Dico transitionem … lætitia non est ipsa perfectio') is carried by the primitive's name: no comparison-of-perfections operator exists at this layer. Consumed by `Laetitia` (row 3ad2)."
+      "notes": "`transitioAdMajoremPerfectionem t` — 't is a transition from a lesser to a greater perfection' (affect def. II). **Vocabulary, not an axiom.** The *transition* reading (D3-EXPLICATIO: 'Dico transitionem … lætitia non est ipsa perfectio') is carried by the primitive's name: no comparison-of-perfections operator exists at this layer. Consumed by `Laetitia` (row 3ad2).  **Reconciled (L4) with `transitioAdMinoremPerfectionem`** (ont3-transitioAdMinoremPerfectionem): distinct — def. II lesser-to-greater vs def. III greater-to-lesser transition; no tie."
     },
     {
       "id": "ont3-transitioAdMinoremPerfectionem",
@@ -7671,7 +7671,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`transitioAdMinoremPerfectionem t` — 't is a transition from a greater to a lesser perfection' (affect def. III). **Vocabulary, not an axiom**; a separate primitive from the greater-direction field so that the EXPLICATIO's contrariety argument is not assumed. Consumed by `Tristitia` (row 3ad3)."
+      "notes": "`transitioAdMinoremPerfectionem t` — 't is a transition from a greater to a lesser perfection' (affect def. III). **Vocabulary, not an axiom**; a separate primitive from the greater-direction field so that the EXPLICATIO's contrariety argument is not assumed. Consumed by `Tristitia` (row 3ad3).  **Reconciled (L4) with `transitioAdMajoremPerfectionem`** (ont3-transitioAdMajoremPerfectionem): distinct — def. III greater-to-lesser vs def. II lesser-to-greater transition; no tie."
     },
     {
       "id": "ont3-imaginatioDefixa",
@@ -7705,7 +7705,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`determinat x y` — 'x determines y' (P3p2's relation). **Vocabulary, not an axiom.** Encoding disclosure: the text's *ad cogitandum* / *ad motum neque ad quietem* target-slot is folded into the two-place relation (no motion/rest vocabulary at this layer — GAP-41's physical machinery); P3p2's force is unaffected because it denies determination outright. Consumed by `prop_32_necCorpusNecMens`."
+      "notes": "`determinat x y` — 'x determines y' (P3p2's relation). **Vocabulary, not an axiom.** Encoding disclosure: the text's *ad cogitandum* / *ad motum neque ad quietem* target-slot is folded into the two-place relation (no motion/rest vocabulary at this layer — GAP-41's physical machinery); P3p2's force is unaffected because it denies determination outright. Consumed by `prop_32_necCorpusNecMens`.  **Reconciled (L4) with Pars IV `determinaturExIdeisInadaequatis` and `determinaturExEoQuodIntelligit`** (ont4-*): distinct — P3p2 two-place determination vs Pars IV unary predicates; no tie."
     },
     {
       "id": "ont3-oriturEx",
@@ -8032,7 +8032,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`causaExterna c x` — 'c is a cause external to x' (P3p4, and P3p5's contrast). **Vocabulary, not an axiom.** Distinct from Pars I's `Cause` (which lives on `CausalWorld`, not on the Pars2World→Pars3World chain) and read as 'not internal to x' — internality is not typed either, so the reading is the name (GAP-46)."
+      "notes": "`causaExterna c x` — 'c is a cause external to x' (P3p4, and P3p5's contrast). **Vocabulary, not an axiom.** Distinct from Pars I's `Cause` (which lives on `CausalWorld`, not on the Pars2World→Pars3World chain) and read as 'not internal to x' — internality is not typed either, so the reading is the name (GAP-46).  **Reconciled (L4) with `causaExternaAffectus` and `causaInternaAffectus`** (ont3-*): distinct — cause of a thing (P3p4/P3p5) vs cause of an affect (affect defs VI/VII, P3p30); no tie."
     },
     {
       "id": "ont3-inEodemSubjecto",
@@ -8151,7 +8151,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 2,
-      "notes": "`secluditExistentiam i c` — 'i excludes the existence of c' (P3p10, P3p13). **Vocabulary, not an axiom.** One relation for both occurrences (the `oriturEx` one-relation precedent). Consumed by `prop_310_ideaSecludensCorpus`, `prop_313_mensRecordariConatur`. **HOISTED to `Pars2World` for 2p17 (GAP-66)** — D26's rule: the word occurs in Pars II 2p17 (*donec corpus afficiatur affectu qui … existentiam vel præsentiam secludat*) and in Pars III 3p10/3p13; Pars III extends Pars II, so every Pars III consumer still resolves the field; id kept, lean ref now `Ethica.Pars2.secluditExistentiam`. Consumed by `prop_217_contemplaturUtPraesens`; inhabited in `Ethica/Pars2/Models/GapFillWitness.lean` at `(ext, ext)` (row cm2g66_fieldsInhabited)."
+      "notes": "`secluditExistentiam i c` — 'i excludes the existence of c' (P3p10, P3p13). **Vocabulary, not an axiom.** One relation for both occurrences (the `oriturEx` one-relation precedent). Consumed by `prop_310_ideaSecludensCorpus`, `prop_313_mensRecordariConatur`. **HOISTED to `Pars2World` for 2p17 (GAP-66)** — D26's rule: the word occurs in Pars II 2p17 (*donec corpus afficiatur affectu qui … existentiam vel præsentiam secludat*) and in Pars III 3p10/3p13; Pars III extends Pars II, so every Pars III consumer still resolves the field; id kept, lean ref now `Ethica.Pars2.secluditExistentiam`. Consumed by `prop_217_contemplaturUtPraesens`; inhabited in `Ethica/Pars2/Models/GapFillWitness.lean` at `(ext, ext)` (row cm2g66_fieldsInhabited).  **Reconciled (L4) with Pars IV `necessarioSecluditExistentiam`** (ont4-necessarioSecluditExistentiam), companion `ponitExistentiam` and `necessarioPonitExistentiam`: distinct — P3p10/P3p13/P2p17 excludes-existence vs P4 D3 necessary excluding; no tie."
     },
     {
       "id": "ont3-conatusAdImaginandum",
@@ -8511,7 +8511,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`simulAffecta m a b` — 'm was ONCE affected by a and b TOGETHER' (P3p14). **The temporal price, stated on the field**: three markers (*simul*, *semel*, *postea*) are carried by the NAME because the register has no temporal operator — no occurrence, no ordering, no instant (`tempusFinitumInvolvit`/`tempusIndefinitumInvolvit` are predicates on a conatus's time; a temporal layer is GAP-25's family and D5's duration predicates are not an order). *postea* enters `prop_314` as the separate premise `afficiturMente m a`. Not a formula over time; a primitive whose reading is the text's sentence. Consumed by 3p14/3p15."
+      "notes": "`simulAffecta m a b` — 'm was ONCE affected by a and b TOGETHER' (P3p14). **The temporal price, stated on the field**: three markers (*simul*, *semel*, *postea*) are carried by the NAME because the register has no temporal operator — no occurrence, no ordering, no instant (`tempusFinitumInvolvit`/`tempusIndefinitumInvolvit` are predicates on a conatus's time; a temporal layer is GAP-25's family and D5's duration predicates are not an order). *postea* enters `prop_314` as the separate premise `afficiturMente m a`. Not a formula over time; a primitive whose reading is the text's sentence. Consumed by 3p14/3p15.  **Reconciled (L4) with Pars II `simulAffectumSemel`** (ont2-simulAffectumSemel): distinct — mind/affects here vs body/external bodies there; no tie; not hoisted."
     },
     {
       "id": "ont3-afficiturMente",
@@ -8613,7 +8613,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`Amor m x` — 'm loves x'. **Positional jump disclosed**: the text's DEFINITION stands in AFFECTUUM DEFINITIONES VI, after P3p59 (row 3p13n deferred it for that reason), but P3p16 and P3p19–P3p23 use love substantively — the same vocabulary-first jump `Laetitia`/`Tristitia` already make (header disclosure, rows 3ad2/3ad3). NOT defined as 'laetitia + idea of an external cause': that abbreviation is the D18 refusal pattern and the register has no idea-of-a-cause relation; the def-VI content is bought at `prop_322`'s `hamorExCausa`. Binary because the text's uses here are relational (*id quod amat*)."
+      "notes": "`Amor m x` — 'm loves x'. **Positional jump disclosed**: the text's DEFINITION stands in AFFECTUUM DEFINITIONES VI, after P3p59 (row 3p13n deferred it for that reason), but P3p16 and P3p19–P3p23 use love substantively — the same vocabulary-first jump `Laetitia`/`Tristitia` already make (header disclosure, rows 3ad2/3ad3). NOT defined as 'laetitia + idea of an external cause': that abbreviation is the D18 refusal pattern and the register has no idea-of-a-cause relation; the def-VI content is bought at `prop_322`'s `hamorExCausa`. Binary because the text's uses here are relational (*id quod amat*).  **Reconciled (L4) with Pars V `amorDeiIntellectualis`** (ont5-amorDeiIntellectualis): distinct — generic love vs named intellectual love of God (5p33/5p36/5p37); no tie, not identified."
     },
     {
       "id": "ont3-Odium",
@@ -8647,7 +8647,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`imagoRei i x` — 'i is an image of thing x' (P3p18, *'rei imago in se sola considerata'*). The imagination itself is 2p17's (GAP-34); this is only the image-to-thing arrow the proposition needs, with no relation committed to `imaginatur` or `affectusExImagine`."
+      "notes": "`imagoRei i x` — 'i is an image of thing x' (P3p18, *'rei imago in se sola considerata'*). The imagination itself is 2p17's (GAP-34); this is only the image-to-thing arrow the proposition needs, with no relation committed to `imaginatur` or `affectusExImagine`.  **Reconciled (L4) with `imagoReiPraeteritae`** (ont3-imagoReiPraeteritae): distinct — generic image-to-thing arrow vs past-specific image predicate; no tie."
     },
     {
       "id": "ont3-junctaImaginiTemporis",
@@ -8715,7 +8715,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 2,
-      "notes": "`imaginatur m x` — 'm imagines x' (P3p19/P3p20). The register otherwise carries imagination only via `imaginatioDefixa` (D4's wonder) and the two conatus-target relations. In P3p19/P3p20 `x` is the IMAGE, not the imagined content: destruction/preservation is carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstrationes put it. **Reconciled (L4) with affect defs V–XXIV — disclosed content shift**: in `Commiseratio` (XVIII, row 3ad18) the same two-place field carries the imagined CONTENT (`imaginatur m y`, `imaginatur m e`), not an image; no register statement equates the two readings. **HOISTED to `Pars2World` for 2p17s/2p18 (GAP-66)** — D26's rule: the word occurs in Pars II 2p17s/2p18 (*imaginabitur*) and throughout Pars III; Pars III extends Pars II; id kept, lean ref now `Ethica.Pars2.imaginatur`. Consumed by `prop_218_imaginaturDuoRecordatur`; inhabited in `Ethica/Pars2/Models/GapFillWitness.lean` at `(mind, ext)` / `(mind, part1)`: the 2p17/2p18 imagination is the SAME two-place field the Pars III row's image/content disclosure describes."
+      "notes": "`imaginatur m x` — 'm imagines x' (P3p19/P3p20). The register otherwise carries imagination only via `imaginatioDefixa` (D4's wonder) and the two conatus-target relations. In P3p19/P3p20 `x` is the IMAGE, not the imagined content: destruction/preservation is carried by the image's relation to the loved thing (`secluditExistentiam`/`ponitExistentiam`), as the demonstrationes put it. **Reconciled (L4) with affect defs V–XXIV — disclosed content shift**: in `Commiseratio` (XVIII, row 3ad18) the same two-place field carries the imagined CONTENT (`imaginatur m y`, `imaginatur m e`), not an image; no register statement equates the two readings. **HOISTED to `Pars2World` for 2p17s/2p18 (GAP-66)** — D26's rule: the word occurs in Pars II 2p17s/2p18 (*imaginabitur*) and throughout Pars III; Pars III extends Pars II; id kept, lean ref now `Ethica.Pars2.imaginatur`. Consumed by `prop_218_imaginaturDuoRecordatur`; inhabited in `Ethica/Pars2/Models/GapFillWitness.lean` at `(mind, ext)` / `(mind, part1)`: the 2p17/2p18 imagination is the SAME two-place field the Pars III row's image/content disclosure describes.  **Reconciled (L4) with Pars II `simulAffectumSemel`** (ont2-simulAffectumSemel): distinct, no register tie — imagining vs a body's once double affection (2p18 antecedent of `prop_218`)."
     },
     {
       "id": "ont3-ponitExistentiam",
@@ -8732,7 +8732,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`ponitExistentiam y x` — 'y posits the existence of x' (P3p19's demonstratio). The complement of `secluditExistentiam` (P3p10/P3p13), kept a separate field for the same reason: the text names the two directions and the register commits no relation between them."
+      "notes": "`ponitExistentiam y x` — 'y posits the existence of x' (P3p19's demonstratio). The complement of `secluditExistentiam` (P3p10/P3p13), kept a separate field for the same reason: the text names the two directions and the register commits no relation between them.  **Reconciled (L4) with Pars IV `necessarioPonitExistentiam`** (ont4-necessarioPonitExistentiam) and `secluditExistentiam`: distinct — P3p19 image posits existence vs P4 D3 necessary positing; no tie."
     },
     {
       "id": "ont3-imaginaturAlterumAffectum",
@@ -8766,7 +8766,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`causaExternaAffectus y a` — 'y is the external cause of affect a' (affect defs VI/VII's *'concomitante idea causæ externæ'*, invoked verbatim by P3p22's demonstratio). **The price is on the field**: what the text has is an IDEA of the cause accompanying an affect; the register has no idea-of-a-cause and no accompaniment relation, so the idea side is NOT encoded and the step from 'y is the affect's external cause' to love/hate of y is `prop_322`'s `hamorExCausa` bridge. Named apart from `causaExterna y x` (external to a THING, P3p4/P3p5)."
+      "notes": "`causaExternaAffectus y a` — 'y is the external cause of affect a' (affect defs VI/VII's *'concomitante idea causæ externæ'*, invoked verbatim by P3p22's demonstratio). **The price is on the field**: what the text has is an IDEA of the cause accompanying an affect; the register has no idea-of-a-cause and no accompaniment relation, so the idea side is NOT encoded and the step from 'y is the affect's external cause' to love/hate of y is `prop_322`'s `hamorExCausa` bridge. Named apart from `causaExterna y x` (external to a THING, P3p4/P3p5).  **Reconciled (L4) with `causaInternaAffectus`** (ont3-causaInternaAffectus): mirror field (external vs internal cause of an affect), distinct; no tie; also distinct from `causaExterna`."
     },
     {
       "id": "3p15c",
@@ -10138,7 +10138,7 @@
       },
       "status": "proved",
       "gaps": [],
-      "notes": "`potitur x y` — 'x possesses/enjoys y' (P3p32, P3p35, P3p36). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: distinct from `Amor`/`aspicitCumLaetitia` (affective attitudes) and from `Laetitia` (unary affect predication); no register statement ties `potitur` to any affect; no same-stem field existed before. Consumed by `prop_332`, `prop_335`; inhabited on `ImitatioWitness` (`newVocabularyInhabited`, `witness_332`, `witness_335`).",
+      "notes": "`potitur x y` — 'x possesses/enjoys y' (P3p32, P3p35, P3p36). **Vocabulary, not an axiom**; unconstrained two-place relation. Reconciled: distinct from `Amor`/`aspicitCumLaetitia` (affective attitudes) and from `Laetitia` (unary affect predication); no register statement ties `potitur` to any affect; Reconciled (L4) with `cupitPotiri m x` (same *potiri* stem, desire-to-possess; row ont3-cupitPotiri) and `conatusAdPotiendum k x c` (P3p36): distinct, no register tie; the earlier 'no same-stem field existed' wording is withdrawn. Consumed by `prop_332`, `prop_335`; inhabited on `ImitatioWitness` (`newVocabularyInhabited`, `witness_332`, `witness_335`).",
       "pars": 3
     },
     {
@@ -11860,7 +11860,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 3,
-      "notes": "`ideaConfusa i` — 'idea i is confused' (*affectuum generalis definitio*, *est confusa idea*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `intrinsecasVeraeIdeae`, `cognitioPrimiGeneris`, `Idea`; NOT defined as inadequacy (the EXPLICATIO's *inadæquatas sive confusas* is not committed). Consumed by `AffectusGeneralis` (3agd)."
+      "notes": "`ideaConfusa i` — 'idea i is confused' (*affectuum generalis definitio*, *est confusa idea*). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `intrinsecasVeraeIdeae`, `cognitioPrimiGeneris`, `Idea`; NOT defined as inadequacy (the EXPLICATIO's *inadæquatas sive confusas* is not committed). Consumed by `AffectusGeneralis` (3agd).  **Reconciled (L4) with Pars II `confusa`** (ont2-confusa, inherited): distinct rows by anchor — 2p28/2p35/2p36 vs 3d — no register tie; same signature and English gloss make this a flagged suspected duplicate (docs/vocabulary-audit.md, GAP-69), not merged. Withdraws the earlier 'no confusion predicate' claim; also distinct from `ideaFalsa`/`Falsa`."
     },
     {
       "id": "ont3-affirmatVimExistendi",
@@ -12334,7 +12334,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`ideaFalsa x` — 'x is a false idea' (P4p1). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `IdeaAdequata`, `ideaConfusa`; no register statement ties any of them (2p35's falsity-as-privation is priced at P4p1's bridge, not committed as a def). Consumed by `prop_41_falsaeIdeaePositivum`."
+      "notes": "`ideaFalsa x` — 'x is a false idea' (P4p1). **Vocabulary, not an axiom.** Reconciled (L4): distinct from `Vera`, `IdeaAdequata`, `ideaConfusa`; no register statement ties any of them (2p35's falsity-as-privation is priced at P4p1's bridge, not committed as a def). Consumed by `prop_41_falsaeIdeaePositivum`.  **Reconciled (L4) with Pars II `Falsa`** (ont2-Falsa, inherited): distinct rows by anchor — 2p33/2p35 vs 4p1 — no register tie; same signature and gloss make this a flagged suspected duplicate (docs/vocabulary-audit.md, GAP-69), not merged."
     },
     {
       "id": "ont4-positivumIdeae",
@@ -13221,7 +13221,7 @@
         "GAP-57"
       ],
       "pars": 4,
-      "notes": "Pars IV Definition III — `Contingens x` := `ResSingularis x ∧ ¬ (∃ y, pertinetEssentiae y x ∧ necessarioPonitExistentiam y x) ∧ ¬ (∃ z, pertinetEssentiae z x ∧ necessarioSecluditExistentiam z x)`. Genus `ResSingularis` (Pars II D7) + the essence restriction `pertinetEssentiae` (Pars II D2) + the two new fields `necessarioPonitExistentiam` / `necessarioSecluditExistentiam` (rows ont4-*; L4-reconciled with `ponitExistentiam`/`secluditExistentiam`/`ponitPotentiam`). The Latin's *vel* is inside the negation: 'nothing that posits OR excludes' → the two negated existentials (L7). *dum ad earum solam essentiam attendimus* carried by the `pertinetEssentiae` restriction (no separate attending predicate). NOT encoded: the modal necessity operator (carried by the field names; GAP-33 family). **Disclosed (epistemic)**: the *invenimus* ('we find') — *quatenus dum ad earum solam essentiam attendimus, nihil invenimus* — is our finding while attending to the essence alone, not a claim about what the thing could contain; no finding/cognition relation is wired in."
+      "notes": "Pars IV Definition III — `Contingens x` := `ResSingularis x ∧ ¬ (∃ y, pertinetEssentiae y x ∧ necessarioPonitExistentiam y x) ∧ ¬ (∃ z, pertinetEssentiae z x ∧ necessarioSecluditExistentiam z x)`. Genus `ResSingularis` (Pars II D7) + the essence restriction `pertinetEssentiae` (Pars II D2) + the two new fields `necessarioPonitExistentiam` / `necessarioSecluditExistentiam` (rows ont4-*; L4-reconciled with `ponitExistentiam`/`secluditExistentiam`/`ponitPotentiam`). The Latin's *vel* is inside the negation: 'nothing that posits OR excludes' → the two negated existentials (L7). *dum ad earum solam essentiam attendimus* carried by the `pertinetEssentiae` restriction (no separate attending predicate). NOT encoded: the modal necessity operator (carried by the field names; GAP-33 family). **Disclosed (epistemic)**: the *invenimus* ('we find') — *quatenus dum ad earum solam essentiam attendimus, nihil invenimus* — is our finding while attending to the essence alone, not a claim about what the thing could contain; no finding/cognition relation is wired in. **Reconciled (L4) with modal `Contingens`** (`Ethica.Pars1.Modal.Contingens`, row ont-Contingens): same term, distinct layers/namespaces — essential non-necessity over `ResSingularis` vs world-quantifying modal predicate; no register tie."
     },
     {
       "id": "4d4",
@@ -14467,7 +14467,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`deiCognitio c` — 'c is the cognition/knowledge of God' (P4p28). Reconciled (L4) with Pars II `cognitioEssentiaeDei` (God's essence specifically), `cognitioSecundiGeneris`, `cognitioTertiiGeneris`, `involvitEssentiamDei`, `certoScimusBonumAutMalum`: distinct, no register statement ties them. Consumed by `prop_428`."
+      "notes": "`deiCognitio c` — 'c is the cognition/knowledge of God' (P4p28). Reconciled (L4) with Pars II `cognitioEssentiaeDei` (God's essence specifically), `cognitioSecundiGeneris`, `cognitioTertiiGeneris`, `involvitEssentiamDei`, `certoScimusBonumAutMalum`: distinct, no register statement ties them. Consumed by `prop_428`.  **Reconciled (L4) also with Pars V `ideaDeiInNobisAdequata`** (ont5): distinct — P4p28 cognition of God vs 5p18 mind-indexed adequate idea; no tie."
     },
     {
       "id": "ont4-summaMentisVirtus",
@@ -14501,7 +14501,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`deumCognoscit m` — 'm knows God' (P4p28). Reconciled (L4) with `intelligit`, `cognitioBoniEtMali`, `conatus`: distinct, no register statement ties them; the demonstration's *Deum intelligere seu cognoscere* is recorded as the text's pairing, not a field identification (L8). Consumed by `prop_428`."
+      "notes": "`deumCognoscit m` — 'm knows God' (P4p28). Reconciled (L4) with `intelligit`, `cognitioBoniEtMali`, `conatus`: distinct, no register statement ties them; the demonstration's *Deum intelligere seu cognoscere* is recorded as the text's pairing, not a field identification (L8). Consumed by `prop_428`.  **Reconciled (L4) also with Pars V `ideaDeiInNobisAdequata`** (ont5): distinct — P4p28 knows-God predicate vs 5p18 mind-indexed adequate idea; no tie."
     },
     {
       "id": "ont4-naturaDiversa",
@@ -15243,7 +15243,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`utileHomini x` — 'x is useful to man' (P4p38 *homini est utile*; P4p40 *utilia sunt*). Reconciled (L4) with `Bonum` (D1), `certoScimusUtile`, `suumUtileQuaerit`, `juvatAgendiPotentiam`, `adIntelligendumConducit`: distinct, no register tie. DISCLOSED: *homini* built into the name; P4p40's bare *utilia* is read through this field and the demonstration's *bona sunt* is priced in the bridge, not equated with `Bonum` (L8). Consumed by `prop_438` and `prop_440`."
+      "notes": "`utileHomini x` — 'x is useful to man' (P4p38 *homini est utile*; P4p40 *utilia sunt*). Reconciled (L4) with `Bonum` (D1), `certoScimusUtile`, `suumUtileQuaerit`, `juvatAgendiPotentiam`, `adIntelligendumConducit`: distinct, no register tie. DISCLOSED: *homini* built into the name; P4p40's bare *utilia* is read through this field and the demonstration's *bona sunt* is priced in the bridge, not equated with `Bonum` (L8). Consumed by `prop_438` and `prop_440`.  **Reconciled (L4) with `noxiumHomini`** (ont4-noxiumHomini): distinct paired predicate, not its negation; no tie."
     },
     {
       "id": "ont4-noxiumHomini",
@@ -15260,7 +15260,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 4,
-      "notes": "`noxiumHomini y` — 'y is harmful to man' (P4p38 *id noxium est*). Reconciled (L4/L8) with `MalumIV` (D2): DISTINCT — the Latin's word here is *noxium* and `noxiumHomini` is NOT defined as `MalumIV`; distinct also from `coercetAgendiPotentiam` and `corpusMinusAptumReddit`; no register tie. DISCLOSED: *homini* built into the name. Consumed by `prop_438`."
+      "notes": "`noxiumHomini y` — 'y is harmful to man' (P4p38 *id noxium est*). Reconciled (L4/L8) with `MalumIV` (D2): DISTINCT — the Latin's word here is *noxium* and `noxiumHomini` is NOT defined as `MalumIV`; distinct also from `coercetAgendiPotentiam` and `corpusMinusAptumReddit`; no register tie. DISCLOSED: *homini* built into the name. Consumed by `prop_438`.  **Reconciled (L4) with Pars V `minusNoxius`** (ont5-minusNoxius) and paired `utileHomini`: distinct — unary thing-to-man predicate vs binary affect comparison vs paired useful predicate; no tie."
     },
     {
       "id": "ont4-conservatMotusQuietisRationem",
@@ -18148,7 +18148,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "`claramDistinctamIdeamFormat m a` — 'mind `m` forms a clear and distinct idea of affect `a`' (P5p3). **Vocabulary, not an axiom.** Reconciled (L4) with `IdeaAdequata`, `cognitioSecundiGeneris`, `intrinsecasVeraeIdeae`, `AffectusGeneralis`: distinct, no register statement ties them. Disclosed (L8): NOT identified with `IdeaAdequata` (a two-place forming relation on mind and affect, not an idea-predicate). Consumed by `prop_503`."
+      "notes": "`claramDistinctamIdeamFormat m a` — 'mind `m` forms a clear and distinct idea of affect `a`' (P5p3). **Vocabulary, not an axiom.** Reconciled (L4) with `IdeaAdequata`, `cognitioSecundiGeneris`, `intrinsecasVeraeIdeae`, `AffectusGeneralis`: distinct, no register statement ties them. Disclosed (L8): NOT identified with `IdeaAdequata` (a two-place forming relation on mind and affect, not an idea-predicate). Consumed by `prop_503`.  **Reconciled (L4) with `clarumDistinctumConceptumFormat`** (ont5-clarumDistinctumConceptumFormat): distinct — *ideam* (5p3) vs *conceptum* (5p4); no identification."
     },
     {
       "id": "ont5-desinitEssePassio",
@@ -18284,7 +18284,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "`utAbsentemContemplatur m x` — 'mind `m` contemplates `x` as absent' (P5p7). **Vocabulary, not an axiom.** Reconciled (L4) with `imaginatur m y`, `remPraeteritamImaginatur`, `remUtNecessariamImaginatur`: distinct, no register statement ties them. Disclosed: *ut absentem* carried by the name (no absence predicate); the demonstratio's 2p17 route priced in the bridge. Consumed by `prop_507`."
+      "notes": "`utAbsentemContemplatur m x` — 'mind `m` contemplates `x` as absent' (P5p7). **Vocabulary, not an axiom.** Reconciled (L4) with `imaginatur m y`, `remPraeteritamImaginatur`, `remUtNecessariamImaginatur`: distinct, no register statement ties them. Disclosed: *ut absentem* carried by the name (no absence predicate); the demonstratio's 2p17 route priced in the bridge. Consumed by `prop_507`.  **Reconciled (L4) with Pars II `utPraesensContemplatur`** (ont2-utPraesensContemplatur): distinct — absent vs present-to-self, 5p7 vs 2p17/2p17c; no tie."
     },
     {
       "id": "ont5-idemSemperManet",
@@ -18420,7 +18420,7 @@
       "status": "proved",
       "gaps": [],
       "pars": 5,
-      "notes": "`effectus e c` — '`e` is an effect of `c`' (Axioma II, *Effectus potentia definitur potentia ipsius causæ*). **Vocabulary, not an axiom.** Reconciled (L4) with `causaExterna c x`, `causaPerSe`/`causaPerAccidens`: distinct, no register statement ties them; the Part I `Cause` lives on the other world and is not tied. Used in the stated Axioma II."
+      "notes": "`effectus e c` — '`e` is an effect of `c`' (Axioma II, *Effectus potentia definitur potentia ipsius causæ*). **Vocabulary, not an axiom.** Reconciled (L4) with `causaExterna c x`, `causaPerSe`/`causaPerAccidens`: distinct, no register statement ties them; the Part I `Cause` lives on the other world and is not tied. Used in the stated Axioma II.  **Reconciled (L4) with Pars II `Affectus`** (ont2-Affectus): distinct — *effectus* (effect, binary) vs *affectus* (affect, unary); no tie."
     },
     {
       "id": "ont5-essentiaPerCausaeEssentiamExplicatur",

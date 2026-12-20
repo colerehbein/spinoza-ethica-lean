@@ -138,7 +138,9 @@ variable {Thing : Type u} [EthicaWorld Thing]
     the predicate is read post-P14: a substance, or an
     essence-expressing attribute of a substance. Needs no `hexists`
     parameter — the definition stays in `Substance`/`Attribute`
-    vocabulary without naming God. -/
+    vocabulary without naming God.
+
+      **Reconciled (L4) with `NaturaNaturata`**: distinct fields — P29 scholium's active nature (substance / essence-expressing attribute) vs passive nature (modes in God); same *natura* stem, no register statement ties them. -/
 def NaturaNaturans (x : Thing) : Prop :=
   Substance x ∨ ∃ s : Thing, Substance s ∧ Attribute x s ∧
     expressesEternalEssence x
@@ -163,7 +165,9 @@ def NaturaNaturans (x : Thing) : Prop :=
     P21–P23), but the NaturaNaturata refinement itself stays
     deferred (it would move this definition to `CausalWorld`
     strength and ripple through `Intellect` / `Will`); recorded in
-    GAP-17. -/
+    GAP-17.
+
+      **Reconciled (L4) with `NaturaNaturans`**: distinct fields — passive nature (modes in God) vs active nature (substance / essence-expressing attribute); same *natura* stem, no register statement ties them. -/
 def NaturaNaturata (hexists : ∃ g : Thing, IsGod g) (x : Thing) :
     Prop :=
   Mode x ∧ InGod hexists x

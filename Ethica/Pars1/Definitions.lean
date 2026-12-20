@@ -159,7 +159,9 @@ class EthicaWorld (Thing : Type u) where
   constrained : Thing → Prop
 
   /-- "aeternitas" : eternity (Def. VIII), as the "very existence which
-      follows necessarily from the definition of an eternal thing". -/
+      follows necessarily from the definition of an eternal thing".
+
+      **Reconciled (L4, def-over-field)**: `Eternal x := eternal x` is a pure abbreviation over this field; no separate content. -/
   eternal : Thing → Prop
 
   /-- `objContinetur i x` : "idea `i` objectively contains `x`" — `x`
@@ -413,7 +415,9 @@ def Constrained (x : Thing) : Prop := constrained x
 /-- A thing is *eternal* iff its existence follows necessarily from
     its definition alone. We treat `eternal` as primitive at this
     layer; a fuller modal reconstruction is developed in the sibling
-    `ModalForm.lean`. -/
+    `ModalForm.lean`.
+
+    **Reconciled (L4, def-over-field)**: `Eternal x := eternal x` is a pure abbreviation over the Pars I `EthicaWorld` field `eternal` (Def. VIII; that field is the primitive and has no separate vocabulary row), not a new primitive. Registry row 1d8. -/
 def Eternal (x : Thing) : Prop := eternal x
 
 end Ethica.Pars1

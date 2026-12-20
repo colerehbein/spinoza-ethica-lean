@@ -164,7 +164,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       exist at this layer (Pars II's `Perfectio` is a plain predicate,
       D6's reality synonym), so the transition is held primitive with
       the reading disclosed. Vocabulary, no constraint. Registry row
-      ont3-transitioAdMajoremPerfectionem. -/
+      ont3-transitioAdMajoremPerfectionem.
+
+      **Reconciled (L4) with `transitioAdMinoremPerfectionem`** (row ont3-transitioAdMinoremPerfectionem): distinct fields — affect definition II's lesser-to-greater transition vs definition III's greater-to-lesser transition; kept separate so the EXPLICATIO's contrariety is not assumed; no register tie. -/
   transitioAdMajoremPerfectionem : Thing → Prop
 
   /-- `transitioAdMinoremPerfectionem t` : "`t` is a transition from a
@@ -175,7 +177,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       are two definitions and the *contrarius* relation between the
       affects is exactly what the EXPLICATIO argues for, not assumes.
       Vocabulary, no constraint. Registry row
-      ont3-transitioAdMinoremPerfectionem. -/
+      ont3-transitioAdMinoremPerfectionem.
+
+      **Reconciled (L4) with `transitioAdMajoremPerfectionem`** (row ont3-transitioAdMajoremPerfectionem): distinct fields — affect definition III's greater-to-lesser transition vs definition II's lesser-to-greater transition; kept separate so the EXPLICATIO's contrariety is not assumed; no register tie. -/
   transitioAdMinoremPerfectionem : Thing → Prop
 
   /-- `imaginatioDefixa x` : "`x` is an imagination on which the mind
@@ -202,7 +206,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       the state slot is not a separate argument; the proposition's
       content survives because P3p2 is about *no* determination at all,
       not about a particular target state. Vocabulary, no constraint.
-      Registry row ont3-determinat. -/
+      Registry row ont3-determinat.
+
+      **Reconciled (L4) with Pars IV's `determinaturExIdeisInadaequatis` and `determinaturExEoQuodIntelligit`** (rows ont4-determinaturExIdeisInadaequatis, ont4-determinaturExEoQuodIntelligit): distinct fields — P3p2's two-place bare determination vs the Pars IV unary predicates whose causal clauses are carried by their names; no register statement ties them. -/
   determinat : Thing → Thing → Prop
 
   /-- `oriturEx k i` : "`k` arises from / depends on `i`" — P3p3's
@@ -232,7 +238,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       this class chain) and read as "not internal to `x`": the register
       does not type internality either, so the reading is carried by the
       name (disclosed, GAP-46). Vocabulary, no constraint. Registry row
-      ont3-causaExterna. -/
+      ont3-causaExterna.
+
+      **Reconciled (L4) with `causaExternaAffectus` and `causaInternaAffectus`** (rows ont3-causaExternaAffectus, ont3-causaInternaAffectus): distinct fields — external cause of a THING (P3p4/P3p5) vs external/internal cause of an AFFECT (affect defs VI/VII, P3p30); no register statement ties them. -/
   causaExterna : Thing → Thing → Prop
 
   /-- `inEodemSubjecto a b` : "`a` and `b` are in the same subject" —
@@ -361,7 +369,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       occurrence) is a separate premise of `prop_314`. The relation is
       therefore not a formula over time; it is a primitive whose reading
       is the text's sentence. Vocabulary, no constraint. Registry row
-      ont3-simulAffecta. -/
+      ont3-simulAffecta.
+
+      **Reconciled (L4) with Pars II's `simulAffectumSemel`** (row ont2-simulAffectumSemel): distinct fields, no register tie — different subjects and objects (mind/affects here vs body/external bodies there); that row records the same separation and `simulAffecta` is NOT hoisted. -/
   simulAffecta : Thing → Thing → Thing → Prop
 
   /-- `afficiturMente m a` : "mind `m` is affected by affect `a`" — P3p14's
@@ -435,7 +445,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       Binary, not unary: the text's uses here are relational (*id quod
       amat*), and a unary affect-predicate plus a separate directedness
       relation would double-count the same content. Vocabulary, no
-      constraint. Registry row ont3-Amor. -/
+      constraint. Registry row ont3-Amor.
+
+      **Reconciled (L4) with Pars V's `amorDeiIntellectualis`** (row ont5-amorDeiIntellectualis): distinct fields — `Amor m x` is the generic relational love; the Pars V term is the named theological species (5p33/5p36/5p37), not identified with `Amor m g` (L8); no register tie. -/
   Amor : Thing → Thing → Prop
 
   /-- `Odium m x` : "`m` hates `x`" — the symmetric primitive to `Amor`,
@@ -454,7 +466,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       is only the image-to-thing arrow the proposition needs, and no
       relation to `imaginatur` or `affectusExImagine` is committed — the
       text supplies those links case by case. Vocabulary, no constraint.
-      Registry row ont3-imagoRei. -/
+      Registry row ont3-imagoRei.
+
+      **Reconciled (L4) with `imagoReiPraeteritae`** (row ont3-imagoReiPraeteritae): distinct — generic image-to-thing arrow vs past-specific image predicate; that row records the same separation; no register tie. -/
   imagoRei : Thing → Thing → Prop
 
   /-- `junctaImaginiTemporis i` : "image `i` is JOINED to the image of past
@@ -517,7 +531,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       field for the same reason that one is: the text names the two
       directions and the register commits no relation between them (a
       negation link would be a claim the text nowhere makes). Vocabulary, no
-      constraint. Registry row ont3-ponitExistentiam. -/
+      constraint. Registry row ont3-ponitExistentiam.
+
+      **Reconciled (L4) with Pars IV's `necessarioPonitExistentiam`** (row ont4-necessarioPonitExistentiam) and complement `secluditExistentiam`: distinct fields — this is P3p19's image-posits-existence relation; the Pars IV field carries necessity and is consumed by P4 Definition III; no register tie. -/
   ponitExistentiam : Thing → Thing → Prop
 
   /-- `imaginaturAlterumAffectum m x a` : "`m` imagines `x` to be affected by
@@ -544,7 +560,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       and the step from it to love/hate travels as `prop_322`'s
       `hamorExCausa` bridge. Named apart from `causaExterna y x` (external
       to a THING, P3p4/P3p5): the second argument here is an affect.
-      Vocabulary, no constraint. Registry row ont3-causaExternaAffectus. -/
+      Vocabulary, no constraint. Registry row ont3-causaExternaAffectus.
+
+      **Reconciled (L4) with `causaInternaAffectus`** (row ont3-causaInternaAffectus): mirror field — external vs internal cause of an affect; distinct, no register tie. Also distinct from `causaExterna` (cause of a thing). -/
   causaExternaAffectus : Thing → Thing → Prop
 
   /-- `opponitur x d` : "`x` is set against (opposes) `d`" — P3p6's
@@ -737,7 +755,7 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       `aspicitCumLaetitia` (affective attitudes, not possession) and from
       `Laetitia` (a unary affect predication): the text says one can *potiri
       re* without naming an affect, and no register statement ties `potitur`
-      to any affect. No same-stem field exists. The *unus solus* exclusivity
+      to any affect. Reconciled (L4) with `cupitPotiri m x` (same *potiri* stem, desire-to-possess) and `conatusAdPotiendum k x c` (P3p36): distinct fields, no register statement ties them. The *unus solus* exclusivity
       of P3p32 and the *vinculo amicitiae* of P3p35 are not encoded —
       disclosed at those rows and GAP-52. Vocabulary, no constraint.
       Registry row ont3-potitur. -/
@@ -1395,7 +1413,9 @@ class Pars3World (Thing : Type u) extends Pars2World Thing where
       EXPLICATIO's *"ideas inadæquatas sive confusas"* (P3p3) is the text's own
       *sive*, but `ideaConfusa` is NOT defined as inadequacy: no field for the
       EXPLICATIO's equation is committed. Vocabulary, no constraint. Registry row
-      ont3-ideaConfusa. -/
+      ont3-ideaConfusa.
+
+      **Reconciled (L4) with Pars II's `confusa`** (row ont2-confusa, inherited by `Pars3World`): distinct fields in the register — `confusa x` is 2p28/2p35/2p36's confused-idea predicate and `ideaConfusa i` is the affect-general-definition clause (3d); no register statement ties them. **Flagged (audit)**: same signature (`Thing → Prop`) and same English gloss ("is a confused idea"), differing only in anchor/consumer; recorded as a suspected duplicate in `docs/vocabulary-audit.md` (GAP-69), NOT merged/renamed here. This withdraws the earlier 'the register had no confusion predicate on ideas' wording. Also distinct from `ideaFalsa` and `Falsa`. -/
   ideaConfusa : Thing → Prop
 
   /-- `affirmatVimExistendi m i` : "mind `m`, through idea `i`, affirms a

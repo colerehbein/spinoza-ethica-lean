@@ -978,7 +978,9 @@ end modal_god_witnesses
     substantive constraint is committed on the predicate; it is the
     scholium's world-quantifying reading of "contingens"
     (P33 Scholium I's "res aliqua nulla alia de causa contingens
-    dicitur" in its possible-world form). -/
+    dicitur" in its possible-world form).
+
+    **Reconciled (L4) with Pars IV's `Contingens`** (`Ethica.Pars4.Contingens`, row 4d3): distinct layers/namespaces — this modal predicate quantifies over worlds (exists at some, fails at another); the Pars IV definition is essential non-necessity over `ResSingularis`; no register tie. -/
 def Contingens {Thing : Type u} (World : Type v)
     [ModalEthicaWorld Thing World] (x : Thing) : Prop :=
   (∃ w : World, ModalEthicaWorld.existsAt x w) ∧
