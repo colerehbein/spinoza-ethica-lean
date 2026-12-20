@@ -69,9 +69,10 @@
     `hadeqReferturC`, `hprivatioC`, `hbridgeC`, `hD2C`, `hkindsPrimiC`,
     `hkindsSecTertC`, `hdocentC`, `hprimiC` — the exact shapes of the ten
     theorems' priced hypotheses (`hreferturC` is retained as the
-    GAP-67 bridge-shape fact; `prop_234` no longer takes it as a
-    hypothesis — discharged via `prop_15_omneInDeo` under
-    `[Pars1Axioms Thing]`, disclosed at the theorem);
+    GAP-67 bridge-shape fact; both `prop_232` and `prop_234` no longer
+    take it as a hypothesis — discharged in the §5 sweep via
+    `prop_15_omneInDeo` under `[Pars1Axioms Thing]`, disclosed at the
+    theorems);
   - `witness_228`, `witness_229`, `witness_230`, `witness_231`,
     `witness_233`, `witness_234`, `witness_235`, `witness_236`,
     `witness_237`, `witness_242` — the ten theorems fire and their

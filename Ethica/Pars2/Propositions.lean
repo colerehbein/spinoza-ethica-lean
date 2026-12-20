@@ -637,6 +637,17 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
         causal world to the parallelism unconditionally, over-claiming
         beyond the text (the A27-precedent test fails on both legs).
 
+    **§5-DISCHARGE (sweep).** `hideaordConv` (`∀ c e i j, Idea i →
+    Idea j → ideaOf i e → ideaOf j c → intelligibleThrough i j →
+    Cause c e`) is **DISCHARGED** as a redundant bridge: the theorem
+    already assumes `hcause : Cause c e`, which is exactly the
+    bridge's consequent at the theorem's own `(c, e)`, so the forward
+    direction of the concluding biconditional is `fun _ => hcause`.
+    The hypothesis is removed from the signature (no new import,
+    axiom, field or class context); `hideaord` (the forward bridge,
+    GAP-39) stays priced and the row stays partial. This supersedes
+    option (c)'s two-bridge form for this theorem's signature only.
+
     Not a restatement (the 2p1–2p6 pattern): the idea-existence and
     in-God halves of the conclusion are DERIVED —
     `prop_23_ideasOfFollowers` consumed through the D10 hub (P15 + the
@@ -670,7 +681,7 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     the attribute constraint does not touch this theorem. The statement
     below quantifies over `Idea`, `ideaOf`, `Cause`, `intelligibleThrough`
     and `InGod` and mentions no attribute; the proof consumes
-    `prop_23_ideasOfFollowers` and the two GAP-39 bridges — the
+    `prop_23_ideasOfFollowers` and the GAP-39 bridge `hideaord` — the
     demonstratio's own route, *"Patet ex axiomate 4 partis I"*, i.e. A4 —
     and never `attribute_collapse_if_in_itself`
     (`Ethica/Pars1/AttributeCollapse.lean:124`) nor
@@ -702,8 +713,6 @@ theorem prop_27_parallelism (hexists : ∃ g : Thing, IsGod g)
       ∃ i : Thing, Idea i ∧ ideaOf i x)
     (hideaord : ∀ c e i j : Thing, Cause c e → ideaOf i e →
       ideaOf j c → intelligibleThrough i j)
-    (hideaordConv : ∀ c e i j : Thing, Idea i → Idea j →
-      ideaOf i e → ideaOf j c → intelligibleThrough i j → Cause c e)
     (c e : Thing) (hcause : Cause c e) :
     ∃ i j : Thing, Idea i ∧ Idea j ∧ ideaOf i e ∧ ideaOf j c ∧
       InGod hexists i ∧ InGod hexists j ∧
@@ -713,7 +722,7 @@ theorem prop_27_parallelism (hexists : ∃ g : Thing, IsGod g)
   obtain ⟨j, hIdea', hof', hInG'⟩ :=
     prop_23_ideasOfFollowers hexists hideaform c
   exact ⟨i, j, hIdea, hIdea', hof, hof', hInG, hInG',
-    ⟨fun h => hideaordConv c e i j hIdea hIdea' hof hof' h,
+    ⟨fun _ => hcause,
      fun _ => hideaord c e i j hcause hof hof'⟩⟩
 
 /-- **Prop. II.7, Corollary** — God's power of thinking is equal to his
@@ -2933,7 +2942,8 @@ end prop_231
 /-! ### Propositio II.32 — ideas referred to God are true (the paradigm case of `refertur`) -/
 
 section prop_232
-variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
+variable {Thing : Type u} [Pars2World Thing] [Pars1Axioms Thing]
+  [Pars2Comprehension Thing]
 
 /-- **Prop. II.32** — all ideas, in so far as they are referred to God,
     are true (registry row 2p32). The paradigm text for the `refertur`
@@ -2964,20 +2974,17 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
     (GAP-18(b), GAP-16's `hasAttribute`). See the field doc in
     `Ethica/Pars1/Definitions.lean`.
 
-    **The mechanism, and the two leaps priced per GAP-46's rule.** The
+    **The mechanism, and the leap priced per GAP-46's rule.** The
     conclusion is the statement's three parts: the truth of `i`, its
     being in God, and its agreement with its ideatum (the demonstratio's
     own middle term, *"cum suis ideatis omnino conveniunt"*).
 
     - `hrefertur : ∀ i g, IsGod g → refertur i g → InGod hexists i` —
-      the §5 hypothesis that reads "referred to God" as "in God". It is
-      NOT a field: pricing it here keeps `refertur` unconstrained (the
-      relation is not a `def` over `InGod` — defining it would make
-      2p32's antecedent analytic and would swallow 2p28's reference to a
-      *mind*), and it puts the one interpretive choice at the typing
-      surface. The demonstration's "in Deo sunt" is what this bridge
-      lands on. This is the relation being PUT TO WORK: `InGod hexists i`
-      is DERIVED from `href` through it, not assumed.
+      the former §5 hypothesis that read "referred to God" as "in
+      God"; **DISCHARGED in the §5 sweep** (see below). Its content
+      is now obtained from `prop_15_omneInDeo`; `refertur` stays
+      unconstrained (not a `def` over `InGod`, so 2p28's reference to
+      a *mind* is unaffected).
     - `hveritas : ∀ i, Idea i → InGod hexists i →
       (∀ x, objContinetur i x ↔ ideaOf i x) → Vera i` — the
       demonstratio's "adeoque (per axioma 6 partis I) omnes veræ sunt".
@@ -3008,18 +3015,16 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
       why the `hveritas` bridge must carry the `InGod` scope.
 
     **Hypothesis-free content**: none of the three conjuncts is assumed
-    as a package. `InGod hexists i` is obtained by instantiating the priced bridge
-    `hrefertur`; the
-    agreement is an A45 instance; `Vera i` is the `hveritas` consequent,
-    and `hveritas` alone does not yield it (it needs `InGod hexists i`,
-    which is `hrefertur`'s consequent). The two hypotheses are therefore
-    both load-bearing — but be precise about what this theorem IS: a
-    **near-trivial PACKAGING** (labelled as such, TRANSPARENCY rule 8).
-    Each conjunct is an instance: `InGod` of `hrefertur`, the agreement of
-    A45 (free for every idea), `Vera` of `hveritas`. Nothing new is
-    established beyond instantiating the two priced bridges; what the
-    theorem provides is a formal home for 2p32's sentence, and a visible
-    record at the signature that it rests on reading (A).
+    as a package. `InGod hexists i` is proved from `prop_15_omneInDeo`
+    (the discharged `hrefertur`), the agreement is an A45 instance, and
+    `Vera i` is the `hveritas` consequent. Be precise about what this
+    theorem IS: a **near-trivial PACKAGING** (labelled as such,
+    TRANSPARENCY rule 8). Each conjunct is an instance: `InGod` from
+    P15, the agreement from A45 (free for every idea), `Vera` from
+    `hveritas`. Nothing new is established beyond instantiating those;
+    what the theorem provides is a formal home for 2p32's sentence, and
+    a visible record at the signature that it rests on reading (A) and
+    on `hveritas`.
 
     **Satisfiability / non-vacuity (GAP-46's relation rule)**:
     `Ethica/Pars2/Models/ReferturWitness.lean` — a world where
@@ -3034,18 +3039,31 @@ variable {Thing : Type u} [Pars2World Thing] [Pars2Comprehension Thing]
     *"eodem modo refertur"*'s manner-comparison (2p20/2p22/2p43); and the
     scholium's *"veritas norma sui et falsi est"* (row 2p43n).
 
-    Strength: stated at `[Pars2World Thing] [Pars2Comprehension Thing]` —
-    the causal layer is not needed (2p32's demonstratio cites 2p7c and
-    A6, both outside it), so the theorem applies under the D10 hub. -/
+    **§5-DISCHARGE (sweep).** `hrefertur : ∀ i g, IsGod g →
+    refertur i g → InGod hexists i` is **DISCHARGED**: its conclusion
+    is unconditional `InGod hexists i`, which is `prop_15_omneInDeo`
+    under `[Pars1Axioms Thing]`. It is proved inline and removed from
+    the signature. **Cost disclosed**: `[Pars1Axioms Thing]` is added
+    to the section (no causal layer needed), so the theorem is no
+    longer at bare `[Pars2World Thing]`; `g`, `hg`, `href` remain as
+    the textual "referred to God" premises (now underscore-marked as
+    unused in the proof). The remaining priced bridge is `hveritas`
+    (`Vera` is an unconstrained `Pars2World` field). No field, axiom
+    or register tie is added.
+
+    Strength: stated at `[Pars2World Thing] [Pars1Axioms Thing]
+    [Pars2Comprehension Thing]` — the causal layer is not needed
+    (2p32's demonstratio cites 2p7c and A6, both outside it);
+    `[Pars1Axioms Thing]` is the cost of the discharged `hrefertur`
+    (P15). -/
 theorem prop_232_omnesIdeaeVerae
     (hexists : ∃ g : Thing, IsGod g)
-    (hrefertur : ∀ i g : Thing, IsGod g → refertur i g → InGod hexists i)
     (hveritas : ∀ i : Thing, Idea i → InGod hexists i →
       (∀ x : Thing, objContinetur i x ↔ ideaOf i x) → Vera i)
-    (i g : Thing) (hg : IsGod g) (hi : Idea i) (href : refertur i g) :
+    (i g : Thing) (_hg : IsGod g) (hi : Idea i) (_href : refertur i g) :
     Vera i ∧ InGod hexists i ∧
       (∀ x : Thing, objContinetur i x ↔ ideaOf i x) := by
-  have hin : InGod hexists i := hrefertur i g hg href
+  have hin : InGod hexists i := prop_15_omneInDeo hexists i
   have hagree : ∀ x : Thing, objContinetur i x ↔ ideaOf i x :=
     fun x => Pars2Comprehension.ax6_ideaAgreesWithIdeatum i x hi
   exact ⟨hveritas i hi hin hagree, hin, hagree⟩
@@ -3183,7 +3201,8 @@ variable {Thing : Type u} [Pars2World Thing] [Pars1Axioms Thing]
     is true; the conclusion is `Vera i`. **Strength**: stated at
     `[Pars2World Thing] [Pars1Axioms Thing] [Pars2Comprehension Thing]` —
     as 2p32, the causal layer is not needed; `[Pars1Axioms Thing]` is
-    required only for the discharged `hrefertur` (P15). No scholium or
+    required because `prop_232`'s discharged `hrefertur` calls P15
+    inside. No scholium or
     corollary at 2p34 (verified). Registry row 2p34. -/
 theorem prop_234_omnisIdeaAdequataVera
     (hexists : ∃ g : Thing, IsGod g)
@@ -3194,7 +3213,6 @@ theorem prop_234_omnisIdeaAdequataVera
     (i : Thing) (hi : Idea i) (hAd : IdeaAdequata i) :
     Vera i :=
   (prop_232_omnesIdeaeVerae hexists
-    (fun _ _ _ _ => prop_15_omneInDeo hexists _)
     hveritas i (god hexists)
     (god_isGod hexists) hi (hadeqRefertur i hi hAd)).1
 

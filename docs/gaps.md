@@ -6787,3 +6787,16 @@ the needed direction. They are left priced, listed by class below
 (obstruction = genuine missing register link, not GAP-47 degree or
 GAP-33 modality unless noted). This section is updated as each
 cluster lands; the final inventory is at the end.
+
+**Sweep log, cluster Pars II (2026-12-20).** Discharged:
+`prop_232_omnesIdeaeVerae`'s `hrefertur` (row 2p32) via
+`prop_15_omneInDeo` under the added `[Pars1Axioms Thing]` section
+variable; `hveritas` stays priced, `g`/`hg`/`href` remain as
+underscore-marked textual premises, `witness_232` drops the
+`hreferturHolds` argument (lemma retained), and `prop_234`'s call to
+`prop_232` drops its former inline `hrefertur` proof. Also
+`prop_27_parallelism`'s `hideaordConv` (row 2p7) is DISCHARGED as
+redundant: its consequent `Cause c e` is the theorem's own premise
+`hcause`, so the forward biconditional direction is `fun _ => hcause`
+and the hypothesis is removed; `hideaord` (GAP-39) stays priced and
+`ParallelismBench` keeps `hideaordConvB` only as a shape lemma.

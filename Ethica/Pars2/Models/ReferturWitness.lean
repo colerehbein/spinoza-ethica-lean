@@ -41,17 +41,19 @@
     non-empty graph: `(idea, god)`);
   - `veraInhabited` — `∃ i : Rw, Vera i`;
   - `isGodR` — `IsGod Rw.god`;
-  - `hreferturHolds` — the exact shape of 2p32's first hypothesis,
+  - `hreferturHolds` — the exact shape of the former 2p32 bridge
+    `hrefertur` (now DISCHARGED from the theorem, retained as a lemma),
     `∀ i g, IsGod g → refertur i g → InGod hexists i`, proved with the
     hypotheses DISCARDED (the relation is total on `god`, and `InGod` is
     `inAnother x ∨ x = god`, discharged classically);
-  - `hveritasHolds` — the exact shape of 2p32's second hypothesis, proved by
+  - `hveritasHolds` — the exact shape of 2p32's remaining hypothesis, proved by
     `Idea → Vera` (the two predicates coincide here), the agreement premise
     discarded;
   - `witness_232` — `prop_232_omnesIdeaeVerae` instantiated at
-    `(i, g) = (idea, god)` with both priced hypotheses discharged by the
-    theorems above: the conclusion is INHABITED (`Vera idea`, `InGod idea`,
-    agreement from A45) — the theorem fires, non-vacuously;
+    `(i, g) = (idea, god)` with `hveritas` discharged by
+    `hveritasHolds` (`hrefertur` is now internal, P15): the conclusion is
+    INHABITED (`Vera idea`, `InGod idea`, agreement from A45) — the
+    theorem fires, non-vacuously;
   - `witness_fullStack` — the full committed register holds on `Rw`
     (`Pars1Axioms` + `CausalAxioms` + `Pars2Axioms` + `Pars2Comprehension` on
     the D10 hub), jointly with the witness.
@@ -297,7 +299,7 @@ theorem isGodR_unique (g : Rw) (hg : IsGod g) : g = Rw.god := hg.1.1
 theorem godAt (hexists : ∃ g : Rw, IsGod g) : Pars1.god hexists = Rw.god :=
   isGodR_unique _ (Pars1.god_isGod hexists)
 
-/-- **2p32's first priced hypothesis, satisfied**: the exact shape of
+/-- The former 2p32 bridge shape, retained as a lemma after its discharge:
     `hrefertur` (`∀ i g, IsGod g → refertur i g → InGod hexists i`). The
     hypotheses beyond `InGod` are DISCARDED — `InGod` is
     `inAnother x ∨ x = god`, so it holds classically for every `i`; what this
@@ -321,15 +323,15 @@ theorem hveritasHolds (hexists : ∃ g : Rw, IsGod g) :
   fun _ hi _ _ => hi
 
 /-- **2p32 on the witness world**: `prop_232_omnesIdeaeVerae` instantiated at
-    `(i, g) = (idea, god)` with BOTH priced hypotheses discharged by the
-    theorems above (`hreferturHolds`, `hveritasHolds`). The conclusion is
-    inhabited: `Vera idea`, `InGod idea`, and the agreement from A45 — the
-    theorem fires non-vacuously, and its `href` premise `refertur idea god` is
-    a real inhabitant of the relation (`rfl`). -/
+    `(i, g) = (idea, god)` with its remaining priced hypothesis `hveritas`
+    discharged by `hveritasHolds` (`hrefertur` is now internal, P15). The
+    conclusion is inhabited: `Vera idea`, `InGod idea`, and the agreement
+    from A45 — the theorem fires non-vacuously, and its `href` premise
+    `refertur idea god` is a real inhabitant of the relation (`rfl`). -/
 theorem witness_232 (hexists : ∃ g : Rw, IsGod g) :
     Vera Rw.idea ∧ InGod hexists Rw.idea ∧
       (∀ x : Rw, objContinetur Rw.idea x ↔ ideaOf Rw.idea x) :=
-  prop_232_omnesIdeaeVerae hexists (hreferturHolds hexists)
+  prop_232_omnesIdeaeVerae hexists
     (hveritasHolds hexists) Rw.idea Rw.god isGodR (Or.inr rfl) rfl
 
 /-- The witness carries the FULL committed register — every `Pars1Axioms`,

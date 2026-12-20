@@ -260,7 +260,7 @@ Whitelist: `propext`, `Classical.choice`, `Quot.sound`.
 | `Ethica.Pars2.prop_22_extensionAttribute` | Classical.choice |
 | `Ethica.Pars2.prop_230_durationisCorporisInadaequata` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_231_durationisRerumSingulariumInadaequata` | propext, Classical.choice, Quot.sound |
-| `Ethica.Pars2.prop_232_omnesIdeaeVerae` | Classical.choice |
+| `Ethica.Pars2.prop_232_omnesIdeaeVerae` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_233_nihilPositivumFalsitatis` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_234_omnisIdeaAdequataVera` | propext, Classical.choice, Quot.sound |
 | `Ethica.Pars2.prop_235_falsitasInPrivatione` | (none) |

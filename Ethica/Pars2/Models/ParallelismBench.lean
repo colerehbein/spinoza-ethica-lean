@@ -15,9 +15,9 @@
      and `Pars2Axioms` field AND the M3 comprehension commitment A6
      (`Pars2Comprehension`, `pars2ComprehensionB` below), on a single
      shared `EthicaWorld` (the D10 hub pattern, as `HubUnit.lean`);
-  2. carries BOTH §5 bridge hypotheses of 2p7 (`hideaord` forward and
-     `hideaordConv` converse — the model is a witness that the priced
-     bridges are satisfiable, not vacuous);
+  2. carries 2p7's priced `hideaord` bridge (the former converse
+     `hideaordConv` was discharged in the §5 sweep and is retained only
+     as the lemma `hideaordConvB`);
   3. on which the parallelism theorem applies non-vacuously
      (`parallelismInstance`);
   4. in which the pointwise identity claim FAILS
@@ -286,8 +286,10 @@ def hideaordB : ∀ c e i j : Bool, Cause c e → ideaOf i e →
     ideaOf j c → intelligibleThrough i j :=
   fun _ _ _ _ _ _ _ => trivial
 
-/-- The §5 converse bridge (GAP-39's `hideaordConv`): trivially
-    satisfiable here — `Cause` is total. -/
+/-- The former §5 converse bridge shape (GAP-39's `hideaordConv`),
+    retained as a lemma after its §5-sweep discharge from
+    `prop_27_parallelism`: trivially satisfiable here — `Cause` is
+    total. -/
 def hideaordConvB : ∀ c e i j : Bool, Idea i → Idea j →
     ideaOf i e → ideaOf j c → intelligibleThrough i j → Cause c e :=
   fun _ _ _ _ _ _ _ _ _ => trivial
@@ -305,11 +307,11 @@ theorem parallelismInstance :
     ∃ i j : Bool, Idea i ∧ Idea j ∧ ideaOf i false ∧ ideaOf j true ∧
       InGod hexistsB i ∧ InGod hexistsB j ∧
       (intelligibleThrough i j ↔ Cause true false) :=
-  prop_27_parallelism hexistsB hideaformB hideaordB hideaordConvB
+  prop_27_parallelism hexistsB hideaformB hideaordB
     true false trivial
 
 /-- The scholium's pointwise identity claim FAILS on this world even
-    though the full register AND both 2p7 bridges hold: the mode of
+    though the full register holds: the mode of
     extension is `false`, its idea is `true` (God's one idea), and
     `true ≠ false`. Kernel-checked: order-parallelism does NOT deliver
     the identity "modus extensionis et idea illius modi una eademque
