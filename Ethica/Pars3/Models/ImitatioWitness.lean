@@ -516,7 +516,6 @@ theorem witness_343 :
     (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))
     ⟨rfl, Or.inr rfl⟩
     (Or.inr (Or.inr ⟨rfl, rfl⟩))
-    (fun _ _ h1 _ _ => h1)
     (fun _ _ _ him => by
       rcases him with ⟨hm, ho⟩
       rcases ho with h1 | h2

@@ -6800,3 +6800,12 @@ redundant: its consequent `Cause c e` is the theorem's own premise
 `hcause`, so the forward biconditional direction is `fun _ => hcause`
 and the hypothesis is removed; `hideaord` (GAP-39) stays priced and
 `ParallelismBench` keeps `hideaordConvB` only as a shape lemma.
+
+**Sweep log, cluster Pars III (2026-12-20).** Two tautological bridge
+hypotheses discharged: `prop_331_constantiaFluctuatio` (row 3p31)
+`hconstantius` and `prop_343_odiumReciprocoAmore` (row 3p43)
+`haugetur` each concluded a premise duplicated by the theorem's own
+premise (`hamor` / `hodium`); both removed from their signatures with
+no context cost and witnesses updated (`ImitatioWitness.witness_343`
+drops the argument). `hfluctuatio` (3p31) and `hreflexio` (3p43) stay
+priced.

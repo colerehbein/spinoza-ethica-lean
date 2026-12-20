@@ -2031,19 +2031,21 @@ theorem prop_330_gloriaPudor (m o e a b : Thing)
     aliquem amare"* is again de-re (`imaginatur m h` + the bridge), the
     de-dicto scope unencoded. Corollary and scholium (verified: 3p31c
     *unumquemque … conari*; 3p31n *ambitio*) — deferred rows. Registry row
-    3p31. -/
+    3p31.
+
+    **§5-DISCHARGE (sweep).** `hconstantius` (a tautology whose
+    conclusion repeats its own premise and the theorem's `hamor`) is
+    removed from the signature — the first conjunct is `hamor`; no new
+    context. `hfluctuatio` stays priced. -/
 theorem prop_331_constantiaFluctuatio (m h x : Thing)
     (hamor : Amor m x)
     (hamorAlterius : Amor h x)
     (himaginaturAmoris : imaginatur m h)
     (haversioAlterius : aversatur h x)
-    (hconstantius : ∀ (m' h' x' : Thing), Amor m' x' → Amor h' x' →
-      imaginatur m' h' → Amor m' x')
     (hfluctuatio : ∀ (m' h' x' : Thing), Amor m' x' →
       aversatur h' x' → imaginatur m' h' → Amor m' x' ∧ Odium m' x') :
     Amor m x ∧ (Amor m x ∧ Odium m x) :=
-  ⟨hconstantius m h x hamor hamorAlterius himaginaturAmoris,
-   hfluctuatio m h x hamor haversioAlterius himaginaturAmoris⟩
+  ⟨hamor, hfluctuatio m h x hamor haversioAlterius himaginaturAmoris⟩
 
 /-- **Prop. III.32** — if we imagine someone rejoicing in a thing which only
     one can enjoy, we endeavour to bring it about that he does not enjoy it
@@ -2629,18 +2631,21 @@ theorem prop_342_beneficiumIngratum (m r a y : Thing)
     the prevailing conatus (P3p37/P3p26) is NOT carried (no degree
     comparison, no removal-of-hatred field). P3p40/P3p41 are priced in the
     bridges; the theorem references neither `prop_340` nor `prop_341`.
-    Scholium/corollary: none (verified). -/
+    Scholium/corollary: none (verified).
+
+    **§5-DISCHARGE (sweep).** `haugetur` (a tautology whose conclusion
+    repeats its premise and the theorem's `hodium`) is removed from the
+    signature — the hatred conjunct is `hodium`; no new context.
+    `hreflexio` stays priced. -/
 theorem prop_343_odiumReciprocoAmore (m o : Thing)
     (hodium : Odium m o)
     (hodiumO : Odium o m)
     (himag : imaginatur m o)
     (hamor : Amor o m)
-    (haugetur : ∀ (m' o' : Thing), Odium m' o' → Odium o' m' →
-      imaginatur m' o' → Odium m' o')
     (hreflexio : ∀ (m' o' : Thing), Amor o' m' → imaginatur m' o' →
       Amor m' o') :
     Odium m o ∧ Amor m o :=
-  ⟨haugetur m o hodium hodiumO himag, hreflexio m o hamor himag⟩
+  ⟨hodium, hreflexio m o hamor himag⟩
 
 /-- **Prop. III.44** — hatred which is completely vanquished by love passes
     into love, and love is thereupon greater than if hatred had not preceded
