@@ -34,7 +34,7 @@ field/definition declarations they cite, across
   candidate duplicate fields.
 
 Result: **32 candidate rows examined**, **2 flagged suspected true
-duplicates**, **29 distinct pairs reconciled or verified**, **1
+duplicates**, **28 distinct pairs reconciled or verified**, **1
 def-over-field pair documented**, **1 checked-no-field item**. All
 reconciliation changes are docstring/registry-note lines only; **no
 field, theorem statement, axiom, or row was renamed, merged, added, or
