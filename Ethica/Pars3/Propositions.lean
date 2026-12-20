@@ -2039,7 +2039,7 @@ theorem prop_330_gloriaPudor (m o e a b : Thing)
     context. `hfluctuatio` stays priced. -/
 theorem prop_331_constantiaFluctuatio (m h x : Thing)
     (hamor : Amor m x)
-    (hamorAlterius : Amor h x)
+    (_hamorAlterius : Amor h x)
     (himaginaturAmoris : imaginatur m h)
     (haversioAlterius : aversatur h x)
     (hfluctuatio : ∀ (m' h' x' : Thing), Amor m' x' →
@@ -2639,7 +2639,7 @@ theorem prop_342_beneficiumIngratum (m r a y : Thing)
     `hreflexio` stays priced. -/
 theorem prop_343_odiumReciprocoAmore (m o : Thing)
     (hodium : Odium m o)
-    (hodiumO : Odium o m)
+    (_hodiumO : Odium o m)
     (himag : imaginatur m o)
     (hamor : Amor o m)
     (hreflexio : ∀ (m' o' : Thing), Amor o' m' → imaginatur m' o' →

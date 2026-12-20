@@ -6757,55 +6757,85 @@ namespaces/layers (reconciled, not renamed).
 
 ---
 
+
 ## GAP-70 — §5-discharge sweep across the 248 partial theorems (D50)
 
 **Question.** For every §5 bridge hypothesis on the 248 partial
-proposition rows (475 hypothesis occurrences, 350 distinct shapes),
-can its conclusion be proved from the declared axioms, definitions
-and earlier theorems without adding any axiom, field or §5
-hypothesis?
+proposition rows, can its conclusion be proved from the declared
+axioms, definitions and earlier theorems without adding any axiom,
+field or §5 hypothesis?
 
-**Inventory.** 475 bridge occurrences across 231 of the 248 partial
-rows (the other 17 carry no bridge hypothesis; premises such as
-`¬ ∃ s, Attribute x s` are not bridges). The sweep found these
-provable/redundant classes and discharged them cluster by cluster:
+**Inventory (final).** 478 bridge hypothesis occurrences across 232
+of the 248 partial proposition rows (16 rows carry no bridge
+hypothesis; premises such as `¬ ∃ s, Attribute x s` are not
+bridges). The sweep found 7 bridge occurrences (5 distinct shapes)
+provable/redundant from existing declarations and discharged them
+cluster by cluster; 2 occurrences (1 shape) are provable only by
+adding `[Pars1Axioms Thing]` and are left with the witness obstruction
+below; the remaining 469 occurrences (347 shapes) are genuine missing
+register links over unconstrained primitives and stay priced.
 
-- **Pars I causal-coverage (`hdetcover`)** — `prop_26_determinedByGod`
-  (row 1p26), `prop_26_notSelfDetermining` (1p26b),
-  `prop_27_noUndeterminedEffect` (1p27): `∀ x, (∃ c, Cause c x) →
-  caditIntellectumInfinitum x` is proved inline from
-  `CausalAxioms.ax_inGod_under_infinite_intellect` +
-  `prop_15_omneInDeo` under the section's existing
-  `[CausalAxioms Thing]` (extends `Pars1Axioms`); no context cost.
-  The `hbridge` (GAP-21) member of each row stays priced.
+**Discharged (7 occurrences, 5 shapes).**
 
-All remaining bridge shapes are **not provable** from the declared
-register: their conclusion heads are unconstrained primitives of the
-Part's World class (or a missing register tie / a negated existential
-over such), and no axiom field or earlier theorem constrains them in
-the needed direction. They are left priced, listed by class below
-(obstruction = genuine missing register link, not GAP-47 degree or
-GAP-33 modality unless noted). This section is updated as each
-cluster lands; the final inventory is at the end.
+- **Pars I causal coverage — `hdetcover`** (3 occurrences): in
+  `prop_26_determinedByGod` (1p26), `prop_26_notSelfDetermining`
+  (1p26b), `prop_27_noUndeterminedEffect` (1p27). Proof:
+  `CausalAxioms.ax_inGod_under_infinite_intellect hexists x
+  (prop_15_omneInDeo hexists x)` inside the section's existing
+  `[CausalAxioms Thing]` (extends `Pars1Axioms`); the antecedent is
+  discarded. Context cost: none (no new import/variable). `hbridge`
+  (GAP-21) stays priced on all three rows; supersedes D7's keep for
+  this bridge only.
+- **Pars II `hrefertur` on 2p32** (1): `prop_232_omnesIdeaeVerae`
+  proves `InGod hexists i` from `prop_15_omneInDeo`; bridge removed.
+  Context cost: `[Pars1Axioms Thing]` added to the `prop_232` section
+  (no causal layer); `g`/`hg`/`href` remain underscore-marked textual
+  premises; `prop_234`'s call and `witness_232` drop the old proof
+  argument (the shape lemma `hreferturHolds` stays). `hveritas` stays
+  priced.
+- **Pars II redundant converse — `hideaordConv` on 2p7** (1):
+  `prop_27_parallelism` already assumes `hcause : Cause c e`, the
+  bridge's consequent at its used `(c,e)`; forward direction is
+  `fun _ => hcause`. No context cost; `ParallelismBench` drops the
+  argument and keeps `hideaordConvB` as a shape lemma. `hideaord`
+  (GAP-39) stays priced.
+- **Pars III tautological bridges** (2): `hconstantius` on
+  `prop_331_constantiaFluctuatio` (3p31) and `haugetur` on
+  `prop_343_odiumReciprocoAmore` (3p43) each repeat a premise already
+  assumed (`hamor` / `hodium`); removed from the signatures, first
+  conjunct supplied by the premise. No context cost;
+  `ImitatioWitness.witness_343` drops the argument; `hfluctuatio` and
+  `hreflexio` stay priced.
 
-**Sweep log, cluster Pars II (2026-12-20).** Discharged:
-`prop_232_omnesIdeaeVerae`'s `hrefertur` (row 2p32) via
-`prop_15_omneInDeo` under the added `[Pars1Axioms Thing]` section
-variable; `hveritas` stays priced, `g`/`hg`/`href` remain as
-underscore-marked textual premises, `witness_232` drops the
-`hreferturHolds` argument (lemma retained), and `prop_234`'s call to
-`prop_232` drops its former inline `hrefertur` proof. Also
-`prop_27_parallelism`'s `hideaordConv` (row 2p7) is DISCHARGED as
-redundant: its consequent `Cause c e` is the theorem's own premise
-`hcause`, so the forward biconditional direction is `fun _ => hcause`
-and the hypothesis is removed; `hideaord` (GAP-39) stays priced and
-`ParallelismBench` keeps `hideaordConvB` only as a shape lemma.
+**Provable but left (2 occurrences, 1 shape).** `prop_522` and
+`prop_523`'s `hinDeo` (`∀ i, Idea i → InGod ⟨g, hg⟩ i`) follows from
+`prop_15_omneInDeo` under `[Pars1Axioms Thing]`, but the only Part V
+witness `P5w` (Pars5/Models/Witness.lean) does not carry `Pars1Axioms`
+and cannot without a model change: its widened `eternal` (trueW,
+mindW) falsifies `ax_eternal_iff_involvesExistence` against its
+`involvesExistence = godW` (D49 records this), and `Homo = mindW`
+would also clash with `ax21_hominisEssentiaNonInvolvitExistentiam` if
+the Pars II stack were included. Discharging these two would force a
+witness-model widening/change beyond the sweep's no-new-field scope,
+so they stay priced (obstruction = witness model, not missing
+register link).
 
-**Sweep log, cluster Pars III (2026-12-20).** Two tautological bridge
-hypotheses discharged: `prop_331_constantiaFluctuatio` (row 3p31)
-`hconstantius` and `prop_343_odiumReciprocoAmore` (row 3p43)
-`haugetur` each concluded a premise duplicated by the theorem's own
-premise (`hamor` / `hodium`); both removed from their signatures with
-no context cost and witnesses updated (`ImitatioWitness.witness_343`
-drops the argument). `hfluctuatio` (3p31) and `hreflexio` (3p43) stay
-priced.
+**Obstructions (469 occurrences, 347 shapes; not faked, no axiom
+added).** Every remaining bridge's conclusion head is an
+unconstrained primitive of the relevant World class, or a negated
+existential / missing register tie over such primitives, and no
+axiom field or earlier theorem constrains it in the needed direction.
+Representative classes: `Vera`/`formaFalsitatis`/`Falsa` (GAP-67
+truth/falsity cluster), `refertur` (`hadeqRefertur`, 2p34),
+`sequiturAbsolutaNatura → Cause (god hexists)` (GAP-21 `hbridge`),
+`tempusIndefinitumInvolvit`/`intensior`/`frequentiorSeuSaepiusViget`
+and other unconstrained Pars III–V fields, `hideaform` (GAP-38),
+`hconstituiturIdea`/`hmindobject`/`hmindpercipit` (GAP-40),
+`hcommAdequata` (GAP-39), `hprivatio` (2p35), and the Pars IV/V
+bridge families (GAP-57/GAP-60/GAP-65). None is a GAP-47 degree or
+GAP-33 modality claim unless already recorded at its own gap.
+
+**Status**: sweep recorded; rows touched stay `partial` on their
+remaining bridges. Registry rows 1p26/1p26b/1p27 lose GAP-31; small
+note updates at 2p32, 2p7, 3p31, 3p43; no new theorem/axiom/field.
+Theorems 622, registry rows 1340 unchanged; gates green.
