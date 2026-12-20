@@ -1560,18 +1560,17 @@ promoted at M2 start (DECISIONS D9 — its trigger had fired); the
 A37-candidate itself stays §5-priced per this ruling, which is
 unaffected by the promotion.
 
-**§5-discharge sweep (2026-12-20, GAP-70/D50).** The derivability
-above is now EXECUTED: `hdetcover` is proved inline from the
-`CausalAxioms` field `ax_inGod_under_infinite_intellect`
-(`[CausalAxioms Thing]` extends `Pars1Axioms`, so `prop_15_omneInDeo`
-supplies `InGod` for every thing, and the antecedent is discarded) and
-removed from `prop_26_determinedByGod`,
-`prop_26_notSelfDetermining` and `prop_27_noUndeterminedEffect`. No
-new import, field, axiom or class context is added (Propositions5
-already imports Pars1.Propositions2 and the section already has
-`[CausalAxioms Thing]`). This supersedes D7's "keep" for this bridge
-only; the `hbridge` (GAP-21) half of all three rows stays priced and
-the rows stay partial. Registry rows 1p26/1p26b/1p27 lose GAP-31.
+**§5-discharge sweep (2026-12-20): discharge REVERTED.** The sweep
+proved `hdetcover` inline (from `CausalAxioms.ax_inGod_under_infinite_intellect`
++ `prop_15_omneInDeo`; the engine, not the proof, was sound) and
+removed it from `prop_26_determinedByGod`,
+`prop_26_notSelfDetermining` and `prop_27_noUndeterminedEffect` — but
+that silently overrode owner decision **D7** above ("keep the
+antecedent-priced form; no proof rewrites"). Review flagged the
+override; the discharge is **reverted** (the three theorems keep
+`hdetcover`, registry rows 1p26/1p26b/1p27 keep GAP-31). D7 stands.
+If the owner wants the discharge applied, it is a one-line re-ruling;
+the availability is recorded at GAP-70.
 
 ---
 
@@ -2129,7 +2128,11 @@ comment)**:
     `hpersist`/`hpersistMed` precedent, so a caller believing only the
     demonstratio's direction need not pay for the converse.
     **CHOSEN** — it encodes exactly the proposition's content with
-    the converse's price visible at the typing surface.
+    the converse's price visible at the typing surface. *Post-sweep
+    (2026-12-20, GAP-70/D50)*: the converse `hideaordConv` was
+    discharged as redundant (the theorem already assumes `hcause :
+    Cause c e`) and is kept only as the lemma `hideaordConvB`; the
+    forward `hideaord` stays priced (this option's substance).
 (d) *New vocabulary field* (an `IdeaOrdo` relation plus constraint) —
     rejected: a vocabulary-then-axiom two-step adding typing surface
     without reducing the commitment; `intelligibleThrough` is already
@@ -2163,7 +2166,8 @@ the stronger ontological reading of the scholium — interpretive, not
 kernel-checked): witnessed by
 `ParallelismBench.lean`, a two-element world satisfying the full
 register (Pars1Axioms + CausalAxioms + Pars2Axioms on the hub) AND
-both bridge hypotheses, on which the parallelism theorem applies
+the priced `hideaord` bridge (the converse was discharged in the
+sweep), on which the parallelism theorem applies
 non-vacuously (`parallelismInstance`) while the pointwise identity
 fails (`pointwiseIdentityFails`: the mode `false` and its idea `true`
 are distinct things). The missing machinery is exactly `ideaOf`'s
@@ -6765,27 +6769,30 @@ proposition rows, can its conclusion be proved from the declared
 axioms, definitions and earlier theorems without adding any axiom,
 field or §5 hypothesis?
 
-**Inventory (final).** 478 bridge hypothesis occurrences across 232
-of the 248 partial proposition rows (16 rows carry no bridge
-hypothesis; premises such as `¬ ∃ s, Attribute x s` are not
-bridges). The sweep found 7 bridge occurrences (5 distinct shapes)
-provable/redundant from existing declarations and discharged them
-cluster by cluster; 2 occurrences (1 shape) are provable only by
-adding `[Pars1Axioms Thing]` and are left with the witness obstruction
-below; the remaining 469 occurrences (347 shapes) are genuine missing
-register links over unconstrained primitives and stay priced.
+**Inventory (final, after the D7 revert below).** 478 bridge
+hypothesis occurrences across 232 of the 248 partial proposition rows
+(16 rows carry no bridge hypothesis; premises such as `¬ ∃ s,
+Attribute x s` are not bridges). The sweep found 7 bridge occurrences
+(5 distinct shapes) provable/redundant from existing declarations; 4
+occurrences (4 shapes) are discharged at HEAD, one shape (3
+occurrences) was reverted on review (D7), 2 occurrences (1 shape) are
+provable only by adding `[Pars1Axioms Thing]` and are left with the
+witness obstruction below, and the remaining 469 occurrences (347
+shapes) are genuine missing register links over unconstrained
+primitives and stay priced. 475 occurrences remain priced at HEAD.
 
-**Discharged (7 occurrences, 5 shapes).**
+**Discharged (4 occurrences, 4 shapes at HEAD).**
 
-- **Pars I causal coverage — `hdetcover`** (3 occurrences): in
-  `prop_26_determinedByGod` (1p26), `prop_26_notSelfDetermining`
-  (1p26b), `prop_27_noUndeterminedEffect` (1p27). Proof:
-  `CausalAxioms.ax_inGod_under_infinite_intellect hexists x
-  (prop_15_omneInDeo hexists x)` inside the section's existing
-  `[CausalAxioms Thing]` (extends `Pars1Axioms`); the antecedent is
-  discarded. Context cost: none (no new import/variable). `hbridge`
-  (GAP-21) stays priced on all three rows; supersedes D7's keep for
-  this bridge only.
+- **Reverted on review — Pars I causal coverage, `hdetcover`** (3
+  occurrences: `prop_26_determinedByGod` 1p26,
+  `prop_26_notSelfDetermining` 1p26b,
+  `prop_27_noUndeterminedEffect` 1p27). The sweep proved it inline
+  from `CausalAxioms.ax_inGod_under_infinite_intellect` +
+  `prop_15_omneInDeo` (under the section's `[CausalAxioms Thing]`),
+  no context cost — but the discharge overrode **owner decision D7**
+  ("keep the antecedent-priced form; no proof rewrites"), so it is
+  **reverted** (see GAP-31's sweep note). The proof is available if
+  the owner re-rules.
 - **Pars II `hrefertur` on 2p32** (1): `prop_232_omnesIdeaeVerae`
   proves `InGod hexists i` from `prop_15_omneInDeo`; bridge removed.
   Context cost: `[Pars1Axioms Thing]` added to the `prop_232` section
@@ -6813,9 +6820,11 @@ register links over unconstrained primitives and stay priced.
 witness `P5w` (Pars5/Models/Witness.lean) does not carry `Pars1Axioms`
 and cannot without a model change: its widened `eternal` (trueW,
 mindW) falsifies `ax_eternal_iff_involvesExistence` against its
-`involvesExistence = godW` (D49 records this), and `Homo = mindW`
-would also clash with `ax21_hominisEssentiaNonInvolvitExistentiam` if
-the Pars II stack were included. Discharging these two would force a
+`involvesExistence = godW` (D49 records this). (`Homo = mindW` does
+NOT clash with `ax21_hominisEssentiaNonInvolvitExistentiam`: A21 is
+`Homo x → ¬ involvesExistence x` and P5w's `involvesExistence` is
+godW-only, so A21 holds there; the `eternal` clash above is the real
+obstruction.) Discharging these two would force a
 witness-model widening/change beyond the sweep's no-new-field scope,
 so they stay priced (obstruction = witness model, not missing
 register link).
@@ -6836,6 +6845,8 @@ bridge families (GAP-57/GAP-60/GAP-65). None is a GAP-47 degree or
 GAP-33 modality claim unless already recorded at its own gap.
 
 **Status**: sweep recorded; rows touched stay `partial` on their
-remaining bridges. Registry rows 1p26/1p26b/1p27 lose GAP-31; small
-note updates at 2p32, 2p7, 3p31, 3p43; no new theorem/axiom/field.
+remaining bridges. Registry rows 1p26/1p26b/1p27 KEEP GAP-31 (D7
+revert); small note updates at 2p32, 2p7, 3p31, 3p43; no new
+theorem/axiom/field. 4 discharges at HEAD; 475 bridge occurrences
+remain priced.
 Theorems 622, registry rows 1340 unchanged; gates green.

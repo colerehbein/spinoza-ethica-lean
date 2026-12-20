@@ -300,7 +300,7 @@ def modeOfExtensionIsMode : Mode false := ⟨rfl, rfl⟩
 /-! ## The finding -/
 
 /-- The parallelism theorem applies NON-VACUOUSLY on this world: the
-    full register + both §5 bridges deliver, for the caused pair
+    full register + the priced `hideaord` bridge deliver, for the caused pair
     (true, false), ideas of both things in God whose connection is
     equivalent to the thing-connection. -/
 theorem parallelismInstance :

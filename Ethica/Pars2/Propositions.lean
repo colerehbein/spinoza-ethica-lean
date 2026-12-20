@@ -701,8 +701,8 @@ variable {Thing : Type u} [Pars2CausalWorld Thing] [CausalAxioms Thing]
     NOT derivable from the register, kernel-witnessed by
     `pointwiseIdentityFails` in the two-element counter-model
     `Ethica/Pars2/Models/ParallelismBench.lean` (the world satisfies
-    the full register AND both bridge hypotheses, yet the mode of
-    extension and its idea are distinct things); the identity reading
+    the full register AND the priced `hideaord` bridge, yet the mode
+    of extension and its idea are distinct things); the identity reading
     is the stronger ontological reading of the scholium —
     interpretive, not kernel-checked. The missing machinery
     is exactly `ideaOf`'s unconstrained individuation — GAP-34's
